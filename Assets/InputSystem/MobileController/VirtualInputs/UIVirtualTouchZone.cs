@@ -72,7 +72,7 @@ public class UIVirtualTouchZone : MonoBehaviour, IPointerDownHandler, IDragHandl
 
         OutputPointerEventValue(outputPosition * magnitudeMultiplier);
 
-        ThirdPersonController.Instance.CameraRotationDrag();
+        CameraCtrl.Instance.CameraRotationDrag();
         isUpatePos = true;
     }
 
