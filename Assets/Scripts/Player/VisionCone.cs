@@ -67,53 +67,9 @@ public class VisionCone : MonoBehaviour
     {
         isHit = false;
         enemyAi.hpPanel.SetActive(false);
-        Messenger.Broadcast("UpdateEnemyInfo", false);
+        Messenger.Broadcast("HideEnemyInfo", false);
     }
 
-    #region 相机震动
-
-    void CallBack()
-    {
-        Camera.main.DOShakePosition(0.5f, 0.3f).SetEase(Ease.OutBack);
-        CameraShake();
-    }
-
-    public void CameraShake()
-    {
-        HitPause();
-        TakeShake();
-    }
-    public void HitPause(int duration = 1)
-    {
-        StartCoroutine(Pause(duration));
-    }
-    IEnumerator Pause(int duration = 1)
-    {
-        float pauseTime = duration / 60f;
-        Time.timeScale = 0;
-        yield return new WaitForSecondsRealtime(pauseTime);
-        Time.timeScale = 1;
-    }
-    bool isShake = false;
-
-    public void TakeShake(float duration = 0.25f, float strength = 0.25f)
-    {
-        StartCoroutine(Shake(duration, strength));
-    }
-    IEnumerator Shake(float duration = 0.3f, float strength = 0.1f)
-    {
-        isShake = true;
-        Transform camera = Camera.main.transform;
-        Vector3 startPos = camera.position;
-        while (duration > 0)
-        {
-            camera.position = UnityEngine.Random.insideUnitSphere * strength + startPos;
-            duration -= Time.deltaTime;
-            yield return null;
-        }
-        camera.position = startPos;
-        isShake = false;
-    }
-    #endregion
+    
 }
 

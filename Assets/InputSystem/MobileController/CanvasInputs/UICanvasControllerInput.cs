@@ -34,7 +34,17 @@ namespace StarterAssets
         {
             starterAssetsInputs.InteractInput(virtualInteractState);
         }
-        
+
+        public void onSetBtn()
+        {
+            Debug.Log("µã»÷ÉèÖÃ");
+        }
+
+        public void onBookBtn()
+        {
+            Debug.Log("µã»÷Í¼¼ø");
+        }
+
     }
 
 }

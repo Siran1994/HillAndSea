@@ -23,22 +23,6 @@ public enum AIState
     Move,
     Skill,
 }
-public enum MountAIState
-{
-    Idle,//Õ¾Á¢ 
-    Follow,//¸úËæ
-    Chase,//×·»÷
-    Attack,//¹¥»÷
-    Hurt,
-    Die,//ËÀÍö
-    Home,
-}
-public enum Order
-{
-    Stay,
-    Attack,
-    Follow,
-}
 public enum DisUnit
 {
     CM,
@@ -47,7 +31,8 @@ public enum DisUnit
 
 public class BaseAi : MonoBehaviour
 {
-    public string aiName;   
+    public string aiName;
+    public int def;
     public int hp;
     public int maxHp;
     public int atkValue;

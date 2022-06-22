@@ -14,9 +14,7 @@ public enum PlayerState
 }
 public class PlayerCtrl : MonoBehaviour
 {
-    public static PlayerCtrl Instance;
-
-    public PlayerType playerType;
+    public static PlayerCtrl Instance;   
     public PlayerState currentState = PlayerState.Idle; // 玩家当前状态
     public PlayerInfo currentPlayerData;
 
@@ -30,22 +28,8 @@ public class PlayerCtrl : MonoBehaviour
     public float RotationSmoothTime = 0.12f;
     [Header("加减速")]
     public float SpeedChangeRate = 10.0f;
-    [Header("跳跃高度")]
-    public float JumpHeight = 1.2f;
-    [Header("重力")]
-    public float Gravity = -15.0f;
-    [Header("跳跃间隔")]
-    public float JumpTimeout = 0.50f;
-    [Header("进入下落时间")]
-    public float FallTimeout = 0.15f;   
-    [Header("地面检测")]
-    public bool Grounded = true;
-    [Header("离地距离")]
-    public float GroundedOffset = -0.14f;
-    [Header("离地半径")]
-    public float GroundedRadius = 0.28f;
-    [Header("地面层级")]
-    public LayerMask GroundLayers;
+    [Header("模型挂点")]
+    public Transform ModelNode;
 
     // player
     public float _speed;
@@ -54,20 +38,6 @@ public class PlayerCtrl : MonoBehaviour
     private float _rotationVelocity;
     private float _verticalVelocity;
     private float _terminalVelocity = 53.0f;
-
-    // timeout deltatime
-    private float _jumpTimeoutDelta;
-    private float _fallTimeoutDelta;
-
-    // animation IDs
-    private int _animIDSpeed;
-    private int _animIDGrounded;
-    private int _animIDJump;
-    private int _animIDFreeFall;
-    private int _animIDMotionSpeed;
-    private int _animIDAttack;
-
-
 
     private Animator _animator;
     private CharacterController _controller;
@@ -82,57 +52,29 @@ public class PlayerCtrl : MonoBehaviour
     }
     void Start()
     {
-        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
-        TryGetComponent(out _animator);
+        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");     
         TryGetComponent(out _controller);
-        TryGetComponent(out _input);       
-
-        AssignAnimationIDs();
-
-        _jumpTimeoutDelta = JumpTimeout;
-        _fallTimeoutDelta = FallTimeout;
-
-        InitInfo();
+        TryGetComponent(out _input);
+        TryGetComponent(out _animator);
+        InitInfo(PlayerType.小红);
     }
-    void InitInfo()
-    {
-        switch (playerType)
-        {
-            case PlayerType.Z_Velociraptor:
-                currentPlayerData = PlayerData.Instance.playerInfos[0];
-                break;
-            default:
-                break;
-        }
-    }
+    void InitInfo(PlayerType playerType)
+    {        
+        currentPlayerData = PlayerData.Instance.GetPlayerInfo(playerType);
+        MoveSpeed = PlayerData.Instance.GetPlayerInfo(playerType).walkSpeed;
+        RunSpeed = PlayerData.Instance.GetPlayerInfo(playerType).runSpeed;
+        var go = Instantiate(PlayerData.Instance.GetPlayerPrefab(playerType), ModelNode);
+        _animator.runtimeAnimatorController = go.GetComponent<Animator>().runtimeAnimatorController;
+        _animator.avatar = go.GetComponent<Animator>().avatar;
+        Destroy(go.GetComponent<Animator>());
+       meshRenderer = go.GetComponentInChildren<SkinnedMeshRenderer>();
+    }   
+
     private void Update()
-    {
-        GroundedCheck();
+    {      
         if (canMove)
-            Move();
-        if (canMove)
-            JumpAndGravity();
-    }
-
-
-
-    private void AssignAnimationIDs()
-    {
-        _animIDSpeed = Animator.StringToHash("Speed");
-        _animIDGrounded = Animator.StringToHash("Grounded");
-        _animIDJump = Animator.StringToHash("Jump");
-        _animIDFreeFall = Animator.StringToHash("FreeFall");
-        _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
-        _animIDAttack = Animator.StringToHash("Attack");
-    }
-
-    private void GroundedCheck()
-    {
-        Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
-        Grounded = Physics.CheckSphere(spherePosition, GroundedRadius, GroundLayers, QueryTriggerInteraction.Ignore);
-        _animator.SetBool(_animIDGrounded, Grounded);
-    }
-
+            Move();     
+    }     
     //移动
     private void Move()
     {
@@ -169,50 +111,9 @@ public class PlayerCtrl : MonoBehaviour
        
         _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
-        _animator.SetFloat(_animIDSpeed, _animationBlend);
-        _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
-    }
-    //跳跃
-    private void JumpAndGravity()
-    {
-        if (Grounded)
-        {          
-            _fallTimeoutDelta = FallTimeout;
-            _animator.SetBool(_animIDJump, false);
-            _animator.SetBool(_animIDFreeFall, false);
-
-            if (_verticalVelocity < 0.0f)
-                _verticalVelocity = -2f;
-            if (_input.jump && _jumpTimeoutDelta <= 0.0f)
-            {              
-                _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
-                _animator.SetBool(_animIDJump, true);
-
-            }
-            if (_jumpTimeoutDelta >= 0.0f)
-                _jumpTimeoutDelta -= Time.deltaTime;
-        }
-        else
-        {
-            _jumpTimeoutDelta = JumpTimeout;
-            if (_fallTimeoutDelta >= 0.0f)
-                _fallTimeoutDelta -= Time.deltaTime;
-            else
-                _animator.SetBool(_animIDFreeFall, true);
-            _input.jump = false;
-        }
-        if (_verticalVelocity < _terminalVelocity)
-            _verticalVelocity += Gravity * Time.deltaTime;
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Color transparentGreen = Color.green;
-        Color transparentRed = Color.red;
-        if (Grounded) Gizmos.color = transparentGreen;
-        else Gizmos.color = transparentRed;
-        Gizmos.DrawSphere(new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z), GroundedRadius);
-    }
+        _animator.SetFloat("Speed", _animationBlend);
+        _animator.SetFloat("MotionSpeed", inputMagnitude);
+    }    
 
     public void PlayRunSound()
     {
@@ -223,56 +124,80 @@ public class PlayerCtrl : MonoBehaviour
 
     public void Attack()
     {
-        if (Grounded)
-        {
-            _animator.Play(_animIDAttack);
-        }
+        _animator.Play("Attack");
+       // AddAnimationEvent("0", 1f, "Attack");
     }
 
+    #region 帧事件
+    private void AddAnimationEvent(string index, float time, string name)
+    {
+        //获取动画组件中所有动画
+        AnimationClip[] clips = _animator.runtimeAnimatorController.animationClips;
+        for (int i = 0; i < clips.Length; i++)
+        {
+            Debug.Log(1111111);
+            //根据动画名字  找到你要添加的动画
+            if (string.Equals(clips[i].name, name))
+            {
+                //添加动画事件
+                AnimationEvent events = new AnimationEvent();
+                Debug.Log(222222);
+                //添加第二个事件  不带参数
+                events.functionName = "AtkTakeEvent";
+                events.time = time;
+              //  events.stringParameter = index;
+                clips[i].AddEvent(events);
+                break;
+            }
+        }
+       // _animator.Rebind();
+    }
+   
+    #endregion
+    private void AtkTakeEvent()
+    {
+        Debug.Log("玩家攻击");
+        //  SoundManager.instance.PlaySound(SoundName.atk_fist, 1);
+        Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 1.5f, transform.position.z), 2, 1 << LayerMask.NameToLayer("Enemy"));
+        if (colliders.Length > 0)
+        {
+            if (!colliders[0].gameObject.activeInHierarchy)
+                return;           
+            var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+            var damage = (int)((PlayerData.Instance.GetPlayerInfo(PlayerType.小红).atkValue - CurrentEnemy.def) * 1 * Random.Range(0.85f, 1.15f));
+            CurrentEnemy.SetHp(damage);
+        }
+    }
 
     public void SetHp(int value, bool hitAnim = true)
     {
         if (currentState == PlayerState.Die && value < 0) return;
         if (value < 0)
-        {
-            // value -= (int)(value * ((float)20 / 100 / 2));
-            Messenger.Broadcast("ShowHitImgAni");
-        }
-        UpdatePlayerHp(value);
+            Messenger.Broadcast("ShowHitImgAni");//展示受击动画
 
-        if (currentPlayerData.hp <= 0 && currentState != PlayerState.Die)
+        PlayerData.Instance.GetPlayerInfo(PlayerType.小红).hp += value;
+        if (PlayerData.Instance.GetPlayerInfo(PlayerType.小红).hp<= 0 && currentState != PlayerState.Die)
+        {
+            PlayerData.Instance.GetPlayerInfo(PlayerType.小红).hp = 0;
             Die();
+        }
         else if (value < 0)
         {
             //SoundManager.instance.PlaySound(SoundName.playerHit_1);
             if (hitAnim)
                 SwitchState(PlayerState.Hit);
         }
+        Messenger.Broadcast("UpdatePlayerInfo", PlayerType.小红); //更新玩家信息
     }
 
-    public void UpdatePlayerHp(int value)
-    {
-        if (currentPlayerData.hp + value < 0)
-        {
-            currentPlayerData.hp = 0;
-        }
-        else if (currentPlayerData.hp + value > currentPlayerData.maxHp)
-        {
-            currentPlayerData.hp = currentPlayerData.maxHp;
-        }
-        else
-        {
-            currentPlayerData.hp += value;
-        }
-        Messenger.Broadcast("UpdatePlayerProperty");
-    }
+    
 
     public void Die()
     {
         SwitchState(PlayerState.Die);
         //SoundManager.instance.PlaySound(SoundName.playerDie);
         Invoke("DelayShowResurgencePanel", 5f);
-        //joystick.isMove = false;
+      //  canMove = false;
         ShowMissonTips("我还不想倒下...");
     }
 
@@ -288,9 +213,9 @@ public class PlayerCtrl : MonoBehaviour
     {
         if ((!isWaitAnimFinish || playerState == PlayerState.Die) && currentState != PlayerState.Die)
         {
-            StateExit();
+           
             currentState = playerState;
-            StateEnter();
+          
             SwitchAnim();
         }
         else
@@ -298,59 +223,8 @@ public class PlayerCtrl : MonoBehaviour
             //Debug.Log("动画过渡冷却中~~~");
         }
     }
-    public void StateEnter()
-    {
-        switch (currentState)
-        {
-            case PlayerState.Idle:
-                break;
-            case PlayerState.Walk:
-                break;
-            case PlayerState.Run:
-                break;
-            case PlayerState.Atk:
-                isAtkCD = true;
-
-                //animator.SetBool("idle", false);
-
-                break;
-
-            case PlayerState.Hit:
-                // joystick.isMove = false;
-                break;
-            case PlayerState.Die:
-                break;
-            default:
-                break;
-        }
-    }
-    public void StateExit()
-    {
-        switch (currentState)
-        {
-            case PlayerState.Idle:
-                break;
-            case PlayerState.Walk:
-                break;
-            case PlayerState.Run:
-                break;
-            case PlayerState.Atk:
-                //joystick.isMove = true;
-                //// Debug.Log(currentWeaponProp.atkDis / 100);
-                //if (animator.GetBool("idle") == false && currentWeaponProp.atkDis / 100 <= 3 && joystick.dis == 0f && animator.GetLayerWeight(4) > 0)
-                //{
-                //    animator.SetBool("idle", true);
-                //}
-                break;
-            case PlayerState.Hit:
-                // joystick.isMove = true;
-                break;
-            case PlayerState.Die:
-                break;
-            default:
-                break;
-        }
-    }
+    
+   
     private PlayerState[] waitAnimFinishArr = { PlayerState.Atk, PlayerState.Hit };
     public void SwitchAnim()
     {
@@ -361,41 +235,10 @@ public class PlayerCtrl : MonoBehaviour
             {
                 isWaitAnimFinish = true;
             }
-        }
-        switch (currentState)
-        {
-            case PlayerState.Idle:
-                //animator.CrossFade("ActionkitTree_" + currentWeaponProp.animMoveID, 0.1f, 0, 0, 0);                   
-                break;
-            case PlayerState.Walk:
-                break;
-            case PlayerState.Run:
-                break;
-            case PlayerState.Atk:
-
-
-
-                Invoke("Delay_ResetAtkCD", 1f);//weaponProp.atkCD / 1000
-
-                break;
-            case PlayerState.Hit:
-
-                //animator.CrossFade("Hit", 0.1f, 3, 0, 0);
-                break;
-            case PlayerState.Die:
-
-                //animator.CrossFade("Die", 0.06f, 3, 0, 0);
-                break;
-            default:
-                break;
-        }
+        }       
     }
 
-    private void Delay_ResetAtkCD()
-    {
-        //  Debug.Log("复位攻击");
-        isAtkCD = false;
-    }
+   
 
 
 

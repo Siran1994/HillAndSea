@@ -1,6 +1,8 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
 using StarterAssets;
+using System.Collections;
+using DG.Tweening;
 
 public class CameraCtrl : MonoBehaviour
 {
@@ -40,7 +42,6 @@ public class CameraCtrl : MonoBehaviour
 
     private void CameraRotation()
     {
-
         _cinemachineTargetYaw = ClampAngle(_cinemachineTargetYaw, float.MinValue, float.MaxValue);
         _cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
 
@@ -49,8 +50,6 @@ public class CameraCtrl : MonoBehaviour
 
     public void CameraRotationDrag()
     {
-        Debug.Log(_input.look.sqrMagnitude);
-
         if (_input.look.sqrMagnitude >= _threshold && !LockCameraPosition)
         {
             _cinemachineTargetYaw += _input.look.x * 0.02f * rotSpeed;
@@ -64,4 +63,50 @@ public class CameraCtrl : MonoBehaviour
         if (lfAngle > 360f) lfAngle -= 360f;
         return Mathf.Clamp(lfAngle, lfMin, lfMax);
     }
+
+    #region Ïà»úÕð¶¯
+
+    void CallBack()
+    {
+        Camera.main.DOShakePosition(0.5f, 0.3f).SetEase(Ease.OutBack);
+        CameraShake();
+    }
+
+    public void CameraShake()
+    {
+        HitPause();
+        TakeShake();
+    }
+    public void HitPause(int duration = 1)
+    {
+        StartCoroutine(Pause(duration));
+    }
+    IEnumerator Pause(int duration = 1)
+    {
+        float pauseTime = duration / 60f;
+        Time.timeScale = 0;
+        yield return new WaitForSecondsRealtime(pauseTime);
+        Time.timeScale = 1;
+    }
+    bool isShake = false;
+
+    public void TakeShake(float duration = 0.25f, float strength = 0.25f)
+    {
+        StartCoroutine(Shake(duration, strength));
+    }
+    IEnumerator Shake(float duration = 0.3f, float strength = 0.1f)
+    {
+        isShake = true;
+        Transform camera = Camera.main.transform;
+        Vector3 startPos = camera.position;
+        while (duration > 0)
+        {
+            camera.position = UnityEngine.Random.insideUnitSphere * strength + startPos;
+            duration -= Time.deltaTime;
+            yield return null;
+        }
+        camera.position = startPos;
+        isShake = false;
+    }
+    #endregion
 }

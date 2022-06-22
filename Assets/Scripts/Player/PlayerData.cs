@@ -1,13 +1,7 @@
 using NaughtyAttributes;
 using System;
+using UnityEditor.Animations;
 using UnityEngine;
-
-public enum PlayerType
-{
-    Z_Velociraptor = 0,//—∏√Õ¡˙
-}
-
-
 [CreateAssetMenu(menuName = "Create PlayerData", fileName = "PlayerData")]
 [Serializable]
 public class PlayerData : ScriptableObject
@@ -27,10 +21,32 @@ public class PlayerData : ScriptableObject
     }
 
     public PlayerInfo[] playerInfos;
+
+    public GameObject GetPlayerPrefab(PlayerType playerType)
+    {
+        GameObject tmpObj = null;
+        switch (playerType)
+        {
+            case PlayerType.–°∫Ï:
+                tmpObj = playerInfos[0].prefab;
+                break;
+        }
+        return tmpObj;
+    }
+
+    public PlayerInfo GetPlayerInfo(PlayerType playerType)
+    {
+        switch (playerType)
+        {
+            case PlayerType.–°∫Ï:
+                return playerInfos[0];
+        }        
+        return playerInfos[0];
+    }
 }
 
 [Serializable]
-public struct PlayerInfo
+public class PlayerInfo
 {
     public PlayerType playerType;
     public string name;
@@ -38,12 +54,15 @@ public struct PlayerInfo
     public int exp;
     public int maxHp;
     public int hp;
+    public int def;
     public int atkValue;
     public float walkSpeed;
     public int runSpeed;
-
     [ShowAssetPreview]
     public GameObject prefab;
     [ShowAssetPreview]
     public Sprite headPortrait;
+
+    
+
 }

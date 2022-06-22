@@ -1,6 +1,4 @@
-using StarterAssets;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -41,9 +39,7 @@ public class EnemyAi : BaseAi
     
     private Vector3 colliderPos;  
 
-    public Transform hpPanel;
-    [HideInInspector]
-    public EnemyBorn enemyBornCtr;
+    public Transform hpPanel;   
 
     public float dieTime;
     private float boundSizeY;
@@ -59,11 +55,7 @@ public class EnemyAi : BaseAi
         navMeshAgent = GetComponent<NavMeshAgent>();
         anim = GetComponent<Animator>();      
         colliderPos = AICollider.center;
-
-        if (player == null)
-        {
-            player = GameObject.FindGameObjectWithTag("Player").gameObject;
-        }
+        player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
 
     public void InitData(Vector3 pos)
@@ -73,6 +65,7 @@ public class EnemyAi : BaseAi
             if (item.enemyType == enemyType)
             {               
                 aiName = item.name;
+                def = item.def;
                 enemyAtkType = item.enemyAtkType;
                 maxHp = item.maxHp;
                 hp = item.hp;
@@ -104,20 +97,13 @@ public class EnemyAi : BaseAi
             dissolve.FadeIn();
         }
         else
-            startPoint = transform.position;
-        transform.parent = GameObject.Find("EnemyList").transform;
+            startPoint = transform.position; 
 
         navMeshAgent.enabled = true;        
        
         boundSizeY = transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
         SetEnemyState(AIState.Idle);
-    }
-
-    public void Reborn()
-    {
-        Debug.Log("重生");
-        StartCoroutine(WaitReborn());
-    }
+    }  
 
     void FixedUpdate()
     {        
@@ -242,14 +228,10 @@ public class EnemyAi : BaseAi
                 }
                 break;
             case AIState.Chase:
-                attackTarget = GetNearTarget(player);
-               // Debug.Log("距离玩家:"+GetDistanceWithTarget(DisUnit.CM, attackTarget));
-               // Debug.Log("攻击距离:" + atkDis);
-               // Debug.Log("玩家:" + CheckTargetIsForword(attackTarget.transform.position, true));
-               // && CheckTargetIsForword(attackTarget.transform.position, true)
-                if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= atkDis )
+                attackTarget = GetNearTarget(player);              
+                if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= atkDis && CheckTargetIsForword(attackTarget.transform.position, true))
                 {              
-                    Debug.Log("攻击开始");
+                   // Debug.Log("攻击开始");
                     SetEnemyState(AIState.Attack);
                     return;
                 }
@@ -346,12 +328,11 @@ public class EnemyAi : BaseAi
                 anim.Play("Atk_1");           
         }
     }
-
     public void AttackEvent()
     {
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
         {
-            Debug.Log("一次攻击");
+           // Debug.Log("一次攻击");
             PlayerCtrl.Instance.SetHp(-atkValue);
         }
     }
@@ -387,31 +368,21 @@ public class EnemyAi : BaseAi
         }
         Vector3 point = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
         return point;
-    }
+    }   
 
     public virtual void SetHp(int value)
     {
-        hp += value;
-       
-       // GameObject effct = AssetsManager.instance.GetEffect(PathData.Blood, transform.GetChild(transform.childCount - 2).gameObject);
-       // var particle = effct.GetComponent<ParticleSystem>().main;
-        //if (boundSizeY < 2) particle.startSize = 2;
-        //else if (boundSizeY < 10) particle.startSize = 5;
+        hp -= value;      
         if (isDying)
-        {
-            //if (GameScene.instance.player.currentEnemy == this)
-            //{
-            //    GameScene.instance.gamePanel.tame_bt.SetActive(false);
-            //    if (DataManager.instance.saveModuleData.guideStep == 10) GuidanceMananger.instance.fingerImg.gameObject.SetActive(false);
-            //}
-            //isDying = false;
-            //if (AICollider) AICollider.enabled = false;
-            //anim.SetBool("isDying", false);
-            //hpPanel.GetComponent<HeadHPPanel>().state.text = "已昏迷...";
-            //if (GameScene.instance.player.optionalEnemys.Contains(this)) GameScene.instance.player.optionalEnemys.Remove(this);
+        {           
+            isDying = false;
+            if (AICollider) AICollider.enabled = false;
+            anim.SetBool("isDying", false);                 
             return;
         }
-      //  hpPanel.GetComponent<HeadHPPanel>().UpdateHeadPanel(this);
+        hpPanel.GetComponent<HeadHPPanel>().UpdateHeadPanel(this);
+        
+        Messenger.Broadcast("UpdateEnemyInfo", (float)hp, (float)maxHp);
         if (hp <= 0 && !isDying)
         {
             anim.SetBool("isDying", true);
@@ -451,8 +422,7 @@ public class EnemyAi : BaseAi
     }
 
     public virtual void Die()
-    {       
-       
+    {      
         anim.Play("Die");
         if (AITrigger) AITrigger.enabled = true;        
         AICollider.center = AITrigger.center;      
@@ -460,10 +430,7 @@ public class EnemyAi : BaseAi
         transform.SetParent(dieEnemys);       
         navMeshAgent.velocity = Vector3.zero;       
         if (!canFly) navMeshAgent.enabled = false;
-        StopAllCoroutines();
-        Reborn();
-        
-        hpPanel.GetComponent<HeadHPPanel>().ShowResetTimeCount();       
+        StopAllCoroutines();      
        
         if (fireEffectObj) fireEffectObj.transform.SetParent(null);
     }
@@ -506,24 +473,9 @@ public class EnemyAi : BaseAi
         yield return new WaitForSeconds(0.5f);
         SetEnemyState(AIState.Patrol);
     }
-
-    IEnumerator WaitReborn()
-    {        
-        yield return new WaitForSeconds(resetTime);
-        AIState = AIState.Idle;
-        if (AITrigger) AITrigger.enabled = false;
-        AICollider.enabled = true;
-        navMeshAgent.enabled = true;
-
-        enemyBornCtr.ReBorn(enemyType);
-
-        hpPanel.GetComponent<HeadHPPanel>().ResetPanel();
-        AICollider.center = colliderPos;
-    }
-
     public void PlayRunSound()
     {
-        Debug.Log("PlayRunSound");
+      //  Debug.Log("PlayRunSound");
     }
 }
 

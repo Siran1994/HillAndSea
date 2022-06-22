@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
-[System.Serializable]
+[Serializable]
 public class EnemyCount 
 {
     public EnemyType enemyType;
@@ -15,16 +17,9 @@ public class EnemyBorn : MonoBehaviour
 {
     public float radius;
     public List<EnemyCount> enemyBorn=new List<EnemyCount>();
-
-    private BoxCollider areaTrigger;
-    private float cameraDis;
+  
     private Coroutine inits;
-    private void OnEnable()
-    {
-        areaTrigger = GetComponent<BoxCollider>();
-        areaTrigger.size = new Vector3(radius*2,radius*2,radius*2);
-        cameraDis = 120;        
-    }
+   
     public void InitEnemy()
     {
         inits= StartCoroutine(InitEnemys());
@@ -41,7 +36,7 @@ public class EnemyBorn : MonoBehaviour
                 {
                     enemyBorn[i].count++;
                     yield return null;
-                    EnemyTable.Instance.GetEnemy(enemyBorn[i].enemyType, point, this);
+                    CreateEnemy(enemyBorn[i].enemyType, point);                    
                 }
             }
         }
@@ -57,44 +52,46 @@ public class EnemyBorn : MonoBehaviour
         }
         result = Vector3.zero;
         return RandomPoint(center,range,out result);
-    }
-    public void ReBorn(EnemyType enemyType)
-    {
-        Vector3 point;
-        if (RandomPoint(transform.position, radius, out point))
-        {
-            EnemyTable.Instance.GetEnemy(enemyType, point, this);
-        }
-    }
+    }   
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player")) InitEnemy();
+        if (other.CompareTag("Player"))
+        {
+            if (transform.childCount <= 0)
+                InitEnemy();
+            else
+                RecycleOrSetFreeEnemy(true);
+        }
+            
     }
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
-            
-            if(inits!=null) StopCoroutine(inits);
-            //for (int i = 0; i < GameScene.instance.enemyList.childCount; i++)
-            //{
-            //    if (cameraDis < Vector3.Distance(GameScene.instance.enemyList.GetChild(i).transform.position, GameScene.instance.player.transform.position))
-            //    {
-            //        AssetsManager.instance.RecycleEnemy(GameScene.instance.enemyList.GetChild(i).name,GameScene.instance.enemyList.GetChild(i).gameObject);
-            //        EnemyAI enemy = GameScene.instance.enemyList.GetChild(i).GetComponent<EnemyAI>();
-            //        if (!enemy.enemyBornCtr) return;
-            //        for (int j = 0; j <enemy.enemyBornCtr.enemyBorn.Count; j++)
-            //        {
-            //            if (enemy.enemyBornCtr.enemyBorn[j].propID.ToString() == enemy.name)
-            //            {
-            //                if(enemy.enemyBornCtr.enemyBorn[j].count>0)
-            //                    enemy.enemyBornCtr.enemyBorn[j].count--;
-            //            }
-            //        }
-            //    }
-            //}
+        {            
+            if(inits!=null)
+                StopCoroutine(inits);
+           // RecycleOrSetFreeEnemy(false);
         }
     }
+
+    void CreateEnemy(EnemyType enemyType,Vector3 pos)
+    {
+        var go = Instantiate(
+                        EnemyTable.Instance.GetEnemyPrefab(enemyType),
+                        pos,
+                        Quaternion.identity);
+        go.transform.SetParent(this.transform);
+        go.GetComponent<EnemyAi>().InitData(pos);
+    }
+
+    void RecycleOrSetFreeEnemy(bool isSetFree)
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).SetActive(isSetFree);
+        }
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(1, 0, 0,.2f);
