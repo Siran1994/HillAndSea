@@ -5,15 +5,10 @@ using UnityEngine.AI;
 public class EnemyAi : BaseAi
 {
     public EnemyType enemyType;
-    public EnemyAtkType enemyAtkType;//0:不攻击;1:被动攻击;2:主动攻击   
-    public int resetTime;//重置时间
-    public int territorialLimits;//领地范围
-    public int safeDistance;//安全范围    
-    public string message;//描述
-
-
     private Vector3 point;
     private Vector3 startPoint;//起始点
+
+    public EnemyInfo currentEnemyInfo;
 
     private bool isWalking = false;
     [HideInInspector]
@@ -39,7 +34,8 @@ public class EnemyAi : BaseAi
     
     private Vector3 colliderPos;  
 
-    public Transform hpPanel;   
+    public Transform hpPanel;
+    HeadHPPanel headHPPanel;
 
     public float dieTime;
     private float boundSizeY;
@@ -48,47 +44,27 @@ public class EnemyAi : BaseAi
     public Dissolve dissolve;
 
     public GameObject player;
-    public Sprite enemyIcon;
+  
     private void Awake()
     {       
         dissolve.GetMeterials();
-        navMeshAgent = GetComponent<NavMeshAgent>();
-        anim = GetComponent<Animator>();      
+        TryGetComponent(out navMeshAgent);
+        TryGetComponent(out anim);
+        TryGetComponent(out navMeshAgent);            
         colliderPos = AICollider.center;
+        headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
 
     public void InitData(Vector3 pos)
-    {       
-        foreach (var item in EnemyTable.Instance.enemyInfos)
-        {
-            if (item.enemyType == enemyType)
-            {               
-                aiName = item.name;
-                def = item.def;
-                enemyAtkType = item.enemyAtkType;
-                maxHp = item.maxHp;
-                hp = item.hp;
-                lv = item.lv;                
-                resetTime = item.resetTime;                
-                territorialLimits = item.territorialLimits;
-                safeDistance = item.safeDistance;
-                atkValue = item.atkValue;
-                atkDis = item.atkDis;//攻击范围 CM     
-                walkSpeed = item.walkSpeed;
-                runSpeed = item.runSpeed;               
-                message = item.describe;
-                atkTime = 1;
-                enemyIcon = item.headPortrait;
-                break;
-            }
-        }
+    {
+        currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
+        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;
-
         scale = 1.5f;
         transform.localScale = new Vector3(scale, scale, scale);
 
-        atkDis *= scale + .1f;
+        currentEnemyInfo.atkDis *= scale + .1f;
         
         if (pos != Vector3.zero)
         {
@@ -112,7 +88,7 @@ public class EnemyAi : BaseAi
 
     public void SetEnemyState(AIState state)
     {
-        if (hp <= 0 && state != AIState.Die) return;
+        if (currentEnemyInfo.hp <= 0 && state != AIState.Die) return;
         AIState = state;
         switch (state)
         {
@@ -134,7 +110,7 @@ public class EnemyAi : BaseAi
                 isChaseOver = false;
                 if (!navMeshAgent.isOnNavMesh) { Debug.Log("====网格外====="); SetEnemyState(AIState.Idle); }
                 navMeshAgent.destination = point;
-                navMeshAgent.speed = walkSpeed;
+                navMeshAgent.speed = currentEnemyInfo.walkSpeed;
                 navMeshAgent.stoppingDistance = 0;
                 break;
             case AIState.ReadyToChase:
@@ -143,8 +119,8 @@ public class EnemyAi : BaseAi
                 break;
             case AIState.Chase:
                 isCanTrun = false;
-                navMeshAgent.speed = runSpeed;
-                navMeshAgent.stoppingDistance = atkDis / 100;
+                navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                navMeshAgent.stoppingDistance = currentEnemyInfo.atkDis / 100;
                 navMeshAgent.isStopped = false;
                 break;
             case AIState.ChaseOver:
@@ -158,7 +134,7 @@ public class EnemyAi : BaseAi
                 StartCoroutine(ReadyToEscape());
                 break;
             case AIState.Escape:
-                navMeshAgent.speed = runSpeed;
+                navMeshAgent.speed = currentEnemyInfo.runSpeed;
                 float randomNum = Random.Range(10f, 20f);
                 point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);
                 navMeshAgent.destination = point;
@@ -167,7 +143,7 @@ public class EnemyAi : BaseAi
                 else
                 {
                     anim.Play("Walk_1");
-                    anim.speed = runSpeed / 1.5f;
+                    anim.speed = currentEnemyInfo.runSpeed / 1.5f;
                 }
                 break;
             case AIState.EscapeOver:
@@ -199,7 +175,7 @@ public class EnemyAi : BaseAi
                     if (!canFly) anim.Play("Walk_1");
                     else anim.Play("Fly_01");
                 }
-                if (Vector3.Distance(transform.position, new Vector3(startPoint.x, transform.position.y, startPoint.z)) >= territorialLimits * 0.8)
+                if (Vector3.Distance(transform.position, new Vector3(startPoint.x, transform.position.y, startPoint.z)) >= currentEnemyInfo.territorialLimits * 0.8)
                 {
                     navMeshAgent.destination = startPoint;
                 }
@@ -211,11 +187,11 @@ public class EnemyAi : BaseAi
                 if (canFly && navMeshAgent.baseOffset < 10) navMeshAgent.baseOffset += .05f;
                 attackTarget = GetNearTarget(player);
                 float dis = GetDistanceWithTarget(DisUnit.M, attackTarget, true);
-                if (dis <= safeDistance)
+                if (dis <= currentEnemyInfo.safeDistance)
                 {
-                    if (enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(attackTarget.transform.position, startPoint) <= territorialLimits * 1.2)//主动攻击
+                    if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(attackTarget.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//主动攻击
                         SetEnemyState(AIState.ReadyToChase);
-                    else if (enemyAtkType == 0)//逃跑
+                    else if (currentEnemyInfo.enemyAtkType == 0)//逃跑
                         SetEnemyState(AIState.ReadyToEscape);
                 }
                 break;
@@ -229,7 +205,7 @@ public class EnemyAi : BaseAi
                 break;
             case AIState.Chase:
                 attackTarget = GetNearTarget(player);              
-                if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= atkDis && CheckTargetIsForword(attackTarget.transform.position, true))
+                if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, true))
                 {              
                    // Debug.Log("攻击开始");
                     SetEnemyState(AIState.Attack);
@@ -264,7 +240,7 @@ public class EnemyAi : BaseAi
                 }
                 break;
             case AIState.Escape:
-                if (GetDistanceWithTarget(DisUnit.M, attackTarget) >= safeDistance * 1.2 && !isHurtting)
+                if (GetDistanceWithTarget(DisUnit.M, attackTarget) >= currentEnemyInfo.safeDistance * 1.2 && !isHurtting)
                 {
                     anim.speed = 1;                   
                     SetEnemyState(AIState.EscapeOver);
@@ -275,7 +251,7 @@ public class EnemyAi : BaseAi
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
                 }
-                if (Vector3.Distance(transform.position, startPoint) >= territorialLimits * 1.2)
+                if (Vector3.Distance(transform.position, startPoint) >= currentEnemyInfo.territorialLimits * 1.2)
                 {
                     isEscapeBack = true;
                     navMeshAgent.destination = startPoint;
@@ -301,15 +277,15 @@ public class EnemyAi : BaseAi
 
     private bool IsChaseOver()
     {        
-        if (Vector3.Distance(attackTarget.transform.position, startPoint) >= territorialLimits * 1.2)
+        if (Vector3.Distance(attackTarget.transform.position, startPoint) >= currentEnemyInfo.territorialLimits * 1.2)
             return true;
         return false;
     }
 
     public void Attack()
     {
-        if (!isAttack && player.GetComponent<PlayerCtrl>().currentState != PlayerState.Die)
-        {            
+        if (!isAttack && PlayerCtrl.Instance.isDie == false)
+        {
             StartCoroutine(AttackTime());
             canShowHurt = false;
             isAttack = true;
@@ -325,18 +301,23 @@ public class EnemyAi : BaseAi
                 anim.Play(atkString);
             }
             else
-                anim.Play("Atk_1");           
+                anim.Play("Atk_1");
         }
-    }
-    public void AttackEvent()
-    {
-        if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
-        {
-           // Debug.Log("一次攻击");
-            PlayerCtrl.Instance.SetHp(-atkValue);
-        }
+        //if (PlayerCtrl.Instance.isDie)
+        //{
+        //    SetEnemyState(AIState.Patrol);
+        //    attackTarget = null;
+        //}        
     }
 
+    #region 帧事件
+    public void AttackEvent()
+    {
+        if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
+        {          
+            PlayerCtrl.Instance.UpdatePlayerHp(currentEnemyInfo.atkValue);
+        }
+    }
     public void AttackOverEvent()
     {
         canShowHurt = true;
@@ -354,10 +335,16 @@ public class EnemyAi : BaseAi
             navMeshAgent.isStopped = false;
         SetEnemyState(AIState.Chase);
     }
+    public void PlayRunSound()
+    {
+        //  Debug.Log("PlayRunSound");
+    }
+    #endregion
+
     private Vector3 GetRandomPos()//获取随机点位
     {
-        var randX = Random.Range(-territorialLimits, territorialLimits);
-        var randZ = Random.Range(-territorialLimits, territorialLimits);
+        var randX = Random.Range(-currentEnemyInfo.territorialLimits, currentEnemyInfo.territorialLimits);
+        var randZ = Random.Range(-currentEnemyInfo.territorialLimits, currentEnemyInfo.territorialLimits);
         float randY = transform.position.y;
         Vector3 v1 = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
         Ray ray = new Ray(v1, Vector3.down);
@@ -368,34 +355,35 @@ public class EnemyAi : BaseAi
         }
         Vector3 point = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
         return point;
-    }   
+    }
 
-    public virtual void SetHp(int value)
+    public void UpdateEnemyHp(float damage)
     {
-        hp -= value;      
+        currentEnemyInfo.hp -= damage;
+       
+       headHPPanel.ShowEnemyInfo((float)(currentEnemyInfo.hp/ currentEnemyInfo.maxHp));
+       Messenger.Broadcast("UpdateEnemyInfo", (float)currentEnemyInfo.hp, (float)currentEnemyInfo.maxHp);
+
         if (isDying)
-        {           
+        {
             isDying = false;
             if (AICollider) AICollider.enabled = false;
-            anim.SetBool("isDying", false);                 
+            anim.SetBool("isDying", false);
             return;
-        }
-        hpPanel.GetComponent<HeadHPPanel>().UpdateHeadPanel(this);
-        
-        Messenger.Broadcast("UpdateEnemyInfo", (float)hp, (float)maxHp);
-        if (hp <= 0 && !isDying)
+        }       
+        if (currentEnemyInfo.hp <= 0 && !isDying)
         {
             anim.SetBool("isDying", true);
             isDying = true;
             SetEnemyState(AIState.Die);
             return;
         }
-        if (value < 0)
+        if (damage > 0)
         {
             dissolve.HurtFade();
-            waitAnim = true;            
+            waitAnim = true;
         }
-    }
+    }   
 
     private void PlayHurtAnim()
     {
@@ -412,7 +400,7 @@ public class EnemyAi : BaseAi
         }
         else
         {
-            if (enemyAtkType == 0)
+            if (currentEnemyInfo.enemyAtkType == 0)
                 SetEnemyState(AIState.Escape);
             else
             {
@@ -460,7 +448,6 @@ public class EnemyAi : BaseAi
         isCanTrun = true;
         yield return new WaitForSeconds(0.5f);
         SetEnemyState(AIState.Chase);
-
     }
     IEnumerator ReadyToEscape()
     {
@@ -472,10 +459,6 @@ public class EnemyAi : BaseAi
     {
         yield return new WaitForSeconds(0.5f);
         SetEnemyState(AIState.Patrol);
-    }
-    public void PlayRunSound()
-    {
-      //  Debug.Log("PlayRunSound");
-    }
+    }    
 }
 

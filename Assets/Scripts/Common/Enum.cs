@@ -7,10 +7,11 @@ public enum EnemyAtkType
 }
 public enum EnemyType
 {
-    ัธรอม๚ = 0,//ัธรอม๚
+    ัธรอม๚ = 0,
 }
 
 public enum PlayerType
 {
-    ะกบ์ = 0,//ะกบ์
+    ัธรอม๚ = 0,
+    ะกบ์ = 1,
 }

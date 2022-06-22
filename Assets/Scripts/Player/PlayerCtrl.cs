@@ -3,19 +3,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public enum PlayerState
-{
-    Idle,
-    Walk,
-    Run,
-    Atk,     
-    Hit,
-    Die,
-}
 public class PlayerCtrl : MonoBehaviour
 {
-    public static PlayerCtrl Instance;   
-    public PlayerState currentState = PlayerState.Idle; // 玩家当前状态
+    public static PlayerCtrl Instance;  
+
     public PlayerInfo currentPlayerData;
 
     [Header("Player")]
@@ -30,6 +21,7 @@ public class PlayerCtrl : MonoBehaviour
     public float SpeedChangeRate = 10.0f;
     [Header("模型挂点")]
     public Transform ModelNode;
+    public SkinnedMeshRenderer meshRenderer;
 
     // player
     public float _speed;
@@ -45,6 +37,7 @@ public class PlayerCtrl : MonoBehaviour
     private GameObject _mainCamera;
    
     public bool canMove = true;
+    public bool isDie = false;
 
     void Awake()
     {
@@ -54,21 +47,27 @@ public class PlayerCtrl : MonoBehaviour
     {
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");     
         TryGetComponent(out _controller);
-        TryGetComponent(out _input);
-        TryGetComponent(out _animator);
-        InitInfo(PlayerType.小红);
+        TryGetComponent(out _input);      
+        InitInfo(PlayerType.迅猛龙);
     }
     void InitInfo(PlayerType playerType)
-    {        
-        currentPlayerData = PlayerData.Instance.GetPlayerInfo(playerType);
-        MoveSpeed = PlayerData.Instance.GetPlayerInfo(playerType).walkSpeed;
-        RunSpeed = PlayerData.Instance.GetPlayerInfo(playerType).runSpeed;
-        var go = Instantiate(PlayerData.Instance.GetPlayerPrefab(playerType), ModelNode);
-        _animator.runtimeAnimatorController = go.GetComponent<Animator>().runtimeAnimatorController;
-        _animator.avatar = go.GetComponent<Animator>().avatar;
-        Destroy(go.GetComponent<Animator>());
-       meshRenderer = go.GetComponentInChildren<SkinnedMeshRenderer>();
-    }   
+    {       
+        currentPlayerData = PlayerTable.Instance.GetPlayerInfo(playerType);
+        MoveSpeed = currentPlayerData.walkSpeed;
+        RunSpeed = currentPlayerData.runSpeed;
+        var go = Instantiate(currentPlayerData.prefab, ModelNode);       
+        _animator = go.GetComponent<Animator>();        
+        meshRenderer = go.GetComponentInChildren<SkinnedMeshRenderer>();
+    }
+
+    public void SaveData(PlayerType playerType)
+    {
+        PlayerTable.Instance.GetPlayerInfo(playerType).lv = currentPlayerData.lv;
+        PlayerTable.Instance.GetPlayerInfo(playerType).hp = currentPlayerData.hp;
+        PlayerTable.Instance.GetPlayerInfo(playerType).maxHp = currentPlayerData.maxHp;
+        PlayerTable.Instance.GetPlayerInfo(playerType).atkValue = currentPlayerData.atkValue;
+        PlayerTable.Instance.GetPlayerInfo(playerType).def = currentPlayerData.def;
+    }
 
     private void Update()
     {      
@@ -113,130 +112,51 @@ public class PlayerCtrl : MonoBehaviour
 
         _animator.SetFloat("Speed", _animationBlend);
         _animator.SetFloat("MotionSpeed", inputMagnitude);
-    }    
-
-    public void PlayRunSound()
-    {
-        //SoundManager.instance.PlaySound(SoundName.run, 0.3f);
     }
-
-    public SkinnedMeshRenderer meshRenderer;
-
+    //攻击
+    bool isAtkCD = true;
     public void Attack()
     {
-        _animator.Play("Attack");
-       // AddAnimationEvent("0", 1f, "Attack");
-    }
-
-    #region 帧事件
-    private void AddAnimationEvent(string index, float time, string name)
-    {
-        //获取动画组件中所有动画
-        AnimationClip[] clips = _animator.runtimeAnimatorController.animationClips;
-        for (int i = 0; i < clips.Length; i++)
+        if (isAtkCD)
         {
-            Debug.Log(1111111);
-            //根据动画名字  找到你要添加的动画
-            if (string.Equals(clips[i].name, name))
-            {
-                //添加动画事件
-                AnimationEvent events = new AnimationEvent();
-                Debug.Log(222222);
-                //添加第二个事件  不带参数
-                events.functionName = "AtkTakeEvent";
-                events.time = time;
-              //  events.stringParameter = index;
-                clips[i].AddEvent(events);
-                break;
-            }
+            isAtkCD = false;
+            var atkString = "Atk_" + Random.Range(1, 3);
+            _animator.Play(atkString);
+            Invoke("Delay_ResetAtkCD", 1.5f);
         }
-       // _animator.Rebind();
+       
     }
-   
-    #endregion
-    private void AtkTakeEvent()
-    {
-        Debug.Log("玩家攻击");
-        //  SoundManager.instance.PlaySound(SoundName.atk_fist, 1);
-        Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 1.5f, transform.position.z), 2, 1 << LayerMask.NameToLayer("Enemy"));
-        if (colliders.Length > 0)
-        {
-            if (!colliders[0].gameObject.activeInHierarchy)
-                return;           
-            var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-            var damage = (int)((PlayerData.Instance.GetPlayerInfo(PlayerType.小红).atkValue - CurrentEnemy.def) * 1 * Random.Range(0.85f, 1.15f));
-            CurrentEnemy.SetHp(damage);
-        }
-    }
-
-    public void SetHp(int value, bool hitAnim = true)
-    {
-        if (currentState == PlayerState.Die && value < 0) return;
-        if (value < 0)
-            Messenger.Broadcast("ShowHitImgAni");//展示受击动画
-
-        PlayerData.Instance.GetPlayerInfo(PlayerType.小红).hp += value;
-        if (PlayerData.Instance.GetPlayerInfo(PlayerType.小红).hp<= 0 && currentState != PlayerState.Die)
-        {
-            PlayerData.Instance.GetPlayerInfo(PlayerType.小红).hp = 0;
-            Die();
-        }
-        else if (value < 0)
-        {
-            //SoundManager.instance.PlaySound(SoundName.playerHit_1);
-            if (hitAnim)
-                SwitchState(PlayerState.Hit);
-        }
-        Messenger.Broadcast("UpdatePlayerInfo", PlayerType.小红); //更新玩家信息
-    }
-
-    
-
+    //死亡
     public void Die()
     {
-        SwitchState(PlayerState.Die);
         //SoundManager.instance.PlaySound(SoundName.playerDie);
-        Invoke("DelayShowResurgencePanel", 5f);
-      //  canMove = false;
-        ShowMissonTips("我还不想倒下...");
+        _animator.Play("Die");      
+        canMove = false;
+        isDie = true;
     }
 
-    public void DelayShowResurgencePanel()
-    {
-        CancelInvoke("DelayShowResurgencePanel");
-        // UIManager.instance.ShowUIPanel("ResurgencePanel");
+    private void Delay_ResetAtkCD()
+    {        
+        isAtkCD = true;
     }
 
-    public bool isWaitAnimFinish = false;//是否等待动画播放结束
-    private bool isAtkCD = false; // 是否在攻击冷却中
-    public void SwitchState(PlayerState playerState)
+    public void UpdatePlayerHp(float damage)
     {
-        if ((!isWaitAnimFinish || playerState == PlayerState.Die) && currentState != PlayerState.Die)
+        Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
+        currentPlayerData.hp -= damage;
+        if (currentPlayerData.hp <= 0)
         {
-           
-            currentState = playerState;
-          
-            SwitchAnim();
+            currentPlayerData.hp = 0;
+            Die();
         }
-        else
-        {
-            //Debug.Log("动画过渡冷却中~~~");
-        }
+        Messenger.Broadcast("UpdatePlayerInfo"); //更新玩家信息
     }
-    
+
    
-    private PlayerState[] waitAnimFinishArr = { PlayerState.Atk, PlayerState.Hit };
-    public void SwitchAnim()
-    {
-        // Debug.Log("进入动画转换");
-        for (int i = 0; i < waitAnimFinishArr.Length; i++)
-        {
-            if (currentState == waitAnimFinishArr[i])
-            {
-                isWaitAnimFinish = true;
-            }
-        }       
-    }
+
+  
+
+   
 
    
 

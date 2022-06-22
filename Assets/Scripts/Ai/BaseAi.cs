@@ -30,20 +30,10 @@ public enum DisUnit
 }
 
 public class BaseAi : MonoBehaviour
-{
-    public string aiName;
-    public int def;
-    public int hp;
-    public int maxHp;
-    public int atkValue;
-    public float atkDis;//攻击距离
-    public float walkSpeed;//巡逻速度
-    public int runSpeed;//追击速度
+{ 
     public float atkTime = 1f;
     public bool canFly = false;//飞行生物
-    public bool isAttack = false;
-    public int lv;
-       
+    public bool isAttack = false;      
    
     [HideInInspector]
     public NavMeshAgent navMeshAgent;

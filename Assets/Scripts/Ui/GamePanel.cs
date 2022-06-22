@@ -24,52 +24,33 @@ public class GamePanel : MonoBehaviour
 
     public void Awake()
     {
-        MonsterInfoObj.SetActive(false);
-
-        InitView();
+        MonsterInfoObj.SetActive(false);        
     }
 
     private void Start()
-    {       
-        Messenger.AddListener("ShowHitImgAni", delegate { ShowHintImageAnim(); });
-        Messenger.AddListener("UpdatePlayerInfo", (PlayerType playerType) => { UpdatePlayerInfo(playerType); });
-        Messenger.AddListener("ShowEnemyInfo", (string name,int hp,Sprite headIcon)=> 
-        {
-            MonsterInfoObj.SetActive(true);
-            MonsterName.text = name;
-            MonsterHPProgress.fillAmount = hp;
-            MonsterHeadIcon.sprite = headIcon;
-        });
-        Messenger.AddListener("HideEnemyInfo", (bool isShow)=> { MonsterInfoObj.SetActive(isShow); });
-
-        Messenger.AddListener("UpdateEnemyInfo", (float hp,float maxHp) =>
-        {           
-            MonsterHPProgress.fillAmount = hp/ maxHp;            
-        });
-    }
-
-    public void InitView()
     {
-        UpdatePlayerInfo(PlayerType.Ð¡ºì);   
-        
+        InitData();
+        Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});
+        Messenger.AddListener("UpdatePlayerInfo", () => { UpdatePlayerInfo(); });
+        Messenger.AddListener("UpdateEnemyInfo", () => { UpdatePlayerInfo(); });
     }
-    private void UpdatePlayerInfo(PlayerType playerType)
+
+    void InitData()
     {
-        nameText.text = PlayerData.Instance.GetPlayerInfo(playerType).name;
-        lvText.text = PlayerData.Instance.GetPlayerInfo(playerType).lv.ToString();
-        float hp = (float)PlayerData.Instance.GetPlayerInfo(playerType).hp / PlayerData.Instance.GetPlayerInfo(playerType).maxHp;
-        float exp = (float)PlayerData.Instance.GetPlayerInfo(playerType).exp / 100;
-        hpProgress.fillAmount = hp;
-        expProgress.fillAmount = exp;
-        hpText.text = PlayerData.Instance.GetPlayerInfo(playerType).hp + "/" + PlayerData.Instance.GetPlayerInfo(playerType).maxHp;
-        expText.text = PlayerData.Instance.GetPlayerInfo(playerType).exp + "/" + 100;        
-
+        nameText.text = PlayerCtrl.Instance.currentPlayerData.name;
+        lvText.text = PlayerCtrl.Instance.currentPlayerData.lv.ToString();
+        hpProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.hp / PlayerCtrl.Instance.currentPlayerData.maxHp;
+        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / 1000;
+        hpText.text = PlayerCtrl.Instance.currentPlayerData.hp + "/" + PlayerCtrl.Instance.currentPlayerData.maxHp;
+        expText.text = PlayerCtrl.Instance.currentPlayerData.exp + "/" + 1000;
     }
-
-    private void ShowHintImageAnim()
-    {
-        hitAnim.Play("hit_img_anim");
+   
+    private void UpdatePlayerInfo()
+    {        
+        hpProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.hp / PlayerCtrl.Instance.currentPlayerData.maxHp;
+        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / 1000;
+        hpText.text = PlayerCtrl.Instance.currentPlayerData.hp + "/" + PlayerCtrl.Instance.currentPlayerData.maxHp;
+        expText.text = PlayerCtrl.Instance.currentPlayerData.exp + "/" + 1000;
     }
-
-  
+    
 }

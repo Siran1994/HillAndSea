@@ -6,29 +6,20 @@ using UnityEngine.UI;
 public class HeadHPPanel : MonoBehaviour
 {    
     public Text LvAndName;
-    public Image HPProgress;  
-    EnemyAi currentEnemyAI;   
-    
-    public void UpdateHeadPanel(EnemyAi enemyAI,bool isDeley=true)
+    public Image HPProgress;
+
+    public void InitData(int lv, string name)
     {
-        CancelInvoke("HideHeadPanel");
-        if (isDeley)
-        {
-            Invoke("HideHeadPanel", 3f);
-        }
-        gameObject.SetActive(true);
-        LvAndName.text = string.Format("LV{0} {1}", enemyAI.lv, enemyAI.aiName);
-        float hp = ((float)enemyAI.hp / (float)enemyAI.maxHp);
-        HPProgress.fillAmount = hp;
-        currentEnemyAI = enemyAI;
+        LvAndName.text = string.Format("LV{0} {1}", lv, name);        
     }
    
-    public void DeleyHide()
+    public void ShowEnemyInfo(float hp)
     {
-        if (currentEnemyAI.AIState == AIState.Die) return;        
-        CancelInvoke("HideHeadPanel");
-        Invoke("HideHeadPanel", 3f);
-    }
+        if (!gameObject.activeInHierarchy)
+            gameObject.SetActive(true);
+        HPProgress.fillAmount = hp;
+    }   
+    
     private void HideHeadPanel()
     {
         gameObject.SetActive(false);
