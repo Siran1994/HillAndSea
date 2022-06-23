@@ -22,6 +22,7 @@ public class PlayerCtrl : MonoBehaviour
     [Header("模型挂点")]
     public Transform ModelNode;
     public SkinnedMeshRenderer meshRenderer;
+    public bl_HUDText HUDRoot;
 
     // player
     public float _speed;
@@ -126,6 +127,17 @@ public class PlayerCtrl : MonoBehaviour
         }
        
     }
+    //吞噬
+    public void Eat()
+    {
+        if (isAtkCD)
+        {
+            isAtkCD = false;           
+            _animator.Play("Atk_2");
+            Invoke("Delay_ResetAtkCD", 1.5f);
+        }
+    }
+
     //死亡
     public void Die()
     {
@@ -134,6 +146,7 @@ public class PlayerCtrl : MonoBehaviour
         canMove = false;
         isDie = true;
     }
+
 
     private void Delay_ResetAtkCD()
     {        
@@ -152,13 +165,33 @@ public class PlayerCtrl : MonoBehaviour
         Messenger.Broadcast("UpdatePlayerInfo"); //更新玩家信息
     }
 
-   
+    private void OnTriggerEnter(Collider other)
+    {
+        //if (other.CompareTag("Enemy"))
+        //{
+        //    var CurrentEnemy = other.GetComponent<EnemyAi>();
+        //    if (CurrentEnemy.currentEnemyInfo.hp <=0)
+        //    {
+        //        Debug.Log("敌人死亡");
+        //    }
+        //}
+    }
 
-  
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
 
-   
+        }
 
-   
+    }
+
+
+
+
+
+
+
 
 
 

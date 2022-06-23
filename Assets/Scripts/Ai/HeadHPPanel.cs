@@ -7,10 +7,12 @@ public class HeadHPPanel : MonoBehaviour
 {    
     public Text LvAndName;
     public Image HPProgress;
+    public Image HeadPortrait;
 
-    public void InitData(int lv, string name)
+    public void InitData(int lv, string name,Sprite sprite)
     {
-        LvAndName.text = string.Format("LV{0} {1}", lv, name);        
+        LvAndName.text = string.Format("{0} {1}", lv, name);
+        HeadPortrait.sprite = sprite;
     }
    
     public void ShowEnemyInfo(float hp)

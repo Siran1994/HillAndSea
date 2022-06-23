@@ -14,8 +14,15 @@ public class XunMengLong : MonoBehaviour
             if (!colliders[0].gameObject.activeInHierarchy)
                 return;
             var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-            var damage = (PlayerTable.Instance.GetPlayerInfo(PlayerType.—∏√Õ¡˙).atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * Random.Range(0.85f, 1.15f);
+            var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * Random.Range(0.85f, 1.15f);
             CurrentEnemy.UpdateEnemyHp(damage);
+            PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 8, 20f, -1f, 2.2f, bl_Guidance.RightDown);
+            Messenger.Broadcast("ShowEnemyInfo",CurrentEnemy.currentEnemyInfo);
+            if (CurrentEnemy.currentEnemyInfo.hp<=0)
+            {
+                Debug.Log("µ–»ÀÀ¿Õˆ");
+                Messenger.Broadcast("CanEat");
+            }
         }
     }
     public void AttackOverEvent()

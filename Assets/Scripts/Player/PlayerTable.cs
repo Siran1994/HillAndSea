@@ -53,6 +53,8 @@ public class PlayerInfo
 {
     public PlayerType playerType;
     public string name;
+    public string classInfo;
+    public string describe;
     public int lv;
     public int exp;
     public float maxHp;

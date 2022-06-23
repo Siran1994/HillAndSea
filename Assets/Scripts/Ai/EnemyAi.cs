@@ -59,7 +59,7 @@ public class EnemyAi : BaseAi
     public void InitData(Vector3 pos)
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
-        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
+        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName,currentEnemyInfo.headPortrait);
         isDying = false;
         scale = 1.5f;
         transform.localScale = new Vector3(scale, scale, scale);

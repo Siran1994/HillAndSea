@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace StarterAssets
 {
@@ -9,6 +10,48 @@ namespace StarterAssets
 
         [Header("Output")]
         public StarterAssetsInputs starterAssetsInputs;
+
+        public Button RunBtn;
+        public Button SetBtn;
+        public Button BookBtn;
+        public Button EvolveBtn;
+        public Button EatBtn;
+
+        private void Start()
+        {
+            EvolveBtn.gameObject.SetActive(false);
+            EatBtn.gameObject.SetActive(false);
+            RunBtn.onClick.AddListener(delegate
+            {
+                Debug.Log("点击奔跑");
+            });
+
+            SetBtn.onClick.AddListener(delegate 
+            {
+                Debug.Log("点击设置");
+            });
+
+            BookBtn.onClick.AddListener(delegate
+            {
+                Debug.Log("点击图鉴");
+            });
+            EvolveBtn.onClick.AddListener(delegate
+            {
+                Debug.Log("点击进化");
+            });
+            EatBtn.onClick.AddListener(delegate
+            {
+                Debug.Log("点击吞噬");
+                PlayerCtrl.Instance.Eat();
+                EatBtn.gameObject.SetActive(false);
+            });
+
+            Messenger.AddListener("CanEat", delegate
+             {
+                 EatBtn.gameObject.SetActive(true);
+             });
+
+        }
 
         public void VirtualMoveInput(Vector2 virtualMoveDirection)
         {           
@@ -34,17 +77,6 @@ namespace StarterAssets
         {
             starterAssetsInputs.InteractInput(virtualInteractState);
         }
-
-        public void onSetBtn()
-        {
-            Debug.Log("点击设置");
-        }
-
-        public void onBookBtn()
-        {
-            Debug.Log("点击图鉴");
-        }
-
     }
 
 }
