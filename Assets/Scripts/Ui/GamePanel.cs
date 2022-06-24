@@ -45,8 +45,8 @@ public class GamePanel : MonoBehaviour
     {
         InitData();
         Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});
-        Messenger.AddListener("UpdatePlayerInfo", () => { UpdatePlayerInfo(); });
-        Messenger.AddListener("UpdateEnemyInfo", () => { UpdatePlayerInfo(); });
+        Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });
+        Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo) => { ShowEnemyInfo(enemyInfo); });
     }
 
@@ -57,13 +57,19 @@ public class GamePanel : MonoBehaviour
         nameText.text = PlayerCtrl.Instance.currentPlayerData.name;
         lvText.text = "等级 " + PlayerCtrl.Instance.currentPlayerData.lv;
         hpProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.hp / PlayerCtrl.Instance.currentPlayerData.maxHp;
-        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / 1000;       
+        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / PlayerCtrl.Instance.currentPlayerData.maxExp;       
     }
    
-    private void UpdatePlayerInfo()//更新玩家信息
+    private void UpdatePlayerHp()//更新玩家信息
     {        
         hpProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.hp / PlayerCtrl.Instance.currentPlayerData.maxHp;
-        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / 1000;       
+        
+    }
+    private void UpdatePlayerExp(float exp)//更新玩家信息
+    {
+        PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + exp + "</color>点经验");
+        PlayerCtrl.Instance.currentPlayerData.exp += exp;        
+        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / PlayerCtrl.Instance.currentPlayerData.maxExp;
     }
 
     void ShowEnemyInfo(EnemyInfo enemyInfo)

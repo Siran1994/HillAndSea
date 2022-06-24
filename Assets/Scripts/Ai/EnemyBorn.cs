@@ -70,7 +70,7 @@ public class EnemyBorn : MonoBehaviour
         {            
             if(inits!=null)
                 StopCoroutine(inits);
-           // RecycleOrSetFreeEnemy(false);
+          //  RecycleOrSetFreeEnemy(false);
         }
     }
 

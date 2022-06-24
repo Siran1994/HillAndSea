@@ -19,6 +19,11 @@ public class HeadHPPanel : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy)
             gameObject.SetActive(true);
+        if (hp<=0)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
         HPProgress.fillAmount = hp;
     }   
     

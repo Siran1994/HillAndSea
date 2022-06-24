@@ -1,3 +1,4 @@
+using cakeslice;
 using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -40,6 +41,8 @@ public class PlayerCtrl : MonoBehaviour
     public bool canMove = true;
     public bool isDie = false;
 
+    public OutlineEffect outlineEffect;
+
     void Awake()
     {
         Instance = this;       
@@ -79,7 +82,9 @@ public class PlayerCtrl : MonoBehaviour
     private void Move()
     {
         float targetSpeed;
+        targetSpeed = UICanvasControllerInput.isRun ? RunSpeed : MoveSpeed;
         targetSpeed = _input.sprint ? RunSpeed : MoveSpeed;
+        
 
         if (_input.move == Vector2.zero) targetSpeed = 0.0f;
         
@@ -157,63 +162,14 @@ public class PlayerCtrl : MonoBehaviour
     {
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
         currentPlayerData.hp -= damage;
+        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 2.2f, bl_Guidance.LeftDown);
         if (currentPlayerData.hp <= 0)
         {
             currentPlayerData.hp = 0;
             Die();
         }
-        Messenger.Broadcast("UpdatePlayerInfo"); //更新玩家信息
+        Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
     }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        //if (other.CompareTag("Enemy"))
-        //{
-        //    var CurrentEnemy = other.GetComponent<EnemyAi>();
-        //    if (CurrentEnemy.currentEnemyInfo.hp <=0)
-        //    {
-        //        Debug.Log("敌人死亡");
-        //    }
-        //}
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Enemy"))
-        {
-
-        }
-
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     #region 提示模块
     [Header("[吐司提示]")]

@@ -1,6 +1,5 @@
 using NaughtyAttributes;
 using System;
-using UnityEditor.Animations;
 using UnityEngine;
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
@@ -56,9 +55,10 @@ public class PlayerInfo
     public string classInfo;
     public string describe;
     public int lv;
-    public int exp;
-    public float maxHp;
     public float hp;
+    public float maxHp;
+    public float exp;
+    public float maxExp;  
     public float def;
     public float atkValue;
     public float walkSpeed;

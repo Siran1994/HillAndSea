@@ -1,5 +1,6 @@
 using NaughtyAttributes;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create EnemyTable", fileName = "EnemyTable")]
@@ -45,6 +46,13 @@ public class EnemyTable : ScriptableObject
         }
         return tmpInfo;
     }
+
+    public Dictionary<string, List<GameObject>> enemyDic = new Dictionary<string, List<GameObject>>();
+
+    public void RecycleEnemy(string path, GameObject obj)
+    {
+        if (enemyDic.ContainsKey(path)) enemyDic[path].Add(obj);
+    }
 }
 
 [Serializable]
@@ -62,7 +70,7 @@ public struct EnemyInfo
     public float def;
     public float walkSpeed;
     public float runSpeed;
-    public int exp;
+    public float exp;
     public int resetTime;
     public int territorialLimits;
     public int safeDistance;

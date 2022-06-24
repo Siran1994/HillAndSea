@@ -32,12 +32,12 @@ public class CameraCtrl : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
+        Instance = this;       
     }
 
     private void LateUpdate()
     {
-        CameraRotation();
+        CameraRotation();        
     }
 
     private void CameraRotation()
@@ -66,9 +66,9 @@ public class CameraCtrl : MonoBehaviour
 
     #region Ïà»úÕð¶¯
 
-    void CallBack()
+     public void PlayCameraShake()
     {
-        Camera.main.DOShakePosition(0.5f, 0.3f).SetEase(Ease.OutBack);
+        CinemachineCameraTarget.transform.DOShakePosition(0.5f, 0.3f).SetEase(Ease.OutBack);
         CameraShake();
     }
 
@@ -97,7 +97,7 @@ public class CameraCtrl : MonoBehaviour
     IEnumerator Shake(float duration = 0.3f, float strength = 0.1f)
     {
         isShake = true;
-        Transform camera = Camera.main.transform;
+        Transform camera = CinemachineCameraTarget.transform;
         Vector3 startPos = camera.position;
         while (duration > 0)
         {

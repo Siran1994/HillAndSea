@@ -44,6 +44,7 @@ public class EnemyAi : BaseAi
     public Dissolve dissolve;
 
     public GameObject player;
+    public Transform OutLineNode;
   
     private void Awake()
     {       
@@ -359,10 +360,8 @@ public class EnemyAi : BaseAi
 
     public void UpdateEnemyHp(float damage)
     {
-        currentEnemyInfo.hp -= damage;
-       
-       headHPPanel.ShowEnemyInfo((float)(currentEnemyInfo.hp/ currentEnemyInfo.maxHp));
-       Messenger.Broadcast("UpdateEnemyInfo", (float)currentEnemyInfo.hp, (float)currentEnemyInfo.maxHp);
+        currentEnemyInfo.hp -= damage;        
+        headHPPanel.ShowEnemyInfo((float)(currentEnemyInfo.hp / currentEnemyInfo.maxHp));      
 
         if (isDying)
         {
