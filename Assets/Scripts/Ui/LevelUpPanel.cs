@@ -9,7 +9,7 @@ public class LevelUpPanel : MonoBehaviour
     public Text CurrentMaxHp, NextMaxHp;
     public Text CurrentLifeBack, NextLifeBack;
     public Text CurrentAtk, NextAtk;
-    public Text CurrentDef, NextDef;
+    public Text CurrentDef, NextDef;  
 
     private void Awake()
     {
@@ -41,11 +41,9 @@ public class LevelUpPanel : MonoBehaviour
 
             if (PlayerCtrl.Instance.currentPlayerData.lv>=10)
             {
+                PlayerCtrl.Instance.currentPlayerData.lv = 10;
                 Messenger.Broadcast("CanBigUp"); 
             }
-
         });
-    }
-
-    
+    }   
 }

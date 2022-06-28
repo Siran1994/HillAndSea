@@ -19,7 +19,8 @@ public class PlayerModelCtrl : MonoBehaviour
     {
         if (PlayerCtrl.Instance.currentPlayerData.playerType== playerType)
         {
-            //Debug.Log("Íæ¼Ò¹¥»÷");
+            PlayerCtrl.Instance.canMove = false;
+            Debug.Log("Íæ¼Ò¿ªÊ¼¹¥»÷");
             //  SoundManager.instance.PlaySound(SoundName.atk_fist, 1);
             if (isCanEat)
                 return;
@@ -39,7 +40,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     return;
                 CurrentEnemy.UpdateEnemyHp(damage);
                 CameraCtrl.Instance.PlayCameraShake();
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 4, 20f, -1f, 2.2f, bl_Guidance.RightDown);
+                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.RightDown);
                 Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                 {
@@ -57,10 +58,11 @@ public class PlayerModelCtrl : MonoBehaviour
     {
         if (PlayerCtrl.Instance.currentPlayerData.playerType == playerType)
         {
-            //Debug.Log("¹¥»÷½áÊø");
-            if(isCanEat&& isStartToEat)
+            PlayerCtrl.Instance.canMove = true;
+            Debug.Log("¹¥»÷½áÊø");
+            if (isCanEat&& isStartToEat)
             {
-                Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 1.5f, transform.position.z), 2, 1 << LayerMask.NameToLayer("EnemyDie"));
+                Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 1.5f, transform.position.z), 3, 1 << LayerMask.NameToLayer("EnemyDie"));
                 if (colliders.Length > 0)
                 {
                     if (!colliders[0].gameObject.activeInHierarchy)
@@ -74,15 +76,23 @@ public class PlayerModelCtrl : MonoBehaviour
                     isStartToEat = false;
                 }
             }
-        }
-            
+        }            
     }
 
+
+
+    public void HurtAnimEvent()
+    {
+    }
+
+    public void HurtAnimOverEvent()
+    {
+    }
     public void PlayRunSound()
     {
         //Debug.Log("²¥·ÅÅÜ²½ÉùÒô");
         //SoundManager.instance.PlaySound(SoundName.run, 0.3f);
-    }
+    }   
 
     public bool isCanEat = false;
     EnemyAi tmpEnemyAi = null;

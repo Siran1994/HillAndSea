@@ -1,3 +1,5 @@
+using System;
+using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,6 +30,10 @@ namespace StarterAssets
             {
                 Debug.Log("点击奔跑");
                 isRun = !isRun;
+                if (isRun)
+                    PlayerCtrl.Instance.ShowMissonTips("切换为奔跑模式");
+                else
+                    PlayerCtrl.Instance.ShowMissonTips("切换为行走模式");
             });
 
             SetBtn.onClick.AddListener(delegate 
@@ -39,27 +45,26 @@ namespace StarterAssets
             {
                 Debug.Log("点击图鉴");
             });
-            EvolveBtn.OnDoubleClick.AddListener(delegate
-            {
-                Debug.Log("双击开始进化");
-                progress += 0.05f;
-                Messenger.Broadcast("StartToBigUp", progress);
-            });
-            EvolveBtn.OnLongPress.AddListener(delegate
-            {
-                Debug.Log("长按开始进化");
-                if (EvolveBtn.IsDown)
-                {
-                    InvokeRepeating("LongPress", 0.6f, 0.6f);
-                }
-                else
-                {
-                    CancelInvoke("LongPress");
-                }
-               
-            });
-
-
+            //EvolveBtn.OnDoubleClick.AddListener(delegate
+            //{
+            //    Debug.Log("双击开始进化");
+            //    progress += 0.12f;
+            //    Messenger.Broadcast("StartToBigUp", progress);
+            //    PlayerCtrl.Instance.canMove = false;
+            //});
+            //EvolveBtn.OnLongPress.AddListener(delegate
+            //{
+            //    Debug.Log("长按开始进化");
+            //    PlayerCtrl.Instance.canMove = false;
+            //    if (EvolveBtn.IsDown)
+            //    {
+            //        InvokeRepeating("LongPress", 0f, 0f);
+            //    }
+            //    else
+            //    {
+            //        CancelInvoke("LongPress");
+            //    }               
+            //});
 
             EatBtn.onClick.AddListener(delegate
             {
@@ -79,20 +84,39 @@ namespace StarterAssets
                 EvolveBtn.gameObject.SetActive(true);
             });
 
+
+            Observable.Timer(TimeSpan.FromSeconds(0.1f))
+               .Subscribe(delegate
+               {
+                   if (PlayerCtrl.Instance.currentPlayerData.lv >= 10)
+                   {
+                       EvolveBtn.gameObject.SetActive(true);
+                   }
+               });
         }
 
-
-        void LongPress()
+        private void Update()
         {
-            progress += 0.05f;
-            if (progress>=1)
+            if (EvolveBtn.gameObject.activeInHierarchy)
             {
-                //progress = 0;
-                CancelInvoke("LongPress");
-                EvolveBtn.gameObject.SetActive(false);
+                if (EvolveBtn.IsDown)
+                {
+                    Debug.Log("按下");
+                    progress += Time.deltaTime * 0.25f;
+                    if (progress >= 1)
+                    {
+                        EvolveBtn.gameObject.SetActive(false);
+                        progress = 1;
+                        Observable.Timer(TimeSpan.FromSeconds(1f))
+                       .Subscribe(delegate
+                       {
+                           progress = 0;
+                       });
+                    }
+                    Messenger.Broadcast("StartToBigUp", progress);
+                }               
             }
-            Messenger.Broadcast("StartToBigUp", progress);
-        }
+        }        
 
         public void VirtualMoveInput(Vector2 virtualMoveDirection)
         {           
@@ -119,5 +143,4 @@ namespace StarterAssets
             starterAssetsInputs.InteractInput(virtualInteractState);
         }
     }
-
 }

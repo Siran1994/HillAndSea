@@ -131,15 +131,14 @@ public class PlayerCtrl : MonoBehaviour
 
 
     void AutoRecive()//自动恢复
-    {
-        Debug.Log("1111111");
+    {        
         if (currentPlayerData.hp <= currentPlayerData.maxHp)
             InvokeRepeating("PlayerAutoReceive", 6, 3);
     }
     void PlayerAutoReceive()
     {
-        currentPlayerData.hp += currentPlayerData.hpReceiveRate;       
-        HUDRoot.NewText("+ " + (int)currentPlayerData.hpReceiveRate, this.transform, Color.green, 4, 20f, -1f, 2.2f, bl_Guidance.Up);
+        currentPlayerData.hp += currentPlayerData.hpReceiveRate;
+        HUDRoot.NewText("+ " + (int)currentPlayerData.hpReceiveRate, this.transform, Color.green, 4, 20f, 0.5f, 0f, bl_Guidance.Up);
         if (currentPlayerData.hp >= currentPlayerData.maxHp)
         {
             CancelInvoke("PlayerAutoReceive");
@@ -209,10 +208,11 @@ public class PlayerCtrl : MonoBehaviour
 
     public void UpdatePlayerHp(float damage)
     {
+        _animator.Play("Hurt");
         CancelInvoke("PlayerAutoReceive");
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
         currentPlayerData.hp -= damage;
-        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 2.2f, bl_Guidance.LeftDown);
+        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 4f, bl_Guidance.LeftDown);
         if (currentPlayerData.hp <= 0)
         {
             currentPlayerData.hp = 0;

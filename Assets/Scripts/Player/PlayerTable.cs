@@ -1,6 +1,5 @@
 using NaughtyAttributes;
 using System;
-using UniRx;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]

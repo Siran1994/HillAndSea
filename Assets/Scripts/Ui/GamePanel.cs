@@ -42,7 +42,7 @@ public class GamePanel : MonoBehaviour
     public void Awake()
     {
         MonsterInfoObj.SetActive(false);
-        ClassInfoObj.SetActive(false);
+      //  ClassInfoObj.SetActive(false);
         ClassProgressObj.SetActive(false);
     }
 
@@ -128,15 +128,45 @@ public class GamePanel : MonoBehaviour
             effct.SetActive(false);
            var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver),
                PlayerCtrl.Instance.ModelNode);
-            Destroy(PlayerCtrl.Instance.PlayerModel);
+            
             PlayerCtrl.Instance.currentPlayerData.lv = 1;
-            PlayerPrefs.SetInt("MonsterID", (PlayerPrefs.GetInt("MonsterID") + 1));            
-            var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-            PlayerCtrl.Instance.InitInfo((PlayerType)MonsterID);
+            Observable.Timer(TimeSpan.FromSeconds(0.8f))
+             .Subscribe(delegate
+             {
+                 Destroy(PlayerCtrl.Instance.PlayerModel);
+                 PlayerPrefs.SetInt("MonsterID", (PlayerPrefs.GetInt("MonsterID") + 1));
+                 var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
+                 PlayerCtrl.Instance.InitInfo((PlayerType)MonsterID);
+                 PlayerCtrl.Instance.canMove = true;
+                 InitData();
 
+                 ShowClassInfo(
+                     PlayerCtrl.Instance.currentPlayerData.name,
+                     PlayerCtrl.Instance.currentPlayerData.classInfo,
+                     PlayerCtrl.Instance.currentPlayerData.describe);
+             });
+           
             Destroy(effct, 2f);
             Destroy(go, 3f);
         }
         classProgress.fillAmount = value;
     }
+
+    void ShowClassInfo(string name,string classinfo,string desc)
+    {
+        if (!ClassInfoObj.activeInHierarchy)
+            ClassInfoObj.SetActive(true);
+
+        ClassInfoObj.transform.DOScale(Vector3.one, 1f).SetEase(Ease.Linear);
+        ClassInfoObj.transform.DOMove(new Vector3(500f,600f,0), 1f);
+       classname.text = name;
+        classInfo.text = "Æ·½×Ø¼"+classinfo;
+        classdesc.text = desc;
+
+        Observable.Timer(TimeSpan.FromSeconds(5f))
+            .Subscribe(delegate
+            {
+                ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear);
+            });
+    } 
 }
