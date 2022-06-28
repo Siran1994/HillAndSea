@@ -24,6 +24,8 @@ public class PlayerCtrl : MonoBehaviour
     public Transform ModelNode;
     public SkinnedMeshRenderer meshRenderer;
     public bl_HUDText HUDRoot;
+    [HideInInspector]
+    public GameObject PlayerModel;
 
     // player
     public float _speed;
@@ -51,27 +53,24 @@ public class PlayerCtrl : MonoBehaviour
     {
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");     
         TryGetComponent(out _controller);
-        TryGetComponent(out _input);      
-        InitInfo(PlayerType.迅猛龙);
+        TryGetComponent(out _input);   
+        
+        var MonsterID= PlayerPrefs.GetInt("MonsterID", 0);
+        InitInfo((PlayerType)MonsterID);//根据玩家的选择
+
+        
     }
-    void InitInfo(PlayerType playerType)
+    public void InitInfo(PlayerType playerType)
     {       
         currentPlayerData = PlayerTable.Instance.GetPlayerInfo(playerType);
         MoveSpeed = currentPlayerData.walkSpeed;
         RunSpeed = currentPlayerData.runSpeed;
-        var go = Instantiate(currentPlayerData.prefab, ModelNode);       
-        _animator = go.GetComponent<Animator>();        
-        meshRenderer = go.GetComponentInChildren<SkinnedMeshRenderer>();
+        PlayerModel = Instantiate(currentPlayerData.prefab, ModelNode);
+        PlayerModel.transform.localScale = Vector3.one * currentPlayerData.scaleRate;
+        _animator = PlayerModel.GetComponent<Animator>();        
+        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
     }
-
-    public void SaveData(PlayerType playerType)
-    {
-        PlayerTable.Instance.GetPlayerInfo(playerType).lv = currentPlayerData.lv;
-        PlayerTable.Instance.GetPlayerInfo(playerType).hp = currentPlayerData.hp;
-        PlayerTable.Instance.GetPlayerInfo(playerType).maxHp = currentPlayerData.maxHp;
-        PlayerTable.Instance.GetPlayerInfo(playerType).atkValue = currentPlayerData.atkValue;
-        PlayerTable.Instance.GetPlayerInfo(playerType).def = currentPlayerData.def;
-    }
+   
 
     private void Update()
     {      
@@ -111,6 +110,8 @@ public class PlayerCtrl : MonoBehaviour
             _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg + _mainCamera.transform.eulerAngles.y;
             float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity, RotationSmoothTime);
             transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+            isInIdle = false;
+            CancelInvoke("PlayerAutoReceive");
         }
         Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
        
@@ -118,7 +119,37 @@ public class PlayerCtrl : MonoBehaviour
 
         _animator.SetFloat("Speed", _animationBlend);
         _animator.SetFloat("MotionSpeed", inputMagnitude);
+
+        if (targetSpeed == 0 && isInIdle == false)
+        {
+            isInIdle = true;
+            AutoRecive();
+        }
+
+        transform.position = new Vector3(transform.position.x, 0, transform.position.z);
     }
+
+
+    void AutoRecive()//自动恢复
+    {
+        Debug.Log("1111111");
+        if (currentPlayerData.hp <= currentPlayerData.maxHp)
+            InvokeRepeating("PlayerAutoReceive", 6, 3);
+    }
+    void PlayerAutoReceive()
+    {
+        currentPlayerData.hp += currentPlayerData.hpReceiveRate;       
+        HUDRoot.NewText("+ " + (int)currentPlayerData.hpReceiveRate, this.transform, Color.green, 4, 20f, -1f, 2.2f, bl_Guidance.Up);
+        if (currentPlayerData.hp >= currentPlayerData.maxHp)
+        {
+            CancelInvoke("PlayerAutoReceive");
+            currentPlayerData.hp = currentPlayerData.maxHp;
+        }
+        Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+    }
+
+    bool isInIdle = true;
+
     //攻击
     bool isAtkCD = true;
     public void Attack()
@@ -127,8 +158,17 @@ public class PlayerCtrl : MonoBehaviour
         {
             isAtkCD = false;
             var atkString = "Atk_" + Random.Range(1, 3);
-            _animator.Play(atkString);
+            if (CheckClipName(atkString))
+            {
+                _animator.Play(atkString);
+            }
+            else
+            {
+                _animator.Play("Atk_1");
+            }
+           
             Invoke("Delay_ResetAtkCD", 1.5f);
+            CancelInvoke("PlayerAutoReceive");
         }
        
     }
@@ -137,9 +177,18 @@ public class PlayerCtrl : MonoBehaviour
     {
         if (isAtkCD)
         {
-            isAtkCD = false;           
-            _animator.Play("Atk_2");
+            isAtkCD = false;
+            if (CheckClipName("Atk_2"))
+            {
+                _animator.Play("Atk_2");
+            }
+            else
+            {
+                _animator.Play("Atk_1");
+            }           
+           
             Invoke("Delay_ResetAtkCD", 1.5f);
+            CancelInvoke("PlayerAutoReceive");
         }
     }
 
@@ -160,6 +209,7 @@ public class PlayerCtrl : MonoBehaviour
 
     public void UpdatePlayerHp(float damage)
     {
+        CancelInvoke("PlayerAutoReceive");
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
         currentPlayerData.hp -= damage;
         HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 2.2f, bl_Guidance.LeftDown);
@@ -170,6 +220,19 @@ public class PlayerCtrl : MonoBehaviour
         }
         Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
     }
+
+
+    public bool CheckClipName(string clipName)
+    {
+        AnimationClip[] clips = _animator.runtimeAnimatorController.animationClips;
+        for (int i = 0; i < clips.Length; i++)
+        {
+            if (clipName == clips[i].name)
+                return true;
+        }
+        return false;
+    }
+
 
     #region 提示模块
     [Header("[吐司提示]")]

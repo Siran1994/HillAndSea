@@ -8,12 +8,15 @@ public enum EnemyAtkType
 public enum EnemyType
 {
     Ñ¸ÃÍÁú = 0,
+    µØÁú,
 }
 
 public enum PlayerType
 {
-    Ñ¸ÃÍÁú = 0,
-    Ğ¡ºì = 1,
+    ÏÉÑò = 0,
+    ÷è÷ë,
+    µØÁú,
+    Ñ¸ÃÍÁú,
 }
 
 public enum EffectType

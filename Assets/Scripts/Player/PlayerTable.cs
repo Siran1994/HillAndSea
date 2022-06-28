@@ -1,6 +1,8 @@
 using NaughtyAttributes;
 using System;
+using UniRx;
 using UnityEngine;
+
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
 public class PlayerTable : ScriptableObject
@@ -19,30 +21,21 @@ public class PlayerTable : ScriptableObject
         }
     }
 
-    public PlayerInfo[] playerInfos;
-
-    public GameObject GetPlayerPrefab(PlayerType playerType)
-    {
-        GameObject tmpObj = null;
-        switch (playerType)
-        {
-            case PlayerType.—∏√Õ¡˙:
-                tmpObj = playerInfos[0].prefab;
-                break;
-            case PlayerType.–°∫Ï:
-                tmpObj = playerInfos[1].prefab;
-                break;
-        }
-        return tmpObj;
-    }
-
+    public PlayerInfo[] playerInfos;   
     public PlayerInfo GetPlayerInfo(PlayerType playerType)
     {
+
         switch (playerType)
         {
-            case PlayerType.—∏√Õ¡˙:
+            case PlayerType.œ…—Ú:
                 return playerInfos[0];
-        }        
+            case PlayerType.˜Ë˜Î:
+                return playerInfos[1];
+            case PlayerType.µÿ¡˙:
+                return playerInfos[2];
+            case PlayerType.—∏√Õ¡˙:
+                return playerInfos[3];           
+        }                  
         return playerInfos[0];
     }
 }
@@ -55,6 +48,7 @@ public class PlayerInfo
     public string classInfo;
     public string describe;
     public int lv;
+    public int hpReceiveRate;
     public float hp;
     public float maxHp;
     public float exp;
@@ -63,11 +57,31 @@ public class PlayerInfo
     public float atkValue;
     public float walkSpeed;
     public float runSpeed;
+    public float scaleRate;
     [ShowAssetPreview]
     public GameObject prefab;
     [ShowAssetPreview]
     public Sprite headPortrait;
+   
+    //public float HP
+    //{
+    //    get
+    //    {
+    //        return hp;
+    //    }
+    //    set
+    //    {
+    //        if (hp != value)
+    //        {
+    //            hp = value;                
+    //            OnHpChanged();                
+    //        }
+    //    }
+    //}
 
-    
+    //public void OnHpChanged()
+    //{
+    //    Debug.Log("Hp∑¢…˙¡À±‰ªØ");
+    //}
 
 }

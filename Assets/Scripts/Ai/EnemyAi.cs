@@ -420,6 +420,7 @@ public class EnemyAi : BaseAi
         StopAllCoroutines();      
        
         if (fireEffectObj) fireEffectObj.transform.SetParent(null);
+        CancelInvoke("AutoReceive");
     }
 
     IEnumerator ChaseOver()
@@ -427,12 +428,14 @@ public class EnemyAi : BaseAi
         yield return new WaitForSeconds(1);
         isChaseOver = true;
         SetEnemyState(AIState.Patrol);
+        AutoLifeBack();
     }
 
     IEnumerator EscapeOver()
     {       
         yield return new WaitForSeconds(1);        
         SetEnemyState(AIState.Patrol);
+        AutoLifeBack();
     }
 
     IEnumerator ReadyToChase()
@@ -440,6 +443,7 @@ public class EnemyAi : BaseAi
         navMeshAgent.speed = 0;
         yield return new WaitForSeconds(0.5f);
         StartCoroutine(TurnToPlayer());
+        CancelInvoke("AutoReceive");
     }
     IEnumerator TurnToPlayer()
     {
@@ -447,17 +451,41 @@ public class EnemyAi : BaseAi
         isCanTrun = true;
         yield return new WaitForSeconds(0.5f);
         SetEnemyState(AIState.Chase);
+        CancelInvoke("AutoReceive");
     }
     IEnumerator ReadyToEscape()
     {
         navMeshAgent.speed = 0;
         yield return new WaitForSeconds(0.5f);
         SetEnemyState(AIState.Escape);
+        CancelInvoke("AutoReceive");
     }
     IEnumerator StartPatrol()
     {
         yield return new WaitForSeconds(0.5f);
         SetEnemyState(AIState.Patrol);
-    }    
+    }
+
+
+    void AutoLifeBack()//×Ô¶¯»Ö¸´
+    {
+        if (currentEnemyInfo.hp<=currentEnemyInfo.maxHp)
+        {
+            Messenger.Broadcast("ShowEnemyInfo", currentEnemyInfo, false);
+            InvokeRepeating("AutoReceive", 6, 3);
+        }
+    }
+
+    void AutoReceive()
+    {
+       // currentEnemyInfo.hp += currentEnemyInfo.hpReceiveRate;
+        UpdateEnemyHp(-currentEnemyInfo.hpReceiveRate);
+        PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -1f, 2.2f, bl_Guidance.Up);
+        if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
+        {
+            CancelInvoke("AutoReceive");
+            currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+        }
+    }
 }
 

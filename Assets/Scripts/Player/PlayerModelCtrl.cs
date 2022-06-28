@@ -40,7 +40,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 CurrentEnemy.UpdateEnemyHp(damage);
                 CameraCtrl.Instance.PlayCameraShake();
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 4, 20f, -1f, 2.2f, bl_Guidance.RightDown);
-                Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo);
+                Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                 {
                     Debug.Log("µÐÈËËÀÍö");

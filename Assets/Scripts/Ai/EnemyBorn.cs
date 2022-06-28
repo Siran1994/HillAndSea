@@ -77,7 +77,7 @@ public class EnemyBorn : MonoBehaviour
     void CreateEnemy(EnemyType enemyType,Vector3 pos)
     {
         var go = Instantiate(
-                        EnemyTable.Instance.GetEnemyPrefab(enemyType),
+                        EnemyTable.Instance.GetEnemyInfo(enemyType).prefab,
                         pos,
                         Quaternion.identity);
         go.transform.SetParent(this.transform);

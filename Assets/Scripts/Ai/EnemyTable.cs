@@ -21,19 +21,7 @@ public class EnemyTable : ScriptableObject
         }
     }
 
-    public EnemyInfo[] enemyInfos;
-
-    public GameObject GetEnemyPrefab(EnemyType enemyType)
-    {
-        GameObject tmpObj = null;
-        switch (enemyType)
-        {
-            case EnemyType.迅猛龙:
-                tmpObj = enemyInfos[0].prefab;
-                break;           
-        }
-        return tmpObj;
-    }
+    public EnemyInfo[] enemyInfos;  
 
     public EnemyInfo GetEnemyInfo(EnemyType enemyType)
     {
@@ -43,7 +31,10 @@ public class EnemyTable : ScriptableObject
             case EnemyType.迅猛龙:
                 tmpInfo = enemyInfos[0];
                 break;
-        }
+            case EnemyType.地龙:
+                tmpInfo = enemyInfos[1];
+                break;           
+        }        
         return tmpInfo;
     }
 
@@ -62,9 +53,9 @@ public struct EnemyInfo
     public EnemyAtkType enemyAtkType; 
     public string aiName;
     public string describe;
-    public int lv;
+    public int lv;   
+    public float hp;
     public float maxHp;
-    public float hp;   
     public int hpReceiveRate;
     public float atkValue;
     public float def;
