@@ -44,7 +44,8 @@ namespace StarterAssets
             BookBtn.onClick.AddListener(delegate
             {
                 Debug.Log("点击图鉴");
-            });
+            });           
+
             //EvolveBtn.OnDoubleClick.AddListener(delegate
             //{
             //    Debug.Log("双击开始进化");
@@ -95,6 +96,7 @@ namespace StarterAssets
                });
         }
 
+
         private void Update()
         {
             if (EvolveBtn.gameObject.activeInHierarchy)
@@ -102,9 +104,15 @@ namespace StarterAssets
                 if (EvolveBtn.IsDown)
                 {
                     Debug.Log("按下");
+                    PlayerCtrl.Instance.canMove = false;
                     progress += Time.deltaTime * 0.25f;
+
+                    if (Time.frameCount % 5 == 0)
+                        bigUpWave.PlayAni();
+
                     if (progress >= 1)
                     {
+                        EvolveBtn.IsDown = false;
                         EvolveBtn.gameObject.SetActive(false);
                         progress = 1;
                         Observable.Timer(TimeSpan.FromSeconds(1f))
@@ -113,10 +121,28 @@ namespace StarterAssets
                            progress = 0;
                        });
                     }
-                    Messenger.Broadcast("StartToBigUp", progress);
-                }               
+                    Messenger.Broadcast("StartToBigUp", progress,true);
+                }
+                else
+                {
+                    if (progress > 0)
+                    {
+                        Debug.Log("抬起");
+                        progress -= Time.deltaTime;
+                        if (progress <= 0)
+                        {
+                            progress = 0;
+                            EvolveBtn.gameObject.SetActive(true);
+
+                            PlayerCtrl.Instance.canMove = transform;
+                        }
+                        Messenger.Broadcast("StartToBigUp", progress,false);
+                    }
+                }
             }
-        }        
+        }
+
+        public BtnWave bigUpWave;
 
         public void VirtualMoveInput(Vector2 virtualMoveDirection)
         {           

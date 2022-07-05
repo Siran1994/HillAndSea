@@ -16,8 +16,8 @@ public enum AIState
     Hurt,//ÊÜÉË
     Die,//ËÀÍö
 
-  
-   
+    Dizzy,
+    FlyIdle,
     TakeOff,
     Land,
     Move,

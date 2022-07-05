@@ -9,6 +9,11 @@ public class HeadHPPanel : MonoBehaviour
     public Image HPProgress;
     public Image HeadPortrait;
 
+
+    private void Start()
+    {
+        this.gameObject.SetActive(false);
+    }
     public void InitData(int lv, string name,Sprite sprite)
     {
         LvAndName.text = string.Format("{0} {1}", lv, name);

@@ -145,8 +145,11 @@ namespace SickscoreGames.HUDNavigationSystem
 
 		protected virtual void Start ()
 		{
-			// assign references
-			if (_HUDNavigationCanvas == null) {
+            if (PlayerController == null)
+                PlayerController = GameObject.FindWithTag("Player").transform;
+
+            // assign references
+            if (_HUDNavigationCanvas == null) {
 				_HUDNavigationCanvas = HUDNavigationCanvas.Instance;
 
 				// check if HUDNavigationCanvas exists
@@ -206,8 +209,12 @@ namespace SickscoreGames.HUDNavigationSystem
 				HNSPlayerController hnsTransform = GameObject.FindObjectOfType<HNSPlayerController> ();
 				if (hnsTransform != null)
 					PlayerController = hnsTransform.gameObject.transform;
-				if (PlayerController == null)
-					Debug.LogError("[HUDNavigationSystem] Player transform unassigned. Assign transform to resume system!");
+                if (PlayerController == null)
+                {
+                    PlayerController = GameObject.FindWithTag("Player").transform;
+                   // Debug.LogError("[HUDNavigationSystem] Player transform unassigned. Assign transform to resume system!");
+                }              
+               
 			}
 
 			// refresh references

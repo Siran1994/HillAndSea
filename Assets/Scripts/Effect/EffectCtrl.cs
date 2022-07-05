@@ -3,7 +3,6 @@ using System.Collections;
 
 public class EffectCtrl : MonoBehaviour {
 
-    public EffectType effectType;
 	public float lifeTime;
     public bool isGroundFire;
     public bool isDizzy;
@@ -25,8 +24,8 @@ public class EffectCtrl : MonoBehaviour {
     {
 		yield return wait;
         if (!isGroundFire)
-            // EffectTable.Instance.RecycleEffect(effectType, gameObject);
-            Destroy(this.gameObject, 2f);
+            //  AssetsManager.instance.RecycleEffect(transform.name, gameObject);
+            Destroy(gameObject);
         else
             StartCoroutine(GroundFire());
     }
@@ -39,8 +38,8 @@ public class EffectCtrl : MonoBehaviour {
             timer+=0.1f;
             transform.localScale=new Vector3(transform.localScale.x*0.9f,transform.localScale.y*0.9f,transform.localScale.z*0.9f);
         }
-        Destroy(this.gameObject, 2f);
-       // EffectTable.Instance.RecycleEffect(effectType, gameObject);
+        Destroy(gameObject);
+        // AssetsManager.instance.RecycleEffect(transform.name,gameObject);
     }
 	
 }

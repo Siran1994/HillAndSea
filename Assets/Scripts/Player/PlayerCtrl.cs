@@ -3,16 +3,19 @@ using StarterAssets;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using DG.Tweening;
+using System;
+using UniRx;
 
 public class PlayerCtrl : MonoBehaviour
 {
-    public static PlayerCtrl Instance;  
+    public static PlayerCtrl Instance;
 
     public PlayerInfo currentPlayerData;
 
     [Header("Player")]
     [Header("移动速度")]
-    public float MoveSpeed = 4.0f;   
+    public float MoveSpeed = 4.0f;
     [Header("奔跑")]
     public float RunSpeed = 6f;
     [Header("旋转速度")]
@@ -26,6 +29,19 @@ public class PlayerCtrl : MonoBehaviour
     public bl_HUDText HUDRoot;
     [HideInInspector]
     public GameObject PlayerModel;
+    public GameObject HealthLoopEffect;
+    public GameObject ExperienceEffect;
+
+    //重力
+    public float Gravity = -15.0f;
+    public bool Grounded = true;
+    public float GroundedOffset = -0.14f;
+    public float GroundedRadius = 0.28f;
+    public LayerMask GroundLayers;
+    private float _jumpTimeoutDelta;
+    private float _fallTimeoutDelta;
+    public float JumpTimeout = 0.50f;
+    public float FallTimeout = 0.15f;
 
     // player
     public float _speed;
@@ -39,7 +55,7 @@ public class PlayerCtrl : MonoBehaviour
     private CharacterController _controller;
     private StarterAssetsInputs _input;
     private GameObject _mainCamera;
-   
+
     public bool canMove = true;
     public bool isDie = false;
 
@@ -47,43 +63,143 @@ public class PlayerCtrl : MonoBehaviour
 
     void Awake()
     {
-        Instance = this;       
+        Instance = this;
     }
     void Start()
     {
-        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");     
+        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         TryGetComponent(out _controller);
-        TryGetComponent(out _input);   
-        
-        var MonsterID= PlayerPrefs.GetInt("MonsterID", 0);
-        InitInfo((PlayerType)MonsterID);//根据玩家的选择
+        TryGetComponent(out _input);
 
-        
+        var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
+        InitInfo((PlayerType)MonsterID);//根据玩家的选择             
     }
-    public void InitInfo(PlayerType playerType)
+
+
+    public void PlayerInitialInfo()//玩家初始值
+    {
+        PlayerPrefs.SetInt("MonsterID", 0);
+        var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
+        currentPlayerData = PlayerTable.Instance.GetPlayerInfo((PlayerType)MonsterID);
+        currentPlayerData.lv = 1;
+        currentPlayerData.hpReceiveRate = 10;
+        currentPlayerData.hp = 100;
+        currentPlayerData.maxHp = 100;
+        currentPlayerData.exp = 200;
+        currentPlayerData.maxExp = 200;
+        currentPlayerData.def = 10;
+        currentPlayerData.atkValue = 20;
+    }
+
+    public void InitInfo(PlayerType playerType,bool IsPlayScaleAni=false)
     {       
         currentPlayerData = PlayerTable.Instance.GetPlayerInfo(playerType);
         MoveSpeed = currentPlayerData.walkSpeed;
         RunSpeed = currentPlayerData.runSpeed;
-        PlayerModel = Instantiate(currentPlayerData.prefab, ModelNode);
-        PlayerModel.transform.localScale = Vector3.one * currentPlayerData.scaleRate;
-        _animator = PlayerModel.GetComponent<Animator>();        
+        PlayerModel = Instantiate(currentPlayerData.prefab, ModelNode);      
+        PlayerModel.transform.localPosition = new Vector3(0, 0, -0.5f);
         meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
-    }
-   
 
+        if (IsPlayScaleAni)
+        {
+            Shader shader = Shader.Find("Custom/InnerGloss");
+            var PlayerMaterial = meshRenderer.sharedMaterial;
+            var oldShader = PlayerMaterial.shader;
+            PlayerMaterial.shader = shader;
+            float v = 5;
+            DOTween.To(() => v, x => v = x, 0, 5f)               
+                .OnUpdate(delegate
+                {
+                    PlayerMaterial.SetFloat("_FresnelBright", v);
+                })
+                .OnComplete(delegate
+                {
+                    PlayerMaterial.shader= oldShader;
+                });
+            PlayerModel.transform.localScale = Vector3.zero * 0.3f;
+            PlayerModel.transform.DOScale(Vector3.one * currentPlayerData.scaleRate, 0.1f).OnComplete(delegate { canMove = true; });
+        }
+        else
+            PlayerModel.transform.localScale = Vector3.one * currentPlayerData.scaleRate;
+        _animator = PlayerModel.GetComponent<Animator>();        
+    }
+
+    public bool isAutoRecive = false;
+    float interval = 0;
     private void Update()
-    {      
+    {
+        GroundedCheck();
         if (canMove)
-            Move();     
-    }     
+            JumpAndGravity();
+        if (canMove)
+            Move();
+        if (isAutoRecive && currentPlayerData.hp < currentPlayerData.maxHp)
+        {
+            HealthLoopEffect.SetActive(true);
+
+            interval += Time.deltaTime;
+            if (interval>=3)
+            {
+                interval = 0;
+                currentPlayerData.hp += currentPlayerData.hpReceiveRate;
+                if (currentPlayerData.hp >= currentPlayerData.maxHp)
+                {
+                    isAutoRecive = false;
+                    currentPlayerData.hp = currentPlayerData.maxHp;
+                }
+                HUDRoot.NewText("+ " + (int)currentPlayerData.hpReceiveRate, this.transform, Color.green, 4, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+            }                       
+        }
+        else
+        {
+            HealthLoopEffect.SetActive(false);
+        }
+    }
+
+    private void GroundedCheck()
+    {       
+        Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
+        Grounded = Physics.CheckSphere(spherePosition, GroundedRadius, GroundLayers, QueryTriggerInteraction.Ignore);        
+    }
+    private void JumpAndGravity()
+    {
+        if (Grounded && !isDie)
+        {
+            // reset the fall timeout timer
+            _fallTimeoutDelta = FallTimeout;            
+
+            // stop our velocity dropping infinitely when grounded
+            if (_verticalVelocity < 0.0f)
+            {
+                _verticalVelocity = -2f;
+            }           
+        }
+        else
+        {
+            // reset the jump timeout timer
+            _jumpTimeoutDelta = JumpTimeout;
+
+            // fall timeout
+            if (_fallTimeoutDelta >= 0.0f)
+            {
+                _fallTimeoutDelta -= Time.deltaTime;
+            }          
+            
+        }
+        // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
+        if (_verticalVelocity < _terminalVelocity)
+        {
+            _verticalVelocity += Gravity * Time.deltaTime;
+        }
+    }
+
     //移动
     private void Move()
     {
         float targetSpeed;
         targetSpeed = UICanvasControllerInput.isRun ? RunSpeed : MoveSpeed;
-        targetSpeed = _input.sprint ? RunSpeed : MoveSpeed;
-        
+       // targetSpeed = _input.sprint ? RunSpeed : MoveSpeed;        
 
         if (_input.move == Vector2.zero) targetSpeed = 0.0f;
         
@@ -103,51 +219,20 @@ public class PlayerCtrl : MonoBehaviour
         }
         _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.deltaTime * SpeedChangeRate);
 
-
         Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
         if (_input.move != Vector2.zero)
         {
             _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg + _mainCamera.transform.eulerAngles.y;
             float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity, RotationSmoothTime);
-            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
-            isInIdle = false;
-            CancelInvoke("PlayerAutoReceive");
+            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);             
         }
         Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
        
         _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
         _animator.SetFloat("Speed", _animationBlend);
-        _animator.SetFloat("MotionSpeed", inputMagnitude);
-
-        if (targetSpeed == 0 && isInIdle == false)
-        {
-            isInIdle = true;
-            AutoRecive();
-        }
-
-        transform.position = new Vector3(transform.position.x, 0, transform.position.z);
-    }
-
-
-    void AutoRecive()//自动恢复
-    {        
-        if (currentPlayerData.hp <= currentPlayerData.maxHp)
-            InvokeRepeating("PlayerAutoReceive", 6, 3);
-    }
-    void PlayerAutoReceive()
-    {
-        currentPlayerData.hp += currentPlayerData.hpReceiveRate;
-        HUDRoot.NewText("+ " + (int)currentPlayerData.hpReceiveRate, this.transform, Color.green, 4, 20f, 0.5f, 0f, bl_Guidance.Up);
-        if (currentPlayerData.hp >= currentPlayerData.maxHp)
-        {
-            CancelInvoke("PlayerAutoReceive");
-            currentPlayerData.hp = currentPlayerData.maxHp;
-        }
-        Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-    }
-
-    bool isInIdle = true;
+        _animator.SetFloat("MotionSpeed", inputMagnitude);         
+    }   
 
     //攻击
     bool isAtkCD = true;
@@ -156,7 +241,7 @@ public class PlayerCtrl : MonoBehaviour
         if (isAtkCD)
         {
             isAtkCD = false;
-            var atkString = "Atk_" + Random.Range(1, 3);
+            var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
             if (CheckClipName(atkString))
             {
                 _animator.Play(atkString);
@@ -166,10 +251,9 @@ public class PlayerCtrl : MonoBehaviour
                 _animator.Play("Atk_1");
             }
            
-            Invoke("Delay_ResetAtkCD", 1.5f);
-            CancelInvoke("PlayerAutoReceive");
+            Invoke("Delay_ResetAtkCD", 1.5f);           
         }
-       
+        isAutoRecive = false;
     }
     //吞噬
     public void Eat()
@@ -186,9 +270,9 @@ public class PlayerCtrl : MonoBehaviour
                 _animator.Play("Atk_1");
             }           
            
-            Invoke("Delay_ResetAtkCD", 1.5f);
-            CancelInvoke("PlayerAutoReceive");
+            Invoke("Delay_ResetAtkCD", 1.5f);           
         }
+        isAutoRecive = false;
     }
 
     //死亡
@@ -198,8 +282,14 @@ public class PlayerCtrl : MonoBehaviour
         _animator.Play("Die");      
         canMove = false;
         isDie = true;
-    }
+        isAutoRecive = false;
 
+        Observable.Timer(TimeSpan.FromSeconds(3f))
+        .Subscribe(delegate
+        {
+            GameManager.Instance.LosePanel.SetActive(true);
+        });
+    }
 
     private void Delay_ResetAtkCD()
     {        
@@ -212,16 +302,15 @@ public class PlayerCtrl : MonoBehaviour
         CancelInvoke("PlayerAutoReceive");
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
         currentPlayerData.hp -= damage;
-        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 4f, bl_Guidance.LeftDown);
+        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 4f, bl_Guidance.Damage);
         if (currentPlayerData.hp <= 0)
         {
             currentPlayerData.hp = 0;
             Die();
         }
         Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+        isAutoRecive = false;
     }
-
-
     public bool CheckClipName(string clipName)
     {
         AnimationClip[] clips = _animator.runtimeAnimatorController.animationClips;
@@ -232,7 +321,6 @@ public class PlayerCtrl : MonoBehaviour
         }
         return false;
     }
-
 
     #region 提示模块
     [Header("[吐司提示]")]

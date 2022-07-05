@@ -91,9 +91,9 @@ GameObject:
   m_Component:
   - component: {fileID: 863038197523666841}
   - component: {fileID: 896385472266285070}
-  - component: {fileID: 896385472266285071}
   - component: {fileID: 896385472266285168}
   - component: {fileID: 896385472266285169}
+  - component: {fileID: 8436365776782828411}
   m_Layer: 0
   m_Name: "\u4ED9\u7F8A"
   m_TagString: Untagged
@@ -132,19 +132,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &896385472266285071
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 50084986355551523}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 1, y: 2.0303624, z: 2.3731215}
-  m_Center: {x: 0, y: 1.2337233, z: 1.41866}
 --- !u!95 &896385472266285168
 Animator:
   serializedVersion: 3
@@ -177,7 +164,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerType: 0
+  sphereCollider: {fileID: 0}
   isCanEat: 0
+--- !u!135 &8436365776782828411
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50084986355551523}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.5
+  m_Center: {x: 0, y: 1, z: 0.29}
 --- !u!1 &434479174122281002
 GameObject:
   m_ObjectHideFlags: 0

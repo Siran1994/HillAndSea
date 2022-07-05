@@ -2,13 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using cakeslice;
+using DG.Tweening;
+using System;
+using UniRx;
 
 public class PlayerModelCtrl : MonoBehaviour
 {
-    public PlayerType playerType;  
-
+    public PlayerType playerType;
+    public SphereCollider sphereCollider;
     private void Start()
     {
+        TryGetComponent(out sphereCollider);
+        sphereCollider.enabled = false;
         Messenger.AddListener("StartToEat", (bool isTrue) =>
         {
             isStartToEat = isTrue;
@@ -29,25 +34,58 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
-                    return;
+                    return;               
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
                     new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward * 2,
                     Quaternion.identity);
 
-                var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * Random.Range(0.85f, 1.15f);
-                if (CurrentEnemy.currentEnemyInfo.hp <= 0)
-                    return;
-                CurrentEnemy.UpdateEnemyHp(damage);
-                CameraCtrl.Instance.PlayCameraShake();
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.RightDown);
-                Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
-                if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                if (colliders[0].transform.CompareTag("Enemy"))
                 {
-                    Debug.Log("µ–»ÀÀ¿Õˆ");
-                   
-                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    chaseTarget = colliders[0].gameObject;
+                    isFocusEnemy = true;
+
+                    var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+                    var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                        return;
+                    CurrentEnemy.UpdateEnemyHp(damage);
+                    CameraCtrl.Instance.PlayCameraShake();
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                    Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                    {
+                        Debug.Log("µ–»ÀÀ¿Õˆ");
+
+                        CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                        Observable.Timer(TimeSpan.FromSeconds(1f))
+                        .Subscribe(delegate
+                        {
+                            sphereCollider.enabled = true;
+                        });
+                    }
                 }
+                if (colliders[0].transform.CompareTag("Boss"))
+                {
+                    var CurrentBoss = colliders[0].transform.GetComponent<BossAI>();
+                    var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentBoss.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    if (CurrentBoss.currentEnemyInfo.hp <= 0)
+                        return;
+                    CurrentBoss.UpdateEnemyHp(damage);
+                    CameraCtrl.Instance.PlayCameraShake();
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentBoss.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                    Messenger.Broadcast("ShowEnemyInfo", CurrentBoss.currentEnemyInfo, true);
+                    if (CurrentBoss.currentEnemyInfo.hp <= 0)
+                    {
+                        Debug.Log("µ–»ÀÀ¿Õˆ");
+
+                        CurrentBoss.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                        Observable.Timer(TimeSpan.FromSeconds(1f))
+                        .Subscribe(delegate
+                        {
+                            sphereCollider.enabled = true;
+                        });
+                    }
+                }              
             }
         }
         
@@ -60,33 +98,120 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             PlayerCtrl.Instance.canMove = true;
             Debug.Log("π•ª˜Ω· ¯");
+            isFocusEnemy = false;
+            chaseTarget = null;          
             if (isCanEat&& isStartToEat)
             {
-                Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 1.5f, transform.position.z), 3, 1 << LayerMask.NameToLayer("EnemyDie"));
+                Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 2f, transform.position.z), 3, 1 << LayerMask.NameToLayer("EnemyDie"));
                 if (colliders.Length > 0)
                 {
                     if (!colliders[0].gameObject.activeInHierarchy)
                         return;
-                    var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();                 
-                   
-                    PlayerCtrl.Instance.outlineEffect.enabled = false;
-                    Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);                  
-                    Destroy(colliders[0].gameObject);
-                    isCanEat = false;                   
-                    isStartToEat = false;
+
+                    if (colliders[0].transform.CompareTag("Enemy"))
+                    {
+                        var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+                        Shader shader = Shader.Find("Custom/Dissolve");
+                        var EnemyMaterial = CurrentEnemy.OutLineNode.GetComponent<SkinnedMeshRenderer>().sharedMaterial;
+                        EnemyMaterial.shader = shader;
+                        float v = 3;
+                        DOTween.To(() => v, x => v = x, 0, 3f)
+                            .OnStart(delegate
+                            {
+                                PlayerCtrl.Instance.outlineEffect.enabled = false;
+                            })
+                            .OnUpdate(delegate
+                            {
+                                EnemyMaterial.SetFloat("_Dissolve", v);
+                            })
+                            .OnComplete(delegate
+                            {
+                                Destroy(colliders[0].gameObject);
+                                sphereCollider.enabled = false;
+                                Observable.Timer(TimeSpan.FromSeconds(2f))
+                                .Subscribe(delegate
+                                {
+                                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                });
+                            });
+                        Observable.Timer(TimeSpan.FromSeconds(1f))
+                       .Subscribe(delegate
+                       {
+                           PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                           Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                       });
+
+                        isCanEat = false;
+                        isStartToEat = false;
+                    }
+
+                    if (colliders[0].transform.CompareTag("Boss"))
+                    {
+                        var CurrentEnemy = colliders[0].transform.GetComponent<BossAI>();
+                        Shader shader = Shader.Find("Custom/Dissolve");
+                        var EnemyMaterial = CurrentEnemy.OutLineNode.GetComponent<SkinnedMeshRenderer>().sharedMaterial;
+                        EnemyMaterial.shader = shader;
+                        float v = 3;
+                        DOTween.To(() => v, x => v = x, 0, 3f)
+                            .OnStart(delegate
+                            {
+                                PlayerCtrl.Instance.outlineEffect.enabled = false;
+                            })
+                            .OnUpdate(delegate
+                            {
+                                EnemyMaterial.SetFloat("_Dissolve", v);
+                            })
+                            .OnComplete(delegate
+                            {
+                                Destroy(colliders[0].gameObject);
+                                sphereCollider.enabled = false;
+                                Observable.Timer(TimeSpan.FromSeconds(2f))
+                                .Subscribe(delegate
+                                {
+                                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                });
+                            });
+                        Observable.Timer(TimeSpan.FromSeconds(1f))
+                       .Subscribe(delegate
+                       {
+                           PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                           Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                       });
+
+                        isCanEat = false;
+                        isStartToEat = false;
+                    }
                 }
             }
         }            
     }
 
-
-
+    GameObject chaseTarget = null;
+    bool isFocusEnemy = false;
+    private void FixedUpdate()
+    {
+        if (isFocusEnemy)
+            FocusPlayer();
+    }
+    private void FocusPlayer()
+    {
+        if (chaseTarget != null)
+        {
+            Quaternion landRotation = Quaternion.LookRotation(chaseTarget.transform.position - transform.position, Vector3.up);
+            PlayerCtrl.Instance.transform.rotation = Quaternion.Slerp(
+                PlayerCtrl.Instance.transform.rotation,
+                Quaternion.Euler(0, landRotation.eulerAngles.y,0),
+                Time.deltaTime * 5f);            
+        }
+    }
     public void HurtAnimEvent()
     {
+        PlayerCtrl.Instance.canMove = false;
     }
 
     public void HurtAnimOverEvent()
     {
+        PlayerCtrl.Instance.canMove = true;
     }
     public void PlayRunSound()
     {
@@ -96,19 +221,39 @@ public class PlayerModelCtrl : MonoBehaviour
 
     public bool isCanEat = false;
     EnemyAi tmpEnemyAi = null;
-
+    BossAI tmpBossAI = null;
     private void OnTriggerEnter(Collider other)
     {
         if (PlayerCtrl.Instance.currentPlayerData.playerType == playerType)
         {
             if (other.gameObject.layer== LayerMask.NameToLayer("EnemyDie"))
             {
-                Debug.Log("ºÏ≤‚µΩÀ¿Õˆµ–»À,ø…“‘ÕÃ …");
-                isCanEat = true;
-                tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
-                tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
-                PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat",isCanEat);              
+                if (other.gameObject.CompareTag("Enemy"))
+                {
+                    Debug.Log("ºÏ≤‚µΩÀ¿Õˆµ–»À,ø…“‘ÕÃ …");
+                    isCanEat = true;
+                    tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
+
+                    if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
+                    {
+                        tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
+                    }
+                    PlayerCtrl.Instance.outlineEffect.enabled = true;
+                    Messenger.Broadcast("CanEat", isCanEat);
+                }
+                if (other.gameObject.CompareTag("Boss"))
+                {
+                    Debug.Log("ºÏ≤‚µΩÀ¿Õˆµ–»À,ø…“‘ÕÃ …");
+                    isCanEat = true;
+                    tmpBossAI = other.gameObject.GetComponent<BossAI>();
+
+                    if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
+                    {
+                        tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
+                    }
+                    PlayerCtrl.Instance.outlineEffect.enabled = true;
+                    Messenger.Broadcast("CanEat", isCanEat);
+                }
             }
         }
     }

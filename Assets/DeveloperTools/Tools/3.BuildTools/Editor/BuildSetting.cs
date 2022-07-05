@@ -33,10 +33,10 @@ public class BuildSetting
     public static void OtherSetting()
     {
         //设置横竖屏
-        if (Screen.width > Screen.height)
+       // if (Screen.width > Screen.height)
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
-        else
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+       // else
+          //  PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
 
         PlayerSettings.Android.renderOutsideSafeArea = true;//适配刘海和水滴屏
         if (GameConfig.Instance.islockFPS)

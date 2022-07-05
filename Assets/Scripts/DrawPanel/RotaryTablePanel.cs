@@ -4,7 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
+using DG.Tweening;
 /// <summary>
 /// 跑马灯转盘
 /// </summary>
@@ -16,16 +16,22 @@ public class RotaryTablePanel : MonoBehaviour
     public Button SetBtn;   
     public Button drawBtn; // 抽奖按钮，
 
-    public GameObject LuckyGetPanel;
+    public GameObject LuckyGetPanel;//抽蛋界面
     public Button StartGameBtn;
     public Button ReDrawBtn;
 
-    public GameObject HatchPanel;
+    public GameObject HatchPanel;//孵蛋界面
     public Button HatchBtn;
 
     public Image LuckyGetEggImg;
     public Image HatchEggImg;
     public Sprite[] EggSprites;
+
+    public GameObject StartPanel;
+    public Button StartBtn;
+
+    public GameObject LoadingPanel;
+    public Image Progress;
 
     // 抽奖图片父物体
     public Transform rewardImgTran;
@@ -103,21 +109,43 @@ public class RotaryTablePanel : MonoBehaviour
     public void Start()
     {
         Init();
-        DrawPanel.SetActive(true);
+        StartPanel.SetActive(true);
+        DrawPanel.SetActive(false);
         LuckyGetPanel.SetActive(false);
         HatchPanel.SetActive(false);
+        LoadingPanel.SetActive(false);
     }
     public void Init()
     {
+        StartBtn.onClick.AddListener(delegate 
+        {
+            StartPanel.SetActive(false);
+            if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
+            {
+              
+                DrawPanel.SetActive(true);
+            }
+            else
+            {
+                LoadingPanel.SetActive(true);
+                Progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
+                {
+                    LevelMgr.LoadNextLv(2);
+                });
+            }            
+        });
+
         SetBtn.onClick.AddListener(delegate { Debug.Log("点击设置"); });
         drawBtn.onClick.AddListener(OnClickDrawFun);
         StartGameBtn.onClick.AddListener(delegate
         {
             Debug.Log("点击开始游戏");
-            DrawPanel.SetActive(false);
-            //LuckyGetPanel.SetActive(false);
-           // HatchPanel.SetActive(true);
-            LevelMgr.LoadNextLv(2);
+            DrawPanel.SetActive(false);           
+            LoadingPanel.SetActive(true);
+            Progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
+            {
+                LevelMgr.LoadNextLv(2);               
+            });
         });
         ReDrawBtn.onClick.AddListener(delegate 
         {
@@ -237,6 +265,7 @@ public class RotaryTablePanel : MonoBehaviour
             LuckyGetPanel.SetActive(true);
             LuckyGetEggImg.sprite = EggSprites[index];
             HatchEggImg.sprite = EggSprites[index];
+            PlayerPrefs.SetInt("EggId", index);           
         }
     }    
 

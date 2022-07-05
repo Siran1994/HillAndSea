@@ -1,12 +1,14 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
+using UniRx;
 using UnityEngine;
 
 public class CheckEnemy : MonoBehaviour
 {
     EnemyAi enemyAi;
+    BossAI BossAI;
     bool isIn = false;
     SphereCollider sphereCollider;
+    bool isFindDoor = false;
     private void Start()
     {
         TryGetComponent(out sphereCollider);
@@ -17,7 +19,7 @@ public class CheckEnemy : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            enemyAi = other.GetComponent<EnemyAi>();
+            enemyAi = other.GetComponent<EnemyAi>();            
             if (enemyAi.currentEnemyInfo.hp <= 0)
             {
                 enemyAi.hpPanel.SetActive(false);
@@ -25,17 +27,35 @@ public class CheckEnemy : MonoBehaviour
             }
             enemyAi.hpPanel.SetActive(true);
         }
+        if (other.CompareTag("Boss"))
+        {
+            BossAI = other.GetComponent<BossAI>();
+            if (BossAI.currentEnemyInfo.hp <= 0)
+            {
+                BossAI.hpPanel.SetActive(false);
+                return;
+            }
+            BossAI.hpPanel.SetActive(true);
+        }        
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Enemy"))
         {
-            enemyAi.hpPanel.SetActive(false);
+            if (enemyAi)
+                enemyAi.hpPanel.SetActive(false);
             isIn = false;
+            PlayerCtrl.Instance.isAutoRecive = true;
+        }
+        if (other.CompareTag("Boss"))
+        {
+            if (BossAI)
+                BossAI.hpPanel.SetActive(false);
+            isIn = false;
+            PlayerCtrl.Instance.isAutoRecive = true;
         }
     }
-
     private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Enemy") && isIn == false)
@@ -48,26 +68,19 @@ public class CheckEnemy : MonoBehaviour
                 return;
             }
             enemyAi.hpPanel.SetActive(true);
+            PlayerCtrl.Instance.isAutoRecive = false;
         }
-    }
-
-    //int frameCount = 2;
-
-    //private void FixedUpdate()
-    //{
-    //    if (Time.frameCount% frameCount==0)
-    //    {
-    //        Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y, transform.position.z), 20, 1 << LayerMask.NameToLayer("Enemy"));
-    //        for (int i = 0; i < colliders.Length; i++)
-    //        {
-    //            enemyAi = colliders[i].GetComponent<EnemyAi>();
-    //            if (enemyAi.currentEnemyInfo.hp <= 0)
-    //            {
-    //                enemyAi.hpPanel.SetActive(false);
-    //                return;
-    //            }
-    //            enemyAi.hpPanel.SetActive(true);
-    //        }
-    //    }
-    //}
+        if (other.CompareTag("Boss") && isIn == false)
+        {
+            isIn = true;
+            BossAI = other.GetComponent<BossAI>();
+            if (BossAI.currentEnemyInfo.hp <= 0)
+            {
+                BossAI.hpPanel.SetActive(false);
+                return;
+            }
+            BossAI.hpPanel.SetActive(true);
+            PlayerCtrl.Instance.isAutoRecive = false;
+        }        
+    }    
 }

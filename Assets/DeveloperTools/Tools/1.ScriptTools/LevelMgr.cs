@@ -56,12 +56,12 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             if (a >= 1)
             {
                 a = 1;
-                int nextScene = tmpLv % (SceneManager.sceneCountInBuildSettings - 1);
-                if (nextScene == 0)
-                    nextScene = SceneManager.sceneCountInBuildSettings - 1;
+              //  int nextScene = tmpLv % (SceneManager.sceneCountInBuildSettings - 1);
+                //if (nextScene == 0)
+                //    nextScene = SceneManager.sceneCountInBuildSettings - 1;
                 sw.Reset();
                 sw.Start();
-                SceneManager.LoadSceneAsync(nextScene);
+                SceneManager.LoadSceneAsync(tmpLv);
                 SceneManager.sceneLoaded += CallBack;
                 IsLoad = false;
             }

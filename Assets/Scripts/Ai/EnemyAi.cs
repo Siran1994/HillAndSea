@@ -315,8 +315,12 @@ public class EnemyAi : BaseAi
     public void AttackEvent()
     {
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
-        {          
-            PlayerCtrl.Instance.UpdatePlayerHp(currentEnemyInfo.atkValue);
+        {
+            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
+                   new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward * 2,
+                   Quaternion.identity);
+            var damage = (currentEnemyInfo.atkValue - PlayerCtrl.Instance.currentPlayerData.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+            PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }
     public void AttackOverEvent()
@@ -420,7 +424,7 @@ public class EnemyAi : BaseAi
         StopAllCoroutines();      
        
         if (fireEffectObj) fireEffectObj.transform.SetParent(null);
-        CancelInvoke("AutoReceive");
+        CancelInvoke("AutoReceive");        
     }
 
     IEnumerator ChaseOver()
@@ -469,7 +473,7 @@ public class EnemyAi : BaseAi
 
     void AutoLifeBack()//×Ô¶¯»Ö¸´
     {
-        if (currentEnemyInfo.hp<=currentEnemyInfo.maxHp)
+        if (currentEnemyInfo.hp < currentEnemyInfo.maxHp)
         {
             Messenger.Broadcast("ShowEnemyInfo", currentEnemyInfo, false);
             InvokeRepeating("AutoReceive", 6, 3);
@@ -477,10 +481,9 @@ public class EnemyAi : BaseAi
     }
 
     void AutoReceive()
-    {
-       // currentEnemyInfo.hp += currentEnemyInfo.hpReceiveRate;
+    {       
         UpdateEnemyHp(-currentEnemyInfo.hpReceiveRate);
-        PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -0.5f, 0f, bl_Guidance.Up);
+        PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -0.5f, 0f, bl_Guidance.Recover);
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");

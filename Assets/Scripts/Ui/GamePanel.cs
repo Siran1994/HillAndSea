@@ -54,7 +54,8 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo,bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });
         Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });
-        Messenger.AddListener("StartToBigUp", (float value)=> { BigUpProgress(value); });
+        Messenger.AddListener("StartToBigUp", (float value,bool isAdd)=> { BigUpProgress(value,isAdd); });
+        Messenger.AddListener("InitData", () => { InitData();});
     }
 
     void InitData()//初始化玩家信息
@@ -113,42 +114,60 @@ public class GamePanel : MonoBehaviour
     }
 
     GameObject effct = null;
-    void BigUpProgress(float value)
-    {       
+    void BigUpProgress(float value,bool isAdd)
+    {
+
         if (effct == null && !ClassProgressObj.activeSelf)
         {
-            effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping),
-               PlayerCtrl.Instance.ModelNode);
+            effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping), PlayerCtrl.Instance.ModelNode);
             ClassProgressObj.SetActive(true);
-        }       
-
-        if (value>=1)
-        {
-            ClassProgressObj.SetActive(false);
-            effct.SetActive(false);
-           var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver),
-               PlayerCtrl.Instance.ModelNode);
-            
-            PlayerCtrl.Instance.currentPlayerData.lv = 1;
-            Observable.Timer(TimeSpan.FromSeconds(0.8f))
-             .Subscribe(delegate
-             {
-                 Destroy(PlayerCtrl.Instance.PlayerModel);
-                 PlayerPrefs.SetInt("MonsterID", (PlayerPrefs.GetInt("MonsterID") + 1));
-                 var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-                 PlayerCtrl.Instance.InitInfo((PlayerType)MonsterID);
-                 PlayerCtrl.Instance.canMove = true;
-                 InitData();
-
-                 ShowClassInfo(
-                     PlayerCtrl.Instance.currentPlayerData.name,
-                     PlayerCtrl.Instance.currentPlayerData.classInfo,
-                     PlayerCtrl.Instance.currentPlayerData.describe);
-             });
-           
-            Destroy(effct, 2f);
-            Destroy(go, 3f);
         }
+
+        if (isAdd)
+        {
+            ClassProgressObj.SetActive(true);
+            effct.SetActive(true);
+
+            if (value >= 1)
+            {
+                ClassProgressObj.SetActive(false);
+                effct.SetActive(false);
+                var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);
+
+                //PlayerCtrl.Instance.currentPlayerData.lv = 1;
+
+                Observable.Timer(TimeSpan.FromSeconds(0.8f))
+                .Subscribe(delegate
+                {
+                    PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
+                    {
+                        Destroy(PlayerCtrl.Instance.PlayerModel);
+
+                        PlayerPrefs.SetInt("MonsterID", (PlayerPrefs.GetInt("MonsterID") + 1));
+                        var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
+                        PlayerCtrl.Instance.InitInfo((PlayerType)MonsterID, true);
+                        PlayerCtrl.Instance.canMove = true;
+                        InitData();
+
+                        ShowClassInfo(
+                            PlayerCtrl.Instance.currentPlayerData.name,
+                            PlayerCtrl.Instance.currentPlayerData.classInfo,
+                            PlayerCtrl.Instance.currentPlayerData.describe);
+                    });
+                });
+
+                Destroy(effct, 2f);
+                Destroy(go, 3f);
+            }
+        }
+        else
+        {
+            if (value==0)
+            {
+                ClassProgressObj.SetActive(false);
+                effct.SetActive(false);
+            }           
+        }       
         classProgress.fillAmount = value;
     }
 
@@ -168,5 +187,10 @@ public class GamePanel : MonoBehaviour
             {
                 ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear);
             });
-    } 
+    }
+
+    private void OnDestroy()
+    {
+        Messenger.ClearAllDelegate();
+    }
 }
