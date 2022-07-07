@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -211,7 +212,15 @@ namespace SickscoreGames.HUDNavigationSystem
 					PlayerController = hnsTransform.gameObject.transform;
                 if (PlayerController == null)
                 {
-                    PlayerController = GameObject.FindWithTag("Player").transform;
+                    if (SceneManager.GetActiveScene().buildIndex == 0 || SceneManager.GetActiveScene().buildIndex == 1)
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        PlayerController = GameObject.FindWithTag("Player").transform;
+                    }
+                   
                    // Debug.LogError("[HUDNavigationSystem] Player transform unassigned. Assign transform to resume system!");
                 }              
                

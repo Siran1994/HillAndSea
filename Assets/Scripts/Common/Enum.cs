@@ -57,9 +57,3 @@ public enum EggType
     幻魔锁心蛋
 }
 
-public enum BossSceneType
-{
-    黄金沙漠,
-    旷野森林,
-    炎热地狱
-}

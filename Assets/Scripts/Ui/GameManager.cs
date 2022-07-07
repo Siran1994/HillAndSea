@@ -1,8 +1,5 @@
 using DG.Tweening;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -58,22 +55,21 @@ public class GameManager : MonoBehaviour
             LosePanel.SetActive(false);
             PlayerCtrl.Instance.currentPlayerData.hp = PlayerCtrl.Instance.currentPlayerData.maxHp;
 
-            Observable.Timer(TimeSpan.FromSeconds(0.8f))
-               .Subscribe(delegate
-               {
-                   PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
-                   {
-                       Destroy(PlayerCtrl.Instance.PlayerModel);
-                       GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
-                       PlayerCtrl.Instance.ModelNode);
-                       var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-                       PlayerCtrl.Instance.InitInfo((PlayerType)MonsterID, false);
-                       PlayerCtrl.Instance.canMove = true;
-                       Messenger.Broadcast("InitData");
-                       Destroy(effct, 2f);
-                       PlayerCtrl.Instance.isDie = false;
-                   });
-               });
+            TimeManager.DelayCallBack(0.8f, delegate 
+            {
+                PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
+                {
+                    Destroy(PlayerCtrl.Instance.PlayerModel);
+                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
+                    PlayerCtrl.Instance.ModelNode);
+                    var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
+                    PlayerCtrl.Instance.InitInfo((PlayerType)MonsterID, false);
+                    PlayerCtrl.Instance.canMove = true;
+                    Messenger.Broadcast("InitData");
+                    Destroy(effct, 2f);
+                    PlayerCtrl.Instance.isDie = false;
+                });
+            });          
         });      
     }
     public void ShowBossTipPanel(bool isShow,string Tips,Action callBack)

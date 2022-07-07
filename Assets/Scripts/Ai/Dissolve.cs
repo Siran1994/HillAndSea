@@ -1,7 +1,7 @@
 using DG.Tweening;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Dissolve : MonoBehaviour
 {
@@ -41,7 +41,30 @@ public class Dissolve : MonoBehaviour
             MaterialModify.SetMaterialRenderingMode(materials[i], MaterialModify.RenderingMode.Fade);          
         }
     }
-   
+
+    public void DoFade(Action StartcallBack, Action UpdatecallBack, Action CompletecallBack)
+    {
+        for (int i = 0; i < materials.Count; i++)
+        {
+            Material m = materials[i];
+            Color color = m.color;                      
+            MaterialModify.SetMaterialRenderingMode(materials[i], MaterialModify.RenderingMode.Fade);           
+            materials[i].DOColor(new Color(color.r, color.g, color.b, 0), 3)
+                .OnStart(delegate 
+                {
+                    StartcallBack();
+                })
+                .OnUpdate(delegate 
+                {
+                    UpdatecallBack();
+                })
+                .OnComplete(delegate
+                {
+                    CompletecallBack();
+                });
+        }
+    }
+
     public void FadeIn()
     {
         FadeOut();

@@ -1,8 +1,4 @@
-using StarterAssets;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
@@ -79,22 +75,19 @@ public class GamePanel : MonoBehaviour
         expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / PlayerCtrl.Instance.currentPlayerData.maxExp;
         if (PlayerCtrl.Instance.currentPlayerData.exp>= PlayerCtrl.Instance.currentPlayerData.maxExp)
         {
-            PlayerCtrl.Instance.currentPlayerData.exp = 0;
-
-            //  var go = EffectTable.Instance.GetEffect(EffectType.LvUp);
+            PlayerCtrl.Instance.currentPlayerData.exp = 0;           
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                 PlayerCtrl.Instance.ModelNode);
             PlayerCtrl.Instance.currentPlayerData.scaleRate += 0.1f;
             PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.one * PlayerCtrl.Instance.currentPlayerData.scaleRate
                 , 1);
 
-            Observable.Timer(TimeSpan.FromSeconds(2f))
-           .Subscribe(delegate
-           {
-               LvUpPanel.SetActive(true);
-               Messenger.Broadcast("PlayerLvUp");              
-               Destroy(effct, 2f);
-           });
+            TimeManager.DelayCallBack(2f, delegate
+             {
+                 LvUpPanel.SetActive(true);
+                 Messenger.Broadcast("PlayerLvUp");
+                 Destroy(effct, 2f);
+             });            
         }
     }
 
@@ -136,8 +129,7 @@ public class GamePanel : MonoBehaviour
 
                 //PlayerCtrl.Instance.currentPlayerData.lv = 1;
 
-                Observable.Timer(TimeSpan.FromSeconds(0.8f))
-                .Subscribe(delegate
+                TimeManager.DelayCallBack(0.8f, delegate 
                 {
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
                     {
@@ -154,7 +146,7 @@ public class GamePanel : MonoBehaviour
                             PlayerCtrl.Instance.currentPlayerData.classInfo,
                             PlayerCtrl.Instance.currentPlayerData.describe);
                     });
-                });
+                });                
 
                 Destroy(effct, 2f);
                 Destroy(go, 3f);
@@ -182,11 +174,10 @@ public class GamePanel : MonoBehaviour
         classInfo.text = "Æ·½×Ø¼"+classinfo;
         classdesc.text = desc;
 
-        Observable.Timer(TimeSpan.FromSeconds(5f))
-            .Subscribe(delegate
-            {
-                ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear);
-            });
+        TimeManager.DelayCallBack(5f, delegate 
+        {
+            ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear);
+        });        
     }
 
     private void OnDestroy()

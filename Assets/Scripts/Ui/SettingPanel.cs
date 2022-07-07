@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,7 +6,7 @@ public class SettingPanel : MonoBehaviour
     public Sprite On;
     public Sprite Off;
     public Button MusicmuteButton;
-    public Button SoundmuteButton;
+    public Button SoundmuteButton;   
     void Update()
     {
         CheckMusic();
@@ -63,5 +61,10 @@ public class SettingPanel : MonoBehaviour
             // MusicManager.Instance.audioSource[1].volume = 0;
             SoundmuteButton.GetComponent<Image>().sprite = Off;
         }
+    }
+
+    public void Home()
+    {
+        LevelMgr.LoadNextLv(1);
     }
 }

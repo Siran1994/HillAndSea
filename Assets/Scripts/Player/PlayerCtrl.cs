@@ -4,8 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using DG.Tweening;
-using System;
-using UniRx;
+
 
 public class PlayerCtrl : MonoBehaviour
 {
@@ -284,11 +283,7 @@ public class PlayerCtrl : MonoBehaviour
         isDie = true;
         isAutoRecive = false;
 
-        Observable.Timer(TimeSpan.FromSeconds(3f))
-        .Subscribe(delegate
-        {
-            GameManager.Instance.LosePanel.SetActive(true);
-        });
+        TimeManager.DelayCallBack(3f, delegate { GameManager.Instance.LosePanel.SetActive(true); });       
     }
 
     private void Delay_ResetAtkCD()

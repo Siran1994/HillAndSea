@@ -1,13 +1,37 @@
-
 using UnityEngine;
 
 public class HatchEgg : MonoBehaviour
 {
     public Transform EggPoint;
+
+    public GameObject[] Eggs;
+
+    public GameObject HatchEffect;
     void Start()
     {
         var EggID = PlayerPrefs.GetInt("EggId", 0);
-        GameObject egg = Instantiate(EggTable.Instance.GetEggInfo((EggType)EggID).prefab, EggPoint);
-        egg.transform.localScale = Vector3.one * 20;
-    }    
+       
+    }
+
+
+    public void ShowEgg(int index)
+    {
+        for (int i = 0; i < Eggs.Length; i++)
+        {
+            if (i == index)
+            {
+                Eggs[i].SetActive(true);               
+            }                
+            else
+                Eggs[i].SetActive(false);
+        }
+    }
+
+    public void ShowOrNot(bool isShow)
+    {
+        for (int i = 0; i < Eggs.Length; i++)
+        {
+            Eggs[i].SetActive(isShow);
+        }
+    }
 }
