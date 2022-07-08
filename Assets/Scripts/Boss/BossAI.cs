@@ -55,6 +55,8 @@ public class BossAI : BaseAi
     public EnemyInfo currentEnemyInfo;
     public GameObject effectPosObj = null;//特效位置节点
     public Transform OutLineNode;
+
+    public Transform AtkPos;
     private void Awake()
     {
         dissolve.GetMeterials();
@@ -159,7 +161,7 @@ public class BossAI : BaseAi
             case AIState.Attack: Attack(); break;
             case AIState.Land:
                 navMeshAgent.speed = currentEnemyInfo.walkSpeed;
-                navMeshAgent.destination = player.transform.position;
+                navMeshAgent.destination = player.transform.position;                
                 ResuemNaviGation();
                 break;
             case AIState.Chase:
@@ -456,9 +458,15 @@ public class BossAI : BaseAi
         return point;
     }
     private GameObject attackTarget;
+
+    public void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
+    }
+    public float AtkRadius = 3f;
     private  void AttackEvent()
     {
-        Collider[] colliders = Physics.OverlapSphere(effectPosObj.transform.position, 3f, 1 << LayerMask.NameToLayer("Player"));
+        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
         if (enemyType == EnemyType.血猿)
         {
             GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Smoke"), smokePoint.transform);

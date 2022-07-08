@@ -37,10 +37,10 @@ public class LevelUpPanel : MonoBehaviour
             PlayerCtrl.Instance.currentPlayerData.hp = PlayerCtrl.Instance.currentPlayerData.maxHp;
             Messenger.Broadcast("UpDatePlayerInfo");
 
-            if (PlayerCtrl.Instance.currentPlayerData.lv>=10)
+            if (PlayerCtrl.Instance.currentPlayerData.lv >= 10 && PlayerCtrl.Instance.currentPlayerData.exp >= PlayerCtrl.Instance.currentPlayerData.maxExp)//Éý½×Ìõ¼þ
             {
                 PlayerCtrl.Instance.currentPlayerData.lv = 10;
-                Messenger.Broadcast("CanBigUp"); 
+                Messenger.Broadcast("CanBigUp");
             }
         });
     }   

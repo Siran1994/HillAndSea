@@ -39,18 +39,30 @@ public class BossDoor : MonoBehaviour
                                  SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                  PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                 TimeManager.DelayCallBack(2f, delegate
+                                  {
+                                      SceneCtrl.Instance.DesertSceneDoor.SetActive(false);
+                                  });
                                  break;
                              case 1:
                                  startPos = SceneCtrl.Instance.ForestSceneReturnPos;
                                  SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                  PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                 TimeManager.DelayCallBack(2f, delegate
+                                 {
+                                     SceneCtrl.Instance.ForestSceneDoor.SetActive(false);
+                                 });
                                  break;
                              case 2:
                                  startPos = SceneCtrl.Instance.VolcanoSceneeturnPos;
                                  SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                  PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                 TimeManager.DelayCallBack(2f, delegate
+                                 {
+                                     SceneCtrl.Instance.VolcanoSceneDoor.SetActive(false);
+                                 });
                                  break;
                          }
                      });                   

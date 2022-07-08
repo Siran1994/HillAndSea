@@ -34,6 +34,7 @@ public class CheckEnemy : MonoBehaviour
                 return;
             }
             BossAI.hpPanel.SetActive(true);
+            Messenger.Broadcast("FindBoss", BossAI);
         }        
     }
 

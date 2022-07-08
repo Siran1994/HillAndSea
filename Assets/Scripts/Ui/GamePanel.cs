@@ -70,12 +70,19 @@ public class GamePanel : MonoBehaviour
     }
     private void UpdatePlayerExp(float exp)//更新玩家信息
     {
-        PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + exp + "</color>点经验");
-        PlayerCtrl.Instance.currentPlayerData.exp += exp;        
-        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / PlayerCtrl.Instance.currentPlayerData.maxExp;
-        if (PlayerCtrl.Instance.currentPlayerData.exp>= PlayerCtrl.Instance.currentPlayerData.maxExp)
+        PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + exp + "</color>点经验");       
+        if (PlayerCtrl.Instance.currentPlayerData.exp + exp >= PlayerCtrl.Instance.currentPlayerData.maxExp && PlayerCtrl.Instance.currentPlayerData.lv >= 10)
         {
-            PlayerCtrl.Instance.currentPlayerData.exp = 0;           
+            PlayerCtrl.Instance.ShowMissonTips("当前阶段已满级,请升阶进化!");
+            PlayerCtrl.Instance.currentPlayerData.exp = PlayerCtrl.Instance.currentPlayerData.maxExp;
+            Messenger.Broadcast("CanBigUp");
+            expProgress.fillAmount = 1;
+        }
+        else
+        {
+            PlayerCtrl.Instance.currentPlayerData.exp += exp;
+            expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / PlayerCtrl.Instance.currentPlayerData.maxExp;
+            PlayerCtrl.Instance.currentPlayerData.exp = 0;
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                 PlayerCtrl.Instance.ModelNode);
             PlayerCtrl.Instance.currentPlayerData.scaleRate += 0.1f;
@@ -83,11 +90,11 @@ public class GamePanel : MonoBehaviour
                 , 1);
 
             TimeManager.DelayCallBack(2f, delegate
-             {
-                 LvUpPanel.SetActive(true);
-                 Messenger.Broadcast("PlayerLvUp");
-                 Destroy(effct, 2f);
-             });            
+            {
+                LvUpPanel.SetActive(true);
+                Messenger.Broadcast("PlayerLvUp");
+                Destroy(effct, 2f);
+            });
         }
     }
 
@@ -145,6 +152,22 @@ public class GamePanel : MonoBehaviour
                             PlayerCtrl.Instance.currentPlayerData.name,
                             PlayerCtrl.Instance.currentPlayerData.classInfo,
                             PlayerCtrl.Instance.currentPlayerData.describe);
+
+                        switch (PlayerCtrl.Instance.currentPlayerData.classInfo)
+                        {
+                            case "荒兽":
+                                SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
+                                PlayerCtrl.Instance.ShowMissonTips("巨蝎领主已出现,请前往传送门挑战!");
+                                break;
+                            case "幻兽":
+                                SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
+                                PlayerCtrl.Instance.ShowMissonTips("猿王领主已出现,请前往传送门挑战!");
+                                break;
+                            case "神兽":
+                                SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
+                                PlayerCtrl.Instance.ShowMissonTips("火龙领主已出现,请前往传送门挑战!");
+                                break;                           
+                        }
                     });
                 });                
 

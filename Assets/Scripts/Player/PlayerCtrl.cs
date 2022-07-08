@@ -154,7 +154,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             HealthLoopEffect.SetActive(false);
         }
-    }
+    }   
 
     private void GroundedCheck()
     {       
@@ -283,7 +283,10 @@ public class PlayerCtrl : MonoBehaviour
         isDie = true;
         isAutoRecive = false;
 
-        TimeManager.DelayCallBack(3f, delegate { GameManager.Instance.LosePanel.SetActive(true); });       
+        TimeManager.DelayCallBack(3f, delegate
+        {
+            GameManager.Instance.LosePanel.SetActive(true);
+        });       
     }
 
     private void Delay_ResetAtkCD()

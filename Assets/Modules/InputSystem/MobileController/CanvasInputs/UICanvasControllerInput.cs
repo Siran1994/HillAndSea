@@ -1,5 +1,3 @@
-using System;
-using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -85,15 +83,13 @@ namespace StarterAssets
                 EvolveBtn.gameObject.SetActive(true);
             });
 
-
-            Observable.Timer(TimeSpan.FromSeconds(0.1f))
-               .Subscribe(delegate
-               {
-                   if (PlayerCtrl.Instance.currentPlayerData.lv >= 10)
-                   {
-                       EvolveBtn.gameObject.SetActive(true);
-                   }
-               });
+            TimeManager.DelayCallBack(0.1f, delegate 
+            {
+                if (PlayerCtrl.Instance.currentPlayerData.lv >= 10 && PlayerCtrl.Instance.currentPlayerData.exp >= PlayerCtrl.Instance.currentPlayerData.maxExp)
+                {
+                    EvolveBtn.gameObject.SetActive(true);
+                }
+            });            
         }
 
 
@@ -115,11 +111,7 @@ namespace StarterAssets
                         EvolveBtn.IsDown = false;
                         EvolveBtn.gameObject.SetActive(false);
                         progress = 1;
-                        Observable.Timer(TimeSpan.FromSeconds(1f))
-                       .Subscribe(delegate
-                       {
-                           progress = 0;
-                       });
+                        TimeManager.DelayCallBack(1f, delegate { progress = 0; });
                     }
                     Messenger.Broadcast("StartToBigUp", progress,true);
                 }

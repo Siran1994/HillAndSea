@@ -33,17 +33,45 @@ public class GameManager : MonoBehaviour
     public GameObject BossTipPanel;
     public GameObject TipBg;
     public Text tip;
-    public Button ConfirmBtn;  
+    public Button ConfirmBtn;
+
+    private void Init()
+    {
+        Application.targetFrameRate = 30;
+        progress.fillAmount = 0;
+        if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
+            RewardPanel.SetActive(true);
+        else
+            RewardPanel.SetActive(false);
+        LoadingPanel.SetActive(false);
+        WinPanel.SetActive(false);
+        LosePanel.SetActive(false);
+        BossTipPanel.SetActive(false);
+    }
 
     private void Start()
     {
-        Application.targetFrameRate = 30;
-
-        progress.fillAmount = 0;
-        ResumeBtn.onClick.AddListener(delegate { });
-        AdGetBtn.onClick.AddListener(delegate { });
+        Init();
+        ResumeBtn.onClick.AddListener(delegate 
+        {
+            PlayerPrefs.SetInt("isFirstGame", 1);
+            PlayerPrefs.SetInt("isHaveRole", 0);
+            LoadingPanel.SetActive(true);
+            progress.fillAmount = 0;
+            progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
+            {
+                LevelMgr.LoadNextLv(1);
+            });
+        });
+        AdGetBtn.onClick.AddListener(delegate 
+        {
+            PlayerCtrl.Instance.ShowMissonTips("³É¹¦½âËøºìÁ«»ðÁúµ°!");
+            RewardPanel.SetActive(false);
+        });
         ReStartBtn.onClick.AddListener(delegate
         {
+            LoadingPanel.SetActive(true);
+            progress.fillAmount = 0;
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
                 PlayerCtrl.Instance.PlayerInitialInfo();
@@ -68,6 +96,7 @@ public class GameManager : MonoBehaviour
                     Messenger.Broadcast("InitData");
                     Destroy(effct, 2f);
                     PlayerCtrl.Instance.isDie = false;
+                    PlayerCtrl.Instance.transform.position = new Vector3(PlayerCtrl.Instance.transform.position.x, 32f, PlayerCtrl.Instance.transform.position.z);
                 });
             });          
         });      

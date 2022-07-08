@@ -5,6 +5,10 @@ public class PlayerModelCtrl : MonoBehaviour
 {
     public PlayerType playerType;
     public SphereCollider sphereCollider;
+
+    public Transform AtkPos;
+    public float AtkRadius = 2f;
+
     private void Start()
     {
         TryGetComponent(out sphereCollider);
@@ -13,8 +17,19 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             isStartToEat = isTrue;
         });
+
+        Messenger.AddListener("FindBoss", (BossAI bossAI) =>
+        {
+            CurrentBoss = bossAI;
+        });
     }
 
+    public void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
+    }
+
+    BossAI CurrentBoss = null;
     public void AttackEvent()
     {
         if (PlayerCtrl.Instance.currentPlayerData.playerType== playerType)
@@ -25,7 +40,7 @@ public class PlayerModelCtrl : MonoBehaviour
             if (isCanEat)
                 return;
 
-            Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 1.5f, transform.position.z), 2, 1 << LayerMask.NameToLayer("Enemy"));
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy"));
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
@@ -38,7 +53,6 @@ public class PlayerModelCtrl : MonoBehaviour
                 {
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
-
                     var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
                     var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -53,33 +67,37 @@ public class PlayerModelCtrl : MonoBehaviour
 
                         CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                         TimeManager.DelayCallBack(1f, delegate
-                         {
-                             sphereCollider.enabled = true;
-                         });                                               
-                    }
-                }
-                if (colliders[0].transform.CompareTag("Boss"))
-                {
-                    var CurrentBoss = colliders[0].transform.GetComponent<BossAI>();
-                    var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentBoss.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                    if (CurrentBoss.currentEnemyInfo.hp <= 0)
-                        return;
-                    CurrentBoss.UpdateEnemyHp(damage);
-                    CameraCtrl.Instance.PlayCameraShake();
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentBoss.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
-                    Messenger.Broadcast("ShowEnemyInfo", CurrentBoss.currentEnemyInfo, true);
-                    if (CurrentBoss.currentEnemyInfo.hp <= 0)
-                    {
-                        Debug.Log("BossËÀÍö");
-
-                        CurrentBoss.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-
-                        TimeManager.DelayCallBack(1f, delegate
                         {
                             sphereCollider.enabled = true;
-                        });                       
+                        });
                     }
-                }              
+                }
+
+                for (int i = 0; i < colliders.Length; i++)
+                {                   
+                    if (colliders[i].transform.CompareTag("Boss"))
+                    {                     
+                        var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentBoss.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                        if (CurrentBoss.currentEnemyInfo.hp <= 0)
+                            return;
+                        CurrentBoss.UpdateEnemyHp(damage);
+                        CameraCtrl.Instance.PlayCameraShake();
+                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentBoss.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                        Messenger.Broadcast("ShowEnemyInfo", CurrentBoss.currentEnemyInfo, true);
+                        if (CurrentBoss.currentEnemyInfo.hp <= 0)
+                        {
+                            Debug.Log("BossËÀÍö");
+
+                            CurrentBoss.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+
+                            TimeManager.DelayCallBack(1f, delegate
+                            {
+                                sphereCollider.enabled = true;
+                            });
+                        }
+                        return;
+                    }
+                }             
             }
         }        
     }
@@ -95,7 +113,7 @@ public class PlayerModelCtrl : MonoBehaviour
             chaseTarget = null;          
             if (isCanEat&& isStartToEat)
             {
-                Collider[] colliders = Physics.OverlapSphere(new Vector3(transform.position.x, transform.position.y + 2f, transform.position.z), 3, 1 << LayerMask.NameToLayer("EnemyDie"));
+                Collider[] colliders = Physics.OverlapSphere(AtkPos.position, 3, 1 << LayerMask.NameToLayer("EnemyDie"));
                 if (colliders.Length > 0)
                 {
                     if (!colliders[0].gameObject.activeInHierarchy)
@@ -157,13 +175,25 @@ public class PlayerModelCtrl : MonoBehaviour
                                    switch (CurrentEnemy.enemyType)
                                    {
                                        case EnemyType.¾ÞÐ«:
+                                           TimeManager.DelayCallBack(2.5f, delegate
+                                           {
+                                               PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°Ü¾ÞÐ«!!!");
+                                           });
                                            break;
                                        case EnemyType.ÑªÔ³:
+                                           TimeManager.DelayCallBack(2.5f, delegate
+                                           {
+                                               PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÑªÔ³!!!");
+                                           });
                                            break;
                                        case EnemyType.»ðÁú:
                                            TimeManager.DelayCallBack(2.5f, delegate
                                             {
                                                 PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°Ü×îÖÕBoss!!!");
+                                                TimeManager.DelayCallBack(1f, delegate 
+                                                {
+                                                    GameManager.Instance.WinPanel.SetActive(true);
+                                                });
                                             });                                                                               
                                            break;
                                    }

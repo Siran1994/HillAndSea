@@ -94,8 +94,7 @@ public class UiManager : MonoBehaviour
             });
         });        
     }
-
-    Tween tween;
+    
     private void Update()
     {
         if (HatchBtn.IsDown)
@@ -113,8 +112,7 @@ public class UiManager : MonoBehaviour
                 HatchBtn.gameObject.SetActive(false);
                 HatchProgress.fillAmount = 1;
                 HatchProgress.transform.parent.gameObject.SetActive(false);
-                DrawPanel.hatchEgg.ShowOrNot(false);
-                StartGameBtn.gameObject.SetActive(true);
+                DrawPanel.hatchEgg.ShowOrNot(false);              
 
                 PlayerPrefs.SetInt("isHaveRole", 1);
                 ShowPlayerModel(true);
@@ -151,6 +149,7 @@ public class UiManager : MonoBehaviour
                 .OnComplete(delegate
                 {
                     PlayerMaterial.shader = oldShader;
+                    StartGameBtn.gameObject.SetActive(true);
                 });
             PlayerModel.transform.localScale = Vector3.zero * 0.3f;
             PlayerModel.transform.DOScale(Vector3.one * 4.5f, 0.5f);

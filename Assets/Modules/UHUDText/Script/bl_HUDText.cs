@@ -36,15 +36,15 @@ public class bl_HUDText : MonoBehaviour {
         }
     }
     
-    void OnDisable()
-    {
-        for (int i = 0; i < texts.Count; i++ )
-        {
-            Destroy(texts[i].Rect.gameObject);
-            texts[i] = null;
-            texts.Remove(texts[i]);
-        }
-    }
+    //void OnDisable()
+    //{
+    //    for (int i = 0; i < texts.Count; i++ )
+    //    {
+    //        Destroy(texts[i].Rect.gameObject);
+    //        texts[i] = null;
+    //        texts.Remove(texts[i]);
+    //    }
+    //}
 
     bool isOver = false;
 
