@@ -14,13 +14,13 @@ public class PlayerTable : ScriptableObject
             if (instance == null)
             {
                 PlayerTable PlayerTable = (PlayerTable)Resources.Load("PlayerTable");
-                instance = PlayerTable;
+                instance = PlayerTable;                
             }
             return instance;
         }
     }
 
-    public PlayerInfo[] playerInfos;   
+    public PlayerInfo[] playerInfos;
     public PlayerInfo GetPlayerInfo(PlayerType playerType)
     {
 
@@ -33,10 +33,126 @@ public class PlayerTable : ScriptableObject
             case PlayerType.地龙:
                 return playerInfos[2];
             case PlayerType.迅猛龙:
-                return playerInfos[3];           
-        }                  
+                return playerInfos[3];
+        }
         return playerInfos[0];
+    }   
+
+    public StateType stateType;//阶段;
+    public MonsterId monsterId;
+    public int lv;
+    public string monsterName;    
+    public string describe;   
+    public float hpReceiveRate;
+    public float hp;
+    public float maxHp;
+    public float exp;
+    public float maxExp;
+    public float def;
+    public float atkValue;
+    public float walkSpeed;
+    public float runSpeed;
+    public float scaleRate;
+    [ShowAssetPreview()]
+    public GameObject prefab;
+    [ShowAssetPreview]
+    public Sprite headPortrait;
+
+    [Header("幼兽池")]
+    public MonsterPool Y_Pool;
+    [Header("猛兽池")]
+    public MonsterPool M_Pool;
+    [Header("荒兽池")]
+    public MonsterPool H_Pool;
+    [Header("幻兽池")]
+    public MonsterPool A_Pool;
+    [Header("神兽池")]
+    public MonsterPool S_Pool;
+
+    public void InitPlayerData(StateType stateType)
+    {
+        MonsterPool tmpPool = null;
+        switch (stateType)
+        {
+            case StateType.幼兽:
+                tmpPool = Y_Pool;
+                break;
+            case StateType.猛兽:
+                tmpPool = M_Pool;
+                break;
+            case StateType.荒兽:
+                tmpPool = H_Pool;
+                break;
+            case StateType.幻兽:
+                tmpPool = A_Pool;
+                break;
+            case StateType.神兽:
+                tmpPool = S_Pool;
+                break;           
+        }      
+        monsterId = tmpPool.GetMonster().monsterId;
+        lv = 1;
+        monsterName = tmpPool.GetMonster().name;
+        describe = tmpPool.GetMonster().describe;
+        hpReceiveRate= tmpPool.hpReceiveRate;
+        hp = tmpPool.hp;
+        maxHp = hp;
+        exp = 0;
+        maxExp = exp;
+        def = tmpPool.def;
+        atkValue= tmpPool.atkValue;
+        walkSpeed = tmpPool.walkSpeed;
+        runSpeed = tmpPool.runSpeed;
+        scaleRate = 1;
+        prefab = tmpPool.GetMonster().prefab;
+        headPortrait = tmpPool.headPortrait;
     }
+}
+
+
+
+
+[Serializable]
+public class MonsterData
+{
+    public MonsterId monsterId;//类型
+    public string name;   //名字   
+    public string describe;//描述
+    public int rate;//孵化概率
+    [ShowAssetPreview(32, 32)]
+    public GameObject prefab;//模型
+}
+
+[Serializable]
+public class MonsterPool
+{
+    [Header("基础属性")]
+    public StateType stateType;//阶段
+    public float hp;//初始血量
+    public float hpReceiveRate;//恢复速度
+    public float atkValue;//攻击力
+    public float def;//防御
+    public float walkSpeed;//移动速度
+    public float runSpeed;//奔跑速度
+
+    [ShowAssetPreview(32,32)]
+    public Sprite headPortrait;
+    public MonsterData[] Monsters;
+
+    public MonsterData GetMonster()
+    {       
+        int rate = UnityEngine.Random.Range(0, 100);
+
+        for (int i = 0; i < Monsters.Length; i++)
+        {
+            if (Monsters[i].rate >= rate)
+            {
+                return Monsters[i];
+            }
+        }
+        return null;
+    }
+
 }
 
 [Serializable]
@@ -51,7 +167,7 @@ public class PlayerInfo
     public float hp;
     public float maxHp;
     public float exp;
-    public float maxExp;  
+    public float maxExp;
     public float def;
     public float atkValue;
     public float walkSpeed;
@@ -61,26 +177,4 @@ public class PlayerInfo
     public GameObject prefab;
     [ShowAssetPreview]
     public Sprite headPortrait;
-   
-    //public float HP
-    //{
-    //    get
-    //    {
-    //        return hp;
-    //    }
-    //    set
-    //    {
-    //        if (hp != value)
-    //        {
-    //            hp = value;                
-    //            OnHpChanged();                
-    //        }
-    //    }
-    //}
-
-    //public void OnHpChanged()
-    //{
-    //    Debug.Log("Hp发生了变化");
-    //}
-
 }

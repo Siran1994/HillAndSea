@@ -115,6 +115,8 @@ public class UiManager : MonoBehaviour
                 DrawPanel.hatchEgg.ShowOrNot(false);              
 
                 PlayerPrefs.SetInt("isHaveRole", 1);
+              //  PlayerTable.Instance.InitPlayerData(StateType.√Õ ﬁ);
+
                 ShowPlayerModel(true);
 
                 TimeManager.DelayCallBack(1f, delegate

@@ -30,15 +30,6 @@ public enum EnemyType
     ÑªÔ³,
     »ğÁú
 }
-
-public enum PlayerType
-{
-    ÏÉÑò = 0,
-    ÷è÷ë,
-    µØÁú,
-    Ñ¸ÃÍÁú,
-}
-
 public enum EffectType
 {
     Blood,//³öÑª
@@ -48,12 +39,29 @@ public enum EffectType
     BigUpOver,//½ø½×Íê³É
 }
 
-public enum EggType
+public enum MonsterId
 {
-    »Ä¹ÅÈÛÑÒµ°,
-    ºìÁ«»ğÁúµ°,
-    ½ğìÍ÷ë¼×µ°,
-    ĞşÚ¤ËÄ¼«µ°,
-    »ÃÄ§ËøĞÄµ°
+    None,
+    ÏÉÑò,
+    ÷è÷ë,
+    Ñ¸ÃÍÁú,
+    µØÁú,
+  
 }
 
+public enum StateType
+{  
+    Ó×ÊŞ,
+    ÃÍÊŞ,
+    »ÄÊŞ,
+    »ÃÊŞ,
+    ÉñÊŞ
+}
+
+public enum PlayerType
+{    
+    ÏÉÑò = 0,
+    ÷è÷ë,
+    µØÁú,
+    Ñ¸ÃÍÁú,
+}
