@@ -50,8 +50,8 @@ public enum MonsterId
 }
 
 public enum StateType
-{  
-    Ó×ÊŞ,
+{
+    Ó×ÊŞ = 0,
     ÃÍÊŞ,
     »ÄÊŞ,
     »ÃÊŞ,

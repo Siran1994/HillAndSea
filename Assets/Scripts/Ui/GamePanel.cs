@@ -70,32 +70,35 @@ public class GamePanel : MonoBehaviour
     }
     private void UpdatePlayerExp(float exp)//更新玩家信息
     {
-        PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + exp + "</color>点经验");       
-        if (PlayerCtrl.Instance.currentPlayerData.exp + exp >= PlayerCtrl.Instance.currentPlayerData.maxExp && PlayerCtrl.Instance.currentPlayerData.lv >= 10)
-        {
-            PlayerCtrl.Instance.ShowMissonTips("当前阶段已满级,请升阶进化!");
-            PlayerCtrl.Instance.currentPlayerData.exp = PlayerCtrl.Instance.currentPlayerData.maxExp;
-            Messenger.Broadcast("CanBigUp");
-            expProgress.fillAmount = 1;
-        }
-        else
-        {
-            PlayerCtrl.Instance.currentPlayerData.exp += exp;
-            expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / PlayerCtrl.Instance.currentPlayerData.maxExp;
-            PlayerCtrl.Instance.currentPlayerData.exp = 0;
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
-                PlayerCtrl.Instance.ModelNode);
-            PlayerCtrl.Instance.currentPlayerData.scaleRate += 0.1f;
-            PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.one * PlayerCtrl.Instance.currentPlayerData.scaleRate
-                , 1);
+        PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + exp + "</color>点经验");
+        PlayerCtrl.Instance.currentPlayerData.exp += exp;
+        expProgress.fillAmount = PlayerCtrl.Instance.currentPlayerData.exp / PlayerCtrl.Instance.currentPlayerData.maxExp;
+        PlayerCtrl.Instance.currentPlayerData.exp = 0;
+        GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
+            PlayerCtrl.Instance.ModelNode);
+        PlayerCtrl.Instance.currentPlayerData.scaleRate += 0.1f;
+        PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.one * PlayerCtrl.Instance.currentPlayerData.scaleRate
+            , 1);
 
-            TimeManager.DelayCallBack(2f, delegate
-            {
-                LvUpPanel.SetActive(true);
-                Messenger.Broadcast("PlayerLvUp");
-                Destroy(effct, 2f);
-            });
-        }
+        TimeManager.DelayCallBack(2f, delegate
+        {
+            LvUpPanel.SetActive(true);
+            Messenger.Broadcast("PlayerLvUp");
+            Destroy(effct, 2f);
+        });
+
+
+        //if (PlayerCtrl.Instance.currentPlayerData.exp + exp >= PlayerCtrl.Instance.currentPlayerData.maxExp && PlayerCtrl.Instance.currentPlayerData.lv >= 10)
+        //{
+        //    PlayerCtrl.Instance.ShowMissonTips("当前阶段已满级,请升阶进化!");
+        //    PlayerCtrl.Instance.currentPlayerData.exp = PlayerCtrl.Instance.currentPlayerData.maxExp;
+        //    Messenger.Broadcast("CanBigUp");
+        //    expProgress.fillAmount = 1;
+        //}
+        //else
+        //{
+           
+        //}
     }
 
     void ShowEnemyInfo(EnemyInfo enemyInfo,bool IsShow)

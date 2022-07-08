@@ -85,7 +85,7 @@ namespace StarterAssets
 
             TimeManager.DelayCallBack(0.1f, delegate 
             {
-                if (PlayerCtrl.Instance.currentPlayerData.lv >= 10 && PlayerCtrl.Instance.currentPlayerData.exp >= PlayerCtrl.Instance.currentPlayerData.maxExp)
+                if (PlayerCtrl.Instance.currentPlayerData.lv >= 10)
                 {
                     EvolveBtn.gameObject.SetActive(true);
                 }

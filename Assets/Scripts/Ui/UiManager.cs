@@ -115,8 +115,6 @@ public class UiManager : MonoBehaviour
                 DrawPanel.hatchEgg.ShowOrNot(false);              
 
                 PlayerPrefs.SetInt("isHaveRole", 1);
-              //  PlayerTable.Instance.InitPlayerData(StateType.√Õ ﬁ);
-
                 ShowPlayerModel(true);
 
                 TimeManager.DelayCallBack(1f, delegate
@@ -132,7 +130,8 @@ public class UiManager : MonoBehaviour
     void ShowPlayerModel(bool IsPlayScaleAni = false)
     {
         var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-        var PlayerModel = Instantiate(PlayerTable.Instance.GetPlayerInfo((PlayerType)MonsterID).prefab, ModelNode);
+        PlayerTable.Instance.InitPlayerData((StateType)MonsterID);       
+        var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
         if (IsPlayScaleAni)
@@ -143,7 +142,7 @@ public class UiManager : MonoBehaviour
             Debug.Log(oldShader);
             PlayerMaterial.shader = shader;
             float v = 5;
-            DOTween.To(() => v, x => v = x, 0, 5f)
+            DOTween.To(() => v, x => v = x, 0, 3f)
                 .OnUpdate(delegate
                 {
                     PlayerMaterial.SetFloat("_FresnelBright", v);
@@ -153,7 +152,7 @@ public class UiManager : MonoBehaviour
                     PlayerMaterial.shader = oldShader;
                     StartGameBtn.gameObject.SetActive(true);
                 });
-            PlayerModel.transform.localScale = Vector3.zero * 0.3f;
+            PlayerModel.transform.localScale = Vector3.zero;
             PlayerModel.transform.DOScale(Vector3.one * 4.5f, 0.5f);
         }
         else
