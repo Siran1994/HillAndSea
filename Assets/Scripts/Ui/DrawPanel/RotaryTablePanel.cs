@@ -200,10 +200,13 @@ public class RotaryTablePanel : MonoBehaviour
             Debug.Log("恭喜您中奖，中奖物品索引是：" + index + "号");
             TimeManager.DelayCallBack(1.5f, delegate
              {
+                 UiManager.Instance.LuckyGetPanel.transform.localScale = Vector3.zero;
                  UiManager.Instance.LuckyGetPanel.SetActive(true);
+                 UiManager.Instance.LuckyGetPanel.transform.DOScale(Vector3.one, 0.5f);
+
                  UiManager.Instance.LuckyGetEggImg.sprite = UiManager.Instance.EggSprites[index];
                  PlayerPrefs.SetInt("EggId", index);
-                 hatchEgg.Eggs[index].transform.DOLocalMoveY(hatchEgg.Eggs[index].transform.localPosition.y + 0.3f, 1f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo);
+                // hatchEgg.Eggs[index].transform.DOLocalMoveY(hatchEgg.Eggs[index].transform.localPosition.y + 0.3f, 1f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo);
              });                   
         }
     }    

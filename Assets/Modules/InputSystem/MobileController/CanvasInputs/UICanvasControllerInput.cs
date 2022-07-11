@@ -42,28 +42,7 @@ namespace StarterAssets
             BookBtn.onClick.AddListener(delegate
             {
                 Debug.Log("点击图鉴");
-            });           
-
-            //EvolveBtn.OnDoubleClick.AddListener(delegate
-            //{
-            //    Debug.Log("双击开始进化");
-            //    progress += 0.12f;
-            //    Messenger.Broadcast("StartToBigUp", progress);
-            //    PlayerCtrl.Instance.canMove = false;
-            //});
-            //EvolveBtn.OnLongPress.AddListener(delegate
-            //{
-            //    Debug.Log("长按开始进化");
-            //    PlayerCtrl.Instance.canMove = false;
-            //    if (EvolveBtn.IsDown)
-            //    {
-            //        InvokeRepeating("LongPress", 0f, 0f);
-            //    }
-            //    else
-            //    {
-            //        CancelInvoke("LongPress");
-            //    }               
-            //});
+            });          
 
             EatBtn.onClick.AddListener(delegate
             {
@@ -83,15 +62,14 @@ namespace StarterAssets
                 EvolveBtn.gameObject.SetActive(true);
             });
 
-            TimeManager.DelayCallBack(0.1f, delegate 
+            TimeManager.DelayCallBack(0.05f, delegate 
             {
-                if (PlayerCtrl.Instance.currentPlayerData.lv >= 10)
+                if (PlayerTable.Instance.IsCanBig())//升阶条件
                 {
                     EvolveBtn.gameObject.SetActive(true);
                 }
             });            
         }
-
 
         private void Update()
         {

@@ -8,9 +8,7 @@ using DG.Tweening;
 
 public class PlayerCtrl : MonoBehaviour
 {
-    public static PlayerCtrl Instance;
-
-    public PlayerInfo currentPlayerData;
+    public static PlayerCtrl Instance;  
 
     [Header("Player")]
     [Header("移动速度")]
@@ -69,33 +67,15 @@ public class PlayerCtrl : MonoBehaviour
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         TryGetComponent(out _controller);
         TryGetComponent(out _input);
+       
+        InitInfo();//根据玩家的选择             
+    }  
 
-        var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-        InitInfo((PlayerType)MonsterID);//根据玩家的选择             
-    }
-
-
-    public void PlayerInitialInfo()//玩家初始值
-    {
-        PlayerPrefs.SetInt("MonsterID", 0);
-        var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-        currentPlayerData = PlayerTable.Instance.GetPlayerInfo((PlayerType)MonsterID);
-        currentPlayerData.lv = 1;
-        currentPlayerData.hpReceiveRate = 10;
-        currentPlayerData.hp = 100;
-        currentPlayerData.maxHp = 100;
-        currentPlayerData.exp = 200;
-        currentPlayerData.maxExp = 200;
-        currentPlayerData.def = 10;
-        currentPlayerData.atkValue = 20;
-    }
-
-    public void InitInfo(PlayerType playerType,bool IsPlayScaleAni=false)
-    {       
-        currentPlayerData = PlayerTable.Instance.GetPlayerInfo(playerType);
-        MoveSpeed = currentPlayerData.walkSpeed;
-        RunSpeed = currentPlayerData.runSpeed;
-        PlayerModel = Instantiate(currentPlayerData.prefab, ModelNode);      
+    public void InitInfo(bool IsPlayScaleAni=false)
+    {      
+        MoveSpeed = PlayerTable.Instance.walkSpeed;
+        RunSpeed = PlayerTable.Instance.runSpeed;
+        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);      
         PlayerModel.transform.localPosition = new Vector3(0, 0, -0.5f);
         meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
 
@@ -116,10 +96,10 @@ public class PlayerCtrl : MonoBehaviour
                     PlayerMaterial.shader= oldShader;
                 });
             PlayerModel.transform.localScale = Vector3.zero * 0.3f;
-            PlayerModel.transform.DOScale(Vector3.one * currentPlayerData.scaleRate, 0.1f).OnComplete(delegate { canMove = true; });
+            PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.scaleRate, 0.1f).OnComplete(delegate { canMove = true; });
         }
         else
-            PlayerModel.transform.localScale = Vector3.one * currentPlayerData.scaleRate;
+            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.scaleRate;
         _animator = PlayerModel.GetComponent<Animator>();        
     }
 
@@ -132,7 +112,7 @@ public class PlayerCtrl : MonoBehaviour
             JumpAndGravity();
         if (canMove)
             Move();
-        if (isAutoRecive && currentPlayerData.hp < currentPlayerData.maxHp)
+        if (isAutoRecive && PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
         {
             HealthLoopEffect.SetActive(true);
 
@@ -140,13 +120,13 @@ public class PlayerCtrl : MonoBehaviour
             if (interval>=3)
             {
                 interval = 0;
-                currentPlayerData.hp += currentPlayerData.hpReceiveRate;
-                if (currentPlayerData.hp >= currentPlayerData.maxHp)
+                PlayerTable.Instance.hp += PlayerTable.Instance.hpReceiveRate;
+                if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
                 {
                     isAutoRecive = false;
-                    currentPlayerData.hp = currentPlayerData.maxHp;
+                    PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDRoot.NewText("+ " + (int)currentPlayerData.hpReceiveRate, this.transform, Color.green, 4, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                HUDRoot.NewText("+ " + (int)PlayerTable.Instance.hpReceiveRate, this.transform, Color.green, 4, 20f, 0.5f, 0f, bl_Guidance.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }
@@ -230,8 +210,33 @@ public class PlayerCtrl : MonoBehaviour
         _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
         _animator.SetFloat("Speed", _animationBlend);
-        _animator.SetFloat("MotionSpeed", inputMagnitude);         
-    }   
+        _animator.SetFloat("MotionSpeed", inputMagnitude);
+
+        //if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Atk_1")&& _animationBlend>2f)
+        //{
+        //    _animator.speed = 100;
+        //    if (_animator.GetCurrentAnimatorStateInfo(0).normalizedTime>0.9f)
+        //    {
+        //        _animator.speed = 1;
+        //    }
+           
+        //}
+        //if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Atk_2") && _animationBlend > 2f)
+        //{
+        //    _animator.speed = 100;
+        //    if (_animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.9f)
+        //    {
+        //        _animator.speed = 1;
+        //    }
+        //}
+        //if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Hurt"))
+        //{
+        //    Debug.Log(_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
+        //}
+    }
+
+    
+
 
     //攻击
     bool isAtkCD = true;
@@ -299,11 +304,11 @@ public class PlayerCtrl : MonoBehaviour
         _animator.Play("Hurt");
         CancelInvoke("PlayerAutoReceive");
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
-        currentPlayerData.hp -= damage;
+        PlayerTable.Instance.hp -= damage;
         HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 4f, bl_Guidance.Damage);
-        if (currentPlayerData.hp <= 0)
+        if (PlayerTable.Instance.hp <= 0)
         {
-            currentPlayerData.hp = 0;
+            PlayerTable.Instance.hp = 0;
             Die();
         }
         Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息

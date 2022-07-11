@@ -61,7 +61,8 @@ public class SkillIndicator : MonoBehaviour
         RaycastHit raycastHit;
         if (Physics.Raycast(ray, out raycastHit, 10, 1 << LayerMask.NameToLayer("Terrain")))
         {
-            pos = raycastHit.point;
+            pos = raycastHit.point+new Vector3(0,.2f,0);
+            Debug.DrawRay(nearObj.transform.position, Vector3.down, Color.green);
         }
         return pos;
     }
@@ -76,7 +77,7 @@ public class SkillIndicator : MonoBehaviour
             nearObj = GameObject.FindGameObjectWithTag("Player").gameObject;          
             for (int i = 0; i < colliders.Length; i++)
             {
-                var damage = (targetAI.currentEnemyInfo.atkValue - PlayerCtrl.Instance.currentPlayerData.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
+                var damage = (targetAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
                 PlayerCtrl.Instance.UpdatePlayerHp(damage);
             }
             if (targetAI.enemyType == EnemyType.巨蝎)

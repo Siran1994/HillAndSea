@@ -74,14 +74,14 @@ public class GameManager : MonoBehaviour
             progress.fillAmount = 0;
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
-                PlayerCtrl.Instance.PlayerInitialInfo();
+                PlayerPrefs.SetInt("StageID", 0);
                 LevelMgr.LoadNextLv(1);
             });
         });
         AdReceiveBtn.onClick.AddListener(delegate 
         {
             LosePanel.SetActive(false);
-            PlayerCtrl.Instance.currentPlayerData.hp = PlayerCtrl.Instance.currentPlayerData.maxHp;
+            PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
 
             TimeManager.DelayCallBack(0.8f, delegate 
             {
@@ -89,9 +89,8 @@ public class GameManager : MonoBehaviour
                 {
                     Destroy(PlayerCtrl.Instance.PlayerModel);
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
-                    PlayerCtrl.Instance.ModelNode);
-                    var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-                    PlayerCtrl.Instance.InitInfo((PlayerType)MonsterID, false);
+                    PlayerCtrl.Instance.ModelNode);                   
+                    PlayerCtrl.Instance.InitInfo(false);
                     PlayerCtrl.Instance.canMove = true;
                     Messenger.Broadcast("InitData");
                     Destroy(effct, 2f);
@@ -125,6 +124,7 @@ public class GameManager : MonoBehaviour
 
     public void ShowLoadingPanel()
     {
+        progress.fillAmount = 0;
         LoadingPanel.SetActive(true);
         progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
         {

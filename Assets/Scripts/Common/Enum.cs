@@ -40,13 +40,11 @@ public enum EffectType
 }
 
 public enum MonsterId
-{
-    None,
+{  
     ÏÉÑò,
     ÷è÷ë,
     Ñ¸ÃÍÁú,
-    µØÁú,
-  
+    µØÁú,  
 }
 
 public enum StateType
@@ -56,12 +54,4 @@ public enum StateType
     »ÄÊŞ,
     »ÃÊŞ,
     ÉñÊŞ
-}
-
-public enum PlayerType
-{    
-    ÏÉÑò = 0,
-    ÷è÷ë,
-    µØÁú,
-    Ñ¸ÃÍÁú,
 }

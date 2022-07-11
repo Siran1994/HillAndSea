@@ -18,28 +18,11 @@ public class PlayerTable : ScriptableObject
             }
             return instance;
         }
-    }
-
-    public PlayerInfo[] playerInfos;
-    public PlayerInfo GetPlayerInfo(PlayerType playerType)
-    {
-
-        switch (playerType)
-        {
-            case PlayerType.仙羊:
-                return playerInfos[0];
-            case PlayerType.麒麟:
-                return playerInfos[1];
-            case PlayerType.地龙:
-                return playerInfos[2];
-            case PlayerType.迅猛龙:
-                return playerInfos[3];
-        }
-        return playerInfos[0];
-    }   
+    } 
 
     public StateType stateType;//阶段;
     public MonsterId monsterId;
+    public string classInfo;
     public string monsterName;
     public string describe;
     public int lv = 1;
@@ -91,22 +74,47 @@ public class PlayerTable : ScriptableObject
                 break;           
         }
         stateType = _stateType;
-        monsterId = tmpPool.GetMonster().monsterId;     
-        monsterName = tmpPool.GetMonster().name;
-        describe = tmpPool.GetMonster().describe;
-        hpReceiveRate += tmpPool.hpReceiveRate;
-        hp += tmpPool.hp;
-        maxHp = hp;
-        atkValue += tmpPool.atkValue;
-        def += tmpPool.def;
-        walkSpeed = tmpPool.walkSpeed;
-        runSpeed = tmpPool.runSpeed;       
-        prefab = tmpPool.GetMonster().prefab;
-        headPortrait = tmpPool.headPortrait;        
+        if (PlayerPrefs.GetInt("isHaveRole") == 0)//创建角色前初始化玩家数据
+        {
+            lv = 1;
+            hpReceiveRate = 0;
+            exp = 0;
+            maxExp = 60;
+            hp = 0;
+            atkValue = 0;
+            def = 0;
+            walkSpeed = 0;
+            runSpeed = 0;
+            scaleRate = 1;
+
+            classInfo = tmpPool.classInfo;
+            monsterId = tmpPool.GetMonster().monsterId;
+            monsterName = tmpPool.GetMonster().name;
+            describe = tmpPool.GetMonster().describe;
+            hpReceiveRate += tmpPool.hpReceiveRate;
+            hp += tmpPool.hp;
+            maxHp = hp;
+            atkValue += tmpPool.atkValue;
+            def += tmpPool.def;
+            walkSpeed = tmpPool.walkSpeed;
+            runSpeed = tmpPool.runSpeed;
+            prefab = tmpPool.GetMonster().prefab;
+            headPortrait = tmpPool.headPortrait;
+        }            
+    }
+
+    public bool IsCanBig()
+    {
+        if (lv % 10 == 0 && exp >= maxExp && lv != 50)
+            return true;
+        else
+            return false;
     }
 
     public void LvUp(int lv)
     {
+        if (lv > 50)
+            return;
         switch (lv)
         {
             case 2:
@@ -232,6 +240,7 @@ public class PlayerTable : ScriptableObject
 
     void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp)
     {
+        exp = 0;
         hp += _hp;
         maxHp = hp;
         hpReceiveRate += _hpReceiveRate;
@@ -257,6 +266,7 @@ public class MonsterPool
 {
     [Header("基础属性")]
     public StateType stateType;//阶段
+    public string classInfo;
     public float hp;//初始血量
     public float hpReceiveRate;//恢复速度
     public float atkValue;//攻击力
@@ -281,29 +291,4 @@ public class MonsterPool
         }
         return null;
     }
-
-}
-
-[Serializable]
-public class PlayerInfo
-{
-    public PlayerType playerType;
-    public string name;
-    public string classInfo;
-    public string describe;
-    public int lv;
-    public int hpReceiveRate;
-    public float hp;
-    public float maxHp;
-    public float exp;
-    public float maxExp;
-    public float def;
-    public float atkValue;
-    public float walkSpeed;
-    public float runSpeed;
-    public float scaleRate;
-    [ShowAssetPreview]
-    public GameObject prefab;
-    [ShowAssetPreview]
-    public Sprite headPortrait;
 }

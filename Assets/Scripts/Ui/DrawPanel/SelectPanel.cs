@@ -12,10 +12,13 @@ public class SelectPanel : MonoBehaviour
     {
         ConfirmBtn.onClick.AddListener(delegate
         {
+            UiManager.Instance.LuckyGetPanel.transform.localScale = Vector3.zero;
             UiManager.Instance.LuckyGetPanel.SetActive(true);
+            UiManager.Instance.LuckyGetPanel.transform.DOScale(Vector3.one, 0.5f);
+
             var index = PlayerPrefs.GetInt("EggId", 0);
             UiManager.Instance.LuckyGetEggImg.sprite = UiManager.Instance.EggSprites[index];          
-            hatchEgg.Eggs[index].transform.DOLocalMoveY(hatchEgg.Eggs[index].transform.localPosition.y + 0.3f, 1f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo);
+           // hatchEgg.Eggs[index].transform.DOLocalMoveY(hatchEgg.Eggs[index].transform.localPosition.y + 0.3f, 1f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo);
         });
     }
 

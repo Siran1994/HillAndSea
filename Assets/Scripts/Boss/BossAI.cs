@@ -194,8 +194,10 @@ public class BossAI : BaseAi
                 if (GetDistanceWithTarget(DisUnit.M, player, true) < 20 && isFirst)
                 {
                     isFirst = false;
-                    if (canFly) SetBossState(AIState.TakeOff);
-                    else if (enemyType == EnemyType.¾ÞÐ«) SetBossState(AIState.Move);
+                    if (canFly)
+                        SetBossState(AIState.TakeOff);
+                    else if (enemyType == EnemyType.¾ÞÐ«)
+                        SetBossState(AIState.Move);
                     else if (enemyType == EnemyType.ÑªÔ³)
                     {
                         isBellow = true;
@@ -481,7 +483,7 @@ public class BossAI : BaseAi
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
                    new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
                    Quaternion.identity);
-                    var damage = (currentEnemyInfo.atkValue - PlayerCtrl.Instance.currentPlayerData.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    var damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     return;
                 }

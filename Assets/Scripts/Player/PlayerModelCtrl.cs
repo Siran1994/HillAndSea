@@ -1,9 +1,11 @@
 using UnityEngine;
 using cakeslice;
+using DG.Tweening;
+using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {
-    public PlayerType playerType;
+    public MonsterId monsterId;
     public SphereCollider sphereCollider;
 
     public Transform AtkPos;
@@ -29,12 +31,37 @@ public class PlayerModelCtrl : MonoBehaviour
         Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
     }
 
-    BossAI CurrentBoss = null;
-    public void AttackEvent()
+    public void SpeedChangeAni(float interval)
     {
-        if (PlayerCtrl.Instance.currentPlayerData.playerType== playerType)
+        if (UICanvasControllerInput.isRun)
         {
-            PlayerCtrl.Instance.canMove = false;
+            PlayerCtrl.Instance.RunSpeed = 0;
+
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, 5, interval*2f)
+                .OnComplete(delegate
+                {
+                    PlayerCtrl.Instance.RunSpeed = 5;
+                });
+        }
+        else
+        {
+            PlayerCtrl.Instance.MoveSpeed = 0;
+
+            DOTween.To(() => PlayerCtrl.Instance.MoveSpeed, x => PlayerCtrl.Instance.MoveSpeed = x, 3, interval)
+                .OnComplete(delegate
+                {
+                    PlayerCtrl.Instance.MoveSpeed = 3;
+                });
+        }
+    }
+
+    BossAI CurrentBoss = null;
+    public void AttackEvent()//玩家开始攻击
+    {
+        SpeedChangeAni(1.5f);
+
+        if (PlayerTable.Instance.monsterId== monsterId)
+        {          
             Debug.Log("玩家开始攻击");
             //  SoundManager.instance.PlaySound(SoundName.atk_fist, 1);
             if (isCanEat)
@@ -44,7 +71,9 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
-                    return;               
+                    return;
+                VibrationManager.TapVibrateCustom(100);
+
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
                     new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward * 2,
                     Quaternion.identity);
@@ -54,7 +83,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
                     var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                    var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     CurrentEnemy.UpdateEnemyHp(damage);
@@ -77,7 +106,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 {                   
                     if (colliders[i].transform.CompareTag("Boss"))
                     {                     
-                        var damage = (PlayerCtrl.Instance.currentPlayerData.atkValue - CurrentBoss.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                        var damage = (PlayerTable.Instance.atkValue - CurrentBoss.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
                         if (CurrentBoss.currentEnemyInfo.hp <= 0)
                             return;
                         CurrentBoss.UpdateEnemyHp(damage);
@@ -103,11 +132,10 @@ public class PlayerModelCtrl : MonoBehaviour
     }
 
     bool isStartToEat = false;
-    public void AttackOverEvent()
+    public void AttackOverEvent()//玩家攻击结束
     {
-        if (PlayerCtrl.Instance.currentPlayerData.playerType == playerType)
-        {
-            PlayerCtrl.Instance.canMove = true;
+        if (PlayerTable.Instance.monsterId == monsterId)
+        {           
             Debug.Log("攻击结束");
             isFocusEnemy = false;
             chaseTarget = null;          
@@ -232,14 +260,14 @@ public class PlayerModelCtrl : MonoBehaviour
                 Time.deltaTime * 5f);            
         }
     }
-    public void HurtAnimEvent()
+    public void HurtAnimEvent()//玩家开始受击
     {
-        PlayerCtrl.Instance.canMove = false;
+        VibrationManager.TapVibrateCustom(100);
+        SpeedChangeAni(1.5f);
     }
 
-    public void HurtAnimOverEvent()
-    {
-        PlayerCtrl.Instance.canMove = true;
+    public void HurtAnimOverEvent()//玩家受击结束
+    {       
     }
     public void PlayRunSound()
     {
@@ -252,7 +280,7 @@ public class PlayerModelCtrl : MonoBehaviour
     BossAI tmpBossAI = null;
     private void OnTriggerEnter(Collider other)
     {
-        if (PlayerCtrl.Instance.currentPlayerData.playerType == playerType)
+        if (PlayerTable.Instance.monsterId == monsterId)
         {
             if (other.gameObject.layer== LayerMask.NameToLayer("EnemyDie"))
             {
@@ -288,7 +316,7 @@ public class PlayerModelCtrl : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (PlayerCtrl.Instance.currentPlayerData.playerType == playerType)
+        if (PlayerTable.Instance.monsterId == monsterId)
         {
             if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
             {
@@ -299,29 +327,4 @@ public class PlayerModelCtrl : MonoBehaviour
             }
         }
     }
-
-
-//    Shader shader = Shader.Find("Custom/Dissolve");
-//    var EnemyMaterial = CurrentEnemy.OutLineNode.GetComponent<SkinnedMeshRenderer>().sharedMaterial;
-//    EnemyMaterial.shader = shader;
-//                        float v = 3;
-//    DOTween.To(() => v, x => v = x, 0, 3f)
-//                            .OnStart(delegate
-//                            {
-//                                PlayerCtrl.Instance.outlineEffect.enabled = false;
-//                            })
-//                            .OnUpdate(delegate
-//                            {
-//                                EnemyMaterial.SetFloat("_Dissolve", v);
-//                            })
-//                            .OnComplete(delegate
-//                            {
-//                                Destroy(colliders[0].gameObject);
-//sphereCollider.enabled = false;
-//                                Observable.Timer(TimeSpan.FromSeconds(2f))
-//                                .Subscribe(delegate
-//                                {
-//                                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-//                                });
-//                            });
 }

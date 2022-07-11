@@ -18,8 +18,7 @@ public class UiManager : MonoBehaviour
     //public Button ReDrawBtn;
 
     public GameObject HatchPanel;//孵蛋界面
-    public MyButton HatchBtn;
-    public Transform HatchBtnTrans;
+    public MyButton HatchBtn; 
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
@@ -94,17 +93,23 @@ public class UiManager : MonoBehaviour
             });
         });        
     }
-    
+
+    DOTweenAnimation EggAni;
+
     private void Update()
     {
         if (HatchBtn.IsDown)
         {
             Debug.Log("按下");
-            DrawPanel.hatchEgg.HatchEffect.SetActive(true);
-            HatchProgress.fillAmount += Time.deltaTime * 0.1f;
+            VibrationManager.TapVibrateCustom(100);
 
-            HatchBtnTrans.DOScale(Vector3.one * 0.8f, 0.1f).SetEase(Ease.Linear);
-            tips.text = "当前孵化进度:"+ (int)(HatchProgress.fillAmount*100) + "%";
+            EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();
+            EggAni.DOPlay();
+
+            DrawPanel.hatchEgg.HatchEffect.SetActive(true);
+            HatchProgress.fillAmount += Time.deltaTime * 0.15f;           
+
+            tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + "%";
 
             if (HatchProgress.fillAmount >= 1)
             {
@@ -112,25 +117,30 @@ public class UiManager : MonoBehaviour
                 HatchBtn.gameObject.SetActive(false);
                 HatchProgress.fillAmount = 1;
                 HatchProgress.transform.parent.gameObject.SetActive(false);
-                DrawPanel.hatchEgg.ShowOrNot(false);              
-
-                PlayerPrefs.SetInt("isHaveRole", 1);
+                DrawPanel.hatchEgg.ShowOrNot(false);
                 ShowPlayerModel(true);
 
                 TimeManager.DelayCallBack(1f, delegate
                  {
                      HatchProgress.fillAmount = 0;
-                 });               
+                 });
+                PlayerPrefs.SetInt("isHaveRole", 1);
             }
         }
         else
+        {
             DrawPanel.hatchEgg.HatchEffect.SetActive(false);
+            if (EggAni != null)
+                EggAni.DOPause();
+        }           
     }
 
     void ShowPlayerModel(bool IsPlayScaleAni = false)
     {
-        var MonsterID = PlayerPrefs.GetInt("MonsterID", 0);
-        PlayerTable.Instance.InitPlayerData((StateType)MonsterID);       
+        if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
+            PlayerPrefs.SetInt("StageID", 0);
+        var StageID = PlayerPrefs.GetInt("StageID");
+        PlayerTable.Instance.InitPlayerData((StateType)StageID);       
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -158,7 +168,6 @@ public class UiManager : MonoBehaviour
         else
         {
             PlayerModel.transform.localScale = Vector3.one * 4.5f;
-        }
-       
+        }       
     }
 }
