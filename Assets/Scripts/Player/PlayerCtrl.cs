@@ -76,7 +76,7 @@ public class PlayerCtrl : MonoBehaviour
         MoveSpeed = PlayerTable.Instance.walkSpeed;
         RunSpeed = PlayerTable.Instance.runSpeed;
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);      
-        PlayerModel.transform.localPosition = new Vector3(0, 0, -0.5f);
+        PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
         meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
 
         if (IsPlayScaleAni)

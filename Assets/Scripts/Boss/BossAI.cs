@@ -158,7 +158,9 @@ public class BossAI : BaseAi
                 }
                 isFocusPlayer = false;
                 break;
-            case AIState.Attack: Attack(); break;
+            case AIState.Attack:
+                Attack();
+                break;
             case AIState.Land:
                 navMeshAgent.speed = currentEnemyInfo.walkSpeed;
                 navMeshAgent.destination = player.transform.position;                
@@ -174,8 +176,8 @@ public class BossAI : BaseAi
                 StopNaviGation();
                 anim.SetBool("isDizzy", true);
                 anim.SetBool("isWalk", false);
-               // GameObject effect = AssetsManager.instance.GetEffect("Dizzy", headEffect.gameObject);
-               // effect.transform.localEulerAngles = new Vector3(0, 0, -90);
+                GameObject effect = Instantiate(Resources.Load<GameObject>("Effect/Dizzy"));
+                effect.transform.localEulerAngles = new Vector3(0, 0, -90);
                 anim.Play("Dizzy");
                 break;
             case AIState.Hurt:
@@ -203,7 +205,7 @@ public class BossAI : BaseAi
                         isBellow = true;
                         anim.Play("Bellow");
                     }
-                    // StartCoroutine("Timer");
+                     StartCoroutine("Timer");
                    // SoundManager.instance.PlayAnimalSound(sound_bellow);
                 }
                 if (!isBellow && lastState == AIState.Chase && (GetDistanceWithTarget(DisUnit.CM, player, true) > currentEnemyInfo.atkDis || fightTime - atkTime > 3))

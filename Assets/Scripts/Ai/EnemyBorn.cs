@@ -61,6 +61,7 @@ public class EnemyBorn : MonoBehaviour
                 InitEnemy();
             else
                 RecycleOrSetFreeEnemy(true);
+           // StopCoroutine(RecycleEnemy());
         }
             
     }
@@ -70,7 +71,7 @@ public class EnemyBorn : MonoBehaviour
         {            
             if(inits!=null)
                 StopCoroutine(inits);
-            RecycleOrSetFreeEnemy(false);
+            //StartCoroutine(RecycleEnemy());           
         }
     }
 
@@ -95,7 +96,12 @@ public class EnemyBorn : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(1, 0, 0,.2f);
-        Gizmos.DrawSphere(transform.position, radius);
-        
+        Gizmos.DrawSphere(transform.position, radius);        
+    }
+
+    public IEnumerator RecycleEnemy()
+    {
+        yield return new WaitForSeconds(5f);
+        RecycleOrSetFreeEnemy(false);
     }
 }

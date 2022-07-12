@@ -25,7 +25,13 @@ public class PlayerModelCtrl : MonoBehaviour
             CurrentBoss = bossAI;
         });
     }
+    float ffTimeer, ffTimerTotal;   
 
+    public void FrameFrozen(float time)
+    {
+        ffTimeer = time;
+        ffTimerTotal = time;
+    }
     public void OnDrawGizmos()
     {
         Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
@@ -74,8 +80,10 @@ public class PlayerModelCtrl : MonoBehaviour
                     return;
                 VibrationManager.TapVibrateCustom(100);
 
+                FrameFrozen(1f);
+
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                    new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward * 2,
+                    AtkPos.position+new Vector3(0,-1,0),
                     Quaternion.identity);
 
                 if (colliders[0].transform.CompareTag("Enemy"))
@@ -248,6 +256,11 @@ public class PlayerModelCtrl : MonoBehaviour
     {
         if (isFocusEnemy)
             FocusPlayer();
+        if (ffTimeer > 0)
+        {
+            ffTimeer -= Time.deltaTime;
+            Time.timeScale = Mathf.Lerp(0.5f, 1f, (1 - (ffTimeer / ffTimerTotal)));
+        }
     }
     private void FocusPlayer()
     {

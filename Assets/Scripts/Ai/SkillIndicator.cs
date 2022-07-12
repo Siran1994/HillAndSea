@@ -62,9 +62,15 @@ public class SkillIndicator : MonoBehaviour
         if (Physics.Raycast(ray, out raycastHit, 10, 1 << LayerMask.NameToLayer("Terrain")))
         {
             pos = raycastHit.point+new Vector3(0,.2f,0);
-            Debug.DrawRay(nearObj.transform.position, Vector3.down, Color.green);
+           
         }
         return pos;
+    }
+
+    private void Update()
+    {
+        Debug.DrawLine(nearObj.transform.position, Vector3.down, Color.green);
+        Debug.DrawRay(nearObj.transform.position, Vector3.down, Color.green);
     }
     public void CheckDamage(int value)
     {

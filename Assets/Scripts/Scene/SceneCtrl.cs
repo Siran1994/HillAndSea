@@ -27,4 +27,14 @@ public class SceneCtrl : MonoBehaviour
     {
         Instance = this;
     }
+
+    public Skybox skybox;
+    float v = 176f;
+    private void FixedUpdate()
+    {
+        v += Time.fixedDeltaTime*0.5f;
+        if (v >= 360)
+            v = 0;
+        skybox.material.SetFloat("_Rotation", v);
+    }
 }
