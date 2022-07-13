@@ -64,6 +64,7 @@ public class PlayerModelCtrl : MonoBehaviour
     BossAI CurrentBoss = null;
     public void AttackEvent()//玩家开始攻击
     {
+        PlaySound(atk);
         SpeedChangeAni(1.5f);
 
         if (PlayerTable.Instance.monsterId== monsterId)
@@ -226,8 +227,9 @@ public class PlayerModelCtrl : MonoBehaviour
                                            TimeManager.DelayCallBack(2.5f, delegate
                                             {
                                                 PlayerCtrl.Instance.ShowMissonTips("成功击败最终Boss!!!");
-                                                TimeManager.DelayCallBack(1f, delegate 
+                                                TimeManager.DelayCallBack(1f, delegate
                                                 {
+                                                    MusicManager.Instance.PlayMusic(2, 0);
                                                     GameManager.Instance.WinPanel.SetActive(true);
                                                 });
                                             });                                                                               
@@ -275,6 +277,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     public void HurtAnimEvent()//玩家开始受击
     {
+        PlaySound(hurt);
         VibrationManager.TapVibrateCustom(100);
         SpeedChangeAni(1.5f);
     }
@@ -285,7 +288,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public void PlayRunSound()
     {
         //Debug.Log("播放跑步声音");
-        //SoundManager.instance.PlaySound(SoundName.run, 0.3f);
+        PlaySound(run);
     }   
 
     public bool isCanEat = false;
@@ -338,6 +341,26 @@ public class PlayerModelCtrl : MonoBehaviour
                 isCanEat = false;
                 Messenger.Broadcast("CanEat", isCanEat);
             }
+        }
+    }
+
+    public AudioSource audioSource;
+    public AudioClip atk, hurt, die, skill, run;
+
+    public void PlaySound(AudioClip clip)
+    {
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        if (clip != null && audioSource != null)
+        {
+            if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
+                audioSource.volume = 0.7f;
+            else
+                audioSource.volume = 0;
+            if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
+                return;
+            audioSource.PlayOneShot(clip);
         }
     }
 }

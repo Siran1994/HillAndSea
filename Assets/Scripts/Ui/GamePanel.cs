@@ -69,6 +69,7 @@ public class GamePanel : MonoBehaviour
     }
     private void UpdatePlayerExp(float exp)//更新经验值
     {
+        MusicManager.Instance.PlaySound(6);
         PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + exp + "</color>点经验");
         PlayerTable.Instance.exp += exp;
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
@@ -91,6 +92,7 @@ public class GamePanel : MonoBehaviour
 
                 TimeManager.DelayCallBack(1f, delegate
                 {
+                    MusicManager.Instance.PlaySound(3);
                     expProgress.fillAmount = 0;
                     PlayerTable.Instance.exp = 0;
                     LvUpPanel.SetActive(true);
@@ -133,6 +135,7 @@ public class GamePanel : MonoBehaviour
 
             if (value >= 1)
             {
+                MusicManager.Instance.PlaySound(8);
                 ClassProgressObj.SetActive(false);
                 effct.SetActive(false);
                 var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);

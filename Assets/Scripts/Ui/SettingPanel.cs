@@ -6,7 +6,14 @@ public class SettingPanel : MonoBehaviour
     public Sprite On;
     public Sprite Off;
     public Button MusicmuteButton;
-    public Button SoundmuteButton;   
+    public Button SoundmuteButton;
+    public Button ResumeButton;
+
+    private void Start()
+    {
+        ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+    }
+
     void Update()
     {
         CheckMusic();
@@ -14,6 +21,7 @@ public class SettingPanel : MonoBehaviour
     }
     public void MusicMuteUnmute()
     {
+        MusicManager.Instance.PlaySound(12);
         if (PlayerPrefs.GetInt("MusicMute") == 0)
         {
             PlayerPrefs.SetInt("MusicMute", 1);
@@ -25,6 +33,7 @@ public class SettingPanel : MonoBehaviour
     }
     public void SounduteUnmute()
     {
+        MusicManager.Instance.PlaySound(12);
         if (PlayerPrefs.GetInt("SoundMute") == 0)
         {
             PlayerPrefs.SetInt("SoundMute", 1);
@@ -40,12 +49,12 @@ public class SettingPanel : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("MusicMute") == 0)
         {
-            //MusicManager.Instance.audioSource[0].volume = 1;
+            MusicManager.Instance.audioSource[0].volume = 1;
             MusicmuteButton.GetComponent<Image>().sprite = On;
         }
         else
         {
-            //MusicManager.Instance.audioSource[0].volume = 0;
+            MusicManager.Instance.audioSource[0].volume = 0;
             MusicmuteButton.GetComponent<Image>().sprite = Off;
         }
     }
@@ -53,18 +62,19 @@ public class SettingPanel : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("SoundMute") == 0)
         {
-            // MusicManager.Instance.audioSource[1].volume = 1;
+             MusicManager.Instance.audioSource[1].volume = 1;
             SoundmuteButton.GetComponent<Image>().sprite = On;
         }
         else
         {
-            // MusicManager.Instance.audioSource[1].volume = 0;
+             MusicManager.Instance.audioSource[1].volume = 0;
             SoundmuteButton.GetComponent<Image>().sprite = Off;
         }
     }
 
     public void Home()
     {
+        MusicManager.Instance.PlaySound(12);
         LevelMgr.LoadNextLv(1);
     }
 }

@@ -200,6 +200,7 @@ public class RotaryTablePanel : MonoBehaviour
             Debug.Log("恭喜您中奖，中奖物品索引是：" + index + "号");
             TimeManager.DelayCallBack(1.5f, delegate
              {
+                 MusicManager.Instance.PlaySound(13);
                  UiManager.Instance.LuckyGetPanel.transform.localScale = Vector3.zero;
                  UiManager.Instance.LuckyGetPanel.SetActive(true);
                  UiManager.Instance.LuckyGetPanel.transform.DOScale(Vector3.one, 0.5f);
@@ -220,6 +221,7 @@ public class RotaryTablePanel : MonoBehaviour
             haloIndex = -1;
             RePrepare();
 
+            MusicManager.Instance.PlaySound(12);
             // 随机抽中ID
             //rewardIndex = UnityEngine.Random.Range(0, rewardCellArr.Length);
             rewardIndex = 0;

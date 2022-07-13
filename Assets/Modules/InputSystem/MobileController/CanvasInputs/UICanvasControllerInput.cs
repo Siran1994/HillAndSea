@@ -26,6 +26,7 @@ namespace StarterAssets
             EatBtn.gameObject.SetActive(false);
             RunBtn.onClick.AddListener(delegate
             {
+                MusicManager.Instance.PlaySound(12);
                 Debug.Log("µã»÷±¼ÅÜ");
                 isRun = !isRun;
                 if (isRun)
@@ -36,21 +37,26 @@ namespace StarterAssets
 
             SetBtn.onClick.AddListener(delegate 
             {
+                MusicManager.Instance.PlaySound(12);
                 Debug.Log("µã»÷ÉèÖÃ");
             });
 
             BookBtn.onClick.AddListener(delegate
             {
+                MusicManager.Instance.PlaySound(12);
                 Debug.Log("µã»÷Í¼¼ø");
             });          
 
             EatBtn.onClick.AddListener(delegate
             {
+                MusicManager.Instance.PlaySound(4);
                 Debug.Log("µã»÷ÍÌÊÉ");
                 PlayerCtrl.Instance.Eat();
                 EatBtn.gameObject.SetActive(false);
                 Messenger.Broadcast("StartToEat", true);
             });
+
+            EvolveBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(7); });
 
             Messenger.AddListener("CanEat", (bool isCanEat)=>
              {

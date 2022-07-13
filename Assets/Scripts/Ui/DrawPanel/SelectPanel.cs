@@ -12,6 +12,7 @@ public class SelectPanel : MonoBehaviour
     {
         ConfirmBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(14);
             UiManager.Instance.LuckyGetPanel.transform.localScale = Vector3.zero;
             UiManager.Instance.LuckyGetPanel.SetActive(true);
             UiManager.Instance.LuckyGetPanel.transform.DOScale(Vector3.one, 0.5f);
@@ -24,6 +25,7 @@ public class SelectPanel : MonoBehaviour
 
     public void OnClick(int index)
     {
+        MusicManager.Instance.PlaySound(14);
         for (int i = 0; i < SelectUis.Length; i++)
         {
             if (i == index)

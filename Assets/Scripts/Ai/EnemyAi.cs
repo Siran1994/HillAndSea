@@ -314,6 +314,7 @@ public class EnemyAi : BaseAi
     #region Ö¡ÊÂ¼þ
     public void AttackEvent()
     {
+        PlaySound(atk);
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
         {
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
@@ -342,7 +343,8 @@ public class EnemyAi : BaseAi
     }
     public void PlayRunSound()
     {
-        //  Debug.Log("PlayRunSound");
+       // PlaySound(run);
+          Debug.Log("PlayRunSound");
     }
     #endregion
 
@@ -392,6 +394,7 @@ public class EnemyAi : BaseAi
     {
         if (canShowHurt)
         {
+            PlaySound(hurt);
             anim.Play("Hurt");
             var randNum = Random.Range(-1, 1);
             if (randNum >= 0 && AIState == AIState.Attack)
@@ -413,11 +416,13 @@ public class EnemyAi : BaseAi
     }
 
     public virtual void Die()
-    {      
+    {
+        PlaySound(die);
         anim.Play("Die");
         if (AITrigger) AITrigger.enabled = true;        
-        AICollider.center = AITrigger.center;      
-       
+        AICollider.center = AITrigger.center;
+
+        AICollider.enabled = false;
         transform.SetParent(dieEnemys);       
         navMeshAgent.velocity = Vector3.zero;       
         if (!canFly) navMeshAgent.enabled = false;

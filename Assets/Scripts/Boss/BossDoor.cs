@@ -23,6 +23,7 @@ public class BossDoor : MonoBehaviour
             }
             if (transform.name == "BigScene")
             {
+                MusicManager.Instance.PlaySound(15);
                 hint = "是否进入返回蛮荒大陆？";               
                 GameManager.Instance.ShowBossTipPanel(true, hint, delegate
                 {
@@ -30,7 +31,7 @@ public class BossDoor : MonoBehaviour
                     TimeManager.DelayCallBack(3f, delegate
                      {
                          InitScene(true);
-
+                         MusicManager.Instance.PlaySound(16);
                          Transform startPos = null;
                          switch (PlayerPrefs.GetInt("SceneId"))
                          {
@@ -70,6 +71,7 @@ public class BossDoor : MonoBehaviour
             }               
             else               
             {
+                MusicManager.Instance.PlaySound(15);
                 hint = "是否进入 " + sc_name + " 挑战Boss " + bs_name;
 
                 GameManager.Instance.ShowBossTipPanel(true, hint, delegate
@@ -78,7 +80,7 @@ public class BossDoor : MonoBehaviour
                     TimeManager.DelayCallBack(3f, delegate 
                     {
                         InitScene(false);
-
+                        MusicManager.Instance.PlaySound(16);
                         Transform startPos = null;
                         switch (PlayerPrefs.GetInt("SceneId"))
                         {

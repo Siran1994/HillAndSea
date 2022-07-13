@@ -337,6 +337,7 @@ public class BossAI : BaseAi
     }
     private void ShotBall()
     {
+        PlaySound(skill);
         if (enemyType == EnemyType.»ðÁú)
             throwProp = Instantiate(Resources.Load<GameObject>("Effect/FireHR"), shotPoint.transform);   
      
@@ -395,7 +396,8 @@ public class BossAI : BaseAi
     }
 
     public void Die()
-    {       
+    {
+        PlaySound(die);
         anim.Play("Die");
         StopNaviGation();
         isFocusPlayer = false;
@@ -470,6 +472,7 @@ public class BossAI : BaseAi
     public float AtkRadius = 3f;
     private  void AttackEvent()
     {
+        PlaySound(atk);
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
         if (enemyType == EnemyType.ÑªÔ³)
         {
@@ -508,6 +511,13 @@ public class BossAI : BaseAi
                 SetBossState(AIState.Idle);
         }
     }
+
+    public void PlayRunSound()
+    {
+        PlaySound(run);
+        //  Debug.Log("PlayRunSound");
+    }
+
     public void Rise()
     {
         anim.SetBool("takeOff", false);

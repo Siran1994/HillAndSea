@@ -2311,7 +2311,13 @@ MonoBehaviour:
   isAttack: 0
   navMeshAgent: {fileID: 0}
   anim: {fileID: 0}
-  enemyType: 20
+  audioSource: {fileID: 0}
+  atk: {fileID: 8300000, guid: 28fb0ad4177b2a641a0403913715b026, type: 3}
+  hurt: {fileID: 8300000, guid: 5b1fc7a49db8cde4bb634a9fd608e5c8, type: 3}
+  die: {fileID: 0}
+  skill: {fileID: 8300000, guid: 8702bdb348ab29e46a42664195216570, type: 3}
+  run: {fileID: 0}
+  enemyType: 22
   bossState: 0
   skillIndicator: {fileID: 0}
   fightTime: 0
@@ -2358,6 +2364,7 @@ MonoBehaviour:
   effectPosObj: {fileID: 0}
   OutLineNode: {fileID: 6442857643085942695}
   AtkPos: {fileID: 4471273269937474610}
+  AtkRadius: 3
 --- !u!65 &2186521335116392374
 BoxCollider:
   m_ObjectHideFlags: 0

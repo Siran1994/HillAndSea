@@ -70,6 +70,7 @@ public class GameManager : MonoBehaviour
         });
         ReStartBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(1);
             LoadingPanel.SetActive(true);
             progress.fillAmount = 0;
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
@@ -80,6 +81,7 @@ public class GameManager : MonoBehaviour
         });
         AdReceiveBtn.onClick.AddListener(delegate 
         {
+            MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
             PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
 

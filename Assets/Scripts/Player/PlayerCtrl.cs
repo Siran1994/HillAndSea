@@ -282,7 +282,7 @@ public class PlayerCtrl : MonoBehaviour
     //À¿Õˆ
     public void Die()
     {
-        //SoundManager.instance.PlaySound(SoundName.playerDie);
+        MusicManager.Instance.PlaySound(18);
         _animator.Play("Die");      
         canMove = false;
         isDie = true;
@@ -290,6 +290,7 @@ public class PlayerCtrl : MonoBehaviour
 
         TimeManager.DelayCallBack(3f, delegate
         {
+            MusicManager.Instance.PlaySound(2);
             GameManager.Instance.LosePanel.SetActive(true);
         });       
     }

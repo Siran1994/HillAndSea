@@ -29,70 +29,76 @@ public class EnemyTable : ScriptableObject
 
         switch (enemyType)
         {
-            case EnemyType.食草龙:
+            case EnemyType.椰子蟹:
                 tmpInfo = enemyInfos[0];
                 break;
-            case EnemyType.脊龙:
+            case EnemyType.鸡:
                 tmpInfo = enemyInfos[1];
                 break;
-            case EnemyType.甲龙:
+            case EnemyType.渡渡鸟:
                 tmpInfo = enemyInfos[2];
                 break;
-            case EnemyType.迅猛龙:
+            case EnemyType.兔子:
                 tmpInfo = enemyInfos[3];
                 break;
-            case EnemyType.三角龙:
+            case EnemyType.绵羊:
                 tmpInfo = enemyInfos[4];
                 break;
-            case EnemyType.霸王龙:
+            case EnemyType.奶牛:
                 tmpInfo = enemyInfos[5];
                 break;
-            case EnemyType.地龙:
+            case EnemyType.独角兽:
                 tmpInfo = enemyInfos[6];
-                break;              
-            case EnemyType.翼龙:
-                tmpInfo = enemyInfos[7];
-                break;
-            case EnemyType.奶牛:
-                tmpInfo = enemyInfos[8];
                 break;
             case EnemyType.犀牛:
-                tmpInfo = enemyInfos[9];
-                break;
-            case EnemyType.椰子蟹:
-                tmpInfo = enemyInfos[10];
+                tmpInfo = enemyInfos[7];
                 break;
             case EnemyType.鳄鱼:
-                tmpInfo = enemyInfos[11];
+                tmpInfo = enemyInfos[8];
+                break;
+            case EnemyType.鲨鱼:
+                tmpInfo = enemyInfos[9];
                 break;
             case EnemyType.独眼巨人:
-                tmpInfo = enemyInfos[12];
+                tmpInfo = enemyInfos[10];
                 break;
             case EnemyType.猛犸:
+                tmpInfo = enemyInfos[11];
+                break;
+            case EnemyType.翼龙:
+                tmpInfo = enemyInfos[12];
+                break;
+            case EnemyType.食草龙:
                 tmpInfo = enemyInfos[13];
                 break;
-            case EnemyType.绵羊:
+            case EnemyType.脊龙:
                 tmpInfo = enemyInfos[14];
                 break;
-            case EnemyType.鸡:
+            case EnemyType.甲龙:
                 tmpInfo = enemyInfos[15];
                 break;
-            case EnemyType.渡渡鸟:
+            case EnemyType.迅猛龙:
                 tmpInfo = enemyInfos[16];
                 break;
-            case EnemyType.兔子:
+            case EnemyType.三角龙:
                 tmpInfo = enemyInfos[17];
                 break;
-            case EnemyType.巨蝎:
+            case EnemyType.霸王龙:
                 tmpInfo = enemyInfos[18];
                 break;
-            case EnemyType.血猿:
+            case EnemyType.地龙:
                 tmpInfo = enemyInfos[19];
                 break;
-            case EnemyType.火龙:
+            case EnemyType.巨蝎:
                 tmpInfo = enemyInfos[20];
                 break;
-        }            
+            case EnemyType.血猿:
+                tmpInfo = enemyInfos[21];
+                break;
+            case EnemyType.火龙:
+                tmpInfo = enemyInfos[22];
+                break;           
+        }              
         return tmpInfo;
     }
 

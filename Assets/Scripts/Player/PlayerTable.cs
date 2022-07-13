@@ -18,21 +18,21 @@ public class PlayerTable : ScriptableObject
             }
             return instance;
         }
-    } 
+    }
 
     public StateType stateType;//阶段;
     public MonsterId monsterId;
     public string classInfo;
     public string monsterName;
     public string describe;
-    public int lv = 1;
-    public float hpReceiveRate = 0;
-    public float exp = 0;
-    public float maxExp = 60;
+    public int lv;
+    public float hpReceiveRate;
+    public float exp;
+    public float maxExp;
     public float hp;
-    public float maxHp;   
+    public float maxHp;
     public float atkValue;
-    public float def;   
+    public float def;
     public float walkSpeed;
     public float runSpeed;
     public float scaleRate;
@@ -74,7 +74,7 @@ public class PlayerTable : ScriptableObject
                 break;           
         }
         stateType = _stateType;
-        if (PlayerPrefs.GetInt("isHaveRole") == 0)//创建角色前初始化玩家数据
+        if (PlayerPrefs.GetInt("isHaveRole",0) == 0)//创建角色前初始化玩家数据
         {
             lv = 1;
             hpReceiveRate = 0;
@@ -257,7 +257,7 @@ public class MonsterData
     public string name;   //名字   
     public string describe;//描述
     public int rate;//孵化概率
-    [ShowAssetPreview(32, 32)]
+    [ShowAssetPreview(64, 64)]
     public GameObject prefab;//模型
 }
 

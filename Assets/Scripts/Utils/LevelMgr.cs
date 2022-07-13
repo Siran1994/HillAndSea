@@ -19,7 +19,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     private void Start()
     {       
-        LoadScene(GameData.Lv);
+        LoadScene(GameData.Lv);       
     }    
     static void SetColorAlpha(float alpha)
     {
@@ -78,7 +78,17 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         }
     }
     public static void CallBack(Scene scene, LoadSceneMode sceneType)
-    {
+    {     
+        switch (scene.buildIndex)
+        {
+            case 1:
+                MusicManager.Instance.PlayMusic(0, 0);
+                break;
+            case 2:
+                MusicManager.Instance.PlayMusic(1, 0);
+                break;
+        }
+
         a = 1;
         SetColorAlpha(1);
         //image.DOFade(0, 1);

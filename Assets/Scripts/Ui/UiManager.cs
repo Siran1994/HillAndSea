@@ -6,6 +6,9 @@ public class UiManager : MonoBehaviour
 {
     public static UiManager Instance;
 
+    public GameObject SettingPanel;//开始界面
+    public Button SettingBtn;
+
     public GameObject StartPanel;//开始界面
     public Button StartBtn;
     public RotaryTablePanel DrawPanel;//抽奖界面
@@ -31,6 +34,7 @@ public class UiManager : MonoBehaviour
     private void Init()
     {
         StartPanel.SetActive(true);
+        SettingPanel.SetActive(false);
         DrawPanel.gameObject.SetActive(false);
         SelectPanel.SetActive(false);
         LuckyGetPanel.SetActive(false);
@@ -51,8 +55,11 @@ public class UiManager : MonoBehaviour
     {
         Init();
 
+        SettingBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+
         StartBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(0);
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//没有存档记录
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
@@ -70,6 +77,7 @@ public class UiManager : MonoBehaviour
 
         StartHatchBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
             Debug.Log("点击开始孵化");
             StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
@@ -86,6 +94,7 @@ public class UiManager : MonoBehaviour
 
         StartGameBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(11);
             LoadingPanel.SetActive(true);
             Progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
@@ -102,7 +111,7 @@ public class UiManager : MonoBehaviour
         {
             Debug.Log("按下");
             VibrationManager.TapVibrateCustom(100);
-
+          //  MusicManager.Instance.PlaySound(10, 1, 1, true);
             EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();
             EggAni.DOPlay();
 
@@ -113,6 +122,7 @@ public class UiManager : MonoBehaviour
 
             if (HatchProgress.fillAmount >= 1)
             {
+                MusicManager.Instance.PlaySound(9);
                 HatchBtn.IsDown = false;
                 HatchBtn.gameObject.SetActive(false);
                 HatchProgress.fillAmount = 1;

@@ -40,6 +40,9 @@ public class BaseAi : MonoBehaviour
     [HideInInspector]
     public Animator anim;
 
+    public AudioSource audioSource;
+    public AudioClip atk, hurt, die, skill, run;
+
     public bool CheckTargetIsForword(Vector3 target, bool isLookAt)//前方目标物检测
     {
         Vector3 dir = new Vector3(target.x - transform.position.x, 0, target.z - transform.position.z); //位置差，方向  无视高度                                                                                                        //方式1   点乘  
@@ -106,4 +109,20 @@ public class BaseAi : MonoBehaviour
         isAttack = false;
     }
 
+    public void PlaySound(AudioClip clip)
+    {
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();       
+
+        if (clip != null && audioSource != null)
+        {
+            if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
+                audioSource.volume = 0.7f;
+            else
+                audioSource.volume = 0;
+            if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
+                return;
+            audioSource.PlayOneShot(clip);
+        }           
+    }
 }
