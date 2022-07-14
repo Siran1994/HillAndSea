@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,7 +15,7 @@ public class LevelUpPanel : MonoBehaviour
         Messenger.AddListener("PlayerLvUp", delegate
         {
             CurrentLv.text = PlayerTable.Instance.lv.ToString();
-            CurrentMaxHp.text = PlayerTable.Instance.maxHp.ToString();
+            CurrentMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
             CurrentLifeBack.text = PlayerTable.Instance.hpReceiveRate.ToString();
             CurrentAtk.text = PlayerTable.Instance.atkValue.ToString();
             CurrentDef.text = PlayerTable.Instance.def.ToString();
@@ -30,5 +31,11 @@ public class LevelUpPanel : MonoBehaviour
 
             Messenger.Broadcast("UpDatePlayerInfo");          
         });
-    }   
+    }
+
+    private void OnEnable()
+    {
+        transform.localScale = Vector3.one * 0.1f;
+        transform.DOScale(Vector3.one, 0.3f);
+    }
 }

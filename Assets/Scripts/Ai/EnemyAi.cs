@@ -39,8 +39,7 @@ public class EnemyAi : BaseAi
 
     public float dieTime;
     private float boundSizeY;
-    private float scale;
-    public GameObject fireEffectObj;
+    private float scale;  
     public Dissolve dissolve;
 
     public GameObject player;
@@ -426,9 +425,8 @@ public class EnemyAi : BaseAi
         transform.SetParent(dieEnemys);       
         navMeshAgent.velocity = Vector3.zero;       
         if (!canFly) navMeshAgent.enabled = false;
-        StopAllCoroutines();      
+        StopAllCoroutines();            
        
-        if (fireEffectObj) fireEffectObj.transform.SetParent(null);
         CancelInvoke("AutoReceive");        
     }
 

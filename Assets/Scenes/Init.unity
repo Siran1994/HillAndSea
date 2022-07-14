@@ -98,7 +98,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: ddc37960d954ecc4c87b09fbcb111548, type: 2}
+  m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -281,12 +281,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1918027481}
-  - component: {fileID: 1918027478}
-  - component: {fileID: 1918027477}
   - component: {fileID: 1918027476}
-  - component: {fileID: 1918027475}
   - component: {fileID: 1918027480}
   - component: {fileID: 1918027479}
+  - component: {fileID: 1918027475}
   - component: {fileID: 1918027482}
   m_Layer: 0
   m_Name: SDKManager
@@ -304,10 +302,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1918027474}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15d7f69eec25c0c4d820d78e65b25675, type: 3}
+  m_Script: {fileID: 11500000, guid: fda3a122249dbb94eaae4a21d6b16b5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ToKen: f0kv5tlfaoe8
 --- !u!114 &1918027476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -320,38 +317,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6969f948059f374ca700beab0b3fc42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1918027477
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1918027474}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11c9df7847f5e1440813d8ceccb1068f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1918027478
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1918027474}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 962dcd43a7eec164c9f08c8c405aca55, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  applyCustomTextColor: 1
-  gameObjectTextColor: {r: 1, g: 0, b: 0, a: 1}
-  icon: {fileID: 2800000, guid: f8e0bcb3d8f40714ca968cedea983afc, type: 3}
-  applyBackgroundColor: 1
-  backgroundColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  applyDescription: 1
-  descriptionTextColor: {r: 0, g: 1, b: 0, a: 1}
-  description: "\u5E7F\u544A\u63A5\u5165\u7BA1\u7406\u7C7B(Singleton)"
 --- !u!114 &1918027479
 MonoBehaviour:
   m_ObjectHideFlags: 0

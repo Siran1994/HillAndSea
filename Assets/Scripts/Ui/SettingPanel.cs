@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -76,5 +77,11 @@ public class SettingPanel : MonoBehaviour
     {
         MusicManager.Instance.PlaySound(12);
         LevelMgr.LoadNextLv(1);
+    }
+
+    private void OnEnable()
+    {
+        transform.localScale = Vector3.one * 0.1f;
+        transform.DOScale(Vector3.one, 0.3f);
     }
 }

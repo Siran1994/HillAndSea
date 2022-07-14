@@ -97,7 +97,28 @@ public class EnemyTable : ScriptableObject
                 break;
             case EnemyType.火龙:
                 tmpInfo = enemyInfos[22];
-                break;           
+                break;
+            case EnemyType.仙羊:
+                tmpInfo = enemyInfos[23];
+                break;
+            case EnemyType.麒麟:
+                tmpInfo = enemyInfos[24];
+                break;
+            case EnemyType.荒兽:
+                tmpInfo = enemyInfos[25];
+                break;
+            case EnemyType.螃蟹:
+                tmpInfo = enemyInfos[26];
+                break;
+            case EnemyType.角鹿:
+                tmpInfo = enemyInfos[27];
+                break;
+            case EnemyType.豺狼:
+                tmpInfo = enemyInfos[28];
+                break;
+            case EnemyType.犀渠:
+                tmpInfo = enemyInfos[29];
+                break;
         }              
         return tmpInfo;
     }

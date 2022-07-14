@@ -659,7 +659,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1880555403267584000}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.65}
+  m_LocalPosition: {x: 0, y: 0, z: 1.01}
   m_LocalScale: {x: 0.004266842, y: 0.004266842, z: 0.004266842}
   m_Children:
   - {fileID: 1880555402867526615}
@@ -668,7 +668,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 2.0419922}
+  m_AnchoredPosition: {x: 0, y: 2.13}
   m_SizeDelta: {x: 496.5621, y: 109.3566}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &1880555403267584060
@@ -937,8 +937,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4043231156354753237}
-  - component: {fileID: 5840775194228088959}
   - component: {fileID: 3699603722777753708}
+  - component: {fileID: 5840775194228088959}
   - component: {fileID: 6510817573356436054}
   - component: {fileID: 2138712196562702227}
   - component: {fileID: 5527162707371806618}
@@ -969,6 +969,25 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &3699603722777753708
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3699603722777753711}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: fb7f0f920abcd0f40bd00b5131a5081c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &5840775194228088959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1021,29 +1040,9 @@ MonoBehaviour:
   AIState: 0
   hpPanel: {fileID: 1880555403267584063}
   dieTime: 0
-  fireEffectObj: {fileID: 0}
   dissolve: {fileID: 7279333933901686811}
   player: {fileID: 0}
   OutLineNode: {fileID: 8621120073358336359}
---- !u!95 &3699603722777753708
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3699603722777753711}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: fb7f0f920abcd0f40bd00b5131a5081c, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!195 &6510817573356436054
 NavMeshAgent:
   m_ObjectHideFlags: 0

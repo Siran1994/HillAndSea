@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 using System.Diagnostics;
 //using DG.Tweening;
 using UnityEngine.UI;
+using DG.Tweening;
+
 public class LevelMgr : MonoSigleton<LevelMgr>
 {
     static Stopwatch sw = new Stopwatch();   
@@ -33,50 +35,22 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     {
         SetColorAlpha(0);
         tmpLv = lv;
-        //image.DOFade(1, 1).OnComplete(delegate
-        //{
-        //    int nextScene = lv % (SceneManager.sceneCountInBuildSettings - 1);
-        //    if (nextScene == 0)
-        //        nextScene = SceneManager.sceneCountInBuildSettings - 1;
+        image.DOFade(1, 1).OnComplete(delegate
+        {
+            int nextScene = lv % (SceneManager.sceneCountInBuildSettings - 1);
+            if (nextScene == 0)
+                nextScene = SceneManager.sceneCountInBuildSettings - 1;
 
-        //    sw.Reset();
-        //    sw.Start();
-        //    SceneManager.LoadSceneAsync(nextScene);
-        //    SceneManager.sceneLoaded += CallBack;
-        //});
+            sw.Reset();
+            sw.Start();
+            SceneManager.LoadSceneAsync(nextScene);
+            SceneManager.sceneLoaded += CallBack;
+        });
         IsLoad = true;
         a = 0;
     }   
-    private void Update()
-    {
-        if (IsLoad)
-        {
-            a += Time.deltaTime;
-            SetColorAlpha(a);
-            if (a >= 1)
-            {
-                a = 1;
-              //  int nextScene = tmpLv % (SceneManager.sceneCountInBuildSettings - 1);
-                //if (nextScene == 0)
-                //    nextScene = SceneManager.sceneCountInBuildSettings - 1;
-                sw.Reset();
-                sw.Start();
-                SceneManager.LoadSceneAsync(tmpLv);
-                SceneManager.sceneLoaded += CallBack;
-                IsLoad = false;
-            }
-        }
-        if (IsComplete)
-        {
-            a -= Time.deltaTime;
-            SetColorAlpha(a);
-            if (a <= 0)
-            {
-                a = 0;
-                IsComplete = false;
-            }
-        }
-    }
+    
+   
     public static void CallBack(Scene scene, LoadSceneMode sceneType)
     {     
         switch (scene.buildIndex)
@@ -91,7 +65,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
 
         a = 1;
         SetColorAlpha(1);
-        //image.DOFade(0, 1);
+        image.DOFade(0, 1);
         IsComplete = true;
         LoadTime = string.Format("加载: {0} ms", sw.ElapsedMilliseconds);
         sw.Stop();

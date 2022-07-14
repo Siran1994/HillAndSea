@@ -20,20 +20,20 @@ public class CheckEnemy : MonoBehaviour
             enemyAi = other.GetComponent<EnemyAi>();            
             if (enemyAi.currentEnemyInfo.hp <= 0)
             {
-                enemyAi.hpPanel.SetActive(false);
+                enemyAi.hpPanel.gameObject.SetActive(false);
                 return;
             }
-            enemyAi.hpPanel.SetActive(true);
+            enemyAi.hpPanel.gameObject.SetActive(true);
         }
         if (other.CompareTag("Boss"))
         {
             BossAI = other.GetComponent<BossAI>();
             if (BossAI.currentEnemyInfo.hp <= 0)
             {
-                BossAI.hpPanel.SetActive(false);
+                BossAI.hpPanel.gameObject.SetActive(false);
                 return;
             }
-            BossAI.hpPanel.SetActive(true);
+            BossAI.hpPanel.gameObject.SetActive(true);
             Messenger.Broadcast("FindBoss", BossAI);
         }        
     }
@@ -43,14 +43,14 @@ public class CheckEnemy : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             if (enemyAi)
-                enemyAi.hpPanel.SetActive(false);
+                enemyAi.hpPanel.gameObject.SetActive(false);
             isIn = false;
             PlayerCtrl.Instance.isAutoRecive = true;
         }
         if (other.CompareTag("Boss"))
         {
             if (BossAI)
-                BossAI.hpPanel.SetActive(false);
+                BossAI.hpPanel.gameObject.SetActive(false);
             isIn = false;
             PlayerCtrl.Instance.isAutoRecive = true;
         }
@@ -63,10 +63,10 @@ public class CheckEnemy : MonoBehaviour
             enemyAi = other.GetComponent<EnemyAi>();
             if (enemyAi.currentEnemyInfo.hp <= 0)
             {
-                enemyAi.hpPanel.SetActive(false);
+                enemyAi.hpPanel.gameObject.SetActive(false);
                 return;
             }
-            enemyAi.hpPanel.SetActive(true);
+            enemyAi.hpPanel.gameObject.SetActive(true);
             PlayerCtrl.Instance.isAutoRecive = false;
         }
         if (other.CompareTag("Boss") && isIn == false)
@@ -75,10 +75,10 @@ public class CheckEnemy : MonoBehaviour
             BossAI = other.GetComponent<BossAI>();
             if (BossAI.currentEnemyInfo.hp <= 0)
             {
-                BossAI.hpPanel.SetActive(false);
+                BossAI.hpPanel.gameObject.SetActive(false);
                 return;
             }
-            BossAI.hpPanel.SetActive(true);
+            BossAI.hpPanel.gameObject.SetActive(true);
             PlayerCtrl.Instance.isAutoRecive = false;
         }        
     }    

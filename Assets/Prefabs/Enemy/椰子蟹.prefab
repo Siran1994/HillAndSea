@@ -561,7 +561,6 @@ MonoBehaviour:
   AIState: 0
   hpPanel: {fileID: 2290214459675535107}
   dieTime: 0
-  fireEffectObj: {fileID: 0}
   dissolve: {fileID: 452703150104809243}
   player: {fileID: 0}
   OutLineNode: {fileID: 7376281886159439976}
@@ -574,7 +573,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 3442164085522719311}
   m_Enabled: 0
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.4
   m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50
@@ -611,8 +610,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1.28, y: 0.64, z: 1.24}
-  m_Center: {x: 0, y: 0.18, z: 0}
+  m_Size: {x: 1.1193247, y: 0.50503284, z: 0.89936864}
+  m_Center: {x: 0.0032135248, y: 0.24748358, z: 0.08033764}
 --- !u!114 &452703150104809243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1332,15 +1331,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0013657734
+      value: 0.002
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0013657734
+      value: 0.002
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.0013657734
+      value: 0.002
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1376,7 +1375,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.664
+      value: 0.567
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

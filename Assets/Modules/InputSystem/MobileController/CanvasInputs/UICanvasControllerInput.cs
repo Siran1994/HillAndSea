@@ -85,7 +85,7 @@ namespace StarterAssets
                 {
                     Debug.Log("°´ÏÂ");
                     PlayerCtrl.Instance.canMove = false;
-                    progress += Time.deltaTime * 0.25f;
+                    progress += Time.deltaTime * OtherSetting.Instance.BigUpSpeed;
 
                     if (Time.frameCount % 5 == 0)
                         bigUpWave.PlayAni();

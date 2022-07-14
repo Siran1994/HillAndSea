@@ -36,6 +36,7 @@ public class PlayerTable : ScriptableObject
     public float walkSpeed;
     public float runSpeed;
     public float scaleRate;
+    public float AtkRadius;
     [ShowAssetPreview]
     public GameObject prefab;
     [ShowAssetPreview]
@@ -74,7 +75,7 @@ public class PlayerTable : ScriptableObject
                 break;           
         }
         stateType = _stateType;
-        if (PlayerPrefs.GetInt("isHaveRole",0) == 0)//创建角色前初始化玩家数据
+        if (PlayerPrefs.GetInt("isHaveRole", 0) == 0 || prefab == null)//创建角色前初始化玩家数据
         {
             lv = 1;
             hpReceiveRate = 0;
@@ -86,6 +87,7 @@ public class PlayerTable : ScriptableObject
             walkSpeed = 0;
             runSpeed = 0;
             scaleRate = 1;
+            AtkRadius = 2f;
 
             classInfo = tmpPool.classInfo;
             monsterId = tmpPool.GetMonster().monsterId;
@@ -100,7 +102,7 @@ public class PlayerTable : ScriptableObject
             runSpeed = tmpPool.runSpeed;
             prefab = tmpPool.GetMonster().prefab;
             headPortrait = tmpPool.headPortrait;
-        }            
+        }
     }
 
     public bool IsCanBig()

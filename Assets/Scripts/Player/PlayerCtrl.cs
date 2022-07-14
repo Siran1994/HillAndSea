@@ -203,40 +203,16 @@ public class PlayerCtrl : MonoBehaviour
         {
             _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg + _mainCamera.transform.eulerAngles.y;
             float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity, RotationSmoothTime);
-            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);             
+            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
+            Messenger.Broadcast("DoMove");
         }
         Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
        
         _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
         _animator.SetFloat("Speed", _animationBlend);
-        _animator.SetFloat("MotionSpeed", inputMagnitude);
-
-        //if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Atk_1")&& _animationBlend>2f)
-        //{
-        //    _animator.speed = 100;
-        //    if (_animator.GetCurrentAnimatorStateInfo(0).normalizedTime>0.9f)
-        //    {
-        //        _animator.speed = 1;
-        //    }
-           
-        //}
-        //if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Atk_2") && _animationBlend > 2f)
-        //{
-        //    _animator.speed = 100;
-        //    if (_animator.GetCurrentAnimatorStateInfo(0).normalizedTime > 0.9f)
-        //    {
-        //        _animator.speed = 1;
-        //    }
-        //}
-        //if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Hurt"))
-        //{
-        //    Debug.Log(_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
-        //}
+        _animator.SetFloat("MotionSpeed", inputMagnitude);            
     }
-
-    
-
 
     //¹¥»÷
     bool isAtkCD = true;

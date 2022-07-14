@@ -581,7 +581,6 @@ MonoBehaviour:
   AIState: 0
   hpPanel: {fileID: 2290214460284402624}
   dieTime: 0
-  fireEffectObj: {fileID: 0}
   dissolve: {fileID: 1860018066667852276}
   player: {fileID: 0}
   OutLineNode: {fileID: 8444911545058832627}
@@ -594,7 +593,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 5534339905612249119}
   m_Enabled: 0
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.3
   m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50
@@ -618,8 +617,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.48828125, y: 0.68032074, z: 0.81399536}
-  m_Center: {x: 0.01184082, y: 0.3734436, z: -0.13746643}
+  m_Size: {x: 0.48828125, y: 0.68032074, z: 0.697647}
+  m_Center: {x: 0.01184082, y: 0.3734436, z: -0.07929224}
 --- !u!65 &179767294
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -631,8 +630,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 0.79, z: 1}
-  m_Center: {x: 0, y: 0.36, z: 0}
+  m_Size: {x: 0.49097574, y: 0.67365146, z: 0.6848898}
+  m_Center: {x: 0.016967475, y: 0.3648479, z: -0.07998955}
 --- !u!114 &1860018066667852276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -872,7 +871,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.005
+      value: 0.209
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -896,7 +895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 1.08
+      value: 0.969
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

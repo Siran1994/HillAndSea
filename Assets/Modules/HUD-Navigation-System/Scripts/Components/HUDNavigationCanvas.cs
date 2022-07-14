@@ -245,7 +245,8 @@ namespace SickscoreGames.HUDNavigationSystem
 				if (minimapMode == MinimapModes.RotateMinimap)
 					Minimap.PlayerIndicator.transform.rotation = identityRotation;
 				else
-					Minimap.PlayerIndicator.transform.rotation = Quaternion.Euler (Minimap.Panel.transform.eulerAngles.x, Minimap.Panel.transform.eulerAngles.y, -rotationReference.eulerAngles.y);
+                    Minimap.PlayerIndicator.localEulerAngles = new Vector3(0, 0, -playerTransform.localEulerAngles.y);
+               // Minimap.PlayerIndicator.transform.rotation = Quaternion.Euler (Minimap.Panel.transform.eulerAngles.x, Minimap.Panel.transform.eulerAngles.y, -rotationReference.eulerAngles.y);
 			}
 
 			// calculate map position

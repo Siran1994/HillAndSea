@@ -86,7 +86,8 @@ public class GamePanel : MonoBehaviour
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                 PlayerCtrl.Instance.ModelNode);
-                PlayerTable.Instance.scaleRate += 0.1f;
+                PlayerTable.Instance.scaleRate += OtherSetting.Instance.ScaleRate;
+                PlayerTable.Instance.AtkRadius += OtherSetting.Instance.AtkRadius;
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.scaleRate
                     , 1);
 

@@ -8,8 +8,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public MonsterId monsterId;
     public SphereCollider sphereCollider;
 
-    public Transform AtkPos;
-    public float AtkRadius = 2f;
+    public Transform AtkPos;  
 
     private void Start()
     {
@@ -24,6 +23,11 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             CurrentBoss = bossAI;
         });
+        Messenger.AddListener("DoMove", delegate 
+        {
+            isFocusEnemy = false;
+            chaseTarget = null;
+        });
     }
     float ffTimeer, ffTimerTotal;   
 
@@ -34,7 +38,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     public void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
+        Gizmos.DrawWireSphere(AtkPos.position, PlayerTable.Instance.AtkRadius);
     }
 
     public void SpeedChangeAni(float interval)
@@ -64,21 +68,22 @@ public class PlayerModelCtrl : MonoBehaviour
     BossAI CurrentBoss = null;
     public void AttackEvent()//玩家开始攻击
     {
-        PlaySound(atk);
-        SpeedChangeAni(1.5f);
+       
 
-        if (PlayerTable.Instance.monsterId== monsterId)
+      //  if (PlayerTable.Instance.monsterId== monsterId)
         {          
-            Debug.Log("玩家开始攻击");
-            //  SoundManager.instance.PlaySound(SoundName.atk_fist, 1);
+            Debug.Log("玩家开始攻击");            
             if (isCanEat)
                 return;
 
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy"));
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius, 1 << LayerMask.NameToLayer("Enemy"));
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
                     return;
+
+                PlaySound(audioClips[Random.Range(0, 3)]);
+                SpeedChangeAni(1.5f);
                 VibrationManager.TapVibrateCustom(100);
 
                 FrameFrozen(1f);
@@ -143,14 +148,14 @@ public class PlayerModelCtrl : MonoBehaviour
     bool isStartToEat = false;
     public void AttackOverEvent()//玩家攻击结束
     {
-        if (PlayerTable.Instance.monsterId == monsterId)
+      //  if (PlayerTable.Instance.monsterId == monsterId)
         {           
             Debug.Log("攻击结束");
             isFocusEnemy = false;
             chaseTarget = null;          
             if (isCanEat&& isStartToEat)
             {
-                Collider[] colliders = Physics.OverlapSphere(AtkPos.position, 3, 1 << LayerMask.NameToLayer("EnemyDie"));
+                Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 1, 1 << LayerMask.NameToLayer("EnemyDie"));
                 if (colliders.Length > 0)
                 {
                     if (!colliders[0].gameObject.activeInHierarchy)
@@ -272,12 +277,12 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.transform.rotation = Quaternion.Slerp(
                 PlayerCtrl.Instance.transform.rotation,
                 Quaternion.Euler(0, landRotation.eulerAngles.y,0),
-                Time.deltaTime * 5f);            
+                Time.deltaTime * 2.5f);            
         }
     }
     public void HurtAnimEvent()//玩家开始受击
     {
-        PlaySound(hurt);
+        PlaySound(audioClips[Random.Range(0, 3)]);
         VibrationManager.TapVibrateCustom(100);
         SpeedChangeAni(1.5f);
     }
@@ -296,7 +301,7 @@ public class PlayerModelCtrl : MonoBehaviour
     BossAI tmpBossAI = null;
     private void OnTriggerEnter(Collider other)
     {
-        if (PlayerTable.Instance.monsterId == monsterId)
+       // if (PlayerTable.Instance.monsterId == monsterId)
         {
             if (other.gameObject.layer== LayerMask.NameToLayer("EnemyDie"))
             {
@@ -332,7 +337,7 @@ public class PlayerModelCtrl : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        if (PlayerTable.Instance.monsterId == monsterId)
+       // if (PlayerTable.Instance.monsterId == monsterId)
         {
             if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
             {
@@ -345,7 +350,9 @@ public class PlayerModelCtrl : MonoBehaviour
     }
 
     public AudioSource audioSource;
-    public AudioClip atk, hurt, die, skill, run;
+    public AudioClip die,run;
+
+    public AudioClip[] audioClips;
 
     public void PlaySound(AudioClip clip)
     {
@@ -355,7 +362,7 @@ public class PlayerModelCtrl : MonoBehaviour
         if (clip != null && audioSource != null)
         {
             if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
-                audioSource.volume = 0.7f;
+                audioSource.volume = OtherSetting.Instance.SoundVolume;
             else
                 audioSource.volume = 0;
             if (PlayerPrefs.GetInt("SoundMute", 0) == 1)

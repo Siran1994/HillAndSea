@@ -98,7 +98,7 @@ public class UiManager : MonoBehaviour
             LoadingPanel.SetActive(true);
             Progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
-                LevelMgr.LoadNextLv(2);
+                LevelMgr.LoadNextLv(2);               
             });
         });        
     }
@@ -116,7 +116,7 @@ public class UiManager : MonoBehaviour
             EggAni.DOPlay();
 
             DrawPanel.hatchEgg.HatchEffect.SetActive(true);
-            HatchProgress.fillAmount += Time.deltaTime * 0.15f;           
+            HatchProgress.fillAmount += Time.deltaTime * OtherSetting.Instance.HatchSpeed;           
 
             tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + "%";
 

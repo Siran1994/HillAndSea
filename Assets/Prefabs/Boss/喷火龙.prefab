@@ -2221,8 +2221,8 @@ GameObject:
   m_Component:
   - component: {fileID: 9047740085394857656}
   - component: {fileID: 6534338334599740304}
-  - component: {fileID: 5984607966317080383}
   - component: {fileID: 5438301720385359966}
+  - component: {fileID: 5984607966317080383}
   - component: {fileID: 2186521335116392374}
   - component: {fileID: 1115267705203190161}
   - component: {fileID: 7207082517368785943}
@@ -2272,28 +2272,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!195 &5984607966317080383
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8564675542122857474}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 2
-  m_Speed: 3.5
-  m_Acceleration: 20
-  avoidancePriority: 50
-  m_AngularSpeed: 360
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!114 &5438301720385359966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2365,6 +2343,28 @@ MonoBehaviour:
   OutLineNode: {fileID: 6442857643085942695}
   AtkPos: {fileID: 4471273269937474610}
   AtkRadius: 3
+--- !u!195 &5984607966317080383
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8564675542122857474}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 2
+  m_Speed: 3.5
+  m_Acceleration: 20
+  avoidancePriority: 50
+  m_AngularSpeed: 360
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!65 &2186521335116392374
 BoxCollider:
   m_ObjectHideFlags: 0
