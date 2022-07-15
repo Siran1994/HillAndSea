@@ -1,15 +1,16 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Diagnostics;
-//using DG.Tweening;
-using UnityEngine.UI;
 using DG.Tweening;
-
+using UnityEngine.UI;
+[HelpURL("https://github.com/Siran1994/MyTools")]
+[DisallowMultipleComponent]
+[DefaultExecutionOrder(-999)]
 public class LevelMgr : MonoSigleton<LevelMgr>
 {
-    static Stopwatch sw = new Stopwatch();   
+    static Stopwatch sw = new Stopwatch();
     public static string LoadTime = string.Empty;
-   
+
     static Image image;
 
     static float a = 1;
@@ -17,12 +18,13 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     static bool IsComplete = false;
     new void Awake()
     {
-        image = GameObject.Find("SDKManager/Loading").GetComponent<Image>();
+        base.Awake();
+        image = GameObject.Find("Init/Loading").GetComponent<Image>();
     }
     private void Start()
-    {       
-        LoadScene(GameData.Lv);       
-    }    
+    {
+        LoadScene(1);
+    }
     static void SetColorAlpha(float alpha)
     {
         alpha = Mathf.Clamp01(alpha);
@@ -48,11 +50,9 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         });
         IsLoad = true;
         a = 0;
-    }   
-    
-   
+    }
     public static void CallBack(Scene scene, LoadSceneMode sceneType)
-    {     
+    {
         switch (scene.buildIndex)
         {
             case 1:
@@ -71,44 +71,11 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         sw.Stop();
     }
 
-    public static void LoadNextLv()
-    {      
-        LoadScene(++GameData.Lv);
-    }    
+    
     public static void LoadNextLv(int lv)
     {
         LoadScene(lv);
-    }
-    public static void ReLoadLv()
-    {        
-        LoadScene(GameData.Lv);
-    }
+    }    
 }
 
-public class GameData
-{
-    public static int Lv
-    {
-        get
-        {
-            return PlayerPrefs.GetInt("lv", 1);
-        }
-        set
-        {
-            PlayerPrefs.SetInt("lv", value);
-            PlayerPrefs.Save();
-        }
-    }
-    public static int Coin
-    {
-        get
-        {
-            return PlayerPrefs.GetInt("Coin", 0);
-        }
-        set
-        {
-            PlayerPrefs.SetInt("Coin", value);
-            PlayerPrefs.Save();
-        }
-    }
-}
+

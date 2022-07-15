@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
     public Text tip;
     public Button ConfirmBtn;
 
+    public GameObject BossChallengePanel;
     private void Init()
     {
         Application.targetFrameRate = 30;
@@ -47,11 +48,13 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
+        BossChallengePanel.SetActive(false);
     }
 
     private void Start()
     {
-        Init();
+        Init();        
+
         ResumeBtn.onClick.AddListener(delegate 
         {
             PlayerPrefs.SetInt("isFirstGame", 1);
@@ -60,6 +63,10 @@ public class GameManager : MonoBehaviour
             progress.fillAmount = 0;
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
+                PlayerPrefs.SetInt("ScoIsDead", 0);
+                PlayerPrefs.SetInt("ApeIsDead", 0);
+                PlayerPrefs.SetInt("DarIsDead", 0);
+                PlayerPrefs.SetInt("StageID", 0);
                 LevelMgr.LoadNextLv(1);
             });
         });
@@ -75,6 +82,9 @@ public class GameManager : MonoBehaviour
             progress.fillAmount = 0;
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
+                PlayerPrefs.SetInt("ScoIsDead", 0);
+                PlayerPrefs.SetInt("ApeIsDead", 0);
+                PlayerPrefs.SetInt("DarIsDead", 0);
                 PlayerPrefs.SetInt("StageID", 0);
                 LevelMgr.LoadNextLv(1);
             });

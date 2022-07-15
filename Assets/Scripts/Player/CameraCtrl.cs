@@ -3,6 +3,7 @@ using UnityEngine;
 using StarterAssets;
 using System.Collections;
 using DG.Tweening;
+using Cinemachine;
 
 public class CameraCtrl : MonoBehaviour
 {
@@ -25,16 +26,30 @@ public class CameraCtrl : MonoBehaviour
     public float rotSpeed = 1f;
 
     [HideInInspector]
-    public StarterAssetsInputs _input;
+    public StarterAssetsInputs _input; 
+    public CinemachineVirtualCamera VirtualCamera;
+    Cinemachine3rdPersonFollow Follow;
+
     private float _cinemachineTargetYaw;
     private float _cinemachineTargetPitch;
     private const float _threshold = 0.01f;
 
+
     private void Awake()
     {
-        Instance = this;       
+        Instance = this;
+      
+        Follow = VirtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();       
     }
 
+    private void Start()
+    {
+        Messenger.AddListener("CameraAdjust",delegate 
+        {
+            Follow.CameraDistance = PlayerTable.Instance.cameraDis;
+            Follow.ShoulderOffset.y = PlayerTable.Instance.cameraHight;
+        });
+    }
     private void LateUpdate()
     {
         CameraRotation();        

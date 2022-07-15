@@ -30,6 +30,10 @@ public class GamePanel : MonoBehaviour
     public GameObject ClassProgressObj;
     public Image classProgress;
 
+    [Header("吞噬过程")]
+    public GameObject EatProgressObj;
+    public Image EatProgress;
+
     [Header("升级界面")]
     public GameObject LvUpPanel;
 
@@ -38,7 +42,8 @@ public class GamePanel : MonoBehaviour
     public void Awake()
     {
         MonsterInfoObj.SetActive(false);      
-        ClassProgressObj.SetActive(false);     
+        ClassProgressObj.SetActive(false);
+        EatProgressObj.SetActive(false);
     }
 
     private void Start()
@@ -51,6 +56,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息
         Messenger.AddListener("StartToBigUp", (float value,bool isAdd)=> { BigUpProgress(value,isAdd); });//进阶
         Messenger.AddListener("InitData", () => { InitData();});
+        Messenger.AddListener("Eating", delegate { PlayerEat(); });
     }
 
     void InitData()//初始化玩家信息
@@ -161,6 +167,8 @@ public class GamePanel : MonoBehaviour
 
                         PlayerCtrl.Instance.InitInfo(true);
 
+                        Messenger.Broadcast("CameraAdjust");
+
                         PlayerCtrl.Instance.canMove = true;
 
                         InitData();
@@ -172,7 +180,7 @@ public class GamePanel : MonoBehaviour
 
                         switch (PlayerTable.Instance.classInfo)
                         {
-                            case "荒兽":
+                            case "猛兽":
                                 SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
                                 PlayerCtrl.Instance.ShowMissonTips("巨蝎领主已出现,请前往传送门挑战!");
                                 break;
@@ -219,6 +227,18 @@ public class GamePanel : MonoBehaviour
         {
             ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear);
         });        
+    }
+
+    void PlayerEat()
+    {
+        EatProgressObj.SetActive(true);
+        EatProgress.fillAmount = 0;
+        EatProgress.DOFillAmount(1, 1.5f)
+            .SetEase(Ease.Linear)
+            .OnComplete(delegate
+            {
+                EatProgressObj.SetActive(false);
+            });
     }
 
     private void OnDestroy()

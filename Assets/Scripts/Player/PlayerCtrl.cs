@@ -75,8 +75,12 @@ public class PlayerCtrl : MonoBehaviour
     {      
         MoveSpeed = PlayerTable.Instance.walkSpeed;
         RunSpeed = PlayerTable.Instance.runSpeed;
-        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);      
-        PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
+        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
+        if (PlayerModel.name == "ÎÄ÷¥(Clone)")
+            PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
+        else
+            PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
+
         meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
 
         if (IsPlayScaleAni)
@@ -96,11 +100,12 @@ public class PlayerCtrl : MonoBehaviour
                     PlayerMaterial.shader= oldShader;
                 });
             PlayerModel.transform.localScale = Vector3.zero * 0.3f;
-            PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.scaleRate, 0.1f).OnComplete(delegate { canMove = true; });
+            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale * PlayerTable.Instance.scaleRate, 0.1f).OnComplete(delegate { canMove = true; });
         }
         else
-            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.scaleRate;
-        _animator = PlayerModel.GetComponent<Animator>();        
+            PlayerModel.transform.localScale = PlayerTable.Instance.originalScale * PlayerTable.Instance.scaleRate;
+        _animator = PlayerModel.GetComponent<Animator>();
+        Messenger.Broadcast("CameraAdjust");
     }
 
     public bool isAutoRecive = false;

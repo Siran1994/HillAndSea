@@ -37,6 +37,9 @@ public class PlayerTable : ScriptableObject
     public float runSpeed;
     public float scaleRate;
     public float AtkRadius;
+    public Vector3 originalScale;
+    public float cameraHight;
+    public float cameraDis;
     [ShowAssetPreview]
     public GameObject prefab;
     [ShowAssetPreview]
@@ -100,6 +103,9 @@ public class PlayerTable : ScriptableObject
             def += tmpPool.def;
             walkSpeed = tmpPool.walkSpeed;
             runSpeed = tmpPool.runSpeed;
+            originalScale = tmpPool.GetMonster().originalScale;
+            cameraHight= tmpPool.GetMonster().cameraHight;
+            cameraDis = tmpPool.GetMonster().cameraDis;
             prefab = tmpPool.GetMonster().prefab;
             headPortrait = tmpPool.headPortrait;
         }
@@ -107,7 +113,7 @@ public class PlayerTable : ScriptableObject
 
     public bool IsCanBig()
     {
-        if (lv % 10 == 0 && exp >= maxExp && lv != 50)
+        if (lv % 10 == 0 && lv != 50)
             return true;
         else
             return false;
@@ -259,6 +265,9 @@ public class MonsterData
     public string name;   //名字   
     public string describe;//描述
     public int rate;//孵化概率
+    public Vector3 originalScale;
+    public float cameraHight;
+    public float cameraDis;
     [ShowAssetPreview(64, 64)]
     public GameObject prefab;//模型
 }

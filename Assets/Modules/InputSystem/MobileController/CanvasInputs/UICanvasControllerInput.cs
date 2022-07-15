@@ -14,6 +14,7 @@ namespace StarterAssets
         public Button RunBtn;
         public Button SetBtn;
         public Button BookBtn;
+        public Button ChallengeBtn;
         public MyButton EvolveBtn;
         public Button EatBtn;
 
@@ -45,7 +46,12 @@ namespace StarterAssets
             {
                 MusicManager.Instance.PlaySound(12);
                 Debug.Log("µã»÷Í¼¼ø");
-            });          
+            });
+            BookBtn.onClick.AddListener(delegate
+            {
+                MusicManager.Instance.PlaySound(12);
+                Debug.Log("µã»÷ÌôÕ½");
+            });
 
             EatBtn.onClick.AddListener(delegate
             {
