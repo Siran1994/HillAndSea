@@ -487,8 +487,14 @@ public class BossAI : BaseAi
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
                    new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
-                   Quaternion.identity);
-                    var damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                   Quaternion.identity);                   
+
+                    float damage = 0;
+                    if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                        damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+                    else
+                        damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     return;
                 }

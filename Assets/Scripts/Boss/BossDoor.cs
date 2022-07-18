@@ -64,7 +64,7 @@ public class BossDoor : MonoBehaviour
             if (transform.name == "BigScene")
             {
                 MusicManager.Instance.PlaySound(15);
-                hint = "是否进入返回蛮荒大陆？";               
+                hint = "是否返回蛮荒大陆？";               
                 GameManager.Instance.ShowBossTipPanel(true, hint, delegate
                 {
                     ShowEffect();
@@ -115,7 +115,7 @@ public class BossDoor : MonoBehaviour
             else               
             {
                 MusicManager.Instance.PlaySound(15);
-                hint = "是否进入 " + sc_name + " 挑战Boss " + bs_name;
+                hint = "是否进入" + sc_name + "挑战Boss" + bs_name;
 
                 GameManager.Instance.ShowBossTipPanel(true, hint, delegate
                 {

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyInfos:
   - enemyType: 0
-    enemyAtkType: 2
+    enemyAtkType: 0
     aiName: "\u6930\u5B50\u87F9"
     describe: "\u5C0F\u8783\u87F9"
     lv: 1
@@ -33,7 +33,7 @@ MonoBehaviour:
     prefab: {fileID: 3442164085522719311, guid: da6eb7cc122a5ed4780f19608c38c976, type: 3}
     headPortrait: {fileID: 21300000, guid: 646435a3503ddc74fa9b689c2d3671cb, type: 3}
   - enemyType: 1
-    enemyAtkType: 2
+    enemyAtkType: 0
     aiName: "\u9E21"
     describe: "\u7EA2\u51A0\u8D64\u7FBD\uFF0C\u53EF\u62A5\u9634\u9633\uFF0C\u5206\u6668\u6653\uFF0C\u5176\u8840\u53EF\u8F9F\u90AA"
     lv: 2
@@ -44,7 +44,7 @@ MonoBehaviour:
     def: 0
     walkSpeed: 1
     runSpeed: 2
-    exp: 66
+    exp: 5000
     resetTime: 300
     territorialLimits: 20
     safeDistance: 5
@@ -63,7 +63,7 @@ MonoBehaviour:
     def: 0
     walkSpeed: 1
     runSpeed: 3
-    exp: 119
+    exp: 5000
     resetTime: 300
     territorialLimits: 20
     safeDistance: 5
@@ -71,7 +71,7 @@ MonoBehaviour:
     prefab: {fileID: 6853027284396977378, guid: 892c9bf6e13b53f499d48f20670d8fbd, type: 3}
     headPortrait: {fileID: 21300000, guid: 646435a3503ddc74fa9b689c2d3671cb, type: 3}
   - enemyType: 3
-    enemyAtkType: 2
+    enemyAtkType: 0
     aiName: "\u8349\u5154"
     describe: "\u5C0F\u578B\u98DF\u8349\u7C7B\u52A8\u7269\uFF0C\u7ECF\u5E38\u5728\u8349\u4E1B\u8DF3\u6765\u8DF3\u53BB\uFF0C\u4E00\u6709\u52A8\u9759\u5BB9\u6613\u9003\u8DD1\uFF0C\u662F\u6C42\u751F\u8005\u521D\u671F\u8089\u7C7B\u98DF\u7269\u6765\u6E90\u4E4B\u4E00\u3002"
     lv: 3
@@ -82,7 +82,7 @@ MonoBehaviour:
     def: 0
     walkSpeed: 1
     runSpeed: 3
-    exp: 96
+    exp: 5000
     resetTime: 300
     territorialLimits: 20
     safeDistance: 5
@@ -100,7 +100,7 @@ MonoBehaviour:
     atkValue: 91
     def: 0
     walkSpeed: 2
-    runSpeed: 4
+    runSpeed: 3
     exp: 166
     resetTime: 300
     territorialLimits: 20
@@ -147,7 +147,7 @@ MonoBehaviour:
     prefab: {fileID: 3699603722777753711, guid: 365273a4b5672d249bd1e6ac41284556, type: 3}
     headPortrait: {fileID: 21300000, guid: 646435a3503ddc74fa9b689c2d3671cb, type: 3}
   - enemyType: 7
-    enemyAtkType: 2
+    enemyAtkType: 1
     aiName: "\u677F\u9F7F\u7280"
     describe: "\u5934\u4E0A\u7684\u5927\u89D2\u968F\u968F\u4FBF\u4FBF\u5C31\u53EF\u4EE5\u649E\u7FFB\u4E00\u8F86\u88C5\u7532\u8F66\uFF0C\u5954\u8DD1\u7684\u901F\u5EA6\u4E5F\u662F\u6781\u5FEB\uFF0C\u5B83\u4EEC\u6709\u65F6\u8FD8\u4F1A\u62D0\u5F2F\u8DD1\u6F02\u79FB\u3002"
     lv: 12
@@ -223,7 +223,7 @@ MonoBehaviour:
     prefab: {fileID: 2280742863360870659, guid: 145fba76149332d4c9a65e4a2fb24b4d, type: 3}
     headPortrait: {fileID: 21300000, guid: 879196d454170f64db8404b094b30278, type: 3}
   - enemyType: 11
-    enemyAtkType: 2
+    enemyAtkType: 1
     aiName: "\u731B\u72B8\u8C61"
     describe: "\u8EAB\u9AD8\u4F53\u58EE\uFF0C\u6709\u7C97\u58EE\u7684\u817F\uFF0C\u8EAB\u4F53\u4E0A\u8986\u76D6\u7740\u539A\u539A\u7684\u76AE\u6BDB\u3002\u522B\u9760\u592A\u8FD1\uFF0C\u5C0F\u5FC3\u5B83\u8E29\u4F60\u4E00\u811A\u3002"
     lv: 22
@@ -261,7 +261,7 @@ MonoBehaviour:
     prefab: {fileID: 8169488722796584678, guid: 4a9484cf0db5c6e4cb20892beb049514, type: 3}
     headPortrait: {fileID: 21300000, guid: 3a28d0f7dbf6a7245906d90929bb7d07, type: 3}
   - enemyType: 13
-    enemyAtkType: 2
+    enemyAtkType: 1
     aiName: "\u98DF\u8349\u9F99"
     describe: "\u4EE5\u8349\u7C7B\u690D\u7269\u6216\u8005\u679C\u5B9E\u4E3A\u4E3B\u7684\u98DF\u8349\u9F99\uFF0C\u6027\u683C\u8C28\u614E\u80C6\u5C0F\uFF0C\u7A0D\u5FAE\u6709\u4E00\u70B9\u98CE\u5439\u8349\u52A8\u5C31\u4F1A\u8B66\u60D5\u7684\u8EB2\u8D77\u6765\u3002"
     lv: 24
@@ -280,7 +280,7 @@ MonoBehaviour:
     prefab: {fileID: 9033424159591014323, guid: 7b0ded12636f45b43999fce21ca5b77d, type: 3}
     headPortrait: {fileID: 21300000, guid: 646435a3503ddc74fa9b689c2d3671cb, type: 3}
   - enemyType: 14
-    enemyAtkType: 2
+    enemyAtkType: 1
     aiName: "\u68D8\u9F99"
     describe: "\u5DE8\u5927\u7684\u5634\u5DF4\u548C\u5C16\u5229\u7684\u7360\u7259\uFF0C\u5584\u4E8E\u5728\u6C34\u4E2D\u6355\u730E\uFF0C\u6700\u559C\u6B22\u6740\u622E\u548C\u8840\u8165\uFF0C\u6240\u4EE5\u6700\u597D\u79BB\u5B83\u4EEC\u8FDC\u4E00\u70B9\u3002"
     lv: 25
@@ -337,7 +337,7 @@ MonoBehaviour:
     prefab: {fileID: 1613470926042097698, guid: f7856b03a80f0cc45951e4ed56ebb9ca, type: 3}
     headPortrait: {fileID: 21300000, guid: 879196d454170f64db8404b094b30278, type: 3}
   - enemyType: 17
-    enemyAtkType: 2
+    enemyAtkType: 1
     aiName: "\u4E09\u89D2\u9F99"
     describe: "\u8EAB\u578B\u77EB\u6377\uFF0C\u6027\u60C5\u51F6\u6B8B\u7684\u98DF\u8089\u9F99\u3002\u5E38\u5E38\u4E09\u4E24\u53EA\u7ED3\u5BF9\u7684\u8FDB\u884C\u72E9\u730E\uFF0C\u9047\u5230\u5B83\u4EEC\u8981\u5C0F\u5FC3\u88AB\u540E\u65B9\u5077\u88AD\u3002"
     lv: 32

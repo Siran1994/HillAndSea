@@ -34,8 +34,7 @@ public class PlayerTable : ScriptableObject
     public float atkValue;
     public float def;
     public float walkSpeed;
-    public float runSpeed;
-    public float scaleRate;
+    public float runSpeed;  
     public float AtkRadius;
     public Vector3 originalScale;
     public float cameraHight;
@@ -88,8 +87,7 @@ public class PlayerTable : ScriptableObject
             atkValue = 0;
             def = 0;
             walkSpeed = 0;
-            runSpeed = 0;
-            scaleRate = 1;
+            runSpeed = 0;            
             AtkRadius = 2f;
 
             classInfo = tmpPool.classInfo;
@@ -104,7 +102,26 @@ public class PlayerTable : ScriptableObject
             walkSpeed = tmpPool.walkSpeed;
             runSpeed = tmpPool.runSpeed;
             originalScale = tmpPool.GetMonster().originalScale;
-            cameraHight= tmpPool.GetMonster().cameraHight;
+            cameraHight = tmpPool.GetMonster().cameraHight;
+            cameraDis = tmpPool.GetMonster().cameraDis;
+            prefab = tmpPool.GetMonster().prefab;
+            headPortrait = tmpPool.headPortrait;
+        }
+        else
+        {
+            classInfo = tmpPool.classInfo;
+            monsterId = tmpPool.GetMonster().monsterId;
+            monsterName = tmpPool.GetMonster().name;
+            describe = tmpPool.GetMonster().describe;
+            hpReceiveRate += tmpPool.hpReceiveRate;
+            hp += tmpPool.hp;
+            maxHp = hp;
+            atkValue += tmpPool.atkValue;
+            def += tmpPool.def;
+            walkSpeed = tmpPool.walkSpeed;
+            runSpeed = tmpPool.runSpeed;
+            originalScale = tmpPool.GetMonster().originalScale;
+            cameraHight = tmpPool.GetMonster().cameraHight;
             cameraDis = tmpPool.GetMonster().cameraDis;
             prefab = tmpPool.GetMonster().prefab;
             headPortrait = tmpPool.headPortrait;
@@ -219,28 +236,58 @@ public class PlayerTable : ScriptableObject
                 SetProps(1060, 132.5f, 121, 47, 186000);
                 break;
             case 33:
-                SetProps(240, 30f, 25, 7, 236320);
+                SetProps(1040, 130f, 122, 48, 236320);
                 break;
             case 34:
-                SetProps(210, 26.25f, 24, 9, 286400);
+                SetProps(1080, 135, 133, 47, 286400);
                 break;
             case 35:
-                SetProps(250, 31.25f, 22, 6, 356120);
+                SetProps(1140, 142.5f, 144, 44, 356120);
                 break;
             case 36:
-                SetProps(250, 31.25f, 22, 8, 431200);
+                SetProps(1130, 141.25f, 163, 49, 431200);
                 break;
             case 37:
-                SetProps(250, 31.25f, 22, 8, 510200);
+                SetProps(1160, 145, 127, 50, 510200);
                 break;
             case 38:
-                SetProps(230, 28.75f, 20, 6, 604500);
+                SetProps(1170, 146.25f, 126, 49, 604500);
                 break;
             case 39:
-                SetProps(250, 31.25f, 19, 9, 941230);
+                SetProps(1370, 171.25f, 151, 45, 941230);
                 break;
             case 40:
-                SetProps(420, 52.5f, 48, 18, 1110000);
+                SetProps(2410, 301.25f, 291, 127, 1110000);
+                break;
+            case 41:
+                SetProps(2370, 296.25f, 340, 128, 1368400);
+                break;
+            case 42:
+                SetProps(2350, 293.25f, 270, 130, 1645000);
+                break;
+            case 43:
+                SetProps(2340, 292.5f, 282, 130, 2031200);
+                break;
+            case 44:
+                SetProps(2310, 288.75f, 274, 120, 2564200);
+                break;
+            case 45:
+                SetProps(2420, 302.5f, 280, 123, 3104500);
+                break;
+            case 46:
+                SetProps(2555, 319.25f, 286, 132, 3891000);
+                break;
+            case 47:
+                SetProps(2645, 330.25f, 284, 125, 4897200);
+                break;
+            case 48:
+                SetProps(2490, 311.25f, 258, 150, 6121300);
+                break;
+            case 49:
+                SetProps(2660, 333.5f, 256, 240, 999999999);
+                break;
+            case 50:
+                //SetProps(2660, 333.5f, 256, 240, 6233300);
                 break;
 
         }

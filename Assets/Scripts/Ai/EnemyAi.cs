@@ -319,7 +319,13 @@ public class EnemyAi : BaseAi
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
                    new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward * 2,
                    Quaternion.identity);
-            var damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+
+            float damage = 0;
+            if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+            else
+                damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

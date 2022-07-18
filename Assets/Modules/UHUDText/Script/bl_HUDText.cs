@@ -103,7 +103,7 @@ public class bl_HUDText : MonoBehaviour {
 
 
 
-                    Vector3 position = texts[i].m_Transform.GetComponent<Collider>().bounds.center + (((Vector3.up * texts[i].m_Transform.GetComponent<Collider>().bounds.size.y) * 0.5f));
+                    Vector3 position = texts[i].m_Transform.position + Vector3.up * 1.5f;
                     Vector3 front = position - MCamera.transform.position;
 
                     if ((front.magnitude <= HideDistance) && (Vector3.Angle(MCamera.transform.forward, position - MCamera.transform.position) <= MaxViewAngle))
@@ -127,10 +127,7 @@ public class bl_HUDText : MonoBehaviour {
                 }
             }
         }
-    }
-
-   
-   
+    } 
   
     public void NewText(string text, Transform trans, Color color, int size, float speed, float yAcceleration, float yAccelerationScaleFactor, bl_Guidance movement)
     {

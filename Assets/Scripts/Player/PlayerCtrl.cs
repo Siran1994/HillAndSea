@@ -100,10 +100,10 @@ public class PlayerCtrl : MonoBehaviour
                     PlayerMaterial.shader= oldShader;
                 });
             PlayerModel.transform.localScale = Vector3.zero * 0.3f;
-            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale * PlayerTable.Instance.scaleRate, 0.1f).OnComplete(delegate { canMove = true; });
+            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });
         }
         else
-            PlayerModel.transform.localScale = PlayerTable.Instance.originalScale * PlayerTable.Instance.scaleRate;
+            PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
         _animator = PlayerModel.GetComponent<Animator>();
         Messenger.Broadcast("CameraAdjust");
     }
@@ -131,7 +131,7 @@ public class PlayerCtrl : MonoBehaviour
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDRoot.NewText("+ " + (int)PlayerTable.Instance.hpReceiveRate, this.transform, Color.green, 4, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                HUDRoot.NewText("+ " + (int)PlayerTable.Instance.hpReceiveRate, this.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }
@@ -259,7 +259,6 @@ public class PlayerCtrl : MonoBehaviour
         }
         isAutoRecive = false;
     }
-
     //死亡
     public void Die()
     {
@@ -287,7 +286,7 @@ public class PlayerCtrl : MonoBehaviour
         CancelInvoke("PlayerAutoReceive");
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
         PlayerTable.Instance.hp -= damage;
-        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
         if (PlayerTable.Instance.hp <= 0)
         {
             PlayerTable.Instance.hp = 0;

@@ -20,42 +20,42 @@ public class ChallengePanel : MonoBehaviour
     public Button EnterBtn;
     private void Init()
     {
+        Debug.Log("玩家当前等级" + PlayerTable.Instance.lv);
         BossPanel.SetActive(false);
 
-        switch (PlayerTable.Instance.lv)
+        if (PlayerTable.Instance.lv >= 10)
         {
-            case 10:
-                BossItems[0].GetChild(1).gameObject.SetActive(false);
-                if (PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
-                {
-                    BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                    ScoBtn.enabled = false;
-                }                   
-                else
-                    BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                break;
-            case 30:
-                BossItems[1].GetChild(1).gameObject.SetActive(false);
-                if (PlayerPrefs.GetInt("ApeIsDead", 0) == 1)
-                {
-                    BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                    ApeBtn.enabled = false;
-                }
-                else
-                    BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                break;
-            case 40:
-                BossItems[2].GetChild(1).gameObject.SetActive(false);
-                if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
-                {
-                    BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                    DarBtn.enabled = false;
-                }                   
-                else
-                    BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                break;
-
+            BossItems[0].GetChild(1).gameObject.SetActive(false);
+            if (PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
+            {
+                BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(true);
+                ScoBtn.enabled = false;
+            }
+            else
+                BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(false);
         }
+        if (PlayerTable.Instance.lv >= 30)
+        {
+            BossItems[1].GetChild(1).gameObject.SetActive(false);
+            if (PlayerPrefs.GetInt("ApeIsDead", 0) == 1)
+            {
+                BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(true);
+                ApeBtn.enabled = false;
+            }
+            else
+                BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);           
+        }
+        if (PlayerTable.Instance.lv >= 40)
+        {
+            BossItems[2].GetChild(1).gameObject.SetActive(false);
+            if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
+            {
+                BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(true);
+                DarBtn.enabled = false;
+            }
+            else
+                BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(false);
+        }        
     }
 
     private void Start()
@@ -107,6 +107,7 @@ public class ChallengePanel : MonoBehaviour
 
         ReturnBtn.onClick.AddListener(delegate 
         {
+            BossPanel.SetActive(false);
             MusicManager.Instance.PlaySound(16);
         });
     }

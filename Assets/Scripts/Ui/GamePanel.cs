@@ -92,9 +92,9 @@ public class GamePanel : MonoBehaviour
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                 PlayerCtrl.Instance.ModelNode);
-                PlayerTable.Instance.scaleRate += OtherSetting.Instance.ScaleRate;
+                PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
                 PlayerTable.Instance.AtkRadius += OtherSetting.Instance.AtkRadius;
-                PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.scaleRate
+                PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale
                     , 1);
 
                 TimeManager.DelayCallBack(1f, delegate
@@ -149,8 +149,8 @@ public class GamePanel : MonoBehaviour
 
                 PlayerTable.Instance.lv += 1;
                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
-                PlayerTable.Instance.scaleRate = 1;
-              
+                PlayerTable.Instance.AtkRadius = 2f;
+
                 TimeManager.DelayCallBack(0.8f, delegate 
                 {
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
@@ -160,6 +160,7 @@ public class GamePanel : MonoBehaviour
                         PlayerPrefs.SetInt("StageID", (PlayerPrefs.GetInt("StageID") + 1));
 
                         var StageID = PlayerPrefs.GetInt("StageID");
+                        Debug.Log("当前阶段值" + StageID);
                         if (StageID == 4)
                             PlayerCtrl.Instance.ShowMissonTips("已进阶最高阶段!");
 
@@ -225,7 +226,10 @@ public class GamePanel : MonoBehaviour
 
         TimeManager.DelayCallBack(5f, delegate 
         {
-            ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear);
+            ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear).OnComplete(delegate
+            {
+                ClassInfoObj.SetActive(false);
+            });
         });        
     }
 

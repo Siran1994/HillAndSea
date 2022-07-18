@@ -5,13 +5,10 @@ using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
-    public SphereCollider sphereCollider;
     public Transform AtkPos;  
 
     private void Start()
-    {
-        TryGetComponent(out sphereCollider);
-        sphereCollider.enabled = false;
+    {      
         Messenger.AddListener("StartToEat", (bool isTrue) =>
         {
             isStartToEat = isTrue;
@@ -23,7 +20,7 @@ public class PlayerModelCtrl : MonoBehaviour
         });
         Messenger.AddListener("DoMove", delegate 
         {
-            TimeManager.DelayCallBack(0.5f, delegate
+            TimeManager.DelayCallBack(1f, delegate
              {
                  isFocusEnemy = false;
                  chaseTarget = null;
@@ -48,20 +45,20 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             PlayerCtrl.Instance.RunSpeed = 0;
 
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, 6, interval*2f)
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval*2f)
                 .OnComplete(delegate
                 {
-                    PlayerCtrl.Instance.RunSpeed = 6;
+                    PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
                 });
         }
         else
         {
             PlayerCtrl.Instance.MoveSpeed = 0;
 
-            DOTween.To(() => PlayerCtrl.Instance.MoveSpeed, x => PlayerCtrl.Instance.MoveSpeed = x, 4, interval)
+            DOTween.To(() => PlayerCtrl.Instance.MoveSpeed, x => PlayerCtrl.Instance.MoveSpeed = x, PlayerTable.Instance.walkSpeed, interval)
                 .OnComplete(delegate
                 {
-                    PlayerCtrl.Instance.MoveSpeed = 4;
+                    PlayerCtrl.Instance.MoveSpeed = PlayerTable.Instance.walkSpeed;
                 });
         }
     }
@@ -97,17 +94,13 @@ public class PlayerModelCtrl : MonoBehaviour
                     return;
                 CurrentEnemy.UpdateEnemyHp(damage);
                 CameraCtrl.Instance.PlayCameraShake();
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                 Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                 {
                     Debug.Log("µ–»ÀÀ¿Õˆ");
 
-                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        sphereCollider.enabled = true;
-                    });
+                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");                    
                 }
             }
 
@@ -125,13 +118,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     if (CurrentBoss.currentEnemyInfo.hp <= 0)
                     {
                         Debug.Log("BossÀ¿Õˆ");
-
-                        CurrentBoss.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-
-                        TimeManager.DelayCallBack(1f, delegate
-                        {
-                            sphereCollider.enabled = true;
-                        });
+                        CurrentBoss.gameObject.layer = LayerMask.NameToLayer("EnemyDie");                       
                     }
                     return;
                 }
@@ -146,16 +133,16 @@ public class PlayerModelCtrl : MonoBehaviour
         chaseTarget = null;
         if (isCanEat && isStartToEat)
         {
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 1, 1 << LayerMask.NameToLayer("EnemyDie"));
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 2, 1 << LayerMask.NameToLayer("EnemyDie"));
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
                     return;
 
                 Messenger.Broadcast("Eating");
-
+                Messenger.Broadcast("EndToEat");
                 if (colliders[0].transform.CompareTag("Enemy"))
-                {
+                {                  
                     var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
 
                     colliders[0].transform.GetComponent<Dissolve>().DoFade(
@@ -168,8 +155,7 @@ public class PlayerModelCtrl : MonoBehaviour
 
                         }, delegate
                         {
-                            Destroy(colliders[0].gameObject);
-                            sphereCollider.enabled = false;
+                            Destroy(colliders[0].gameObject);                           
                             TimeManager.DelayCallBack(2f, delegate
                             {
                                 PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
@@ -189,20 +175,17 @@ public class PlayerModelCtrl : MonoBehaviour
                 if (colliders[0].transform.CompareTag("Boss"))
                 {
                     var CurrentEnemy = colliders[0].transform.GetComponent<BossAI>();
-
                     colliders[0].transform.GetComponent<Dissolve>().DoFade(
                        delegate
                        {
                            PlayerCtrl.Instance.outlineEffect.enabled = false;
 
                        }, delegate
-                       {
+                       { 
 
                        }, delegate
                        {
-                           Destroy(colliders[0].gameObject);
-                           sphereCollider.enabled = false;
-
+                           Destroy(colliders[0].gameObject);                          
                            TimeManager.DelayCallBack(2f, delegate
                            {
                                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
@@ -272,7 +255,7 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.transform.rotation = Quaternion.Slerp(
                 PlayerCtrl.Instance.transform.rotation,
                 Quaternion.Euler(0, landRotation.eulerAngles.y,0),
-                Time.deltaTime * 2.5f);            
+                Time.deltaTime * 20f);            
         }
     }
     public void HurtAnimEvent()//ÕÊº“ø™ º ‹ª˜
@@ -326,6 +309,41 @@ public class PlayerModelCtrl : MonoBehaviour
         }
     }
 
+    bool isIn = false;
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie")&& isIn==false)
+        {
+            isIn = true;
+            if (other.gameObject.CompareTag("Enemy"))
+            {
+                Debug.Log("ºÏ≤‚µΩÀ¿Õˆµ–»À,ø…“‘ÕÃ …");
+                isCanEat = true;
+                tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
+
+                if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
+                {
+                    tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
+                }
+                PlayerCtrl.Instance.outlineEffect.enabled = true;
+                Messenger.Broadcast("CanEat", isCanEat);
+            }
+            if (other.gameObject.CompareTag("Boss"))
+            {
+                Debug.Log("ºÏ≤‚µΩÀ¿Õˆµ–»À,ø…“‘ÕÃ …");
+                isCanEat = true;
+                tmpBossAI = other.gameObject.GetComponent<BossAI>();
+
+                if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
+                {
+                    tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
+                }
+                PlayerCtrl.Instance.outlineEffect.enabled = true;
+                Messenger.Broadcast("CanEat", isCanEat);
+            }
+        }
+    }
+
     private void OnTriggerExit(Collider other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
@@ -334,6 +352,7 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.outlineEffect.enabled = false;
             isCanEat = false;
             Messenger.Broadcast("CanEat", isCanEat);
+            isIn = false;
         }
     }
 

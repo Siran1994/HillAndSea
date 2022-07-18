@@ -23,6 +23,11 @@ namespace StarterAssets
         float progress = 0;
         private void Start()
         {
+            Messenger.AddListener("EndToEat", delegate
+             {
+                 EatBtn.gameObject.SetActive(false);
+             });
+
             EvolveBtn.gameObject.SetActive(false);
             EatBtn.gameObject.SetActive(false);
             RunBtn.onClick.AddListener(delegate
@@ -57,8 +62,7 @@ namespace StarterAssets
             {
                 MusicManager.Instance.PlaySound(4);
                 Debug.Log("µã»÷ÍÌÊÉ");
-                PlayerCtrl.Instance.Eat();
-                EatBtn.gameObject.SetActive(false);
+                PlayerCtrl.Instance.Eat();              
                 Messenger.Broadcast("StartToEat", true);
             });
 

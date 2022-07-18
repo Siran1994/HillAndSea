@@ -83,7 +83,11 @@ public class SkillIndicator : MonoBehaviour
             nearObj = GameObject.FindGameObjectWithTag("Player").gameObject;          
             for (int i = 0; i < colliders.Length; i++)
             {
-                var damage = (targetAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
+                float damage = 0;
+                if (targetAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                    damage = targetAI.currentEnemyInfo.atkValue *1.5f* UnityEngine.Random.Range(0.85f, 1.15f);
+                else
+                    damage = (targetAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
                 PlayerCtrl.Instance.UpdatePlayerHp(damage);
             }
             if (targetAI.enemyType == EnemyType.巨蝎)

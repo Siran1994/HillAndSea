@@ -16,20 +16,24 @@ public class LevelUpPanel : MonoBehaviour
         {
             CurrentLv.text = PlayerTable.Instance.lv.ToString();
             CurrentMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
-            CurrentLifeBack.text = PlayerTable.Instance.hpReceiveRate.ToString();
-            CurrentAtk.text = PlayerTable.Instance.atkValue.ToString();
-            CurrentDef.text = PlayerTable.Instance.def.ToString();
+            CurrentLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
+            CurrentAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
+            CurrentDef.text = ((int)PlayerTable.Instance.def).ToString();
 
             PlayerTable.Instance.lv += 1;
             PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
 
             NextLv.text = PlayerTable.Instance.lv.ToString();
-            NextMaxHp.text = PlayerTable.Instance.maxHp.ToString();
-            NextLifeBack.text = PlayerTable.Instance.hpReceiveRate.ToString();
-            NextAtk.text = PlayerTable.Instance.atkValue.ToString();
-            NextDef.text = PlayerTable.Instance.def.ToString();         
+            NextMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
+            NextLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
+            NextAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
+            NextDef.text = ((int)PlayerTable.Instance.def).ToString();         
 
-            Messenger.Broadcast("UpDatePlayerInfo");          
+            Messenger.Broadcast("UpDatePlayerInfo");
+            if (PlayerTable.Instance.IsCanBig())
+            {
+                Messenger.Broadcast("CanBigUp");
+            }
         });
     }
 
