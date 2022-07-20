@@ -42,6 +42,7 @@ public enum EnemyType
     ²òÀÇ,
     Ï¬Çş,
     ÎÄ÷¥,
+    Ê¨ğÕ,
 }
 public enum EffectType
 {
@@ -63,6 +64,7 @@ public enum MonsterId
     ²òÀÇ,
     Ï¬Çş,
     ÎÄ÷¥,
+    Ê¨ğÕ
 
 }
 

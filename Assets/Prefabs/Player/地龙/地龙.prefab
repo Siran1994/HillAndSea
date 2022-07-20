@@ -70,7 +70,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1660088924641727175}
   - component: {fileID: 5913126451203886950}
-  - component: {fileID: 899219996789566426}
   m_Layer: 0
   m_Name: LXZ
   m_TagString: Untagged
@@ -172,20 +171,6 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.13452655, y: -0.49230742, z: -0.0000035762787}
     m_Extent: {x: 1.4331856, y: 3.6576316, z: 1.4339191}
   m_DirtyAABB: 0
---- !u!114 &899219996789566426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 894865521498299737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbf3575480402db40813e763382412fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  color: 0
-  eraseRenderer: 1
 --- !u!1 &1390016631222711087
 GameObject:
   m_ObjectHideFlags: 0
@@ -691,15 +676,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AtkPos: {fileID: 3141894438246606875}
+  sphereCollider: {fileID: 0}
   CurrentBoss: {fileID: 0}
   isCanEat: 0
   audioSource: {fileID: 0}
-  die: {fileID: 8300000, guid: a028bd1ae644dfe4fa303ccd56faafc7, type: 3}
-  run: {fileID: 8300000, guid: 23b894800c4b2d0439424b5b5aa37fe8, type: 3}
-  audioClips:
-  - {fileID: 8300000, guid: e7e5a85ac1560e24b99a4cabe6d849e1, type: 3}
-  - {fileID: 8300000, guid: ec68e603af76e7048baf7218c43e735c, type: 3}
-  - {fileID: 8300000, guid: 16694e453ea4e7c48bc54970915d111b, type: 3}
+  die: {fileID: 8300000, guid: ed2d2b333da12964c96fc6e9d7edec5d, type: 3}
+  atk: {fileID: 8300000, guid: 1efb351bb5794f14690a709dc7c23fdd, type: 3}
+  audioSteps:
+  - {fileID: 8300000, guid: 80856cced3cb1a14682c5f915fcdb3c7, type: 3}
+  - {fileID: 8300000, guid: e767cb3b059edeb448161dfb9f0da2c4, type: 3}
+  - {fileID: 8300000, guid: ed932abd11aea784ea234ed4c872a0c0, type: 3}
+  - {fileID: 8300000, guid: 04fc53c9ff40c7e439bc6fe6bb71a672, type: 3}
+  audioHits:
+  - {fileID: 8300000, guid: b37d2a0b767731d4e96cf4b0461fc1ee, type: 3}
+  - {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
+  - {fileID: 8300000, guid: 2a6e283827d3611478d606338b72ffea, type: 3}
 --- !u!54 &5196199060540143985
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -715,7 +706,7 @@ Rigidbody:
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!135 &7686169767021683673
 SphereCollider:
   m_ObjectHideFlags: 0

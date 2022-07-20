@@ -177,7 +177,7 @@ public class RotaryTablePanel : MonoBehaviour
     // 设置光环显示位置
     void SetHaloPos(int index)
     {
-
+        MusicManager.Instance.PlaySound(14);
         hatchEgg.ShowEgg(index);
 
         rewardCellArr[index - 1 < 0 ? rewardCellArr.Length - 1 : index - 1].ShowEff(RotaryCell.EffType.turn, false);
@@ -197,7 +197,7 @@ public class RotaryTablePanel : MonoBehaviour
             }
 
             //todo...展示中奖物品，维护数据 --> 注意: index是索引
-            Debug.Log("恭喜您中奖，中奖物品索引是：" + index + "号");
+           // Debug.Log("恭喜您中奖，中奖物品索引是：" + index + "号");
             TimeManager.DelayCallBack(1.5f, delegate
              {
                  MusicManager.Instance.PlaySound(13);
@@ -225,7 +225,7 @@ public class RotaryTablePanel : MonoBehaviour
             // 随机抽中ID
             //rewardIndex = UnityEngine.Random.Range(0, rewardCellArr.Length);
             rewardIndex = 0;
-            Debug.Log("开始抽奖，本次抽奖随机到的ID是：" + rewardIndex);
+            //Debug.Log("开始抽奖，本次抽奖随机到的ID是：" + rewardIndex);
 
             IsOnClickPlaying = true;
             DrawEnd = false;
@@ -290,11 +290,5 @@ public class RotaryTablePanel : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         DrawWinning = true;
     }
-
-    public void OnDestroy()
-    {
-        Debug.Log("C#的关闭");
-    }
-
 }
 

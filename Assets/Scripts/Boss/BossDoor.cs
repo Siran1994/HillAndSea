@@ -44,6 +44,10 @@ public class BossDoor : MonoBehaviour
                     });
                     break;
             }
+            TimeManager.DelayCallBack(3, delegate
+            {
+                MusicManager.Instance.PlayMusic(3, 0);
+            });
         });
     }
 
@@ -109,6 +113,7 @@ public class BossDoor : MonoBehaviour
                                  });
                                  break;
                          }
+                         MusicManager.Instance.PlayMusic(1, 0);
                      });                   
                 });
             }               
@@ -158,6 +163,10 @@ public class BossDoor : MonoBehaviour
                                 });
                                 break;
                         }
+                        TimeManager.DelayCallBack(3, delegate
+                        {
+                            MusicManager.Instance.PlayMusic(3, 0);
+                        });
                     });                    
                 });
             }

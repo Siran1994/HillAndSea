@@ -76,8 +76,10 @@ public class PlayerCtrl : MonoBehaviour
         MoveSpeed = PlayerTable.Instance.walkSpeed;
         RunSpeed = PlayerTable.Instance.runSpeed;
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name == "ÎÄ÷¥(Clone)")
+        if (PlayerModel.name == "ÎÄ÷¥(Clone)") //Ê¨ðÕ(Clone)
             PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
+        else if (PlayerModel.name == "Ê¨ðÕ(Clone)")
+            PlayerModel.transform.localPosition = new Vector3(0, 0f, -0.5f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
 
@@ -177,7 +179,7 @@ public class PlayerCtrl : MonoBehaviour
             _verticalVelocity += Gravity * Time.deltaTime;
         }
     }
-
+   
     //ÒÆ¶¯
     private void Move()
     {
@@ -211,6 +213,13 @@ public class PlayerCtrl : MonoBehaviour
             transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
             Messenger.Broadcast("DoMove");
         }
+        else
+        {
+            _animationBlend -= Time.deltaTime;
+            if (_animationBlend <= 0)
+                _animationBlend = 0;
+        }        
+           
         Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
        
         _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);

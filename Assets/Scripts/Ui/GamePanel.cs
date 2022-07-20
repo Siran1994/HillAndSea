@@ -7,6 +7,7 @@ public class GamePanel : MonoBehaviour
 {
     [Header("玩家属性")]
     public Image HeadProtrait;
+    public Image hurtProgress;
     public Image hpProgress;
     public Image expProgress;
     public Text nameText;
@@ -17,7 +18,9 @@ public class GamePanel : MonoBehaviour
     public GameObject MonsterInfoObj;
     public Image MonsterHeadIcon;
     public Image MonsterHPProgress;
+    public Image MonsterHurtProgress;
     public Text MonsterName;
+    public Text MonsterLv;
     public Text MonsterHp;
 
     [Header("进阶怪物介绍")]
@@ -52,7 +55,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});//播放受击动画
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
-        Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo, isShow); });//展示怪物信息
+        Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息
         Messenger.AddListener("StartToBigUp", (float value,bool isAdd)=> { BigUpProgress(value,isAdd); });//进阶
         Messenger.AddListener("InitData", () => { InitData();});
@@ -66,12 +69,16 @@ public class GamePanel : MonoBehaviour
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "等级 " + PlayerTable.Instance.lv;
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+        hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;       
     }
    
     private void UpdatePlayerHp()//更新玩家血量
     {        
-        hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;       
+        hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+        if (hurtProgress.fillAmount != hpProgress.fillAmount)
+            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+
     }
     private void UpdatePlayerExp(float exp)//更新经验值
     {
@@ -110,16 +117,24 @@ public class GamePanel : MonoBehaviour
         }            
     }
 
-    void ShowEnemyInfo(EnemyInfo enemyInfo,bool IsShow)
-    {
-        MonsterInfoObj.SetActive(IsShow);
+    void ShowEnemyInfo(EnemyInfo enemyInfo)
+    {      
+        if (!MonsterInfoObj.activeInHierarchy)
+        {
+            MonsterInfoObj.SetActive(true);
+            MonsterHurtProgress.fillAmount = 1;
+        }
         MonsterHeadIcon.sprite = enemyInfo.headPortrait;       
         MonsterName.text = enemyInfo.aiName;
+        MonsterLv.text = "Lv:" + enemyInfo.lv.ToString();
+
         var rate = enemyInfo.hp / enemyInfo.maxHp;      
-        MonsterHPProgress.fillAmount = rate;       
-        if ((int)enemyInfo.hp<=0)
+        MonsterHPProgress.fillAmount = rate;
+        if (MonsterHurtProgress.fillAmount!= MonsterHPProgress.fillAmount)
+            MonsterHurtProgress.DOFillAmount(MonsterHPProgress.fillAmount, 0.5f).SetEase(Ease.OutCubic);
+        if (MonsterHPProgress.fillAmount <= 0)
         {
-           enemyInfo.hp = 0;
+            enemyInfo.hp = 0;
             MonsterInfoObj.SetActive(false);
         }
         MonsterHp.text = (int)enemyInfo.hp + "/" + enemyInfo.maxHp;

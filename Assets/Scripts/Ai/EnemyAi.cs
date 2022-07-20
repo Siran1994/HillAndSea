@@ -317,7 +317,7 @@ public class EnemyAi : BaseAi
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
         {
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                   new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward * 2,
+                   new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                    Quaternion.identity);
 
             float damage = 0;
@@ -372,7 +372,7 @@ public class EnemyAi : BaseAi
     public void UpdateEnemyHp(float damage)
     {
         currentEnemyInfo.hp -= damage;        
-        headHPPanel.ShowEnemyInfo((float)(currentEnemyInfo.hp / currentEnemyInfo.maxHp));      
+        headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp);      
 
         if (isDying)
         {

@@ -59,6 +59,7 @@ public class UiManager : MonoBehaviour
 
         StartBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//没有存档记录
             {
@@ -78,7 +79,7 @@ public class UiManager : MonoBehaviour
         StartHatchBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            Debug.Log("点击开始孵化");
+           // Debug.Log("点击开始孵化");
             StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
             DrawPanel.gameObject.SetActive(false);
@@ -103,18 +104,21 @@ public class UiManager : MonoBehaviour
         });        
     }
 
-    DOTweenAnimation EggAni;
+    DOTweenAnimation EggAni;   
 
     private void Update()
     {
         if (HatchBtn.IsDown)
         {
-            Debug.Log("按下");
-            VibrationManager.TapVibrateCustom(100);
-          //  MusicManager.Instance.PlaySound(10, 1, 1, true);
-            EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();
-            EggAni.DOPlay();
-
+            if (isStart==false)
+            {
+                isStart = true;
+                PlayHatchSound(true);
+            }
+           // Debug.Log("按下");
+            VibrationManager.TapVibrateCustom(100);          
+            EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();           
+            EggAni.DOPlay();           
             DrawPanel.hatchEgg.HatchEffect.SetActive(true);
             HatchProgress.fillAmount += Time.deltaTime * OtherSetting.Instance.HatchSpeed;           
 
@@ -142,6 +146,8 @@ public class UiManager : MonoBehaviour
             DrawPanel.hatchEgg.HatchEffect.SetActive(false);
             if (EggAni != null)
                 EggAni.DOPause();
+           PlayHatchSound(false);
+            isStart = false;
         }           
     }
 
@@ -152,14 +158,16 @@ public class UiManager : MonoBehaviour
         var StageID = PlayerPrefs.GetInt("StageID");
         PlayerTable.Instance.InitPlayerData((StateType)StageID);       
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
+        if (PlayerModel.name.Equals("狮鹫(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(0, 0, 2f);
+        else
+            PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
         if (IsPlayScaleAni)
         {
             Shader shader = Shader.Find("Custom/InnerGloss");
             var PlayerMaterial = meshRenderer.sharedMaterial;
-            var oldShader = PlayerMaterial.shader;
-            Debug.Log(oldShader);
+            var oldShader = PlayerMaterial.shader;           
             PlayerMaterial.shader = shader;
             float v = 5;
             DOTween.To(() => v, x => v = x, 0, 3f)
@@ -179,5 +187,23 @@ public class UiManager : MonoBehaviour
         {
             PlayerModel.transform.localScale = Vector3.one * 4.5f;
         }       
+    }
+
+    public AudioSource audioSource;
+    bool isStart = false;
+    public void PlayHatchSound(bool isPlay)
+    {
+        if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
+            audioSource.volume = OtherSetting.Instance.SoundVolume;
+        else
+            audioSource.volume = 0;
+        if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
+            return;
+
+        audioSource.enabled = isPlay;
+        if (isPlay)
+            audioSource.Play();
+        else
+            audioSource.Stop();
     }
 }

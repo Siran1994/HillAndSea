@@ -310,27 +310,9 @@ public class BossAI : BaseAi
             {
                 var atkString = "Atk_" + Random.Range(1, 3);
                 if (!CheckClipName("Atk_2"))
-                {
                     anim.Play("Atk_1");
-                }
                 else
-                {
                     anim.Play(atkString);
-                }
-
-               
-                Debug.Log(atkString);
-
-                //if (CheckClipName("Atk_2"))
-                //{
-
-                //}
-                //else
-                //{
-                //    anim.Play("Atk_1");
-                //}
-
-                // SoundManager.instance.PlayAnimalSound(sound_atk);
             };
             atkTime = fightTime;
         }
@@ -358,7 +340,7 @@ public class BossAI : BaseAi
     public void UpdateEnemyHp(float damage)
     {
         currentEnemyInfo.hp -= damage;
-        headHPPanel.ShowEnemyInfo((float)(currentEnemyInfo.hp / currentEnemyInfo.maxHp));
+        headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp);
 
         if (isDying)
         {

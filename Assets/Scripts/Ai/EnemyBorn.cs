@@ -18,8 +18,7 @@ public class EnemyBorn : MonoBehaviour
     public float radius;
     public List<EnemyCount> enemyBorn=new List<EnemyCount>();
   
-    private Coroutine inits;
-   
+    private Coroutine inits; 
     public void InitEnemy()
     {
         inits= StartCoroutine(InitEnemys());
@@ -60,8 +59,7 @@ public class EnemyBorn : MonoBehaviour
             if (transform.childCount <= 0)
                 InitEnemy();
             else
-                RecycleOrSetFreeEnemy(true);
-           // StopCoroutine(RecycleEnemy());
+                RecycleOrSetFreeEnemy(true);           
         }
             
     }
@@ -70,8 +68,7 @@ public class EnemyBorn : MonoBehaviour
         if (other.CompareTag("Player"))
         {            
             if(inits!=null)
-                StopCoroutine(inits);
-            //StartCoroutine(RecycleEnemy());           
+                StopCoroutine(inits);             
         }
     }
 
@@ -97,11 +94,5 @@ public class EnemyBorn : MonoBehaviour
     {
         Gizmos.color = new Color(1, 0, 0,.2f);
         Gizmos.DrawSphere(transform.position, radius);        
-    }
-
-    public IEnumerator RecycleEnemy()
-    {
-        yield return new WaitForSeconds(5f);
-        RecycleOrSetFreeEnemy(false);
-    }
+    }   
 }

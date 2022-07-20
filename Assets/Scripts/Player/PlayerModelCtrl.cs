@@ -5,10 +5,11 @@ using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
-    public Transform AtkPos;  
-
+    public Transform AtkPos;
+    public SphereCollider sphereCollider;
     private void Start()
-    {      
+    {
+        TryGetComponent(out sphereCollider);
         Messenger.AddListener("StartToEat", (bool isTrue) =>
         {
             isStartToEat = isTrue;
@@ -64,8 +65,11 @@ public class PlayerModelCtrl : MonoBehaviour
     }
 
     public BossAI CurrentBoss = null;
+    bool isFirst = true;
     public void AttackEvent()//玩家开始攻击
     {
+        PlaySound(atk);
+
         if (isCanEat)
             return;
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius, 1 << LayerMask.NameToLayer("Enemy"));
@@ -74,7 +78,7 @@ public class PlayerModelCtrl : MonoBehaviour
             if (!colliders[0].gameObject.activeInHierarchy)
                 return;
 
-            PlaySound(audioClips[Random.Range(0, 3)]);
+            PlaySound(audioHits[Random.Range(0, 3)]);
             SpeedChangeAni(1f);
             VibrationManager.TapVibrateCustom(100);
 
@@ -92,6 +96,11 @@ public class PlayerModelCtrl : MonoBehaviour
                 var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     return;
+                if (isFirst)
+                {
+                    CurrentEnemy.PlaySound(CurrentEnemy.die);
+                    isFirst = false;
+                }
                 CurrentEnemy.UpdateEnemyHp(damage);
                 CameraCtrl.Instance.PlayCameraShake();
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
@@ -99,7 +108,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                 {
                     Debug.Log("敌人死亡");
-
+                    isFirst = true;
                     CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");                    
                 }
             }
@@ -260,7 +269,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     public void HurtAnimEvent()//玩家开始受击
     {
-        PlaySound(audioClips[Random.Range(0, 3)]);
+        PlaySound(audioHits[Random.Range(0, 3)]);
         VibrationManager.TapVibrateCustom(100);
         SpeedChangeAni(1f);
     }
@@ -269,10 +278,10 @@ public class PlayerModelCtrl : MonoBehaviour
     {       
     }
     public void PlayRunSound()
-    {       
-        PlaySound(run);
-    }   
-
+    {
+        PlaySound(audioSteps[Random.Range(0, 4)]);
+    }
+   
     public bool isCanEat = false;
     EnemyAi tmpEnemyAi = null;
     BossAI tmpBossAI = null;
@@ -307,42 +316,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 Messenger.Broadcast("CanEat", isCanEat);
             }
         }
-    }
-
-    bool isIn = false;
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie")&& isIn==false)
-        {
-            isIn = true;
-            if (other.gameObject.CompareTag("Enemy"))
-            {
-                Debug.Log("检测到死亡敌人,可以吞噬");
-                isCanEat = true;
-                tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
-
-                if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                {
-                    tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
-                }
-                PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat", isCanEat);
-            }
-            if (other.gameObject.CompareTag("Boss"))
-            {
-                Debug.Log("检测到死亡敌人,可以吞噬");
-                isCanEat = true;
-                tmpBossAI = other.gameObject.GetComponent<BossAI>();
-
-                if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                {
-                    tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
-                }
-                PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat", isCanEat);
-            }
-        }
-    }
+    }   
 
     private void OnTriggerExit(Collider other)
     {
@@ -351,15 +325,15 @@ public class PlayerModelCtrl : MonoBehaviour
             Debug.Log("没有检测到死亡敌人,不可以吞噬");
             PlayerCtrl.Instance.outlineEffect.enabled = false;
             isCanEat = false;
-            Messenger.Broadcast("CanEat", isCanEat);
-            isIn = false;
+            Messenger.Broadcast("CanEat", isCanEat);           
         }
     }
 
     public AudioSource audioSource;
-    public AudioClip die,run;
+    public AudioClip die,atk;
 
-    public AudioClip[] audioClips;
+    public AudioClip[] audioSteps;
+    public AudioClip[] audioHits;
 
     public void PlaySound(AudioClip clip)
     {
@@ -374,7 +348,8 @@ public class PlayerModelCtrl : MonoBehaviour
                 audioSource.volume = 0;
             if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
                 return;
-            audioSource.PlayOneShot(clip);
+            audioSource.clip = clip;
+            audioSource.Play();
         }
-    }
+    }    
 }

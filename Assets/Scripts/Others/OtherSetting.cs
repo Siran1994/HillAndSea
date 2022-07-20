@@ -34,4 +34,10 @@ public class OtherSetting : ScriptableObject
     [Header("音效音量")]
     public float SoundVolume = 0.5f;
 
+    [Header("背景故事")]
+    public string[] Stories;
+
+    [Header("提示语")]
+    public string[] Tips;
+
 }

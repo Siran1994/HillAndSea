@@ -8,7 +8,7 @@ public class HatchEgg : MonoBehaviour
 
     public GameObject HatchEffect;
 
-    public Skybox skybox;
+    public Skybox skybox;  
     void Start()
     {
         var EggID = PlayerPrefs.GetInt("EggId", 0);       

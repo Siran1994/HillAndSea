@@ -67,6 +67,7 @@ namespace StarterAssets
             });
 
             EvolveBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(7); });
+            ChallengeBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
 
             Messenger.AddListener("CanEat", (bool isCanEat)=>
              {

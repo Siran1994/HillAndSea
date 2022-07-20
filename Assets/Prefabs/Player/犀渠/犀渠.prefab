@@ -254,15 +254,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AtkPos: {fileID: 1530491369668381955}
+  sphereCollider: {fileID: 0}
   CurrentBoss: {fileID: 0}
   isCanEat: 0
   audioSource: {fileID: 0}
-  die: {fileID: 8300000, guid: a028bd1ae644dfe4fa303ccd56faafc7, type: 3}
-  run: {fileID: 8300000, guid: 23b894800c4b2d0439424b5b5aa37fe8, type: 3}
-  audioClips:
-  - {fileID: 8300000, guid: e7e5a85ac1560e24b99a4cabe6d849e1, type: 3}
-  - {fileID: 8300000, guid: ec68e603af76e7048baf7218c43e735c, type: 3}
-  - {fileID: 8300000, guid: 16694e453ea4e7c48bc54970915d111b, type: 3}
+  die: {fileID: 8300000, guid: 265187997a514c04b81997f3579e8b7c, type: 3}
+  atk: {fileID: 8300000, guid: 1efb351bb5794f14690a709dc7c23fdd, type: 3}
+  audioSteps:
+  - {fileID: 8300000, guid: 80856cced3cb1a14682c5f915fcdb3c7, type: 3}
+  - {fileID: 8300000, guid: e767cb3b059edeb448161dfb9f0da2c4, type: 3}
+  - {fileID: 8300000, guid: ed932abd11aea784ea234ed4c872a0c0, type: 3}
+  - {fileID: 8300000, guid: 04fc53c9ff40c7e439bc6fe6bb71a672, type: 3}
+  audioHits:
+  - {fileID: 8300000, guid: b37d2a0b767731d4e96cf4b0461fc1ee, type: 3}
+  - {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
+  - {fileID: 8300000, guid: 2a6e283827d3611478d606338b72ffea, type: 3}
 --- !u!54 &1530491369530915335
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -278,7 +284,7 @@ Rigidbody:
   m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 3
 --- !u!135 &1530491369530915328
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -287,7 +293,7 @@ SphereCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1872384856403330908}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 2

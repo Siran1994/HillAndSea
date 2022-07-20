@@ -12,27 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43f5f968d0e0d1640b8dd8f6f3c308c3, type: 3}
   m_Name: PlayerTable
   m_EditorClassIdentifier: 
-  stateType: 1
-  monsterId: 0
-  classInfo: "\u731B\u517D"
-  monsterName: "\u8006\u9E7F"
-  describe: "\u7FFC\u671B\u4E4B\u5C71\uFF0C\u6709\u517D\u7109\uFF0C\u5176\u72B6\u5982\u9E7F\u800C\u751F\u7280\u89D2\uFF0C\u8EAB\u62AB\u5F69\u8863\uFF0C\u89C1\u5219\u5176\u56FD\u5927\u7A70\u3002"
-  lv: 23
-  hpReceiveRate: 848.75
-  exp: 25332
-  maxExp: 28410
-  hp: 147867.14
-  maxHp: 145926.97
-  atkValue: 689
-  def: 0
+  stateType: 0
+  monsterId: 9
+  classInfo: "\u5E7C\u517D"
+  monsterName: "\u72EE\u9E6B"
+  describe: "\u897F\u65B9\u4E4B\u9E1F\uFF0C\u9E1F\u517D\u72EE\u8EAB\u9E70\u722A\uFF0C\u5584\u6597\uFF0C\u559C\u98DF\u9A6C\u3002"
+  lv: 3
+  hpReceiveRate: 63.75
+  exp: 0
+  maxExp: 140
+  hp: 390.4358
+  maxHp: 390.4358
+  atkValue: 50
+  def: 10
   walkSpeed: 4
   runSpeed: 6
   AtkRadius: 2.1999998
   originalScale: {x: 1.06, y: 1.06, z: 1.06}
   cameraHight: 2
   cameraDis: 6
-  prefab: {fileID: 50084986355551523, guid: 6042dff3f84144448902401582a8d5d4, type: 3}
-  headPortrait: {fileID: 21300000, guid: 5f6c7dd8b1cf6314fa31bbd9a26f7ab2, type: 3}
+  prefab: {fileID: 8877023885817762100, guid: a5da0dea4bc50944ab3ff0d289020849, type: 3}
+  headPortrait: {fileID: 21300000, guid: d50770bdd9bbfd5418ee16b6e0deb4fa, type: 3}
   Y_Pool:
     stateType: 0
     classInfo: "\u5E7C\u517D"
@@ -42,16 +42,25 @@ MonoBehaviour:
     def: 5
     walkSpeed: 4
     runSpeed: 6
-    headPortrait: {fileID: 21300000, guid: 5f6c7dd8b1cf6314fa31bbd9a26f7ab2, type: 3}
     Monsters:
     - monsterId: 6
       name: "\u93D6\u9765"
       describe: "\u677B\u9633\u4E4B\u5C71\uFF0C\u6709\u517D\u7109\uFF0C\u5176\u72B6\u5982\u72FC\uFF0C\u6709\u7532\u8986\u4E8E\u9762\uFF0C\u5176\u97F3\u5982\u8C7A\uFF0C\u5176\u540D\u66F0\u93D6\u9765\uFF0C\u662F\u53EF\u4EE5\u5FA1\u51F6\u3002"
-      rate: 100
+      rate: 70
       originalScale: {x: 1, y: 1, z: 1}
       cameraHight: 2
       cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: 0e8dd71a39150e740b9fea75839752da, type: 3}
       prefab: {fileID: 4909988102720786199, guid: cb5ba155bbbfd75448bd25d801d9a222, type: 3}
+    - monsterId: 9
+      name: "\u72EE\u9E6B"
+      describe: "\u897F\u65B9\u4E4B\u9E1F\uFF0C\u9E1F\u517D\u72EE\u8EAB\u9E70\u722A\uFF0C\u5584\u6597\uFF0C\u559C\u98DF\u9A6C\u3002"
+      rate: 30
+      originalScale: {x: 1, y: 1, z: 1}
+      cameraHight: 2
+      cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: d50770bdd9bbfd5418ee16b6e0deb4fa, type: 3}
+      prefab: {fileID: 8877023885817762100, guid: a5da0dea4bc50944ab3ff0d289020849, type: 3}
   M_Pool:
     stateType: 1
     classInfo: "\u731B\u517D"
@@ -61,7 +70,6 @@ MonoBehaviour:
     def: 15
     walkSpeed: 4
     runSpeed: 6
-    headPortrait: {fileID: 21300000, guid: 5f6c7dd8b1cf6314fa31bbd9a26f7ab2, type: 3}
     Monsters:
     - monsterId: 0
       name: "\u8006\u9E7F"
@@ -70,7 +78,17 @@ MonoBehaviour:
       originalScale: {x: 1, y: 1, z: 1}
       cameraHight: 2
       cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: f5e74b8a7b714cf44aa689acc86d10b1, type: 3}
       prefab: {fileID: 50084986355551523, guid: 6042dff3f84144448902401582a8d5d4, type: 3}
+    - monsterId: 4
+      name: "\u5C71\u87F9"
+      describe: "\u5BAA\u7FFC\u4E4B\u6C34\uFF0C\u5176\u4E2D\u591A\u5C71\u87F9\uFF0C\u5176\u94B3\u5927\u53EF\u5236\u864E\u8C79\uFF0C\u591A\u6816\u6276\u4E0E\u6CBC\u6CFD\u4E4B\u5730\uFF0C\u98DF\u4E4B\u4F7F\u4EBA\u4E0D\u772F\u3002"
+      rate: 100
+      originalScale: {x: 1, y: 1, z: 1}
+      cameraHight: 2
+      cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: 0db0c05f4d6faf045b1cfcd3142ed238, type: 3}
+      prefab: {fileID: 4074118632156584194, guid: 1eb49070b1b205d46a3d4972f922bd3b, type: 3}
   H_Pool:
     stateType: 2
     classInfo: "\u8352\u517D"
@@ -80,7 +98,6 @@ MonoBehaviour:
     def: 30
     walkSpeed: 4
     runSpeed: 6
-    headPortrait: {fileID: 21300000, guid: 5f6c7dd8b1cf6314fa31bbd9a26f7ab2, type: 3}
     Monsters:
     - monsterId: 5
       name: "\u5E1D\u6CFD"
@@ -89,6 +106,7 @@ MonoBehaviour:
       originalScale: {x: 1, y: 1, z: 1}
       cameraHight: 2
       cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: 6ec6143fcf487524bba7c4fd5dbb34da, type: 3}
       prefab: {fileID: 5276046589019221735, guid: 5fee79feaaa7ff745a76a5788535c471, type: 3}
     - monsterId: 1
       name: "\u9E92\u9E9F"
@@ -97,6 +115,7 @@ MonoBehaviour:
       originalScale: {x: 1, y: 1, z: 1}
       cameraHight: 2
       cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: f206af2cdc46d6a4bbecc9126e43973a, type: 3}
       prefab: {fileID: 8180832347090539914, guid: 3bcb0de87462c5d4cb7fa6c6661bcc32, type: 3}
   A_Pool:
     stateType: 3
@@ -107,7 +126,6 @@ MonoBehaviour:
     def: 20
     walkSpeed: 4
     runSpeed: 6
-    headPortrait: {fileID: 21300000, guid: 5f6c7dd8b1cf6314fa31bbd9a26f7ab2, type: 3}
     Monsters:
     - monsterId: 3
       name: "\u9A73\u725B"
@@ -116,7 +134,17 @@ MonoBehaviour:
       originalScale: {x: 1, y: 1, z: 1}
       cameraHight: 2
       cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: 590b9baac5f11524aaebcab75673add6, type: 3}
       prefab: {fileID: 5434504994052943926, guid: 94d1163bd8f5505439723956be31d534, type: 3}
+    - monsterId: 8
+      name: "\u6587\u9CD0"
+      describe: "\u9C7C\u8EAB\u800C\u9E1F\u7FFC\uFF0C\u82CD\u6587\u800C\u767D\u9996\uFF0C\u8D64\u5599\uFF0C\u5E38\u884C\u897F\u6D77\uFF0C\u6E38\u4E8E\u4E1C\u6D77\uFF0C\u4EE5\u591C\u98DE"
+      rate: 100
+      originalScale: {x: 1, y: 1, z: 1}
+      cameraHight: 2
+      cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: f71d444f310a3ed448e87b65d07dc361, type: 3}
+      prefab: {fileID: 3735579315835043642, guid: b30b0a9398445ee47a5ac52063d5e023, type: 3}
   S_Pool:
     stateType: 4
     classInfo: "\u795E\u517D"
@@ -126,7 +154,6 @@ MonoBehaviour:
     def: 90
     walkSpeed: 4
     runSpeed: 6
-    headPortrait: {fileID: 21300000, guid: 5f6c7dd8b1cf6314fa31bbd9a26f7ab2, type: 3}
     Monsters:
     - monsterId: 2
       name: "\u5914"
@@ -135,4 +162,14 @@ MonoBehaviour:
       originalScale: {x: 1, y: 1, z: 1}
       cameraHight: 2
       cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: ed237b819c6da4244becf1d2c6ffc8a0, type: 3}
       prefab: {fileID: 5196199060540143999, guid: 7d3a606b3cb56dc4299b4e16ffe503c4, type: 3}
+    - monsterId: 7
+      name: "\u7280\u6E20"
+      describe: "\u4E1C\u5C71\u6709\u517D\uFF0C\u5176\u957F\u6570\u767E\u7C73\uFF0C\u8D1F\u5C71\u800C\u884C\uFF0C\u6709\u4EBA\u5C45\u4E8E\u5176\u80CC\u4E0A\u3002"
+      rate: 100
+      originalScale: {x: 1, y: 1, z: 1}
+      cameraHight: 2
+      cameraDis: 6
+      headPortrait: {fileID: 21300000, guid: 6ba075d71c20633439ba043890672661, type: 3}
+      prefab: {fileID: 1872384856403330908, guid: 65298fb8f132adf44a2776459685616a, type: 3}

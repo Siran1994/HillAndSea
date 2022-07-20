@@ -1440,17 +1440,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be90e3cfbf3a52041ae7b65a3bcf11a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  monsterId: 1
-  sphereCollider: {fileID: 0}
   AtkPos: {fileID: 2193258318874756370}
+  CurrentBoss: {fileID: 0}
   isCanEat: 0
   audioSource: {fileID: 0}
-  die: {fileID: 8300000, guid: a028bd1ae644dfe4fa303ccd56faafc7, type: 3}
-  run: {fileID: 8300000, guid: 23b894800c4b2d0439424b5b5aa37fe8, type: 3}
-  audioClips:
-  - {fileID: 8300000, guid: e7e5a85ac1560e24b99a4cabe6d849e1, type: 3}
-  - {fileID: 8300000, guid: ec68e603af76e7048baf7218c43e735c, type: 3}
-  - {fileID: 8300000, guid: 16694e453ea4e7c48bc54970915d111b, type: 3}
+  die: {fileID: 8300000, guid: 65131654323752d4daa60e030eb96480, type: 3}
+  atk: {fileID: 8300000, guid: 1efb351bb5794f14690a709dc7c23fdd, type: 3}
+  audioSteps:
+  - {fileID: 8300000, guid: e3121c6a74d061c49beb5ef5d3f95a5c, type: 3}
+  - {fileID: 8300000, guid: 4cbc1ebf699b4a543a7306eb2539f990, type: 3}
+  - {fileID: 8300000, guid: 0b71a5ebb6e9cad46bf3194d53be0a93, type: 3}
+  - {fileID: 8300000, guid: 5374004c3dcacd440890316a0b8b6533, type: 3}
+  audioHits:
+  - {fileID: 8300000, guid: b37d2a0b767731d4e96cf4b0461fc1ee, type: 3}
+  - {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
+  - {fileID: 8300000, guid: 2a6e283827d3611478d606338b72ffea, type: 3}
 --- !u!54 &4180418189109976198
 Rigidbody:
   m_ObjectHideFlags: 0
