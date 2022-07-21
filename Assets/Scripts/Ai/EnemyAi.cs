@@ -56,12 +56,33 @@ public class EnemyAi : BaseAi
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
 
+    float[] scales = { 0.8f, 1.5f, 2f };
     public void InitData(Vector3 pos)
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
+        scale = scales[Random.Range(0, scales.Length)];
+        switch (scale)
+        {
+            case 0.8f:                
+                break;
+            case 1.5f:
+                currentEnemyInfo.lv += 1;
+                currentEnemyInfo.hp *= 1.1f;
+                currentEnemyInfo.maxHp = currentEnemyInfo.hp;
+                currentEnemyInfo.atkValue *= 1.1f;
+                currentEnemyInfo.exp *= 1.1f;
+                break;
+            case 2:
+                currentEnemyInfo.lv += 3;
+                currentEnemyInfo.hp *= 1.3f;
+                currentEnemyInfo.maxHp = currentEnemyInfo.hp;
+                currentEnemyInfo.atkValue *= 1.3f;
+                currentEnemyInfo.exp *= 1.3f;
+                break;
+        }
+
         headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName,currentEnemyInfo.headPortrait);
-        isDying = false;
-        scale = 1.5f;
+        isDying = false;       
         transform.localScale = new Vector3(scale, scale, scale);
 
         currentEnemyInfo.atkDis *= scale + .1f;
@@ -302,12 +323,7 @@ public class EnemyAi : BaseAi
             }
             else
                 anim.Play("Atk_1");
-        }
-        //if (PlayerCtrl.Instance.isDie)
-        //{
-        //    SetEnemyState(AIState.Patrol);
-        //    attackTarget = null;
-        //}        
+        }        
     }
 
     #region Ö¡ÊÂ¼þ
@@ -347,9 +363,7 @@ public class EnemyAi : BaseAi
         SetEnemyState(AIState.Chase);
     }
     public void PlayRunSound()
-    {
-       // PlaySound(run);
-          Debug.Log("PlayRunSound");
+    {       
     }
     #endregion
 
@@ -419,7 +433,6 @@ public class EnemyAi : BaseAi
             }
         }
     }
-
     public virtual void Die()
     {
         PlaySound(die);

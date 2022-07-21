@@ -11,13 +11,13 @@ GameObject:
   - component: {fileID: 8286669511221808458}
   - component: {fileID: 4949440121874186991}
   - component: {fileID: 7154819960600032805}
-  - component: {fileID: 8397686603239271464}
+  - component: {fileID: 7058714562874113692}
   m_Layer: 0
   m_Name: RHEF_GenericCliffA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_NavMeshLayer: 1
+  m_StaticEditorFlags: 4294967295
   m_IsActive: 1
 --- !u!4 &8286669511221808458
 Transform:
@@ -26,7 +26,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8668297509713467376}
-  m_LocalRotation: {x: 0.0000011018575, y: 0.79335225, z: -0.0000014359631, w: 0.60876286}
+  m_LocalRotation: {x: 0, y: 0.7933534, z: 0, w: 0.6087614}
   m_LocalPosition: {x: 23.651064, y: 0.61000013, z: 28.247005}
   m_LocalScale: {x: 0.62343, y: 0.62343, z: 0.62343}
   m_Children: []
@@ -82,8 +82,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8397686603239271464
-BoxCollider:
+--- !u!64 &7058714562874113692
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +92,7 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IsTrigger: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Size: {x: 49.68141, y: 27.272713, z: 30.954082}
-  m_Center: {x: -2.8040428, y: 9.585159, z: -3.0418897}
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2353989512653809248, guid: cdfd307e8a9db2b4f9182637a38469a9, type: 3}

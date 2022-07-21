@@ -48,7 +48,7 @@ public class PlayerCtrl : MonoBehaviour
     private float _verticalVelocity;
     private float _terminalVelocity = 53.0f;
 
-    private Animator _animator;
+    public Animator _animator;
     private CharacterController _controller;
     private StarterAssetsInputs _input;
     private GameObject _mainCamera;
@@ -79,7 +79,7 @@ public class PlayerCtrl : MonoBehaviour
         if (PlayerModel.name == "ÎÄ÷¥(Clone)") //Ê¨ðÕ(Clone)
             PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
         else if (PlayerModel.name == "Ê¨ðÕ(Clone)")
-            PlayerModel.transform.localPosition = new Vector3(0, 0f, -0.5f);
+            PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
 
@@ -117,14 +117,14 @@ public class PlayerCtrl : MonoBehaviour
         GroundedCheck();
         if (canMove)
             JumpAndGravity();
-        if (canMove)
+        if (canMove && isDie == false)
             Move();
         if (isAutoRecive && PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
         {
             HealthLoopEffect.SetActive(true);
 
             interval += Time.deltaTime;
-            if (interval>=3)
+            if (interval >= 3)
             {
                 interval = 0;
                 PlayerTable.Instance.hp += PlayerTable.Instance.hpReceiveRate;
@@ -138,9 +138,7 @@ public class PlayerCtrl : MonoBehaviour
             }                       
         }
         else
-        {
             HealthLoopEffect.SetActive(false);
-        }
     }   
 
     private void GroundedCheck()
@@ -232,7 +230,7 @@ public class PlayerCtrl : MonoBehaviour
     bool isAtkCD = true;
     public void Attack()
     {
-        if (isAtkCD)
+        if (isAtkCD && isDie == false)
         {
             isAtkCD = false;
             var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
@@ -252,7 +250,7 @@ public class PlayerCtrl : MonoBehaviour
     //ÍÌÊÉ
     public void Eat()
     {
-        if (isAtkCD)
+        if (isAtkCD && isDie == false)
         {
             isAtkCD = false;
             if (CheckClipName("Atk_2"))
@@ -271,10 +269,15 @@ public class PlayerCtrl : MonoBehaviour
     //ËÀÍö
     public void Die()
     {
-        MusicManager.Instance.PlaySound(18);
+        isDie = true;     
+        TimeManager.DelayCallBack(1.5f, delegate 
+        {
+            var effect = Instantiate(Resources.Load<GameObject>("Effect/DieEffect"), ModelNode);
+            effect.transform.localPosition = Vector3.up * 2f;
+            effect.transform.localScale = Vector3.one * 10f;
+        });       
         _animator.Play("Die");      
-        canMove = false;
-        isDie = true;
+        canMove = false;        
         isAutoRecive = false;
 
         TimeManager.DelayCallBack(3f, delegate

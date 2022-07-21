@@ -17,7 +17,7 @@ public class BossAI : BaseAi
     private float randomMoveTime;
     private float recordTime;
     private float startDizzyTime=-20;//开始眩晕时间
-    private float skillInterval = 60;
+   
     private int normalAtkCount;
     public float atkCount;//连续攻击次数
 
@@ -304,8 +304,7 @@ public class BossAI : BaseAi
         else
         {
             isFocusPlayer = false;
-            isAttack = true;
-            waitAnim = true;
+            isAttack = true;           
             if (!isSkillTime)
             {
                 var atkString = "Atk_" + Random.Range(1, 3);
@@ -335,8 +334,7 @@ public class BossAI : BaseAi
     private void ThrowProp()
     {
          throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
-    }
-    private bool waitAnim = false;
+    }    
     public void UpdateEnemyHp(float damage)
     {
         currentEnemyInfo.hp -= damage;
@@ -358,8 +356,7 @@ public class BossAI : BaseAi
         }
         if (damage > 0)
         {
-            dissolve.HurtFade();
-            waitAnim = true;
+            dissolve.HurtFade();            
         }
         if (currentEnemyInfo.hp < currentEnemyInfo.maxHp / (2 * bossStep) && bossStep < 3)
         {
@@ -487,8 +484,7 @@ public class BossAI : BaseAi
     private void AttackOverEvent()
     {
         normalAtkCount++;       
-        isFocusPlayer = true;
-        waitAnim = false;
+        isFocusPlayer = true;       
         if (!anim.GetBool("isDizzy") && !isSkillTime)
         {
             if (enemyType == EnemyType.血猿)

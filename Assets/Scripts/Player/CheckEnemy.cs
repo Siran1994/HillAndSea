@@ -5,8 +5,7 @@ public class CheckEnemy : MonoBehaviour
     EnemyAi enemyAi;
     BossAI BossAI;
     bool isIn = false;
-    SphereCollider sphereCollider;
-    bool isFindDoor = false;
+    SphereCollider sphereCollider;   
     private void Start()
     {
         TryGetComponent(out sphereCollider);

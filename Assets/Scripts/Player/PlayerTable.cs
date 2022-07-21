@@ -298,8 +298,8 @@ public class PlayerTable : ScriptableObject
     void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp)
     {
         exp = 0;
-        hp += _hp;
-        maxHp = hp;
+        maxHp += _hp;
+        hp = maxHp;
         hpReceiveRate += _hpReceiveRate;
         atkValue += _atk;
         def += _def;
@@ -337,7 +337,7 @@ public class MonsterPool
     public float runSpeed;//±º≈‹ÀŸ∂»   
     public MonsterData[] Monsters;
 
-    public MonsterData currentMonsterData = null;
+    MonsterData currentMonsterData = null;
     int MonsterIndex = -1;
     List<int> rateList = new List<int>();  
     public MonsterData CurrentMonsterData

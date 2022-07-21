@@ -26,7 +26,7 @@ public class PlayerModelCtrl : MonoBehaviour
                  isFocusEnemy = false;
                  chaseTarget = null;
              });            
-        });
+        });      
     }
     float ffTimeer, ffTimerTotal;   
 
@@ -368,7 +368,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public AudioClip[] audioHits;
 
     public void PlaySound(AudioClip clip)
-    {
+    {       
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
 

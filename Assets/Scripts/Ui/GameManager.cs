@@ -94,22 +94,15 @@ public class GameManager : MonoBehaviour
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
             PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+            Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),PlayerCtrl.Instance.ModelNode);
 
-            TimeManager.DelayCallBack(0.8f, delegate 
-            {
-                PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
-                {
-                    Destroy(PlayerCtrl.Instance.PlayerModel);
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
-                    PlayerCtrl.Instance.ModelNode);                   
-                    PlayerCtrl.Instance.InitInfo(false);
-                    PlayerCtrl.Instance.canMove = true;
-                    Messenger.Broadcast("InitData");
-                    Destroy(effct, 2f);
-                    PlayerCtrl.Instance.isDie = false;
-                    PlayerCtrl.Instance.transform.position = new Vector3(PlayerCtrl.Instance.transform.position.x, 32f, PlayerCtrl.Instance.transform.position.z);
-                });
-            });          
+            TimeManager.DelayCallBack(0.5f, delegate
+             {
+                 PlayerCtrl.Instance._animator.Play("Blend Tree");
+                 PlayerCtrl.Instance.canMove = true;
+                 Messenger.Broadcast("InitData");
+                 PlayerCtrl.Instance.isDie = false;
+             });          
         });      
     }
     public void ShowBossTipPanel(bool isShow,string Tips,Action callBack)
@@ -132,8 +125,6 @@ public class GameManager : MonoBehaviour
         tip.text = Tips;
         ConfirmBtn.onClick.AddListener(delegate { callBack(); });
     }
-
-
     public void ShowLoadingPanel()
     {
         progress.fillAmount = 0;
