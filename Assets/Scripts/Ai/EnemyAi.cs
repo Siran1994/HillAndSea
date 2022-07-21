@@ -77,7 +77,7 @@ public class EnemyAi : BaseAi
 
         navMeshAgent.enabled = true;        
        
-        boundSizeY = transform.GetChild(1).GetComponent<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
+        boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
         SetEnemyState(AIState.Idle);
     }  
 

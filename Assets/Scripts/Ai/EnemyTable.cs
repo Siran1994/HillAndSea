@@ -119,6 +119,15 @@ public class EnemyTable : ScriptableObject
             case EnemyType.犀渠:
                 tmpInfo = enemyInfos[29];
                 break;
+            case EnemyType.文鳐:
+                tmpInfo = enemyInfos[30];
+                break;
+            case EnemyType.狮鹫:
+                tmpInfo = enemyInfos[31];
+                break;
+            case EnemyType.鸡蛇兽:
+                tmpInfo = enemyInfos[32];
+                break;
         }              
         return tmpInfo;
     }

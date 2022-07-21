@@ -337,19 +337,19 @@ public class MonsterPool
     public float runSpeed;//±¼ÅÜËÙ¶È   
     public MonsterData[] Monsters;
 
-    MonsterData currentMonsterData = null;
+    public MonsterData currentMonsterData = null;
     int MonsterIndex = -1;
-    List<int> rateList = new List<int>();
+    List<int> rateList = new List<int>();  
     public MonsterData CurrentMonsterData
     {
         get
         {
             for (int i = 0; i < Monsters.Length; i++)
                 rateList.Add(Monsters[i].rate);
-            TimeManager.DelayCallBack(1, delegate
+            TimeManager.DelayCallBack(1f, delegate
             {
                 rateList = null;
-                MonsterIndex = -1;
+                MonsterIndex = -1;               
             });
             if (MonsterIndex == -1)
                 MonsterIndex = rand(rateList.ToArray(), 100);

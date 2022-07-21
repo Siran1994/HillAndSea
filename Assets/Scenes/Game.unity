@@ -1065,7 +1065,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "10\u7EA7\u89E3\u9501"
+  m_Text: "40\u7EA7\u89E3\u9501"
 --- !u!222 &94552345
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2051,7 +2051,7 @@ RectTransform:
   m_Children:
   - {fileID: 2141153543}
   m_Father: {fileID: 551346040}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3008,6 +3008,18 @@ PrefabInstance:
     - target: {fileID: 3228025811525051955, guid: 41f29694cbb4fc34cb2de3790be11136, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4243975052404770825, guid: 41f29694cbb4fc34cb2de3790be11136, type: 3}
+      propertyPath: enemyBorn.Array.data[0].enemyType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4243975052404770825, guid: 41f29694cbb4fc34cb2de3790be11136, type: 3}
+      propertyPath: enemyBorn.Array.data[1].enemyType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4243975052404770825, guid: 41f29694cbb4fc34cb2de3790be11136, type: 3}
+      propertyPath: enemyBorn.Array.data[2].enemyType
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4246176005602291525, guid: 41f29694cbb4fc34cb2de3790be11136, type: 3}
       propertyPath: m_LocalScale.y
@@ -4983,8 +4995,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1266256640}
-  - {fileID: 807811912}
   - {fileID: 231902780}
+  - {fileID: 807811912}
   m_Father: {fileID: 1455595001}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6825,7 +6837,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 551346040}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -11262,6 +11274,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5ac464a0d5c3cd141be507409e2803f3, type: 3}
   - {fileID: 21300000, guid: 78cf139919c8fb346a6599f1ba14ba85, type: 3}
   - {fileID: 21300000, guid: d18b060dff3effc4998f33f4b6b2583f, type: 3}
+  CloseBtn: {fileID: 542554908}
   ReturnBtn: {fileID: 813575413}
   EnterBtn: {fileID: 995916588}
 --- !u!114 &1254633059

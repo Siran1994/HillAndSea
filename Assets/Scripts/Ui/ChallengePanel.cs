@@ -16,6 +16,7 @@ public class ChallengePanel : MonoBehaviour
     public Image BossImg;
     public Sprite[] BossIcons;
 
+    public Button CloseBtn;
     public Button ReturnBtn;
     public Button EnterBtn;
     private void Init()
@@ -66,7 +67,7 @@ public class ChallengePanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(17);
             tip1.text = "推荐等级: 15";
-            tip2.text = "是否进入山海里界,挑战魔鏖巨蝎?";
+            tip2.text = "是否进入黄金沙漠,挑战魔鏖巨蝎?";
             BossImg.sprite = BossIcons[0];
             BossPanel.SetActive(true);
             EnterBtn.onClick.AddListener(delegate
@@ -80,7 +81,7 @@ public class ChallengePanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(17);
             tip1.text = "推荐等级: 35";
-            tip2.text = "是否进入山海里界,挑战齐天巨猿?";
+            tip2.text = "是否进入旷野森林,挑战齐天巨猿?";
             BossImg.sprite = BossIcons[1];
             BossPanel.SetActive(true);
             EnterBtn.onClick.AddListener(delegate
@@ -93,8 +94,8 @@ public class ChallengePanel : MonoBehaviour
         DarBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(17);
-            tip1.text = "推荐等级: 45";
-            tip2.text = "是否进入山海里界,挑战炼狱魔龙?";
+            tip1.text = "推荐等级: 48";
+            tip2.text = "是否进入炎热地狱,挑战炼狱魔龙?";
             BossImg.sprite = BossIcons[2];
             BossPanel.SetActive(true);
             EnterBtn.onClick.AddListener(delegate
@@ -106,6 +107,11 @@ public class ChallengePanel : MonoBehaviour
         });
 
         ReturnBtn.onClick.AddListener(delegate 
+        {
+            BossPanel.SetActive(false);
+            MusicManager.Instance.PlaySound(16);
+        });
+        CloseBtn.onClick.AddListener(delegate
         {
             BossPanel.SetActive(false);
             MusicManager.Instance.PlaySound(16);

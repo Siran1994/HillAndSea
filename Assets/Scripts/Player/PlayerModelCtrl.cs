@@ -21,7 +21,7 @@ public class PlayerModelCtrl : MonoBehaviour
         });
         Messenger.AddListener("DoMove", delegate 
         {
-            TimeManager.DelayCallBack(1f, delegate
+            TimeManager.DelayCallBack(0.5f, delegate
              {
                  isFocusEnemy = false;
                  chaseTarget = null;
@@ -79,7 +79,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 return;
 
             PlaySound(audioHits[Random.Range(0, 3)]);
-            SpeedChangeAni(1f);
+            SpeedChangeAni(0.8f);
             VibrationManager.TapVibrateCustom(100);
 
             FrameFrozen(1f);
@@ -164,6 +164,7 @@ public class PlayerModelCtrl : MonoBehaviour
 
                         }, delegate
                         {
+                            isIn = false;
                             Destroy(colliders[0].gameObject);                           
                             TimeManager.DelayCallBack(2f, delegate
                             {
@@ -194,7 +195,8 @@ public class PlayerModelCtrl : MonoBehaviour
 
                        }, delegate
                        {
-                           Destroy(colliders[0].gameObject);                          
+                           Destroy(colliders[0].gameObject);
+                           isIn = false;
                            TimeManager.DelayCallBack(2f, delegate
                            {
                                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
@@ -271,7 +273,7 @@ public class PlayerModelCtrl : MonoBehaviour
     {
         PlaySound(audioHits[Random.Range(0, 3)]);
         VibrationManager.TapVibrateCustom(100);
-        SpeedChangeAni(1f);
+        SpeedChangeAni(0.8f);
     }
 
     public void HurtAnimOverEvent()//玩家受击结束
@@ -296,9 +298,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
 
                 if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                {
                     tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
-                }
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", isCanEat);
             }
@@ -309,19 +309,51 @@ public class PlayerModelCtrl : MonoBehaviour
                 tmpBossAI = other.gameObject.GetComponent<BossAI>();
 
                 if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                {
                     tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
-                }
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", isCanEat);
             }
         }
-    }   
+    }
+
+    bool isIn = false;
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
+        {
+            if (other.gameObject.CompareTag("Enemy") && isIn == false)
+            {
+                isIn = true;
+                Debug.Log("检测到死亡敌人,可以吞噬");
+                isCanEat = true;
+                tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
+
+                if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
+                    tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
+                PlayerCtrl.Instance.outlineEffect.enabled = true;
+                Messenger.Broadcast("CanEat", isCanEat);
+            }
+            if (other.gameObject.CompareTag("Boss") && isIn == false)
+            {
+                isIn = true;
+                Debug.Log("检测到死亡敌人,可以吞噬");
+                isCanEat = true;
+                tmpBossAI = other.gameObject.GetComponent<BossAI>();
+
+                if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
+                    tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
+                PlayerCtrl.Instance.outlineEffect.enabled = true;
+                Messenger.Broadcast("CanEat", isCanEat);
+            }
+        }
+    }
+
 
     private void OnTriggerExit(Collider other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
         {
+            isIn = false;
             Debug.Log("没有检测到死亡敌人,不可以吞噬");
             PlayerCtrl.Instance.outlineEffect.enabled = false;
             isCanEat = false;
