@@ -275,8 +275,7 @@ public class BuildSystem
         //------------------------------------------------------------项目设置-------------------------------------------------------
         //设置目标打包系统和工程目标       
         EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneWindows64);
-
-        PlayerSettings.displayResolutionDialog = ResolutionDialogSetting.Disabled;
+       
         PlayerSettings.usePlayerLog = false;
         PlayerSettings.visibleInBackground = true;
         PlayerSettings.forceSingleInstance = true;

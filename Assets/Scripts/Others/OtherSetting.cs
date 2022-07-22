@@ -22,13 +22,17 @@ public class OtherSetting : ScriptableObject
     [Header("怪物检测距离")]
     public float CanSeeEnemy = 15f;
     [Header("玩家升级体积加成")]
-    public Vector3 ScaleRate = new Vector3(0.03f, 0.03f, 0.03f);
+    public Vector3 ScaleRate = new Vector3(0.03f, 0.03f, 0.03f);   
     [Header("玩家升级攻击范围加成")]
     public float AtkRadius = 0.25f;
     [Header("玩家孵蛋速度")]
     public float HatchSpeed = 0.15f;
     [Header("玩家进阶速度")]
     public float BigUpSpeed = 0.25f;
+    [Header("玩家攻击间隔")]
+    public float AtkSpeed = 1;
+    [Header("玩家吞噬速度秒")]
+    public float EatSpeed = 1f;
     [Header("音乐音量")]
     public float BgmVolume = 0.7f;
     [Header("音效音量")]

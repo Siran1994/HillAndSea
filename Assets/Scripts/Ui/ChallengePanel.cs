@@ -19,7 +19,7 @@ public class ChallengePanel : MonoBehaviour
     public Button CloseBtn;
     public Button ReturnBtn;
     public Button EnterBtn;
-    private void Init()
+    public void OpenChallengePanel()
     {
         Debug.Log("玩家当前等级" + PlayerTable.Instance.lv);
         BossPanel.SetActive(false);
@@ -61,8 +61,6 @@ public class ChallengePanel : MonoBehaviour
 
     private void Start()
     {
-        Init();
-
         ScoBtn.onClick.AddListener(delegate 
         {
             MusicManager.Instance.PlaySound(17);

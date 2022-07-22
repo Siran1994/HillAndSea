@@ -42,7 +42,7 @@ public class Dissolve : MonoBehaviour
         }
     }
 
-    public void DoFade(Action StartcallBack, Action UpdatecallBack, Action CompletecallBack)
+    public void DoFade(Action StartcallBack,Action CompletecallBack)
     {
         for (int i = 0; i < materials.Count; i++)
         {
@@ -53,11 +53,7 @@ public class Dissolve : MonoBehaviour
                 .OnStart(delegate 
                 {
                     StartcallBack();
-                })
-                .OnUpdate(delegate 
-                {
-                    UpdatecallBack();
-                })
+                })                
                 .OnComplete(delegate
                 {
                     CompletecallBack();

@@ -22,15 +22,13 @@ public class EnemyAi : BaseAi
     public bool isBorn = false;
 
     public BoxCollider AICollider;
-    public BoxCollider AITrigger;
-  
+    public BoxCollider AITrigger; 
 
     [HideInInspector]  
     public AIState AIState;
     private GameObject attackTarget;
 
-    private Vector3 flyVec;
-    private bool waitAnim = false;
+    private Vector3 flyVec;   
     
     private Vector3 colliderPos;  
 
@@ -56,14 +54,14 @@ public class EnemyAi : BaseAi
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
 
-    float[] scales = { 0.8f, 1.5f, 2f };
+    float[] scales = { 1f, 1.5f, 2f };
     public void InitData(Vector3 pos)
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
         scale = scales[Random.Range(0, scales.Length)];
         switch (scale)
         {
-            case 0.8f:                
+            case 1f:                
                 break;
             case 1.5f:
                 currentEnemyInfo.lv += 1;
@@ -83,7 +81,7 @@ public class EnemyAi : BaseAi
 
         headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName,currentEnemyInfo.headPortrait);
         isDying = false;       
-        transform.localScale = new Vector3(scale, scale, scale);
+        transform.localScale *= scale;
 
         currentEnemyInfo.atkDis *= scale + .1f;
         
@@ -125,9 +123,7 @@ public class EnemyAi : BaseAi
                     point = GetRandomPos();
                 }
                 else
-                {
                     point = startPoint;
-                }
                 isChaseOver = false;
                 if (!navMeshAgent.isOnNavMesh) { Debug.Log("====Íø¸ñÍâ====="); SetEnemyState(AIState.Idle); }
                 navMeshAgent.destination = point;
@@ -212,8 +208,8 @@ public class EnemyAi : BaseAi
                 {
                     if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(attackTarget.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//Ö÷¶¯¹¥»÷
                         SetEnemyState(AIState.ReadyToChase);
-                    else if (currentEnemyInfo.enemyAtkType == 0)//ÌÓÅÜ
-                        SetEnemyState(AIState.ReadyToEscape);
+                    else if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)//ÌÓÅÜ
+                        SetEnemyState(AIState.ReadyToEscape);                    
                 }
                 break;
             case AIState.ReadyToChase:
@@ -309,8 +305,7 @@ public class EnemyAi : BaseAi
         {
             StartCoroutine(AttackTime());
             canShowHurt = false;
-            isAttack = true;
-            waitAnim = true;
+            isAttack = true;           
             if (!canFly)
             {
                 navMeshAgent.velocity = Vector3.zero;
@@ -347,8 +342,7 @@ public class EnemyAi : BaseAi
     }
     public void AttackOverEvent()
     {
-        canShowHurt = true;
-        waitAnim = false;
+        canShowHurt = true;       
         if (!canFly)
         {
             if (CheckClipName("Idle_02"))
@@ -392,20 +386,18 @@ public class EnemyAi : BaseAi
         {
             isDying = false;
             if (AICollider) AICollider.enabled = false;
-            anim.SetBool("isDying", false);
+           
             return;
         }       
         if (currentEnemyInfo.hp <= 0 && !isDying)
-        {
-            anim.SetBool("isDying", true);
+        {           
             isDying = true;
             SetEnemyState(AIState.Die);
             return;
         }
         if (damage > 0)
         {
-            dissolve.HurtFade();
-            waitAnim = true;
+            dissolve.HurtFade();            
         }
     }   
 
@@ -425,12 +417,10 @@ public class EnemyAi : BaseAi
         }
         else
         {
-            if (currentEnemyInfo.enemyAtkType == 0)
+            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
                 SetEnemyState(AIState.Escape);
             else
-            {
                 SetEnemyState(AIState.Chase);
-            }
         }
     }
     public virtual void Die()

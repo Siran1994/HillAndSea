@@ -17,7 +17,7 @@ public class BossDoor : MonoBehaviour
                     SceneCtrl.Instance.DesertScene.SetActive(true);
                     startPos = SceneCtrl.Instance.DesertScene.transform.Find("startPos").transform;
                     SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);                  
-                    TimeManager.DelayCallBack(0.5f, delegate 
+                    TimeManager.DelayCallBack(1f, delegate 
                     {
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
@@ -27,7 +27,7 @@ public class BossDoor : MonoBehaviour
                     SceneCtrl.Instance.ForestScene.SetActive(true);
                     startPos = SceneCtrl.Instance.ForestScene.transform.Find("startPos").transform;
                     SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
-                    TimeManager.DelayCallBack(0.5f, delegate
+                    TimeManager.DelayCallBack(1f, delegate
                     {
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
@@ -37,7 +37,7 @@ public class BossDoor : MonoBehaviour
                     SceneCtrl.Instance.VolcanoScene.SetActive(true);
                     startPos = SceneCtrl.Instance.VolcanoScene.transform.Find("startPos").transform;
                     SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
-                    TimeManager.DelayCallBack(0.5f, delegate
+                    TimeManager.DelayCallBack(1f, delegate
                     {
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = startPos.rotation;

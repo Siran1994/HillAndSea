@@ -3,8 +3,7 @@ using cakeslice;
 
 public class MaterialUtils: MonoBehaviour
 {
-    public static MaterialUtils instance = null;
-    private int outlineLayer = 1;
+    public static MaterialUtils instance = null; 
 
     private void Awake()
     {

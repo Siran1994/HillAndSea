@@ -5,89 +5,57 @@ using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
-    public Transform AtkPos;
-    public SphereCollider sphereCollider;
+    public Transform AtkPos;  
     private void Start()
-    {
-        TryGetComponent(out sphereCollider);
-        Messenger.AddListener("StartToEat", (bool isTrue) =>
-        {
-            isStartToEat = isTrue;
-        });
-
-        Messenger.AddListener("FindBoss", (BossAI bossAI) =>
-        {
-            CurrentBoss = bossAI;
-        });
-        Messenger.AddListener("DoMove", delegate 
-        {
-            TimeManager.DelayCallBack(0.5f, delegate
-             {
-                 isFocusEnemy = false;
-                 chaseTarget = null;
-             });            
-        });      
+    {      
+        Messenger.AddListener("FindBoss", (BossAI bossAI) => { tmpBossAI = bossAI; });
+        Messenger.AddListener("DoMove", delegate { isFocusEnemy = false; chaseTarget = null; });
     }
-    float ffTimeer, ffTimerTotal;   
-
-    public void FrameFrozen(float time)
-    {
-        ffTimeer = time;
-        ffTimerTotal = time;
-    }
-    public void OnDrawGizmos()
-    {
-        Gizmos.DrawWireSphere(AtkPos.position, PlayerTable.Instance.AtkRadius);
-    }
-
-    public void SpeedChangeAni(float interval)
-    {
-        if (UICanvasControllerInput.isRun)
-        {
-            PlayerCtrl.Instance.RunSpeed = 0;
-
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval*2f)
-                .OnComplete(delegate
-                {
-                    PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
-                });
-        }
-        else
-        {
-            PlayerCtrl.Instance.MoveSpeed = 0;
-
-            DOTween.To(() => PlayerCtrl.Instance.MoveSpeed, x => PlayerCtrl.Instance.MoveSpeed = x, PlayerTable.Instance.walkSpeed, interval)
-                .OnComplete(delegate
-                {
-                    PlayerCtrl.Instance.MoveSpeed = PlayerTable.Instance.walkSpeed;
-                });
-        }
-    }
-
-    public BossAI CurrentBoss = null;
-    bool isFirst = true;
+    #region 帧事件
     public void AttackEvent()//玩家开始攻击
     {
         PlaySound(atk);
-
+        Atk();
         if (isCanEat)
-            return;
+            Eat();
+    }  
+    public void AttackOverEvent()//玩家攻击结束
+    {
+
+    }
+    public void HurtAnimEvent()//玩家开始受击
+    {
+        PlaySound(audioHits[Random.Range(0, 3)]);
+        VibrationManager.TapVibrateCustom(100);
+        SpeedChangeAni(0.5f);
+    }
+    public void HurtAnimOverEvent()//玩家受击结束
+    {
+    }
+    public void PlayRunSound()
+    {
+        PlaySound(audioSteps[Random.Range(0, 4)]);
+    }
+    #endregion
+    
+    public void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(AtkPos.position, PlayerTable.Instance.AtkRadius);
+    }   
+    bool isFirst = true;  
+
+    void Atk()//攻击
+    {
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius, 1 << LayerMask.NameToLayer("Enemy"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
                 return;
-
             PlaySound(audioHits[Random.Range(0, 3)]);
-            SpeedChangeAni(0.8f);
+            SpeedChangeAni(0.5f);
             VibrationManager.TapVibrateCustom(100);
-
             FrameFrozen(1f);
-
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                AtkPos.position + new Vector3(0, -1, 0),
-                Quaternion.identity);
-
+            Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position + new Vector3(0, -1, 0), Quaternion.identity);
             if (colliders[0].transform.CompareTag("Enemy"))
             {
                 chaseTarget = colliders[0].gameObject;
@@ -107,147 +75,135 @@ public class PlayerModelCtrl : MonoBehaviour
                 Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                 {
-                    Debug.Log("敌人死亡");
                     isFirst = true;
-                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");                    
+                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                 }
             }
-
-            for (int i = 0; i < colliders.Length; i++)
+            else
             {
-                if (colliders[i].transform.CompareTag("Boss"))
+                for (int i = 0; i < colliders.Length; i++)
                 {
-                    var damage = (PlayerTable.Instance.atkValue - CurrentBoss.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                    if (CurrentBoss.currentEnemyInfo.hp <= 0)
-                        return;
-                    CurrentBoss.UpdateEnemyHp(damage);
-                    CameraCtrl.Instance.PlayCameraShake();
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentBoss.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
-                    Messenger.Broadcast("ShowEnemyInfo", CurrentBoss.currentEnemyInfo, true);
-                    if (CurrentBoss.currentEnemyInfo.hp <= 0)
+                    if (colliders[i].transform.CompareTag("Boss"))
                     {
-                        Debug.Log("Boss死亡");
-                        CurrentBoss.gameObject.layer = LayerMask.NameToLayer("EnemyDie");                       
+                        var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                            return;
+                        tmpBossAI.UpdateEnemyHp(damage);
+                        CameraCtrl.Instance.PlayCameraShake();
+                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                        Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                            tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");                      
                     }
-                    return;
                 }
             }
         }
     }
 
-    bool isStartToEat = false;
-    public void AttackOverEvent()//玩家攻击结束
+    void Eat()//吞噬
     {
-        isFocusEnemy = false;
-        chaseTarget = null;
-        if (isCanEat && isStartToEat)
+        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 2, 1 << LayerMask.NameToLayer("EnemyDie"));
+        if (colliders.Length > 0)
         {
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 2, 1 << LayerMask.NameToLayer("EnemyDie"));
-            if (colliders.Length > 0)
+            if (!colliders[0].gameObject.activeInHierarchy)
+                return;
+            Messenger.Broadcast("Eating");//开始吞噬
+            Messenger.Broadcast("EndToEat");//结束吞噬
+            if (colliders[0].transform.CompareTag("Enemy"))
             {
-                if (!colliders[0].gameObject.activeInHierarchy)
-                    return;
-
-                Messenger.Broadcast("Eating");
-                Messenger.Broadcast("EndToEat");
-                if (colliders[0].transform.CompareTag("Enemy"))
-                {                  
-                    var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-
-                    colliders[0].transform.GetComponent<Dissolve>().DoFade(
-                        delegate
-                        {
-                            PlayerCtrl.Instance.outlineEffect.enabled = false;
-
-                        }, delegate
-                        {
-
-                        }, delegate
-                        {
-                            isIn = false;
-                            Destroy(colliders[0].gameObject);                           
-                            TimeManager.DelayCallBack(2f, delegate
-                            {
-                                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                            });
-                        });
-
-                    TimeManager.DelayCallBack(1f, delegate
+                var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+                colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                    delegate
                     {
-                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                        Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                        isIn = false;
+                        Destroy(colliders[0].gameObject);
+                        TimeManager.DelayCallBack(2f, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
                     });
-
-                    isCanEat = false;
-                    isStartToEat = false;
-                }
-
-                if (colliders[0].transform.CompareTag("Boss"))
+                TimeManager.DelayCallBack(1f, delegate
                 {
-                    var CurrentEnemy = colliders[0].transform.GetComponent<BossAI>();
-                    colliders[0].transform.GetComponent<Dissolve>().DoFade(
-                       delegate
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                    Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                });
+                isCanEat = false;                
+            }
+            if (colliders[0].transform.CompareTag("Boss"))
+            {
+                var CurrentEnemy = colliders[0].transform.GetComponent<BossAI>();
+                colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                    delegate
+                   {
+                       isIn = false;
+                       Destroy(colliders[0].gameObject);                       
+                       TimeManager.DelayCallBack(2f, delegate
                        {
-                           PlayerCtrl.Instance.outlineEffect.enabled = false;
-
-                       }, delegate
-                       { 
-
-                       }, delegate
-                       {
-                           Destroy(colliders[0].gameObject);
-                           isIn = false;
-                           TimeManager.DelayCallBack(2f, delegate
+                           PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                           switch (CurrentEnemy.enemyType)
                            {
-                               PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-
-                               switch (CurrentEnemy.enemyType)
-                               {
-                                   case EnemyType.巨蝎:
-                                       TimeManager.DelayCallBack(2.5f, delegate
+                               case EnemyType.巨蝎:
+                                   TimeManager.DelayCallBack(2.5f, delegate
+                                   {
+                                       PlayerCtrl.Instance.ShowMissonTips("成功击败巨蝎!!!");
+                                       PlayerPrefs.SetInt("ScoIsDead", 1);
+                                   });
+                                   break;
+                               case EnemyType.血猿:
+                                   TimeManager.DelayCallBack(2.5f, delegate
+                                   {
+                                       PlayerCtrl.Instance.ShowMissonTips("成功击败血猿!!!");
+                                       PlayerPrefs.SetInt("ApeIsDead", 1);
+                                   });
+                                   break;
+                               case EnemyType.火龙:
+                                   TimeManager.DelayCallBack(2.5f, delegate
+                                   {
+                                       PlayerCtrl.Instance.ShowMissonTips("成功击败最终Boss!!!");
+                                       PlayerPrefs.SetInt("DarIsDead", 1);
+                                       TimeManager.DelayCallBack(1f, delegate
                                        {
-                                           PlayerCtrl.Instance.ShowMissonTips("成功击败巨蝎!!!");
-                                           PlayerPrefs.SetInt("ScoIsDead", 1);
+                                           MusicManager.Instance.PlayMusic(2, 0);
+                                           GameManager.Instance.WinPanel.SetActive(true);
                                        });
-                                       break;
-                                   case EnemyType.血猿:
-                                       TimeManager.DelayCallBack(2.5f, delegate
-                                       {
-                                           PlayerCtrl.Instance.ShowMissonTips("成功击败血猿!!!");
-                                           PlayerPrefs.SetInt("ApeIsDead", 1);
-                                       });
-                                       break;
-                                   case EnemyType.火龙:
-                                       TimeManager.DelayCallBack(2.5f, delegate
-                                       {
-                                           PlayerCtrl.Instance.ShowMissonTips("成功击败最终Boss!!!");
-                                           PlayerPrefs.SetInt("DarIsDead", 1);
-                                           TimeManager.DelayCallBack(1f, delegate
-                                           {
-                                               MusicManager.Instance.PlayMusic(2, 0);
-                                               GameManager.Instance.WinPanel.SetActive(true);
-                                           });
-                                       });
-                                       break;
-                               }
-                           });
+                                   });
+                                   break;
+                           }
                        });
+                   });
 
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                        Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
-                    });
-
-                    isCanEat = false;
-                    isStartToEat = false;
-                }
+                TimeManager.DelayCallBack(1f, delegate
+                {
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                    Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                });
+                isCanEat = false;               
             }
         }
     }
 
-    GameObject chaseTarget = null;
-    bool isFocusEnemy = false;
+    #region 减速
+    public void SpeedChangeAni(float interval)//减速
+    {
+        if (UICanvasControllerInput.isRun)
+        {
+            PlayerCtrl.Instance.RunSpeed = 0;
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval * 2f)
+                .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed; });
+        }
+        else
+        {
+            PlayerCtrl.Instance.MoveSpeed = 0;
+            DOTween.To(() => PlayerCtrl.Instance.MoveSpeed, x => PlayerCtrl.Instance.MoveSpeed = x, PlayerTable.Instance.walkSpeed, interval)
+                .OnComplete(delegate { PlayerCtrl.Instance.MoveSpeed = PlayerTable.Instance.walkSpeed; });
+        }
+    }
+    #endregion
+
+    #region 顿帧
+    float ffTimeer, ffTimerTotal;
+    public void FrameFrozen(float time)
+    {
+        ffTimeer = time;
+        ffTimerTotal = time;
+    }
     private void FixedUpdate()
     {
         if (isFocusEnemy)
@@ -258,6 +214,11 @@ public class PlayerModelCtrl : MonoBehaviour
             Time.timeScale = Mathf.Lerp(0.5f, 1f, (1 - (ffTimeer / ffTimerTotal)));
         }
     }
+    #endregion
+
+    #region 近战修正
+    GameObject chaseTarget = null;
+    bool isFocusEnemy = false;
     private void FocusPlayer()
     {
         if (chaseTarget != null)
@@ -265,26 +226,15 @@ public class PlayerModelCtrl : MonoBehaviour
             Quaternion landRotation = Quaternion.LookRotation(chaseTarget.transform.position - transform.position, Vector3.up);
             PlayerCtrl.Instance.transform.rotation = Quaternion.Slerp(
                 PlayerCtrl.Instance.transform.rotation,
-                Quaternion.Euler(0, landRotation.eulerAngles.y,0),
-                Time.deltaTime * 20f);            
+                Quaternion.Euler(0, landRotation.eulerAngles.y, 0),
+                Time.deltaTime * 20f);
         }
     }
-    public void HurtAnimEvent()//玩家开始受击
-    {
-        PlaySound(audioHits[Random.Range(0, 3)]);
-        VibrationManager.TapVibrateCustom(100);
-        SpeedChangeAni(0.8f);
-    }
+    #endregion
 
-    public void HurtAnimOverEvent()//玩家受击结束
-    {       
-    }
-    public void PlayRunSound()
-    {
-        PlaySound(audioSteps[Random.Range(0, 4)]);
-    }
-   
-    public bool isCanEat = false;
+    #region 吞噬检测
+    bool isIn = false;
+    bool isCanEat = false;
     EnemyAi tmpEnemyAi = null;
     BossAI tmpBossAI = null;
     private void OnTriggerEnter(Collider other)
@@ -292,83 +242,72 @@ public class PlayerModelCtrl : MonoBehaviour
         if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
         {
             if (other.gameObject.CompareTag("Enemy"))
-            {
-                Debug.Log("检测到死亡敌人,可以吞噬");
+            {               
                 isCanEat = true;
                 tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
-
                 if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
                     tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat", isCanEat);
+                Messenger.Broadcast("CanEat", true);
             }
             if (other.gameObject.CompareTag("Boss"))
-            {
-                Debug.Log("检测到死亡敌人,可以吞噬");
+            {                
                 isCanEat = true;
                 tmpBossAI = other.gameObject.GetComponent<BossAI>();
-
                 if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
                     tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat", isCanEat);
+                Messenger.Broadcast("CanEat", true);
             }
         }
-    }
-
-    bool isIn = false;
+    }   
     private void OnTriggerStay(Collider other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
         {
             if (other.gameObject.CompareTag("Enemy") && isIn == false)
             {
-                isIn = true;
-                Debug.Log("检测到死亡敌人,可以吞噬");
+                isIn = true;               
                 isCanEat = true;
                 tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
 
                 if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
                     tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat", isCanEat);
+                Messenger.Broadcast("CanEat", true);
             }
             if (other.gameObject.CompareTag("Boss") && isIn == false)
             {
-                isIn = true;
-                Debug.Log("检测到死亡敌人,可以吞噬");
+                isIn = true;               
                 isCanEat = true;
                 tmpBossAI = other.gameObject.GetComponent<BossAI>();
 
                 if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
                     tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat", isCanEat);
+                Messenger.Broadcast("CanEat", true);
             }
         }
     }
-
-
     private void OnTriggerExit(Collider other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
         {
-            isIn = false;
-            Debug.Log("没有检测到死亡敌人,不可以吞噬");
+            isIn = false;           
             PlayerCtrl.Instance.outlineEffect.enabled = false;
             isCanEat = false;
-            Messenger.Broadcast("CanEat", isCanEat);           
+            Messenger.Broadcast("CanEat", false);           
         }
     }
+    #endregion
 
+    #region 音频音效
     public AudioSource audioSource;
-    public AudioClip die,atk;
-
+    public AudioClip die, atk;
     public AudioClip[] audioSteps;
     public AudioClip[] audioHits;
-
     public void PlaySound(AudioClip clip)
-    {       
+    {
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
 
@@ -383,5 +322,6 @@ public class PlayerModelCtrl : MonoBehaviour
             audioSource.clip = clip;
             audioSource.Play();
         }
-    }    
+    }
+    #endregion
 }

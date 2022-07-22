@@ -1,6 +1,7 @@
 using NaughtyAttributes;
 using System;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
@@ -14,7 +15,7 @@ public class PlayerTable : ScriptableObject
         {
             if (instance == null)
             {
-                PlayerTable PlayerTable = (PlayerTable)Resources.Load("PlayerTable");
+                PlayerTable PlayerTable = (PlayerTable)Resources.Load("PlayerData/PlayerTable");
                 instance = PlayerTable;                
             }
             return instance;
@@ -46,14 +47,19 @@ public class PlayerTable : ScriptableObject
     public Sprite headPortrait;
 
     [Header("”◊ ﬁ≥ÿ")]
+    [SerializeField]
     public MonsterPool Y_Pool;
     [Header("√Õ ﬁ≥ÿ")]
+    [SerializeField]
     public MonsterPool M_Pool;
     [Header("ªƒ ﬁ≥ÿ")]
+    [SerializeField]
     public MonsterPool H_Pool;
     [Header("ª√ ﬁ≥ÿ")]
+    [SerializeField]
     public MonsterPool A_Pool;
     [Header("…Ò ﬁ≥ÿ")]
+    [SerializeField]
     public MonsterPool S_Pool;
 
     public void InitPlayerData(StateType _stateType)
@@ -89,8 +95,7 @@ public class PlayerTable : ScriptableObject
             def = 0;
             walkSpeed = 0;
             runSpeed = 0;            
-            AtkRadius = 2f;
-           
+            AtkRadius = 1.5f;           
 
             classInfo = tmpPool.classInfo;
             monsterId = tmpPool.CurrentMonsterData.monsterId;
@@ -128,6 +133,9 @@ public class PlayerTable : ScriptableObject
             prefab = tmpPool.CurrentMonsterData.prefab;
             headPortrait = tmpPool.CurrentMonsterData.headPortrait;
         }
+
+       // EditorUtility.SetDirty(instance);
+        //AssetDatabase.SaveAssets();
     }
 
     public bool IsCanBig()
@@ -288,11 +296,9 @@ public class PlayerTable : ScriptableObject
             case 49:
                 SetProps(2660, 333.5f, 256, 240, 70000);
                 break;
-            case 50:
-                //SetProps(2660, 333.5f, 256, 240, 6233300);
-                break;
-
         }
+        //EditorUtility.SetDirty(instance);
+       // AssetDatabase.SaveAssets();
     }
 
     void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp)

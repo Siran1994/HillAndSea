@@ -82,8 +82,7 @@ public class CameraCtrl : MonoBehaviour
     #region Ïà»úÕð¶¯
 
      public void PlayCameraShake()
-    {
-        CinemachineCameraTarget.transform.DOShakePosition(0.5f, 0.3f).SetEase(Ease.OutBack);
+    {        
         CameraShake();
     }
 
@@ -102,16 +101,14 @@ public class CameraCtrl : MonoBehaviour
         Time.timeScale = 0;
         yield return new WaitForSecondsRealtime(pauseTime);
         Time.timeScale = 1;
-    }
-    bool isShake = false;
+    }  
 
     public void TakeShake(float duration = 0.25f, float strength = 0.25f)
     {
         StartCoroutine(Shake(duration, strength));
     }
-    IEnumerator Shake(float duration = 0.3f, float strength = 0.1f)
-    {
-        isShake = true;
+    IEnumerator Shake(float duration = 0.5f, float strength = 0.2f)
+    {       
         Transform camera = CinemachineCameraTarget.transform;
         Vector3 startPos = camera.position;
         while (duration > 0)
@@ -121,7 +118,7 @@ public class CameraCtrl : MonoBehaviour
             yield return null;
         }
         camera.position = startPos;
-        isShake = false;
+       
     }
     #endregion
 }

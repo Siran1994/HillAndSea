@@ -235,15 +235,10 @@ public class PlayerCtrl : MonoBehaviour
             isAtkCD = false;
             var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
             if (CheckClipName(atkString))
-            {
                 _animator.Play(atkString);
-            }
             else
-            {
                 _animator.Play("Atk_1");
-            }
-           
-            Invoke("Delay_ResetAtkCD", 1.5f);           
+            Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);           
         }
         isAutoRecive = false;
     }
@@ -254,14 +249,9 @@ public class PlayerCtrl : MonoBehaviour
         {
             isAtkCD = false;
             if (CheckClipName("Atk_2"))
-            {
                 _animator.Play("Atk_2");
-            }
             else
-            {
                 _animator.Play("Atk_1");
-            }           
-           
             Invoke("Delay_ResetAtkCD", 1.5f);           
         }
         isAutoRecive = false;

@@ -252,7 +252,7 @@ public class GamePanel : MonoBehaviour
     {
         EatProgressObj.SetActive(true);
         EatProgress.fillAmount = 0;
-        EatProgress.DOFillAmount(1, 1.5f)
+        EatProgress.DOFillAmount(1, OtherSetting.Instance.EatSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {

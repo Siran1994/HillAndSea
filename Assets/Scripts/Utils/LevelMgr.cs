@@ -11,8 +11,8 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     static Stopwatch sw = new Stopwatch();
     public static string LoadTime = string.Empty;
 
-    static Image image;   
-    static bool IsLoad = false;   
+    static Image image;  
+   
     new void Awake()
     {
         base.Awake();
@@ -44,9 +44,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             sw.Start();
             SceneManager.LoadSceneAsync(nextScene);
             SceneManager.sceneLoaded += CallBack;
-        });
-        IsLoad = true;
-        
+        });        
     }
     public static void CallBack(Scene scene, LoadSceneMode sceneType)
     {

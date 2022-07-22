@@ -52,6 +52,7 @@ public enum MonsterId
     ÎÄ÷¥,
     Ê¨ğÕ,
     ¼¦ÉßÊŞ,
+    ¾Ş¼×³æ,
 
 }
 
