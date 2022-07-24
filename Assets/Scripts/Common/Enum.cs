@@ -53,7 +53,6 @@ public enum MonsterId
     Ê¨ğÕ,
     ¼¦ÉßÊŞ,
     ¾Ş¼×³æ,
-
 }
 
 public enum StateType

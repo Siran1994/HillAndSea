@@ -68,7 +68,11 @@ public class EnemyBorn : MonoBehaviour
         if (other.CompareTag("Player"))
         {            
             if(inits!=null)
-                StopCoroutine(inits);             
+                StopCoroutine(inits);
+            TimeManager.DelayCallBack(10, delegate
+             {
+                 RecycleOrSetFreeEnemy(false);
+             });
         }
     }
 

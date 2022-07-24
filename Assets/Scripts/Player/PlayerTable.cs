@@ -22,29 +22,135 @@ public class PlayerTable : ScriptableObject
         }
     }
 
-    public StateType stateType;//阶段;
-    public MonsterId monsterId;
-    public string classInfo;
-    public string monsterName;
-    public string describe;
-    public int lv;
-    public float hpReceiveRate;
-    public float exp;
-    public float maxExp;
-    public float hp;
-    public float maxHp;
-    public float atkValue;
-    public float def;
-    public float walkSpeed;
-    public float runSpeed;  
-    public float AtkRadius;
-    public Vector3 originalScale;
-    public float cameraHight;
-    public float cameraDis;
-    [ShowAssetPreview]
-    public GameObject prefab;
-    [ShowAssetPreview]
-    public Sprite headPortrait;
+    public StateType stateType
+    {
+        get { return (StateType)PlayerPrefs.GetInt("stateType", 0); }
+        set { PlayerPrefs.SetInt("stateType", (int)value); PlayerPrefs.Save(); }
+    }
+    public MonsterId monsterId
+    {
+        get { return (MonsterId)PlayerPrefs.GetInt("monsterId", 0); }
+        set { PlayerPrefs.SetInt("monsterId", (int)value); PlayerPrefs.Save(); }
+    }   
+    public int lv
+    {
+        get { return PlayerPrefs.GetInt("lv", 1); }
+        set { PlayerPrefs.SetInt("lv", value); PlayerPrefs.Save(); }
+    }
+    public float hpReceiveRate
+    {
+        get { return PlayerPrefs.GetFloat("hpReceiveRate", 0); }
+        set { PlayerPrefs.SetFloat("hpReceiveRate", value); PlayerPrefs.Save(); }
+    }
+    public float exp
+    {
+        get { return PlayerPrefs.GetFloat("exp", 0); }
+        set { PlayerPrefs.SetFloat("exp", value); PlayerPrefs.Save(); }
+    }
+    public float maxExp
+    {
+        get { return PlayerPrefs.GetFloat("maxExp", 60); }
+        set { PlayerPrefs.SetFloat("maxExp", value); PlayerPrefs.Save(); }
+    }
+    public float hp
+    {
+        get { return PlayerPrefs.GetFloat("hp", 0); }
+        set { PlayerPrefs.SetFloat("hp", value); PlayerPrefs.Save(); }
+    }
+    public float maxHp
+    {
+        get { return PlayerPrefs.GetFloat("maxHp", 0); }
+        set { PlayerPrefs.SetFloat("maxHp", value); PlayerPrefs.Save(); }
+    }
+    public float atkValue
+    {
+        get { return PlayerPrefs.GetFloat("atkValue", 0); }
+        set { PlayerPrefs.SetFloat("atkValue", value); PlayerPrefs.Save(); }
+    }
+    public float def
+    {
+        get { return PlayerPrefs.GetFloat("def", 0); }
+        set { PlayerPrefs.SetFloat("def", value); PlayerPrefs.Save(); }
+    }
+    public float walkSpeed
+    {
+        get { return PlayerPrefs.GetFloat("walkSpeed", 4); }
+        set { PlayerPrefs.SetFloat("walkSpeed", value); PlayerPrefs.Save(); }
+    }
+    public float runSpeed
+    {
+        get { return PlayerPrefs.GetFloat("runSpeed", 6); }
+        set { PlayerPrefs.SetFloat("runSpeed", value); PlayerPrefs.Save(); }
+    }
+    public float AtkRadius
+    {
+        get { return PlayerPrefs.GetFloat("AtkRadius", 1.5f); }
+        set { PlayerPrefs.SetFloat("AtkRadius", value); PlayerPrefs.Save(); }
+    }
+    public Vector3 originalScale
+    {
+        get { return PlayerPrefsTool.GetVector3("originalScale"); }
+        set { PlayerPrefsTool.SetVector3("originalScale", value); PlayerPrefsTool.Save(); }
+    }
+    public float cameraHight
+    {
+        get { return PlayerPrefs.GetFloat("cameraHight", 2); }
+        set { PlayerPrefs.SetFloat("cameraHight", value); PlayerPrefs.Save(); }
+    }
+    public float cameraDis
+    {
+        get { return PlayerPrefs.GetFloat("cameraDis", 6); }
+        set { PlayerPrefs.SetFloat("cameraDis", value); PlayerPrefs.Save(); }
+    }
+    public Vector3 PlayerPos
+    {
+        get { return PlayerPrefsTool.GetVector3("PlayerPos"); }
+        set { PlayerPrefsTool.SetVector3("PlayerPos", value); PlayerPrefsTool.Save(); }
+    }
+
+    public Vector3 PlayerRos
+    {
+        get { return PlayerPrefsTool.GetVector3("PlayerRos"); }
+        set { PlayerPrefsTool.SetVector3("PlayerRos", value); PlayerPrefsTool.Save(); }
+    }
+
+    public string classInfo
+    {
+        get
+        {
+            switch (stateType)
+            {
+                case StateType.幼兽:
+                    return "幼兽";                   
+                case StateType.猛兽:
+                    return "猛兽";                   
+                case StateType.荒兽:
+                    return "荒兽";                   
+                case StateType.幻兽:
+                    return "幻兽";                   
+                case StateType.神兽:
+                    return "神兽";                              
+            }
+            return "";
+        }
+        
+    }
+    public string monsterName
+    {
+        get { return GetMonsterData(stateType, monsterId).name; }
+    }
+    public string describe
+    {
+        get { return GetMonsterData(stateType, monsterId).describe; }
+    }
+    public GameObject prefab
+    {
+        get { return GetMonsterData(stateType, monsterId).prefab; }      
+    }
+    public Sprite headPortrait
+    {
+        get { return GetMonsterData(stateType, monsterId).headPortrait; }      
+    }
 
     [Header("幼兽池")]
     [SerializeField]
@@ -63,28 +169,31 @@ public class PlayerTable : ScriptableObject
     public MonsterPool S_Pool;
 
     public void InitPlayerData(StateType _stateType)
-    {
-        MonsterPool tmpPool = null;
+    {       
         switch (_stateType)
         {
             case StateType.幼兽:
-                tmpPool = Y_Pool;
+                InitData(Y_Pool);
                 break;
-            case StateType.猛兽:
-                tmpPool = M_Pool;
+            case StateType.猛兽:               
+                InitData(M_Pool);
                 break;
-            case StateType.荒兽:
-                tmpPool = H_Pool;
+            case StateType.荒兽:                
+                InitData(H_Pool);
                 break;
-            case StateType.幻兽:
-                tmpPool = A_Pool;
+            case StateType.幻兽:               
+                InitData(A_Pool);
                 break;
-            case StateType.神兽:
-                tmpPool = S_Pool;
+            case StateType.神兽:              
+                InitData(S_Pool);
                 break;           
-        }
-        stateType = _stateType;
-        if (PlayerPrefs.GetInt("isHaveRole", 0) == 0 || prefab == null)//创建角色前初始化玩家数据
+        }                
+    }
+
+    List<int> rateList = new List<int>();
+    void InitData(MonsterPool tmpPool)
+    {
+        if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
             lv = 1;
             hpReceiveRate = 0;
@@ -94,48 +203,69 @@ public class PlayerTable : ScriptableObject
             atkValue = 0;
             def = 0;
             walkSpeed = 0;
-            runSpeed = 0;            
-            AtkRadius = 1.5f;           
-
-            classInfo = tmpPool.classInfo;
-            monsterId = tmpPool.CurrentMonsterData.monsterId;
-            monsterName = tmpPool.CurrentMonsterData.name;
-            describe = tmpPool.CurrentMonsterData.describe;
-            hpReceiveRate += tmpPool.hpReceiveRate;
-            hp += tmpPool.hp;
-            maxHp = hp;
-            atkValue += tmpPool.atkValue;
-            def += tmpPool.def;
-            walkSpeed = tmpPool.walkSpeed;
-            runSpeed = tmpPool.runSpeed;
-            originalScale = tmpPool.CurrentMonsterData.originalScale;
-            cameraHight = tmpPool.CurrentMonsterData.cameraHight;
-            cameraDis = tmpPool.CurrentMonsterData.cameraDis;
-            prefab = tmpPool.CurrentMonsterData.prefab;
-            headPortrait = tmpPool.CurrentMonsterData.headPortrait;
+            runSpeed = 0;
+            AtkRadius = 1.5f;
         }
-        else
+
+        for (int i = 0; i < tmpPool.Monsters.Length; i++)
         {
-            classInfo = tmpPool.classInfo;
-            monsterId = tmpPool.CurrentMonsterData.monsterId;
-            monsterName = tmpPool.CurrentMonsterData.name;
-            describe = tmpPool.CurrentMonsterData.describe;
-            hpReceiveRate += tmpPool.hpReceiveRate;
-            hp += tmpPool.hp;
-            maxHp = hp;
-            atkValue += tmpPool.atkValue;
-            def += tmpPool.def;
-            walkSpeed = tmpPool.walkSpeed;
-            runSpeed = tmpPool.runSpeed;
-            originalScale = tmpPool.CurrentMonsterData.originalScale;
-            cameraHight = tmpPool.CurrentMonsterData.cameraHight;
-            cameraDis = tmpPool.CurrentMonsterData.cameraDis;
-            prefab = tmpPool.CurrentMonsterData.prefab;
-            headPortrait = tmpPool.CurrentMonsterData.headPortrait;
-        }
+            rateList.Add(tmpPool.Monsters[i].rate);
+        }       
+        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
+        hpReceiveRate += tmpPool.hpReceiveRate;
+        hp += tmpPool.hp;
+        maxHp = hp;
+        atkValue += tmpPool.atkValue;
+        def += tmpPool.def;
+        walkSpeed = tmpPool.walkSpeed;
+        runSpeed = tmpPool.runSpeed;
+        originalScale = GetMonsterData(stateType, monsterId).originalScale;
+        cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
+        cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
+    }
 
-       // EditorUtility.SetDirty(instance);
-        //AssetDatabase.SaveAssets();
+    public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
+    {
+        MonsterData tmpData=null;
+        switch (stateType)
+        {
+            case StateType.幼兽:
+                for (int i = 0; i < Y_Pool.Monsters.Length; i++)
+                {
+                    if (monsterId == Y_Pool.Monsters[i].monsterId)
+                        tmpData = Y_Pool.Monsters[i];
+                }
+                break;
+            case StateType.猛兽:
+                for (int i = 0; i < M_Pool.Monsters.Length; i++)
+                {
+                    if (monsterId == M_Pool.Monsters[i].monsterId)
+                        tmpData = M_Pool.Monsters[i];
+                }
+                break;
+            case StateType.荒兽:
+                for (int i = 0; i < H_Pool.Monsters.Length; i++)
+                {
+                    if (monsterId == H_Pool.Monsters[i].monsterId)
+                        tmpData = H_Pool.Monsters[i];
+                }
+                break;
+            case StateType.幻兽:
+                for (int i = 0; i < A_Pool.Monsters.Length; i++)
+                {
+                    if (monsterId == A_Pool.Monsters[i].monsterId)
+                        tmpData = A_Pool.Monsters[i];
+                }
+                break;
+            case StateType.神兽:
+                for (int i = 0; i < S_Pool.Monsters.Length; i++)
+                {
+                    if (monsterId == S_Pool.Monsters[i].monsterId)
+                        tmpData = S_Pool.Monsters[i];
+                }
+                break;          
+        }
+        return tmpData;
     }
 
     public bool IsCanBig()
@@ -310,7 +440,22 @@ public class PlayerTable : ScriptableObject
         atkValue += _atk;
         def += _def;
         maxExp = _maxExp;
-    }
+    }  
+   
+    int rand(int[] rate, int total)
+    {
+        int r = UnityEngine.Random.Range(1, total + 1);
+        int t = 0;
+        for (int i = 0; i < rate.Length; i++)
+        {
+            t += rate[i];
+            if (r < t)
+            {
+                return i;
+            }
+        }
+        return 0;
+    }    
 }
 
 [Serializable]
@@ -334,49 +479,12 @@ public class MonsterPool
 {
     [Header("基础属性")]
     public StateType stateType;//阶段
-    public string classInfo;
+   // public string classInfo;
     public float hp;//初始血量
     public float hpReceiveRate;//恢复速度
     public float atkValue;//攻击力
     public float def;//防御
     public float walkSpeed;//移动速度
     public float runSpeed;//奔跑速度   
-    public MonsterData[] Monsters;
-
-    MonsterData currentMonsterData = null;
-    int MonsterIndex = -1;
-    List<int> rateList = new List<int>();  
-    public MonsterData CurrentMonsterData
-    {
-        get
-        {
-            for (int i = 0; i < Monsters.Length; i++)
-                rateList.Add(Monsters[i].rate);
-            TimeManager.DelayCallBack(1f, delegate
-            {
-                rateList = null;
-                MonsterIndex = -1;               
-            });
-            if (MonsterIndex == -1)
-                MonsterIndex = rand(rateList.ToArray(), 100);
-            currentMonsterData = Monsters[MonsterIndex];
-            return currentMonsterData;
-        }
-    }
-    public int rand(int[] rate, int total)
-    {
-        int r = UnityEngine.Random.Range(1, total + 1);
-        int t = 0;
-        for (int i = 0; i < rate.Length; i++)
-        {
-            t += rate[i];
-            if (r < t)
-            {
-                return i;
-            }
-        }
-        return 0;
-    }
-    //rate:几率数组（%），  total：几率总和（100%）
-    // Debug.Log(rand(new int[] { 10, 5, 15, 20, 30, 5, 5,10 }, 100));
+    public MonsterData[] Monsters;   
 }

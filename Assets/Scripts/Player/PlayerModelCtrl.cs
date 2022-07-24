@@ -116,7 +116,8 @@ public class PlayerModelCtrl : MonoBehaviour
                     delegate
                     {
                         isIn = false;
-                        Destroy(colliders[0].gameObject);
+                        // Destroy(colliders[0].gameObject);
+                        colliders[0].gameObject.SetActive(false);
                         TimeManager.DelayCallBack(2f, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
                     });
                 TimeManager.DelayCallBack(1f, delegate

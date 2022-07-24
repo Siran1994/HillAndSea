@@ -154,9 +154,10 @@ public class UiManager : MonoBehaviour
     void ShowPlayerModel(bool IsPlayScaleAni = false)
     {
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
-            PlayerPrefs.SetInt("StageID", 0);
-        var StageID = PlayerPrefs.GetInt("StageID");
-        PlayerTable.Instance.InitPlayerData((StateType)StageID);       
+        {
+            PlayerTable.Instance.stateType = StateType.Ó×ÊÞ;
+            PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
+        }         
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         if (PlayerModel.name.Equals("Ê¨ðÕ(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0, 2f);

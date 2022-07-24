@@ -1,3 +1,4 @@
+using cakeslice;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
@@ -10,9 +11,8 @@ public class EnemyAi : BaseAi
 
     public EnemyInfo currentEnemyInfo;
 
-    private bool isWalking = false;
-    [HideInInspector]
-    public Transform dieEnemys;
+    private bool isWalking = false;   
+  
     private bool isEscapeBack = false;
     private bool canShowHurt = true;
     private bool isCanTrun = false;
@@ -84,7 +84,7 @@ public class EnemyAi : BaseAi
         transform.localScale *= scale;
 
         currentEnemyInfo.atkDis *= scale + .1f;
-        
+
         if (pos != Vector3.zero)
         {
             navMeshAgent.Warp(pos);
@@ -92,7 +92,7 @@ public class EnemyAi : BaseAi
             dissolve.FadeIn();
         }
         else
-            startPoint = transform.position; 
+            startPoint = transform.position;
 
         navMeshAgent.enabled = true;        
        
@@ -286,7 +286,7 @@ public class EnemyAi : BaseAi
                 if (canFly && navMeshAgent.baseOffset > 0)
                 {
                     navMeshAgent.baseOffset -= .5f;
-                    if (navMeshAgent.baseOffset < 0) navMeshAgent.enabled = false;
+                    if (navMeshAgent.baseOffset < 0) navMeshAgent.enabled = false;                   
                 }
                 break;
         }
@@ -430,13 +430,29 @@ public class EnemyAi : BaseAi
         if (AITrigger) AITrigger.enabled = true;        
         AICollider.center = AITrigger.center;
 
-        AICollider.enabled = false;
-        transform.SetParent(dieEnemys);       
+        AICollider.enabled = false;          
         navMeshAgent.velocity = Vector3.zero;       
         if (!canFly) navMeshAgent.enabled = false;
         StopAllCoroutines();            
        
-        CancelInvoke("AutoReceive");        
+        CancelInvoke("AutoReceive");
+
+        TimeManager.DelayCallBack(15f, delegate
+        {
+            Debug.Log("ÎÒÒª¸´»î!!!!!!!!");
+            gameObject.SetActive(true);
+            Destroy(OutLineNode.GetComponent<Outline>());
+            gameObject.layer = LayerMask.NameToLayer("Enemy");
+            isDying = false;
+            isAttack = false;
+            AICollider.enabled = true;
+            currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+            headHPPanel.ShowEnemyInfo(-1f);
+            dissolve.FadeIn();
+            navMeshAgent.enabled = true;
+            boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
+            SetEnemyState(AIState.Idle);
+        });
     }
 
     IEnumerator ChaseOver()

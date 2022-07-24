@@ -141,7 +141,7 @@ public class GamePanel : MonoBehaviour
     }
 
     GameObject effct = null;
-    void BigUpProgress(float value,bool isAdd)
+    void BigUpProgress(float value,bool isAdd)//升阶
     {
 
         if (effct == null && !ClassProgressObj.activeSelf)
@@ -164,22 +164,19 @@ public class GamePanel : MonoBehaviour
 
                 PlayerTable.Instance.lv += 1;
                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
-                PlayerTable.Instance.AtkRadius = 2f;
+                PlayerTable.Instance.AtkRadius = 1.5f;
 
                 TimeManager.DelayCallBack(0.8f, delegate 
                 {
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
                     {
-                        Destroy(PlayerCtrl.Instance.PlayerModel);                        
+                        Destroy(PlayerCtrl.Instance.PlayerModel);
 
-                        PlayerPrefs.SetInt("StageID", (PlayerPrefs.GetInt("StageID") + 1));
-
-                        var StageID = PlayerPrefs.GetInt("StageID");
-                        Debug.Log("当前阶段值" + StageID);
-                        if (StageID == 4)
+                       PlayerTable.Instance.stateType += 1;
+                        if ((int)PlayerTable.Instance.stateType == 4)
                             PlayerCtrl.Instance.ShowMissonTips("已进阶最高阶段!");
 
-                        PlayerTable.Instance.InitPlayerData((StateType)StageID);
+                        PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
 
                         PlayerCtrl.Instance.InitInfo(true);
 
