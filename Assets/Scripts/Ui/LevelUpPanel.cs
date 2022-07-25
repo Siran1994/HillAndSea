@@ -31,9 +31,7 @@ public class LevelUpPanel : MonoBehaviour
 
             Messenger.Broadcast("UpDatePlayerInfo");
             if (PlayerTable.Instance.IsCanBig())
-            {
                 Messenger.Broadcast("CanBigUp");
-            }
         });
     }
 

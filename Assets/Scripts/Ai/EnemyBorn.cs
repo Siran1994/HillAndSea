@@ -83,7 +83,7 @@ public class EnemyBorn : MonoBehaviour
                         pos,
                         Quaternion.identity);
         go.transform.SetParent(this.transform);
-        go.GetComponent<EnemyAi>().InitData(pos);
+        go.GetComponent<EnemyAi>().InitData(pos);       
     }
 
     void RecycleOrSetFreeEnemy(bool isSetFree)

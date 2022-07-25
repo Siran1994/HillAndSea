@@ -265,7 +265,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             var effect = Instantiate(Resources.Load<GameObject>("Effect/DieEffect"), ModelNode);
             effect.transform.localPosition = Vector3.up * 2f;
-            effect.transform.localScale = Vector3.one * 10f;
+            effect.transform.localScale = Vector3.one * 3f;
         });       
         _animator.Play("Die");      
         canMove = false;        

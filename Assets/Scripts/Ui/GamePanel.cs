@@ -80,13 +80,26 @@ public class GamePanel : MonoBehaviour
             hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
 
     }
+    float extraExp = 0;
     private void UpdatePlayerExp(float exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
         PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)exp + "</color>点经验");
-        PlayerTable.Instance.exp += exp;
+        if (exp > PlayerTable.Instance.maxExp)
+        {
+            extraExp = exp - PlayerTable.Instance.maxExp;
+            PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
+        }
+        else
+        {
+            PlayerTable.Instance.exp += exp;
+            if (PlayerTable.Instance.exp>= PlayerTable.Instance.maxExp)
+            {                
+                extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
+                PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
+            }
+        }
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-
         if (PlayerTable.Instance.IsCanBig())
         {
             PlayerCtrl.Instance.ShowMissonTips("当前阶段已满级,请升阶进化!");
@@ -103,14 +116,13 @@ public class GamePanel : MonoBehaviour
                 PlayerTable.Instance.AtkRadius += OtherSetting.Instance.AtkRadius;
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale
                     , 1);
-
+                Messenger.Broadcast("PlayerLvUp");
                 TimeManager.DelayCallBack(1f, delegate
                 {
                     MusicManager.Instance.PlaySound(3);
-                    expProgress.fillAmount = 0;
-                    PlayerTable.Instance.exp = 0;
-                    LvUpPanel.SetActive(true);
-                    Messenger.Broadcast("PlayerLvUp");
+                    expProgress.fillAmount = extraExp/ PlayerTable.Instance.maxExp;
+                    PlayerTable.Instance.exp = extraExp;
+                    LvUpPanel.SetActive(true);                    
                     Destroy(effct, 2f);
                 });
             }
@@ -172,7 +184,7 @@ public class GamePanel : MonoBehaviour
                     {
                         Destroy(PlayerCtrl.Instance.PlayerModel);
 
-                       PlayerTable.Instance.stateType += 1;
+                        PlayerTable.Instance.stateType += 1;
                         if ((int)PlayerTable.Instance.stateType == 4)
                             PlayerCtrl.Instance.ShowMissonTips("已进阶最高阶段!");
 
