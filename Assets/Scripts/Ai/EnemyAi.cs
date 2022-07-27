@@ -44,8 +44,9 @@ public class EnemyAi : BaseAi
     public Transform OutLineNode;
   
     private void Awake()
-    {       
-        dissolve.GetMeterials();
+    {
+        if (dissolve != null)
+            dissolve.GetMeterials();
         TryGetComponent(out navMeshAgent);
         TryGetComponent(out anim);
         TryGetComponent(out navMeshAgent);            
@@ -89,7 +90,8 @@ public class EnemyAi : BaseAi
         {
             navMeshAgent.Warp(pos);
             startPoint = pos;
-            dissolve.FadeIn();
+            if (dissolve != null)
+                dissolve.FadeIn();
         }
         else
             startPoint = transform.position;
@@ -98,8 +100,28 @@ public class EnemyAi : BaseAi
        
         boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
         SetEnemyState(AIState.Idle);
-    }  
+        currentWSpeed = currentEnemyInfo.walkSpeed;
+        currentRSpeed = currentEnemyInfo.runSpeed;
+        Messenger.AddListener("BossComing", delegate
+        {           
+            TimeManager.DelayCallBack(0.5f, delegate
+            {
+                SetEnemyState(AIState.Escape);
+                currentEnemyInfo.walkSpeed += 10;
+                currentEnemyInfo.runSpeed += 10;
+                anim.speed *= 2;
+                TimeManager.DelayCallBack(10, delegate
+                {
+                    currentEnemyInfo.walkSpeed = currentWSpeed;
+                    currentEnemyInfo.runSpeed = currentRSpeed;
+                    anim.speed = 1;
+                });
+            });
+        });       
+    }
 
+    float currentWSpeed = 0;
+    float currentRSpeed = 0;
     void FixedUpdate()
     {        
         UpdateStateInfo();

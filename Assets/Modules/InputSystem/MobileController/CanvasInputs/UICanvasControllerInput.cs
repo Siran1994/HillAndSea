@@ -21,6 +21,7 @@ namespace StarterAssets
         private void Start()
         {
             Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
+            Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
             EvolveBtn.gameObject.SetActive(false);
             EatBtn.gameObject.SetActive(false);
             RunBtn.onClick.AddListener(delegate
@@ -35,7 +36,11 @@ namespace StarterAssets
             SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
             BookBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
             ChallengeBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
-            EvolveBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(7); });
+            EvolveBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(7);
+
+                PlayerCtrl.Instance.canMove = false;
+                Messenger.Broadcast("StartBigUp");
+            });
             EatBtn.onClick.AddListener(delegate
             {
                 MusicManager.Instance.PlaySound(4);              
@@ -47,47 +52,46 @@ namespace StarterAssets
             {
                 if (PlayerTable.Instance.IsCanBig())//Éý½×Ìõ¼þ
                     EvolveBtn.gameObject.SetActive(true);
-            });            
-        }
+            });
+        }       
+        //private void Update()
+        //{
+        //    if (EvolveBtn.gameObject.activeInHierarchy)
+        //    {
+        //        if (EvolveBtn.IsDown)
+        //        {                   
+        //            PlayerCtrl.Instance.canMove = false;
+        //            progress += Time.deltaTime * OtherSetting.Instance.BigUpSpeed;
 
-        private void Update()
-        {
-            if (EvolveBtn.gameObject.activeInHierarchy)
-            {
-                if (EvolveBtn.IsDown)
-                {                   
-                    PlayerCtrl.Instance.canMove = false;
-                    progress += Time.deltaTime * OtherSetting.Instance.BigUpSpeed;
+        //            if (Time.frameCount % 5 == 0)
+        //                bigUpWave.PlayAni();
 
-                    if (Time.frameCount % 5 == 0)
-                        bigUpWave.PlayAni();
+        //            if (progress >= 1)
+        //            {
+        //                EvolveBtn.IsDown = false;
+        //                EvolveBtn.gameObject.SetActive(false);
+        //                progress = 1;
+        //                TimeManager.DelayCallBack(1f, delegate { progress = 0; });
+        //            }
+        //            Messenger.Broadcast("StartToBigUp", progress,true);
+        //        }
+        //        else
+        //        {                   
+        //            if (progress > 0)
+        //            {                     
+        //                progress -= Time.deltaTime;
+        //                if (progress <= 0)
+        //                {
+        //                    progress = 0;
+        //                    EvolveBtn.gameObject.SetActive(true);
 
-                    if (progress >= 1)
-                    {
-                        EvolveBtn.IsDown = false;
-                        EvolveBtn.gameObject.SetActive(false);
-                        progress = 1;
-                        TimeManager.DelayCallBack(1f, delegate { progress = 0; });
-                    }
-                    Messenger.Broadcast("StartToBigUp", progress,true);
-                }
-                else
-                {
-                    if (progress > 0)
-                    {                     
-                        progress -= Time.deltaTime;
-                        if (progress <= 0)
-                        {
-                            progress = 0;
-                            EvolveBtn.gameObject.SetActive(true);
-
-                            PlayerCtrl.Instance.canMove = transform;
-                        }
-                        Messenger.Broadcast("StartToBigUp", progress,false);
-                    }
-                }
-            }
-        }
+        //                    PlayerCtrl.Instance.canMove = transform;
+        //                }
+        //                Messenger.Broadcast("StartToBigUp", progress,false);
+        //            }
+        //        }
+        //    }
+        //}
 
        
 

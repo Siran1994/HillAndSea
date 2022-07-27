@@ -65,8 +65,7 @@ public class GameManager : MonoBehaviour
             {
                 PlayerPrefs.SetInt("ScoIsDead", 0);
                 PlayerPrefs.SetInt("ApeIsDead", 0);
-                PlayerPrefs.SetInt("DarIsDead", 0);
-                PlayerPrefs.SetInt("StageID", 0);
+                PlayerPrefs.SetInt("DarIsDead", 0);              
                 LevelMgr.LoadNextLv(1);
             });
         });
@@ -82,10 +81,7 @@ public class GameManager : MonoBehaviour
             progress.fillAmount = 0;
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
-                PlayerPrefs.SetInt("ScoIsDead", 0);
-                PlayerPrefs.SetInt("ApeIsDead", 0);
-                PlayerPrefs.SetInt("DarIsDead", 0);
-                PlayerPrefs.SetInt("StageID", 0);
+                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 LevelMgr.LoadNextLv(1);
             });
         });

@@ -99,7 +99,7 @@ public class PlayerModelCtrl : MonoBehaviour
             }
         }
     }
-
+   
     void Eat()//ÕÃ …
     {
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 2, 1 << LayerMask.NameToLayer("EnemyDie"));
@@ -180,6 +180,7 @@ public class PlayerModelCtrl : MonoBehaviour
         }
     }
 
+   
     #region ºıÀŸ
     public void SpeedChangeAni(float interval)//ºıÀŸ
     {

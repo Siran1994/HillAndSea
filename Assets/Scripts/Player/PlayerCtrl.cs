@@ -60,7 +60,7 @@ public class PlayerCtrl : MonoBehaviour
 
     void Awake()
     {
-        Instance = this;
+        Instance = this;       
     }
     void Start()
     {
@@ -260,13 +260,7 @@ public class PlayerCtrl : MonoBehaviour
     //À¿Õˆ
     public void Die()
     {
-        isDie = true;     
-        TimeManager.DelayCallBack(1.5f, delegate 
-        {
-            var effect = Instantiate(Resources.Load<GameObject>("Effect/DieEffect"), ModelNode);
-            effect.transform.localPosition = Vector3.up * 2f;
-            effect.transform.localScale = Vector3.one * 3f;
-        });       
+        isDie = true;             
         _animator.Play("Die");      
         canMove = false;        
         isAutoRecive = false;

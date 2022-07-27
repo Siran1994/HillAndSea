@@ -57,9 +57,14 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息
-        Messenger.AddListener("StartToBigUp", (float value,bool isAdd)=> { BigUpProgress(value,isAdd); });//进阶
+      //  Messenger.AddListener("StartToBigUp", (float value,bool isAdd)=> { BigUpProgress(value,isAdd); });//进阶
         Messenger.AddListener("InitData", () => { InitData();});
         Messenger.AddListener("Eating", delegate { PlayerEat(); });
+
+        Messenger.AddListener("StartBigUp", delegate
+         {
+
+         });
     }
 
     void InitData()//初始化玩家信息
@@ -152,7 +157,80 @@ public class GamePanel : MonoBehaviour
         MonsterHp.text = (int)enemyInfo.hp + "/" + enemyInfo.maxHp;
     }
 
+
+    void BigUp()
+    {
+        if (effct == null && !ClassProgressObj.activeSelf)
+        {
+            effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping), PlayerCtrl.Instance.ModelNode);
+            ClassProgressObj.SetActive(true);
+            classProgress.fillAmount = 0;
+            classProgress.DOFillAmount(1, 3f).OnComplete(delegate
+             {
+                 MusicManager.Instance.PlaySound(8);
+                 ClassProgressObj.SetActive(false);
+                 effct.SetActive(false);
+                 var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);
+
+                 PlayerTable.Instance.lv += 1;
+                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
+                 PlayerTable.Instance.AtkRadius = 1.5f;
+                 TimeManager.DelayCallBack(0.8f, delegate
+                 {
+                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
+                     {
+                         Destroy(PlayerCtrl.Instance.PlayerModel);
+
+                         PlayerTable.Instance.stateType += 1;
+                         if ((int)PlayerTable.Instance.stateType == 4)
+                             PlayerCtrl.Instance.ShowMissonTips("已进阶最高阶段!");
+
+                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
+
+                         PlayerCtrl.Instance.InitInfo(true);
+
+                         Messenger.Broadcast("CameraAdjust");
+                         Messenger.Broadcast("BigUpSuccess");
+
+                         PlayerCtrl.Instance.canMove = true;
+
+                         InitData();
+
+                         ShowClassInfo(
+                             PlayerTable.Instance.monsterName,
+                             PlayerTable.Instance.classInfo,
+                             PlayerTable.Instance.describe);
+
+                         switch (PlayerTable.Instance.classInfo)
+                         {
+                             case "猛兽":
+                                 SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
+                                 PlayerCtrl.Instance.ShowMissonTips("巨蝎领主已出现,请前往传送门挑战!");
+                                 break;
+                             case "幻兽":
+                                 SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
+                                 PlayerCtrl.Instance.ShowMissonTips("猿王领主已出现,请前往传送门挑战!");
+                                 break;
+                             case "神兽":
+                                 SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
+                                 PlayerCtrl.Instance.ShowMissonTips("火龙领主已出现,请前往传送门挑战!");
+                                 break;
+                         }
+
+                     });
+                 });
+
+                 Destroy(effct, 2f);
+                 Destroy(go, 3f);
+             });
+
+        }
+    }
+
+
+
     GameObject effct = null;
+    public static bool isBigUping = false;
     void BigUpProgress(float value,bool isAdd)//升阶
     {
 
@@ -166,7 +244,7 @@ public class GamePanel : MonoBehaviour
         {
             ClassProgressObj.SetActive(true);
             effct.SetActive(true);
-
+            isBigUping = true;
             if (value >= 1)
             {
                 MusicManager.Instance.PlaySound(8);
@@ -178,7 +256,7 @@ public class GamePanel : MonoBehaviour
                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
                 PlayerTable.Instance.AtkRadius = 1.5f;
 
-                TimeManager.DelayCallBack(0.8f, delegate 
+                TimeManager.DelayCallBack(0.8f, delegate
                 {
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
                     {
@@ -193,6 +271,7 @@ public class GamePanel : MonoBehaviour
                         PlayerCtrl.Instance.InitInfo(true);
 
                         Messenger.Broadcast("CameraAdjust");
+                        Messenger.Broadcast("BigUpSuccess");
 
                         PlayerCtrl.Instance.canMove = true;
 
@@ -220,18 +299,21 @@ public class GamePanel : MonoBehaviour
                         }
 
                     });
-                });                
+                });
 
                 Destroy(effct, 2f);
                 Destroy(go, 3f);
             }
+            
         }
         else
         {
+            
             if (value==0)
             {
                 ClassProgressObj.SetActive(false);
                 effct.SetActive(false);
+                isBigUping = false;
             }           
         }       
         classProgress.fillAmount = value;
@@ -245,7 +327,7 @@ public class GamePanel : MonoBehaviour
         ClassInfoObj.transform.DOScale(Vector3.one, 1f).SetEase(Ease.Linear);
         ClassInfoObj.transform.DOMove(new Vector3(500f,600f,0), 1f);
        classname.text = name;
-        classInfo.text = "品阶丶"+classinfo;
+        classInfo.text = classinfo;
         classdesc.text = desc;
 
         TimeManager.DelayCallBack(5f, delegate 
