@@ -44,7 +44,7 @@ public class EnemyAi : BaseAi
     public Transform OutLineNode;
   
     private void Awake()
-    {
+    {        
         if (dissolve != null)
             dissolve.GetMeterials();
         TryGetComponent(out navMeshAgent);
@@ -459,7 +459,7 @@ public class EnemyAi : BaseAi
        
         CancelInvoke("AutoReceive");
 
-        TimeManager.DelayCallBack(15f, delegate
+        TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
             Debug.Log("ÎÒÒª¸´»î!!!!!!!!");
             gameObject.SetActive(true);
@@ -471,10 +471,32 @@ public class EnemyAi : BaseAi
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
             headHPPanel.ShowEnemyInfo(-1f);
             dissolve.FadeIn();
+            var pos = RandomPoint(transform.position, 30);
+            if (pos != Vector3.zero)
+            {
+                navMeshAgent.Warp(pos);
+                startPoint = pos;
+                if (dissolve != null)
+                    dissolve.FadeIn();
+            }
+            else
+                startPoint = transform.position;
             navMeshAgent.enabled = true;
             boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
             SetEnemyState(AIState.Idle);
         });
+    }
+
+    Vector3 RandomPoint(Vector3 center, float range)
+    {
+        Vector3 randomPoint = center + Random.insideUnitSphere * range;
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(randomPoint, out hit, 1.0f, NavMesh.AllAreas))
+        {
+            return hit.position;          
+        }
+        
+        return Vector3.zero;
     }
 
     IEnumerator ChaseOver()

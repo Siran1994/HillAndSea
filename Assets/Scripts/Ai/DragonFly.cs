@@ -17,7 +17,8 @@ public class DragonFly : MonoBehaviour
 
         TimeManager.DelayCallBack(1f, delegate
          {            
-             Dragon.transform.DOPath(posList.ToArray(), 100);
+             Dragon.transform.DOPath(posList.ToArray(), 100)
+             .OnComplete(delegate { Destroy(Dragon); });
              TimeManager.DelayCallBack(10, delegate
               {
                   Messenger.Broadcast("BossComing");

@@ -28,7 +28,7 @@ public class CameraCtrl : MonoBehaviour
     [HideInInspector]
     public StarterAssetsInputs _input; 
     public CinemachineVirtualCamera VirtualCamera;
-    Cinemachine3rdPersonFollow Follow;
+    public Cinemachine3rdPersonFollow Follow;
 
     private float _cinemachineTargetYaw;
     private float _cinemachineTargetPitch;

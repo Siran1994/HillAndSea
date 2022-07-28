@@ -171,7 +171,7 @@ public class UiManager : MonoBehaviour
             var oldShader = PlayerMaterial.shader;           
             PlayerMaterial.shader = shader;
             float v = 5;
-            DOTween.To(() => v, x => v = x, 0, 3f)
+            DOTween.To(() => v, x => v = x, 0, 2.5f)
                 .OnUpdate(delegate
                 {
                     PlayerMaterial.SetFloat("_FresnelBright", v);

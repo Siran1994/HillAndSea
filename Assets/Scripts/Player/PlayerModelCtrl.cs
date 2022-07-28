@@ -5,11 +5,12 @@ using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
-    public Transform AtkPos;  
+    public Transform AtkPos;   
     private void Start()
     {      
         Messenger.AddListener("FindBoss", (BossAI bossAI) => { tmpBossAI = bossAI; });
         Messenger.AddListener("DoMove", delegate { isFocusEnemy = false; chaseTarget = null; });
+
     }
     #region Ö¡ÊÂ¼þ
     public void AttackEvent()//Íæ¼Ò¿ªÊ¼¹¥»÷
@@ -115,10 +116,13 @@ public class PlayerModelCtrl : MonoBehaviour
                 colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                     delegate
                     {
-                        isIn = false;
-                        // Destroy(colliders[0].gameObject);
+                        isIn = false;                       
                         colliders[0].gameObject.SetActive(false);
-                        TimeManager.DelayCallBack(2f, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
+                        TimeManager.DelayCallBack(2f, delegate 
+                        {
+                            Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                            PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                        });
                     });
                 TimeManager.DelayCallBack(1f, delegate
                 {
@@ -143,21 +147,21 @@ public class PlayerModelCtrl : MonoBehaviour
                                case EnemyType.¾ÞÐ«:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°Ü¾ÞÐ«!!!");
+                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÄ§÷é¾ÞÐ«!!!");
                                        PlayerPrefs.SetInt("ScoIsDead", 1);
                                    });
                                    break;
                                case EnemyType.ÑªÔ³:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÑªÔ³!!!");
+                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÆëÌì¾ÞÔ³!!!");
                                        PlayerPrefs.SetInt("ApeIsDead", 1);
                                    });
                                    break;
                                case EnemyType.»ðÁú:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°Ü×îÖÕBoss!!!");
+                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÁ¶ÓüÄ§Áú!!!");
                                        PlayerPrefs.SetInt("DarIsDead", 1);
                                        TimeManager.DelayCallBack(1f, delegate
                                        {

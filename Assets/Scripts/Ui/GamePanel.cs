@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
@@ -39,7 +38,6 @@ public class GamePanel : MonoBehaviour
 
     [Header("升级界面")]
     public GameObject LvUpPanel;
-
     public Animation hitAnim;   
 
     public void Awake()
@@ -56,15 +54,10 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo); });//展示怪物信息
-        Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息
-      //  Messenger.AddListener("StartToBigUp", (float value,bool isAdd)=> { BigUpProgress(value,isAdd); });//进阶
+        Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息    
         Messenger.AddListener("InitData", () => { InitData();});
         Messenger.AddListener("Eating", delegate { PlayerEat(); });
-
-        Messenger.AddListener("StartBigUp", delegate
-         {
-
-         });
+        Messenger.AddListener("StartBigUp", delegate { BigUp(); });//进阶
     }
 
     void InitData()//初始化玩家信息
@@ -118,9 +111,7 @@ public class GamePanel : MonoBehaviour
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                 PlayerCtrl.Instance.ModelNode);
                 PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
-                PlayerTable.Instance.AtkRadius += OtherSetting.Instance.AtkRadius;
-                PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale
-                    , 1);
+                PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
                 Messenger.Broadcast("PlayerLvUp");
                 TimeManager.DelayCallBack(1f, delegate
                 {
@@ -134,7 +125,7 @@ public class GamePanel : MonoBehaviour
         }            
     }
 
-    void ShowEnemyInfo(EnemyInfo enemyInfo)
+    void ShowEnemyInfo(EnemyInfo enemyInfo)//展示怪物信息
     {      
         if (!MonsterInfoObj.activeInHierarchy)
         {
@@ -156,16 +147,18 @@ public class GamePanel : MonoBehaviour
         }
         MonsterHp.text = (int)enemyInfo.hp + "/" + enemyInfo.maxHp;
     }
-
-
-    void BigUp()
+   
+    void BigUp()//进阶
     {
+        GameObject effct = null;
         if (effct == null && !ClassProgressObj.activeSelf)
         {
-            effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping), PlayerCtrl.Instance.ModelNode);
+            effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping), PlayerCtrl.Instance.ModelNode.parent);
+            effct.transform.localPosition = Vector3.up * 0.8f;
+            effct.transform.localScale = Vector3.one * 1.8f;
             ClassProgressObj.SetActive(true);
             classProgress.fillAmount = 0;
-            classProgress.DOFillAmount(1, 3f).OnComplete(delegate
+            classProgress.DOFillAmount(1, 2.5f).OnComplete(delegate
              {
                  MusicManager.Instance.PlaySound(8);
                  ClassProgressObj.SetActive(false);
@@ -173,8 +166,7 @@ public class GamePanel : MonoBehaviour
                  var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);
 
                  PlayerTable.Instance.lv += 1;
-                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
-                 PlayerTable.Instance.AtkRadius = 1.5f;
+                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);                
                  TimeManager.DelayCallBack(0.8f, delegate
                  {
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
@@ -219,127 +211,31 @@ public class GamePanel : MonoBehaviour
 
                      });
                  });
-
                  Destroy(effct, 2f);
                  Destroy(go, 3f);
              });
-
         }
     }
-
-
-
-    GameObject effct = null;
-    public static bool isBigUping = false;
-    void BigUpProgress(float value,bool isAdd)//升阶
-    {
-
-        if (effct == null && !ClassProgressObj.activeSelf)
-        {
-            effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping), PlayerCtrl.Instance.ModelNode);
-            ClassProgressObj.SetActive(true);
-        }
-
-        if (isAdd)
-        {
-            ClassProgressObj.SetActive(true);
-            effct.SetActive(true);
-            isBigUping = true;
-            if (value >= 1)
-            {
-                MusicManager.Instance.PlaySound(8);
-                ClassProgressObj.SetActive(false);
-                effct.SetActive(false);
-                var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);
-
-                PlayerTable.Instance.lv += 1;
-                PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
-                PlayerTable.Instance.AtkRadius = 1.5f;
-
-                TimeManager.DelayCallBack(0.8f, delegate
-                {
-                    PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
-                    {
-                        Destroy(PlayerCtrl.Instance.PlayerModel);
-
-                        PlayerTable.Instance.stateType += 1;
-                        if ((int)PlayerTable.Instance.stateType == 4)
-                            PlayerCtrl.Instance.ShowMissonTips("已进阶最高阶段!");
-
-                        PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
-
-                        PlayerCtrl.Instance.InitInfo(true);
-
-                        Messenger.Broadcast("CameraAdjust");
-                        Messenger.Broadcast("BigUpSuccess");
-
-                        PlayerCtrl.Instance.canMove = true;
-
-                        InitData();
-
-                        ShowClassInfo(
-                            PlayerTable.Instance.monsterName,
-                            PlayerTable.Instance.classInfo,
-                            PlayerTable.Instance.describe);
-
-                        switch (PlayerTable.Instance.classInfo)
-                        {
-                            case "猛兽":
-                                SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
-                                PlayerCtrl.Instance.ShowMissonTips("巨蝎领主已出现,请前往传送门挑战!");
-                                break;
-                            case "幻兽":
-                                SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
-                                PlayerCtrl.Instance.ShowMissonTips("猿王领主已出现,请前往传送门挑战!");
-                                break;
-                            case "神兽":
-                                SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
-                                PlayerCtrl.Instance.ShowMissonTips("火龙领主已出现,请前往传送门挑战!");
-                                break;
-                        }
-
-                    });
-                });
-
-                Destroy(effct, 2f);
-                Destroy(go, 3f);
-            }
-            
-        }
-        else
-        {
-            
-            if (value==0)
-            {
-                ClassProgressObj.SetActive(false);
-                effct.SetActive(false);
-                isBigUping = false;
-            }           
-        }       
-        classProgress.fillAmount = value;
-    }
-
-    void ShowClassInfo(string name,string classinfo,string desc)
+    void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
     {
         if (!ClassInfoObj.activeInHierarchy)
             ClassInfoObj.SetActive(true);
 
-        ClassInfoObj.transform.DOScale(Vector3.one, 1f).SetEase(Ease.Linear);
-        ClassInfoObj.transform.DOMove(new Vector3(500f,600f,0), 1f);
-       classname.text = name;
+        ClassInfoObj.transform.DOScale(Vector3.one * 1.4f, 0.8f).SetEase(Ease.Linear);
+        ClassInfoObj.transform.DOMove(new Vector3(500f, 600f, 0), 0.8f);
+        classname.text = name;
         classInfo.text = classinfo;
         classdesc.text = desc;
-
         TimeManager.DelayCallBack(5f, delegate 
         {
-            ClassInfoObj.transform.DOScale(Vector3.zero, 1f).SetEase(Ease.Linear).OnComplete(delegate
+            ClassInfoObj.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
             {
                 ClassInfoObj.SetActive(false);
             });
         });        
     }
 
-    void PlayerEat()
+    void PlayerEat()//吞噬进度条动画
     {
         EatProgressObj.SetActive(true);
         EatProgress.fillAmount = 0;

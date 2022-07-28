@@ -15,7 +15,7 @@ public class PlayerTable : ScriptableObject
         {
             if (instance == null)
             {
-                PlayerTable PlayerTable = (PlayerTable)Resources.Load("PlayerData/PlayerTable");
+                PlayerTable PlayerTable = (PlayerTable)Resources.Load("PlayerTable");
                 instance = PlayerTable;                
             }
             return instance;
@@ -84,8 +84,7 @@ public class PlayerTable : ScriptableObject
     }
     public float AtkRadius
     {
-        get { return PlayerPrefs.GetFloat("AtkRadius", 1.5f); }
-        set { PlayerPrefs.SetFloat("AtkRadius", value); PlayerPrefs.Save(); }
+        get { return GetMonsterData(stateType, monsterId).atkRadius; }       
     }
     public Vector3 originalScale
     {
@@ -203,10 +202,8 @@ public class PlayerTable : ScriptableObject
             atkValue = 0;
             def = 0;
             walkSpeed = 0;
-            runSpeed = 0;
-            AtkRadius = 1.5f;
+            runSpeed = 0;          
         }
-
         for (int i = 0; i < tmpPool.Monsters.Length; i++)
         {
             rateList.Add(tmpPool.Monsters[i].rate);
@@ -467,6 +464,7 @@ public class MonsterData
     public int rate;//·õ»¯¸ÅÂÊ
     public Vector3 originalScale;
     public float cameraHight;
+    public float atkRadius;
     public float cameraDis;
     [ShowAssetPreview(64, 64)]
     public Sprite headPortrait;
@@ -478,8 +476,7 @@ public class MonsterData
 public class MonsterPool
 {
     [Header("»ù´¡ÊôÐÔ")]
-    public StateType stateType;//½×¶Î
-   // public string classInfo;
+    public StateType stateType;//½×¶Î   
     public float hp;//³õÊ¼ÑªÁ¿
     public float hpReceiveRate;//»Ö¸´ËÙ¶È
     public float atkValue;//¹¥»÷Á¦

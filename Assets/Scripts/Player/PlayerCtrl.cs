@@ -79,7 +79,7 @@ public class PlayerCtrl : MonoBehaviour
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         if (PlayerModel.name == "ÎÄ÷¥(Clone)") //Ê¨ðÕ(Clone)
             PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
-        else if (PlayerModel.name == "Ê¨ðÕ(Clone)")
+        else if (PlayerModel.name == "Ê¨ðÕ(Clone)"|| PlayerModel.name == "¼¦ÉßÊÞ(Clone)")
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
@@ -93,7 +93,7 @@ public class PlayerCtrl : MonoBehaviour
             var oldShader = PlayerMaterial.shader;
             PlayerMaterial.shader = shader;
             float v = 5;
-            DOTween.To(() => v, x => v = x, 0, 5f)               
+            DOTween.To(() => v, x => v = x, 0, 2.5f)               
                 .OnUpdate(delegate
                 {
                     PlayerMaterial.SetFloat("_FresnelBright", v);

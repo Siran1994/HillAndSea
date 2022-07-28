@@ -11,23 +11,30 @@ public class Trap : MonoBehaviour
 {  
     Rigidbody rigidbody;
     public GameObject SmokeEffect;
+    public GameObject HandArea;
+    Ray ray;
     private void Start()
     {
         TryGetComponent(out rigidbody);
-        rigidbody.useGravity = true;        
-    }
+        rigidbody.useGravity = true;
+        var go = Instantiate(HandArea);
+        go.transform.position = PlayerCtrl.Instance.transform.position;
+        go.transform.localScale = Vector3.one * 0.3f;
+        go.transform.DOScale(new Vector3(10, 10, 10), 3);
+        Destroy(go, 4);          
+    }    
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
-            if (PlayerCtrl.Instance.isDie==false)
+            if (PlayerCtrl.Instance.isDie == false)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
               new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
               Quaternion.identity);
 
                 PlayerCtrl.Instance.UpdatePlayerHp(999999);
-            }            
+            }
         }
         if (other.name == "Terrain")
         {

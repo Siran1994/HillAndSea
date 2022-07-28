@@ -14,7 +14,7 @@ public class EnemyTable : ScriptableObject
         {
             if (instance == null)
             {
-                EnemyTable EnemyInfo = (EnemyTable)Resources.Load("EnemyData/EnemyTable");
+                EnemyTable EnemyInfo = (EnemyTable)Resources.Load("EnemyTable");
                 instance = EnemyInfo;
             }
             return instance;

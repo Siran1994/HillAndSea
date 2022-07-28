@@ -11,16 +11,55 @@ public class CheckEnemy : MonoBehaviour
     private void Start()
     {
         TryGetComponent(out sphereCollider);
-
         sphereCollider.radius = OtherSetting.Instance.CanSeeEnemy;
-        Messenger.AddListener("BigUpSuccess", delegate
-         {
-             transform.DOLocalMoveY(0f, 1);
-             transform.DOLocalRotate(new Vector3(0, 0, 0), 1);
-             transform.DOScale(Vector3.one, 1);
-         });
 
+        Messenger.AddListener("StartBigUp", delegate 
+        {
+            CameraCtrl.Instance.Follow.CameraDistance = 7f;
+            CameraCtrl.Instance.Follow.ShoulderOffset.y = 3;
+            transform.DOLocalMoveY(1.5f, 1);
+            transform.DOLocalRotate(new Vector3(0, 150, 0), 1);
+            transform.DOScale(Vector3.one * 1.1f, 0.2f).OnComplete(delegate
+            {
+                transform.DOScale(Vector3.one * 0.7f, 0.2f).OnComplete(delegate
+                {
+                    transform.DOScale(Vector3.one * 1.4f, 0.3f).OnComplete(delegate
+                    {
+                        transform.DOScale(Vector3.one, 0.3f).OnComplete(delegate
+                        {
+                            transform.DOScale(Vector3.one * 1.8f, 0.4f);
+                        });
+                    });
+                });
+            }).SetDelay(1.1f);
+            AdsorbAllEnemy();
+        });
+
+        Messenger.AddListener("BigUpSuccess", delegate
+        {
+            transform.DOLocalMoveY(0f, 1);
+            transform.DOLocalRotate(new Vector3(0, 0, 0), 1);
+            transform.DOScale(Vector3.one, 1);
+        });
     }
+    void AdsorbAllEnemy()
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, 30, 1 << LayerMask.NameToLayer("Enemy"));
+        if (colliders.Length > 0)
+        {
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
+                currentEnemyAi.navMeshAgent.enabled = false;
+                currentEnemyAi.transform.DOMove(transform.position + Vector3.up * 1.8f, 2)
+                    .OnComplete(delegate { currentEnemyAi.dissolve.FadeOut(); });
+                currentEnemyAi.UpdateEnemyHp(99999);
+                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)99999, colliders[i].transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+            }
+        }
+    }
+
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))
@@ -89,43 +128,5 @@ public class CheckEnemy : MonoBehaviour
             BossAI.hpPanel.gameObject.SetActive(true);
             PlayerCtrl.Instance.isAutoRecive = false;
         }        
-    }
-
-    bool BigUpAni = false;   
-    private void LateUpdate()
-    {
-        if (GamePanel.isBigUping && BigUpAni == false)
-        {          
-            BigUpAni = true;
-            transform.DOLocalMoveY(1.5f, 1);
-            transform.DOLocalRotate(new Vector3(0, 150, 0), 1);
-            transform.DOScale(Vector3.one * 1.5f, 1);
-
-            AdsorbAllEnemy();
-        }
-        if (GamePanel.isBigUping==false && BigUpAni == true)
-        {          
-            BigUpAni = false;
-            transform.DOLocalMoveY(0f, 1);
-            transform.DOLocalRotate(new Vector3(0, 0, 0), 1);
-            transform.DOScale(Vector3.one, 1);
-        }
-    }
-
-    void AdsorbAllEnemy()
-    {
-        Collider[] colliders = Physics.OverlapSphere(transform.position, 100, 1 << LayerMask.NameToLayer("Enemy"));
-        if (colliders.Length > 0)
-        {
-            for (int i = 0; i < colliders.Length; i++)
-            {
-                colliders[i].GetComponent<EnemyAi>().navMeshAgent.enabled = false;
-                colliders[i].transform.DOMove(transform.position + Vector3.up * 1.8f, 3);
-
-               // colliders[i].transform.DOScale(Vector3.one * 0.3f, 2.5f);
-                colliders[i].GetComponent<EnemyAi>().UpdateEnemyHp(99999);
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)99999, colliders[i].transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
-            }
-        }
-    }
+    }      
 }

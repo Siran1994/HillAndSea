@@ -36,8 +36,8 @@ public class TrapsManager : MonoBehaviour
         count -= 1;
         yield return new WaitForSeconds(rate);
         GameObject obj = Instantiate(Traps[Random.Range(0, Traps.Length)],
-                PlayerCtrl.Instance.transform.position + new Vector3(Random.Range(-RangX, RangX), Random.Range(5, RangY), Random.Range(0, RangZ)),
-                Quaternion.identity);
+                PlayerCtrl.Instance.transform.position + new Vector3(0, RangY, 0),
+                Quaternion.Euler(0, -138f, 0));
 
         obj.transform.localScale = Vector3.zero;
         obj.transform.DOScale(Vector3.one * 5, 2f);
@@ -51,4 +51,6 @@ public class TrapsManager : MonoBehaviour
         else
             StartCoroutine(HandDown());
     }
+
+    //+ new Vector3(Random.Range(-RangX, RangX), Random.Range(5, RangY), Random.Range(0, RangZ))
 }
