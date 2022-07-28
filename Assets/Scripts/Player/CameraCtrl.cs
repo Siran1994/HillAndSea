@@ -82,8 +82,8 @@ public class CameraCtrl : MonoBehaviour
     #region Ïà»úÕð¶¯
 
      public void PlayCameraShake()
-    {        
-        CameraShake();
+    {
+        CameraShake();        
     }
 
     public void CameraShake()
@@ -107,7 +107,7 @@ public class CameraCtrl : MonoBehaviour
     {
         StartCoroutine(Shake(duration, strength));
     }
-    IEnumerator Shake(float duration = 0.5f, float strength = 0.2f)
+    IEnumerator Shake(float duration, float strength)
     {       
         Transform camera = CinemachineCameraTarget.transform;
         Vector3 startPos = camera.position;

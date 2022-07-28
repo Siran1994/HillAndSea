@@ -154,7 +154,7 @@ public class GamePanel : MonoBehaviour
         if (effct == null && !ClassProgressObj.activeSelf)
         {
             effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping), PlayerCtrl.Instance.ModelNode.parent);
-            effct.transform.localPosition = Vector3.up * 0.8f;
+            effct.transform.localPosition = Vector3.up * 0.3f;
             effct.transform.localScale = Vector3.one * 1.8f;
             ClassProgressObj.SetActive(true);
             classProgress.fillAmount = 0;

@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 
 public class SceneCtrl : MonoBehaviour
@@ -26,18 +25,7 @@ public class SceneCtrl : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-    }
-
-    public Skybox skybox;
-    float v = 176f;
-    private void FixedUpdate()
-    {
-        v += Time.fixedDeltaTime*0.5f;
-        if (v >= 360)
-            v = 0;
-        skybox.material.SetFloat("_Rotation", v);
-    }
-
+    }  
     private void Start()
     {
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
@@ -46,5 +34,55 @@ public class SceneCtrl : MonoBehaviour
             ForestSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
+
+        Messenger.AddListener("BossComing", delegate
+        {
+            TimeManager.DelayCallBack(0.5f, delegate
+            {
+                Speed += 1;
+                float v = 1;
+                DOTween.To(() => v, x => v = x, 0.4f, 3f)
+                    .OnUpdate(delegate
+                    {
+                        skybox.material.SetFloat("_Exposure", v);
+                    })
+                    .OnComplete(delegate
+                    {
+                        skybox.material.SetFloat("_Exposure", 0.4f);
+                    });
+                
+                dirLight.DOColor(new Color(79 / 255f, 79 / 255f, 79 / 255f), 3);
+
+                TimeManager.DelayCallBack(20, delegate
+                 {
+                     Speed = 0.5f;
+                     float v1 = 0.4f;
+                     DOTween.To(() => v1, x => v1 = x, 1, 3f)
+                         .OnUpdate(delegate
+                         {
+                             skybox.material.SetFloat("_Exposure", v);
+                         })
+                         .OnComplete(delegate
+                         {
+                             skybox.material.SetFloat("_Exposure", 1);
+                         });
+
+                     dirLight.DOColor(new Color(1, 1, 1), 3);
+                 });
+            });
+        });
     }
+
+    public Skybox skybox;
+    public Light dirLight;
+    float v = 176f;
+    float Speed = 0.5f;
+    private void FixedUpdate()
+    {
+        v += Time.fixedDeltaTime * Speed;
+        if (v >= 360)
+            v = 0;
+        skybox.material.SetFloat("_Rotation", v);
+    }
+
 }

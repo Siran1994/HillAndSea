@@ -29,6 +29,8 @@ public class Trap : MonoBehaviour
         {
             if (PlayerCtrl.Instance.isDie == false)
             {
+                VibrationManager.TapVibrateCustom(100);
+                CameraPlay.EarthQuakeShake(1.5f, 25, 3);
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
               new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
               Quaternion.identity);
@@ -38,9 +40,11 @@ public class Trap : MonoBehaviour
         }
         if (other.name == "Terrain")
         {
+            VibrationManager.TapVibrateCustom(100);
+            CameraPlay.EarthQuakeShake(2, 30, 4);
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
-            SmokeEffect.SetActive(true);            
+            SmokeEffect.SetActive(true);
         }
     }   
 }

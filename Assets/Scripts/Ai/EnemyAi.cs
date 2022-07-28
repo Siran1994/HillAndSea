@@ -107,10 +107,10 @@ public class EnemyAi : BaseAi
             TimeManager.DelayCallBack(0.5f, delegate
             {
                 SetEnemyState(AIState.Escape);
-                currentEnemyInfo.walkSpeed += 10;
-                currentEnemyInfo.runSpeed += 10;
+                currentEnemyInfo.walkSpeed += 6;
+                currentEnemyInfo.runSpeed += 6;
                 anim.speed *= 2;
-                TimeManager.DelayCallBack(10, delegate
+                TimeManager.DelayCallBack(20, delegate
                 {
                     currentEnemyInfo.walkSpeed = currentWSpeed;
                     currentEnemyInfo.runSpeed = currentRSpeed;
@@ -193,6 +193,19 @@ public class EnemyAi : BaseAi
                 break;
             case AIState.Die:
                 Die();
+                break;
+            case AIState.Trudge:
+                navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                float randomNum1 = Random.Range(20f, 30f);
+                point = new Vector3(randomNum1 + transform.position.x, transform.position.y, transform.position.z + randomNum1);
+                navMeshAgent.destination = point;
+                if (CheckClipName("Run_1"))
+                    anim.Play("Run_1");
+                else
+                {
+                    anim.Play("Walk_1");
+                    anim.speed = currentEnemyInfo.runSpeed / 1.5f;
+                }
                 break;
         }
     }
@@ -311,9 +324,34 @@ public class EnemyAi : BaseAi
                     if (navMeshAgent.baseOffset < 0) navMeshAgent.enabled = false;                   
                 }
                 break;
+            case AIState.Trudge:
+                TotalTime += Time.deltaTime;
+                if (TotalTime >= 15f)
+                {
+                    anim.speed = 1;
+                    SetEnemyState(AIState.EscapeOver);
+                    if (CheckClipName("Idle_02"))
+                        anim.Play("Idle_02");
+                    else
+                        anim.Play("Idle_1");
+                    navMeshAgent.speed = 0;
+                    navMeshAgent.velocity = Vector3.zero;
+                }                
+                if (Vector3.Distance(transform.position, startPoint) >= currentEnemyInfo.territorialLimits * 2)
+                {
+                    isEscapeBack = true;
+                    navMeshAgent.destination = startPoint;
+                }
+                if (Vector3.Distance(transform.position, startPoint) <= 15 && isEscapeBack)
+                {
+                    isEscapeBack = false;
+                    navMeshAgent.destination = GetRandomPos();
+                }
+                break;
         }
     }
 
+    float TotalTime = 0;
     private bool IsChaseOver()
     {        
         if (Vector3.Distance(attackTarget.transform.position, startPoint) >= currentEnemyInfo.territorialLimits * 1.2)
@@ -460,8 +498,7 @@ public class EnemyAi : BaseAi
         CancelInvoke("AutoReceive");
 
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
-        {
-            Debug.Log("ÎÒÒª¸´»î!!!!!!!!");
+        {          
             gameObject.SetActive(true);
             Destroy(OutLineNode.GetComponent<Outline>());
             gameObject.layer = LayerMask.NameToLayer("Enemy");
@@ -471,7 +508,7 @@ public class EnemyAi : BaseAi
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
             headHPPanel.ShowEnemyInfo(-1f);
             dissolve.FadeIn();
-            var pos = RandomPoint(transform.position, 30);
+            var pos = RandomPoint(transform.position, 40);
             if (pos != Vector3.zero)
             {
                 navMeshAgent.Warp(pos);

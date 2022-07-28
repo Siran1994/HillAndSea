@@ -19,11 +19,10 @@ public class DragonFly : MonoBehaviour
          {            
              Dragon.transform.DOPath(posList.ToArray(), 100)
              .OnComplete(delegate { Destroy(Dragon); });
-             TimeManager.DelayCallBack(10, delegate
+             TimeManager.DelayCallBack(15, delegate
               {
                   Messenger.Broadcast("BossComing");
-                  PlayerCtrl.Instance.ShowMissonTips("前方巨龙来袭,请注意躲避!!!");
-                  
+                  PlayerCtrl.Instance.ShowMissonTips("前方巨龙来袭,请注意躲避!!!");                  
               });
          });
     }

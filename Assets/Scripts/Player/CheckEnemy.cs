@@ -17,7 +17,7 @@ public class CheckEnemy : MonoBehaviour
         {
             CameraCtrl.Instance.Follow.CameraDistance = 7f;
             CameraCtrl.Instance.Follow.ShoulderOffset.y = 3;
-            transform.DOLocalMoveY(1.5f, 1);
+            transform.DOLocalMoveY(1f, 1);
             transform.DOLocalRotate(new Vector3(0, 150, 0), 1);
             transform.DOScale(Vector3.one * 1.1f, 0.2f).OnComplete(delegate
             {
@@ -28,6 +28,8 @@ public class CheckEnemy : MonoBehaviour
                         transform.DOScale(Vector3.one, 0.3f).OnComplete(delegate
                         {
                             transform.DOScale(Vector3.one * 1.8f, 0.4f);
+                            CameraPlay.Radial(0.52f, 0.48f, 2f, 0.25f);
+                            CameraPlay.Zoom(0.51f, 0.5f, 2f, 0.5f);
                         });
                     });
                 });

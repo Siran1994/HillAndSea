@@ -192,6 +192,7 @@ public class PlayerTable : ScriptableObject
     List<int> rateList = new List<int>();
     void InitData(MonsterPool tmpPool)
     {
+        rateList.Clear();
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
             lv = 1;
@@ -204,11 +205,13 @@ public class PlayerTable : ScriptableObject
             walkSpeed = 0;
             runSpeed = 0;          
         }
+        Debug.Log("池子怪物数量:"+ tmpPool.Monsters.Length);
         for (int i = 0; i < tmpPool.Monsters.Length; i++)
         {
             rateList.Add(tmpPool.Monsters[i].rate);
         }       
         monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
+        Debug.Log("怪物ID:" + monsterId);
         hpReceiveRate += tmpPool.hpReceiveRate;
         hp += tmpPool.hp;
         maxHp = hp;

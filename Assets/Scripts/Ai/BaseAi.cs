@@ -22,6 +22,8 @@ public enum AIState
     Land,
     Move,
     Skill,
+
+    Trudge,//БЉзп
 }
 public enum DisUnit
 {
