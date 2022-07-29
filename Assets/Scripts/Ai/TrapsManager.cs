@@ -41,7 +41,7 @@ public class TrapsManager : MonoBehaviour
 
         obj.transform.localScale = Vector3.zero;
         obj.transform.DOScale(Vector3.one * 5, 2f);
-        Destroy(obj, 4f);
+        Destroy(obj, 5f);
         yield return new WaitForSeconds(rate);
         if (PlayerCtrl.Instance.isDie || count <= 0)
         {

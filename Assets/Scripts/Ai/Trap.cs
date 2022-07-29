@@ -21,12 +21,13 @@ public class Trap : MonoBehaviour
         go.transform.position = PlayerCtrl.Instance.transform.position;
         go.transform.localScale = Vector3.one * 0.3f;
         go.transform.DOScale(new Vector3(10, 10, 10), 3);
-        Destroy(go, 4);          
+        Destroy(go, 5);          
     }    
     private void OnTriggerEnter(Collider other)
-    {
+    {       
         if (other.CompareTag("Player"))
         {
+            MusicManager.Instance.PlaySound(19);
             if (PlayerCtrl.Instance.isDie == false)
             {
                 VibrationManager.TapVibrateCustom(100);
@@ -40,6 +41,7 @@ public class Trap : MonoBehaviour
         }
         if (other.name == "Terrain")
         {
+            MusicManager.Instance.PlaySound(19);
             VibrationManager.TapVibrateCustom(100);
             CameraPlay.EarthQuakeShake(2, 30, 4);
             rigidbody.isKinematic = true;

@@ -25,9 +25,9 @@ public class EnemyTable : ScriptableObject
 
     public EnemyInfo GetEnemyInfo(EnemyType enemyType)
     {
-        EnemyInfo tmpInfo = enemyInfos[0];
-        tmpInfo = enemyInfos[(int)enemyType];         
-        return tmpInfo;
+      
+      
+        return enemyInfos[(int)enemyType];
     }
 
     public Dictionary<string, List<GameObject>> enemyDic = new Dictionary<string, List<GameObject>>();

@@ -44,7 +44,7 @@ public class GamePanel : MonoBehaviour
     {
         MonsterInfoObj.SetActive(false);      
         ClassProgressObj.SetActive(false);
-        EatProgressObj.SetActive(false);
+        EatProgressObj.SetActive(false);      
     }
 
     private void Start()
@@ -53,11 +53,11 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});//播放受击动画
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
-        Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo); });//展示怪物信息
+        Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息    
         Messenger.AddListener("InitData", () => { InitData();});
         Messenger.AddListener("Eating", delegate { PlayerEat(); });
-        Messenger.AddListener("StartBigUp", delegate { BigUp(); });//进阶
+        Messenger.AddListener("StartBigUp", delegate { BigUp(); });//进阶        
     }
 
     void InitData()//初始化玩家信息
@@ -125,27 +125,33 @@ public class GamePanel : MonoBehaviour
         }            
     }
 
-    void ShowEnemyInfo(EnemyInfo enemyInfo)//展示怪物信息
-    {      
-        if (!MonsterInfoObj.activeInHierarchy)
+    void ShowEnemyInfo(EnemyInfo enemyInfo,bool isShow)//展示怪物信息
+    {
+        if (isShow)
         {
-            MonsterInfoObj.SetActive(true);
-            MonsterHurtProgress.fillAmount = 1;
-        }
-        MonsterHeadIcon.sprite = enemyInfo.headPortrait;       
-        MonsterName.text = enemyInfo.aiName;
-        MonsterLv.text = "Lv:" + enemyInfo.lv.ToString();
+            if (!MonsterInfoObj.activeInHierarchy)
+            {
+                MonsterInfoObj.SetActive(true);
+                MonsterHurtProgress.fillAmount = 1;
+            }
+            MonsterHeadIcon.sprite = enemyInfo.headPortrait;
+            MonsterName.text = enemyInfo.aiName;
+            MonsterLv.text = "Lv:" + enemyInfo.lv.ToString();
 
-        var rate = enemyInfo.hp / enemyInfo.maxHp;      
-        MonsterHPProgress.fillAmount = rate;
-        if (MonsterHurtProgress.fillAmount!= MonsterHPProgress.fillAmount)
-            MonsterHurtProgress.DOFillAmount(MonsterHPProgress.fillAmount, 0.5f).SetEase(Ease.OutCubic);
-        if (MonsterHPProgress.fillAmount <= 0)
-        {
-            enemyInfo.hp = 0;
-            MonsterInfoObj.SetActive(false);
+            var rate = enemyInfo.hp / enemyInfo.maxHp;
+            MonsterHPProgress.fillAmount = rate;
+            if (MonsterHurtProgress.fillAmount != MonsterHPProgress.fillAmount)
+                MonsterHurtProgress.DOFillAmount(MonsterHPProgress.fillAmount, 0.5f).SetEase(Ease.OutCubic);
+            if (MonsterHPProgress.fillAmount <= 0)
+            {
+                enemyInfo.hp = 0;
+                MonsterInfoObj.SetActive(false);
+            }
+            MonsterHp.text = (int)enemyInfo.hp + "/" + enemyInfo.maxHp;
         }
-        MonsterHp.text = (int)enemyInfo.hp + "/" + enemyInfo.maxHp;
+        else
+            MonsterInfoObj.SetActive(false);
+
     }
    
     void BigUp()//进阶
@@ -160,7 +166,7 @@ public class GamePanel : MonoBehaviour
             classProgress.fillAmount = 0;
             classProgress.DOFillAmount(1, 2.5f).OnComplete(delegate
              {
-                 MusicManager.Instance.PlaySound(8);
+                 MusicManager.Instance.PlaySound(9);
                  ClassProgressObj.SetActive(false);
                  effct.SetActive(false);
                  var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);
@@ -198,14 +204,17 @@ public class GamePanel : MonoBehaviour
                              case "猛兽":
                                  SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
                                  PlayerCtrl.Instance.ShowMissonTips("巨蝎领主已出现,请前往传送门挑战!");
+                                 Messenger.Broadcast("BossChallenge");
                                  break;
                              case "幻兽":
                                  SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
                                  PlayerCtrl.Instance.ShowMissonTips("猿王领主已出现,请前往传送门挑战!");
+                                 Messenger.Broadcast("BossChallenge");
                                  break;
                              case "神兽":
                                  SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
                                  PlayerCtrl.Instance.ShowMissonTips("火龙领主已出现,请前往传送门挑战!");
+                                 Messenger.Broadcast("BossChallenge");
                                  break;
                          }
 

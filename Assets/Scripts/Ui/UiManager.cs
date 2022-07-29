@@ -85,7 +85,7 @@ public class UiManager : MonoBehaviour
             DrawPanel.gameObject.SetActive(false);
             SelectPanel.SetActive(false);
             HatchPanel.SetActive(true);
-
+            MusicManager.Instance.PlayMusic(5, 0);
         });
         //ReDrawBtn.onClick.AddListener(delegate
         //{
@@ -182,11 +182,17 @@ public class UiManager : MonoBehaviour
                     StartGameBtn.gameObject.SetActive(true);
                 });
             PlayerModel.transform.localScale = Vector3.zero;
-            PlayerModel.transform.DOScale(Vector3.one * 4.5f, 0.5f);
+            if (PlayerModel.name == "×¦ÍÜ(Clone)")
+                PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
+            else
+                PlayerModel.transform.DOScale(Vector3.one * 4.5f, 0.5f);
         }
         else
         {
-            PlayerModel.transform.localScale = Vector3.one * 4.5f;
+            if (PlayerModel.name == "×¦ÍÜ(Clone)")
+                PlayerModel.transform.localScale = Vector3.one * 20f;
+            else
+                PlayerModel.transform.localScale = Vector3.one * 4.5f;
         }       
     }
 

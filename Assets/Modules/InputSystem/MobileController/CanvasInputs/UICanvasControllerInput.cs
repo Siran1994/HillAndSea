@@ -13,6 +13,7 @@ namespace StarterAssets
         public Button SetBtn;
         public Button BookBtn;
         public Button ChallengeBtn;
+        public GameObject ChallengeTip;
         public MyButton EvolveBtn;
         public Button EatBtn;
         public BtnWave bigUpWave;
@@ -20,6 +21,8 @@ namespace StarterAssets
         float progress = 0;
         private void Start()
         {
+            ChallengeTip.SetActive(false);
+            Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
             Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
             Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
             EvolveBtn.gameObject.SetActive(false);
@@ -35,7 +38,7 @@ namespace StarterAssets
             });
             SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
             BookBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
-            ChallengeBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+            ChallengeBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); ChallengeTip.SetActive(false); });
             EvolveBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(7);
 
                 PlayerCtrl.Instance.canMove = false;

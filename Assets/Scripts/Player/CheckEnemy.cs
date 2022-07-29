@@ -93,13 +93,13 @@ public class CheckEnemy : MonoBehaviour
         {
             if (enemyAi)
                 enemyAi.hpPanel.gameObject.SetActive(false);
-            isIn = false;
+            isIn = false;          
             PlayerCtrl.Instance.isAutoRecive = true;           
         }
         if (other.CompareTag("Boss"))
         {
             if (BossAI)
-                BossAI.hpPanel.gameObject.SetActive(false);
+                BossAI.hpPanel.gameObject.SetActive(false);            
             isIn = false;
             PlayerCtrl.Instance.isAutoRecive = true;
         }       

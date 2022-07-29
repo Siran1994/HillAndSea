@@ -34,7 +34,7 @@ public class EnemyBorn : MonoBehaviour
                 if (RandomPoint(transform.position, radius, out point))
                 {
                     enemyBorn[i].count++;
-                    yield return null;
+                    yield return new WaitForSeconds(0.05f);
                     CreateEnemy(enemyBorn[i].enemyType, point);                    
                 }
             }
@@ -69,7 +69,7 @@ public class EnemyBorn : MonoBehaviour
         {            
             if(inits!=null)
                 StopCoroutine(inits);
-            TimeManager.DelayCallBack(10, delegate
+            TimeManager.DelayCallBack(20, delegate
              {
                  RecycleOrSetFreeEnemy(false);
              });
@@ -82,8 +82,8 @@ public class EnemyBorn : MonoBehaviour
                         EnemyTable.Instance.GetEnemyInfo(enemyType).prefab,
                         pos,
                         Quaternion.identity);
-        go.transform.SetParent(this.transform);
-        go.GetComponent<EnemyAi>().InitData(pos);       
+        go.transform.SetParent(this.transform);       
+        go.GetComponent<EnemyAi>().InitData(pos);
     }
 
     void RecycleOrSetFreeEnemy(bool isSetFree)

@@ -27,6 +27,8 @@ public class OtherSetting : ScriptableObject
     public float HatchSpeed = 0.15f;
     [Header("玩家进阶速度")]
     public float BigUpSpeed = 0.25f;
+    [Header("巨龙出现时间")]
+    public float BossComing = 30f;
     [Header("玩家攻击间隔")]
     public float AtkSpeed = 1;
     [Header("玩家吞噬速度秒")]

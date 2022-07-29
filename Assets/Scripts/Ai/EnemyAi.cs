@@ -95,9 +95,7 @@ public class EnemyAi : BaseAi
         }
         else
             startPoint = transform.position;
-
-        navMeshAgent.enabled = true;        
-       
+        navMeshAgent.enabled = true;       
         boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
         SetEnemyState(AIState.Idle);
         currentWSpeed = currentEnemyInfo.walkSpeed;
@@ -173,17 +171,20 @@ public class EnemyAi : BaseAi
                 StartCoroutine(ReadyToEscape());
                 break;
             case AIState.Escape:
-                navMeshAgent.speed = currentEnemyInfo.runSpeed;
-                float randomNum = Random.Range(10f, 20f);
-                point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);
-                navMeshAgent.destination = point;
-                if (CheckClipName("Run_1"))
-                    anim.Play("Run_1");
-                else
+                if (navMeshAgent.enabled)
                 {
-                    anim.Play("Walk_1");
-                    anim.speed = currentEnemyInfo.runSpeed / 1.5f;
-                }
+                    navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                    float randomNum = Random.Range(10f, 20f);
+                    point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);
+                    navMeshAgent.destination = point;
+                    if (CheckClipName("Run_1"))
+                        anim.Play("Run_1");
+                    else
+                    {
+                        anim.Play("Walk_1");
+                        anim.speed = currentEnemyInfo.runSpeed / 1.5f;
+                    }
+                }                
                 break;
             case AIState.EscapeOver:
                 StartCoroutine(EscapeOver());

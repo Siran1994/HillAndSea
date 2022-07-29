@@ -41,33 +41,43 @@ public class SceneCtrl : MonoBehaviour
             {
                 Speed += 1;
                 float v = 1;
-                DOTween.To(() => v, x => v = x, 0.4f, 3f)
+                DOTween.To(() => v, x => v = x, 0.3f, 3f)
+                    .OnStart(delegate 
+                    {
+                        MusicManager.Instance.PlaySound(18);
+                    })
                     .OnUpdate(delegate
                     {
                         skybox.material.SetFloat("_Exposure", v);
                     })
                     .OnComplete(delegate
                     {
-                        skybox.material.SetFloat("_Exposure", 0.4f);
+                        skybox.material.SetFloat("_Exposure", 0.3f);
+                        MusicManager.Instance.PlaySound(18);
                     });
-                
-                dirLight.DOColor(new Color(79 / 255f, 79 / 255f, 79 / 255f), 3);
 
-                TimeManager.DelayCallBack(20, delegate
+                dirLight.DOColor(new Color(0.25f, 0.25f, 0.25f), 3);
+
+                TimeManager.DelayCallBack(23, delegate
                  {
                      Speed = 0.5f;
-                     float v1 = 0.4f;
+                     float v1 = 0.3f;
                      DOTween.To(() => v1, x => v1 = x, 1, 3f)
+                          .OnStart(delegate
+                          {
+                              MusicManager.Instance.PlaySound(18);
+                          })
                          .OnUpdate(delegate
                          {
-                             skybox.material.SetFloat("_Exposure", v);
+                             skybox.material.SetFloat("_Exposure", v1);
                          })
                          .OnComplete(delegate
                          {
-                             skybox.material.SetFloat("_Exposure", 1);
+                             skybox.material.SetFloat("_Exposure", 1);                            
                          });
 
                      dirLight.DOColor(new Color(1, 1, 1), 3);
+                     MusicManager.Instance.PlayMusic(1, 0);
                  });
             });
         });

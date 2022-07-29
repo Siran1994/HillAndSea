@@ -2,14 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.UI;
 
 public class DragonFly : MonoBehaviour
 {
     public Transform[] LinePos;  
-    public GameObject Dragon; 
+    public GameObject Dragon;
+    [Header("¾ÞÁú¾¯¸æ")]
+    public Image DragonWarning;
     List<Vector3> posList = new List<Vector3>();
     private void Start()
-    {  
+    {
+        DragonWarning.gameObject.SetActive(false);
+
         for (int i = 0; i < LinePos.Length; i++)
         {
             posList.Add(LinePos[i].position);
@@ -19,10 +24,36 @@ public class DragonFly : MonoBehaviour
          {            
              Dragon.transform.DOPath(posList.ToArray(), 100)
              .OnComplete(delegate { Destroy(Dragon); });
-             TimeManager.DelayCallBack(15, delegate
+             TimeManager.DelayCallBack(OtherSetting.Instance.BossComing, delegate
               {
-                  Messenger.Broadcast("BossComing");
-                  PlayerCtrl.Instance.ShowMissonTips("Ç°·½¾ÞÁúÀ´Ï®,Çë×¢Òâ¶ã±Ü!!!");                  
+                  DragonWarning.gameObject.SetActive(true);
+                  TimeManager.DelayCallBack(0.3f, delegate { MusicManager.Instance.PlaySound(20); });
+                  DragonWarning.DOFade(1, 1)
+                  .OnComplete(delegate
+                  {                      
+                      DragonWarning.DOFade(0, 0.7f)
+                      .OnComplete(delegate
+                      {                         
+                          DragonWarning.DOFade(1, 0.7f)
+                         .OnComplete(delegate
+                         {                            
+                             DragonWarning.DOFade(0, 0.7f).OnComplete(delegate 
+                             {                                
+                                 DragonWarning.DOFade(1, 0.7f)
+                                 .OnComplete(delegate
+                                 {                                    
+                                     DragonWarning.DOFade(0, 1).OnComplete(delegate
+                                     {
+                                         Messenger.Broadcast("BossComing");
+                                         DragonWarning.gameObject.SetActive(false);
+                                         MusicManager.Instance.PlayMusic(4, 0);
+                                     });
+                                 });
+                             });
+                         });
+                      });
+                  });
+                 
               });
          });
     }

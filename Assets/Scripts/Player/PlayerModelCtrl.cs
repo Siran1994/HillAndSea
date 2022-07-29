@@ -79,6 +79,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     isFirst = true;
                     CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                 }
+                TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
             }
             else
             {

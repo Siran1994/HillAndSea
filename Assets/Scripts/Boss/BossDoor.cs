@@ -112,15 +112,18 @@ public class BossDoor : MonoBehaviour
                                          SceneCtrl.Instance.VolcanoSceneDoor.SetActive(false);
                                  });
                                  break;
-                         }
-                         MusicManager.Instance.PlayMusic(1, 0);
-                     });                   
+                         }                        
+                     });
+                    TimeManager.DelayCallBack(3, delegate
+                    {
+                        MusicManager.Instance.PlayMusic(1, 0);
+                    });
                 });
             }               
             else               
             {
                 MusicManager.Instance.PlaySound(15);
-                hint = "是否进入" + sc_name + "挑战Boss" + bs_name;
+                hint = "是否进入" + sc_name + "挑战Boss" + bs_name+"?";
 
                 GameManager.Instance.ShowBossTipPanel(true, hint, delegate
                 {
