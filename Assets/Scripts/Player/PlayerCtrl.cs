@@ -10,9 +10,7 @@ public class PlayerCtrl : MonoBehaviour
 {
     public static PlayerCtrl Instance;  
 
-    [Header("Player")]
-    [Header("移动速度")]
-    public float MoveSpeed = 4.0f;
+    [Header("Player")]  
     [Header("奔跑")]
     public float RunSpeed = 6f;
     [Header("旋转速度")]
@@ -72,8 +70,8 @@ public class PlayerCtrl : MonoBehaviour
     }  
 
     public void InitInfo(bool IsPlayScaleAni=false)
-    {      
-        MoveSpeed = PlayerTable.Instance.walkSpeed;
+    {     
+      
         RunSpeed = PlayerTable.Instance.runSpeed;
 
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
@@ -183,8 +181,7 @@ public class PlayerCtrl : MonoBehaviour
     private void Move()
     {
         float targetSpeed;
-        targetSpeed = UICanvasControllerInput.isRun ? RunSpeed : MoveSpeed;
-       // targetSpeed = _input.sprint ? RunSpeed : MoveSpeed;        
+        targetSpeed = RunSpeed;      
 
         if (_input.move == Vector2.zero) targetSpeed = 0.0f;
         

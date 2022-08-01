@@ -71,12 +71,7 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetFloat("def", 0); }
         set { PlayerPrefs.SetFloat("def", value); PlayerPrefs.Save(); }
-    }
-    public float walkSpeed
-    {
-        get { return PlayerPrefs.GetFloat("walkSpeed", 4); }
-        set { PlayerPrefs.SetFloat("walkSpeed", value); PlayerPrefs.Save(); }
-    }
+    }   
     public float runSpeed
     {
         get { return PlayerPrefs.GetFloat("runSpeed", 6); }
@@ -201,8 +196,7 @@ public class PlayerTable : ScriptableObject
             maxExp = 60;
             hp = 0;
             atkValue = 0;
-            def = 0;
-            walkSpeed = 0;
+            def = 0;          
             runSpeed = 0;          
         }
         Debug.Log("池子怪物数量:"+ tmpPool.Monsters.Length);
@@ -216,8 +210,7 @@ public class PlayerTable : ScriptableObject
         hp += tmpPool.hp;
         maxHp = hp;
         atkValue += tmpPool.atkValue;
-        def += tmpPool.def;
-        walkSpeed = tmpPool.walkSpeed;
+        def += tmpPool.def;      
         runSpeed = tmpPool.runSpeed;
         originalScale = GetMonsterData(stateType, monsterId).originalScale;
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
@@ -483,8 +476,7 @@ public class MonsterPool
     public float hp;//初始血量
     public float hpReceiveRate;//恢复速度
     public float atkValue;//攻击力
-    public float def;//防御
-    public float walkSpeed;//移动速度
+    public float def;//防御   
     public float runSpeed;//奔跑速度   
     public MonsterData[] Monsters;   
 }

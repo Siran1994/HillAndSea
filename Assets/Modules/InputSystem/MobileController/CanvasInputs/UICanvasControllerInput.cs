@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 namespace StarterAssets
 {
@@ -17,10 +18,12 @@ namespace StarterAssets
         public MyButton EvolveBtn;
         public Button EatBtn;
         public BtnWave bigUpWave;
-        public static bool isRun = false;
+        public Image SpeedCD;      
         float progress = 0;
         private void Start()
         {
+            Speed();
+
             ChallengeTip.SetActive(false);
             Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
             Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
@@ -29,12 +32,13 @@ namespace StarterAssets
             EatBtn.gameObject.SetActive(false);
             RunBtn.onClick.AddListener(delegate
             {
-                MusicManager.Instance.PlaySound(12);               
-                isRun = !isRun;
-                if (isRun)
-                    PlayerCtrl.Instance.ShowMissonTips("切换为奔跑模式");
-                else
-                    PlayerCtrl.Instance.ShowMissonTips("切换为行走模式");
+                MusicManager.Instance.PlaySound(12);
+                PlayerCtrl.Instance.RunSpeed += 10;
+                SpeedCD.DOFillAmount(0, 5).OnComplete(delegate 
+                {
+                    PlayerCtrl.Instance.RunSpeed -= 10;
+                    Speed();
+                });                
             });
             SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
             BookBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
@@ -56,6 +60,13 @@ namespace StarterAssets
                 if (PlayerTable.Instance.IsCanBig())//升阶条件
                     EvolveBtn.gameObject.SetActive(true);
             });
+        }
+
+        public void Speed()
+        {
+            RunBtn.enabled = false;
+            SpeedCD.fillAmount = 0;
+            SpeedCD.DOFillAmount(1, 5).OnComplete(delegate { RunBtn.enabled = true; });
         }
         public void VirtualMoveInput(Vector2 virtualMoveDirection)
         {           

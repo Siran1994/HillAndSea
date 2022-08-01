@@ -78,6 +78,8 @@ public class SceneCtrl : MonoBehaviour
 
                      dirLight.DOColor(new Color(1, 1, 1), 3);
                      MusicManager.Instance.PlayMusic(1, 0);
+
+                     PlayerCtrl.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");
                  });
             });
         });

@@ -458,7 +458,10 @@ public class EnemyAi : BaseAi
         }
         if (damage > 0)
         {
-            dissolve.HurtFade();            
+            if (dissolve)
+            {
+                dissolve.HurtFade();
+            }             
         }
     }   
 
@@ -508,7 +511,8 @@ public class EnemyAi : BaseAi
             AICollider.enabled = true;
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
             headHPPanel.ShowEnemyInfo(-1f);
-            dissolve.FadeIn();
+            if (dissolve)
+                dissolve.FadeIn();
             var pos = RandomPoint(transform.position, 40);
             if (pos != Vector3.zero)
             {

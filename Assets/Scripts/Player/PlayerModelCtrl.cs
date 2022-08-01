@@ -114,17 +114,26 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders[0].transform.CompareTag("Enemy"))
             {
                 var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
-                    delegate
-                    {
-                        isIn = false;                       
-                        colliders[0].gameObject.SetActive(false);
-                        TimeManager.DelayCallBack(2f, delegate 
-                        {
-                            Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
-                            PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                        });
-                    });
+                Dissolve dissolve = null;
+                if (colliders[0].transform.TryGetComponent(out dissolve))
+                {
+                    dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                     delegate
+                     {
+                         isIn = false;
+                         colliders[0].gameObject.SetActive(false);
+                         Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);                        
+                     });
+                }
+                else
+                {
+                    isIn = false;
+                    colliders[0].gameObject.SetActive(false);
+                    Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                }
+                
                 TimeManager.DelayCallBack(1f, delegate
                 {
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
@@ -189,18 +198,9 @@ public class PlayerModelCtrl : MonoBehaviour
     #region ¼õËÙ
     public void SpeedChangeAni(float interval)//¼õËÙ
     {
-        if (UICanvasControllerInput.isRun)
-        {
-            PlayerCtrl.Instance.RunSpeed = 0;
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval * 2f)
-                .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed; });
-        }
-        else
-        {
-            PlayerCtrl.Instance.MoveSpeed = 0;
-            DOTween.To(() => PlayerCtrl.Instance.MoveSpeed, x => PlayerCtrl.Instance.MoveSpeed = x, PlayerTable.Instance.walkSpeed, interval)
-                .OnComplete(delegate { PlayerCtrl.Instance.MoveSpeed = PlayerTable.Instance.walkSpeed; });
-        }
+        PlayerCtrl.Instance.RunSpeed = 0;
+        DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval * 2f)
+            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed; });
     }
     #endregion
 
