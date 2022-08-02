@@ -54,7 +54,14 @@ public class CheckEnemy : MonoBehaviour
                 var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
                 currentEnemyAi.navMeshAgent.enabled = false;
                 currentEnemyAi.transform.DOMove(transform.position + Vector3.up * 1.8f, 2)
-                    .OnComplete(delegate { currentEnemyAi.dissolve.FadeOut(); });
+                    .OnComplete(delegate 
+                    {
+                        if (currentEnemyAi.dissolve)
+                            currentEnemyAi.dissolve.FadeOut();
+                        else
+                            currentEnemyAi.gameObject.SetActive(false);
+
+                    });
                 currentEnemyAi.UpdateEnemyHp(99999);
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)99999, colliders[i].transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
             }

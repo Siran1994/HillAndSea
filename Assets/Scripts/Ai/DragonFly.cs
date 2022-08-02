@@ -20,12 +20,13 @@ public class DragonFly : MonoBehaviour
             posList.Add(LinePos[i].position);
         }
 
-        TimeManager.DelayCallBack(1f, delegate
+        TimeManager.DelayCallBack(OtherSetting.Instance.BossComing, delegate
          {            
              Dragon.transform.DOPath(posList.ToArray(), 100)
              .OnComplete(delegate { Destroy(Dragon); });
-             TimeManager.DelayCallBack(OtherSetting.Instance.BossComing, delegate
+             TimeManager.DelayCallBack(10, delegate
               {
+                  CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
                   DragonWarning.gameObject.SetActive(true);
                   TimeManager.DelayCallBack(0.3f, delegate { MusicManager.Instance.PlaySound(20); });
                   DragonWarning.DOFade(1, 1)

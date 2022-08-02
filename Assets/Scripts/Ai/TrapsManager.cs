@@ -50,7 +50,5 @@ public class TrapsManager : MonoBehaviour
         }
         else
             StartCoroutine(HandDown());
-    }
-
-    //+ new Vector3(Random.Range(-RangX, RangX), Random.Range(5, RangY), Random.Range(0, RangZ))
+    }   
 }

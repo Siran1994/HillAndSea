@@ -37,7 +37,7 @@ public class GamePanel : MonoBehaviour
     public Image EatProgress;
 
     [Header("Éý¼¶½çÃæ")]
-    public GameObject LvUpPanel;
+    public LevelUpPanel LvUpPanel;
     public Animation hitAnim;   
 
     public void Awake()
@@ -112,13 +112,12 @@ public class GamePanel : MonoBehaviour
                 PlayerCtrl.Instance.ModelNode);
                 PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
-                Messenger.Broadcast("PlayerLvUp");
+                LvUpPanel.LvUp();             
                 TimeManager.DelayCallBack(1f, delegate
                 {
                     MusicManager.Instance.PlaySound(3);
                     expProgress.fillAmount = extraExp/ PlayerTable.Instance.maxExp;
-                    PlayerTable.Instance.exp = extraExp;
-                    LvUpPanel.SetActive(true);                    
+                    PlayerTable.Instance.exp = extraExp;                                 
                     Destroy(effct, 2f);
                 });
             }

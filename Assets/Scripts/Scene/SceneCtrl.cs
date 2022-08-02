@@ -80,6 +80,7 @@ public class SceneCtrl : MonoBehaviour
                      MusicManager.Instance.PlayMusic(1, 0);
 
                      PlayerCtrl.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");
+                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
                  });
             });
         });
@@ -95,6 +96,27 @@ public class SceneCtrl : MonoBehaviour
         if (v >= 360)
             v = 0;
         skybox.material.SetFloat("_Rotation", v);
+    }
+
+    public Transform XLY, JXHA,  ZHD, HKPY, FYP, PYG, WLY;
+
+    public Transform GetBornPoint(int lv)
+    {
+        if (lv >= 0 && lv <= 10)
+            return XLY;
+        if (lv > 10 && lv <= 15)
+            return JXHA;
+        if (lv > 15 && lv <= 20)
+            return ZHD;
+        if (lv > 20 && lv <= 25)
+            return HKPY;
+        if (lv > 25 && lv <= 30)
+            return FYP;
+        if (lv > 35 && lv <= 40)
+            return PYG;
+        if (lv > 40 && lv <= 50)
+            return WLY;
+        return XLY;
     }
 
 }

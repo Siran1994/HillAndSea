@@ -503,8 +503,7 @@ public class EnemyAi : BaseAi
 
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {          
-            gameObject.SetActive(true);
-            Destroy(OutLineNode.GetComponent<Outline>());
+            gameObject.SetActive(true);         
             gameObject.layer = LayerMask.NameToLayer("Enemy");
             isDying = false;
             isAttack = false;

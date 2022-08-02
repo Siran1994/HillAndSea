@@ -8,32 +8,30 @@ public class LevelUpPanel : MonoBehaviour
     public Text CurrentMaxHp, NextMaxHp;
     public Text CurrentLifeBack, NextLifeBack;
     public Text CurrentAtk, NextAtk;
-    public Text CurrentDef, NextDef;  
+    public Text CurrentDef, NextDef;
 
-    private void Awake()
+    public void LvUp()
     {
-        Messenger.AddListener("PlayerLvUp", delegate
-        {
-            CurrentLv.text = PlayerTable.Instance.lv.ToString();
-            CurrentMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
-            CurrentLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
-            CurrentAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
-            CurrentDef.text = ((int)PlayerTable.Instance.def).ToString();
+        gameObject.SetActive(true);
+        CurrentLv.text = PlayerTable.Instance.lv.ToString();
+        CurrentMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
+        CurrentLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
+        CurrentAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
+        CurrentDef.text = ((int)PlayerTable.Instance.def).ToString();
 
-            PlayerTable.Instance.lv += 1;
-            PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
+        PlayerTable.Instance.lv += 1;
+        PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
 
-            NextLv.text = PlayerTable.Instance.lv.ToString();
-            NextMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
-            NextLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
-            NextAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
-            NextDef.text = ((int)PlayerTable.Instance.def).ToString();         
+        NextLv.text = PlayerTable.Instance.lv.ToString();
+        NextMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
+        NextLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
+        NextAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
+        NextDef.text = ((int)PlayerTable.Instance.def).ToString();
 
-            Messenger.Broadcast("UpDatePlayerInfo");
-            if (PlayerTable.Instance.IsCanBig())
-                Messenger.Broadcast("CanBigUp");
-        });
-    }
+        Messenger.Broadcast("UpDatePlayerInfo");
+        if (PlayerTable.Instance.IsCanBig())
+            Messenger.Broadcast("CanBigUp");
+    }   
 
     private void OnEnable()
     {

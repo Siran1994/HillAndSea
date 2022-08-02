@@ -425,8 +425,7 @@ public class PlayerTable : ScriptableObject
     }
 
     void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp)
-    {
-        exp = 0;
+    {       
         maxHp += _hp;
         hp = maxHp;
         hpReceiveRate += _hpReceiveRate;

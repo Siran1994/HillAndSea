@@ -70,8 +70,8 @@ public class PlayerCtrl : MonoBehaviour
     }  
 
     public void InitInfo(bool IsPlayScaleAni=false)
-    {     
-      
+    {
+        Debug.Log(PlayerTable.Instance.lv);
         RunSpeed = PlayerTable.Instance.runSpeed;
 
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
@@ -107,6 +107,8 @@ public class PlayerCtrl : MonoBehaviour
             PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
         _animator = PlayerModel.GetComponent<Animator>();
         Messenger.Broadcast("CameraAdjust");
+
+        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
     }
 
     public bool isAutoRecive = false;

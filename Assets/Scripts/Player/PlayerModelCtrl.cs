@@ -56,7 +56,7 @@ public class PlayerModelCtrl : MonoBehaviour
             SpeedChangeAni(0.5f);
             VibrationManager.TapVibrateCustom(100);
             FrameFrozen(1f);
-            Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position + new Vector3(0, -1, 0), Quaternion.identity);
+            Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position + new Vector3(0, 0.5f, 0), Quaternion.identity);
             if (colliders[0].transform.CompareTag("Enemy"))
             {
                 chaseTarget = colliders[0].gameObject;
@@ -104,7 +104,7 @@ public class PlayerModelCtrl : MonoBehaviour
    
     void Eat()//ÕÃ …
     {
-        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 2, 1 << LayerMask.NameToLayer("EnemyDie"));
+        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)

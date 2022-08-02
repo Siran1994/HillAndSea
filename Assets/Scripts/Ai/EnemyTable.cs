@@ -24,9 +24,7 @@ public class EnemyTable : ScriptableObject
     public EnemyInfo[] enemyInfos;  
 
     public EnemyInfo GetEnemyInfo(EnemyType enemyType)
-    {
-      
-      
+    {     
         return enemyInfos[(int)enemyType];
     }
 
