@@ -71,7 +71,7 @@ public class GameManager : MonoBehaviour
         });
         AdGetBtn.onClick.AddListener(delegate 
         {
-            PlayerCtrl.Instance.ShowMissonTips("成功解锁红莲火龙蛋!");
+            GameManager.Instance.ShowMissonTips("成功解锁红莲火龙蛋!");
             RewardPanel.SetActive(false);
         });
         ReStartBtn.onClick.AddListener(delegate
@@ -130,6 +130,25 @@ public class GameManager : MonoBehaviour
             LoadingPanel.SetActive(false);
         });
     }
+
+    #region 提示模块
+    [Header("[吐司提示]")]
+    public Text tipsText;
+    public void ShowMissonTips(string tipsMessage)
+    {
+        tipsText.transform.parent.gameObject.SetActive(true);
+        tipsText.text = tipsMessage;
+        tipsText.transform.parent.SetAsLastSibling();
+        CancelInvoke("HideMissonTips");
+        Invoke("HideMissonTips", 3);
+    }
+
+    private void HideMissonTips()
+    {
+        tipsText.transform.parent.gameObject.SetActive(false);
+    }
+    #endregion
+
 
     float interval = 20;
 

@@ -8,9 +8,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public Transform AtkPos;   
     private void Start()
     {      
-        Messenger.AddListener("FindBoss", (BossAI bossAI) => { tmpBossAI = bossAI; });
-        Messenger.AddListener("DoMove", delegate { isFocusEnemy = false; chaseTarget = null; });
-
+        Messenger.AddListener("FindBoss", (BossAI bossAI) => { tmpBossAI = bossAI; });       
     }
     #region Ö¡ÊÂ¼þ
     public void AttackEvent()//Íæ¼Ò¿ªÊ¼¹¥»÷
@@ -83,20 +81,17 @@ public class PlayerModelCtrl : MonoBehaviour
             }
             else
             {
-                for (int i = 0; i < colliders.Length; i++)
+                if (colliders[0].transform.CompareTag("Boss"))
                 {
-                    if (colliders[i].transform.CompareTag("Boss"))
-                    {
-                        var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
-                            return;
-                        tmpBossAI.UpdateEnemyHp(damage);
-                        CameraCtrl.Instance.PlayCameraShake();
-                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
-                        Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
-                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
-                            tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");                      
-                    }
+                    var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                        return;
+                    tmpBossAI.UpdateEnemyHp(damage);
+                    CameraCtrl.Instance.PlayCameraShake();
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                        tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                 }
             }
         }
@@ -157,21 +152,21 @@ public class PlayerModelCtrl : MonoBehaviour
                                case EnemyType.¾ÞÐ«:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÄ§÷é¾ÞÐ«!!!");
+                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°ÜÄ§÷é¾ÞÐ«!!!");
                                        PlayerPrefs.SetInt("ScoIsDead", 1);
                                    });
                                    break;
                                case EnemyType.ÑªÔ³:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÆëÌì¾ÞÔ³!!!");
+                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°ÜÆëÌì¾ÞÔ³!!!");
                                        PlayerPrefs.SetInt("ApeIsDead", 1);
                                    });
                                    break;
                                case EnemyType.»ðÁú:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       PlayerCtrl.Instance.ShowMissonTips("³É¹¦»÷°ÜÁ¶ÓüÄ§Áú!!!");
+                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°ÜÁ¶ÓüÄ§Áú!!!");
                                        PlayerPrefs.SetInt("DarIsDead", 1);
                                        TimeManager.DelayCallBack(1f, delegate
                                        {
@@ -235,6 +230,12 @@ public class PlayerModelCtrl : MonoBehaviour
                 PlayerCtrl.Instance.transform.rotation,
                 Quaternion.Euler(0, landRotation.eulerAngles.y, 0),
                 Time.deltaTime * 20f);
+
+            TimeManager.DelayCallBack(0.1f, delegate
+             {
+                 chaseTarget = null;
+                 isFocusEnemy = false;
+             });
         }
     }
     #endregion

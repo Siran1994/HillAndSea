@@ -33,10 +33,10 @@ namespace StarterAssets
             RunBtn.onClick.AddListener(delegate
             {
                 MusicManager.Instance.PlaySound(12);
-                PlayerCtrl.Instance.RunSpeed += 10;
+                PlayerCtrl.Instance.RunSpeed += OtherSetting.Instance.Speed;
                 SpeedCD.DOFillAmount(0, 5).OnComplete(delegate 
                 {
-                    PlayerCtrl.Instance.RunSpeed -= 10;
+                    PlayerCtrl.Instance.RunSpeed = 6;
                     Speed();
                 });                
             });
@@ -91,6 +91,6 @@ namespace StarterAssets
         public void VirtualInteractInput(bool virtualInteractState)
         {
             starterAssetsInputs.InteractInput(virtualInteractState);
-        }
-    }
+        }       
+    }   
 }

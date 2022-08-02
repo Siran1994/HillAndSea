@@ -33,6 +33,8 @@ public class OtherSetting : ScriptableObject
     public float AtkSpeed = 1;
     [Header("玩家吞噬速度秒")]
     public float EatSpeed = 1f;
+    [Header("玩家加速")]
+    public float Speed = 6f;
     [Header("音乐音量")]
     public float BgmVolume = 0.7f;
     [Header("音效音量")]

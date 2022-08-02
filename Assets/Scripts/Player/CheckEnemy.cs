@@ -66,8 +66,7 @@ public class CheckEnemy : MonoBehaviour
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)99999, colliders[i].transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
             }
         }
-    }
-
+    }  
 
     private void OnTriggerEnter(Collider other)
     {

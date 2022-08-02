@@ -57,6 +57,8 @@ public class BossAI : BaseAi
     public Transform OutLineNode;
 
     public Transform AtkPos;
+
+    public GameObject OutDoor;
     private void Awake()
     {
         dissolve.GetMeterials();
@@ -66,7 +68,7 @@ public class BossAI : BaseAi
         colliderPos = AICollider.center;
         headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
-
+        OutDoor.SetActive(false);
         InitData();
     }
     private void InitData()
@@ -380,6 +382,11 @@ public class BossAI : BaseAi
         anim.Play("Die");
         StopNaviGation();
         isFocusPlayer = false;
+        TimeManager.DelayCallBack(3, delegate
+         {
+             OutDoor.SetActive(true);
+             OutDoor.transform.localPosition = transform.localPosition;
+         });        
     }
     private void StopNaviGation()
     {

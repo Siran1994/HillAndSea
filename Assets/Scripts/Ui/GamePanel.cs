@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-
 public class GamePanel : MonoBehaviour
 {
     [Header("玩家属性")]
@@ -63,7 +62,25 @@ public class GamePanel : MonoBehaviour
     void InitData()//初始化玩家信息
     {
         HeadProtrait.sprite= PlayerTable.Instance.headPortrait;
-        classText.text= PlayerTable.Instance.classInfo;
+        switch (PlayerTable.Instance.classInfo)
+        {
+            case "幼兽":
+                classText.color = new Color(1, 1, 1, 1);
+                break;
+            case "猛兽":
+                classText.color = new Color(0, 219 / 255, 1, 1);
+                break;
+            case "荒兽":
+                classText.color = new Color(1, 0, 254 / 255, 1);
+                break;
+            case "幻兽":
+                classText.color = new Color(1, 222 / 255, 0, 1);
+                break;
+            case "神兽":
+                classText.color = new Color(1, 128 / 255, 0, 1);
+                break;
+        }
+        classText.text = PlayerTable.Instance.classInfo;       
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "等级 " + PlayerTable.Instance.lv;
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
@@ -82,7 +99,7 @@ public class GamePanel : MonoBehaviour
     private void UpdatePlayerExp(float exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
-        PlayerCtrl.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)exp + "</color>点经验");
+        GameManager.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)exp + "</color>点经验");
         if (exp > PlayerTable.Instance.maxExp)
         {
             extraExp = exp - PlayerTable.Instance.maxExp;
@@ -100,7 +117,7 @@ public class GamePanel : MonoBehaviour
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
         if (PlayerTable.Instance.IsCanBig())
         {
-            PlayerCtrl.Instance.ShowMissonTips("当前阶段已满级,请升阶进化!");
+            GameManager.Instance.ShowMissonTips("当前阶段已满级,请升阶进化!");
             PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
             Messenger.Broadcast("CanBigUp");
         }
@@ -111,10 +128,10 @@ public class GamePanel : MonoBehaviour
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                 PlayerCtrl.Instance.ModelNode);
                 PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
-                PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
-                LvUpPanel.LvUp();             
-                TimeManager.DelayCallBack(1f, delegate
+                PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);                       
+                TimeManager.DelayCallBack(1.5f, delegate
                 {
+                    LvUpPanel.LvUp();
                     MusicManager.Instance.PlaySound(3);
                     expProgress.fillAmount = extraExp/ PlayerTable.Instance.maxExp;
                     PlayerTable.Instance.exp = extraExp;                                 
@@ -163,7 +180,7 @@ public class GamePanel : MonoBehaviour
             effct.transform.localScale = Vector3.one * 1.8f;
             ClassProgressObj.SetActive(true);
             classProgress.fillAmount = 0;
-            classProgress.DOFillAmount(1, 2.5f).OnComplete(delegate
+            classProgress.DOFillAmount(1, 10f).OnComplete(delegate
              {
                  MusicManager.Instance.PlaySound(9);
                  ClassProgressObj.SetActive(false);
@@ -180,7 +197,7 @@ public class GamePanel : MonoBehaviour
 
                          PlayerTable.Instance.stateType += 1;
                          if ((int)PlayerTable.Instance.stateType == 4)
-                             PlayerCtrl.Instance.ShowMissonTips("已进阶最高阶段!");
+                             GameManager.Instance.ShowMissonTips("已进阶最高阶段!");
 
                          PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
 
@@ -202,17 +219,17 @@ public class GamePanel : MonoBehaviour
                          {
                              case "猛兽":
                                  SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
-                                 PlayerCtrl.Instance.ShowMissonTips("巨蝎领主已出现,请前往传送门挑战!");
+                                 GameManager.Instance.ShowMissonTips("巨蝎领主已出现,请前往传送门挑战!");
                                  Messenger.Broadcast("BossChallenge");
                                  break;
                              case "幻兽":
                                  SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
-                                 PlayerCtrl.Instance.ShowMissonTips("猿王领主已出现,请前往传送门挑战!");
+                                 GameManager.Instance.ShowMissonTips("猿王领主已出现,请前往传送门挑战!");
                                  Messenger.Broadcast("BossChallenge");
                                  break;
                              case "神兽":
                                  SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
-                                 PlayerCtrl.Instance.ShowMissonTips("火龙领主已出现,请前往传送门挑战!");
+                                 GameManager.Instance.ShowMissonTips("火龙领主已出现,请前往传送门挑战!");
                                  Messenger.Broadcast("BossChallenge");
                                  break;
                          }
@@ -232,7 +249,7 @@ public class GamePanel : MonoBehaviour
         ClassInfoObj.transform.DOScale(Vector3.one * 1.4f, 0.8f).SetEase(Ease.Linear);
         ClassInfoObj.transform.DOMove(new Vector3(500f, 600f, 0), 0.8f);
         classname.text = name;
-        classInfo.text = classinfo;
+        classInfo.text = classinfo;        
         classdesc.text = desc;
         TimeManager.DelayCallBack(5f, delegate 
         {

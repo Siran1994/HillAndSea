@@ -4,43 +4,41 @@ public class BossDoor : MonoBehaviour
 {
     public Animator animator;
     public GameObject Effect;
+    public Transform BornPoint;
 
     private void Awake()
     {
         Messenger.AddListener("EnterBossScene", (int SceneId) => 
         {
             InitScene(false);
-            Transform startPos = null;
+          
             switch (SceneId)
             {
                 case 0:
-                    SceneCtrl.Instance.DesertScene.SetActive(true);
-                    startPos = SceneCtrl.Instance.DesertScene.transform.Find("startPos").transform;
-                    SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);                  
+                    SceneCtrl.Instance.DesertScene.SetActive(true);                  
+                    SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);                  
                     TimeManager.DelayCallBack(1f, delegate 
                     {
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                        PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                     });
                     break;
                 case 1:
-                    SceneCtrl.Instance.ForestScene.SetActive(true);
-                    startPos = SceneCtrl.Instance.ForestScene.transform.Find("startPos").transform;
-                    SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                    SceneCtrl.Instance.ForestScene.SetActive(true);                  
+                    SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                     TimeManager.DelayCallBack(1f, delegate
                     {
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                        PlayerCtrl.Instance.transform.localRotation = BornPoint.localRotation;
                     });
                     break;
                 case 2:
-                    SceneCtrl.Instance.VolcanoScene.SetActive(true);
-                    startPos = SceneCtrl.Instance.VolcanoScene.transform.Find("startPos").transform;
-                    SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                    SceneCtrl.Instance.VolcanoScene.SetActive(true);                  
+                    SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                     TimeManager.DelayCallBack(1f, delegate
                     {
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                        PlayerCtrl.Instance.transform.localRotation = BornPoint.localRotation;
                     });
                     break;
             }
@@ -132,37 +130,34 @@ public class BossDoor : MonoBehaviour
                     {
                         InitScene(false);
                         MusicManager.Instance.PlaySound(16);
-                        Transform startPos = null;
+                        
                         switch (PlayerPrefs.GetInt("SceneId"))
                         {
                             case 0:
-                                SceneCtrl.Instance.DesertScene.SetActive(true);
-                                startPos = SceneCtrl.Instance.DesertScene.transform.Find("startPos").transform;
-                                SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                                SceneCtrl.Instance.DesertScene.SetActive(true);                              
+                                SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                                    PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                    PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });
                                 break;
                             case 1:
-                                SceneCtrl.Instance.ForestScene.SetActive(true);
-                                startPos = SceneCtrl.Instance.ForestScene.transform.Find("startPos").transform;
-                                SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                                SceneCtrl.Instance.ForestScene.SetActive(true);                              
+                                SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                                    PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                    PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });
                                 break;
                             case 2:
-                                SceneCtrl.Instance.VolcanoScene.SetActive(true);
-                                startPos = SceneCtrl.Instance.VolcanoScene.transform.Find("startPos").transform;
-                                SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                                SceneCtrl.Instance.VolcanoScene.SetActive(true);                                
+                                SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                                    PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                    PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });
                                 break;
                         }

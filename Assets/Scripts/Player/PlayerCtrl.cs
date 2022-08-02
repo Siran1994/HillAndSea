@@ -55,7 +55,6 @@ public class PlayerCtrl : MonoBehaviour
     public bool isDie = false;
 
     public OutlineEffect outlineEffect;
-
     void Awake()
     {
         Instance = this;       
@@ -70,8 +69,7 @@ public class PlayerCtrl : MonoBehaviour
     }  
 
     public void InitInfo(bool IsPlayScaleAni=false)
-    {
-        Debug.Log(PlayerTable.Instance.lv);
+    {        
         RunSpeed = PlayerTable.Instance.runSpeed;
 
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
@@ -183,24 +181,18 @@ public class PlayerCtrl : MonoBehaviour
     private void Move()
     {
         float targetSpeed;
-        targetSpeed = RunSpeed;      
-
-        if (_input.move == Vector2.zero) targetSpeed = 0.0f;
-        
+        targetSpeed = RunSpeed; 
+        if (_input.move == Vector2.zero) targetSpeed = 0.0f;        
         float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
-
         float speedOffset = 0.1f;
-        float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;
-       
+        float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;       
         if (currentHorizontalSpeed < targetSpeed - speedOffset || currentHorizontalSpeed > targetSpeed + speedOffset)
         {           
             _speed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed * inputMagnitude, Time.deltaTime * SpeedChangeRate);           
             _speed = Mathf.Round(_speed * 1000f) / 1000f;
         }
         else
-        {
             _speed = targetSpeed;
-        }
         _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.deltaTime * SpeedChangeRate);
 
         Vector3 inputDirection = new Vector3(_input.move.x, 0.0f, _input.move.y).normalized;
@@ -208,8 +200,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg + _mainCamera.transform.eulerAngles.y;
             float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity, RotationSmoothTime);
-            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
-            Messenger.Broadcast("DoMove");
+            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);           
         }
         else
         {
@@ -301,24 +292,4 @@ public class PlayerCtrl : MonoBehaviour
         }
         return false;
     }
-
-    #region 提示模块
-    [Header("[吐司提示]")]
-    public Text tipsText;
-
-    public void ShowMissonTips(string tipsMessage)
-    {
-        tipsText.transform.parent.gameObject.SetActive(true);
-        tipsText.text = tipsMessage;
-        tipsText.transform.parent.SetAsLastSibling();
-        CancelInvoke("HideMissonTips");
-        Invoke("HideMissonTips", 3);
-    }
-
-    private void HideMissonTips()
-    {
-        tipsText.transform.parent.gameObject.SetActive(false);
-    }
-    #endregion
-
 }

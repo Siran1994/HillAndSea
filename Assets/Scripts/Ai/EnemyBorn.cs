@@ -71,7 +71,7 @@ public class EnemyBorn : MonoBehaviour
                 StopCoroutine(inits);
             TimeManager.DelayCallBack(20, delegate
              {
-                 RecycleOrSetFreeEnemy(false);
+                 //RecycleOrSetFreeEnemy(false);
              });
         }
     }
