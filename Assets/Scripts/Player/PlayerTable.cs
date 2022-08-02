@@ -198,14 +198,12 @@ public class PlayerTable : ScriptableObject
             atkValue = 0;
             def = 0;          
             runSpeed = 0;          
-        }
-        Debug.Log("池子怪物数量:"+ tmpPool.Monsters.Length);
+        }       
         for (int i = 0; i < tmpPool.Monsters.Length; i++)
         {
             rateList.Add(tmpPool.Monsters[i].rate);
         }       
-        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
-        Debug.Log("怪物ID:" + monsterId);
+        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;      
         hpReceiveRate += tmpPool.hpReceiveRate;
         hp += tmpPool.hp;
         maxHp = hp;

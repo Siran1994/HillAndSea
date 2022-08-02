@@ -20,42 +20,52 @@ public class DragonFly : MonoBehaviour
             posList.Add(LinePos[i].position);
         }
 
+        BossComing();
+    }
+
+    void BossComing()
+    {
         TimeManager.DelayCallBack(OtherSetting.Instance.BossComing, delegate
-         {            
-             Dragon.transform.DOPath(posList.ToArray(), 100)
-             .OnComplete(delegate { Destroy(Dragon); });
-             TimeManager.DelayCallBack(10, delegate
-              {
-                  CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
-                  DragonWarning.gameObject.SetActive(true);
-                  TimeManager.DelayCallBack(0.3f, delegate { MusicManager.Instance.PlaySound(20); });
-                  DragonWarning.DOFade(1, 1)
-                  .OnComplete(delegate
-                  {                      
-                      DragonWarning.DOFade(0, 0.7f)
-                      .OnComplete(delegate
-                      {                         
-                          DragonWarning.DOFade(1, 0.7f)
-                         .OnComplete(delegate
-                         {                            
-                             DragonWarning.DOFade(0, 0.7f).OnComplete(delegate 
-                             {                                
-                                 DragonWarning.DOFade(1, 0.7f)
-                                 .OnComplete(delegate
-                                 {                                    
-                                     DragonWarning.DOFade(0, 1).OnComplete(delegate
-                                     {
-                                         Messenger.Broadcast("BossComing");
-                                         DragonWarning.gameObject.SetActive(false);
-                                         MusicManager.Instance.PlayMusic(4, 0);
-                                     });
-                                 });
-                             });
-                         });
-                      });
-                  });
-                 
-              });
-         });
+        {
+            Dragon.transform.localPosition = posList[0];
+            Dragon.SetActive(true);
+            Dragon.transform.DOPath(posList.ToArray(), 100).OnComplete(delegate 
+            {
+                Dragon.SetActive(false);
+                BossComing();
+            });
+            TimeManager.DelayCallBack(10, delegate
+            {
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
+                DragonWarning.gameObject.SetActive(true);
+                TimeManager.DelayCallBack(0.3f, delegate { MusicManager.Instance.PlaySound(20); });
+                DragonWarning.DOFade(1, 1)
+                .OnComplete(delegate
+                {
+                    DragonWarning.DOFade(0, 0.7f)
+                    .OnComplete(delegate
+                    {
+                        DragonWarning.DOFade(1, 0.7f)
+                       .OnComplete(delegate
+                       {
+                           DragonWarning.DOFade(0, 0.7f).OnComplete(delegate
+                           {
+                               DragonWarning.DOFade(1, 0.7f)
+                               .OnComplete(delegate
+                               {
+                                   DragonWarning.DOFade(0, 1).OnComplete(delegate
+                                   {
+                                       Messenger.Broadcast("BossComing");
+                                       DragonWarning.gameObject.SetActive(false);
+                                       MusicManager.Instance.PlayMusic(4, 0);
+                                   });
+                               });
+                           });
+                       });
+                    });
+                });
+
+            });
+        });
     }
 }

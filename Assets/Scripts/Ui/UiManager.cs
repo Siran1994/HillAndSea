@@ -17,8 +17,7 @@ public class UiManager : MonoBehaviour
     public GameObject LuckyGetPanel;//中蛋界面
     public Image LuckyGetEggImg;
     public Sprite[] EggSprites;
-    public Button StartHatchBtn;
-    //public Button ReDrawBtn;
+    public Button StartHatchBtn;   
 
     public GameObject HatchPanel;//孵蛋界面
     public MyButton HatchBtn; 
@@ -78,20 +77,14 @@ public class UiManager : MonoBehaviour
 
         StartHatchBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(12);
-           // Debug.Log("点击开始孵化");
+            MusicManager.Instance.PlaySound(12);           
             StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
             DrawPanel.gameObject.SetActive(false);
             SelectPanel.SetActive(false);
             HatchPanel.SetActive(true);
             MusicManager.Instance.PlayMusic(5, 0);
-        });
-        //ReDrawBtn.onClick.AddListener(delegate
-        //{
-        //    Debug.Log("点击重新抽取");
-        //    LuckyGetPanel.SetActive(false);
-        //});
+        });      
 
         StartGameBtn.onClick.AddListener(delegate
         {
@@ -114,8 +107,7 @@ public class UiManager : MonoBehaviour
             {
                 isStart = true;
                 PlayHatchSound(true);
-            }
-           // Debug.Log("按下");
+            }         
             VibrationManager.TapVibrateCustom(100);          
             EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();           
             EggAni.DOPlay();           
@@ -161,6 +153,10 @@ public class UiManager : MonoBehaviour
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         if (PlayerModel.name.Equals("狮鹫(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0, 2f);
+        else if (PlayerModel.name.Equals("文鳐(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(0, 1.8f, 0f);
+        else if (PlayerModel.name.Equals("爪蛙(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -183,16 +179,16 @@ public class UiManager : MonoBehaviour
                 });
             PlayerModel.transform.localScale = Vector3.zero;
             if (PlayerModel.name == "爪蛙(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
+                PlayerModel.transform.DOScale(Vector3.one * 25f, 0.5f);
             else
-                PlayerModel.transform.DOScale(Vector3.one * 4.5f, 0.5f);
+                PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
         }
         else
         {
             if (PlayerModel.name == "爪蛙(Clone)")
-                PlayerModel.transform.localScale = Vector3.one * 20f;
+                PlayerModel.transform.localScale = Vector3.one * 25f;
             else
-                PlayerModel.transform.localScale = Vector3.one * 4.5f;
+                PlayerModel.transform.localScale = Vector3.one * 4f;
         }       
     }
 

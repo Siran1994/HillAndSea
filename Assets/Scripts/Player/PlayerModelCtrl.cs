@@ -81,18 +81,22 @@ public class PlayerModelCtrl : MonoBehaviour
             }
             else
             {
-                if (colliders[0].transform.CompareTag("Boss"))
+                for (int i = 0; i < colliders.Length; i++)
                 {
-                    var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                    if (colliders[i].transform.CompareTag("Boss"))
+                    {
+                        var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                            return;
+                        tmpBossAI.UpdateEnemyHp(damage);
+                        CameraCtrl.Instance.PlayCameraShake();
+                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                        Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                            tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                         return;
-                    tmpBossAI.UpdateEnemyHp(damage);
-                    CameraCtrl.Instance.PlayCameraShake();
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
-                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
-                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
-                        tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                }
+                    }
+                }                
             }
         }
     }
