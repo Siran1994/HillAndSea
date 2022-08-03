@@ -65,19 +65,19 @@ public class GamePanel : MonoBehaviour
         switch (PlayerTable.Instance.classInfo)
         {
             case "Ó×ÊÞ":
-                classText.color = new Color(1, 1, 1, 1);
+                classText.color = Color.white;
                 break;
             case "ÃÍÊÞ":
-                classText.color = new Color(0, 219 / 255, 1, 1);
+                classText.color = new Color(0.5425863f, 0.8396226f, 0.6316972f, 1);
                 break;
             case "»ÄÊÞ":
-                classText.color = new Color(1, 0, 254 / 255, 1);
+                classText.color = new Color(0.4392157f, 0.6705883f, 0.8f, 1);
                 break;
             case "»ÃÊÞ":
-                classText.color = new Color(1, 222 / 255, 0, 1);
+                classText.color = new Color(0.5215687f, 0.4f, 0.8039216f, 1);
                 break;
             case "ÉñÊÞ":
-                classText.color = new Color(1, 128 / 255, 0, 1);
+                classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
                 break;
         }
         classText.text = PlayerTable.Instance.classInfo;       
@@ -129,7 +129,7 @@ public class GamePanel : MonoBehaviour
                 PlayerCtrl.Instance.ModelNode);
                 PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);                       
-                TimeManager.DelayCallBack(1.5f, delegate
+                TimeManager.DelayCallBack(1f, delegate
                 {
                     LvUpPanel.LvUp();
                     MusicManager.Instance.PlaySound(3);
@@ -180,7 +180,7 @@ public class GamePanel : MonoBehaviour
             effct.transform.localScale = Vector3.one * 1.8f;
             ClassProgressObj.SetActive(true);
             classProgress.fillAmount = 0;
-            classProgress.DOFillAmount(1, 10f).OnComplete(delegate
+            classProgress.DOFillAmount(1, 2.5f).OnComplete(delegate
              {
                  MusicManager.Instance.PlaySound(9);
                  ClassProgressObj.SetActive(false);
@@ -197,7 +197,10 @@ public class GamePanel : MonoBehaviour
 
                          PlayerTable.Instance.stateType += 1;
                          if ((int)PlayerTable.Instance.stateType == 4)
+                         {
+                             GameManager.Instance.TipPanel.ShowTip(2);
                              GameManager.Instance.ShowMissonTips("ÒÑ½ø½××î¸ß½×¶Î!");
+                         }                            
 
                          PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
 

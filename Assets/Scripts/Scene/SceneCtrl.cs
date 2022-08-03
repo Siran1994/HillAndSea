@@ -119,4 +119,37 @@ public class SceneCtrl : MonoBehaviour
         return XLY;
     }
 
+    public void ShowEnemyLandTip(int lv)
+    {
+        if (lv > 10 && lv <= 15)
+        {
+            JXHA.GetComponent<BornPoint>().HudTip.SetActive(true);
+            GameManager.Instance.ShowMissonTips("苣薢海岸的怪物已刷新,请前往挑战!!!");
+        }
+        if (lv > 15 && lv <= 20)
+        {
+            ZHD.GetComponent<BornPoint>().HudTip.SetActive(true);
+            GameManager.Instance.ShowMissonTips("征皇岛的怪物已刷新,请前往挑战!!!");
+        }
+        if (lv > 20 && lv <= 25)
+        {
+            HKPY.GetComponent<BornPoint>().HudTip.SetActive(true);
+            GameManager.Instance.ShowMissonTips("壶口平原的怪物已刷新,请前往挑战!!!");
+        }
+        if (lv > 25 && lv <= 30)
+        {
+            FYP.GetComponent<BornPoint>().HudTip.SetActive(true);
+            GameManager.Instance.ShowMissonTips("枫叶坡的怪物已刷新,请前往挑战!!!");
+        }
+        if (lv > 35 && lv <= 40)
+        {
+            PYG.GetComponent<BornPoint>().HudTip.SetActive(true);
+            GameManager.Instance.ShowMissonTips("泙源港的怪物已刷新,请前往挑战!!!");
+        }
+        if (lv > 40 && lv <= 50)
+        {
+            WLY.GetComponent<BornPoint>().HudTip.SetActive(true);
+            GameManager.Instance.ShowMissonTips("卧龙崖的怪物已刷新,请前往挑战!!!");
+        }
+    }
 }

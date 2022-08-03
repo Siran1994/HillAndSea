@@ -38,4 +38,9 @@ public class LevelUpPanel : MonoBehaviour
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
+
+    private void OnDisable()
+    {
+        SceneCtrl.Instance.ShowEnemyLandTip(PlayerTable.Instance.lv);
+    }
 }

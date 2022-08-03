@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
     public Button ConfirmBtn;
 
     public GameObject BossChallengePanel;
+
+    public TipPanel TipPanel;
     private void Init()
     {
         Application.targetFrameRate = 30;
@@ -49,6 +51,12 @@ public class GameManager : MonoBehaviour
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
         BossChallengePanel.SetActive(false);
+        TipPanel.gameObject.SetActive(false);
+
+        TimeManager.DelayCallBack(2, delegate
+         {
+             TipPanel.ShowTip(0);      
+         });
     }
 
     private void Start()

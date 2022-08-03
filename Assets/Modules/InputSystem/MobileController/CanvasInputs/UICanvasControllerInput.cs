@@ -54,7 +54,7 @@ namespace StarterAssets
                 PlayerCtrl.Instance.Eat();               
             });
             Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
-            Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); });
+            Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); GameManager.Instance.TipPanel.ShowTip(2); });
             TimeManager.DelayCallBack(0.05f, delegate 
             {
                 if (PlayerTable.Instance.IsCanBig())//Éý½×Ìõ¼þ

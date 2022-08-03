@@ -34,8 +34,9 @@ public class DragonFly : MonoBehaviour
                 Dragon.SetActive(false);
                 BossComing();
             });
+            GameManager.Instance.TipPanel.ShowTip(1);
             TimeManager.DelayCallBack(10, delegate
-            {
+            {               
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
                 DragonWarning.gameObject.SetActive(true);
                 TimeManager.DelayCallBack(0.3f, delegate { MusicManager.Instance.PlaySound(20); });
