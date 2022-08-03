@@ -192,7 +192,6 @@ public class PlayerModelCtrl : MonoBehaviour
             }
         }
     }
-
    
     #region ¼õËÙ
     public void SpeedChangeAni(float interval)//¼õËÙ

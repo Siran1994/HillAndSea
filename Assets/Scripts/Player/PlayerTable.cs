@@ -34,7 +34,7 @@ public class PlayerTable : ScriptableObject
     }   
     public int lv
     {
-        get { return PlayerPrefs.GetInt("lv", 1); }
+        get { return PlayerPrefs.GetInt("lv", 10); }
         set { PlayerPrefs.SetInt("lv", value); PlayerPrefs.Save(); }
     }
     public float hpReceiveRate
