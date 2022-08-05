@@ -17,17 +17,63 @@ public class SceneCtrl : MonoBehaviour
     public Transform VolcanoSceneeturnPos;
 
     //主场景Boos传送门
-
     public Transform Player;
     public GameObject DesertSceneDoor;
     public GameObject ForestSceneDoor;
     public GameObject VolcanoSceneDoor;
+
+    //主场景返回点
+    public Transform DesertStartPos;
+    public Transform ForestStartPos;
+    public Transform VolcanoStartPos;
+
     private void Awake()
     {
         Instance = this;
+        Messenger.AddListener("EnterBossScene", (int SceneId) =>
+        {
+            InitScene(false);
+
+            switch (SceneId)
+            {
+                case 0:
+                    DesertScene.SetActive(true);
+                    Player.SetPositionAndRotation(DesertStartPos.position, DesertStartPos.rotation);
+                    TimeManager.DelayCallBack(1f, delegate
+                    {
+                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                        PlayerCtrl.Instance.transform.localRotation = DesertStartPos.rotation;
+                    });
+                    break;
+                case 1:
+                    ForestScene.SetActive(true);
+                    Player.SetPositionAndRotation(ForestStartPos.position, ForestStartPos.rotation);
+                    TimeManager.DelayCallBack(1f, delegate
+                    {
+                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                        PlayerCtrl.Instance.transform.localRotation = ForestStartPos.localRotation;
+                    });
+                    break;
+                case 2:
+                    VolcanoScene.SetActive(true);
+                    Player.SetPositionAndRotation(VolcanoStartPos.position, VolcanoStartPos.rotation);
+                    TimeManager.DelayCallBack(1f, delegate
+                    {
+                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                        PlayerCtrl.Instance.transform.localRotation = VolcanoStartPos.localRotation;
+                    });
+                    break;
+            }
+            TimeManager.DelayCallBack(3, delegate
+            {
+                MusicManager.Instance.PlayMusic(3, 0);
+            });
+        });
     }  
     private void Start()
     {
+        ShowEnemyLandTip(PlayerTable.Instance.lv);
+
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             DesertSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
@@ -98,6 +144,24 @@ public class SceneCtrl : MonoBehaviour
         skybox.material.SetFloat("_Rotation", v);
     }
 
+
+    void InitScene(bool IsBack)
+    {       
+        GameManager.Instance.ShowLoadingPanel();
+        BigScene.SetActive(IsBack);
+        DesertScene.SetActive(false);
+        ForestScene.SetActive(false);
+        VolcanoScene.SetActive(false);
+        PlayerCtrl.Instance.canMove = true;
+
+        if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
+            DesertSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
+            ForestSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
+            VolcanoSceneDoor.SetActive(true);
+    }
+
     public Transform XLY, JXHA,  ZHD, HKPY, FYP, PYG, WLY;
 
     public Transform GetBornPoint(int lv)
@@ -121,35 +185,53 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowEnemyLandTip(int lv)
     {
-        if (lv > 10 && lv <= 15)
+        if (lv >= 11 && lv < 16)
         {
-            JXHA.GetComponent<BornPoint>().HudTip.SetActive(true);
-            GameManager.Instance.ShowMissonTips("苣薢海岸的怪物已刷新,请前往挑战!!!");
+            if (PlayerPrefs.GetInt("JXHA", 0) == 0)
+            {
+                JXHA.GetComponent<BornPoint>().HudTip.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>苣薢海岸</color>的怪物已刷新,击败将获得更多经验!");
+            }           
         }
-        if (lv > 15 && lv <= 20)
+        if (lv >= 16 && lv < 21)
         {
-            ZHD.GetComponent<BornPoint>().HudTip.SetActive(true);
-            GameManager.Instance.ShowMissonTips("征皇岛的怪物已刷新,请前往挑战!!!");
+            if (PlayerPrefs.GetInt("ZHD", 0) == 0)
+            {
+                ZHD.GetComponent<BornPoint>().HudTip.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>征皇岛</color>的怪物已刷新,击败将获得更多经验!");
+            }            
         }
-        if (lv > 20 && lv <= 25)
+        if (lv >= 21 && lv < 26)
         {
-            HKPY.GetComponent<BornPoint>().HudTip.SetActive(true);
-            GameManager.Instance.ShowMissonTips("壶口平原的怪物已刷新,请前往挑战!!!");
+            if (PlayerPrefs.GetInt("HKPY", 0) == 0)
+            {
+                HKPY.GetComponent<BornPoint>().HudTip.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>壶口平原</color>的怪物已刷新,击败将获得更多经验!");
+            }           
         }
-        if (lv > 25 && lv <= 30)
+        if (lv >= 26 && lv < 31)
         {
-            FYP.GetComponent<BornPoint>().HudTip.SetActive(true);
-            GameManager.Instance.ShowMissonTips("枫叶坡的怪物已刷新,请前往挑战!!!");
+            if (PlayerPrefs.GetInt("FYP", 0) == 0)
+            {
+                FYP.GetComponent<BornPoint>().HudTip.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>枫叶坡</color>的怪物已刷新,击败将获得更多经验!");
+            }          
         }
-        if (lv > 35 && lv <= 40)
+        if (lv >= 31 && lv < 41)
         {
-            PYG.GetComponent<BornPoint>().HudTip.SetActive(true);
-            GameManager.Instance.ShowMissonTips("泙源港的怪物已刷新,请前往挑战!!!");
+            if (PlayerPrefs.GetInt("PYG", 0) == 0)
+            {
+                PYG.GetComponent<BornPoint>().HudTip.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>泙源港</color>的怪物已刷新,击败将获得更多经验!");
+            }            
         }
-        if (lv > 40 && lv <= 50)
+        if (lv >= 41)
         {
-            WLY.GetComponent<BornPoint>().HudTip.SetActive(true);
-            GameManager.Instance.ShowMissonTips("卧龙崖的怪物已刷新,请前往挑战!!!");
+            if (PlayerPrefs.GetInt("WLY", 0) == 0)
+            {
+                WLY.GetComponent<BornPoint>().HudTip.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>卧龙崖</color>的怪物已刷新,击败将获得更多经验!");
+            }            
         }
     }
 }

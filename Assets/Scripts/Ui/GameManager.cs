@@ -35,9 +35,11 @@ public class GameManager : MonoBehaviour
     public Text tip;
     public Button ConfirmBtn;
 
-    public GameObject BossChallengePanel;
+    public ChallengePanel BossChallengePanel;
 
-    public TipPanel TipPanel;
+    public GameObject UserGuidePanel;
+
+
     private void Init()
     {
         Application.targetFrameRate = 30;
@@ -50,19 +52,21 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
-        BossChallengePanel.SetActive(false);
-        TipPanel.gameObject.SetActive(false);
-
-        TimeManager.DelayCallBack(2, delegate
-         {
-             TipPanel.ShowTip(0);      
-         });
+        BossChallengePanel.gameObject.SetActive(false);       
     }
 
     private void Start()
     {
-        Init();        
-
+        Init();
+        TimeManager.DelayCallBack(1.5f, delegate
+         {
+             if (PlayerPrefs.GetInt("ShowGuide", 0) == 0)
+             {
+                 UserGuidePanel.SetActive(true);
+                 PlayerPrefs.SetInt("ShowGuide", 1);
+             }
+         });
+        
         ResumeBtn.onClick.AddListener(delegate 
         {
             PlayerPrefs.SetInt("isFirstGame", 1);
@@ -79,7 +83,7 @@ public class GameManager : MonoBehaviour
         });
         AdGetBtn.onClick.AddListener(delegate 
         {
-            GameManager.Instance.ShowMissonTips("³É¹¦½âËøºìÁ«»ðÁúµ°!");
+            ShowMissonTips("³É¹¦½âËø<color=#ffff00>ºìÁ«»ðÁúµ°</color>!");
             RewardPanel.SetActive(false);
         });
         ReStartBtn.onClick.AddListener(delegate

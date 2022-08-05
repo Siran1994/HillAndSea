@@ -15,8 +15,10 @@ namespace StarterAssets
         public Button BookBtn;
         public Button ChallengeBtn;
         public GameObject ChallengeTip;
-        public MyButton EvolveBtn;
+        public Button EvolveBtn;
         public Button EatBtn;
+        public Button ExpUpBtn;
+        public Text expText;
         public BtnWave bigUpWave;
         public Image SpeedCD;      
         float progress = 0;
@@ -34,7 +36,7 @@ namespace StarterAssets
             {
                 MusicManager.Instance.PlaySound(12);
                 PlayerCtrl.Instance.RunSpeed += OtherSetting.Instance.Speed;
-                SpeedCD.DOFillAmount(0, 5).OnComplete(delegate 
+                SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd).OnComplete(delegate 
                 {
                     PlayerCtrl.Instance.RunSpeed = 6;
                     Speed();
@@ -54,19 +56,43 @@ namespace StarterAssets
                 PlayerCtrl.Instance.Eat();               
             });
             Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
-            Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); GameManager.Instance.TipPanel.ShowTip(2); });
+            Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true);});
             TimeManager.DelayCallBack(0.05f, delegate 
             {
-                if (PlayerTable.Instance.IsCanBig())//升阶条件
+                if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
                     EvolveBtn.gameObject.SetActive(true);
             });
+            ExpUpBtn.onClick.AddListener(delegate
+            {
+                ExpUpBtn.enabled = false;
+                MusicManager.Instance.PlaySound(12);
+                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
+                GamePanel.rate = OtherSetting.Instance.ExpRate;               
+                TimeManager.DelayCallBack(180, delegate 
+                {
+                    GamePanel.rate = 1;
+                    ExpUpBtn.enabled = true;
+                    expText.text = "经验提升";
+                });
+            });
+        }
+        float totalTime = 180;
+        private void Update()
+        {
+            if (ExpUpBtn.enabled == false)
+            {
+                totalTime -= Time.deltaTime;
+                if (totalTime<=0)
+                    totalTime = 0;
+                expText.text = ((int)totalTime) + "s";
+            }
         }
 
         public void Speed()
         {
             RunBtn.enabled = false;
             SpeedCD.fillAmount = 0;
-            SpeedCD.DOFillAmount(1, 5).OnComplete(delegate { RunBtn.enabled = true; });
+            SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed).OnComplete(delegate { RunBtn.enabled = true; });
         }
         public void VirtualMoveInput(Vector2 virtualMoveDirection)
         {           

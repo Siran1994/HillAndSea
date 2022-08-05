@@ -44,11 +44,13 @@ public class CameraCtrl : MonoBehaviour
 
     private void Start()
     {
-        Messenger.AddListener("CameraAdjust",delegate 
-        {
-            Follow.CameraDistance = PlayerTable.Instance.cameraDis;
-            Follow.ShoulderOffset.y = PlayerTable.Instance.cameraHight;
-        });
+        CameraAdjust();
+    }
+
+    public void CameraAdjust()
+    {
+        Follow.CameraDistance = PlayerTable.Instance.cameraDis;
+        Follow.ShoulderOffset.y = PlayerTable.Instance.cameraHight;
     }
     private void LateUpdate()
     {

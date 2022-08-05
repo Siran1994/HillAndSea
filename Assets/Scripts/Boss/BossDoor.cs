@@ -4,50 +4,7 @@ public class BossDoor : MonoBehaviour
 {
     public Animator animator;
     public GameObject Effect;
-    public Transform BornPoint;
-
-    private void Awake()
-    {
-        Messenger.AddListener("EnterBossScene", (int SceneId) => 
-        {
-            InitScene(false);
-          
-            switch (SceneId)
-            {
-                case 0:
-                    SceneCtrl.Instance.DesertScene.SetActive(true);                  
-                    SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);                  
-                    TimeManager.DelayCallBack(1f, delegate 
-                    {
-                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
-                    });
-                    break;
-                case 1:
-                    SceneCtrl.Instance.ForestScene.SetActive(true);                  
-                    SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = BornPoint.localRotation;
-                    });
-                    break;
-                case 2:
-                    SceneCtrl.Instance.VolcanoScene.SetActive(true);                  
-                    SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = BornPoint.localRotation;
-                    });
-                    break;
-            }
-            TimeManager.DelayCallBack(3, delegate
-            {
-                MusicManager.Instance.PlayMusic(3, 0);
-            });
-        });
-    }
+    public Transform BornPoint;  
 
     private void OnTriggerEnter(Collider other)
     {
@@ -59,11 +16,11 @@ public class BossDoor : MonoBehaviour
             string hint = "";         
             switch (transform.name)
             {
-                case "DesertScene": bs_name = "Ä§÷é¾ÞÐ«"; sc_name = "»Æ½ðÉ³Ä®"; PlayerPrefs.SetInt("SceneId", 0); break;
-                case "ForestScene": bs_name = "ÆëÌì¾ÞÔ³"; sc_name = "¿õÒ°É­ÁÖ"; PlayerPrefs.SetInt("SceneId", 1); break;
-                case "VolcanoScene": bs_name = "Á¶ÓüÄ§Áú"; sc_name = "Ñ×ÈÈµØÓü"; PlayerPrefs.SetInt("SceneId", 2); break;
+                case "DesertSceneDoor": bs_name = "Ä§÷é¾ÞÐ«"; sc_name = "»Æ½ðÉ³Ä®"; PlayerPrefs.SetInt("SceneId", 0); break;
+                case "ForestSceneDoor": bs_name = "ÆëÌì¾ÞÔ³"; sc_name = "¿õÒ°É­ÁÖ"; PlayerPrefs.SetInt("SceneId", 1); break;
+                case "VolcanoSceneDoor": bs_name = "Á¶ÓüÄ§Áú"; sc_name = "Ñ×ÈÈµØÓü"; PlayerPrefs.SetInt("SceneId", 2); break;
             }
-            if (transform.name == "BigScene")
+            if (transform.name == "BigSceneDoor")
             {
                 MusicManager.Instance.PlaySound(15);
                 hint = "ÊÇ·ñ·µ»ØÂù»Ä´óÂ½£¿";               

@@ -1,7 +1,5 @@
 using UnityEngine;
 using DG.Tweening;
-using System.Collections.Generic;
-
 public class CheckEnemy : MonoBehaviour
 {
     EnemyAi enemyAi;
@@ -27,7 +25,15 @@ public class CheckEnemy : MonoBehaviour
                     {
                         transform.DOScale(Vector3.one, 0.3f).OnComplete(delegate
                         {
-                            transform.DOScale(Vector3.one * 1.8f, 0.4f);
+                            transform.DOScale(Vector3.one * 1.8f, 0.4f).OnComplete(delegate 
+                            {
+                                TimeManager.DelayCallBack(1.2f, delegate
+                                 {
+                                     transform.DOLocalMoveY(0f, 1).OnComplete(delegate { CameraCtrl.Instance.CameraAdjust(); });
+                                     transform.DOLocalRotate(new Vector3(0, 0, 0), 1);
+                                     transform.DOScale(Vector3.one, 1);
+                                 });                              
+                            });
                             CameraPlay.Radial(0.52f, 0.48f, 2f, 0.25f);
                             CameraPlay.Zoom(0.51f, 0.5f, 2f, 0.5f);
                         });
@@ -35,14 +41,7 @@ public class CheckEnemy : MonoBehaviour
                 });
             }).SetDelay(1.1f);
             AdsorbAllEnemy();
-        });
-
-        Messenger.AddListener("BigUpSuccess", delegate
-        {
-            transform.DOLocalMoveY(0f, 1);
-            transform.DOLocalRotate(new Vector3(0, 0, 0), 1);
-            transform.DOScale(Vector3.one, 1);
-        });
+        });       
     }
     void AdsorbAllEnemy()
     {
@@ -57,7 +56,10 @@ public class CheckEnemy : MonoBehaviour
                     .OnComplete(delegate 
                     {
                         if (currentEnemyAi.dissolve)
+                        {
                             currentEnemyAi.dissolve.FadeOut();
+                            currentEnemyAi.gameObject.SetActive(false);
+                        }
                         else
                             currentEnemyAi.gameObject.SetActive(false);
 

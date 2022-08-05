@@ -10,7 +10,7 @@ public class LevelUpPanel : MonoBehaviour
     public Text CurrentAtk, NextAtk;
     public Text CurrentDef, NextDef;
 
-    public void LvUp()
+    public void LvUp(int count = 1)
     {
         gameObject.SetActive(true);
         CurrentLv.text = PlayerTable.Instance.lv.ToString();
@@ -19,7 +19,7 @@ public class LevelUpPanel : MonoBehaviour
         CurrentAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
         CurrentDef.text = ((int)PlayerTable.Instance.def).ToString();
 
-        PlayerTable.Instance.lv += 1;
+        PlayerTable.Instance.lv += count;
         PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
 
         NextLv.text = PlayerTable.Instance.lv.ToString();
@@ -28,19 +28,16 @@ public class LevelUpPanel : MonoBehaviour
         NextAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
         NextDef.text = ((int)PlayerTable.Instance.def).ToString();
 
-        Messenger.Broadcast("UpDatePlayerInfo");
-        if (PlayerTable.Instance.IsCanBig())
+        Messenger.Broadcast("UpDatePlayerInfo");        
+        if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
             Messenger.Broadcast("CanBigUp");
+
+        SceneCtrl.Instance.ShowEnemyLandTip(PlayerTable.Instance.lv);
     }   
 
     private void OnEnable()
     {
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }
-
-    private void OnDisable()
-    {
-        SceneCtrl.Instance.ShowEnemyLandTip(PlayerTable.Instance.lv);
-    }
+    }    
 }

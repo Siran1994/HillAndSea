@@ -171,7 +171,7 @@ public class EnemyAi : BaseAi
                 StartCoroutine(ReadyToEscape());
                 break;
             case AIState.Escape:
-                if (navMeshAgent.enabled)
+                if (navMeshAgent.enabled && gameObject.activeInHierarchy)
                 {
                     navMeshAgent.speed = currentEnemyInfo.runSpeed;
                     float randomNum = Random.Range(10f, 20f);
@@ -396,7 +396,7 @@ public class EnemyAi : BaseAi
             if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
                 damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
             else
-                damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
 
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
@@ -439,15 +439,13 @@ public class EnemyAi : BaseAi
     }
 
     public void UpdateEnemyHp(float damage)
-    {
+    {       
         currentEnemyInfo.hp -= damage;        
-        headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp);      
-
+        headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
         {
             isDying = false;
-            if (AICollider) AICollider.enabled = false;
-           
+            if (AICollider) AICollider.enabled = false;           
             return;
         }       
         if (currentEnemyInfo.hp <= 0 && !isDying)
@@ -462,6 +460,21 @@ public class EnemyAi : BaseAi
             {
                 dissolve.HurtFade();
             }             
+        }
+
+        if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
+        {
+            currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
+            SetEnemyState(AIState.Chase);
+        }
+
+        if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
+        {
+            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk)
+            {
+                currentEnemyInfo.enemyAtkType = EnemyAtkType.PassiveAtk;
+                SetEnemyState(AIState.Escape);
+            }
         }
     }   
 

@@ -26,7 +26,6 @@ public class PlayerCtrl : MonoBehaviour
     public GameObject PlayerModel;
     public GameObject HealthLoopEffect;
     public GameObject ExperienceEffect;
-
     //重力
     public float Gravity = -15.0f;
     public bool Grounded = true;
@@ -37,7 +36,6 @@ public class PlayerCtrl : MonoBehaviour
     private float _fallTimeoutDelta;
     public float JumpTimeout = 0.50f;
     public float FallTimeout = 0.15f;
-
     // player
     public float _speed;
     private float _animationBlend;
@@ -53,7 +51,6 @@ public class PlayerCtrl : MonoBehaviour
 
     public bool canMove = true;
     public bool isDie = false;
-
     public OutlineEffect outlineEffect;
     void Awake()
     {
@@ -104,9 +101,8 @@ public class PlayerCtrl : MonoBehaviour
         else
             PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
         _animator = PlayerModel.GetComponent<Animator>();
-        Messenger.Broadcast("CameraAdjust");
-
         transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
+        CameraCtrl.Instance.CameraAdjust();
     }
 
     public bool isAutoRecive = false;
@@ -126,13 +122,13 @@ public class PlayerCtrl : MonoBehaviour
             if (interval >= 3)
             {
                 interval = 0;
-                PlayerTable.Instance.hp += PlayerTable.Instance.hpReceiveRate;
+                PlayerTable.Instance.hp += PlayerTable.Instance.hpReceiveRate * 0.3f;
                 if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
                 {
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDRoot.NewText("+ " + (int)PlayerTable.Instance.hpReceiveRate, this.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                HUDRoot.NewText("+ " + (int)PlayerTable.Instance.hpReceiveRate * 0.3f, this.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }
@@ -148,33 +144,19 @@ public class PlayerCtrl : MonoBehaviour
     private void JumpAndGravity()
     {
         if (Grounded && !isDie)
-        {
-            // reset the fall timeout timer
+        {            
             _fallTimeoutDelta = FallTimeout;            
-
-            // stop our velocity dropping infinitely when grounded
             if (_verticalVelocity < 0.0f)
-            {
                 _verticalVelocity = -2f;
-            }           
         }
         else
-        {
-            // reset the jump timeout timer
-            _jumpTimeoutDelta = JumpTimeout;
-
-            // fall timeout
+        {           
+            _jumpTimeoutDelta = JumpTimeout;           
             if (_fallTimeoutDelta >= 0.0f)
-            {
                 _fallTimeoutDelta -= Time.deltaTime;
-            }          
-            
         }
-        // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
         if (_verticalVelocity < _terminalVelocity)
-        {
             _verticalVelocity += Gravity * Time.deltaTime;
-        }
     }
    
     //移动

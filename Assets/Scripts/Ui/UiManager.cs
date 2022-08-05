@@ -19,13 +19,11 @@ public class UiManager : MonoBehaviour
     public Sprite[] EggSprites;
     public Button StartHatchBtn;   
 
-    public GameObject HatchPanel;//孵蛋界面
-    public MyButton HatchBtn; 
+    public GameObject HatchPanel;//孵蛋界面   
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
     public Transform ModelNode;
-
 
     public GameObject LoadingPanel;
     public Image Progress;
@@ -84,6 +82,7 @@ public class UiManager : MonoBehaviour
             SelectPanel.SetActive(false);
             HatchPanel.SetActive(true);
             MusicManager.Instance.PlayMusic(5, 0);
+            HatchEgg();
         });      
 
         StartGameBtn.onClick.AddListener(delegate
@@ -97,51 +96,37 @@ public class UiManager : MonoBehaviour
         });        
     }
 
-    DOTweenAnimation EggAni;   
+    DOTweenAnimation EggAni;
 
-    private void Update()
+    void HatchEgg()
     {
-        if (HatchBtn.IsDown)
-        {
-            if (isStart==false)
+        PlayHatchSound(true);
+        VibrationManager.TapVibrateCustom(100);
+        EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();
+        EggAni.DOPlay();
+        DrawPanel.hatchEgg.HatchEffect.SetActive(true);
+       
+        HatchProgress.DOFillAmount(1, OtherSetting.Instance.HatchTime)
+            .OnUpdate(delegate 
             {
-                isStart = true;
-                PlayHatchSound(true);
-            }         
-            VibrationManager.TapVibrateCustom(100);          
-            EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();           
-            EggAni.DOPlay();           
-            DrawPanel.hatchEgg.HatchEffect.SetActive(true);
-            HatchProgress.fillAmount += Time.deltaTime * OtherSetting.Instance.HatchSpeed;           
-
-            tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + "%";
-
-            if (HatchProgress.fillAmount >= 1)
+                tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + "%";
+            })
+            .OnComplete(delegate 
             {
-                MusicManager.Instance.PlaySound(9);
-                HatchBtn.IsDown = false;
-                HatchBtn.gameObject.SetActive(false);
+                PlayHatchSound(false);
+                MusicManager.Instance.PlaySound(9);              
                 HatchProgress.fillAmount = 1;
                 HatchProgress.transform.parent.gameObject.SetActive(false);
                 DrawPanel.hatchEgg.ShowOrNot(false);
                 ShowPlayerModel(true);
 
                 TimeManager.DelayCallBack(1f, delegate
-                 {
-                     HatchProgress.fillAmount = 0;
-                 });
+                {
+                    HatchProgress.fillAmount = 0;
+                });
                 PlayerPrefs.SetInt("isHaveRole", 1);
-            }
-        }
-        else
-        {
-            DrawPanel.hatchEgg.HatchEffect.SetActive(false);
-            if (EggAni != null)
-                EggAni.DOPause();
-           PlayHatchSound(false);
-            isStart = false;
-        }           
-    }
+            });
+    }   
 
     void ShowPlayerModel(bool IsPlayScaleAni = false)
     {
@@ -192,8 +177,7 @@ public class UiManager : MonoBehaviour
         }       
     }
 
-    public AudioSource audioSource;
-    bool isStart = false;
+    public AudioSource audioSource;   
     public void PlayHatchSound(bool isPlay)
     {
         if (PlayerPrefs.GetInt("SoundMute", 0) == 0)

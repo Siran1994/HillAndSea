@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -63,47 +61,16 @@ public class ChallengePanel : MonoBehaviour
     {
         ScoBtn.onClick.AddListener(delegate 
         {
-            MusicManager.Instance.PlaySound(17);
-            tip1.text = "推荐等级: 15";
-            tip2.text = "是否进入黄金沙漠,挑战魔鏖巨蝎?";
-            BossImg.sprite = BossIcons[0];
-            BossPanel.SetActive(true);
-            EnterBtn.onClick.AddListener(delegate
-            {
-                MusicManager.Instance.PlaySound(16);
-                this.gameObject.SetActive(false);
-                Messenger.Broadcast("EnterBossScene", 0);
-            });
+            ShowBossChallengePanel(0);
         });
         ApeBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(17);
-            tip1.text = "推荐等级: 35";
-            tip2.text = "是否进入旷野森林,挑战齐天巨猿?";
-            BossImg.sprite = BossIcons[1];
-            BossPanel.SetActive(true);
-            EnterBtn.onClick.AddListener(delegate
-            {
-                MusicManager.Instance.PlaySound(16);
-                this.gameObject.SetActive(false);
-                Messenger.Broadcast("EnterBossScene", 1);
-            });
+            ShowBossChallengePanel(1);
         });
         DarBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(17);
-            tip1.text = "推荐等级: 48";
-            tip2.text = "是否进入炎热地狱,挑战炼狱魔龙?";
-            BossImg.sprite = BossIcons[2];
-            BossPanel.SetActive(true);
-            EnterBtn.onClick.AddListener(delegate
-            {
-                MusicManager.Instance.PlaySound(16);
-                this.gameObject.SetActive(false);
-                Messenger.Broadcast("EnterBossScene", 2);
-            });
+            ShowBossChallengePanel(2);
         });
-
         ReturnBtn.onClick.AddListener(delegate 
         {
             BossPanel.SetActive(false);
@@ -114,5 +81,53 @@ public class ChallengePanel : MonoBehaviour
             BossPanel.SetActive(false);
             MusicManager.Instance.PlaySound(16);
         });
+    }
+
+    public void ShowBossChallengePanel(int index)
+    {
+        gameObject.SetActive(true);
+        MusicManager.Instance.PlaySound(17);
+        switch (index)
+        {
+            case 0:
+                tip1.text = "推荐等级: 10";
+                tip2.text = "是否进入黄金沙漠,挑战魔鏖巨蝎?";
+                BossImg.sprite = BossIcons[0];
+                BossPanel.SetActive(true);
+                EnterBtn.onClick.AddListener(delegate
+                {
+                    MusicManager.Instance.PlaySound(16);
+                    this.gameObject.SetActive(false);
+                    Messenger.Broadcast("EnterBossScene", 0);
+                    EnterBtn.onClick.RemoveAllListeners();
+                });
+                break;
+            case 1:
+                tip1.text = "推荐等级: 20";
+                tip2.text = "是否进入旷野森林,挑战齐天巨猿?";
+                BossImg.sprite = BossIcons[1];
+                BossPanel.SetActive(true);
+                EnterBtn.onClick.AddListener(delegate
+                {
+                    MusicManager.Instance.PlaySound(16);
+                    this.gameObject.SetActive(false);
+                    Messenger.Broadcast("EnterBossScene", 1);
+                    EnterBtn.onClick.RemoveAllListeners();
+                });
+                break;
+            case 2:
+                tip1.text = "推荐等级: 30";
+                tip2.text = "是否进入炎热地狱,挑战炼狱魔龙?";
+                BossImg.sprite = BossIcons[2];
+                BossPanel.SetActive(true);
+                EnterBtn.onClick.AddListener(delegate
+                {
+                    MusicManager.Instance.PlaySound(16);
+                    this.gameObject.SetActive(false);
+                    Messenger.Broadcast("EnterBossScene", 2);
+                    EnterBtn.onClick.RemoveAllListeners();
+                });
+                break;
+        }        
     }
 }

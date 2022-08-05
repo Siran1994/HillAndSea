@@ -103,13 +103,25 @@ public class PlayerModelCtrl : MonoBehaviour
    
     void Eat()//ÍÌÊÉ
     {
-        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie"));
+        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie")| 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
                 return;
             Messenger.Broadcast("Eating");//¿ªÊ¼ÍÌÊÉ
             Messenger.Broadcast("EndToEat");//½áÊøÍÌÊÉ
+            if (colliders[0].transform.CompareTag("Prop"))
+            {
+                isIn = false;
+                Destroy(colliders[0].gameObject);
+                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                TimeManager.DelayCallBack(1f, delegate
+                {
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                    Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
+                });
+                isCanEat = false;
+            }
             if (colliders[0].transform.CompareTag("Enemy"))
             {
                 var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
@@ -156,21 +168,21 @@ public class PlayerModelCtrl : MonoBehaviour
                                case EnemyType.¾ÞÐ«:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°ÜÄ§÷é¾ÞÐ«!!!");
+                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
                                        PlayerPrefs.SetInt("ScoIsDead", 1);
                                    });
                                    break;
                                case EnemyType.ÑªÔ³:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°ÜÆëÌì¾ÞÔ³!!!");
+                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
                                        PlayerPrefs.SetInt("ApeIsDead", 1);
                                    });
                                    break;
                                case EnemyType.»ðÁú:
                                    TimeManager.DelayCallBack(2.5f, delegate
                                    {
-                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°ÜÁ¶ÓüÄ§Áú!!!");
+                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
                                        PlayerPrefs.SetInt("DarIsDead", 1);
                                        TimeManager.DelayCallBack(1f, delegate
                                        {
@@ -271,6 +283,11 @@ public class PlayerModelCtrl : MonoBehaviour
                 Messenger.Broadcast("CanEat", true);
             }
         }
+        if (other.gameObject.layer == LayerMask.NameToLayer("Egg"))
+        {          
+            isCanEat = true;
+            Messenger.Broadcast("CanEat", true);
+        }
     }   
     private void OnTriggerStay(Collider other)
     {
@@ -298,7 +315,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
             }
-        }
+        }      
     }
     private void OnTriggerExit(Collider other)
     {
@@ -308,6 +325,11 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.outlineEffect.enabled = false;
             isCanEat = false;
             Messenger.Broadcast("CanEat", false);           
+        }
+        if (other.gameObject.layer == LayerMask.NameToLayer("Egg"))
+        {           
+            isCanEat = false;
+            Messenger.Broadcast("CanEat", false);
         }
     }
     #endregion
