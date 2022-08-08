@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
     public Text tip;
     public Button ConfirmBtn;
 
-    public ChallengePanel BossChallengePanel;
+    public BossFightPanel BossFightPanel;
 
     public GameObject UserGuidePanel;
 
@@ -52,7 +52,7 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
-        BossChallengePanel.gameObject.SetActive(false);       
+        BossFightPanel.gameObject.SetActive(false);       
     }
 
     private void Start()

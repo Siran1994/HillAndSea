@@ -22,6 +22,7 @@ namespace StarterAssets
         public BtnWave bigUpWave;
         public Image SpeedCD;      
         float progress = 0;
+        public GameObject RunEffect;
         private void Start()
         {
             Speed();
@@ -35,16 +36,23 @@ namespace StarterAssets
             RunBtn.onClick.AddListener(delegate
             {
                 MusicManager.Instance.PlaySound(12);
+                RunEffect.SetActive(true);
                 PlayerCtrl.Instance.RunSpeed += OtherSetting.Instance.Speed;
                 SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd).OnComplete(delegate 
                 {
+                    RunEffect.SetActive(false);
                     PlayerCtrl.Instance.RunSpeed = 6;
                     Speed();
                 });                
             });
             SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
             BookBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
-            ChallengeBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); ChallengeTip.SetActive(false); });
+            ChallengeBtn.onClick.AddListener(delegate 
+            {
+                MusicManager.Instance.PlaySound(12);
+                ChallengeTip.SetActive(false);
+                GameManager.Instance.BossFightPanel.BtnEffect.SetActive(false);
+            });
             EvolveBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(7);
 
                 PlayerCtrl.Instance.canMove = false;

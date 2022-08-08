@@ -21,7 +21,7 @@ MonoBehaviour:
     hp: 3200
     maxHp: 3200
     hpReceiveRate: 320
-    atkValue: 230
+    atkValue: 600
     def: 0
     walkSpeed: 4
     runSpeed: 10
@@ -36,15 +36,15 @@ MonoBehaviour:
     enemyAtkType: 1
     aiName: "\u9886\u4E3B\xB7\u9F50\u5929\u5DE8\u733F"
     describe: "\u5C0F\u578B\u98DF\u8349\u7C7B\u52A8\u7269\uFF0C\u7ECF\u5E38\u5728\u8349\u4E1B\u8DF3\u6765\u8DF3\u53BB\uFF0C\u4E00\u6709\u52A8\u9759\u5BB9\u6613\u9003\u8DD1\uFF0C\u662F\u6C42\u751F\u8005\u521D\u671F\u8089\u7C7B\u98DF\u7269\u6765\u6E90\u4E4B\u4E00\u3002"
-    lv: 30
-    hp: 33000
-    maxHp: 33000
-    hpReceiveRate: 3300
-    atkValue: 850
+    lv: 20
+    hp: 12000
+    maxHp: 12000
+    hpReceiveRate: 1200
+    atkValue: 1400
     def: 0
     walkSpeed: 4
     runSpeed: 10
-    exp: 10000
+    exp: 5000
     resetTime: 300
     territorialLimits: 20
     safeDistance: 5
@@ -55,15 +55,15 @@ MonoBehaviour:
     enemyAtkType: 1
     aiName: "\u9886\u4E3B\xB7\u70BC\u72F1\u9B54\u9F99"
     describe: "\u5C0F\u578B\u98DF\u8349\u7C7B\u52A8\u7269\uFF0C\u7ECF\u5E38\u5728\u8349\u4E1B\u8DF3\u6765\u8DF3\u53BB\uFF0C\u4E00\u6709\u52A8\u9759\u5BB9\u6613\u9003\u8DD1\uFF0C\u662F\u6C42\u751F\u8005\u521D\u671F\u8089\u7C7B\u98DF\u7269\u6765\u6E90\u4E4B\u4E00\u3002"
-    lv: 50
-    hp: 120000
-    maxHp: 120000
-    hpReceiveRate: 12000
-    atkValue: 2200
+    lv: 30
+    hp: 45000
+    maxHp: 45000
+    hpReceiveRate: 4500
+    atkValue: 3000
     def: 0
     walkSpeed: 4
     runSpeed: 10
-    exp: 50000
+    exp: 10000
     resetTime: 300
     territorialLimits: 20
     safeDistance: 5
@@ -78,7 +78,7 @@ MonoBehaviour:
     hp: 60
     maxHp: 60
     hpReceiveRate: 6
-    atkValue: 65
+    atkValue: 80
     def: 0
     walkSpeed: 2
     runSpeed: 3
@@ -97,7 +97,7 @@ MonoBehaviour:
     hp: 80
     maxHp: 80
     hpReceiveRate: 8
-    atkValue: 65
+    atkValue: 90
     def: 0
     walkSpeed: 2
     runSpeed: 3.5
@@ -116,7 +116,7 @@ MonoBehaviour:
     hp: 120
     maxHp: 120
     hpReceiveRate: 12
-    atkValue: 70
+    atkValue: 100
     def: 0
     walkSpeed: 2
     runSpeed: 4
@@ -135,7 +135,7 @@ MonoBehaviour:
     hp: 130
     maxHp: 130
     hpReceiveRate: 13
-    atkValue: 80
+    atkValue: 125
     def: 0
     walkSpeed: 2.5
     runSpeed: 4
@@ -154,7 +154,7 @@ MonoBehaviour:
     hp: 170
     maxHp: 170
     hpReceiveRate: 17
-    atkValue: 95
+    atkValue: 240
     def: 0
     walkSpeed: 3
     runSpeed: 4.5
@@ -163,7 +163,7 @@ MonoBehaviour:
     territorialLimits: 21
     safeDistance: 6
     atkDis: 300
-    prefab: {fileID: 2539121152316758532, guid: d0899b6ee4534c14abc6067fb1afe54b, type: 3}
+    prefab: {fileID: 2539121152316758532, guid: 2ce090047acde264fa5c5d5ffb5331f6, type: 3}
     headPortrait: {fileID: 21300000, guid: 646435a3503ddc74fa9b689c2d3671cb, type: 3}
   - enemyType: 8
     enemyAtkType: 2
@@ -173,7 +173,7 @@ MonoBehaviour:
     hp: 280
     maxHp: 280
     hpReceiveRate: 28
-    atkValue: 100
+    atkValue: 250
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -192,7 +192,7 @@ MonoBehaviour:
     hp: 540
     maxHp: 540
     hpReceiveRate: 54
-    atkValue: 160
+    atkValue: 310
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -211,7 +211,7 @@ MonoBehaviour:
     hp: 810
     maxHp: 810
     hpReceiveRate: 81
-    atkValue: 210
+    atkValue: 370
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -230,7 +230,7 @@ MonoBehaviour:
     hp: 980
     maxHp: 980
     hpReceiveRate: 98
-    atkValue: 275
+    atkValue: 420
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -243,13 +243,13 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 3a28d0f7dbf6a7245906d90929bb7d07, type: 3}
   - enemyType: 12
     enemyAtkType: 1
-    aiName: "\u7EA2\u5DE8\u7532\u866B"
+    aiName: "\u4E3E\u7236"
     describe: "\u7A7A\u4E2D\u662F\u4ED6\u4EEC\u7684\u7EDD\u5BF9\u9886\u5730\uFF0C\u5C0F\u5FC3\u5B83\u4EEC\u4ECE\u4E0A\u65B9\u8FDB\u884C\u653B\u51FB\uFF0C\u4F60\u8981\u6253\u8D25\u4ED6\u4EEC\u6700\u597D\u8981\u6709\u67AA\u3002"
     lv: 17
     hp: 1550
     maxHp: 1550
     hpReceiveRate: 155
-    atkValue: 350
+    atkValue: 570
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -258,7 +258,7 @@ MonoBehaviour:
     territorialLimits: 25
     safeDistance: 9
     atkDis: 240
-    prefab: {fileID: 2539121152316758532, guid: 2ce090047acde264fa5c5d5ffb5331f6, type: 3}
+    prefab: {fileID: 5180000722809568311, guid: fd273123f812b39428b30ec3b0f37b65, type: 3}
     headPortrait: {fileID: 21300000, guid: 3a28d0f7dbf6a7245906d90929bb7d07, type: 3}
   - enemyType: 13
     enemyAtkType: 1
@@ -268,7 +268,7 @@ MonoBehaviour:
     hp: 3200
     maxHp: 3200
     hpReceiveRate: 320
-    atkValue: 540
+    atkValue: 720
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -287,7 +287,7 @@ MonoBehaviour:
     hp: 2400
     maxHp: 2400
     hpReceiveRate: 255
-    atkValue: 450
+    atkValue: 540
     def: 0
     walkSpeed: 4
     runSpeed: 6
@@ -306,7 +306,7 @@ MonoBehaviour:
     hp: 3850
     maxHp: 3850
     hpReceiveRate: 385
-    atkValue: 650
+    atkValue: 800
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -325,7 +325,7 @@ MonoBehaviour:
     hp: 4600
     maxHp: 4600
     hpReceiveRate: 460
-    atkValue: 750
+    atkValue: 930
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -344,7 +344,7 @@ MonoBehaviour:
     hp: 5700
     maxHp: 5700
     hpReceiveRate: 570
-    atkValue: 775
+    atkValue: 1100
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -363,7 +363,7 @@ MonoBehaviour:
     hp: 8400
     maxHp: 8400
     hpReceiveRate: 840
-    atkValue: 780
+    atkValue: 1450
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -382,7 +382,7 @@ MonoBehaviour:
     hp: 9500
     maxHp: 9500
     hpReceiveRate: 950
-    atkValue: 790
+    atkValue: 1550
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -401,7 +401,7 @@ MonoBehaviour:
     hp: 13000
     maxHp: 13000
     hpReceiveRate: 1300
-    atkValue: 1159
+    atkValue: 1800
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -420,7 +420,7 @@ MonoBehaviour:
     hp: 17500
     maxHp: 17500
     hpReceiveRate: 1750
-    atkValue: 1856
+    atkValue: 2100
     def: 0
     walkSpeed: 3
     runSpeed: 5
@@ -452,7 +452,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 879196d454170f64db8404b094b30278, type: 3}
   - enemyType: 23
     enemyAtkType: 1
-    aiName: "\u4E3E\u7236"
+    aiName: "\u5DE8\u7532\u866B"
     describe: "\u4E1C\u5C71\u6709\u517D\uFF0C\u5176\u957F\u6570\u767E\u7C73\uFF0C\u8D1F\u5C71\u800C\u884C\uFF0C\u6709\u4EBA\u5C45\u4E8E\u5176\u80CC\u4E0A\u3002"
     lv: 45
     hp: 30000
@@ -467,5 +467,5 @@ MonoBehaviour:
     territorialLimits: 30
     safeDistance: 10
     atkDis: 300
-    prefab: {fileID: 5180000722809568311, guid: fd273123f812b39428b30ec3b0f37b65, type: 3}
+    prefab: {fileID: 2539121152316758532, guid: d0899b6ee4534c14abc6067fb1afe54b, type: 3}
     headPortrait: {fileID: 21300000, guid: 879196d454170f64db8404b094b30278, type: 3}

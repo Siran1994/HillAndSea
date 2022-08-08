@@ -27,7 +27,7 @@ public class CheckEnemy : MonoBehaviour
                         {
                             transform.DOScale(Vector3.one * 1.8f, 0.4f).OnComplete(delegate 
                             {
-                                TimeManager.DelayCallBack(1.2f, delegate
+                                TimeManager.DelayCallBack(2f, delegate
                                  {
                                      transform.DOLocalMoveY(0f, 1).OnComplete(delegate { CameraCtrl.Instance.CameraAdjust(); });
                                      transform.DOLocalRotate(new Vector3(0, 0, 0), 1);

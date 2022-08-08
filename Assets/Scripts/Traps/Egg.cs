@@ -1,15 +1,23 @@
 using UnityEngine;
+using DG.Tweening;
 
 public class Egg : MonoBehaviour
 {
     Rigidbody rigidbody;
-    public GameObject SmokeEffect;
+    public GameObject SmokeEffect,HatchEffect;
     public GameObject HandArea;
-
+    public DOTweenAnimation tweenAnimation;
+    public EggHpPanel headHPPanel;
+    public string Eggname;
+    [HideInInspector]
+    public float hp, maxhp;
     private void Start()
     {
         TryGetComponent(out rigidbody);
-        rigidbody.useGravity = true;         
+        rigidbody.useGravity = true;
+        headHPPanel.InitData(Eggname);
+        maxhp = PlayerTable.Instance.atkValue * 4;
+        hp = maxhp;
     }
 
     private void OnTriggerEnter(Collider other)

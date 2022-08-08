@@ -26,11 +26,7 @@ public class OtherSetting : ScriptableObject
     [Header("玩家孵蛋速度")]
     public float HatchTime = 5f;
     [Header("玩家进阶时间")]
-    public float BigUpTime = 2.5f;
-    [Header("巨龙出现时间")]
-    public float BossComing = 30f;
-    [Header("神蛋出现时间")]
-    public float EggComing = 400f;
+    public float BigUpTime = 2.5f;    
     [Header("玩家攻击间隔")]
     public float AtkSpeed = 1;
     [Header("玩家吞噬速度秒")]

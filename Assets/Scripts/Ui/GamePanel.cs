@@ -259,7 +259,7 @@ public class GamePanel : MonoBehaviour
 
                  PlayerTable.Instance.lv += 1;
                  PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
-                 SceneCtrl.Instance.ShowEnemyLandTip(PlayerTable.Instance.lv);
+                 SceneCtrl.Instance.LvEvent(PlayerTable.Instance.lv);
                  TimeManager.DelayCallBack(0.8f, delegate
                  {
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
@@ -290,27 +290,27 @@ public class GamePanel : MonoBehaviour
                                  SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
                                  GameManager.Instance.ShowMissonTips("<color=#ffff00>魔鏖巨蝎</color>已出现,请前往传送门挑战!");
                                  Messenger.Broadcast("BossChallenge");
-                                 TimeManager.DelayCallBack(5f, delegate
+                                 TimeManager.DelayCallBack(6f, delegate
                                   {
-                                      GameManager.Instance.BossChallengePanel.ShowBossChallengePanel(0);
+                                      GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
                                   });
                                  break;
                              case "荒兽":
                                  SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
                                  GameManager.Instance.ShowMissonTips("<color=#ffff00>齐天巨猿</color>已出现,请前往传送门挑战!");
                                  Messenger.Broadcast("BossChallenge");
-                                 TimeManager.DelayCallBack(5f, delegate
+                                 TimeManager.DelayCallBack(6f, delegate
                                  {
-                                     GameManager.Instance.BossChallengePanel.ShowBossChallengePanel(1);
+                                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
                                  });
                                  break;
                              case "幻兽":
                                  SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
                                  GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
                                  Messenger.Broadcast("BossChallenge");
-                                 TimeManager.DelayCallBack(5f, delegate
+                                 TimeManager.DelayCallBack(6f, delegate
                                  {
-                                     GameManager.Instance.BossChallengePanel.ShowBossChallengePanel(2);
+                                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
                                  });
                                  break;
                          }

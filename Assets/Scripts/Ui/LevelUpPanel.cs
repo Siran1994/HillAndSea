@@ -32,7 +32,7 @@ public class LevelUpPanel : MonoBehaviour
         if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
             Messenger.Broadcast("CanBigUp");
 
-        SceneCtrl.Instance.ShowEnemyLandTip(PlayerTable.Instance.lv);
+        SceneCtrl.Instance.LvEvent(PlayerTable.Instance.lv);
     }   
 
     private void OnEnable()

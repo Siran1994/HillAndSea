@@ -33,7 +33,7 @@ public class ChallengePanel : MonoBehaviour
             else
                 BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(false);
         }
-        if (PlayerTable.Instance.lv >= 30)
+        if (PlayerTable.Instance.lv >= 20)
         {
             BossItems[1].GetChild(1).gameObject.SetActive(false);
             if (PlayerPrefs.GetInt("ApeIsDead", 0) == 1)
@@ -44,7 +44,7 @@ public class ChallengePanel : MonoBehaviour
             else
                 BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);           
         }
-        if (PlayerTable.Instance.lv >= 40)
+        if (PlayerTable.Instance.lv >= 30)
         {
             BossItems[2].GetChild(1).gameObject.SetActive(false);
             if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
