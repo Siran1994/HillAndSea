@@ -104,13 +104,18 @@ public class GameManager : MonoBehaviour
             PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
             Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),PlayerCtrl.Instance.ModelNode);
 
-            TimeManager.DelayCallBack(0.5f, delegate
+            TimeManager.DelayCallBack(0.3f, delegate
              {
                  PlayerCtrl.Instance._animator.Play("Blend Tree");
                  PlayerCtrl.Instance.canMove = true;
                  Messenger.Broadcast("InitData");
                  PlayerCtrl.Instance.isDie = false;
-             });          
+                 ShowMissonTips("重生3秒内处于无敌状态!");
+             });
+            TimeManager.DelayCallBack(3, delegate
+             {
+                 PlayerCtrl.Instance.isDying = false;
+             });
         });      
     }
     public void ShowBossTipPanel(bool isShow,string Tips,Action callBack)

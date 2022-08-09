@@ -21,7 +21,6 @@ public class PlayerTable : ScriptableObject
             return instance;
         }
     }
-
     public StateType stateType
     {
         get { return (StateType)PlayerPrefs.GetInt("stateType", 0); }

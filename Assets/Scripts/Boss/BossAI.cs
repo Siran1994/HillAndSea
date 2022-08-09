@@ -459,30 +459,33 @@ public class BossAI : BaseAi
     private  void AttackEvent()
     {
         PlaySound(atk);
-        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
-        if (enemyType == EnemyType.ѪԳ)
+        if (PlayerCtrl.Instance.isDying == false)
         {
-            GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Smoke"), smokePoint.transform);
-            groundFire.transform.SetParent(smokePoint);
-        }
-        if (colliders.Length > 0)
-        {
-            for (int i = 0; i < colliders.Length; i++)
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
+            if (enemyType == EnemyType.ѪԳ)
             {
-                if (colliders[i].CompareTag("Player"))
+                GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Smoke"), smokePoint.transform);
+                groundFire.transform.SetParent(smokePoint);
+            }
+            if (colliders.Length > 0)
+            {
+                for (int i = 0; i < colliders.Length; i++)
                 {
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                   new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
-                   Quaternion.identity);                   
+                    if (colliders[i].CompareTag("Player"))
+                    {
+                        GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
+                       new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
+                       Quaternion.identity);
 
-                    float damage = 0;
-                    if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                        damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
-                    else
-                        damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                        float damage = 0;
+                        if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                            damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+                        else
+                            damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
 
-                    PlayerCtrl.Instance.UpdatePlayerHp(damage);
-                    return;
+                        PlayerCtrl.Instance.UpdatePlayerHp(damage);
+                        return;
+                    }
                 }
             }
         }

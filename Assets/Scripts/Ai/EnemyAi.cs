@@ -386,19 +386,22 @@ public class EnemyAi : BaseAi
     public void AttackEvent()
     {
         PlaySound(atk);
-        if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
+        if (PlayerCtrl.Instance.isDying == false)
         {
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                   new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
-                   Quaternion.identity);
+            if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
+            {
+                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
+                       new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
+                       Quaternion.identity);
 
-            float damage = 0;
-            if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
-            else
-                damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
 
-            PlayerCtrl.Instance.UpdatePlayerHp(damage);
+                float damage = 0;
+                if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                    damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+                else
+                    damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                PlayerCtrl.Instance.UpdatePlayerHp(damage);
+            }
         }
     }
     public void AttackOverEvent()
