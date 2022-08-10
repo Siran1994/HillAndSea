@@ -69,10 +69,10 @@ public class EnemyBorn : MonoBehaviour
         {            
             if(inits!=null)
                 StopCoroutine(inits);
-            TimeManager.DelayCallBack(60, delegate
-             {
-                 RecycleOrSetFreeEnemy(false);
-             });
+            //TimeManager.DelayCallBack(60, delegate
+            //{
+            //   // RecycleOrSetFreeEnemy(false);
+            //});
         }
     }
 

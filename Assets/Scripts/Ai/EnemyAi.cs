@@ -516,32 +516,36 @@ public class EnemyAi : BaseAi
         StopAllCoroutines();            
        
         CancelInvoke("AutoReceive");
-
-        TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
-        {          
-            gameObject.SetActive(true);         
-            gameObject.layer = LayerMask.NameToLayer("Enemy");
-            isDying = false;
-            isAttack = false;
-            AICollider.enabled = true;
-            currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-            headHPPanel.ShowEnemyInfo(-1f);
-            if (dissolve)
-                dissolve.FadeIn();
-            var pos = RandomPoint(transform.position, 40);
-            if (pos != Vector3.zero)
+        
+            TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
             {
-                navMeshAgent.Warp(pos);
-                startPoint = pos;
-                if (dissolve != null)
-                    dissolve.FadeIn();
-            }
-            else
-                startPoint = transform.position;
-            navMeshAgent.enabled = true;
-            boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
-            SetEnemyState(AIState.Idle);
-        });
+                if (gameObject)
+                {
+                    gameObject.SetActive(true);
+                    gameObject.layer = LayerMask.NameToLayer("Enemy");
+                    isDying = false;
+                    isAttack = false;
+                    AICollider.enabled = true;
+                    currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+                    headHPPanel.ShowEnemyInfo(-1f);
+                    if (dissolve)
+                        dissolve.FadeIn();
+                    var pos = RandomPoint(transform.position, 40);
+                    if (pos != Vector3.zero)
+                    {
+                        navMeshAgent.Warp(pos);
+                        startPoint = pos;
+                        if (dissolve != null)
+                            dissolve.FadeIn();
+                    }
+                    else
+                        startPoint = transform.position;
+                    navMeshAgent.enabled = true;
+                    boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
+                    SetEnemyState(AIState.Idle);
+                }
+            });
+            
     }
 
     Vector3 RandomPoint(Vector3 center, float range)

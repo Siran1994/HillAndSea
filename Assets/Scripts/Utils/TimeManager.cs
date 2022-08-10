@@ -9,6 +9,6 @@ public class TimeManager
            .Subscribe(delegate
            {
                CallBack();
-           });
+           }); 
     }
 }

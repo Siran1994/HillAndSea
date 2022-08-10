@@ -90,8 +90,7 @@ public class CheckEnemy : MonoBehaviour
                 BossAI.hpPanel.gameObject.SetActive(false);
                 return;
             }
-            BossAI.hpPanel.gameObject.SetActive(true);
-            Messenger.Broadcast("FindBoss", BossAI);
+            BossAI.hpPanel.gameObject.SetActive(true);           
         }        
     }
 

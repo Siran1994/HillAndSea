@@ -10,10 +10,35 @@ public class SettingPanel : MonoBehaviour
     public Button SoundmuteButton;
     public Button ResumeButton;
 
+    public Button TurnBtn;
+
     private void Start()
     {
-        ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+        ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });       
     }
+    private void OnEnable()
+    {
+        transform.localScale = Vector3.one * 0.1f;
+        transform.DOScale(Vector3.one, 0.3f);
+
+        if (PlayerPrefs.GetInt("GameOver", 0) == 2)
+        {
+            if (TurnBtn)
+            {
+                TurnBtn.gameObject.SetActive(true);
+                TurnBtn.onClick.AddListener(delegate
+                {                    
+                    MusicManager.Instance.PlaySound(12);
+                    gameObject.SetActive(false);
+                    GameManager.Instance.Turn();                   
+                });
+            }
+        }
+        else
+        {
+            TurnBtn.gameObject.SetActive(false);
+        }
+    }    
 
     void Update()
     {
@@ -79,9 +104,5 @@ public class SettingPanel : MonoBehaviour
         LevelMgr.LoadNextLv(1);
     }
 
-    private void OnEnable()
-    {
-        transform.localScale = Vector3.one * 0.1f;
-        transform.DOScale(Vector3.one, 0.3f);
-    }
+  
 }

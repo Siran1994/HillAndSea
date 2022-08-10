@@ -90,7 +90,7 @@ public class ChallengePanel : MonoBehaviour
         switch (index)
         {
             case 0:
-                tip1.text = "推荐等级: 10";
+                tip1.text = "推荐等级: 15";
                 tip2.text = "是否进入黄金沙漠,挑战魔鏖巨蝎?";
                 BossImg.sprite = BossIcons[0];
                 BossPanel.SetActive(true);
@@ -103,7 +103,7 @@ public class ChallengePanel : MonoBehaviour
                 });
                 break;
             case 1:
-                tip1.text = "推荐等级: 20";
+                tip1.text = "推荐等级: 25";
                 tip2.text = "是否进入旷野森林,挑战齐天巨猿?";
                 BossImg.sprite = BossIcons[1];
                 BossPanel.SetActive(true);
@@ -116,7 +116,7 @@ public class ChallengePanel : MonoBehaviour
                 });
                 break;
             case 2:
-                tip1.text = "推荐等级: 30";
+                tip1.text = "推荐等级: 35";
                 tip2.text = "是否进入炎热地狱,挑战炼狱魔龙?";
                 BossImg.sprite = BossIcons[2];
                 BossPanel.SetActive(true);

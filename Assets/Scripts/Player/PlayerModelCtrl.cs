@@ -5,11 +5,8 @@ using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
-    public Transform AtkPos;   
-    private void Start()
-    {      
-        Messenger.AddListener("FindBoss", (BossAI bossAI) => { tmpBossAI = bossAI; });       
-    }
+    public Transform AtkPos;  
+  
     #region Ö¡ÊÂ¼þ
     public void AttackEvent()//Íæ¼Ò¿ªÊ¼¹¥»÷
     {
@@ -56,7 +53,7 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             if (!colliders[0].gameObject.activeInHierarchy)
                 return;
-            PlaySound(audioHits[Random.Range(0, 3)]);
+           PlaySound(audioHits[Random.Range(0, 3)]);
             SpeedChangeAni(0.5f);
             VibrationManager.TapVibrateCustom(100);
             FrameFrozen(1f);
@@ -71,7 +68,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     return;
                 CurrentEgg.hp -= damage;
                 CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                CameraCtrl.Instance.PlayCameraShake();
+                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
                 CurrentEgg.HatchEffect.SetActive(true);
                 CurrentEgg.tweenAnimation.DOPlay();
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
@@ -92,7 +89,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     isFirst = false;
                 }
                 CurrentEnemy.UpdateEnemyHp(damage);
-                CameraCtrl.Instance.PlayCameraShake();
+                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                 Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -101,19 +98,21 @@ public class PlayerModelCtrl : MonoBehaviour
                     CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                 }
                 TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
-            }
+            }           
             else
             {
                 for (int i = 0; i < colliders.Length; i++)
                 {
                     if (colliders[i].transform.CompareTag("Boss"))
                     {
+                        if (tmpBossAI == null)
+                            tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
                         var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
                         if (tmpBossAI.currentEnemyInfo.hp <= 0)
                             return;
                         tmpBossAI.UpdateEnemyHp(damage);
-                        CameraCtrl.Instance.PlayCameraShake();
-                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                        CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                        // PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
                         Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                         if (tmpBossAI.currentEnemyInfo.hp <= 0)
                             tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -192,36 +191,33 @@ public class PlayerModelCtrl : MonoBehaviour
                     delegate
                    {
                        isIn = false;
-                       Destroy(colliders[0].gameObject);
+                       colliders[0].gameObject.SetActive(false);
                        TimeManager.DelayCallBack(2f, delegate
                        {
                            PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                            switch (CurrentEnemy.enemyType)
                            {
                                case EnemyType.¾ÞÐ«:
-                                   TimeManager.DelayCallBack(2.5f, delegate
+                                   TimeManager.DelayCallBack(1f, delegate
                                    {
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
                                        PlayerPrefs.SetInt("ScoIsDead", 1);
                                    });
                                    break;
                                case EnemyType.ÑªÔ³:
-                                   TimeManager.DelayCallBack(2.5f, delegate
+                                   TimeManager.DelayCallBack(1f, delegate
                                    {
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
                                        PlayerPrefs.SetInt("ApeIsDead", 1);
                                    });
                                    break;
                                case EnemyType.»ðÁú:
-                                   TimeManager.DelayCallBack(2.5f, delegate
+                                   TimeManager.DelayCallBack(1f, delegate
                                    {
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
                                        PlayerPrefs.SetInt("DarIsDead", 1);
-                                       TimeManager.DelayCallBack(1f, delegate
-                                       {
-                                           MusicManager.Instance.PlayMusic(2, 0);
-                                           GameManager.Instance.WinPanel.SetActive(true);
-                                       });
+                                       MusicManager.Instance.PlayMusic(2, 0);
+                                       GameManager.Instance.WinPanel.SetActive(true);
                                    });
                                    break;
                            }

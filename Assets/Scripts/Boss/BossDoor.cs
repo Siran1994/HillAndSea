@@ -9,8 +9,7 @@ public class BossDoor : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
-            Debug.Log("Íæ¼Ò½øÈë");
+        {          
             string bs_name = "";
             string sc_name = "";
             string hint = "";         
@@ -30,37 +29,34 @@ public class BossDoor : MonoBehaviour
                     TimeManager.DelayCallBack(3f, delegate
                      {
                          InitScene(true);
-                         MusicManager.Instance.PlaySound(16);
-                         Transform startPos = null;
+                         MusicManager.Instance.PlaySound(16);                      
                          switch (PlayerPrefs.GetInt("SceneId"))
                          {
                              case 0:
-                                 startPos = SceneCtrl.Instance.DesertSceneReturnPos;
-                                 SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                                
+                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                                 PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                 PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                  TimeManager.DelayCallBack(2f, delegate
                                   {
                                       if (PlayerPrefs.GetInt("ScoIsDead") == 1)
                                           SceneCtrl.Instance.DesertSceneDoor.SetActive(false);
                                   });
                                  break;
-                             case 1:
-                                 startPos = SceneCtrl.Instance.ForestSceneReturnPos;
-                                 SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                             case 1:                                
+                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                                 PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                 PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                  TimeManager.DelayCallBack(2f, delegate
                                  {
                                      if (PlayerPrefs.GetInt("ApeIsDead") == 1)
                                          SceneCtrl.Instance.ForestSceneDoor.SetActive(false);
                                  });
                                  break;
-                             case 2:
-                                 startPos = SceneCtrl.Instance.VolcanoSceneeturnPos;
-                                 SceneCtrl.Instance.Player.SetPositionAndRotation(startPos.position, startPos.rotation);
+                             case 2:                               
+                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                                 PlayerCtrl.Instance.transform.localRotation = startPos.rotation;
+                                 PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                  TimeManager.DelayCallBack(2f, delegate
                                  {
                                      if (PlayerPrefs.GetInt("DarIsDead") == 1)
@@ -148,9 +144,9 @@ public class BossDoor : MonoBehaviour
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
+        if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
             SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
+        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
     }
 

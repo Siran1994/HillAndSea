@@ -20,8 +20,8 @@ namespace StarterAssets
         public Button ExpUpBtn;
         public Text expText;
         public BtnWave bigUpWave;
-        public Image SpeedCD;      
-        float progress = 0;
+        public Image SpeedCD;     
+      
         public GameObject RunEffect;
         private void Start()
         {

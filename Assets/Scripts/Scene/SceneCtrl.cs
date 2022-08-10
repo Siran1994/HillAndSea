@@ -1,5 +1,4 @@
 using DG.Tweening;
-using System;
 using UnityEngine;
 
 public class SceneCtrl : MonoBehaviour
@@ -10,12 +9,7 @@ public class SceneCtrl : MonoBehaviour
     public GameObject BigScene;
     public GameObject DesertScene;
     public GameObject ForestScene;
-    public GameObject VolcanoScene;
-
-    //主场景返回点
-    public Transform DesertSceneReturnPos;
-    public Transform ForestSceneReturnPos;
-    public Transform VolcanoSceneeturnPos;
+    public GameObject VolcanoScene; 
 
     //主场景Boos传送门
     public Transform Player;
@@ -23,10 +17,10 @@ public class SceneCtrl : MonoBehaviour
     public GameObject ForestSceneDoor;
     public GameObject VolcanoSceneDoor;
 
-    //主场景返回点
+    //Boos房落脚点
     public Transform DesertStartPos;
     public Transform ForestStartPos;
-    public Transform VolcanoStartPos;
+    public Transform VolcanoStartPos;  
 
     private void Awake()
     {
@@ -75,11 +69,15 @@ public class SceneCtrl : MonoBehaviour
     {
         LvEvent(PlayerTable.Instance.lv);
 
+        DesertScene.SetActive(false);
+        ForestScene.SetActive(false);
+        VolcanoScene.SetActive(false);
+
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             DesertSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
+        if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
             ForestSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
+        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
 
         Messenger.AddListener("BossComing", delegate
@@ -157,9 +155,9 @@ public class SceneCtrl : MonoBehaviour
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             DesertSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
+        if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
             ForestSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
+        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
     }
 

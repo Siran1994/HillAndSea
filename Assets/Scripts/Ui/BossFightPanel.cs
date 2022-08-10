@@ -29,14 +29,14 @@ public class BossFightPanel : MonoBehaviour
     public void ShowBossChallengePanel(int index)
     {
         gameObject.SetActive(true);
-        MusicManager.Instance.PlaySound(17);
+        MusicManager.Instance.PlaySound(22);
         switch (index)
         {
             case 0:               
                 BossImg.sprite = BossIcons[0];              
                 EnterBtn.onClick.AddListener(delegate
                 {
-                    MusicManager.Instance.PlaySound(16);
+                    MusicManager.Instance.PlaySound(23);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 0);
                     EnterBtn.onClick.RemoveAllListeners();
@@ -46,7 +46,7 @@ public class BossFightPanel : MonoBehaviour
                 BossImg.sprite = BossIcons[1];               
                 EnterBtn.onClick.AddListener(delegate
                 {
-                    MusicManager.Instance.PlaySound(16);
+                    MusicManager.Instance.PlaySound(23);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 1);
                     EnterBtn.onClick.RemoveAllListeners();
@@ -56,7 +56,7 @@ public class BossFightPanel : MonoBehaviour
                 BossImg.sprite = BossIcons[2];              
                 EnterBtn.onClick.AddListener(delegate
                 {
-                    MusicManager.Instance.PlaySound(16);
+                    MusicManager.Instance.PlaySound(23);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 2);
                     EnterBtn.onClick.RemoveAllListeners();

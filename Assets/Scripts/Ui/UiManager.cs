@@ -49,8 +49,31 @@ public class UiManager : MonoBehaviour
         Instance = this;
     }
     private void Start()
-    {
-        Init();
+    {     
+
+        if (PlayerPrefs.GetInt("GameOver", 0) == 1)
+        {
+            StartPanel.SetActive(false);
+            MusicManager.Instance.audioSource[0].Pause();
+            MusicManager.Instance.PlaySound(0);
+            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//Ã»ÓÐ´æµµ¼ÇÂ¼
+            {
+                if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
+                    DrawPanel.gameObject.SetActive(true);
+                else
+                    SelectPanel.SetActive(true);
+            }
+            else
+            {
+                StartGameBtn.gameObject.SetActive(true);
+                ShowPlayerModel();
+                DrawPanel.hatchEgg.ShowOrNot(false);
+            }
+        }
+        else
+        {
+            Init();
+        }
 
         SettingBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
 
@@ -83,6 +106,7 @@ public class UiManager : MonoBehaviour
             HatchPanel.SetActive(true);
             MusicManager.Instance.PlayMusic(5, 0);
             HatchEgg();
+            PlayerPrefs.SetInt("GameOver", 0);
         });      
 
         StartGameBtn.onClick.AddListener(delegate

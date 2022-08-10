@@ -1,6 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
-using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 public enum bl_Guidance
@@ -52,7 +50,10 @@ public class bl_HUDText : MonoBehaviour {
                 {                    
                     if (DestroyTextOnDeath)
                     {
-                        Destroy(texts[i].Rect.gameObject);
+                        if (texts[i].Rect)
+                        {
+                            Destroy(texts[i].Rect.gameObject);
+                        }
                         texts[i] = null;
                     }
                     texts.Remove(texts[i]);

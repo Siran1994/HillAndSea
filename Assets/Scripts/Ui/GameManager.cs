@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
 
     public GameObject WinPanel;
     public Button ResumeBtn;
+    public Button TurnBtn;
     public Text Desc;
     public GameObject RewardPanel;
     public Button AdGetBtn;
@@ -55,6 +56,22 @@ public class GameManager : MonoBehaviour
         BossFightPanel.gameObject.SetActive(false);       
     }
 
+    public void Turn()
+    {
+        PlayerPrefs.SetInt("isFirstGame", 1);
+        PlayerPrefs.SetInt("isHaveRole", 0);
+        LoadingPanel.SetActive(true);
+        progress.fillAmount = 0;
+        progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
+        {
+            PlayerPrefs.SetInt("ScoIsDead", 0);
+            PlayerPrefs.SetInt("ApeIsDead", 0);
+            PlayerPrefs.SetInt("DarIsDead", 0);
+            LevelMgr.LoadNextLv(1);
+            PlayerPrefs.SetInt("GameOver", 1);
+        });
+    }
+
     private void Start()
     {
         Init();
@@ -67,7 +84,13 @@ public class GameManager : MonoBehaviour
              }
          });
         
-        ResumeBtn.onClick.AddListener(delegate 
+        ResumeBtn.onClick.AddListener(delegate   //继续游戏
+        {
+            PlayerPrefs.SetInt("GameOver", 2);
+            WinPanel.SetActive(false);          
+        });
+
+        TurnBtn.onClick.AddListener(delegate     //轮回转世
         {
             PlayerPrefs.SetInt("isFirstGame", 1);
             PlayerPrefs.SetInt("isHaveRole", 0);
@@ -77,10 +100,12 @@ public class GameManager : MonoBehaviour
             {
                 PlayerPrefs.SetInt("ScoIsDead", 0);
                 PlayerPrefs.SetInt("ApeIsDead", 0);
-                PlayerPrefs.SetInt("DarIsDead", 0);              
+                PlayerPrefs.SetInt("DarIsDead", 0);
                 LevelMgr.LoadNextLv(1);
+                PlayerPrefs.SetInt("GameOver", 1);
             });
         });
+
         AdGetBtn.onClick.AddListener(delegate 
         {
             ShowMissonTips("成功解锁<color=#ffff00>红莲火龙蛋</color>!");
@@ -167,11 +192,11 @@ public class GameManager : MonoBehaviour
     #endregion
 
 
-    float interval = 20;
+    float interval = 50;
 
     private void LateUpdate()
     {
-        if (Time.frameCount% interval==0)
+        if (Time.frameCount % interval == 0)
         {
             GC.Collect();
         }

@@ -101,7 +101,7 @@ public class BossAI : BaseAi
         if (!anim.GetBool("isDizzy"))
         {
             SetBossState(AIState.Dizzy);
-            GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Tornado_FX (1)"),transform);
+            GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Tornado"),transform);
             groundFire.transform.localPosition = Vector3.zero;           
         }      
     }
@@ -115,8 +115,10 @@ public class BossAI : BaseAi
             case AIState.Idle:
                 anim.SetBool("isWalk", false);
                 StopNaviGation();
-                if (!isFirst && !isSkillTime && lastState != AIState.Chase) SetBossState(AIState.Chase);
-                if (isSkillTime && canFly) SetBossState(AIState.TakeOff);
+                if (!isFirst && !isSkillTime && lastState != AIState.Chase)
+                    SetBossState(AIState.Chase);
+                if (isSkillTime && canFly)
+                    SetBossState(AIState.TakeOff);
                 break;
             case AIState.FlyIdle:
                 isWalk = false;
@@ -128,7 +130,7 @@ public class BossAI : BaseAi
                 randomMoveTime = Random.Range(3f, 5f);
                 navMeshAgent.speed = currentEnemyInfo.runSpeed;
                 recordTime = fightTime;
-                navMeshAgent.destination = GetRandomMovePoint(player.transform.position, 10);
+                navMeshAgent.destination = GetRandomMovePoint(player.transform.position, 5);
                 ResuemNaviGation();
                 break;
             case AIState.TakeOff:
@@ -155,7 +157,7 @@ public class BossAI : BaseAi
                     {
                         anim.SetBool("isWalk", true);
                         normalAtkCount = 0;
-                        navMeshAgent.destination = GetRandomMovePoint(player.transform.position, 15);
+                        navMeshAgent.destination = GetRandomMovePoint(player.transform.position, 10);
                     }
                 }
                 isFocusPlayer = false;
@@ -192,6 +194,7 @@ public class BossAI : BaseAi
     }
     public void UpdateStateInfo()
     {
+       // Debug.Log(bossState);
         switch (bossState)
         {
             case AIState.Idle:
@@ -225,11 +228,17 @@ public class BossAI : BaseAi
                 if (navMeshAgent.baseOffset > 9) SetBossState(AIState.FlyIdle);
                 break;
             case AIState.Move:
-                if (navMeshAgent.remainingDistance < 1.5f)
+                if (navMeshAgent.remainingDistance < 0f)
                 {
-                    Vector3 pos = GetRandomMovePoint(player.transform.position, 10);
-                    if (pos != Vector3.zero) navMeshAgent.destination = pos;
-                    else { SetBossState(AIState.Chase); isSkillTime = false; ang = 0; }
+                    Vector3 pos = GetRandomMovePoint(player.transform.position, 5);
+                    if (pos != Vector3.zero)
+                        navMeshAgent.destination = pos;
+                    else
+                    {
+                        SetBossState(AIState.Chase);
+                        isSkillTime = false;
+                        ang = 0;
+                    }
                 }
                 if (fightTime - recordTime > randomMoveTime)
                     SetBossState(AIState.Skill);
@@ -326,8 +335,7 @@ public class BossAI : BaseAi
      
         else if (enemyType == EnemyType.¾ÞÐ«)
         {
-            throwProp = Instantiate(Resources.Load<GameObject>("Effect/Poisonous"), shotPoint.transform);           
-           // SoundManager.instance.PlayAnimalSound(sound_skill);
+            throwProp = Instantiate(Resources.Load<GameObject>("Effect/Poisonous"), shotPoint.transform);             
             throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
         }
         else if (enemyType == EnemyType.ÑªÔ³)
@@ -481,7 +489,7 @@ public class BossAI : BaseAi
                         if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
                             damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
                         else
-                            damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                            damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
 
                         PlayerCtrl.Instance.UpdatePlayerHp(damage);
                         return;
@@ -508,7 +516,7 @@ public class BossAI : BaseAi
 
     public void PlayRunSound()
     {
-        PlaySound(run);
+       // PlaySound(run);
         //  Debug.Log("PlayRunSound");
     }
 
