@@ -1,6 +1,5 @@
 using DG.Tweening;
 using UnityEngine;
-
 public class SceneCtrl : MonoBehaviour
 {
     public static SceneCtrl Instance;
@@ -187,6 +186,7 @@ public class SceneCtrl : MonoBehaviour
         ShowLandTip(lv);
         ShowBossComing(lv);
         ShowEggComing(lv);
+        ShowChaseAiComing(lv);
     }
 
     public void ShowLandTip(int lv)
@@ -243,7 +243,7 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowBossComing(int lv)
     {
-        if (lv == 6 || lv == 12 || lv== 23 || lv == 32 || lv == 43)
+        if (lv == 6 || lv == 12 || lv== 22 || lv == 32 || lv == 42)
         {
             Messenger.Broadcast("BossComingEvent");
         }
@@ -251,9 +251,17 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowEggComing(int lv)
     {
-        if (lv == 16 || lv == 27 || lv == 37 || lv == 46)
+        if (lv == 16 || lv == 26 || lv == 36 || lv == 46)
         {
             Messenger.Broadcast("EggComingEvent");
+        }
+    }
+
+    public void ShowChaseAiComing(int lv)
+    {
+        if (lv == 13 || lv == 24 || lv == 34 || lv == 44)
+        {
+            Messenger.Broadcast("ChaseAiComingEvent");
         }
     }
 }

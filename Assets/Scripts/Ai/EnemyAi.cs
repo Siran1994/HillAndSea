@@ -55,6 +55,22 @@ public class EnemyAi : BaseAi
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
 
+    bool isChaseAi = false;
+    public void SetFreeChaseAi()//ÊÍ·Å×·»÷Ai
+    {
+        currentEnemyInfo.lv = PlayerTable.Instance.lv += 3;
+        currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 30f;
+        currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+        currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 20;
+        currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
+        currentEnemyInfo.territorialLimits = 600;
+        currentEnemyInfo.resetTime = 99999;
+        currentEnemyInfo.walkSpeed = 2f;
+        currentEnemyInfo.runSpeed = 3f;
+        SetEnemyState(AIState.Chase);
+        isChaseAi = true;
+    }
+
     float[] scales = { 1f, 1.5f, 2f };
     public void InitData(Vector3 pos)
     {
@@ -101,20 +117,23 @@ public class EnemyAi : BaseAi
         currentWSpeed = currentEnemyInfo.walkSpeed;
         currentRSpeed = currentEnemyInfo.runSpeed;
         Messenger.AddListener("BossComing", delegate
-        {           
-            TimeManager.DelayCallBack(0.5f, delegate
+        {
+            if (isChaseAi == false)
             {
-                SetEnemyState(AIState.Escape);
-                currentEnemyInfo.walkSpeed += 6;
-                currentEnemyInfo.runSpeed += 6;
-                anim.speed *= 2;
-                TimeManager.DelayCallBack(20, delegate
+                TimeManager.DelayCallBack(0.5f, delegate
                 {
-                    currentEnemyInfo.walkSpeed = currentWSpeed;
-                    currentEnemyInfo.runSpeed = currentRSpeed;
-                    anim.speed = 1;
+                    SetEnemyState(AIState.Escape);
+                    currentEnemyInfo.walkSpeed += 6;
+                    currentEnemyInfo.runSpeed += 6;
+                    anim.speed *= 2;
+                    TimeManager.DelayCallBack(20, delegate
+                    {
+                        currentEnemyInfo.walkSpeed = currentWSpeed;
+                        currentEnemyInfo.runSpeed = currentRSpeed;
+                        anim.speed = 1;
+                    });
                 });
-            });
+            }
         });       
     }
 
@@ -465,18 +484,21 @@ public class EnemyAi : BaseAi
             }             
         }
 
-        if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
+        if (isChaseAi == false)
         {
-            currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
-            SetEnemyState(AIState.Chase);
-        }
-
-        if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
-        {
-            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk)
+            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
             {
-                currentEnemyInfo.enemyAtkType = EnemyAtkType.PassiveAtk;
-                SetEnemyState(AIState.Escape);
+                currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
+                SetEnemyState(AIState.Chase);
+            }
+
+            if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
+            {
+                if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk)
+                {
+                    currentEnemyInfo.enemyAtkType = EnemyAtkType.PassiveAtk;
+                    SetEnemyState(AIState.Escape);
+                }
             }
         }
     }   

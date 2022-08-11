@@ -1,8 +1,6 @@
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
-
 /*****************************************
 	 文件:   TrapsManager.cs
 	 作者:   Siran
