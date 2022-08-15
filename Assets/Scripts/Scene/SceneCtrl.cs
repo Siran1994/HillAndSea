@@ -4,22 +4,25 @@ public class SceneCtrl : MonoBehaviour
 {
     public static SceneCtrl Instance;
 
-    //四个场景
+    //五个场景
     public GameObject BigScene;
     public GameObject DesertScene;
     public GameObject ForestScene;
-    public GameObject VolcanoScene; 
+    public GameObject VolcanoScene;
+    public GameObject SeaScene;
 
     //主场景Boos传送门
     public Transform Player;
     public GameObject DesertSceneDoor;
     public GameObject ForestSceneDoor;
     public GameObject VolcanoSceneDoor;
+    public GameObject SeaSceneDoor;
 
     //Boos房落脚点
     public Transform DesertStartPos;
     public Transform ForestStartPos;
-    public Transform VolcanoStartPos;  
+    public Transform VolcanoStartPos;
+    public Transform SeaStartPos;
 
     private void Awake()
     {
@@ -35,6 +38,7 @@ public class SceneCtrl : MonoBehaviour
                     Player.SetPositionAndRotation(DesertStartPos.position, DesertStartPos.rotation);
                     TimeManager.DelayCallBack(1f, delegate
                     {
+                        skybox.material = skyboxMate[0];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = DesertStartPos.rotation;
                     });
@@ -44,6 +48,7 @@ public class SceneCtrl : MonoBehaviour
                     Player.SetPositionAndRotation(ForestStartPos.position, ForestStartPos.rotation);
                     TimeManager.DelayCallBack(1f, delegate
                     {
+                        skybox.material = skyboxMate[0];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = ForestStartPos.localRotation;
                     });
@@ -53,8 +58,19 @@ public class SceneCtrl : MonoBehaviour
                     Player.SetPositionAndRotation(VolcanoStartPos.position, VolcanoStartPos.rotation);
                     TimeManager.DelayCallBack(1f, delegate
                     {
+                        skybox.material = skyboxMate[0];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = VolcanoStartPos.localRotation;
+                    });
+                    break;
+                case 3:
+                    SeaScene.SetActive(true);
+                    Player.SetPositionAndRotation(SeaStartPos.position, SeaStartPos.rotation);
+                    TimeManager.DelayCallBack(1f, delegate
+                    {
+                        skybox.material = skyboxMate[1];
+                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                        PlayerCtrl.Instance.transform.localRotation = SeaStartPos.localRotation;
                     });
                     break;
             }
@@ -71,6 +87,7 @@ public class SceneCtrl : MonoBehaviour
         DesertScene.SetActive(false);
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
+        SeaScene.SetActive(false);
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             DesertSceneDoor.SetActive(true);
@@ -78,6 +95,8 @@ public class SceneCtrl : MonoBehaviour
             ForestSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
+            SeaSceneDoor.SetActive(true);
 
         Messenger.AddListener("BossComing", delegate
         {
@@ -131,6 +150,7 @@ public class SceneCtrl : MonoBehaviour
     }
 
     public Skybox skybox;
+    public Material[] skyboxMate;
     public Light dirLight;
     float v = 176f;
     float Speed = 0.5f;
@@ -150,6 +170,7 @@ public class SceneCtrl : MonoBehaviour
         DesertScene.SetActive(false);
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
+        SeaScene.SetActive(false);
         PlayerCtrl.Instance.canMove = true;
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
@@ -158,13 +179,15 @@ public class SceneCtrl : MonoBehaviour
             ForestSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
+            SeaSceneDoor.SetActive(true);
     }
 
-    public Transform XLY, JXHA,  ZHD, HKPY, FYP, PYG, WLY;
+    public Transform XLY, JXHA, ZHD, HKPY, FYP, SSY, PYG, WLY;
 
     public Transform GetBornPoint(int lv)
     {
-        if (lv >= 0 && lv <= 10)
+        if (lv > 0 && lv <= 10)
             return XLY;
         if (lv > 10 && lv <= 15)
             return JXHA;
@@ -174,11 +197,13 @@ public class SceneCtrl : MonoBehaviour
             return HKPY;
         if (lv > 25 && lv <= 30)
             return FYP;
+        if (lv > 30 && lv <= 35)
+            return SSY;
         if (lv > 35 && lv <= 40)
             return PYG;
         if (lv > 40 && lv <= 50)
             return WLY;
-        return XLY;
+        return WLY;
     }
 
     public void LvEvent(int lv)
@@ -245,7 +270,7 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 6 || lv == 12 || lv== 22 || lv == 32 || lv == 42)
         {
-            Messenger.Broadcast("BossComingEvent");
+           // Messenger.Broadcast("BossComingEvent");
         }
     }
 
@@ -253,13 +278,13 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 16 || lv == 26 || lv == 36 || lv == 46)
         {
-            Messenger.Broadcast("EggComingEvent");
+            //Messenger.Broadcast("EggComingEvent");
         }
     }
 
     public void ShowChaseAiComing(int lv)
     {
-        if (lv == 13 || lv == 24 || lv == 34 || lv == 44)
+        if (lv == 2 || lv == 13 || lv == 24 || lv == 34 || lv == 44)
         {
             Messenger.Broadcast("ChaseAiComingEvent");
         }

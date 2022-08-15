@@ -28,6 +28,7 @@ public partial class CameraPlay : MonoBehaviour
         CP.PosX = 0.5f;
         CP.PosY = 0.5f;
         CP.Duration = 4;
+        CP.Color = Color.white;
     }
     /// <summary>
     /// Active Manga Flash FX. Add a Manga Flash effect to the current camera.

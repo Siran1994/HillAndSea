@@ -18,6 +18,7 @@ public class BossDoor : MonoBehaviour
                 case "DesertSceneDoor": bs_name = "Ä§÷é¾ÞÐ«"; sc_name = "»Æ½ðÉ³Ä®"; PlayerPrefs.SetInt("SceneId", 0); break;
                 case "ForestSceneDoor": bs_name = "ÆëÌì¾ÞÔ³"; sc_name = "¿õÒ°É­ÁÖ"; PlayerPrefs.SetInt("SceneId", 1); break;
                 case "VolcanoSceneDoor": bs_name = "Á¶ÓüÄ§Áú"; sc_name = "Ñ×ÈÈµØÓü"; PlayerPrefs.SetInt("SceneId", 2); break;
+                case "SeaSceneDoor": bs_name = "¾ªÌì¾Þöï"; sc_name = "ÎÞ¾¡´óº£"; PlayerPrefs.SetInt("SceneId", 3); break;
             }
             if (transform.name == "BigSceneDoor")
             {
@@ -29,11 +30,11 @@ public class BossDoor : MonoBehaviour
                     TimeManager.DelayCallBack(3f, delegate
                      {
                          InitScene(true);
+                         SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[0];
                          MusicManager.Instance.PlaySound(16);                      
                          switch (PlayerPrefs.GetInt("SceneId"))
                          {
-                             case 0:
-                                
+                             case 0:                                
                                  SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                  PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
@@ -63,6 +64,16 @@ public class BossDoor : MonoBehaviour
                                          SceneCtrl.Instance.VolcanoSceneDoor.SetActive(false);
                                  });
                                  break;
+                             case 3:
+                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
+                                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                                 PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
+                                 TimeManager.DelayCallBack(2f, delegate
+                                 {
+                                     if (PlayerPrefs.GetInt("KunIsDead") == 1)
+                                         SceneCtrl.Instance.SeaSceneDoor.SetActive(false);
+                                 });
+                                 break;
                          }                        
                      });
                     TimeManager.DelayCallBack(3, delegate
@@ -90,7 +101,7 @@ public class BossDoor : MonoBehaviour
                                 SceneCtrl.Instance.DesertScene.SetActive(true);                              
                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                 TimeManager.DelayCallBack(1f, delegate
-                                {
+                                {                                   
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });
@@ -109,6 +120,16 @@ public class BossDoor : MonoBehaviour
                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
+                                    PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                                    PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
+                                });
+                                break;
+                            case 3:
+                                SceneCtrl.Instance.SeaScene.SetActive(true);
+                                SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
+                                TimeManager.DelayCallBack(1f, delegate
+                                {
+                                    SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[1];
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });
@@ -140,6 +161,7 @@ public class BossDoor : MonoBehaviour
         SceneCtrl.Instance.DesertScene.SetActive(false);
         SceneCtrl.Instance.ForestScene.SetActive(false);
         SceneCtrl.Instance.VolcanoScene.SetActive(false);
+        SceneCtrl.Instance.SeaScene.SetActive(false);
         PlayerCtrl.Instance.canMove = true;
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
@@ -148,6 +170,8 @@ public class BossDoor : MonoBehaviour
             SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
+            SceneCtrl.Instance.SeaSceneDoor.SetActive(true);
     }
 
 }

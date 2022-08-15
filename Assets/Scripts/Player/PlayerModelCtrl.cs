@@ -133,8 +133,7 @@ public class PlayerModelCtrl : MonoBehaviour
             Messenger.Broadcast("Eating");//¿ªÊ¼ÍÌÊÉ
             Messenger.Broadcast("EndToEat");//½áÊøÍÌÊÉ
             if (colliders[0].transform.CompareTag("Prop"))
-            {
-                isIn = false;             
+            {               
                 colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                 {
                     Destroy(colliders[0].gameObject);
@@ -142,10 +141,11 @@ public class PlayerModelCtrl : MonoBehaviour
                 PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                 TimeManager.DelayCallBack(1f, delegate
                 {
+                    isIn = false;
+                    isCanEat = false;
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                     Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
-                });
-                isCanEat = false;
+                });                
             }
             if (colliders[0].transform.CompareTag("Enemy"))
             {
@@ -159,18 +159,20 @@ public class PlayerModelCtrl : MonoBehaviour
                     });
                     dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                      delegate
-                     {
-                         isIn = false;                       
+                     {                        
                          Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
-                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);                        
+                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                         isIn = false;
+                         isCanEat = false;
                      });
                 }
                 else
-                {
-                    isIn = false;                  
+                {                                  
                     colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
                         colliders[0].gameObject.SetActive(false);
+                        isIn = false;
+                        isCanEat = false;
                     });                   
                     Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
@@ -181,7 +183,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                     Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
                 });
-                isCanEat = false;                
+                            
             }
             if (colliders[0].transform.CompareTag("Boss"))
             {
@@ -191,6 +193,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     delegate
                    {
                        isIn = false;
+                       isCanEat = false;
                        colliders[0].gameObject.SetActive(false);
                        TimeManager.DelayCallBack(2f, delegate
                        {
@@ -220,16 +223,23 @@ public class PlayerModelCtrl : MonoBehaviour
                                        GameManager.Instance.WinPanel.SetActive(true);
                                    });
                                    break;
+                               case EnemyType.¾Þöï:
+                                   TimeManager.DelayCallBack(1f, delegate
+                                   {
+                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>¾ªÌì¾Þöï</color>!");
+                                       PlayerPrefs.SetInt("KunIsDead", 1);
+                                       MusicManager.Instance.PlayMusic(2, 0);
+                                       GameManager.Instance.WinPanel.SetActive(true);
+                                   });
+                                   break;
                            }
                        });
                    });
-
                 TimeManager.DelayCallBack(1f, delegate
                 {
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                     Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
-                });
-                isCanEat = false;               
+                });                      
             }
         }
     }

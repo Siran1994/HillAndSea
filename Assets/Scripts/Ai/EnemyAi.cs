@@ -42,6 +42,8 @@ public class EnemyAi : BaseAi
 
     public GameObject player;
     public Transform OutLineNode;
+    SkinnedMeshRenderer meshRenderer;
+    bool isIn = true;
   
     private void Awake()
     {        
@@ -55,7 +57,12 @@ public class EnemyAi : BaseAi
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
 
-    bool isChaseAi = false;
+    private void Start()
+    {
+        OutLineNode.TryGetComponent(out meshRenderer);
+    }
+
+    public bool isChaseAi = false;
     public void SetFreeChaseAi()//ÊÍ·Å×·»÷Ai
     {
         currentEnemyInfo.lv = PlayerTable.Instance.lv += 3;
@@ -65,8 +72,8 @@ public class EnemyAi : BaseAi
         currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
         currentEnemyInfo.territorialLimits = 600;
         currentEnemyInfo.resetTime = 99999;
-        currentEnemyInfo.walkSpeed = 2f;
-        currentEnemyInfo.runSpeed = 3f;
+        currentEnemyInfo.walkSpeed = 3f;
+        currentEnemyInfo.runSpeed = 4.5f;
         SetEnemyState(AIState.Chase);
         isChaseAi = true;
     }
@@ -140,8 +147,36 @@ public class EnemyAi : BaseAi
     float currentWSpeed = 0;
     float currentRSpeed = 0;
     void FixedUpdate()
-    {        
-        UpdateStateInfo();
+    {
+        if (isIn || isChaseAi)
+            UpdateStateInfo();
+    }
+
+    private void LateUpdate()
+    {
+        if (isChaseAi == false)
+        {
+            if (Time.frameCount % 50 == 0)
+            {
+                if (Vector3.Distance(player.transform.position, transform.position) >= 30)
+                {
+                    anim.enabled = false;
+                    if (navMeshAgent.isOnNavMesh)
+                        navMeshAgent.isStopped = true;
+                    meshRenderer.enabled = false;
+                    headHPPanel.gameObject.SetActive(false);
+                    isIn = false;
+                }
+                else
+                {
+                    anim.enabled = true;
+                    if (navMeshAgent.isOnNavMesh)
+                        navMeshAgent.isStopped = false;
+                    meshRenderer.enabled = true;
+                    isIn = true;
+                }
+            }
+        }      
     }
 
     public void SetEnemyState(AIState state)
@@ -177,7 +212,8 @@ public class EnemyAi : BaseAi
                 isCanTrun = false;
                 navMeshAgent.speed = currentEnemyInfo.runSpeed;
                 navMeshAgent.stoppingDistance = currentEnemyInfo.atkDis / 100;
-                navMeshAgent.isStopped = false;
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.isStopped = false;
                 break;
             case AIState.ChaseOver:
                 StartCoroutine(ChaseOver());
@@ -195,7 +231,8 @@ public class EnemyAi : BaseAi
                     navMeshAgent.speed = currentEnemyInfo.runSpeed;
                     float randomNum = Random.Range(10f, 20f);
                     point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);
-                    navMeshAgent.destination = point;
+                    if (navMeshAgent.isOnNavMesh)
+                        navMeshAgent.destination = point;
                     if (CheckClipName("Run_1"))
                         anim.Play("Run_1");
                     else
@@ -257,7 +294,7 @@ public class EnemyAi : BaseAi
                     SetEnemyState(AIState.Idle);
                 }
                 if (canFly && navMeshAgent.baseOffset < 10) navMeshAgent.baseOffset += .05f;
-                attackTarget = GetNearTarget(player);
+                attackTarget = player;
                 float dis = GetDistanceWithTarget(DisUnit.M, attackTarget, true);
                 if (dis <= currentEnemyInfo.safeDistance)
                 {
@@ -276,7 +313,7 @@ public class EnemyAi : BaseAi
                 }
                 break;
             case AIState.Chase:
-                attackTarget = GetNearTarget(player);              
+                attackTarget = player;
                 if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, true))
                 {              
                    // Debug.Log("¹¥»÷¿ªÊ¼");

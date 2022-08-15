@@ -67,10 +67,11 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("ScoIsDead", 0);
             PlayerPrefs.SetInt("ApeIsDead", 0);
             PlayerPrefs.SetInt("DarIsDead", 0);
+            PlayerPrefs.SetInt("KunIsDead", 0);
             LevelMgr.LoadNextLv(1);
             PlayerPrefs.SetInt("GameOver", 1);
         });
-    }
+    }  
 
     private void Start()
     {
@@ -101,6 +102,7 @@ public class GameManager : MonoBehaviour
                 PlayerPrefs.SetInt("ScoIsDead", 0);
                 PlayerPrefs.SetInt("ApeIsDead", 0);
                 PlayerPrefs.SetInt("DarIsDead", 0);
+                PlayerPrefs.SetInt("KunIsDead", 0);
                 LevelMgr.LoadNextLv(1);
                 PlayerPrefs.SetInt("GameOver", 1);
             });

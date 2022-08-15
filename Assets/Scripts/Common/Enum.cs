@@ -31,6 +31,7 @@ public enum EnemyType
     Ï¬Çş,  
     ½ğÎÚ,
     ¾Ş¼×³æ,
+    ¾Şöï,
 }
 public enum EffectType
 {

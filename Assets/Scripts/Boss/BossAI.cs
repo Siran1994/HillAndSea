@@ -398,7 +398,8 @@ public class BossAI : BaseAi
     }
     private void StopNaviGation()
     {
-        navMeshAgent.isStopped = true;
+        if (navMeshAgent.isOnNavMesh)
+            navMeshAgent.isStopped = true;
         navMeshAgent.velocity = Vector3.zero;
     }
     private void ResuemNaviGation()
@@ -461,7 +462,8 @@ public class BossAI : BaseAi
 
     public void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
+        if (AtkPos)
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
     }
     public float AtkRadius = 3f;
     private  void AttackEvent()

@@ -69,7 +69,7 @@ public class PlayerCtrl : MonoBehaviour
     public void InitInfo(bool IsPlayScaleAni=false)
     {        
         RunSpeed = PlayerTable.Instance.runSpeed;
-
+        PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         if (PlayerModel.name == "文鳐(Clone)") //狮鹫(Clone)
             PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
@@ -129,7 +129,7 @@ public class PlayerCtrl : MonoBehaviour
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDRoot.NewText("+ " + (int)PlayerTable.Instance.hpReceiveRate * 0.3f, this.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                HUDRoot.NewText("+ " + (int)(PlayerTable.Instance.hpReceiveRate * 0.3f), this.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }

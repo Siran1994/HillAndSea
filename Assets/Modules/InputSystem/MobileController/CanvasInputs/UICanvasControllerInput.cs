@@ -35,6 +35,7 @@ namespace StarterAssets
             EatBtn.gameObject.SetActive(false);
             RunBtn.onClick.AddListener(delegate
             {
+                
                 MusicManager.Instance.PlaySound(12);
                 RunEffect.SetActive(true);
                 PlayerCtrl.Instance.RunSpeed += OtherSetting.Instance.Speed;

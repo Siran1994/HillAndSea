@@ -83,12 +83,7 @@ public class BaseAi : MonoBehaviour
             return dis;
     }    
 
-    public GameObject GetNearTarget(GameObject target)
-    {       
-        float dis = GetDistanceWithTarget(DisUnit.M, target);
-        GameObject nearObj = target;       
-        return nearObj;
-    }
+   
     /// <summary>
     /// 遍历是否存在某一动画
     /// </summary>

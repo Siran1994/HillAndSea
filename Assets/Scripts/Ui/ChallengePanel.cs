@@ -8,6 +8,7 @@ public class ChallengePanel : MonoBehaviour
     public Button ScoBtn;//巨蝎
     public Button ApeBtn;//猿猴
     public Button DarBtn;//猿猴
+    public Button KunBtn;//巨鲲
 
     public GameObject BossPanel;
     public Text tip1, tip2;
@@ -54,7 +55,18 @@ public class ChallengePanel : MonoBehaviour
             }
             else
                 BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(false);
-        }        
+        }
+        if (PlayerTable.Instance.lv >= 40)
+        {
+            BossItems[3].GetChild(1).gameObject.SetActive(false);
+            if (PlayerPrefs.GetInt("KunIsDead", 0) == 1)
+            {
+                BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(true);
+                DarBtn.enabled = false;
+            }
+            else
+                BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(false);
+        }
     }
 
     private void Start()
@@ -70,6 +82,10 @@ public class ChallengePanel : MonoBehaviour
         DarBtn.onClick.AddListener(delegate
         {
             ShowBossChallengePanel(2);
+        });
+        KunBtn.onClick.AddListener(delegate
+        {
+            ShowBossChallengePanel(3);
         });
         ReturnBtn.onClick.AddListener(delegate 
         {
@@ -125,6 +141,19 @@ public class ChallengePanel : MonoBehaviour
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 2);
+                    EnterBtn.onClick.RemoveAllListeners();
+                });
+                break;
+            case 3:
+                tip1.text = "推荐等级: 45";
+                tip2.text = "是否进入无尽大海,挑战惊天巨鲲?";
+                BossImg.sprite = BossIcons[3];
+                BossPanel.SetActive(true);
+                EnterBtn.onClick.AddListener(delegate
+                {
+                    MusicManager.Instance.PlaySound(16);
+                    this.gameObject.SetActive(false);
+                    Messenger.Broadcast("EnterBossScene", 3);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
