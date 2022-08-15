@@ -1540,6 +1540,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6044834736986982479}
   - component: {fileID: 6082437129738153913}
+  - component: {fileID: 166478578256976850}
   - component: {fileID: 6082437129738153912}
   - component: {fileID: 6082437129738153919}
   - component: {fileID: 6082437129738153918}
@@ -1578,7 +1579,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6388428115252433653}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: d8b652ac74a7f7e4c8433b19ba85cdbf, type: 2}
   m_CullingMode: 0
@@ -1589,6 +1590,19 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!114 &166478578256976850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6388428115252433653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f54348e52e5d15b4a9793a5a8766a548, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bossAI: {fileID: 6082437129738153912}
 --- !u!114 &6082437129738153912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1894,7 +1908,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 8.12
+      value: 9.82
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

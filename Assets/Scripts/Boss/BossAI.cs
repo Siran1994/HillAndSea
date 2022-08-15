@@ -77,6 +77,8 @@ public class BossAI : BaseAi
         headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName, currentEnemyInfo.headPortrait);
         isDying = false;
         atkTime = 0;
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         effectPosObj = transform.GetChild(2).gameObject;
         SetBossState(AIState.Idle);
         StartCoroutine("Timer");        
@@ -85,6 +87,8 @@ public class BossAI : BaseAi
     }
     private void FixedUpdate()
     {
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         UpdateStateInfo(); 
         if (isFocusPlayer)FocusPlayer();
     }
@@ -107,6 +111,8 @@ public class BossAI : BaseAi
     }
     public void SetBossState(AIState state)
     {
+        if (enemyType==EnemyType.¾Þöï)
+            return;
         if (bossState == AIState.Die) return;
         lastState = bossState;
         bossState = state;
@@ -194,7 +200,8 @@ public class BossAI : BaseAi
     }
     public void UpdateStateInfo()
     {
-       // Debug.Log(bossState);
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         switch (bossState)
         {
             case AIState.Idle:
@@ -298,6 +305,8 @@ public class BossAI : BaseAi
     }
     private void Attack()
     {
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         StopNaviGation();
         if (lastState == AIState.Skill)//»ðÇò
         {
@@ -329,6 +338,8 @@ public class BossAI : BaseAi
     }
     private void ShotBall()
     {
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         PlaySound(skill);
         if (enemyType == EnemyType.»ðÁú)
             throwProp = Instantiate(Resources.Load<GameObject>("Effect/FireHR"), shotPoint.transform);   
@@ -343,7 +354,9 @@ public class BossAI : BaseAi
     }
     private void ThrowProp()
     {
-         throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
+        if (enemyType == EnemyType.¾Þöï)
+            return;
+        throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
     }    
     public void UpdateEnemyHp(float damage)
     {
@@ -412,7 +425,7 @@ public class BossAI : BaseAi
         transform.rotation = Quaternion.Slerp(transform.rotation, landRotation, Time.deltaTime * 2f);
     }
     private string GetAtkClip()
-    {
+    {       
         if (!CheckClipName("Atk_2")) return "Atk_1";
         float num = Random.Range(0f, 1f);
         if (num < 0.5f) return "Atk_1";
@@ -468,6 +481,8 @@ public class BossAI : BaseAi
     public float AtkRadius = 3f;
     private  void AttackEvent()
     {
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         PlaySound(atk);
         if (PlayerCtrl.Instance.isDying == false)
         {
@@ -503,6 +518,8 @@ public class BossAI : BaseAi
 
     private void AttackOverEvent()
     {
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         normalAtkCount++;       
         isFocusPlayer = true;       
         if (!anim.GetBool("isDizzy") && !isSkillTime)
@@ -546,6 +563,8 @@ public class BossAI : BaseAi
     }
     IEnumerator Timer()
     {
+        if (enemyType == EnemyType.¾Þöï)
+           yield return null;
         while (true)
         {
             yield return new WaitForSeconds(1);
