@@ -270,7 +270,7 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 6 || lv == 12 || lv== 22 || lv == 32 || lv == 42)
         {
-           // Messenger.Broadcast("BossComingEvent");
+            Messenger.Broadcast("BossComingEvent");
         }
     }
 
@@ -278,13 +278,13 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 16 || lv == 26 || lv == 36 || lv == 46)
         {
-            //Messenger.Broadcast("EggComingEvent");
+            Messenger.Broadcast("EggComingEvent");
         }
     }
 
     public void ShowChaseAiComing(int lv)
     {
-        if (lv == 2 || lv == 13 || lv == 24 || lv == 34 || lv == 44)
+        if (lv == 13 || lv == 24 || lv == 34 || lv == 44)
         {
             Messenger.Broadcast("ChaseAiComingEvent");
         }

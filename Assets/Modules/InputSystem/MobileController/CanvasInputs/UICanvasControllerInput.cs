@@ -16,12 +16,15 @@ namespace StarterAssets
         public Button ChallengeBtn;
         public GameObject ChallengeTip;
         public Button EvolveBtn;
-        public Button EatBtn;
-        public Button ExpUpBtn;
+        public Button EatBtn;       
         public Text expText;
         public BtnWave bigUpWave;
-        public Image SpeedCD;     
-      
+        public Image SpeedCD;
+
+        public Button ExpUpBtn;
+        public Button EggCallBtn;
+        public Button OnLineBtn;
+
         public GameObject RunEffect;
         private void Start()
         {
@@ -82,7 +85,25 @@ namespace StarterAssets
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
                     expText.text = "经验提升";
+                    totalTime = 180;
                 });
+            });
+            EggCallBtn.onClick.AddListener(delegate
+            {
+                EggCallBtn.enabled = false;
+                MusicManager.Instance.PlaySound(12);
+                GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
+                Messenger.Broadcast("EggComingEvent");
+                TimeManager.DelayCallBack(10, delegate
+                {
+                    EggCallBtn.enabled = true;
+                });
+            });
+            OnLineBtn.onClick.AddListener(delegate
+            {
+                OnLineBtn.enabled = false;
+                MusicManager.Instance.PlaySound(12);
+                GameManager.Instance.ShowMissonTips("请给予在线奖励!");               
             });
         }
         float totalTime = 180;

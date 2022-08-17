@@ -51,7 +51,7 @@ public class PlayerCtrl : MonoBehaviour
 
     public bool canMove = true;
     public bool isDie = false;
-    public bool isDying = false;
+    public bool isGod = false;
     public OutlineEffect outlineEffect;
     void Awake()
     {
@@ -237,7 +237,7 @@ public class PlayerCtrl : MonoBehaviour
         _animator.Play("Die");      
         canMove = false;        
         isAutoRecive = false;
-        isDying = true;
+        isGod = true;
         TimeManager.DelayCallBack(3f, delegate
         {
             MusicManager.Instance.PlaySound(2);

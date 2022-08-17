@@ -18,7 +18,7 @@ public class BossDoor : MonoBehaviour
                 case "DesertSceneDoor": bs_name = "魔鏖巨蝎"; sc_name = "黄金沙漠"; PlayerPrefs.SetInt("SceneId", 0); break;
                 case "ForestSceneDoor": bs_name = "齐天巨猿"; sc_name = "旷野森林"; PlayerPrefs.SetInt("SceneId", 1); break;
                 case "VolcanoSceneDoor": bs_name = "炼狱魔龙"; sc_name = "炎热地狱"; PlayerPrefs.SetInt("SceneId", 2); break;
-                case "SeaSceneDoor": bs_name = "惊天巨鲲"; sc_name = "无尽大海"; PlayerPrefs.SetInt("SceneId", 3); break;
+                case "SeaSceneDoor": bs_name = "噬月巨鲲"; sc_name = "无尽大海"; PlayerPrefs.SetInt("SceneId", 3); break;
             }
             if (transform.name == "BigSceneDoor")
             {

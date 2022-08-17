@@ -76,9 +76,7 @@ public class BossAI : BaseAi
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
         headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName, currentEnemyInfo.headPortrait);
         isDying = false;
-        atkTime = 0;
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+        atkTime = 0;       
         effectPosObj = transform.GetChild(2).gameObject;
         SetBossState(AIState.Idle);
         StartCoroutine("Timer");        
@@ -86,9 +84,7 @@ public class BossAI : BaseAi
         if (!skillIndicator) skillIndicator = Instantiate(Resources.Load<GameObject>("Effect/SkillArea").GetComponent<SkillIndicator>());
     }
     private void FixedUpdate()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+    {      
         UpdateStateInfo(); 
         if (isFocusPlayer)FocusPlayer();
     }
@@ -110,9 +106,7 @@ public class BossAI : BaseAi
         }      
     }
     public void SetBossState(AIState state)
-    {
-        if (enemyType==EnemyType.¾Þöï)
-            return;
+    {       
         if (bossState == AIState.Die) return;
         lastState = bossState;
         bossState = state;
@@ -199,9 +193,7 @@ public class BossAI : BaseAi
         }
     }
     public void UpdateStateInfo()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+    {        
         switch (bossState)
         {
             case AIState.Idle:
@@ -296,7 +288,8 @@ public class BossAI : BaseAi
                 }
                 else
                     anim.SetBool("isWalk", true);
-                navMeshAgent.destination = chaseTarget.position;
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.destination = chaseTarget.position;
                 break;
             case AIState.Die:
                 if (navMeshAgent.baseOffset > 0) navMeshAgent.baseOffset -= 0.1f;
@@ -304,9 +297,7 @@ public class BossAI : BaseAi
         }
     }
     private void Attack()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+    {      
         StopNaviGation();
         if (lastState == AIState.Skill)//»ðÇò
         {
@@ -337,9 +328,7 @@ public class BossAI : BaseAi
         }
     }
     private void ShotBall()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+    {      
         PlaySound(skill);
         if (enemyType == EnemyType.»ðÁú)
             throwProp = Instantiate(Resources.Load<GameObject>("Effect/FireHR"), shotPoint.transform);   
@@ -353,9 +342,7 @@ public class BossAI : BaseAi
             throwProp = Instantiate(Resources.Load<GameObject>("Effect/RockCubicA"), shotPoint.transform);        
     }
     private void ThrowProp()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+    {       
         throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
     }    
     public void UpdateEnemyHp(float damage)
@@ -417,7 +404,8 @@ public class BossAI : BaseAi
     }
     private void ResuemNaviGation()
     {
-        navMeshAgent.isStopped = false;
+        if (navMeshAgent.isOnNavMesh)
+            navMeshAgent.isStopped = false;
     }
     private void FocusPlayer()
     {
@@ -480,11 +468,9 @@ public class BossAI : BaseAi
     }
     public float AtkRadius = 3f;
     private  void AttackEvent()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+    {       
         PlaySound(atk);
-        if (PlayerCtrl.Instance.isDying == false)
+        if (PlayerCtrl.Instance.isGod == false)
         {
             Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
             if (enemyType == EnemyType.ÑªÔ³)
@@ -517,9 +503,7 @@ public class BossAI : BaseAi
     }
 
     private void AttackOverEvent()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-            return;
+    {       
         normalAtkCount++;       
         isFocusPlayer = true;       
         if (!anim.GetBool("isDizzy") && !isSkillTime)
@@ -562,9 +546,7 @@ public class BossAI : BaseAi
         SetBossState(GetRandomBossState());
     }
     IEnumerator Timer()
-    {
-        if (enemyType == EnemyType.¾Þöï)
-           yield return null;
+    {       
         while (true)
         {
             yield return new WaitForSeconds(1);

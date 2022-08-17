@@ -177,7 +177,21 @@ public class PlayerModelCtrl : MonoBehaviour
                     Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                 }
-                
+
+                switch (CurrentEnemy.enemyType)
+                {
+                    case EnemyType.¾Þöï:
+                        TimeManager.DelayCallBack(1f, delegate
+                        {
+                            GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
+                            PlayerPrefs.SetInt("KunIsDead", 1);
+                            MusicManager.Instance.PlayMusic(2, 0);
+                            GameManager.Instance.WinPanel.SetActive(true);
+                        });
+                        break;
+                }
+
+
                 TimeManager.DelayCallBack(1f, delegate
                 {
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
@@ -222,16 +236,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                        MusicManager.Instance.PlayMusic(2, 0);
                                        GameManager.Instance.WinPanel.SetActive(true);
                                    });
-                                   break;
-                               case EnemyType.¾Þöï:
-                                   TimeManager.DelayCallBack(1f, delegate
-                                   {
-                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>¾ªÌì¾Þöï</color>!");
-                                       PlayerPrefs.SetInt("KunIsDead", 1);
-                                       MusicManager.Instance.PlayMusic(2, 0);
-                                       GameManager.Instance.WinPanel.SetActive(true);
-                                   });
-                                   break;
+                                   break;                             
                            }
                        });
                    });

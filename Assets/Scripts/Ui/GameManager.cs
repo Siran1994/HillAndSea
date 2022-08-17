@@ -133,6 +133,7 @@ public class GameManager : MonoBehaviour
 
             TimeManager.DelayCallBack(0.3f, delegate
              {
+                 MusicManager.Instance.PlaySound(24);
                  PlayerCtrl.Instance._animator.Play("Blend Tree");
                  PlayerCtrl.Instance.canMove = true;
                  Messenger.Broadcast("InitData");
@@ -141,7 +142,7 @@ public class GameManager : MonoBehaviour
              });
             TimeManager.DelayCallBack(3, delegate
              {
-                 PlayerCtrl.Instance.isDying = false;
+                 PlayerCtrl.Instance.isGod = false;
              });
         });      
     }

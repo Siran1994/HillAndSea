@@ -260,7 +260,7 @@ SkinnedMeshRenderer:
   m_SortingOrder: 0
   serializedVersion: 2
   m_Quality: 0
-  m_UpdateWhenOffscreen: 0
+  m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
   m_Mesh: {fileID: -8870886256725475529, guid: 412ec34239c610a4c82bd0caae8589a7, type: 3}
   m_Bones:
@@ -1541,14 +1541,14 @@ GameObject:
   - component: {fileID: 6044834736986982479}
   - component: {fileID: 6082437129738153913}
   - component: {fileID: 166478578256976850}
-  - component: {fileID: 6082437129738153912}
+  - component: {fileID: 1735690504164279161}
   - component: {fileID: 6082437129738153919}
   - component: {fileID: 6082437129738153918}
   - component: {fileID: 6082437129738153917}
   - component: {fileID: 6082437129738153916}
   m_Layer: 7
   m_Name: "\u5DE8\u9CB2"
-  m_TagString: Boss
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1579,9 +1579,9 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6388428115252433653}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d8b652ac74a7f7e4c8433b19ba85cdbf, type: 2}
+  m_Controller: {fileID: 9100000, guid: ec861ee019bf82849aa6cd742c682b37, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -1602,8 +1602,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f54348e52e5d15b4a9793a5a8766a548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossAI: {fileID: 6082437129738153912}
---- !u!114 &6082437129738153912
+  bossAI: {fileID: 1735690504164279161}
+  audioClips:
+  - {fileID: 8300000, guid: 3b71620014c94ff458b7fff677647f8f, type: 3}
+  - {fileID: 8300000, guid: 6f04d7dfda65f224b8de7d9f069e91fb, type: 3}
+  - {fileID: 8300000, guid: b533c10ee25fc9d4298375af0388b50b, type: 3}
+  - {fileID: 8300000, guid: 968b3d56e6d410d4c8d8f25cd3aad252, type: 3}
+  - {fileID: 8300000, guid: 3344ca5a52bd2674985c34f1b803568e, type: 3}
+  - {fileID: 8300000, guid: 35369f1caa8c12a40a205719b3c81206, type: 3}
+  - {fileID: 8300000, guid: c6a272d99336b5f4da90848db09b4952, type: 3}
+--- !u!114 &1735690504164279161
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1612,47 +1620,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 6388428115252433653}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76131a07b17d23e42b98cc7cbc1adb2d, type: 3}
+  m_Script: {fileID: 11500000, guid: e1b4e81d22af17149aadb5a1e2dd0f2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  atkTime: 1.5
+  atkTime: 1
   canFly: 0
   isAttack: 0
   navMeshAgent: {fileID: 0}
   anim: {fileID: 0}
   audioSource: {fileID: 0}
-  atk: {fileID: 8300000, guid: bd9b4055d2bcb684b80e85b34d37b798, type: 3}
-  hurt: {fileID: 8300000, guid: a581c1c45b92d00499c62327606fb554, type: 3}
-  die: {fileID: 0}
-  skill: {fileID: 8300000, guid: eb08af742181a2c438f8ae8db409dc55, type: 3}
+  atk: {fileID: 8300000, guid: 919c609e04104aa488368122227e25d6, type: 3}
+  hurt: {fileID: 8300000, guid: 919c609e04104aa488368122227e25d6, type: 3}
+  die: {fileID: 8300000, guid: 919c609e04104aa488368122227e25d6, type: 3}
+  skill: {fileID: 0}
   enemyType: 24
-  bossState: 0
-  skillIndicator: {fileID: 0}
-  fightTime: 0
-  atkCount: 0
-  isSkillTime: 0
-  hurtPoint: {fileID: 0}
-  shotPoint: {fileID: 0}
-  skillCount: 0
-  body:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  ang: 0
-  headEffect: {fileID: 0}
-  smokePoint: {fileID: 0}
-  AICollider: {fileID: 6082437129738153918}
-  AITrigger: {fileID: 6082437129738153917}
-  dissolve: {fileID: 6082437129738153916}
-  player: {fileID: 0}
-  hpPanel: {fileID: 5449726896659009990}
-  isDying: 0
-  isBorn: 0
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -1673,11 +1654,18 @@ MonoBehaviour:
     atkDis: 0
     prefab: {fileID: 0}
     headPortrait: {fileID: 0}
-  effectPosObj: {fileID: 0}
+  isDying: 0
+  isBorn: 0
+  AICollider: {fileID: 6082437129738153918}
+  AITrigger: {fileID: 6082437129738153917}
+  AIState: 0
+  hpPanel: {fileID: 5449726896659009990}
+  dieTime: 0
+  dissolve: {fileID: 6082437129738153916}
+  player: {fileID: 0}
   OutLineNode: {fileID: 6328307534188466233}
-  AtkPos: {fileID: 0}
   OutDoor: {fileID: 0}
-  AtkRadius: 3
+  isChaseAi: 0
 --- !u!195 &6082437129738153919
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1685,7 +1673,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6388428115252433653}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 4
   m_Speed: 3.5
@@ -1866,6 +1854,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6044834736986982479}
     m_Modifications:
+    - target: {fileID: 2290214460693389910, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -1908,7 +1900,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 9.82
+      value: 9.97
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

@@ -1,0 +1,91 @@
+using System.Collections;
+using UnityEngine;
+
+
+public class JuKun : MonoBehaviour
+{
+    public static JuKun Instance;
+
+    public EnemyAi bossAI;
+
+    public AudioClip[] audioClips;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+    private void Start()
+    {
+        bossAI.PlaySound(audioClips[0]);
+
+        TimeManager.DelayCallBack(5, delegate
+        {
+            bossAI.PlaySound(audioClips[1]);
+            StartCoroutine(Skill1());
+            GameManager.Instance.ShowMissonTips("噬月巨鲲正在释放水龙卷攻击,请注意躲避!");
+        });
+
+        TimeManager.DelayCallBack(35, delegate
+        {
+            bossAI.PlaySound(audioClips[1]);
+            StartCoroutine(Skill2());
+            GameManager.Instance.ShowMissonTips("噬月巨鲲正在释放浪花冲击,请注意躲避!");
+        });
+        TimeManager.DelayCallBack(45, delegate
+        {
+            bossAI.PlaySound(audioClips[1]);
+            StartCoroutine(Skill3());
+            GameManager.Instance.ShowMissonTips("场上出现水护盾,进入躲避可免疫伤害!");
+        });
+    }
+
+    IEnumerator Skill1()
+    {
+        bossAI.PlaySound(audioClips[4]);
+        Messenger.Broadcast("Skill1", bossAI.player.transform.position);
+        yield return new WaitForSeconds(5);
+        bossAI.PlaySound(audioClips[2]);
+        yield return new WaitForSeconds(5);
+        if (PlayerCtrl.Instance.isDie)
+        {
+            StopCoroutine(Skill1());
+            yield return null;
+        }
+        else
+            StartCoroutine(Skill1());
+    }
+
+    IEnumerator Skill2()
+    {
+        bossAI.PlaySound(audioClips[5]);
+        Messenger.Broadcast("Skill2", bossAI.player.transform.position);
+        yield return new WaitForSeconds(3);
+        bossAI.PlaySound(audioClips[3]);
+        yield return new WaitForSeconds(3);
+       
+        if (PlayerCtrl.Instance.isDie)
+        {
+            StopCoroutine(Skill2());
+            yield return null;
+        }
+        else
+            StartCoroutine(Skill2());
+    }
+
+    IEnumerator Skill3()
+    {
+        bossAI.PlaySound(audioClips[6]);
+        Messenger.Broadcast("Skill3", bossAI.player.transform.position);
+        yield return new WaitForSeconds(5);
+        bossAI.PlaySound(audioClips[3]);
+        yield return new WaitForSeconds(15);
+      
+        if (PlayerCtrl.Instance.isDie)
+        {
+            StopCoroutine(Skill3());
+            yield return null;
+        }
+        else
+            StartCoroutine(Skill3());
+    }
+}

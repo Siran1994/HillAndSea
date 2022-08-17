@@ -76,16 +76,14 @@ public class EnemyBorn : MonoBehaviour
                 InitEnemy();
             isPlayerIn = true;
             RecycleOrSetFreeEnemy(true);
-        }
-            
+        }            
     }
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
         {            
             if(inits!=null)
-                StopCoroutine(inits);
-          //  RecycleOrSetFreeEnemy(false);
+                StopCoroutine(inits);        
             isPlayerIn = false;
         }
     }
@@ -104,10 +102,8 @@ public class EnemyBorn : MonoBehaviour
     {
         for (int i = 0; i < transform.childCount; i++)
         {
-            if (i!=0)
-            {
+            if (i != 0)
                 transform.GetChild(i).gameObject.SetActive(isSetFree);
-            }           
         }
     }
 

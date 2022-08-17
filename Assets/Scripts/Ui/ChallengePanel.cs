@@ -62,7 +62,7 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("KunIsDead", 0) == 1)
             {
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                DarBtn.enabled = false;
+                KunBtn.enabled = false;
             }
             else
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(false);
@@ -146,7 +146,7 @@ public class ChallengePanel : MonoBehaviour
                 break;
             case 3:
                 tip1.text = "推荐等级: 45";
-                tip2.text = "是否进入无尽大海,挑战惊天巨鲲?";
+                tip2.text = "是否进入无尽大海,挑战噬月巨鲲?";
                 BossImg.sprite = BossIcons[3];
                 BossPanel.SetActive(true);
                 EnterBtn.onClick.AddListener(delegate

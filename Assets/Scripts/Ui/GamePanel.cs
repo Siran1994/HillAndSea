@@ -313,6 +313,15 @@ public class GamePanel : MonoBehaviour
                                      GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
                                  });
                                  break;
+                             case "神兽":
+                                 SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
+                                 GameManager.Instance.ShowMissonTips("<color=#ffff00>噬月巨鲲</color>已出现,请前往传送门挑战!");
+                                 Messenger.Broadcast("BossChallenge");
+                                 TimeManager.DelayCallBack(6f, delegate
+                                 {
+                                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(3);
+                                 });
+                                 break;
                          }
 
                      });

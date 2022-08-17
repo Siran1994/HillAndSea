@@ -44,7 +44,7 @@ public class EnemyAi : BaseAi
     public Transform OutLineNode;
     SkinnedMeshRenderer meshRenderer;
     bool isIn = true;
-  
+    public GameObject OutDoor;
     private void Awake()
     {        
         if (dissolve != null)
@@ -55,6 +55,12 @@ public class EnemyAi : BaseAi
         colliderPos = AICollider.center;
         headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
+        if (enemyType == EnemyType.¾Þöï)
+        {
+            OutDoor = GameObject.Find("SeaScene/BigSceneDoor").gameObject;
+        }
+        if (OutDoor)
+            OutDoor.SetActive(false);
     }
 
     private void Start()
@@ -148,12 +154,14 @@ public class EnemyAi : BaseAi
     float currentRSpeed = 0;
     void FixedUpdate()
     {
-        if (isIn || isChaseAi)
+        if (isIn || isChaseAi|| enemyType == EnemyType.¾Þöï)
             UpdateStateInfo();
     }
 
     private void LateUpdate()
     {
+        if (enemyType == EnemyType.¾Þöï)
+            return;
         if (isChaseAi == false)
         {
             if (Time.frameCount % 50 == 0)
@@ -199,8 +207,10 @@ public class EnemyAi : BaseAi
                 else
                     point = startPoint;
                 isChaseOver = false;
-                if (!navMeshAgent.isOnNavMesh) { Debug.Log("====Íø¸ñÍâ====="); SetEnemyState(AIState.Idle); }
-                navMeshAgent.destination = point;
+                if (!navMeshAgent.isOnNavMesh)
+                    SetEnemyState(AIState.Idle);
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.destination = point;
                 navMeshAgent.speed = currentEnemyInfo.walkSpeed;
                 navMeshAgent.stoppingDistance = 0;
                 break;
@@ -334,7 +344,8 @@ public class EnemyAi : BaseAi
                     navMeshAgent.velocity = Vector3.zero;
                     return;
                 }
-                navMeshAgent.destination = attackTarget.transform.position;
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.destination = attackTarget.transform.position;
                 if (!canFly)
                 {
                     if (CheckClipName("Run_1"))
@@ -442,7 +453,7 @@ public class EnemyAi : BaseAi
     public void AttackEvent()
     {
         PlaySound(atk);
-        if (PlayerCtrl.Instance.isDying == false)
+        if (PlayerCtrl.Instance.isGod == false)
         {
             if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
             {
@@ -472,7 +483,7 @@ public class EnemyAi : BaseAi
         }
         else
             anim.Play("Fly_01");
-        if (navMeshAgent.enabled)
+        if (navMeshAgent.isOnNavMesh)
             navMeshAgent.isStopped = false;
         SetEnemyState(AIState.Chase);
     }
@@ -520,6 +531,8 @@ public class EnemyAi : BaseAi
                 dissolve.HurtFade();
             }             
         }
+        if (enemyType == EnemyType.¾Þöï)
+            return;
 
         if (isChaseAi == false)
         {
@@ -604,7 +617,15 @@ public class EnemyAi : BaseAi
                     SetEnemyState(AIState.Idle);
                 }
             });
-            
+
+        if (OutDoor)
+        {
+            TimeManager.DelayCallBack(3, delegate
+            {
+                OutDoor.SetActive(true);
+                OutDoor.transform.localPosition = transform.localPosition;
+            });
+        }        
     }
 
     Vector3 RandomPoint(Vector3 center, float range)
