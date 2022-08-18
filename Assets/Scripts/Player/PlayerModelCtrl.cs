@@ -89,7 +89,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     isFirst = false;
                 }
                 CurrentEnemy.UpdateEnemyHp(damage);
-                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);              
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                 Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -112,7 +112,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             return;
                         tmpBossAI.UpdateEnemyHp(damage);
                         CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                        // PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
                         Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                         if (tmpBossAI.currentEnemyInfo.hp <= 0)
                             tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -233,8 +233,8 @@ public class PlayerModelCtrl : MonoBehaviour
                                    {
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
                                        PlayerPrefs.SetInt("DarIsDead", 1);
-                                       MusicManager.Instance.PlayMusic(2, 0);
-                                       GameManager.Instance.WinPanel.SetActive(true);
+                                     //  MusicManager.Instance.PlayMusic(2, 0);
+                                     //  GameManager.Instance.WinPanel.SetActive(true);
                                    });
                                    break;                             
                            }

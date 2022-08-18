@@ -46,7 +46,7 @@ public class JuKun : MonoBehaviour
         yield return new WaitForSeconds(5);
         bossAI.PlaySound(audioClips[2]);
         yield return new WaitForSeconds(5);
-        if (PlayerCtrl.Instance.isDie)
+        if (PlayerCtrl.Instance.isDie|| bossAI.isDying)
         {
             StopCoroutine(Skill1());
             yield return null;
@@ -62,8 +62,8 @@ public class JuKun : MonoBehaviour
         yield return new WaitForSeconds(3);
         bossAI.PlaySound(audioClips[3]);
         yield return new WaitForSeconds(3);
-       
-        if (PlayerCtrl.Instance.isDie)
+
+        if (PlayerCtrl.Instance.isDie || bossAI.isDying)
         {
             StopCoroutine(Skill2());
             yield return null;
@@ -79,8 +79,8 @@ public class JuKun : MonoBehaviour
         yield return new WaitForSeconds(5);
         bossAI.PlaySound(audioClips[3]);
         yield return new WaitForSeconds(15);
-      
-        if (PlayerCtrl.Instance.isDie)
+
+        if (PlayerCtrl.Instance.isDie || bossAI.isDying)
         {
             StopCoroutine(Skill3());
             yield return null;

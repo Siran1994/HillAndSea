@@ -6,8 +6,8 @@ public enum bl_Guidance
     Recover,
     Damage,   
 }
-
-public class bl_HUDText : MonoBehaviour {
+public class bl_HUDText : MonoBehaviour
+{
    
     public Transform CanvasParent;   
     public GameObject TextPrefab;
@@ -51,9 +51,7 @@ public class bl_HUDText : MonoBehaviour {
                     if (DestroyTextOnDeath)
                     {
                         if (texts[i].Rect)
-                        {
-                            Destroy(texts[i].Rect.gameObject);
-                        }
+                            Destroy(texts[i].Rect.gameObject, 2f);
                         texts[i] = null;
                     }
                     texts.Remove(texts[i]);
@@ -65,7 +63,7 @@ public class bl_HUDText : MonoBehaviour {
               
                 if (texts[i].m_Color.a <= 0f)
                 {
-                    Destroy(texts[i].Rect.gameObject);
+                    Destroy(texts[i].Rect.gameObject,2f);
                     texts[i] = null;
                     texts.Remove(texts[i]);
                 }
@@ -101,7 +99,8 @@ public class bl_HUDText : MonoBehaviour {
                         //Convert position to view port
                         Vector2 v = MCamera.WorldToViewportPoint(position);
                         //configure each text
-                        texts[i].m_Text.fontSize = ((int)(((mov / 2) * 1)) + texts[i].m_Size) / 2;
+                        var fontsize= ((int)(((mov / 2) * 1)) + texts[i].m_Size) / 2;
+                        texts[i].m_Text.fontSize = Mathf.Clamp(fontsize, 85, 105);
                         texts[i].m_Text.text = texts[i].m_text;
                         Vector2 size = GUI.skin.label.CalcSize(new GUIContent(texts[i].m_text));
 

@@ -53,7 +53,7 @@ public class BuildSetting
         PlayerSettings.productName = GetAppName();//项目名
 
         //去掉未使用到的引擎代码（IOS 会奔溃）
-        PlayerSettings.stripEngineCode = false;
+        PlayerSettings.stripEngineCode = true;
 
         PlayerSettings.runInBackground = true;//后台运行         
     }
