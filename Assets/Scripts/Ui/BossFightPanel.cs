@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+
 public class BossFightPanel : MonoBehaviour
 {
     public Sprite[] BossIcons;
@@ -18,6 +19,7 @@ public class BossFightPanel : MonoBehaviour
         Bg.DOFade(0, 0.2f);
         ReturnBtn.onClick.AddListener(delegate
         {
+             ADManager._instance.onEvent("firstClickLater");
             Bg.DOFade(0, 0.1f);
             gameObject.transform.DOScale(Vector3.zero, 0.5f)
             .OnComplete(delegate
@@ -31,6 +33,7 @@ public class BossFightPanel : MonoBehaviour
     }   
     public void ShowBossChallengePanel(int index)
     {
+        ADManager._instance.onEvent("firstBossChallengeGuidance");
         gameObject.SetActive(true);
         Bg.DOFade(0.8f, 1);
         Node.DOLocalMoveY(0, 1f).SetEase(Ease.OutBounce);
@@ -41,6 +44,7 @@ public class BossFightPanel : MonoBehaviour
                 BossImg.sprite = BossIcons[0];              
                 EnterBtn.onClick.AddListener(delegate
                 {
+                     ADManager._instance.onEvent("firstClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 0);
@@ -51,32 +55,35 @@ public class BossFightPanel : MonoBehaviour
                 BossImg.sprite = BossIcons[1];               
                 EnterBtn.onClick.AddListener(delegate
                 {
+                     ADManager._instance.onEvent("secondClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 1);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
-            case 2:               
-                BossImg.sprite = BossIcons[2];              
+            case 2:
+                BossImg.sprite = BossIcons[2];
                 EnterBtn.onClick.AddListener(delegate
                 {
+                    ADManager._instance.onEvent("thirdClickBossChallenge");                   
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 2);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
-            case 3:
-                BossImg.sprite = BossIcons[3];
+            case 3:               
+                BossImg.sprite = BossIcons[3];              
                 EnterBtn.onClick.AddListener(delegate
                 {
+                    ADManager._instance.onEvent("fourthClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 3);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
-                break;
+                break;           
         }
     }
 }

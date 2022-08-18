@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
 
     private void Init()
     {
+         ADManager._instance.onEvent("enterGameInterface");
         Application.targetFrameRate = 30;
         progress.fillAmount = 0;
         if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
@@ -58,6 +59,7 @@ public class GameManager : MonoBehaviour
 
     public void Turn()
     {
+         ADManager._instance.onEvent("clickReborn");
         PlayerPrefs.SetInt("isFirstGame", 1);
         PlayerPrefs.SetInt("isHaveRole", 0);
         LoadingPanel.SetActive(true);
@@ -88,11 +90,13 @@ public class GameManager : MonoBehaviour
         ResumeBtn.onClick.AddListener(delegate   //继续游戏
         {
             PlayerPrefs.SetInt("GameOver", 2);
-            WinPanel.SetActive(false);          
+            WinPanel.SetActive(false);
+             ADManager._instance.onEvent("clickContinue");
         });
 
         TurnBtn.onClick.AddListener(delegate     //轮回转世
         {
+             ADManager._instance.onEvent("clickReborn");
             PlayerPrefs.SetInt("isFirstGame", 1);
             PlayerPrefs.SetInt("isHaveRole", 0);
             LoadingPanel.SetActive(true);
@@ -115,17 +119,20 @@ public class GameManager : MonoBehaviour
         });
         ReStartBtn.onClick.AddListener(delegate
         {
+             ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
             LoadingPanel.SetActive(true);
             progress.fillAmount = 0;
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {
-                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp / 2;
+                PlayerTable.Instance.exp = 0;
                 LevelMgr.LoadNextLv(1);
             });
         });
         AdReceiveBtn.onClick.AddListener(delegate 
         {
+             ADManager._instance.onEvent("clickResurrection");
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
             PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;

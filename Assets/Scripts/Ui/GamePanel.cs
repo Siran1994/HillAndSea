@@ -114,6 +114,8 @@ public class GamePanel : MonoBehaviour
             if (expProgress.fillAmount < 1)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
+                if (PlayerTable.Instance.lv > 50)
+                    OtherSetting.Instance.ScaleRate = Vector3.zero;
                 PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
                 TimeManager.DelayCallBack(1f, delegate
@@ -164,52 +166,7 @@ public class GamePanel : MonoBehaviour
                 }
             }
         }
-    }
-
-    //private void UpdatePlayerExp(float exp)//更新经验值
-    //{
-    //    MusicManager.Instance.PlaySound(6);
-    //    GameManager.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)exp* rate + "</color>点经验");
-    //    if (exp > PlayerTable.Instance.maxExp)
-    //    {
-    //        extraExp = exp - PlayerTable.Instance.maxExp;
-    //        PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
-    //    }
-    //    else
-    //    {
-    //        PlayerTable.Instance.exp += exp;
-    //        if (PlayerTable.Instance.exp>= PlayerTable.Instance.maxExp)
-    //        {                
-    //            extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
-    //            PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
-    //        }
-    //    }
-    //    expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-    //    if (PlayerTable.Instance.IsCanBig())
-    //    {
-    //        GameManager.Instance.ShowMissonTips("当前阶段已满级,请升阶进化!");
-    //        PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
-    //        Messenger.Broadcast("CanBigUp");
-    //    }
-    //    else
-    //    {
-    //        if (expProgress.fillAmount >= 1)//升级
-    //        {
-    //            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
-    //            PlayerCtrl.Instance.ModelNode);
-    //            PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
-    //            PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);                       
-    //            TimeManager.DelayCallBack(1f, delegate
-    //            {
-    //                LvUpPanel.LvUp();
-    //                MusicManager.Instance.PlaySound(3);
-    //                expProgress.fillAmount = extraExp/ PlayerTable.Instance.maxExp;
-    //                PlayerTable.Instance.exp = extraExp;                                 
-    //                Destroy(effct, 2f);
-    //            });
-    //        }
-    //    }            
-    //}
+    }   
 
     void ShowEnemyInfo(EnemyInfo enemyInfo,bool isShow)//展示怪物信息
     {
@@ -311,7 +268,7 @@ public class GamePanel : MonoBehaviour
                                  TimeManager.DelayCallBack(6f, delegate
                                  {
                                      GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
-                                 });
+                                 });                                                               
                                  break;
                              case "神兽":
                                  SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);

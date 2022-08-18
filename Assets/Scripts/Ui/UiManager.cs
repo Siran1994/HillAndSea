@@ -79,14 +79,22 @@ public class UiManager : MonoBehaviour
 
         StartBtn.onClick.AddListener(delegate
         {
+             ADManager._instance.onEvent("clickStart");
+
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//Ã»ÓÐ´æµµ¼ÇÂ¼
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
+                {
+                     ADManager._instance.onEvent("enterSelectionInterface");
                     DrawPanel.gameObject.SetActive(true);
+                }
                 else
+                {                   
                     SelectPanel.SetActive(true);
+                }
+                   
             }
             else
             {
@@ -98,6 +106,7 @@ public class UiManager : MonoBehaviour
 
         StartHatchBtn.onClick.AddListener(delegate
         {
+             ADManager._instance.onEvent("clickStartHatch");
             MusicManager.Instance.PlaySound(12);           
             StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
@@ -111,6 +120,7 @@ public class UiManager : MonoBehaviour
 
         StartGameBtn.onClick.AddListener(delegate
         {
+             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
             LoadingPanel.SetActive(true);
             Progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate

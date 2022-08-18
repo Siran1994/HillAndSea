@@ -42,6 +42,7 @@ public class SceneCtrl : MonoBehaviour
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = DesertStartPos.rotation;
                     });
+                     ADManager._instance.onEvent("enterFirstBossRoom");
                     break;
                 case 1:
                     ForestScene.SetActive(true);
@@ -52,7 +53,8 @@ public class SceneCtrl : MonoBehaviour
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = ForestStartPos.localRotation;
                     });
-                    break;
+                     ADManager._instance.onEvent("enterSecondBossRoom");
+                    break;               
                 case 2:
                     VolcanoScene.SetActive(true);
                     Player.SetPositionAndRotation(VolcanoStartPos.position, VolcanoStartPos.rotation);
@@ -61,7 +63,8 @@ public class SceneCtrl : MonoBehaviour
                         skybox.material = skyboxMate[0];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = VolcanoStartPos.localRotation;
-                    });
+                    });                   
+                    ADManager._instance.onEvent("enterThirdBossRoom");
                     break;
                 case 3:
                     SeaScene.SetActive(true);
@@ -72,6 +75,7 @@ public class SceneCtrl : MonoBehaviour
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                         PlayerCtrl.Instance.transform.localRotation = SeaStartPos.localRotation;
                     });
+                    ADManager._instance.onEvent("enterFourthBossRoom");
                     break;
             }
             TimeManager.DelayCallBack(3, delegate
@@ -97,6 +101,7 @@ public class SceneCtrl : MonoBehaviour
             VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
             SeaSceneDoor.SetActive(true);
+
 
         Messenger.AddListener("BossComing", delegate
         {
@@ -143,7 +148,7 @@ public class SceneCtrl : MonoBehaviour
                      MusicManager.Instance.PlayMusic(1, 0);
 
                      GameManager.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");
-                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
+                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
                  });
             });
         });
@@ -161,8 +166,6 @@ public class SceneCtrl : MonoBehaviour
             v = 0;
         skybox.material.SetFloat("_Rotation", v);
     }
-
-
     void InitScene(bool IsBack)
     {       
         GameManager.Instance.ShowLoadingPanel();
@@ -181,6 +184,7 @@ public class SceneCtrl : MonoBehaviour
             VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
             SeaSceneDoor.SetActive(true);
+        
     }
 
     public Transform XLY, JXHA, ZHD, HKPY, FYP, SSY, PYG, WLY;
@@ -271,6 +275,7 @@ public class SceneCtrl : MonoBehaviour
         if (lv == 6 || lv == 12 || lv== 22 || lv == 32 || lv == 42)
         {
             Messenger.Broadcast("BossComingEvent");
+             ADManager._instance.onEvent("firstGragonAttack");
         }
     }
 
@@ -279,6 +284,7 @@ public class SceneCtrl : MonoBehaviour
         if (lv == 16 || lv == 26 || lv == 36 || lv == 46)
         {
             Messenger.Broadcast("EggComingEvent");
+             ADManager._instance.onEvent("eggEventTrigger");
         }
     }
 

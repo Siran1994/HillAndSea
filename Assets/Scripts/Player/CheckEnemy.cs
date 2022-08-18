@@ -51,7 +51,7 @@ public class CheckEnemy : MonoBehaviour
             for (int i = 0; i < colliders.Length; i++)
             {
                 var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
-                if (currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾Þöï)
+                if (currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾Þöï || currentEnemyAi == null)
                     return;
                 currentEnemyAi.navMeshAgent.enabled = false;
                 currentEnemyAi.transform.DOMove(transform.position + Vector3.up * 1.8f, 2)

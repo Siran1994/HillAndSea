@@ -8,6 +8,7 @@ public class SettingPanel : MonoBehaviour
     public Sprite Off;
     public Button MusicmuteButton;
     public Button SoundmuteButton;
+    public Button VibratorButton;
     public Button ResumeButton;
 
     public Button TurnBtn;
@@ -40,10 +41,11 @@ public class SettingPanel : MonoBehaviour
         }
     }    
 
-    void Update()
+    void FixedUpdate()
     {
         CheckMusic();
         CheckSound();
+        CheckVibratorMute();
     }
     public void MusicMuteUnmute()
     {
@@ -70,6 +72,18 @@ public class SettingPanel : MonoBehaviour
         }
     }
 
+    public void VibratorUnmute()
+    {
+        MusicManager.Instance.PlaySound(12);
+        if (PlayerPrefs.GetInt("VibratorMute") == 0)
+        {
+            PlayerPrefs.SetInt("VibratorMute", 1);
+        }
+        else if (PlayerPrefs.GetInt("VibratorMute") == 1)
+        {
+            PlayerPrefs.SetInt("VibratorMute", 0);
+        }
+    }
 
     void CheckMusic()
     {
@@ -96,6 +110,13 @@ public class SettingPanel : MonoBehaviour
              MusicManager.Instance.audioSource[1].volume = 0;
             SoundmuteButton.GetComponent<Image>().sprite = Off;
         }
+    }
+    void CheckVibratorMute()
+    {
+        if (PlayerPrefs.GetInt("VibratorMute", 0) == 0)
+            VibratorButton.GetComponent<Image>().sprite = Off;
+        else
+            VibratorButton.GetComponent<Image>().sprite = On;
     }
 
     public void Home()

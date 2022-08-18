@@ -216,6 +216,7 @@ public class RotaryTablePanel : MonoBehaviour
     // 点击抽奖按钮
     void OnClickDrawFun()
     {
+         ADManager._instance.onEvent("clickSelection");
         if (!IsOnClickPlaying)
         {
             haloIndex = -1;

@@ -136,6 +136,7 @@ public class PlayerModelCtrl : MonoBehaviour
             {               
                 colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                 {
+                     ADManager._instance.onEvent("eatEgg");
                     Destroy(colliders[0].gameObject);
                 });
                 PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
@@ -183,6 +184,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     case EnemyType.¾Þöï:
                         TimeManager.DelayCallBack(1f, delegate
                         {
+                             ADManager._instance.onEvent("defeatThirdBoss");
                             GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
                             PlayerPrefs.SetInt("KunIsDead", 1);
                             MusicManager.Instance.PlayMusic(2, 0);
@@ -217,6 +219,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                case EnemyType.¾ÞÐ«:
                                    TimeManager.DelayCallBack(1f, delegate
                                    {
+                                        ADManager._instance.onEvent("defeatFirstBoss");
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
                                        PlayerPrefs.SetInt("ScoIsDead", 1);
                                    });
@@ -224,6 +227,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                case EnemyType.ÑªÔ³:
                                    TimeManager.DelayCallBack(1f, delegate
                                    {
+                                        ADManager._instance.onEvent("defeatSecondBoss");
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
                                        PlayerPrefs.SetInt("ApeIsDead", 1);
                                    });
@@ -231,10 +235,9 @@ public class PlayerModelCtrl : MonoBehaviour
                                case EnemyType.»ðÁú:
                                    TimeManager.DelayCallBack(1f, delegate
                                    {
+                                        ADManager._instance.onEvent("defeatFourthBoss");
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
-                                       PlayerPrefs.SetInt("DarIsDead", 1);
-                                     //  MusicManager.Instance.PlayMusic(2, 0);
-                                     //  GameManager.Instance.WinPanel.SetActive(true);
+                                       PlayerPrefs.SetInt("DarIsDead", 1);                                      
                                    });
                                    break;                             
                            }

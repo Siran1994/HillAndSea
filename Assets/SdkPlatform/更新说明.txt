@@ -1,0 +1,29 @@
+3.3
+	增加showInsertCloseSize（int size）的方法,动态改变关闭按钮的大小
+	比如：ADManager._instance.showInsertCloseSize(50)；改变原关闭按钮的大小百分之五十，注意只能缩小不能方大
+3.4
+	1、增加 public void showNativeImage(int x, int y, int size,Action<string> rcb)方法，显示嵌入式原生
+    2、增加 public void hideNativeImg() 方法，隐藏嵌入式原生广告
+	3、增加nativeImageBtnClicked()点击自定义广告按钮出发点击广告功能
+3.5
+	修改嵌入式原生为完全自渲染主要使用下面两个方法，具体使用方法参考demo
+	public void showNativeImage(Action<string> rcb)
+	public void nativeImageBtnClicked()
+
+3.7，增加了自设置原生插屏id的接口
+	public void showInsertId(String id)
+
+3.8，增加了自设置原生icon的id的接口
+	  public void showNativeImageId(Action<string> rcb,string id )
+3.9，增加一种广告图片的展示，减少原生icon展示黑屏的概率
+
+4.1，适配oppo原生接口2.0的，非unity自渲染
+	1、增加了 public void showNativeImageId(Action<string> rcb,string id,string adstr,string btnstr,int index )
+	2、增加StreamingAssets文件夹，把点击按钮的背景图片放进去，方便android端加载
+4.2，增加原生插屏接口 public void showInsertIdIndex(int id) 参数传送广告id的索引值(0,1,2,3....)
+
+4.3 增加 public void showBanner(Action adc)的方法回调关闭事件
+	示例 ADManager._instance.showBanner(delegate {
+
+            print("=onclose==");
+        });

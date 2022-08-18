@@ -42,7 +42,7 @@ public class EnemyAi : BaseAi
 
     public GameObject player;
     public Transform OutLineNode;
-    SkinnedMeshRenderer meshRenderer;
+    SkinnedMeshRenderer[] meshRenderers;
     bool isIn = true;
     public GameObject OutDoor;
     private void Awake()
@@ -64,9 +64,9 @@ public class EnemyAi : BaseAi
     }
 
     private void Start()
-    {
-        OutLineNode.TryGetComponent(out meshRenderer);
-    }
+    {        
+        meshRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
+    }   
 
     public bool isChaseAi = false;
     public void SetFreeChaseAi()//ÊÍ·Å×·»÷Ai
@@ -150,6 +150,13 @@ public class EnemyAi : BaseAi
         });       
     }
 
+    public void ShowAi(bool isShow)
+    {
+        for (int i = 0; i < meshRenderers.Length; i++)
+            meshRenderers[i].enabled = isShow;
+        headHPPanel.gameObject.SetActive(isShow);
+    }
+
     float currentWSpeed = 0;
     float currentRSpeed = 0;
     void FixedUpdate()
@@ -166,13 +173,12 @@ public class EnemyAi : BaseAi
         {
             if (Time.frameCount % 50 == 0)
             {
-                if (Vector3.Distance(player.transform.position, transform.position) >= 30)
+                if (Vector3.Distance(player.transform.position, transform.position) >= 40)
                 {
                     anim.enabled = false;
                     if (navMeshAgent.isOnNavMesh)
                         navMeshAgent.isStopped = true;
-                    meshRenderer.enabled = false;
-                    headHPPanel.gameObject.SetActive(false);
+                    ShowAi(false);                   
                     isIn = false;
                 }
                 else
@@ -180,7 +186,7 @@ public class EnemyAi : BaseAi
                     anim.enabled = true;
                     if (navMeshAgent.isOnNavMesh)
                         navMeshAgent.isStopped = false;
-                    meshRenderer.enabled = true;
+                    ShowAi(true);
                     isIn = true;
                 }
             }

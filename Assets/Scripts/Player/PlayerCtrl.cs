@@ -1,8 +1,6 @@
 using cakeslice;
 using StarterAssets;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 using DG.Tweening;
 
 
@@ -75,6 +73,8 @@ public class PlayerCtrl : MonoBehaviour
             PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
         else if (PlayerModel.name == " ®’(Clone)"|| PlayerModel.name == "º¶…ﬂ ﬁ(Clone)")
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
+        else if (PlayerModel.name == "÷Ú¡˙(Clone)" || PlayerModel.name == " ®’(Clone)")
+            PlayerModel.transform.localPosition = new Vector3(0, 0.1f, 0f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
 
@@ -204,6 +204,7 @@ public class PlayerCtrl : MonoBehaviour
     bool isAtkCD = true;
     public void Attack()
     {
+         ADManager._instance.onEvent("firstAttack");
         if (isAtkCD && isDie == false)
         {
             isAtkCD = false;
@@ -219,6 +220,7 @@ public class PlayerCtrl : MonoBehaviour
     //ÕÃ …
     public void Eat()
     {
+         ADManager._instance.onEvent("firstEat");
         if (isAtkCD && isDie == false)
         {
             isAtkCD = false;

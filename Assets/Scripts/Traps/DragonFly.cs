@@ -55,6 +55,7 @@ public class DragonFly : MonoBehaviour
                                MusicManager.Instance.PlaySound(20);
                                DragonWarning.DOFade(0, 1).OnComplete(delegate
                                {
+                                    ADManager._instance.onEvent("20secondsAfterFirstGragonAttack");
                                    Messenger.Broadcast("BossComing");
                                    DragonWarning.gameObject.SetActive(false);
                                    MusicManager.Instance.PlayMusic(4, 0);

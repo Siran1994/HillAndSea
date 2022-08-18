@@ -10,7 +10,7 @@ public class VibrationManager
 
     public static void TapVibrateCustom(int millisecond)
     {
-        if (Application.platform == RuntimePlatform.Android)
+        if (Application.platform == RuntimePlatform.Android && PlayerPrefs.GetInt("VibratorMute", 0) == 1)
             Vibration.Vibrate(millisecond);
     }
 

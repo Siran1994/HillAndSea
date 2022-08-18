@@ -24,7 +24,6 @@ public class JuKun : MonoBehaviour
             StartCoroutine(Skill1());
             GameManager.Instance.ShowMissonTips("噬月巨鲲正在释放水龙卷攻击,请注意躲避!");
         });
-
         TimeManager.DelayCallBack(35, delegate
         {
             bossAI.PlaySound(audioClips[1]);

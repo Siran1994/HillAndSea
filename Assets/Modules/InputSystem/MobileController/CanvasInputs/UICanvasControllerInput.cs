@@ -41,7 +41,7 @@ namespace StarterAssets
                 
                 MusicManager.Instance.PlaySound(12);
                 RunEffect.SetActive(true);
-                PlayerCtrl.Instance.RunSpeed += OtherSetting.Instance.Speed;
+                PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.Speed;
                 SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd).OnComplete(delegate 
                 {
                     RunEffect.SetActive(false);
@@ -58,7 +58,7 @@ namespace StarterAssets
                 GameManager.Instance.BossFightPanel.BtnEffect.SetActive(false);
             });
             EvolveBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(7);
-
+                 ADManager._instance.onEvent("clickEvolution");
                 PlayerCtrl.Instance.canMove = false;
                 Messenger.Broadcast("StartBigUp");
             });
@@ -76,6 +76,7 @@ namespace StarterAssets
             });
             ExpUpBtn.onClick.AddListener(delegate
             {
+                 ADManager._instance.onEvent("clickExperienceImprovement");
                 ExpUpBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
                 GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
@@ -101,6 +102,7 @@ namespace StarterAssets
             });
             OnLineBtn.onClick.AddListener(delegate
             {
+                 ADManager._instance.onEvent("clickReward");
                 OnLineBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
                 GameManager.Instance.ShowMissonTips("请给予在线奖励!");               
