@@ -32,7 +32,10 @@ public class ChallengePanel : MonoBehaviour
                 ScoBtn.enabled = false;
             }
             else
+            {
                 BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                ScoBtn.enabled = true;
+            }               
         }
         if (PlayerTable.Instance.lv >= 20)
         {
@@ -43,7 +46,11 @@ public class ChallengePanel : MonoBehaviour
                 ApeBtn.enabled = false;
             }
             else
-                BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);           
+            {
+                BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                ApeBtn.enabled = true;
+            }
+                 
         }
         if (PlayerTable.Instance.lv >= 30)
         {
@@ -51,10 +58,14 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
             {
                 BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                KunBtn.enabled = false;
+                DarBtn.enabled = false;
             }
             else
+            {
                 BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                DarBtn.enabled = true;
+            }
+                
         }
         if (PlayerTable.Instance.lv >= 40)
         {
@@ -62,12 +73,14 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("KunIsDead", 0) == 1)
             {
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                DarBtn.enabled = false;
+                KunBtn.enabled = false;
             }
             else
+            {
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(false);
-        }
-       
+                KunBtn.enabled = true;
+            }                
+        }      
     }
 
     private void Start()
@@ -113,7 +126,7 @@ public class ChallengePanel : MonoBehaviour
                 BossPanel.SetActive(true);
                 EnterBtn.onClick.AddListener(delegate
                 {
-                     ADManager._instance.onEvent("firstClickBossChallenge");
+                    ADManager._instance.onEvent("firstClickBossChallenge");
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 0);
@@ -127,7 +140,7 @@ public class ChallengePanel : MonoBehaviour
                 BossPanel.SetActive(true);
                 EnterBtn.onClick.AddListener(delegate
                 {
-                     ADManager._instance.onEvent("secondClickBossChallenge");
+                    ADManager._instance.onEvent("secondClickBossChallenge");
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 1);

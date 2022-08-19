@@ -7,18 +7,14 @@ public class HeadHPPanel : MonoBehaviour
     public Text LvAndName;
     public Image hp;
     public Image hurt;
-    public Image HeadPortrait;
-
-
     private void Start()
     {
         this.gameObject.SetActive(false);
         hurt.fillAmount = hp.fillAmount = 1f;
     }
-    public void InitData(int lv, string name,Sprite sprite)
+    public void InitData(int lv, string name)
     {
-        LvAndName.text = string.Format("Lv{0} {1}", lv, name);
-       // HeadPortrait.sprite = sprite;
+        LvAndName.text = string.Format("Lv{0} {1}", lv, name);       
     }   
     public void ShowEnemyInfo(float hp)
     {

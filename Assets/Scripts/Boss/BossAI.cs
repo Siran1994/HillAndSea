@@ -74,7 +74,7 @@ public class BossAI : BaseAi
     private void InitData()
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
-        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName, currentEnemyInfo.headPortrait);
+        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;
         atkTime = 0;       
         effectPosObj = transform.GetChild(2).gameObject;

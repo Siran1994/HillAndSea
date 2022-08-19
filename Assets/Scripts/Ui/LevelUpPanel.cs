@@ -24,20 +24,11 @@ public class LevelUpPanel : MonoBehaviour
 
         NextLv.text = PlayerTable.Instance.lv.ToString();
 
-        if (PlayerTable.Instance.lv > 50)
-        {
-            NextMaxHp.text = "Max";
-            NextLifeBack.text = "Max";
-            NextAtk.text = "Max";
-            NextDef.text = "Max";
-        }
-        else
-        {
-            NextMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
-            NextLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
-            NextAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
-            NextDef.text = ((int)PlayerTable.Instance.def).ToString();
-        }
+        NextMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
+        NextLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
+        NextAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
+        NextDef.text = ((int)PlayerTable.Instance.def).ToString();
+
         Messenger.Broadcast("UpDatePlayerInfo");        
         if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
             Messenger.Broadcast("CanBigUp");

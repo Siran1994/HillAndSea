@@ -285,7 +285,8 @@ public class PlayerTable : ScriptableObject
     {
         if (lv > 50)
         {
-             ADManager._instance.onEvent("level50");
+            ADManager._instance.onEvent("level50");
+            SetProps(100, 10f, 100, 50, 8000);
             return;
         }
         switch (lv)
@@ -450,7 +451,12 @@ public class PlayerTable : ScriptableObject
     {
         if (lv > 50)
         {
-             ADManager._instance.onEvent("level50");
+            PlayerPrefs.SetInt("ScoIsDead", 0);
+            PlayerPrefs.SetInt("ApeIsDead", 0);
+            PlayerPrefs.SetInt("DarIsDead", 0);
+            PlayerPrefs.SetInt("KunIsDead", 0);
+            ADManager._instance.onEvent("level50");
+            SetProps(100, 10f, 100, 50, 8000);
             return;
         }          
         switch (lv)

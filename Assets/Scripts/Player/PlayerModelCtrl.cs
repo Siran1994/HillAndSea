@@ -202,7 +202,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     case EnemyType.¾Þöï:
                         TimeManager.DelayCallBack(1f, delegate
                         {
-                             ADManager._instance.onEvent("defeatThirdBoss");
+                            ADManager._instance.onEvent("defeatFourthBoss");
                             GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
                             PlayerPrefs.SetInt("KunIsDead", 1);
                             MusicManager.Instance.PlayMusic(2, 0);
@@ -252,8 +252,8 @@ public class PlayerModelCtrl : MonoBehaviour
                                    break;
                                case EnemyType.»ðÁú:
                                    TimeManager.DelayCallBack(1f, delegate
-                                   {
-                                        ADManager._instance.onEvent("defeatFourthBoss");
+                                   {                                       
+                                       ADManager._instance.onEvent("defeatThirdBoss");
                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
                                        PlayerPrefs.SetInt("DarIsDead", 1);                                      
                                    });
