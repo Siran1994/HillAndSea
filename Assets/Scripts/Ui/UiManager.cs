@@ -43,7 +43,6 @@ public class UiManager : MonoBehaviour
         Progress.fillAmount = 0;
     }
 
-
     private void Awake()
     {
         Instance = this;
