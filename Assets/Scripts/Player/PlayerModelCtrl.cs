@@ -46,6 +46,7 @@ public class PlayerModelCtrl : MonoBehaviour
     bool isFirst = true;
 
     Egg CurrentEgg;
+    Trap CurrentTrap;
     void Atk()//¹¥»÷
     {
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius, 1 << LayerMask.NameToLayer("Enemy")| 1 << LayerMask.NameToLayer("Egg"));
@@ -74,6 +75,21 @@ public class PlayerModelCtrl : MonoBehaviour
                 PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                 if (CurrentEgg.hp <= 0)
                     CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
+            }
+            else if(colliders[0].transform.CompareTag("Hand"))
+            {
+                chaseTarget = colliders[0].gameObject;
+                isFocusEnemy = true;
+                CurrentTrap = colliders[0].transform.GetComponent<Trap>();
+                var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                if (CurrentTrap.hp <= 0)
+                    return;
+                CurrentTrap.hp -= damage;
+                CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
+                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);             
+                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                if (CurrentTrap.hp <= 0)
+                    CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
             }
             else if (colliders[0].transform.CompareTag("Enemy"))
             {
@@ -105,6 +121,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 {
                     if (colliders[i].transform.CompareTag("Boss"))
                     {
+                        tmpBossAI = null;
                         if (tmpBossAI == null)
                             tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
                         var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);

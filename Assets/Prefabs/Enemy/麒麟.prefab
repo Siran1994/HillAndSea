@@ -710,8 +710,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1233923015248305046}
-  - component: {fileID: 8807339706052830266}
-  - component: {fileID: 8105234531140113889}
+  - component: {fileID: 1214802494687036433}
   m_Layer: 7
   m_Name: 16
   m_TagString: Untagged
@@ -733,16 +732,8 @@ Transform:
   m_Father: {fileID: 1721476585073698889}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8807339706052830266
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4599617037310240417}
-  m_Mesh: {fileID: 4678199393330111903, guid: c66fb002e7e131d42a6e44368d84fd9a, type: 3}
---- !u!23 &8105234531140113889
-MeshRenderer:
+--- !u!137 &1214802494687036433
+SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -755,7 +746,7 @@ MeshRenderer:
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
+  m_RayTracingMode: 3
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
@@ -781,7 +772,18 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: 4678199393330111903, guid: c66fb002e7e131d42a6e44368d84fd9a, type: 3}
+  m_Bones: []
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 1233923015248305046}
+  m_AABB:
+    m_Center: {x: 6.9849193e-10, y: -0.003588038, z: 0.015525815}
+    m_Extent: {x: 0.0042228894, y: 0.004170742, z: 0.0032207156}
+  m_DirtyAABB: 0
 --- !u!1 &4719617750360411478
 GameObject:
   m_ObjectHideFlags: 0
@@ -1422,7 +1424,6 @@ MonoBehaviour:
   hurt: {fileID: 8300000, guid: 23d77ca5ca3a7cb44a428bb10430df13, type: 3}
   die: {fileID: 8300000, guid: 65131654323752d4daa60e030eb96480, type: 3}
   skill: {fileID: 0}
-  run: {fileID: 8300000, guid: 5374004c3dcacd440890316a0b8b6533, type: 3}
   enemyType: 16
   currentEnemyInfo:
     enemyType: 0
@@ -1454,6 +1455,8 @@ MonoBehaviour:
   dissolve: {fileID: 8457304544931274131}
   player: {fileID: 0}
   OutLineNode: {fileID: 8630565236870363911}
+  OutDoor: {fileID: 0}
+  isChaseAi: 0
 --- !u!195 &8457304544931274128
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -71,7 +71,9 @@ public class EnemyAi : BaseAi
     public bool isChaseAi = false;
     public void SetFreeChaseAi()//ÊÍ·Å×·»÷Ai
     {
+        currentEnemyInfo.aiName = "Æ½Í·¸ç¡¤" + currentEnemyInfo.aiName;
         currentEnemyInfo.lv = PlayerTable.Instance.lv += 3;
+        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName,null);
         currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 30f;
         currentEnemyInfo.hp = currentEnemyInfo.maxHp;
         currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 20;
@@ -163,22 +165,18 @@ public class EnemyAi : BaseAi
     {
         if (isIn || isChaseAi|| enemyType == EnemyType.¾Þöï)
             UpdateStateInfo();
-    }
-
-    private void LateUpdate()
-    {
         if (enemyType == EnemyType.¾Þöï)
             return;
-        if (isChaseAi == false)
+        if (isChaseAi == false && isDying == false)
         {
-            if (Time.frameCount % 50 == 0)
+            if (Time.frameCount % 10 == 0)
             {
                 if (Vector3.Distance(player.transform.position, transform.position) >= 40)
                 {
                     anim.enabled = false;
                     if (navMeshAgent.isOnNavMesh)
                         navMeshAgent.isStopped = true;
-                    ShowAi(false);                   
+                    ShowAi(false);
                     isIn = false;
                 }
                 else
@@ -190,8 +188,8 @@ public class EnemyAi : BaseAi
                     isIn = true;
                 }
             }
-        }      
-    }
+        }
+    }  
 
     public void SetEnemyState(AIState state)
     {

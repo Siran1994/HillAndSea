@@ -18,9 +18,8 @@ public class HeadHPPanel : MonoBehaviour
     public void InitData(int lv, string name,Sprite sprite)
     {
         LvAndName.text = string.Format("Lv{0} {1}", lv, name);
-        HeadPortrait.sprite = sprite;
-    }
-   
+       // HeadPortrait.sprite = sprite;
+    }   
     public void ShowEnemyInfo(float hp)
     {
         if (!gameObject.activeInHierarchy)

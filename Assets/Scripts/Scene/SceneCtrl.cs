@@ -272,7 +272,7 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowBossComing(int lv)
     {
-        if (lv == 6 || lv == 12 || lv== 22 || lv == 32 || lv == 42)
+        if (lv == 2 || lv == 12 || lv== 22 || lv == 32 || lv == 42)
         {
             Messenger.Broadcast("BossComingEvent");
              ADManager._instance.onEvent("firstGragonAttack");
