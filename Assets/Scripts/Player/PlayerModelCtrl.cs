@@ -150,7 +150,8 @@ public class PlayerModelCtrl : MonoBehaviour
             Messenger.Broadcast("Eating");//¿ªÊ¼ÍÌÊÉ
             Messenger.Broadcast("EndToEat");//½áÊøÍÌÊÉ
             if (colliders[0].transform.CompareTag("Prop"))
-            {               
+            {
+                GameManager.Instance.EggPopPanelAct();
                 colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                 {
                      ADManager._instance.onEvent("eatEgg");

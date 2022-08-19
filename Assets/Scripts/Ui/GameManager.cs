@@ -40,6 +40,9 @@ public class GameManager : MonoBehaviour
 
     public GameObject UserGuidePanel;
 
+    // 自定义变量
+    public GameObject EggPopPanel;
+
 
     private void Init()
     {
@@ -114,8 +117,12 @@ public class GameManager : MonoBehaviour
 
         AdGetBtn.onClick.AddListener(delegate 
         {
-            ShowMissonTips("成功解锁<color=#ffff00>红莲火龙蛋</color>!");
-            RewardPanel.SetActive(false);
+            ADManager._instance.showVideo(() =>
+            {
+                ShowMissonTips("成功解锁<color=#ffff00>红莲火龙蛋</color>!");
+                RewardPanel.SetActive(false);
+            });
+            
         });
         ReStartBtn.onClick.AddListener(delegate
         {
@@ -131,26 +138,31 @@ public class GameManager : MonoBehaviour
             });
         });
         AdReceiveBtn.onClick.AddListener(delegate 
-        {
-             ADManager._instance.onEvent("clickResurrection");
-            MusicManager.Instance.PlaySound(1);
-            LosePanel.SetActive(false);
-            PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-            Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),PlayerCtrl.Instance.ModelNode);
+        {   
 
-            TimeManager.DelayCallBack(0.3f, delegate
-             {
-                 MusicManager.Instance.PlaySound(24);
-                 PlayerCtrl.Instance._animator.Play("Blend Tree");
-                 PlayerCtrl.Instance.canMove = true;
-                 Messenger.Broadcast("InitData");
-                 PlayerCtrl.Instance.isDie = false;
-                 ShowMissonTips("重生3秒内处于无敌状态!");
-             });
-            TimeManager.DelayCallBack(3, delegate
-             {
-                 PlayerCtrl.Instance.isGod = false;
-             });
+             ADManager._instance.onEvent("clickResurrection");
+            ADManager._instance.showVideo(() =>
+            {
+                MusicManager.Instance.PlaySound(1);
+                LosePanel.SetActive(false);
+                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
+
+                TimeManager.DelayCallBack(0.3f, delegate
+                {
+                    MusicManager.Instance.PlaySound(24);
+                    PlayerCtrl.Instance._animator.Play("Blend Tree");
+                    PlayerCtrl.Instance.canMove = true;
+                    Messenger.Broadcast("InitData");
+                    PlayerCtrl.Instance.isDie = false;
+                    ShowMissonTips("重生3秒内处于无敌状态!");
+                });
+                TimeManager.DelayCallBack(3, delegate
+                {
+                    PlayerCtrl.Instance.isGod = false;
+                });
+            });
+            
         });      
     }
     public void ShowBossTipPanel(bool isShow,string Tips,Action callBack)
@@ -210,5 +222,14 @@ public class GameManager : MonoBehaviour
         {
             GC.Collect();
         }
+    }
+
+    public void EggPopPanelAct()
+    {
+        TimeManager.DelayCallBack(5f, delegate
+        {
+            EggPopPanel.SetActive(true);
+            //ADManager._instance.showInsertDelay(0.8f, 7);
+        });
     }
 }

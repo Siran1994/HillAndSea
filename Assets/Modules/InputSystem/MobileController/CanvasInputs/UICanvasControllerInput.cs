@@ -26,6 +26,9 @@ namespace StarterAssets
         public Button OnLineBtn;
 
         public GameObject RunEffect;
+
+        // 自定义变量
+        public Button EggBtn;
         private void Start()
         {
             Speed();
@@ -76,36 +79,61 @@ namespace StarterAssets
             });
             ExpUpBtn.onClick.AddListener(delegate
             {
-                 ADManager._instance.onEvent("clickExperienceImprovement");
-                ExpUpBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
-                GamePanel.rate = OtherSetting.Instance.ExpRate;               
-                TimeManager.DelayCallBack(180, delegate 
+                ADManager._instance.onEvent("clickExperienceImprovement");
+                ADManager._instance.showVideo(() =>
                 {
-                    GamePanel.rate = 1;
-                    ExpUpBtn.enabled = true;
-                    expText.text = "经验提升";
-                    totalTime = 180;
+                    ExpUpBtn.enabled = false;
+
+                    GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
+                    GamePanel.rate = OtherSetting.Instance.ExpRate;
+                    TimeManager.DelayCallBack(180, delegate
+                    {
+                        GamePanel.rate = 1;
+                        ExpUpBtn.enabled = true;
+                        expText.text = "经验提升";
+                        totalTime = 180;
+                    });
                 });
+                
             });
             EggCallBtn.onClick.AddListener(delegate
             {
-                EggCallBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
-                Messenger.Broadcast("EggComingEvent");
-                TimeManager.DelayCallBack(10, delegate
+                ADManager._instance.showVideo(() =>
                 {
-                    EggCallBtn.enabled = true;
+                    EggCallBtn.enabled = false;
+                    GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
+                    Messenger.Broadcast("EggComingEvent");
+                    TimeManager.DelayCallBack(10, delegate
+                    {
+                        EggCallBtn.enabled = true;
+                    });
                 });
+                
             });
-            OnLineBtn.onClick.AddListener(delegate
+            //OnLineBtn.onClick.AddListener(delegate
+            //{
+            //       按钮点击事件在 TimerReward 这个脚本里
+            //    GameManager.Instance.ShowMissonTips("请给予在线奖励!");               
+            //});
+
+            // 自定义按钮事件
+            EggBtn.onClick.AddListener(delegate
             {
-                 ADManager._instance.onEvent("clickReward");
-                OnLineBtn.enabled = false;
-                MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("请给予在线奖励!");               
+                ADManager._instance.showVideo(() =>
+                {
+                    ExpUpBtn.enabled = false;
+                    MusicManager.Instance.PlaySound(12);
+                    GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
+                    GamePanel.rate = OtherSetting.Instance.ExpRate;
+                    TimeManager.DelayCallBack(180, delegate
+                    {
+                        GamePanel.rate = 1;
+                        ExpUpBtn.enabled = true;
+                        expText.text = "经验提升";
+                    });
+                });
             });
         }
         float totalTime = 180;

@@ -49,8 +49,8 @@ public class UiManager : MonoBehaviour
         Instance = this;
     }
     private void Start()
-    {     
-
+    {
+        ADManager._instance.onEvent("enterGame");
         if (PlayerPrefs.GetInt("GameOver", 0) == 1)
         {
             StartPanel.SetActive(false);

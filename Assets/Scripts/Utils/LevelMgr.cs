@@ -20,8 +20,12 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     private void Start()
     {
-        ADManager._instance.onEvent("enterGame");
         LoadScene(1);
+    }
+
+    private void LoadNextSceneDelay()
+    {
+        
     }
     static void SetColorAlpha(float alpha)
     {
