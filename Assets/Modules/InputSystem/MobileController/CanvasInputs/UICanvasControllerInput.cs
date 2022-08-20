@@ -11,8 +11,7 @@ namespace StarterAssets
         [Header("Output")]
         public StarterAssetsInputs starterAssetsInputs;
         public Button RunBtn;
-        public Button SetBtn;
-        public Button BookBtn;
+        public Button SetBtn;     
         public Button ChallengeBtn;
         public GameObject ChallengeTip;
         public Button EvolveBtn;
@@ -52,8 +51,7 @@ namespace StarterAssets
                     Speed();
                 });                
             });
-            SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
-            BookBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+            SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });           
             ChallengeBtn.onClick.AddListener(delegate 
             {
                 MusicManager.Instance.PlaySound(12);

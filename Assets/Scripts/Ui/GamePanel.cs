@@ -83,6 +83,7 @@ public class GamePanel : MonoBehaviour
         classText.text = PlayerTable.Instance.classInfo;       
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "等级 " + PlayerTable.Instance.lv;
+        Debug.Log("等级 " + PlayerTable.Instance.lv);
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;       
@@ -107,6 +108,7 @@ public class GamePanel : MonoBehaviour
             exp = exp - PlayerTable.Instance.maxExp;
             tmpLv += 1;
             count += 1;
+            Debug.Log(count);
             PlayerTable.Instance.SetExp(tmpLv);           
             PlayerTable.Instance.exp = exp;
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
@@ -121,6 +123,7 @@ public class GamePanel : MonoBehaviour
                 TimeManager.DelayCallBack(1f, delegate
                 {
                     LvUpPanel.LvUp(count);
+                    count = 0;
                     MusicManager.Instance.PlaySound(3);
                     Destroy(effct, 2f);
                 });
@@ -132,11 +135,12 @@ public class GamePanel : MonoBehaviour
     private void UpdatePlayerExp(float exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
-        GameManager.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)exp * rate + "</color>点经验");
+        GameManager.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)(exp * rate) + "</color>点经验");
 
         if (exp > PlayerTable.Instance.maxExp)
         {
             tmpLv = PlayerTable.Instance.lv;
+            Debug.Log(tmpLv);
             count = 0;
             CheckExp(exp);
         }            

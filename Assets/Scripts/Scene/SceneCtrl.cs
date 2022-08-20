@@ -274,7 +274,7 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 6 || lv == 12 || lv == 22 || lv == 32 || lv == 42 || lv == 52 || lv == 62 || lv == 72 || lv == 82 || lv == 92)
         {
-            Messenger.Broadcast("BossComingEvent");
+            //Messenger.Broadcast("BossComingEvent");
             ADManager._instance.onEvent("firstGragonAttack");
         }
     }
@@ -283,7 +283,7 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96)
         {
-            Messenger.Broadcast("EggComingEvent");
+           // Messenger.Broadcast("EggComingEvent");
             ADManager._instance.onEvent("eggEventTrigger");
         }
     }
@@ -292,7 +292,7 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 13 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74|| lv == 84|| lv == 94)
         {
-            Messenger.Broadcast("ChaseAiComingEvent");
+           // Messenger.Broadcast("ChaseAiComingEvent");
         }
     }
 }

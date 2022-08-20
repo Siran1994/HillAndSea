@@ -60,7 +60,7 @@ public class EnemyBorn : MonoBehaviour
     {
         Vector3 randomPoint = center + Random.insideUnitSphere * range;
         NavMeshHit hit;
-        if (NavMesh.SamplePosition(randomPoint, out hit, 1.0f, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(randomPoint, out hit, 2.0f, 1))
         {
             result = hit.position;
             return true;

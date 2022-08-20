@@ -102,7 +102,9 @@ public class PlayerCtrl : MonoBehaviour
         else
             PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
         _animator = PlayerModel.GetComponent<Animator>();
+        Debug.Log(PlayerTable.Instance.lv);
         transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
+      
         CameraCtrl.Instance.CameraAdjust();
     }
 
