@@ -13,6 +13,12 @@ public class UiAni : MonoBehaviour
     public void CloseUserGuide()
     {
          ADManager._instance.onEvent("closeIntroduce");
+        PlayerCtrl.Instance.isGod = false;
     }
-         
+
+    public void CloseBtn()
+    {
+        ADManager._instance.onEvent("closeIntroduce");
+        PlayerCtrl.Instance.isGod = false;
+    }
 }

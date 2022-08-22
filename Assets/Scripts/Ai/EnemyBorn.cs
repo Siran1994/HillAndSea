@@ -37,7 +37,7 @@ public class EnemyBorn : MonoBehaviour
     }
     public void InitEnemy()
     {
-        inits= StartCoroutine(InitEnemys());
+        inits = StartCoroutine(InitEnemys());
     }
     IEnumerator InitEnemys()
     {
@@ -60,7 +60,7 @@ public class EnemyBorn : MonoBehaviour
     {
         Vector3 randomPoint = center + Random.insideUnitSphere * range;
         NavMeshHit hit;
-        if (NavMesh.SamplePosition(randomPoint, out hit, 2.0f, 1))
+        if (NavMesh.SamplePosition(randomPoint, out hit, 1.0f, NavMesh.AllAreas))
         {
             result = hit.position;
             return true;
@@ -109,7 +109,7 @@ public class EnemyBorn : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color = new Color(1, 0, 0,.2f);
+        Gizmos.color = new Color(1, 0, 0,0.2f);
         Gizmos.DrawSphere(transform.position, radius);        
     }   
 }

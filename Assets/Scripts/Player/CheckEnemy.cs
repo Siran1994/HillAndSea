@@ -50,24 +50,27 @@ public class CheckEnemy : MonoBehaviour
         {
             for (int i = 0; i < colliders.Length; i++)
             {
-                var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
-                if (currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾Þöï || currentEnemyAi == null)
-                    return;
-                currentEnemyAi.navMeshAgent.enabled = false;
-                currentEnemyAi.transform.DOMove(transform.position + Vector3.up * 1.8f, 2)
-                    .OnComplete(delegate 
-                    {
-                        if (currentEnemyAi.dissolve)
+                if (colliders[i].CompareTag("Enemy"))
+                {
+                    var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
+                    if (currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾Þöï)
+                        return;
+                    currentEnemyAi.navMeshAgent.enabled = false;
+                    currentEnemyAi.transform.DOMove(transform.position + Vector3.up * 1.8f, 2)
+                        .OnComplete(delegate
                         {
-                            currentEnemyAi.dissolve.FadeOut();
-                            currentEnemyAi.gameObject.SetActive(false);
-                        }
-                        else
-                            currentEnemyAi.gameObject.SetActive(false);
+                            if (currentEnemyAi.dissolve)
+                            {
+                                currentEnemyAi.dissolve.FadeOut();
+                                currentEnemyAi.gameObject.SetActive(false);
+                            }
+                            else
+                                currentEnemyAi.gameObject.SetActive(false);
 
-                    });
-                currentEnemyAi.UpdateEnemyHp(99999);
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)99999, colliders[i].transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                        });
+                    currentEnemyAi.UpdateEnemyHp(99999);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)99999, colliders[i].transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                }               
             }
         }
     }  

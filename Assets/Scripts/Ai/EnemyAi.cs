@@ -42,9 +42,10 @@ public class EnemyAi : BaseAi
 
     public GameObject player;
     public Transform OutLineNode;
-  //  SkinnedMeshRenderer[] meshRenderers;
-   // bool isIn = true;
+    SkinnedMeshRenderer[] meshRenderers; 
     public GameObject OutDoor;
+    Vector3 tmpScale = Vector3.zero;
+    EnemyAtkType TmpatkType = EnemyAtkType.DoNo;
     private void Awake()
     {        
         if (dissolve != null)
@@ -65,25 +66,52 @@ public class EnemyAi : BaseAi
 
     private void Start()
     {        
-      //  meshRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
+        meshRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
+        Messenger.AddListener("BossComing", delegate
+        {
+            if (isChaseAi == false)
+            {
+                TimeManager.DelayCallBack(0.5f, delegate
+                {
+                    SetEnemyState(AIState.Escape);
+                    currentEnemyInfo.walkSpeed += 6;
+                    currentEnemyInfo.runSpeed += 6;
+                    anim.speed *= 2;
+                    TimeManager.DelayCallBack(20, delegate
+                    {
+                        currentEnemyInfo.walkSpeed = currentWSpeed;
+                        currentEnemyInfo.runSpeed = currentRSpeed;
+                        anim.speed = 1;
+                    });
+                });
+            }
+        });
+        isHavedChaseAi = false;
     }   
 
     public bool isChaseAi = false;
+    static bool isHavedChaseAi = false;
     public void SetFreeChaseAi()// Õ∑≈◊∑ª˜Ai
     {
-        currentEnemyInfo.aiName = "∆ΩÕ∑∏Á°§" + currentEnemyInfo.aiName;
-        currentEnemyInfo.lv = PlayerTable.Instance.lv += 3;
-        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
-        currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 30f;
-        currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-        currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 20;
-        currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
-        currentEnemyInfo.territorialLimits = 600;
-        currentEnemyInfo.resetTime = 99999;
-        currentEnemyInfo.walkSpeed = 3f;
-        currentEnemyInfo.runSpeed = 4.5f;
-        SetEnemyState(AIState.Chase);
-        isChaseAi = true;
+        if (isHavedChaseAi == false)
+        {
+            isChaseAi = true;
+            isHavedChaseAi = true;
+            currentEnemyInfo.aiName = "“Ï ﬁ¡‘ ÷°§" + currentEnemyInfo.aiName;
+            currentEnemyInfo.lv = PlayerTable.Instance.lv += 3;
+            headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
+            currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 10f;
+            currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+            currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 20;
+            currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
+            currentEnemyInfo.territorialLimits = 600;
+            currentEnemyInfo.resetTime = 99999;
+            currentEnemyInfo.walkSpeed = 3f;
+            currentEnemyInfo.runSpeed = 4.5f;
+            SetEnemyState(AIState.Chase);
+            ShowAi(true);
+            PlayerPrefs.SetInt("HaveCHaseAi", 1);
+        }
     }
 
     float[] scales = { 1f, 1.5f, 2f };
@@ -110,7 +138,6 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.exp *= 1.3f;
                 break;
         }
-
         headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
         transform.localScale *= scale;
@@ -131,64 +158,36 @@ public class EnemyAi : BaseAi
         SetEnemyState(AIState.Idle);
         currentWSpeed = currentEnemyInfo.walkSpeed;
         currentRSpeed = currentEnemyInfo.runSpeed;
-        Messenger.AddListener("BossComing", delegate
-        {
-            if (isChaseAi == false)
-            {
-                TimeManager.DelayCallBack(0.5f, delegate
-                {
-                    SetEnemyState(AIState.Escape);
-                    currentEnemyInfo.walkSpeed += 6;
-                    currentEnemyInfo.runSpeed += 6;
-                    anim.speed *= 2;
-                    TimeManager.DelayCallBack(20, delegate
-                    {
-                        currentEnemyInfo.walkSpeed = currentWSpeed;
-                        currentEnemyInfo.runSpeed = currentRSpeed;
-                        anim.speed = 1;
-                    });
-                });
-            }
-        });       
+        TmpatkType = currentEnemyInfo.enemyAtkType;
     }
 
-    //public void ShowAi(bool isShow)
-    //{
-    //    for (int i = 0; i < meshRenderers.Length; i++)
-    //        meshRenderers[i].enabled = isShow;
-    //    headHPPanel.gameObject.SetActive(isShow);
-    //}
+    public void ShowAi(bool isShow)
+    {
+        for (int i = 0; i < meshRenderers.Length; i++)
+            meshRenderers[i].enabled = isShow;
+        headHPPanel.gameObject.SetActive(isShow);
+        anim.enabled = isShow;
+        if (navMeshAgent.isOnNavMesh)
+            navMeshAgent.isStopped = !isShow;
+    }
 
     float currentWSpeed = 0;
     float currentRSpeed = 0;
     void FixedUpdate()
     {
-        //if (isIn || isChaseAi || enemyType == EnemyType.æﬁˆÔ)
-            UpdateStateInfo();
-        //if (enemyType == EnemyType.æﬁˆÔ)
-        //    return;
-        //if (isChaseAi == false && isDying == false)
-        //{
-        //    if (Time.frameCount % 10 == 0)
-        //    {
-        //        if (Vector3.Distance(player.transform.position, transform.position) >= 40)
-        //        {
-        //            anim.enabled = false;
-        //            if (navMeshAgent.isOnNavMesh)
-        //                navMeshAgent.isStopped = true;
-        //            ShowAi(false);
-        //            isIn = false;
-        //        }
-        //        else
-        //        {
-        //            anim.enabled = true;
-        //            if (navMeshAgent.isOnNavMesh)
-        //                navMeshAgent.isStopped = false;
-        //            ShowAi(true);
-        //            isIn = true;
-        //        }
-        //    }
-        //}
+        UpdateStateInfo();
+        if (currentEnemyInfo.enemyType==EnemyType.æﬁˆÔ)
+            return;
+        if (isChaseAi == false && isDying == false)
+        {
+            if (Time.frameCount % 20 == 0)
+            {
+                if (Vector3.Distance(player.transform.position, transform.position) >= 40)
+                    ShowAi(false);
+                else
+                    ShowAi(true);
+            }
+        }
     }
 
     public void SetEnemyState(AIState state)
@@ -588,40 +587,34 @@ public class EnemyAi : BaseAi
 
         AICollider.enabled = false;          
         navMeshAgent.velocity = Vector3.zero;       
-        if (!canFly) navMeshAgent.enabled = false;
+        if (!canFly&& navMeshAgent.isOnNavMesh)
+            navMeshAgent.enabled = false;
         StopAllCoroutines();            
        
         CancelInvoke("AutoReceive");
-        
-            TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
-            {
-                if (gameObject)
-                {
-                    gameObject.SetActive(true);
-                    gameObject.layer = LayerMask.NameToLayer("Enemy");
-                    isDying = false;
-                    isAttack = false;
-                    AICollider.enabled = true;
-                    currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-                    headHPPanel.ShowEnemyInfo(-1f);
-                    if (dissolve)
-                        dissolve.FadeIn();
-                    var pos = RandomPoint(transform.position, 40);
-                    if (pos != Vector3.zero)
-                    {
-                        navMeshAgent.Warp(pos);
-                        startPoint = pos;
-                        if (dissolve != null)
-                            dissolve.FadeIn();
-                    }
-                    else
-                        startPoint = transform.position;
-                    navMeshAgent.enabled = true;
-                    boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
-                    SetEnemyState(AIState.Idle);
-                }
-            });
 
+        TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
+        {
+            if (gameObject)
+            {              
+                gameObject.SetActive(true);
+                gameObject.layer = LayerMask.NameToLayer("Enemy");
+                isDying = false;
+                isAttack = false;
+                AICollider.enabled = true;
+                currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+                headHPPanel.ShowEnemyInfo(-1f);
+                transform.localScale = Vector3.one * scale;
+                currentEnemyInfo.enemyAtkType = TmpatkType;
+                navMeshAgent.enabled = true;
+                if (dissolve)
+                    dissolve.FadeIn();              
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.isStopped = false;                
+                boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
+                SetEnemyState(AIState.Idle);
+            }
+        });
         if (OutDoor)
         {
             TimeManager.DelayCallBack(3, delegate
@@ -629,21 +622,11 @@ public class EnemyAi : BaseAi
                 OutDoor.SetActive(true);
                 OutDoor.transform.localPosition = transform.localPosition;
             });
-        }        
-    }
-
-    Vector3 RandomPoint(Vector3 center, float range)
-    {
-        Vector3 randomPoint = center + Random.insideUnitSphere * range;
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(randomPoint, out hit, 1.0f, NavMesh.AllAreas))
-        {
-            return hit.position;          
         }
-        
-        return Vector3.zero;
-    }
 
+        if (isChaseAi)
+            isHavedChaseAi = false;
+    }
     IEnumerator ChaseOver()
     {       
         yield return new WaitForSeconds(1);

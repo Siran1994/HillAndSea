@@ -175,6 +175,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
                         colliders[0].gameObject.SetActive(false);
+                       // Destroy(colliders[0].gameObject);
                     });
                     dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                      delegate

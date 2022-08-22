@@ -85,6 +85,7 @@ public class GameManager : MonoBehaviour
          {
              if (PlayerPrefs.GetInt("ShowGuide", 0) == 0)
              {
+                 PlayerCtrl.Instance.isGod = true;
                  UserGuidePanel.SetActive(true);
                  PlayerPrefs.SetInt("ShowGuide", 1);
              }
@@ -221,7 +222,7 @@ public class GameManager : MonoBehaviour
         if (Time.frameCount % interval == 0)
         {
             GC.Collect();
-        }
+        }      
     }
 
     public void EggPopPanelAct()

@@ -19,6 +19,9 @@ public class LevelUpPanel : MonoBehaviour
         CurrentAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
         CurrentDef.text = ((int)PlayerTable.Instance.def).ToString();
 
+        if (count > 2)
+            count = 2;
+
         PlayerTable.Instance.lv += count;
         PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
 
@@ -31,9 +34,7 @@ public class LevelUpPanel : MonoBehaviour
 
         Messenger.Broadcast("UpDatePlayerInfo");        
         if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
-            Messenger.Broadcast("CanBigUp");
-
-        SceneCtrl.Instance.LvEvent(PlayerTable.Instance.lv);
+            Messenger.Broadcast("CanBigUp");       
     }   
 
     private void OnEnable()

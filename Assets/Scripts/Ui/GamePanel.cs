@@ -109,7 +109,7 @@ public class GamePanel : MonoBehaviour
             tmpLv += 1;
             count += 1;
             Debug.Log(count);
-            PlayerTable.Instance.SetExp(tmpLv);           
+            PlayerTable.Instance.SetExp(tmpLv);
             PlayerTable.Instance.exp = exp;
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
 
@@ -124,12 +124,18 @@ public class GamePanel : MonoBehaviour
                 {
                     LvUpPanel.LvUp(count);
                     count = 0;
+                    tmpLv = 0;
                     MusicManager.Instance.PlaySound(3);
                     Destroy(effct, 2f);
                 });
             }
             CheckExp(exp);
-        }        
+        }
+        else
+        {
+            count = 0;
+            tmpLv = 0;
+        }
     }
 
     private void UpdatePlayerExp(float exp)//更新经验值
@@ -219,8 +225,7 @@ public class GamePanel : MonoBehaviour
                  var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);
 
                  PlayerTable.Instance.lv += 1;
-                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
-                 SceneCtrl.Instance.LvEvent(PlayerTable.Instance.lv);
+                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);                
                  TimeManager.DelayCallBack(0.8f, delegate
                  {
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
@@ -243,47 +248,7 @@ public class GamePanel : MonoBehaviour
                          ShowClassInfo(
                              PlayerTable.Instance.monsterName,
                              PlayerTable.Instance.classInfo,
-                             PlayerTable.Instance.describe);
-
-                         switch (PlayerTable.Instance.classInfo)
-                         {
-                             case "猛兽":
-                                 SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
-                                 GameManager.Instance.ShowMissonTips("<color=#ffff00>魔鏖巨蝎</color>已出现,请前往传送门挑战!");
-                                 Messenger.Broadcast("BossChallenge");
-                                 TimeManager.DelayCallBack(6f, delegate
-                                  {
-                                      GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
-                                  });
-                                 break;
-                             case "荒兽":
-                                 SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
-                                 GameManager.Instance.ShowMissonTips("<color=#ffff00>齐天巨猿</color>已出现,请前往传送门挑战!");
-                                 Messenger.Broadcast("BossChallenge");
-                                 TimeManager.DelayCallBack(6f, delegate
-                                 {
-                                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
-                                 });
-                                 break;
-                             case "幻兽":
-                                 SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
-                                 GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
-                                 Messenger.Broadcast("BossChallenge");
-                                 TimeManager.DelayCallBack(6f, delegate
-                                 {
-                                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
-                                 });                                                               
-                                 break;
-                             case "神兽":
-                                 SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
-                                 GameManager.Instance.ShowMissonTips("<color=#ffff00>噬月巨鲲</color>已出现,请前往传送门挑战!");
-                                 Messenger.Broadcast("BossChallenge");
-                                 TimeManager.DelayCallBack(6f, delegate
-                                 {
-                                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(3);
-                                 });
-                                 break;
-                         }
+                             PlayerTable.Instance.describe);                       
 
                      });
                  });

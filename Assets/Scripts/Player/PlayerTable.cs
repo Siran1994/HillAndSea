@@ -33,7 +33,7 @@ public class PlayerTable : ScriptableObject
     }   
     public int lv
     {
-        get { return PlayerPrefs.GetInt("lv", 10); }
+        get { return PlayerPrefs.GetInt("lv", 1); }
         set { PlayerPrefs.SetInt("lv", value); PlayerPrefs.Save(); }
     }
     public float hpReceiveRate
@@ -48,7 +48,7 @@ public class PlayerTable : ScriptableObject
     }
     public float maxExp
     {
-        get { return PlayerPrefs.GetFloat("maxExp", 60); }
+        get { return PlayerPrefs.GetFloat("maxExp", 80); }
         set { PlayerPrefs.SetFloat("maxExp", value); PlayerPrefs.Save(); }
     }
     public float hp
@@ -178,20 +178,37 @@ public class PlayerTable : ScriptableObject
         rateList.Clear();
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 12;
+            lv = 1;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
             hp = 0;
-            atkValue = 5000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }       
         for (int i = 0; i < tmpPool.Monsters.Length; i++)
         {
             rateList.Add(tmpPool.Monsters[i].rate);
-        }       
-        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;      
+        }
+        if (tmpPool== Y_Pool)
+        {
+            if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
+            {
+                monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
+                PlayerPrefs.SetInt("monsterId", (int)monsterId);
+            }
+            else
+            {
+                if (PlayerPrefs.GetInt("monsterId") == 0)
+                    monsterId = MonsterId.爪蛙;
+                else
+                    monsterId = MonsterId.仙羊;
+                PlayerPrefs.SetInt("monsterId", (int)monsterId);
+            }
+        }
+        else
+            monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
         hpReceiveRate += tmpPool.hpReceiveRate;
         hp += tmpPool.hp;
         maxHp = hp;
@@ -202,6 +219,20 @@ public class PlayerTable : ScriptableObject
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
     }
+
+    void CheckSeamMonster(MonsterPool monsterPool)
+    {
+        if (PlayerPrefs.GetInt("monsterId") == (int)monsterId)
+        {
+            monsterId = monsterPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
+            CheckSeamMonster(monsterPool);
+        }
+        else
+        {
+            PlayerPrefs.SetInt("monsterId", (int)monsterId);
+        }
+    }
+      
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
@@ -446,6 +477,7 @@ public class PlayerTable : ScriptableObject
                 SetProps(8600);
                 break;
         }
+        SceneCtrl.Instance.LvEvent(lv);
     }
     public void LvUp(int lv)
     {
@@ -615,7 +647,8 @@ public class PlayerTable : ScriptableObject
             case 49:
                 SetProps(2660, 333.5f, 256, 240, 8600);
                 break;
-        }        
+        }
+        SceneCtrl.Instance.LvEvent(lv);
     }
 
     void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp)

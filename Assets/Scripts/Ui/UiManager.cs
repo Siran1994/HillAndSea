@@ -36,11 +36,7 @@ public class UiManager : MonoBehaviour
         SelectPanel.SetActive(false);
         LuckyGetPanel.SetActive(false);
         HatchPanel.SetActive(false);
-        LoadingPanel.SetActive(false);
-
-        HatchProgress.fillAmount = 0;
-        tips.text = "当前孵化进度:0%";
-        Progress.fillAmount = 0;
+        LoadingPanel.SetActive(false);     
     }
 
     private void Awake()
@@ -49,6 +45,11 @@ public class UiManager : MonoBehaviour
     }
     private void Start()
     {
+
+        HatchProgress.fillAmount = 0;
+        tips.text = "当前孵化进度:0%";
+        Progress.fillAmount = 0;
+
         ADManager._instance.onEvent("enterGame");
         if (PlayerPrefs.GetInt("GameOver", 0) == 1)
         {
@@ -151,6 +152,7 @@ public class UiManager : MonoBehaviour
                 HatchProgress.fillAmount = 1;
                 HatchProgress.transform.parent.gameObject.SetActive(false);
                 DrawPanel.hatchEgg.ShowOrNot(false);
+                DrawPanel.hatchEgg.HatchEffect.SetActive(false);
                 ShowPlayerModel(true);
 
                 TimeManager.DelayCallBack(1f, delegate

@@ -86,8 +86,6 @@ public class SceneCtrl : MonoBehaviour
     }  
     private void Start()
     {
-        LvEvent(PlayerTable.Instance.lv);
-
         DesertScene.SetActive(false);
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
@@ -101,7 +99,6 @@ public class SceneCtrl : MonoBehaviour
             VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
             SeaSceneDoor.SetActive(true);
-
 
         Messenger.AddListener("BossComing", delegate
         {
@@ -216,6 +213,7 @@ public class SceneCtrl : MonoBehaviour
         ShowBossComing(lv);
         ShowEggComing(lv);
         ShowChaseAiComing(lv);
+        ShowBossChallgePanel(lv);
     }
 
     public void ShowLandTip(int lv)
@@ -274,7 +272,7 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 6 || lv == 12 || lv == 22 || lv == 32 || lv == 42 || lv == 52 || lv == 62 || lv == 72 || lv == 82 || lv == 92)
         {
-            //Messenger.Broadcast("BossComingEvent");
+            Messenger.Broadcast("BossComingEvent");
             ADManager._instance.onEvent("firstGragonAttack");
         }
     }
@@ -283,7 +281,7 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96)
         {
-           // Messenger.Broadcast("EggComingEvent");
+            Messenger.Broadcast("EggComingEvent");
             ADManager._instance.onEvent("eggEventTrigger");
         }
     }
@@ -292,7 +290,50 @@ public class SceneCtrl : MonoBehaviour
     {
         if (lv == 13 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74|| lv == 84|| lv == 94)
         {
-           // Messenger.Broadcast("ChaseAiComingEvent");
+            Messenger.Broadcast("ChaseAiComingEvent");
+        }
+    }
+
+    public void ShowBossChallgePanel(int lv)
+    {
+        switch (lv)
+        {
+            case 10:
+                DesertSceneDoor.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>魔鏖巨蝎</color>已出现,请前往传送门挑战!");
+                Messenger.Broadcast("BossChallenge");
+                TimeManager.DelayCallBack(6f, delegate
+                {
+                    GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
+                });
+                break;
+            case 20:
+                ForestSceneDoor.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>齐天巨猿</color>已出现,请前往传送门挑战!");
+                Messenger.Broadcast("BossChallenge");
+                TimeManager.DelayCallBack(6f, delegate
+                {
+                    GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
+                });
+                break;
+            case 30:
+                VolcanoSceneDoor.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
+                Messenger.Broadcast("BossChallenge");
+                TimeManager.DelayCallBack(6f, delegate
+                {
+                    GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
+                });
+                break;
+            case 40:
+                SeaSceneDoor.SetActive(true); 
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>噬月巨鲲</color>已出现,请前往传送门挑战!");
+                Messenger.Broadcast("BossChallenge");
+                TimeManager.DelayCallBack(6f, delegate
+                {
+                    GameManager.Instance.BossFightPanel.ShowBossChallengePanel(3);
+                });
+                break;
         }
     }
 }

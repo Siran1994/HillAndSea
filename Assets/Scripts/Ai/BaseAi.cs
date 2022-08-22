@@ -108,8 +108,8 @@ public class BaseAi : MonoBehaviour
 
     public void PlaySound(AudioClip clip)
     {
-        if (audioSource == null)
-            audioSource = gameObject.AddComponent<AudioSource>();       
+        if (audioSource == null && gameObject)
+            audioSource = gameObject.AddComponent<AudioSource>();
 
         if (clip != null && audioSource != null)
         {

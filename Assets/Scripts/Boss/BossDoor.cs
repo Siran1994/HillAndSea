@@ -84,6 +84,7 @@ public class BossDoor : MonoBehaviour
                     TimeManager.DelayCallBack(3, delegate
                     {
                         MusicManager.Instance.PlayMusic(1, 0);
+                        FindObjectOfType<UICanvasControllerInput>().ChallengeBtn.gameObject.SetActive(true);
                     });
                 });
             }               

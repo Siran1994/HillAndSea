@@ -59,6 +59,7 @@ public class BossAI : BaseAi
     public Transform AtkPos;
 
     public GameObject OutDoor;
+    Vector3 scale;
     private void Awake()
     {
         dissolve.GetMeterials();
@@ -82,6 +83,7 @@ public class BossAI : BaseAi
         StartCoroutine("Timer");        
         chaseTarget = player.transform;
         if (!skillIndicator) skillIndicator = Instantiate(Resources.Load<GameObject>("Effect/SkillArea").GetComponent<SkillIndicator>());
+        scale = transform.localScale;
     }
     private void FixedUpdate()
     {      
@@ -393,8 +395,30 @@ public class BossAI : BaseAi
         TimeManager.DelayCallBack(3, delegate
          {
              OutDoor.SetActive(true);
-             OutDoor.transform.localPosition = transform.localPosition;
-         });        
+             if (currentEnemyInfo.enemyType != EnemyType.¾ÞÐ«)
+                 OutDoor.transform.localPosition = transform.localPosition;
+         });
+        //TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
+        //{
+        //    if (gameObject)
+        //    {
+        //        gameObject.SetActive(true);
+        //        gameObject.layer = LayerMask.NameToLayer("Enemy");
+        //        isDying = false;              
+        //        atkTime = 0;
+        //        AICollider.enabled = true;
+        //        currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+        //        headHPPanel.ShowEnemyInfo(-1f);
+        //        transform.localScale = scale;             
+        //        navMeshAgent.enabled = true;
+        //        if (dissolve)
+        //            dissolve.FadeIn();
+        //        if (navMeshAgent.isOnNavMesh)
+        //            navMeshAgent.isStopped = false;
+        //        InitData();               
+        //    }
+        //});
+
     }
     private void StopNaviGation()
     {

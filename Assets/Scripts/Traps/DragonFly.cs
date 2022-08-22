@@ -16,7 +16,7 @@ public class DragonFly : MonoBehaviour
     private void Start()
     {
         DragonWarning.gameObject.SetActive(false);
-
+        Dragon.SetActive(false);
         for (int i = 0; i < LinePos.Length; i++)
         {
             posList.Add(LinePos[i].position);
