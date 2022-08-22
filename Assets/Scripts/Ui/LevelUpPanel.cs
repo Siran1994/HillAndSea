@@ -10,23 +10,26 @@ public class LevelUpPanel : MonoBehaviour
     public Text CurrentAtk, NextAtk;
     public Text CurrentDef, NextDef;
 
-    public void LvUp(int count = 1)
+    public void LvUp(int count)
     {
         gameObject.SetActive(true);
-        CurrentLv.text = PlayerTable.Instance.lv.ToString();
+        CurrentLv.text = "";
+       
+        CurrentLv.text = GamePanel.currentLv.ToString();
+        Debug.Log("15?" + CurrentLv.text);
         CurrentMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
         CurrentLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
         CurrentAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();
         CurrentDef.text = ((int)PlayerTable.Instance.def).ToString();
 
-        if (count > 2)
-            count = 2;
+        if (count != 0)
+            PlayerTable.Instance.lv = count;
+        else
+            PlayerTable.Instance.lv += 1;
 
-        PlayerTable.Instance.lv += count;
         PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
 
         NextLv.text = PlayerTable.Instance.lv.ToString();
-
         NextMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
         NextLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();
         NextAtk.text = ((int)PlayerTable.Instance.atkValue).ToString();

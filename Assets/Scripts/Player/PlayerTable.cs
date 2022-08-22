@@ -648,7 +648,7 @@ public class PlayerTable : ScriptableObject
                 SetProps(2660, 333.5f, 256, 240, 8600);
                 break;
         }
-        SceneCtrl.Instance.LvEvent(lv);
+        //SceneCtrl.Instance.LvEvent(lv);
     }
 
     void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp)

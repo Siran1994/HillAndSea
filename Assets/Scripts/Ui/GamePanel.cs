@@ -82,8 +82,7 @@ public class GamePanel : MonoBehaviour
         }
         classText.text = PlayerTable.Instance.classInfo;       
         nameText.text = PlayerTable.Instance.monsterName;
-        lvText.text = "等级 " + PlayerTable.Instance.lv;
-        Debug.Log("等级 " + PlayerTable.Instance.lv);
+        lvText.text = "等级 " + PlayerTable.Instance.lv;        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;       
@@ -99,7 +98,7 @@ public class GamePanel : MonoBehaviour
     float extraExp = 0;
     public static float rate = 1f;
 
-    int tmpLv = 0;
+    public int tmpLv = 0;
     int count = 0;
     void CheckExp(float exp)
     {
@@ -108,12 +107,13 @@ public class GamePanel : MonoBehaviour
             exp = exp - PlayerTable.Instance.maxExp;
             tmpLv += 1;
             count += 1;
-            Debug.Log(count);
+            Debug.Log("当前加的等级:" + tmpLv);
+            Debug.Log("当前加的次数:" + count);
             PlayerTable.Instance.SetExp(tmpLv);
             PlayerTable.Instance.exp = exp;
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
 
-            if (expProgress.fillAmount < 1)
+            if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
                 if (PlayerTable.Instance.lv > 50)
@@ -122,7 +122,7 @@ public class GamePanel : MonoBehaviour
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
                 TimeManager.DelayCallBack(1f, delegate
                 {
-                    LvUpPanel.LvUp(count);
+                    LvUpPanel.LvUp(tmpLv);
                     count = 0;
                     tmpLv = 0;
                     MusicManager.Instance.PlaySound(3);
@@ -130,14 +130,9 @@ public class GamePanel : MonoBehaviour
                 });
             }
             CheckExp(exp);
-        }
-        else
-        {
-            count = 0;
-            tmpLv = 0;
-        }
+        }       
     }
-
+    public static int currentLv = 1;
     private void UpdatePlayerExp(float exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
@@ -146,7 +141,9 @@ public class GamePanel : MonoBehaviour
         if (exp > PlayerTable.Instance.maxExp)
         {
             tmpLv = PlayerTable.Instance.lv;
-            Debug.Log(tmpLv);
+            Debug.Log("当前等级:" + tmpLv);
+            Debug.Log("当前次数:" + count);
+            currentLv = tmpLv;
             count = 0;
             CheckExp(exp);
         }            
@@ -167,7 +164,7 @@ public class GamePanel : MonoBehaviour
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
                     TimeManager.DelayCallBack(1f, delegate
                     {
-                        LvUpPanel.LvUp();
+                        LvUpPanel.LvUp(0);
                         MusicManager.Instance.PlaySound(3);
                         expProgress.fillAmount = extraExp / PlayerTable.Instance.maxExp;
                         PlayerTable.Instance.exp = extraExp;
