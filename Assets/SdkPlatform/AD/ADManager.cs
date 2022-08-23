@@ -526,6 +526,8 @@ public class ADManager : MonoBehaviour
     }
     public void showBanner()
     {
+        // TapTap、MMY 版本不需要banner
+        return;
         if (ggtype == 0)
         {
             print("==ggtype=0=");
@@ -548,7 +550,8 @@ public class ADManager : MonoBehaviour
     Action baneradcallback;
     public void showBanner(Action adc)
     {
-      
+        // TapTap、MMY 版本不需要banner
+        return;
         if (ggtype == 0)
         {
             print("==ggtype=0=");

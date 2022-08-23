@@ -26,7 +26,7 @@ public class CameraCtrl : MonoBehaviour
     public float rotSpeed = 1f;
 
     [HideInInspector]
-    public StarterAssetsInputs _input; 
+    public StarterAssets.StarterAssetsInputs _input; 
     public CinemachineVirtualCamera VirtualCamera;
     public Cinemachine3rdPersonFollow Follow;
 

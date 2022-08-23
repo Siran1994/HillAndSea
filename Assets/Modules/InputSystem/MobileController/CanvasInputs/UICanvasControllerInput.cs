@@ -8,7 +8,7 @@ public class UICanvasControllerInput : MonoBehaviour
     [Header("æµÕ∑“∆∂Ø¡È√Ù∂»")]
     public float Sensitivity = 2f;
     [Header("Output")]
-    public StarterAssetsInputs starterAssetsInputs;
+    public StarterAssets.StarterAssetsInputs starterAssetsInputs;
     public Button RunBtn;
     public Button SetBtn;
     public Button ChallengeBtn;

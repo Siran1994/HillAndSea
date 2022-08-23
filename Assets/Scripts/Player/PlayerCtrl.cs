@@ -44,7 +44,7 @@ public class PlayerCtrl : MonoBehaviour
 
     public Animator _animator;
     private CharacterController _controller;
-    private StarterAssetsInputs _input;
+    private StarterAssets.StarterAssetsInputs _input;
     private GameObject _mainCamera;
 
     public bool canMove = true;
