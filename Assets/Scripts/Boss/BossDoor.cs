@@ -77,8 +77,7 @@ public class BossDoor : MonoBehaviour
                                          SceneCtrl.Instance.SeaSceneDoor.SetActive(false);
                                      ADManager._instance.onEvent("useFourthPortal");                                    
                                  });
-                                 break;
-                            
+                                 break;                            
                          }                        
                      });
                     TimeManager.DelayCallBack(3, delegate
@@ -161,7 +160,7 @@ public class BossDoor : MonoBehaviour
         animator.CrossFade("Chuansng", 0, 0, 0);
         Effect.SetActive(true);
         PlayerCtrl.Instance.canMove = false;
-        // SoundManager.instance.PlaySound("transfer");
+        MusicManager.Instance.PlaySound(25);
     }
 
     void InitScene(bool IsBack)

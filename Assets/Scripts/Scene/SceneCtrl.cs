@@ -298,7 +298,7 @@ public class SceneCtrl : MonoBehaviour
     {
         switch (lv)
         {
-            case 10:
+            case 11:
                 DesertSceneDoor.SetActive(true);
                 GameManager.Instance.ShowMissonTips("<color=#ffff00>魔鏖巨蝎</color>已出现,请前往传送门挑战!");
                 Messenger.Broadcast("BossChallenge");
@@ -307,7 +307,7 @@ public class SceneCtrl : MonoBehaviour
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
                 });
                 break;
-            case 20:
+            case 21:
                 ForestSceneDoor.SetActive(true);
                 GameManager.Instance.ShowMissonTips("<color=#ffff00>齐天巨猿</color>已出现,请前往传送门挑战!");
                 Messenger.Broadcast("BossChallenge");
@@ -316,7 +316,7 @@ public class SceneCtrl : MonoBehaviour
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
                 });
                 break;
-            case 30:
+            case 31:
                 VolcanoSceneDoor.SetActive(true);
                 GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
                 Messenger.Broadcast("BossChallenge");
@@ -325,7 +325,7 @@ public class SceneCtrl : MonoBehaviour
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
                 });
                 break;
-            case 40:
+            case 41:
                 SeaSceneDoor.SetActive(true); 
                 GameManager.Instance.ShowMissonTips("<color=#ffff00>噬月巨鲲</color>已出现,请前往传送门挑战!");
                 Messenger.Broadcast("BossChallenge");

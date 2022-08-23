@@ -13,9 +13,7 @@ public class LevelUpPanel : MonoBehaviour
     public void LvUp(int count)
     {
         gameObject.SetActive(true);
-        CurrentLv.text = "";
-       
-        CurrentLv.text = GamePanel.currentLv.ToString();
+        CurrentLv.text = PlayerPrefs.GetInt("CurrentLv").ToString();
         Debug.Log("15?" + CurrentLv.text);
         CurrentMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();
         CurrentLifeBack.text = ((int)PlayerTable.Instance.hpReceiveRate).ToString();

@@ -109,7 +109,7 @@ public class GamePanel : MonoBehaviour
             count += 1;
             Debug.Log("当前加的等级:" + tmpLv);
             Debug.Log("当前加的次数:" + count);
-            PlayerTable.Instance.SetExp(tmpLv);
+            PlayerTable.Instance.LvUp(tmpLv, true);
             PlayerTable.Instance.exp = exp;
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
 
@@ -132,21 +132,18 @@ public class GamePanel : MonoBehaviour
             CheckExp(exp);
         }       
     }
-    public static int currentLv = 1;
+    public int currentLv = 1;
     private void UpdatePlayerExp(float exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
         GameManager.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)(exp * rate) + "</color>点经验");
-
+        tmpLv = PlayerTable.Instance.lv;
+        Debug.Log("当前等级:" + tmpLv);
+        Debug.Log("当前次数:" + count);
+        PlayerPrefs.SetInt("CurrentLv", tmpLv);
+        count = 0;
         if (exp > PlayerTable.Instance.maxExp)
-        {
-            tmpLv = PlayerTable.Instance.lv;
-            Debug.Log("当前等级:" + tmpLv);
-            Debug.Log("当前次数:" + count);
-            currentLv = tmpLv;
-            count = 0;
             CheckExp(exp);
-        }            
         else
         {
             PlayerTable.Instance.exp += exp;
