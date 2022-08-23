@@ -98,7 +98,8 @@ public class EnemyAi : BaseAi
             isChaseAi = true;
             isHavedChaseAi = true;
             currentEnemyInfo.aiName = "“Ï ﬁ¡‘ ÷°§" + currentEnemyInfo.aiName;
-            currentEnemyInfo.lv = PlayerTable.Instance.lv += 3;
+            var lv = PlayerTable.Instance.lv;
+            currentEnemyInfo.lv = lv + 3;
             headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
             currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 10f;
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;

@@ -288,7 +288,7 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowChaseAiComing(int lv)
     {
-        if (lv == 13 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74|| lv == 84|| lv == 94)
+        if (lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74|| lv == 84|| lv == 94)
         {
             Messenger.Broadcast("ChaseAiComingEvent");
         }

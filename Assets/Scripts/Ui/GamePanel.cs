@@ -95,10 +95,11 @@ public class GamePanel : MonoBehaviour
             hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
 
     }
-    float extraExp = 0;
-    public static float rate = 1f;
 
-    public int tmpLv = 0;
+
+  
+    public static float rate = 1f;
+    int tmpLv = 0;
     int count = 0;
     void CheckExp(float exp)
     {
@@ -107,8 +108,8 @@ public class GamePanel : MonoBehaviour
             exp = exp - PlayerTable.Instance.maxExp;
             tmpLv += 1;
             count += 1;
-            Debug.Log("当前加的等级:" + tmpLv);
-            Debug.Log("当前加的次数:" + count);
+            Debug.Log("当前叠加等级:" + tmpLv);
+            Debug.Log("当前叠加次数:" + count);
             PlayerTable.Instance.LvUp(tmpLv, true);
             PlayerTable.Instance.exp = exp;
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
@@ -132,15 +133,14 @@ public class GamePanel : MonoBehaviour
             CheckExp(exp);
         }       
     }
-    public int currentLv = 1;
+   
     private void UpdatePlayerExp(float exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
         GameManager.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)(exp * rate) + "</color>点经验");
-        tmpLv = PlayerTable.Instance.lv;
-        Debug.Log("当前等级:" + tmpLv);
-        Debug.Log("当前次数:" + count);
+        tmpLv = PlayerTable.Instance.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);
+        Debug.Log("当前等级:" + tmpLv);
         count = 0;
         if (exp > PlayerTable.Instance.maxExp)
             CheckExp(exp);
@@ -150,7 +150,7 @@ public class GamePanel : MonoBehaviour
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
             if (PlayerTable.Instance.exp >= PlayerTable.Instance.maxExp)
             {
-                extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
+                var extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
                 PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
                 expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
                 if (expProgress.fillAmount >= 1)//升级

@@ -297,7 +297,7 @@ public class PlayerTable : ScriptableObject
         else
             return false;       
     }
-    
+
     public void LvUp(int lv, bool isSetExp = false)
     {
         SceneCtrl.Instance.LvEvent(lv);
@@ -308,14 +308,14 @@ public class PlayerTable : ScriptableObject
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
             ADManager._instance.onEvent("level50");
-            SetProps(100, 10f, 100, 50, 8000);
+            SetProps(2800, 350f, 283, 260, 9500, isSetExp);
             return;
-        }          
+        }
         switch (lv)
         {
             case 2:
                 SetProps(50, 6.25f, 7, 2, 100, isSetExp);
-                 ADManager._instance.onEvent("level2");
+                ADManager._instance.onEvent("level2");
                 break;
             case 3:
                 SetProps(60, 7.5f, 8, 3, 130, isSetExp);
@@ -325,7 +325,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 5:
                 SetProps(80, 10, 8, 1, 178, isSetExp);
-                 ADManager._instance.onEvent("level5");
+                ADManager._instance.onEvent("level5");
                 break;
             case 6:
                 SetProps(80, 10, 7, 6, 205, isSetExp);
@@ -341,7 +341,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 10:
                 SetProps(220, 27.5f, 28, 7, 550, isSetExp);
-                 ADManager._instance.onEvent("level10");
+                ADManager._instance.onEvent("level10");
                 break;
             case 11:
                 SetProps(260, 32.5f, 22, 7, 640, isSetExp);
@@ -357,7 +357,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 15:
                 SetProps(250, 31.25f, 22, 6, 970, isSetExp);
-                 ADManager._instance.onEvent("level15");
+                ADManager._instance.onEvent("level15");
                 break;
             case 16:
                 SetProps(250, 31.25f, 22, 8, 1060, isSetExp);
@@ -373,7 +373,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 20:
                 SetProps(420, 52.5f, 48, 18, 1560, isSetExp);
-                 ADManager._instance.onEvent("level20");
+                ADManager._instance.onEvent("level20");
                 break;
             case 21:
                 SetProps(480, 60, 47, 18, 1710, isSetExp);
@@ -389,7 +389,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 25:
                 SetProps(480, 60, 49, 18, 2360, isSetExp);
-                 ADManager._instance.onEvent("level25");
+                ADManager._instance.onEvent("level25");
                 break;
             case 26:
                 SetProps(470, 58.75f, 48, 17, 2510, isSetExp);
@@ -405,7 +405,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 30:
                 SetProps(1020, 127.5f, 130, 35, 3200, isSetExp);
-                 ADManager._instance.onEvent("level30");
+                ADManager._instance.onEvent("level30");
                 break;
             case 31:
                 SetProps(1070, 133.5f, 122, 41, 3450, isSetExp);
@@ -421,7 +421,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 35:
                 SetProps(1140, 142.5f, 144, 44, 4450, isSetExp);
-                 ADManager._instance.onEvent("level35");
+                ADManager._instance.onEvent("level35");
                 break;
             case 36:
                 SetProps(1130, 141.25f, 163, 49, 4700, isSetExp);
@@ -437,7 +437,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 40:
                 SetProps(2410, 301.25f, 291, 127, 5900, isSetExp);
-                 ADManager._instance.onEvent("level40");
+                ADManager._instance.onEvent("level40");
                 break;
             case 41:
                 SetProps(2370, 296.25f, 340, 128, 6200, isSetExp);
@@ -453,7 +453,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 45:
                 SetProps(2420, 302.5f, 280, 123, 7400, isSetExp);
-                 ADManager._instance.onEvent("level45");
+                ADManager._instance.onEvent("level45");
                 break;
             case 46:
                 SetProps(2555, 319.25f, 286, 132, 7700, isSetExp);
@@ -467,7 +467,7 @@ public class PlayerTable : ScriptableObject
             case 49:
                 SetProps(2660, 333.5f, 256, 240, 8600, isSetExp);
                 break;
-        }       
+        }
     }
 
     void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp, bool isSetExp = false)
