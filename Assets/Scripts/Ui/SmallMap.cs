@@ -51,6 +51,7 @@ public class SmallMap : MonoBehaviour
 
     public void ShowMap()
     {
+        ADManager._instance.showInsertDelay(0.8f, 13);
         MusicManager.Instance.PlaySound(12);
         mapZooImg.transform.GetChild(0).Find("playerPos").GetComponent<RectTransform>().anchoredPosition= new Vector3(player.position.x * (mapZooImg.GetChild(0).GetComponent<RectTransform>().rect.width / Variable.mapWidth), player.position.z * (mapZooImg.GetChild(0).GetComponent<RectTransform>().rect.height / Variable.mapHeight), 0);
         mapZooImg.transform.GetChild(0).Find("playerPos").localEulerAngles = new Vector3(0, 0, -player.transform.localEulerAngles.y);

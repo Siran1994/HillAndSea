@@ -41,5 +41,9 @@ public class LevelUpPanel : MonoBehaviour
     {
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
+        if (PlayerTable.Instance.lv > 6)
+        {
+            ADManager._instance.showInsertDelay(0.8f, 2);
+        }
     }    
 }

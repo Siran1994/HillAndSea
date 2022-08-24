@@ -20,6 +20,8 @@ public class ChallengePanel : MonoBehaviour
     public Button EnterBtn;
     public void OpenChallengePanel()
     {
+        ADManager._instance.showInsertDelay(0.8f, 8);
+
         Debug.Log("玩家当前等级" + PlayerTable.Instance.lv);
         BossPanel.SetActive(false);
 
@@ -124,6 +126,7 @@ public class ChallengePanel : MonoBehaviour
                 tip2.text = "是否进入黄金沙漠,挑战魔鏖巨蝎?";
                 BossImg.sprite = BossIcons[0];
                 BossPanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 10);
                 EnterBtn.onClick.AddListener(delegate
                 {
                     ADManager._instance.onEvent("firstClickBossChallenge");
@@ -140,6 +143,7 @@ public class ChallengePanel : MonoBehaviour
                 tip2.text = "是否进入旷野森林,挑战齐天巨猿?";
                 BossImg.sprite = BossIcons[1];
                 BossPanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 11);
                 EnterBtn.onClick.AddListener(delegate
                 {
                     ADManager._instance.onEvent("secondClickBossChallenge");
@@ -156,6 +160,7 @@ public class ChallengePanel : MonoBehaviour
                 tip2.text = "是否进入炎热地狱,挑战炼狱魔龙?";
                 BossImg.sprite = BossIcons[2];
                 BossPanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 12);
                 EnterBtn.onClick.AddListener(delegate
                 {
                     ADManager._instance.onEvent("thirdClickBossChallenge");                  
@@ -172,6 +177,7 @@ public class ChallengePanel : MonoBehaviour
                 tip2.text = "是否进入无尽大海,挑战噬月巨鲲?";
                 BossImg.sprite = BossIcons[3];
                 BossPanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 13);
                 EnterBtn.onClick.AddListener(delegate
                 {
                     ADManager._instance.onEvent("fourthClickBossChallenge");

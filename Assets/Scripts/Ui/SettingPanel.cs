@@ -13,12 +13,22 @@ public class SettingPanel : MonoBehaviour
 
     public Button TurnBtn;
 
+    // 自定义变量
+    public Button BackHomeBtn;
+    public GameObject HomePanel;
+
     private void Start()
     {
-        ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });       
+        ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+        BackHomeBtn.onClick.AddListener(delegate {
+            MusicManager.Instance.PlaySound(12);
+            LevelMgr.LoadNextLv(1);
+        });
     }
     private void OnEnable()
     {
+        ADManager._instance.showInsertDelay(0.8f, 9);
+
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
 
@@ -122,7 +132,10 @@ public class SettingPanel : MonoBehaviour
     public void Home()
     {
         MusicManager.Instance.PlaySound(12);
-        LevelMgr.LoadNextLv(1);
+        HomePanel.SetActive(true);
+        ADManager._instance.showInsertDelay(0.8f, 10);
+        
+        //LevelMgr.LoadNextLv(1);
     }
 
   

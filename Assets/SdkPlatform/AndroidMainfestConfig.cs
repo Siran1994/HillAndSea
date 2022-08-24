@@ -13,5 +13,5 @@ public class AndroidMainfestConfig  {
     //下面为国内配置游戏名称。包名和友盟key
     public static string chinese_productName = "aaaaaaaaaaa";
     public static string chinese_packageName = "com.ttt.ttt";
-    public static string chinese_umentKey = "62f46c4b05844627b5193922";
+    public static string chinese_umentKey = "aaaaaaaaaaa";
 }

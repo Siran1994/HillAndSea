@@ -58,12 +58,18 @@ public class ADManager : MonoBehaviour
     float insertTimeCount = 0;
     int insertTimeLimit = 0;
     private GameObject logoimg;
-    private float bannertimejg = 15;
+    private float bannertimejg = 30;
     private float bjgcount = 0;
 
     private float inserttime = 60;
     private float insertcount = 0;
     private GameObject insertobj, banerobj, videoobj,entergameCenter,native, nativeImg, fullScreenVideo;
+
+    // 自定义变量
+    private float insertDelay = 0;
+    private float insertDelaySetTime = 0;
+    private bool canShowInsert = false;
+    private int InsertIndex = 0;
     private void Awake()
     {
         print("===awake==");
@@ -173,6 +179,10 @@ public class ADManager : MonoBehaviour
     void logo()
     {
         logoimg.SetActive(false);
+        if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1 && PlayerTable.Instance.lv > 6)
+        {
+            showInsertDelay(0.5f, 0);
+        }
     }
     // Update is called once per frame
     void Update()
@@ -187,6 +197,28 @@ public class ADManager : MonoBehaviour
         {
             bjgcount = 0;
             showBanner();
+
+        }
+
+        insertDelay += Time.unscaledDeltaTime;
+        if (insertDelay >= insertDelaySetTime && canShowInsert)
+        {
+            insertDelay = 0;
+            canShowInsert = false;
+            if (hasMore)
+            {
+                showInsert();
+            }
+            else
+            {
+                showInsertIdIndex(InsertIndex);
+                InsertIndex++;
+                // 这样序列号就只能在0，1，2三个数轮流了
+                if (InsertIndex > 2)
+                {
+                    InsertIndex = 0;
+                }
+            }
 
         }
 
@@ -219,6 +251,16 @@ public class ADManager : MonoBehaviour
 
 
     }
+    public void showInsertDelay(float time, int number)
+    {
+        // 自定义弹出时间
+        insertDelay = 0;
+        insertDelaySetTime = time;
+        canShowInsert = true;
+        Debug.Log("这是插屏: " + number);
+    }
+
+
     Action evgcsuccb;
     public void enterVivoGameCenter(Action succcb)
     {
@@ -243,8 +285,7 @@ public class ADManager : MonoBehaviour
     {
         print("====unit=====onEvent:"+str);
 #if UNITY_EDITOR
-        if (native)
-            native.SetActive(false);
+        native.SetActive(false);
 #else
         AndroidJavaClass jc = new AndroidJavaClass(calssl);
         jc.CallStatic("onEvent",str);     // 调用静态方法(
@@ -526,8 +567,6 @@ public class ADManager : MonoBehaviour
     }
     public void showBanner()
     {
-        // TapTap、MMY 版本不需要banner
-        return;
         if (ggtype == 0)
         {
             print("==ggtype=0=");
@@ -550,8 +589,7 @@ public class ADManager : MonoBehaviour
     Action baneradcallback;
     public void showBanner(Action adc)
     {
-        // TapTap、MMY 版本不需要banner
-        return;
+      
         if (ggtype == 0)
         {
             print("==ggtype=0=");
@@ -826,5 +864,13 @@ public class ADManager : MonoBehaviour
             baneradcallback();
         }
     }
-
+    public void haoping()
+    {
+#if UNITY_EDITOR
+        print("haoping");
+#else
+        AndroidJavaClass jc = new AndroidJavaClass(calssl);
+        jc.CallStatic("haoping");     // 调用静态方法(
+#endif
+    }
 }

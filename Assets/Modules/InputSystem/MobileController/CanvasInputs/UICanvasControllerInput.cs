@@ -27,6 +27,11 @@ public class UICanvasControllerInput : MonoBehaviour
 
     // 自定义变量
     public Button EggBtn;
+    public GameObject ExpPopupPanel;
+    public Button ExpPopupOkay;
+    public GameObject EggFallPanel;
+    public Button EggFallOkayBtn;
+
     private void Start()
     {
         Speed();
@@ -76,10 +81,17 @@ public class UICanvasControllerInput : MonoBehaviour
             if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
                 EvolveBtn.gameObject.SetActive(true);
         });
+        // 自定义经验面板
         ExpUpBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
             ADManager._instance.onEvent("clickExperienceImprovement");
+            ExpPopupPanel.SetActive(true);
+            ADManager._instance.showInsertDelay(0.8f, 3);
+        });
+        // 自定义经验面板的确定按钮
+        ExpPopupOkay.onClick.AddListener(delegate
+        {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
@@ -96,12 +108,22 @@ public class UICanvasControllerInput : MonoBehaviour
             });
 
         });
+
+        // 自定义天降神蛋
         EggCallBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            EggFallPanel.SetActive(true);
+            ADManager._instance.showInsertDelay(0.8f, 14);
+        });
+        // 自定义天降神蛋的功能
+        EggFallOkayBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
             ADManager._instance.showVideo(() =>
             {
                 EggCallBtn.enabled = false;
+                EggFallPanel.SetActive(false);
                 GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
                 Messenger.Broadcast("EggComingEvent");
                 TimeManager.DelayCallBack(10, delegate
@@ -109,8 +131,9 @@ public class UICanvasControllerInput : MonoBehaviour
                     EggCallBtn.enabled = true;
                 });
             });
-
         });
+
+
         //OnLineBtn.onClick.AddListener(delegate
         //{
         //       按钮点击事件在 TimerReward 这个脚本里

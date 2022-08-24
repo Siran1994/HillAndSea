@@ -91,6 +91,12 @@ public class Demo : MonoBehaviour
             print("=onclose==");
         });
     }
+    /**
+  * 好评
+  */
+    public void haoping() {
+        ADManager._instance.haoping();
+    }
     public void hideBanner()
     {
         ADManager._instance.hideBanner();

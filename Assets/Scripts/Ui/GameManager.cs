@@ -42,6 +42,10 @@ public class GameManager : MonoBehaviour
 
     // 自定义变量
     public GameObject EggPopPanel;
+    public GameObject BackFromBossPop;
+    public static bool BackFromBoss = false;
+    public GameObject RevivePanel;
+    public GameObject HaopingPanel;
 
 
     private void Init()
@@ -76,6 +80,12 @@ public class GameManager : MonoBehaviour
             LevelMgr.LoadNextLv(1);
             PlayerPrefs.SetInt("GameOver", 1);
         });
+
+        // 进入游戏后倒计时15分钟后弹出好评窗口
+        if (PlayerPrefs.GetInt("Haoping") != 1)
+        {
+            Invoke("OpenHaoping", 900);
+        }
     }  
 
     private void Start()
@@ -139,33 +149,45 @@ public class GameManager : MonoBehaviour
             });
         });
         AdReceiveBtn.onClick.AddListener(delegate 
-        {   
+        {
+            RevivePanel.SetActive(true);
+            ADManager._instance.showInsertDelay(0.8f, 12);
+            ADManager._instance.onEvent("clickResurrection");
 
-             ADManager._instance.onEvent("clickResurrection");
-            ADManager._instance.showVideo(() =>
-            {
-                MusicManager.Instance.PlaySound(1);
-                LosePanel.SetActive(false);
-                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-                Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
-
-                TimeManager.DelayCallBack(0.3f, delegate
-                {
-                    MusicManager.Instance.PlaySound(24);
-                    PlayerCtrl.Instance._animator.Play("Blend Tree");
-                    PlayerCtrl.Instance.canMove = true;
-                    Messenger.Broadcast("InitData");
-                    PlayerCtrl.Instance.isDie = false;
-                    ShowMissonTips("重生3秒内处于无敌状态!");
-                });
-                TimeManager.DelayCallBack(3, delegate
-                {
-                    PlayerCtrl.Instance.isGod = false;
-                });
-            });
+            //ADManager._instance.showVideo(() =>
+            //{
             
+            //});
+
         });      
     }
+    // 点击复活
+    public void Revive()
+    {
+        ADManager._instance.showVideo(() =>
+        {
+            MusicManager.Instance.PlaySound(1);
+            LosePanel.SetActive(false);
+            PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+            Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
+
+            TimeManager.DelayCallBack(0.3f, delegate
+            {
+                MusicManager.Instance.PlaySound(24);
+                PlayerCtrl.Instance._animator.Play("Blend Tree");
+                PlayerCtrl.Instance.canMove = true;
+                Messenger.Broadcast("InitData");
+                PlayerCtrl.Instance.isDie = false;
+                ShowMissonTips("重生3秒内处于无敌状态!");
+            });
+            TimeManager.DelayCallBack(3, delegate
+            {
+                PlayerCtrl.Instance.isGod = false;
+            });
+        });
+
+    }
+
     public void ShowBossTipPanel(bool isShow,string Tips,Action callBack)
     {       
         if (isShow)
@@ -184,7 +206,17 @@ public class GameManager : MonoBehaviour
             .SetEase(Ease.Linear);
         }       
         tip.text = Tips;
-        ConfirmBtn.onClick.AddListener(delegate { callBack(); });
+        ConfirmBtn.onClick.AddListener(delegate { 
+            callBack();
+            if (BackFromBoss)
+            {
+                BackFromBoss = false;
+                TimeManager.DelayCallBack(5f, delegate {
+                    BackFromBossPop.SetActive(true);
+                    ADManager._instance.showInsertDelay(0.5f, 6);
+                });
+            }
+        });
     }
     public void ShowLoadingPanel()
     {
@@ -230,7 +262,26 @@ public class GameManager : MonoBehaviour
         TimeManager.DelayCallBack(5f, delegate
         {
             EggPopPanel.SetActive(true);
-            //ADManager._instance.showInsertDelay(0.8f, 7);
+            ADManager._instance.showInsertDelay(0.8f, 7);
+        });
+    }
+
+    // 自定义广告用的功能函数
+    private void OpenHaoping()
+    {
+        HaopingPanel.SetActive(true);
+        PlayerPrefs.SetInt("Haoping", 1);
+    }
+
+    public void ClickHaoping()
+    {
+        ADManager._instance.haoping();
+        HaopingPanel.SetActive(false);
+        PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+        TimeManager.DelayCallBack(1f, delegate
+        {
+            PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+            Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f));
         });
     }
 }

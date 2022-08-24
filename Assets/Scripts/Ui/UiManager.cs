@@ -75,11 +75,23 @@ public class UiManager : MonoBehaviour
             Init();
         }
 
-        SettingBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+        SettingBtn.onClick.AddListener(delegate {
+            ADManager._instance.showInsertDelay(0.8f, 4);
+            MusicManager.Instance.PlaySound(12); 
+        });
 
         StartBtn.onClick.AddListener(delegate
         {
              ADManager._instance.onEvent("clickStart");
+
+            if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1)
+            {
+                ADManager._instance.showInsertDelay(0.8f, 1);
+            }
+            else
+            {
+                PlayerPrefs.SetInt("firstTimeEnterGame", 1);
+            }
 
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
