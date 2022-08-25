@@ -329,8 +329,7 @@ public class EnemyAi : BaseAi
             case AIState.Chase:
                 attackTarget = player;
                 if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, true))
-                {              
-                   // Debug.Log("¹¥»÷¿ªÊ¼");
+                {                    
                     SetEnemyState(AIState.Attack);
                     return;
                 }
@@ -441,7 +440,8 @@ public class EnemyAi : BaseAi
             if (!canFly)
             {
                 navMeshAgent.velocity = Vector3.zero;
-                navMeshAgent.isStopped = true;
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.isStopped = true;
             }
             if (CheckClipName("Atk_2"))
             {

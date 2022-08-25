@@ -79,25 +79,22 @@ public class UiManager : MonoBehaviour
 
         StartBtn.onClick.AddListener(delegate
         {
-             ADManager._instance.onEvent("clickStart");
-
+            ADManager._instance.onEvent("clickStart");
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//Ã»ÓÐ´æµµ¼ÇÂ¼
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
                 {
-                     ADManager._instance.onEvent("enterSelectionInterface");
+                    ADManager._instance.onEvent("enterSelectionInterface");
                     DrawPanel.gameObject.SetActive(true);
                 }
                 else
-                {                   
                     SelectPanel.SetActive(true);
-                }
-                   
             }
             else
             {
+                DrawPanel.hatchEgg.HatchEffect.SetActive(false);
                 StartGameBtn.gameObject.SetActive(true);
                 ShowPlayerModel();
                 DrawPanel.hatchEgg.ShowOrNot(false);
@@ -106,7 +103,7 @@ public class UiManager : MonoBehaviour
 
         StartHatchBtn.onClick.AddListener(delegate
         {
-             ADManager._instance.onEvent("clickStartHatch");
+            ADManager._instance.onEvent("clickStartHatch");
             MusicManager.Instance.PlaySound(12);           
             StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
@@ -177,6 +174,8 @@ public class UiManager : MonoBehaviour
             PlayerModel.transform.localPosition = new Vector3(0, 1.8f, 0f);
         else if (PlayerModel.name.Equals("×¦ÍÜ(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
+        else if (PlayerModel.name.Equals("Öí¸Õ÷à(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -195,7 +194,10 @@ public class UiManager : MonoBehaviour
                 .OnComplete(delegate
                 {
                     PlayerMaterial.shader = oldShader;
-                    StartGameBtn.gameObject.SetActive(true);
+                    TimeManager.DelayCallBack(0.1f, delegate
+                    {
+                        StartGameBtn.gameObject.SetActive(true);
+                    });
                 });
             PlayerModel.transform.localScale = Vector3.zero;
             if (PlayerModel.name == "×¦ÍÜ(Clone)")

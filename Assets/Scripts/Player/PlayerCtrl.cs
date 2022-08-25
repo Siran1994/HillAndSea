@@ -78,8 +78,7 @@ public class PlayerCtrl : MonoBehaviour
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
 
-        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
-
+        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();       
         if (IsPlayScaleAni)
         {
             Shader shader = Shader.Find("Custom/InnerGloss");

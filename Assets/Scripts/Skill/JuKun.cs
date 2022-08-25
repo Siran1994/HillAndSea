@@ -21,19 +21,22 @@ public class JuKun : MonoBehaviour
         TimeManager.DelayCallBack(5, delegate
         {
             bossAI.PlaySound(audioClips[1]);
-            StartCoroutine(Skill1());
+            if (gameObject.activeSelf)
+                StartCoroutine(Skill1());
             GameManager.Instance.ShowMissonTips("噬月巨鲲正在释放水龙卷攻击,请注意躲避!");
         });
         TimeManager.DelayCallBack(35, delegate
         {
             bossAI.PlaySound(audioClips[1]);
-            StartCoroutine(Skill2());
+            if (gameObject.activeSelf)
+                StartCoroutine(Skill2());
             GameManager.Instance.ShowMissonTips("噬月巨鲲正在释放浪花冲击,请注意躲避!");
         });
         TimeManager.DelayCallBack(45, delegate
         {
             bossAI.PlaySound(audioClips[1]);
-            StartCoroutine(Skill3());
+            if (gameObject.activeSelf)
+                StartCoroutine(Skill3());
             GameManager.Instance.ShowMissonTips("场上出现水护盾,进入躲避可免疫伤害!");
         });
     }

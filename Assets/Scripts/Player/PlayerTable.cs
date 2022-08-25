@@ -114,8 +114,7 @@ public class PlayerTable : ScriptableObject
                     return "ÉñÊŞ";                              
             }
             return "";
-        }
-        
+        }        
     }
     public string monsterName
     {
@@ -287,7 +286,7 @@ public class PlayerTable : ScriptableObject
             else
                 return false;
         }
-        else if (lv >= 40 && lv <= 49)
+        else if (lv >= 40)
         {
             if (stateType == StateType.Ó×ÊŞ || stateType == StateType.ÃÍÊŞ || stateType == StateType.»ÄÊŞ || stateType == StateType.»ÃÊŞ)
                 return true;

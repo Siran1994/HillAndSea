@@ -86,6 +86,7 @@ public class SceneCtrl : MonoBehaviour
     }  
     private void Start()
     {
+        InitData();
         DesertScene.SetActive(false);
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
@@ -180,8 +181,14 @@ public class SceneCtrl : MonoBehaviour
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SeaSceneDoor.SetActive(true);
-        
+            SeaSceneDoor.SetActive(true);        
+    }
+
+    private void InitData()
+    {
+        skybox.material.SetFloat("_Exposure", 1);       
+        dirLight.color = new Color(1, 1, 1);
+        skybox.material.SetFloat("_Rotation", v);
     }
 
     public Transform XLY, JXHA, ZHD, HKPY, FYP, SSY, PYG, WLY;
