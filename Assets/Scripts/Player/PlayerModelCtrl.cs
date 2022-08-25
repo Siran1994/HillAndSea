@@ -30,8 +30,7 @@ public class PlayerModelCtrl : MonoBehaviour
         SpeedChangeAni(0.5f);
     }
     public void HurtAnimOverEvent()//Íæ¼ÒÊÜ»÷½áÊø
-    {
-       
+    {       
     }
     public void PlayRunSound()
     {

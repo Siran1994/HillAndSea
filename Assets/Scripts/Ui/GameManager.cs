@@ -39,10 +39,8 @@ public class GameManager : MonoBehaviour
     public BossFightPanel BossFightPanel;
 
     public GameObject UserGuidePanel;
-
     // 自定义变量
     public GameObject EggPopPanel;
-
 
     private void Init()
     {
