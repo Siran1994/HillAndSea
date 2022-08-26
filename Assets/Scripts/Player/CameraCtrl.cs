@@ -45,12 +45,18 @@ public class CameraCtrl : MonoBehaviour
     private void Start()
     {
         CameraAdjust();
+
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);
     }
 
     public void CameraAdjust()
     {
         Follow.CameraDistance = PlayerTable.Instance.cameraDis;
         Follow.ShoulderOffset.y = PlayerTable.Instance.cameraHight;
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
     }
     private void LateUpdate()
     {

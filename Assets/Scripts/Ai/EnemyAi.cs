@@ -101,9 +101,9 @@ public class EnemyAi : BaseAi
             var lv = PlayerTable.Instance.lv;
             currentEnemyInfo.lv = lv + 3;
             headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
-            currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 10f;
+            currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 30f;
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-            currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 20;
+            currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 10;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
             currentEnemyInfo.territorialLimits = 600;
             currentEnemyInfo.resetTime = 99999;
@@ -690,6 +690,6 @@ public class EnemyAi : BaseAi
             CancelInvoke("AutoReceive");
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
         }
-    }
+    }   
 }
 

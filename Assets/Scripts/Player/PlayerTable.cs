@@ -128,6 +128,10 @@ public class PlayerTable : ScriptableObject
     {
         get { return GetMonsterData(stateType, monsterId).prefab; }      
     }
+    public GameObject skill
+    {
+        get { return GetMonsterData(stateType, monsterId).skill; }
+    }
     public Sprite headPortrait
     {
         get { return GetMonsterData(stateType, monsterId).headPortrait; }      
@@ -177,12 +181,12 @@ public class PlayerTable : ScriptableObject
         rateList.Clear();
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 1;
+            lv = 30;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
             hp = 0;
-            atkValue = 0;
+            atkValue = 1000;
             def = 0;          
             runSpeed = 0;          
         }       
@@ -513,6 +517,8 @@ public class MonsterData
     public Sprite headPortrait;
     [ShowAssetPreview(64, 64)]
     public GameObject prefab;//模型
+    [ShowAssetPreview(64, 64)]
+    public GameObject skill;//技能
 }
 
 [Serializable]

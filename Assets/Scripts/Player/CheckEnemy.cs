@@ -68,6 +68,7 @@ public class CheckEnemy : MonoBehaviour
                                 currentEnemyAi.gameObject.SetActive(false);
 
                         });
+                    currentEnemyAi.hpPanel.gameObject.SetActive(false);
                     currentEnemyAi.UpdateEnemyHp(99999);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)99999, colliders[i].transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                 }               

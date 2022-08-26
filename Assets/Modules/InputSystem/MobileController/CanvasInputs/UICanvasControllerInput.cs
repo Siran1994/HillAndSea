@@ -10,6 +10,8 @@ public class UICanvasControllerInput : MonoBehaviour
     [Header("Output")]
     public StarterAssets.StarterAssetsInputs starterAssetsInputs;
     public Button RunBtn;
+    public Button SkillBtn;
+    public Text SkillName;
     public Button SetBtn;
     public Button ChallengeBtn;
     public GameObject ChallengeTip;
@@ -18,23 +20,37 @@ public class UICanvasControllerInput : MonoBehaviour
     public Text expText;
     public BtnWave bigUpWave;
     public Image SpeedCD;
+    public Image SKillCD;
 
     public Button ExpUpBtn;
     public Button EggCallBtn;
     public Button OnLineBtn;
 
-    public GameObject RunEffect;
-
+    public GameObject RunEffect;   
     // 自定义变量
     public Button EggBtn;
     private void Start()
     {
+        Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+
         Speed();
+        Skill();
 
         ChallengeTip.SetActive(false);
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
         Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
+        Messenger.AddListener("EnableSkill", (bool isHaveSkill,string skillName)=> 
+        {
+            if (isHaveSkill)
+            {
+                SkillBtn.gameObject.SetActive(true);
+                SkillName.text = skillName;
+            }               
+            else
+                SkillBtn.gameObject.SetActive(false);
+
+        });
         EvolveBtn.gameObject.SetActive(false);
         EatBtn.gameObject.SetActive(false);
         RunBtn.onClick.AddListener(delegate
@@ -47,6 +63,15 @@ public class UICanvasControllerInput : MonoBehaviour
                 RunEffect.SetActive(false);
                 PlayerCtrl.Instance.RunSpeed = 6;
                 Speed();
+            });
+        });
+        SkillBtn.onClick.AddListener(delegate
+        {          
+            SkillBtn.enabled = false;
+            MusicManager.Instance.PlaySound(12);
+            SKillCD.DOFillAmount(0, OtherSetting.Instance.SkillCd).OnComplete(delegate
+            {               
+                Skill();
             });
         });
         SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
@@ -153,6 +178,21 @@ public class UICanvasControllerInput : MonoBehaviour
         SpeedCD.fillAmount = 0;
         SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed).OnComplete(delegate { RunBtn.enabled = true; });
     }
+
+    public void Skill()
+    {
+        if (PlayerTable.Instance.skill)
+        {
+            SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
+            SkillBtn.gameObject.SetActive(true);
+            SkillBtn.enabled = false;
+            SKillCD.fillAmount = 0;
+            SKillCD.DOFillAmount(1, OtherSetting.Instance.SkillRecoverSpeed).OnComplete(delegate { SkillBtn.enabled = true; });
+        }
+        else
+            SkillBtn.gameObject.SetActive(false);
+    }
+
     public void VirtualMoveInput(Vector2 virtualMoveDirection)
     {
         starterAssetsInputs.MoveInput(virtualMoveDirection);
