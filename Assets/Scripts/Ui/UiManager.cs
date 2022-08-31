@@ -201,14 +201,14 @@ public class UiManager : MonoBehaviour
                 });
             PlayerModel.transform.localScale = Vector3.zero;
             if (PlayerModel.name == "×¦ÍÜ(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 25f, 0.5f);
+                PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
             else
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
         }
         else
         {
             if (PlayerModel.name == "×¦ÍÜ(Clone)")
-                PlayerModel.transform.localScale = Vector3.one * 25f;
+                PlayerModel.transform.localScale = Vector3.one * 20f;
             else
                 PlayerModel.transform.localScale = Vector3.one * 4f;
         }       

@@ -94,8 +94,13 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetFloat("cameraDis", 6); }
         set { PlayerPrefs.SetFloat("cameraDis", value); PlayerPrefs.Save(); }
-    }  
+    }
 
+    public float cameraOffset
+    {
+        get { return PlayerPrefs.GetFloat("cameraOffset", 2); }
+        set { PlayerPrefs.SetFloat("cameraOffset", value); PlayerPrefs.Save(); }
+    }
     public string classInfo
     {
         get
@@ -226,6 +231,7 @@ public class PlayerTable : ScriptableObject
         originalScale = GetMonsterData(stateType, monsterId).originalScale;
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
+        cameraOffset = GetMonsterData(stateType, monsterId).cameraOffset;
     }   
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
@@ -518,6 +524,7 @@ public class MonsterData
     public float atkRadius;
     public float cameraHight;   
     public float cameraDis;
+    public float cameraOffset;
     [ShowAssetPreview(64, 64)]
     public Sprite headPortrait;
     [ShowAssetPreview(64, 64)]
