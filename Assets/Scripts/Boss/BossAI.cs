@@ -70,7 +70,7 @@ public class BossAI : BaseAi
         headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
         OutDoor.SetActive(false);
-        InitData();
+        InitData();       
     }
     private void InitData()
     {

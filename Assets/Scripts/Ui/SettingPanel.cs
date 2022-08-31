@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SettingPanel : MonoBehaviour
@@ -17,6 +18,11 @@ public class SettingPanel : MonoBehaviour
     public Toggle Low, High;
 
     public Slider Sensitive, Distance,Hight,View;
+
+    private void Awake()
+    {
+        InitData();
+    }
     private void Start()
     {
         CloseBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
@@ -66,19 +72,24 @@ public class SettingPanel : MonoBehaviour
             PlayerPrefs.SetFloat("Hight", Hight.value);
             PlayerPrefs.SetFloat("View", View.value);
 
-            FindObjectOfType<UICanvasControllerInput>().Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
-            CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-            CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-            CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);
-
-            GameManager.Instance.ShowMissonTips("设置已保存!");
+            if (SceneManager.GetActiveScene().buildIndex != 1)
+            {
+                FindObjectOfType<UICanvasControllerInput>().Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+                CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
+                CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);
+                GameManager.Instance.ShowMissonTips("设置已保存!");
+            }
+           
         });
         Low.onValueChanged.AddListener((bool isOn) =>
         {
             if (isOn)
             {
-                PlayerPrefs.SetInt("Quality", 0);
-                Debug.Log("低画质");              
+                PlayerPrefs.SetInt("Quality", 0);              
+                QualitySettings.SetQualityLevel(1, true);
+                ResolutionRatio(1);
+                Application.targetFrameRate = 60;
             }
         });
 
@@ -86,37 +97,43 @@ public class SettingPanel : MonoBehaviour
         {
             if (isOn)
             {
-                PlayerPrefs.SetInt("Quality", 1);
-                Debug.Log("高画质");              
+                PlayerPrefs.SetInt("Quality", 1);               
+                QualitySettings.SetQualityLevel(0, true);
+                ResolutionRatio(2);
+                Application.targetFrameRate = 30;
             }
         });
 
         Sensitive.onValueChanged.AddListener((float value) =>
-        {
-            Debug.Log(value);
-            
+        {            
         });
         Distance.onValueChanged.AddListener((float value) =>
-        {
-            Debug.Log(value);            
+        {           
         });
         Hight.onValueChanged.AddListener((float value) =>
-        {
-            Debug.Log(value);
-           
+        { 
         });
         View.onValueChanged.AddListener((float value) =>
-        {
-            Debug.Log(value);           
+        {            
         });
     }
 
     void InitData()
     {
-        if (PlayerPrefs.GetInt("Quality", 0) == 0)
-            Low.isOn = true;
+        if (PlayerPrefs.GetInt("Quality", 1) == 0)
+        {
+            Low.isOn = true;            
+            QualitySettings.SetQualityLevel(1, true);
+            ResolutionRatio(1);
+            Application.targetFrameRate = 60;
+        }
         else
-            High.isOn = true;
+        {
+            High.isOn = true;          
+            QualitySettings.SetQualityLevel(0, true);
+            ResolutionRatio(2);
+            Application.targetFrameRate = 30;
+        }           
         Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 2);
         Distance.value = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
         Hight.value = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
@@ -124,28 +141,9 @@ public class SettingPanel : MonoBehaviour
     }
     private void OnEnable()
     {
-        transform.localScale = Vector3.one * 0.1f;
-        transform.DOScale(Vector3.one, 0.3f);
         InitData();
-        // public Button TurnBtn;
-
-        //if (PlayerPrefs.GetInt("GameOver", 0) == 2)
-        //{
-        //    if (TurnBtn)
-        //    {
-        //        TurnBtn.gameObject.SetActive(true);
-        //        TurnBtn.onClick.AddListener(delegate
-        //        {                    
-        //            MusicManager.Instance.PlaySound(12);
-        //            gameObject.SetActive(false);
-        //            GameManager.Instance.Turn();                   
-        //        });
-        //    }
-        //}
-        //else
-        //{
-        //    TurnBtn.gameObject.SetActive(false);
-        //}
+        transform.localScale = Vector3.one * 0.1f;
+        transform.DOScale(Vector3.one, 0.3f);                
     }
 
     void FixedUpdate()
@@ -224,5 +222,18 @@ public class SettingPanel : MonoBehaviour
             VibratorButton.GetComponent<Image>().sprite = Off;
         else
             VibratorButton.GetComponent<Image>().sprite = On;
-    } 
+    }
+
+    public void ResolutionRatio(int value)
+    {       
+        switch (value)
+        {          
+            case 1:
+                Screen.SetResolution(1280, 720, true);
+                break;
+            case 2:
+                Screen.SetResolution(2400, 1080, true);
+                break;           
+        }
+    }
 }

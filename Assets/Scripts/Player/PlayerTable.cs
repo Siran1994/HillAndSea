@@ -124,6 +124,11 @@ public class PlayerTable : ScriptableObject
     {
         get { return GetMonsterData(stateType, monsterId).describe; }
     }
+
+    public float skillCd
+    {
+        get { return GetMonsterData(stateType, monsterId).skillCd; }
+    }
     public GameObject prefab
     {
         get { return GetMonsterData(stateType, monsterId).prefab; }      
@@ -181,12 +186,12 @@ public class PlayerTable : ScriptableObject
         rateList.Clear();
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 30;
+            lv = 1;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
             hp = 0;
-            atkValue = 1000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }       
@@ -221,7 +226,7 @@ public class PlayerTable : ScriptableObject
         originalScale = GetMonsterData(stateType, monsterId).originalScale;
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
-    }     
+    }   
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
@@ -311,7 +316,7 @@ public class PlayerTable : ScriptableObject
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
             ADManager._instance.onEvent("level50");
-            SetProps(2800, 350f, 283, 260, 9500, isSetExp);
+            SetProps(2800, 350f, 283, 260, 9500 * (lv - 50), isSetExp);
             return;
         }
         switch (lv)
@@ -518,7 +523,8 @@ public class MonsterData
     [ShowAssetPreview(64, 64)]
     public GameObject prefab;//模型
     [ShowAssetPreview(64, 64)]
-    public GameObject skill;//技能
+    public GameObject skill;//技能   
+    public float skillCd;//技能CD 
 }
 
 [Serializable]

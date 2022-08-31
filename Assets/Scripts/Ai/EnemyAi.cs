@@ -62,6 +62,8 @@ public class EnemyAi : BaseAi
         }
         if (OutDoor)
             OutDoor.SetActive(false);
+
+        AITrigger.enabled = false;
     }
 
     private void Start()

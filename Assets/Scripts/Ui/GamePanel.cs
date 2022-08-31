@@ -79,7 +79,7 @@ public class GamePanel : MonoBehaviour
             case "…Ò ﬁ":
                 classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
                 break;
-        }
+        }       
         classText.text = PlayerTable.Instance.classInfo;       
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "µ»º∂ " + PlayerTable.Instance.lv;        

@@ -14,13 +14,17 @@ public class UICanvasControllerInput : MonoBehaviour
     public Text SkillName;
     public Button SetBtn;
     public Button ChallengeBtn;
+    public Button TurnBtn;
+
     public GameObject ChallengeTip;
     public Button EvolveBtn;
     public Button EatBtn;
     public Text expText;
     public BtnWave bigUpWave;
     public Image SpeedCD;
+    public Image SKillIcon;
     public Image SKillCD;
+    public Text CDText;
 
     public Button ExpUpBtn;
     public Button EggCallBtn;
@@ -40,16 +44,21 @@ public class UICanvasControllerInput : MonoBehaviour
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
         Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
-        Messenger.AddListener("EnableSkill", (bool isHaveSkill,string skillName)=> 
+        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
+        Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
         {
             if (isHaveSkill)
             {
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
-            }               
+                SKillIcon.sprite = skillImg;
+                CDText.text = PlayerTable.Instance.skillCd.ToString();
+                SKillCD.fillAmount = 1;
+                CDText.gameObject.SetActive(false);
+                SKillCD.gameObject.SetActive(false);
+            }
             else
                 SkillBtn.gameObject.SetActive(false);
-
         });
         EvolveBtn.gameObject.SetActive(false);
         EatBtn.gameObject.SetActive(false);
@@ -69,7 +78,25 @@ public class UICanvasControllerInput : MonoBehaviour
         {          
             SkillBtn.enabled = false;
             MusicManager.Instance.PlaySound(12);
-            SKillCD.DOFillAmount(0, OtherSetting.Instance.SkillCd).OnComplete(delegate
+            CDText.gameObject.SetActive(true);
+            SKillCD.gameObject.SetActive(true);
+            float v = PlayerTable.Instance.skillCd;
+            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCd)
+                .OnUpdate(delegate
+                {
+                    CDText.text = ((int)v).ToString();
+                })
+                .OnComplete(delegate
+                {
+                    CDText.text = "0";
+                    CDText.gameObject.SetActive(false);
+                });
+            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCd)
+            .OnUpdate(delegate 
+            {
+               
+            })
+            .OnComplete(delegate
             {               
                 Skill();
             });
@@ -81,6 +108,15 @@ public class UICanvasControllerInput : MonoBehaviour
             ChallengeTip.SetActive(false);
             GameManager.Instance.BossFightPanel.BtnEffect.SetActive(false);
             PlayerCtrl.Instance.isGod = true;
+        });
+        TurnBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);          
+            GameManager.Instance.ShowBossTipPanel(true, "轮回转世,重新开启新的进化路线!", delegate
+            {
+                GameManager.Instance.Turn();
+            },
+            "轮回转世");
         });
         EvolveBtn.onClick.AddListener(delegate {
             EvolveBtn.enabled = false;
@@ -159,6 +195,13 @@ public class UICanvasControllerInput : MonoBehaviour
                 });
             });
         });
+
+        if (PlayerPrefs.GetInt("GameOver", 0) == 2)
+            TurnBtn.gameObject.SetActive(true);
+        else
+            TurnBtn.gameObject.SetActive(false);
+
+
     }
     float totalTime = 180;
     private void Update()
@@ -169,7 +212,7 @@ public class UICanvasControllerInput : MonoBehaviour
             if (totalTime <= 0)
                 totalTime = 0;
             expText.text = ((int)totalTime) + "s";
-        }
+        }        
     }
 
     public void Speed()
@@ -184,10 +227,13 @@ public class UICanvasControllerInput : MonoBehaviour
         if (PlayerTable.Instance.skill)
         {
             SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
+            SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
             SkillBtn.gameObject.SetActive(true);
-            SkillBtn.enabled = false;
-            SKillCD.fillAmount = 0;
-            SKillCD.DOFillAmount(1, OtherSetting.Instance.SkillRecoverSpeed).OnComplete(delegate { SkillBtn.enabled = true; });
+            SkillBtn.enabled = true;          
+            CDText.text = PlayerTable.Instance.skillCd.ToString();
+            SKillCD.fillAmount = 1;
+            CDText.gameObject.SetActive(false);
+            SKillCD.gameObject.SetActive(false);
         }
         else
             SkillBtn.gameObject.SetActive(false);
