@@ -16,7 +16,7 @@ public class MultPlay : MonoBehaviour
             TimeManager.DelayCallBack(interval, delegate
             {
                 SkillCounts[2].SetActive(true);
-                TimeManager.DelayCallBack(0.5f, delegate
+                TimeManager.DelayCallBack(2f, delegate
                 {
                     SkillCounts[0].SetActive(false);
                     SkillCounts[1].SetActive(false);
