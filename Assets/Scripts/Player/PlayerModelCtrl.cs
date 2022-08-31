@@ -17,11 +17,12 @@ public class PlayerModelCtrl : MonoBehaviour
             if (SkillGo == null)
                 SkillGo = Instantiate(PlayerTable.Instance.skill, transform);
             if (skill == null)
-                skill = SkillGo.GetComponent<Skill>();
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName);
+                skill = SkillGo.GetComponent<Skill>();         
+                
+            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
         }
         else
-            Messenger.Broadcast("EnableSkill", false, string.Empty);
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
     }
 
     public void AttackEvent()//玩家开始攻击
@@ -29,10 +30,7 @@ public class PlayerModelCtrl : MonoBehaviour
         PlaySound(atk);
         Atk(PlayerCtrl.Instance.SetFreeSkill);
         if (isCanEat)
-            Eat(PlayerCtrl.Instance.SetFreeSkill);       
-
-       
-       
+            Eat(PlayerCtrl.Instance.SetFreeSkill);           
     }  
     public void AttackOverEvent()//玩家攻击结束
     {

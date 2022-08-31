@@ -33,6 +33,7 @@ public class GameManager : MonoBehaviour
 
     public GameObject BossTipPanel;
     public GameObject TipBg;
+    public Text title;
     public Text tip;
     public Button ConfirmBtn;
 
@@ -44,8 +45,7 @@ public class GameManager : MonoBehaviour
 
     private void Init()
     {
-         ADManager._instance.onEvent("enterGameInterface");
-        Application.targetFrameRate = 30;
+        ADManager._instance.onEvent("enterGameInterface");       
         progress.fillAmount = 0;
         if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
             RewardPanel.SetActive(true);
@@ -94,6 +94,7 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("GameOver", 2);
             WinPanel.SetActive(false);
              ADManager._instance.onEvent("clickContinue");
+            Messenger.Broadcast("ShowTurn");
         });
 
         TurnBtn.onClick.AddListener(delegate     //轮回转世
@@ -123,16 +124,16 @@ public class GameManager : MonoBehaviour
             });
             
         });
-        ReStartBtn.onClick.AddListener(delegate
+        ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
-             ADManager._instance.onEvent("clickStartAgainWhendeath");
+            ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
             LoadingPanel.SetActive(true);
             progress.fillAmount = 0;
+            Debug.Log("死亡时等级: "+PlayerTable.Instance.lv);
+            DeadPunishment(PlayerTable.Instance.lv);
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
-            {
-                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp / 2;
-                PlayerTable.Instance.exp = 0;
+            {               
                 LevelMgr.LoadNextLv(1);
             });
         });
@@ -160,11 +161,10 @@ public class GameManager : MonoBehaviour
                 {
                     PlayerCtrl.Instance.isGod = false;
                 });
-            });
-            
+            });            
         });      
     }
-    public void ShowBossTipPanel(bool isShow,string Tips,Action callBack)
+    public void ShowBossTipPanel(bool isShow, string Tips, Action callBack, string Title = "Boss挑战")
     {       
         if (isShow)
         {
@@ -180,7 +180,8 @@ public class GameManager : MonoBehaviour
                 BossTipPanel.SetActive(isShow);
             })
             .SetEase(Ease.Linear);
-        }       
+        }
+        title.text = Title;
         tip.text = Tips;
         ConfirmBtn.onClick.AddListener(delegate { callBack(); });
     }
@@ -230,5 +231,75 @@ public class GameManager : MonoBehaviour
             EggPopPanel.SetActive(true);
             //ADManager._instance.showInsertDelay(0.8f, 7);
         });
+    }
+
+    public void DeadPunishment(int lv)//死亡惩罚
+    {
+        if (lv >= 1 && lv <= 10)
+        {
+            PlayerTable.Instance.lv = 1;
+            PlayerTable.Instance.hpReceiveRate = 50;
+            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.maxExp = 80;
+            PlayerTable.Instance.maxHp = 400;
+            PlayerTable.Instance.atkValue = 35;
+            PlayerTable.Instance.def = 5;
+            PlayerTable.Instance.runSpeed = 6;           
+        }
+        else if (lv >= 11 && lv <= 20)
+        {          
+            PlayerTable.Instance.lv = 11;
+            PlayerTable.Instance.hpReceiveRate = 240;
+            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.maxExp = 640;
+            PlayerTable.Instance.maxHp = 2400;
+            PlayerTable.Instance.atkValue = 190;
+            PlayerTable.Instance.def = 55;
+            PlayerTable.Instance.runSpeed = 6;           
+        }
+        else if (lv >= 21 && lv <= 30)
+        {           
+            PlayerTable.Instance.lv = 21;
+            PlayerTable.Instance.hpReceiveRate = 590;
+            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.maxExp = 1710;
+            PlayerTable.Instance.maxHp = 5900;
+            PlayerTable.Instance.atkValue = 619;
+            PlayerTable.Instance.def = 164;
+            PlayerTable.Instance.runSpeed = 6;           
+        }
+        else if (lv >= 31 && lv <= 40)
+        {            
+            PlayerTable.Instance.lv = 31;
+            PlayerTable.Instance.hpReceiveRate = 1500;
+            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.maxExp = 3450;
+            PlayerTable.Instance.maxHp = 15000;
+            PlayerTable.Instance.atkValue = 1500;
+            PlayerTable.Instance.def = 360;
+            PlayerTable.Instance.runSpeed = 6;            
+        }
+        else if (lv >= 41 && lv <= 50)
+        {            
+            PlayerTable.Instance.lv = 41;
+            PlayerTable.Instance.hpReceiveRate = 3550;
+            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.maxExp = 6200;
+            PlayerTable.Instance.maxHp = 35500;
+            PlayerTable.Instance.atkValue = 3700;
+            PlayerTable.Instance.def = 900;
+            PlayerTable.Instance.runSpeed = 6;           
+        }
+        else
+        {           
+            PlayerTable.Instance.lv = 51;
+            PlayerTable.Instance.hpReceiveRate = 5800;
+            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.maxExp = 18100;
+            PlayerTable.Instance.hp = 58000;
+            PlayerTable.Instance.atkValue = 6100;
+            PlayerTable.Instance.def = 2300;
+            PlayerTable.Instance.runSpeed = 6;           
+        }
     }
 }

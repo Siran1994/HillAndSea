@@ -150,7 +150,7 @@ public class UiManager : MonoBehaviour
                 HatchProgress.transform.parent.gameObject.SetActive(false);
                 DrawPanel.hatchEgg.ShowOrNot(false);
                 DrawPanel.hatchEgg.HatchEffect.SetActive(false);
-                ShowPlayerModel(true);
+                ShowPlayerModel(true);                
 
                 TimeManager.DelayCallBack(1f, delegate
                 {

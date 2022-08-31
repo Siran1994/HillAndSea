@@ -1,0 +1,138 @@
+using UnityEngine;
+
+public class SkillDamage : MonoBehaviour
+{
+    public float SkillArea = 2.5f;
+    public int hitCount = 1;
+    public bool isDelay = false;
+    public float delayTime = 0.5f;
+    private void OnEnable()
+    {
+        if (isDelay)
+            TimeManager.DelayCallBack(delayTime, delegate { SkillDamageCheck(hitCount); });
+        else
+         SkillDamageCheck(hitCount);
+    }
+    public void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(transform.position, SkillArea);
+    }
+
+    void SkillDamageCheck(int count = 1)
+    {
+        CheckEnemy(count);
+        CheckEgg(count);
+        CheckHand(count);
+        CheckBoss(count);
+    }
+    void CheckBoss(int count = 1)
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        if (colliders.Length > 0)
+        {
+            if (!colliders[0].gameObject.activeInHierarchy)
+                return;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i].transform.CompareTag("Boss"))
+                {
+                    var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
+                    var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f) / count;
+                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                        return;
+                    tmpBossAI.UpdateEnemyHp(damage);
+                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                        tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    return;
+                }
+            }
+        }        
+    }
+
+    void CheckEnemy(int count = 1)
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        if (colliders.Length > 0)
+        {
+            if (!colliders[0].gameObject.activeInHierarchy)
+                return;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i].transform.CompareTag("Enemy"))
+                {
+                    Debug.Log(colliders[i].name);
+                    var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
+                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f) / count;
+                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                        return;
+                    CurrentEnemy.UpdateEnemyHp(damage);
+                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                        CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
+                   // return;
+                }
+            }
+        }
+    }
+
+    void CheckEgg(int count = 1)
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        if (colliders.Length > 0)
+        {
+            if (!colliders[0].gameObject.activeInHierarchy)
+                return;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i].transform.CompareTag("Prop"))
+                {
+                    var CurrentEgg = colliders[i].transform.GetComponent<Egg>();
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f) / count;
+                    if (CurrentEgg.hp <= 0)
+                        return;
+                    CurrentEgg.hp -= damage;
+                    CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
+                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    CurrentEgg.HatchEffect.SetActive(true);
+                    CurrentEgg.tweenAnimation.DOPlay();
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    if (CurrentEgg.hp <= 0)
+                        CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
+                    return;
+                }
+            }
+        }
+    }
+    void CheckHand(int count = 1)
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        if (colliders.Length > 0)
+        {
+            if (!colliders[0].gameObject.activeInHierarchy)
+                return;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i].transform.CompareTag("Hand"))
+                {
+                    var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
+                    if (CurrentTrap.hp <= 0)
+                        return;
+                    CurrentTrap.hp -= damage;
+                    CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
+                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    if (CurrentTrap.hp <= 0)
+                        CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    return;
+                }
+            }
+        }
+    }     
+}

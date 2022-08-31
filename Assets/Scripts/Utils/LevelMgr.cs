@@ -16,7 +16,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     new void Awake()
     {
         base.Awake();
-        image = GameObject.Find("Init/Loading").GetComponent<Image>();
+        image = GameObject.Find("Init/Loading").GetComponent<Image>();       
     }
     private void Start()
     {
