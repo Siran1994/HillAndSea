@@ -183,7 +183,7 @@ public class GamePanel : MonoBehaviour
                 MonsterInfoObj.SetActive(true);
                 MonsterHurtProgress.fillAmount = 1;
             }
-            MonsterHeadIcon.sprite = enemyInfo.headPortrait;
+           // MonsterHeadIcon.sprite = enemyInfo.headPortrait;
             MonsterName.text = enemyInfo.aiName;
             MonsterLv.text = "Lv:" + enemyInfo.lv.ToString();
 

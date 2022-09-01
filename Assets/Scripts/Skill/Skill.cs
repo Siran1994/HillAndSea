@@ -24,7 +24,6 @@ public class Skill : MonoBehaviour
 
         if (SkillName == "µØ±¬" || SkillName == "±¬ÁÑ½¦")
         {
-
         }
         else
             SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;       

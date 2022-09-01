@@ -1424,8 +1424,8 @@ MonoBehaviour:
   hurt: {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
   die: {fileID: 8300000, guid: 7f4b8050220e6c64a8a518ec2ce1549b, type: 3}
   skill: {fileID: 0}
-  run: {fileID: 8300000, guid: 4a1b65e880af59f49bc2380c3fa1c18b, type: 3}
-  enemyType: 15
+  bellow: {fileID: 0}
+  enemyType: 18
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -1445,7 +1445,6 @@ MonoBehaviour:
     safeDistance: 0
     atkDis: 0
     prefab: {fileID: 0}
-    headPortrait: {fileID: 0}
   isDying: 0
   isBorn: 0
   AICollider: {fileID: 3018034391333944972}
@@ -1456,6 +1455,8 @@ MonoBehaviour:
   dissolve: {fileID: 3018034391333944969}
   player: {fileID: 0}
   OutLineNode: {fileID: 6417352579445272019}
+  OutDoor: {fileID: 0}
+  isChaseAi: 0
 --- !u!195 &3018034391333944971
 NavMeshAgent:
   m_ObjectHideFlags: 0
