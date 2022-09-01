@@ -213,10 +213,8 @@ public class PlayerTable : ScriptableObject
             }
             else
             {
-                if (PlayerPrefs.GetInt("monsterId") == 0)
-                    monsterId = MonsterId.×¦ÍÜ;
-                else
-                    monsterId = MonsterId.ÏÉÑò;
+                if (PlayerPrefs.GetInt("monsterId") == 0|| PlayerPrefs.GetInt("monsterId") == 6)
+                    monsterId = MonsterId.Öí¸Õ÷à;                  
                 PlayerPrefs.SetInt("monsterId", (int)monsterId);
             }
         }

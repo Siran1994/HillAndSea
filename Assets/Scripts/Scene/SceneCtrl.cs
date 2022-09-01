@@ -325,15 +325,15 @@ public class SceneCtrl : MonoBehaviour
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
                 });
                 break;
-            case 31:
-                VolcanoSceneDoor.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
-                Messenger.Broadcast("BossChallenge");
-                TimeManager.DelayCallBack(6f, delegate
-                {
-                    GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
-                });
-                break;
+            //case 31:
+            //    VolcanoSceneDoor.SetActive(true);
+            //    GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
+            //    Messenger.Broadcast("BossChallenge");
+            //    TimeManager.DelayCallBack(6f, delegate
+            //    {
+            //        GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
+            //    });
+            //    break;
             case 41:
                 SeaSceneDoor.SetActive(true); 
                 GameManager.Instance.ShowMissonTips("<color=#ffff00>噬月巨鲲</color>已出现,请前往传送门挑战!");
@@ -344,5 +344,16 @@ public class SceneCtrl : MonoBehaviour
                 });
                 break;
         }
+    }
+
+    public void ShowBossChange()
+    {
+        VolcanoSceneDoor.SetActive(true);
+        GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
+        Messenger.Broadcast("BossChallenge");
+        TimeManager.DelayCallBack(6f, delegate
+        {
+            GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
+        });
     }
 }

@@ -79,7 +79,11 @@ public class UICanvasControllerInput : MonoBehaviour
         SkillBtn.onClick.AddListener(delegate
         {
             if (SkillTip.activeInHierarchy)
+            {
                 SkillTip.SetActive(false);
+                SceneCtrl.Instance.ShowBossChange();
+            }
+            PlayerCtrl.Instance.isGod = true;
             SkillBtn.enabled = false;
             MusicManager.Instance.PlaySound(12);
             CDText.gameObject.SetActive(true);

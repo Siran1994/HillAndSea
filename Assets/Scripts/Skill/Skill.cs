@@ -15,6 +15,7 @@ public class Skill : MonoBehaviour
 
     public void SetFree()
     {
+        PlayerCtrl.Instance.isGod = false;
         SkillInstance.SetActive(true);      
         SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
         if (SkillName == "·çÀ×Õðµ´")
