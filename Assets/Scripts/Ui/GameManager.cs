@@ -43,6 +43,8 @@ public class GameManager : MonoBehaviour
     // 自定义变量
     public GameObject EggPopPanel;
 
+    public GameObject SkillUnlockPanel;
+
     private void Init()
     {
         ADManager._instance.onEvent("enterGameInterface");       
@@ -55,7 +57,8 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
-        BossFightPanel.gameObject.SetActive(false);       
+        BossFightPanel.gameObject.SetActive(false);
+        SkillUnlockPanel.SetActive(false);
     }
 
     public void Turn()

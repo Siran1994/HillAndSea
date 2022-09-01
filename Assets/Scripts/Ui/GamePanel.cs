@@ -251,8 +251,14 @@ public class GamePanel : MonoBehaviour
                          ShowClassInfo(
                              PlayerTable.Instance.monsterName,
                              PlayerTable.Instance.classInfo,
-                             PlayerTable.Instance.describe);                       
+                             PlayerTable.Instance.describe);
 
+                         TimeManager.DelayCallBack(1f, delegate
+                         {
+                             if (PlayerTable.Instance.classInfo == "»ÄÊÞ")
+                                 GameManager.Instance.SkillUnlockPanel.SetActive(true);
+                         });
+                         
                      });
                  });
                  Destroy(effct, 2f);
@@ -274,7 +280,7 @@ public class GamePanel : MonoBehaviour
         {
             ClassInfoObj.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
             {
-                ClassInfoObj.SetActive(false);
+                ClassInfoObj.SetActive(false);               
             });
         });        
     }
