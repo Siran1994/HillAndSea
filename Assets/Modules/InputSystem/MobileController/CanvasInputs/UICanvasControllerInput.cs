@@ -11,6 +11,7 @@ public class UICanvasControllerInput : MonoBehaviour
     public StarterAssets.StarterAssetsInputs starterAssetsInputs;
     public Button RunBtn;
     public Button SkillBtn;
+    public GameObject SkillTip;
     public Text SkillName;
     public Button SetBtn;
     public Button ChallengeBtn;
@@ -36,7 +37,7 @@ public class UICanvasControllerInput : MonoBehaviour
     private void Start()
     {
         Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
-
+        SkillTip.SetActive(false);
         Speed();
         Skill();
 
@@ -45,6 +46,7 @@ public class UICanvasControllerInput : MonoBehaviour
         Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
         Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
         Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
+        Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
         Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
         {
             if (isHaveSkill)
@@ -75,7 +77,9 @@ public class UICanvasControllerInput : MonoBehaviour
             });
         });
         SkillBtn.onClick.AddListener(delegate
-        {          
+        {
+            if (SkillTip.activeInHierarchy)
+                SkillTip.SetActive(false);
             SkillBtn.enabled = false;
             MusicManager.Instance.PlaySound(12);
             CDText.gameObject.SetActive(true);
