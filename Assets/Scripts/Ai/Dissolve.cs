@@ -17,7 +17,7 @@ public class Dissolve : MonoBehaviour
     {
         Material[] materals;
         SkinnedMeshRenderer[] meshRendererer = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
-        if (transform.name == "÷è÷ë" || transform.name == "÷è÷ë(Clone)")
+        if (transform.name == "ÇàÁú(Clone)" || transform.name == "÷è÷ë(Clone)" || transform.name == "¹Æµñ(Clone)")
             oriMode = MaterialModify.RenderingMode.Cutout;
         else
             oriMode = MaterialModify.RenderingMode.Opaque;
