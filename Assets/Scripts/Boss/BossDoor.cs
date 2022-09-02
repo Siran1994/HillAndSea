@@ -84,8 +84,7 @@ public class BossDoor : MonoBehaviour
                      });
                     TimeManager.DelayCallBack(3, delegate
                     {
-                        MusicManager.Instance.PlayMusic(1, 0);
-                        UICanvasControllerInput.Instance.ChallengeBtn.gameObject.SetActive(true);
+                        MusicManager.Instance.PlayMusic(1, 0);                        
                     });
                 });
             }               
@@ -150,8 +149,7 @@ public class BossDoor : MonoBehaviour
                         }
                         TimeManager.DelayCallBack(3, delegate
                         {
-                            MusicManager.Instance.PlayMusic(3, 0);
-                            UICanvasControllerInput.Instance.ChallengeBtn.gameObject.SetActive(false);
+                            MusicManager.Instance.PlayMusic(3, 0);                           
                         });
                     });                    
                 });

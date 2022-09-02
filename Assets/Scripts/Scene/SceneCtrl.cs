@@ -31,9 +31,7 @@ public class SceneCtrl : MonoBehaviour
         {
             PlayerPrefs.SetInt("InBossRoom", 1);
 
-            InitScene(false);
-
-            UICanvasControllerInput.Instance.ChallengeBtn.gameObject.SetActive(false);
+            InitScene(false);           
 
             switch (SceneId)
             {
