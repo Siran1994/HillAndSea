@@ -598,7 +598,7 @@ public class EnemyAi : BaseAi
 
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
-            if (gameObject)
+            if (this)
             {              
                 gameObject.SetActive(true);
                 gameObject.layer = LayerMask.NameToLayer("Enemy");

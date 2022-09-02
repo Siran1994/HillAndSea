@@ -74,7 +74,7 @@ public class SettingPanel : MonoBehaviour
 
             if (SceneManager.GetActiveScene().buildIndex != 1)
             {
-                FindObjectOfType<UICanvasControllerInput>().Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+                UICanvasControllerInput.Instance.Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
                 CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
                 CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);

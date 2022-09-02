@@ -41,9 +41,7 @@ public class GameManager : MonoBehaviour
 
     public GameObject UserGuidePanel;
     // 自定义变量
-    public GameObject EggPopPanel;
-
-    public GameObject SkillUnlockPanel;
+    public GameObject EggPopPanel;   
 
     private void Init()
     {
@@ -57,13 +55,12 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
-        BossFightPanel.gameObject.SetActive(false);
-        SkillUnlockPanel.SetActive(false);
+        BossFightPanel.gameObject.SetActive(false);        
     }
 
     public void Turn()
     {
-         ADManager._instance.onEvent("clickReborn");
+        ADManager._instance.onEvent("clickReborn");
         PlayerPrefs.SetInt("isFirstGame", 1);
         PlayerPrefs.SetInt("isHaveRole", 0);
         LoadingPanel.SetActive(true);
@@ -238,71 +235,61 @@ public class GameManager : MonoBehaviour
 
     public void DeadPunishment(int lv)//死亡惩罚
     {
+        PlayerTable.Instance.exp = 0;
+
         if (lv >= 1 && lv <= 10)
         {
             PlayerTable.Instance.lv = 1;
-            PlayerTable.Instance.hpReceiveRate = 50;
-            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.hpReceiveRate = 50;          
             PlayerTable.Instance.maxExp = 80;
             PlayerTable.Instance.maxHp = 400;
             PlayerTable.Instance.atkValue = 35;
-            PlayerTable.Instance.def = 5;
-            PlayerTable.Instance.runSpeed = 6;           
+            PlayerTable.Instance.def = 5;                    
         }
         else if (lv >= 11 && lv <= 20)
         {          
             PlayerTable.Instance.lv = 11;
-            PlayerTable.Instance.hpReceiveRate = 240;
-            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.hpReceiveRate = 240;          
             PlayerTable.Instance.maxExp = 640;
             PlayerTable.Instance.maxHp = 2400;
             PlayerTable.Instance.atkValue = 190;
-            PlayerTable.Instance.def = 55;
-            PlayerTable.Instance.runSpeed = 6;           
+            PlayerTable.Instance.def = 55;                       
         }
         else if (lv >= 21 && lv <= 30)
         {           
             PlayerTable.Instance.lv = 21;
-            PlayerTable.Instance.hpReceiveRate = 590;
-            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.hpReceiveRate = 590;           
             PlayerTable.Instance.maxExp = 1710;
             PlayerTable.Instance.maxHp = 5900;
             PlayerTable.Instance.atkValue = 619;
-            PlayerTable.Instance.def = 164;
-            PlayerTable.Instance.runSpeed = 6;           
+            PlayerTable.Instance.def = 164;                  
         }
         else if (lv >= 31 && lv <= 40)
         {            
             PlayerTable.Instance.lv = 31;
-            PlayerTable.Instance.hpReceiveRate = 1500;
-            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.hpReceiveRate = 1500;           
             PlayerTable.Instance.maxExp = 3450;
             PlayerTable.Instance.maxHp = 15000;
             PlayerTable.Instance.atkValue = 1500;
-            PlayerTable.Instance.def = 360;
-            PlayerTable.Instance.runSpeed = 6;            
+            PlayerTable.Instance.def = 360;                   
         }
         else if (lv >= 41 && lv <= 50)
         {            
             PlayerTable.Instance.lv = 41;
-            PlayerTable.Instance.hpReceiveRate = 3550;
-            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.hpReceiveRate = 3550;           
             PlayerTable.Instance.maxExp = 6200;
             PlayerTable.Instance.maxHp = 35500;
             PlayerTable.Instance.atkValue = 3700;
-            PlayerTable.Instance.def = 900;
-            PlayerTable.Instance.runSpeed = 6;           
+            PlayerTable.Instance.def = 900;                     
         }
         else
         {           
             PlayerTable.Instance.lv = 51;
-            PlayerTable.Instance.hpReceiveRate = 5800;
-            PlayerTable.Instance.exp = 0;
+            PlayerTable.Instance.hpReceiveRate = 5800;            
             PlayerTable.Instance.maxExp = 18100;
             PlayerTable.Instance.hp = 58000;
             PlayerTable.Instance.atkValue = 6100;
-            PlayerTable.Instance.def = 2300;
-            PlayerTable.Instance.runSpeed = 6;           
+            PlayerTable.Instance.def = 2300;                   
         }
     }
 }

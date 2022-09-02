@@ -401,8 +401,7 @@ public class BossAI : BaseAi
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
             if (gameObject)
-            {
-                FindObjectOfType<UICanvasControllerInput>().ChallengeBtn.gameObject.SetActive(false);
+            {                
                 OutDoor.SetActive(false);
                 gameObject.SetActive(true);
                 gameObject.layer = LayerMask.NameToLayer("Enemy");

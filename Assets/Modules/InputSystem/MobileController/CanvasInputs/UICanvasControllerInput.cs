@@ -5,6 +5,8 @@ using StarterAssets;
 
 public class UICanvasControllerInput : MonoBehaviour
 {
+    public static UICanvasControllerInput Instance;
+
     [Header("镜头移动灵敏度")]
     public float Sensitivity = 2f;
     [Header("Output")]
@@ -34,6 +36,11 @@ public class UICanvasControllerInput : MonoBehaviour
     public GameObject RunEffect;   
     // 自定义变量
     public Button EggBtn;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
     private void Start()
     {
         Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
@@ -79,10 +86,7 @@ public class UICanvasControllerInput : MonoBehaviour
         SkillBtn.onClick.AddListener(delegate
         {
             if (SkillTip.activeInHierarchy)
-            {
                 SkillTip.SetActive(false);
-                SceneCtrl.Instance.ShowBossChange();
-            }
             PlayerCtrl.Instance.isGod = true;
             SkillBtn.enabled = false;
             MusicManager.Instance.PlaySound(12);
@@ -163,7 +167,6 @@ public class UICanvasControllerInput : MonoBehaviour
                     totalTime = 180;
                 });
             });
-
         });
         EggCallBtn.onClick.AddListener(delegate
         {
@@ -200,6 +203,7 @@ public class UICanvasControllerInput : MonoBehaviour
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
                     expText.text = "经验提升";
+                    totalTime = 180;
                 });
             });
         });

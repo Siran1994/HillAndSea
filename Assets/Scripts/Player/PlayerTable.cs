@@ -208,14 +208,11 @@ public class PlayerTable : ScriptableObject
         {
             if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
             {
-                monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
-                PlayerPrefs.SetInt("monsterId", (int)monsterId);
+                monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;               
             }
             else
             {
-                if (PlayerPrefs.GetInt("monsterId") == 0|| PlayerPrefs.GetInt("monsterId") == 6)
-                    monsterId = MonsterId.ึํธี๗เ;                  
-                PlayerPrefs.SetInt("monsterId", (int)monsterId);
+                monsterId = MonsterId.ึํธี๗เ;               
             }
         }
         else

@@ -256,9 +256,9 @@ public class GamePanel : MonoBehaviour
                          TimeManager.DelayCallBack(1f, delegate
                          {
                              if (PlayerTable.Instance.classInfo == "»ÄÊÞ")
-                                 GameManager.Instance.SkillUnlockPanel.SetActive(true);
+                                 Messenger.Broadcast("ShowSkillTip");
                          });
-                         
+
                      });
                  });
                  Destroy(effct, 2f);
