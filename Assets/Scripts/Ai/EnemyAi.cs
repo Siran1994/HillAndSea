@@ -496,6 +496,10 @@ public class EnemyAi : BaseAi
     public void PlayRunSound()
     {       
     }
+
+    public void HurtAnimEvent() { }
+
+    public void HurtAnimOverEvent() { }
     #endregion
 
     private Vector3 GetRandomPos()//获取随机点位
@@ -515,7 +519,9 @@ public class EnemyAi : BaseAi
     }
 
     public void UpdateEnemyHp(float damage)
-    {       
+    {
+        if (CheckClipName("Hurt"))
+            anim.Play("Hurt");
         currentEnemyInfo.hp -= damage;        
         headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
