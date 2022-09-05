@@ -204,19 +204,19 @@ public class PlayerTable : ScriptableObject
         {
             rateList.Add(tmpPool.Monsters[i].rate);
         }
-        if (tmpPool== Y_Pool)
-        {
-            if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
-            {
-                monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;               
-            }
-            else
-            {
-                monsterId = MonsterId.ึํธี๗เ;               
-            }
-        }
-        else
-            monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
+        //if (tmpPool== Y_Pool)
+        //{
+        //    if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
+        //    {
+        //        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;               
+        //    }
+        //    else
+        //    {
+        //        monsterId = MonsterId.ึํธี๗เ;               
+        //    }
+        //}
+        //else
+        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
         hpReceiveRate += tmpPool.hpReceiveRate;
         hp += tmpPool.hp;
         maxHp = hp;
