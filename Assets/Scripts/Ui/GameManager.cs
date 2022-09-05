@@ -80,17 +80,17 @@ public class GameManager : MonoBehaviour
             LevelMgr.LoadNextLv(1);
             PlayerPrefs.SetInt("GameOver", 1);
         });
-
-        // 进入游戏后倒计时15分钟后弹出好评窗口
-        if (PlayerPrefs.GetInt("Haoping") != 1)
-        {
-            Invoke("OpenHaoping", 900);
-        }
     }  
 
     private void Start()
     {
         Init();
+        // 进入游戏后倒计时15分钟后弹出好评窗口
+        if (PlayerPrefs.GetInt("Haoping") == 0)
+        {
+            Invoke("OpenHaoping", 900);
+        }
+
         TimeManager.DelayCallBack(1.5f, delegate
          {
              if (PlayerPrefs.GetInt("ShowGuide", 0) == 0)
@@ -277,6 +277,7 @@ public class GameManager : MonoBehaviour
     {
         ADManager._instance.haoping();
         HaopingPanel.SetActive(false);
+        Debug.Log("好评奖励");
         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
         TimeManager.DelayCallBack(1f, delegate
         {
