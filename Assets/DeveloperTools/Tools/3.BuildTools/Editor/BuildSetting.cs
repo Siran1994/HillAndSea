@@ -39,10 +39,10 @@ public class BuildSetting
            // PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
 
         PlayerSettings.Android.renderOutsideSafeArea = true;//适配刘海和水滴屏
-        if (GameConfig.Instance.islockFPS)
-            QualitySettings.vSyncCount = 1;//0 开启锁帧
-        else
-            QualitySettings.vSyncCount = 0;//0 无锁模式
+        //if (GameConfig.Instance.islockFPS)
+        //    QualitySettings.vSyncCount = 1;//0 开启锁帧
+        //else
+        //    QualitySettings.vSyncCount = 0;//0 无锁模式
        
         PlayerSettings.muteOtherAudioSources = true;//禁用App后台音频 
 

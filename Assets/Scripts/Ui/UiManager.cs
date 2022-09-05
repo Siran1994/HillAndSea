@@ -6,20 +6,20 @@ public class UiManager : MonoBehaviour
 {
     public static UiManager Instance;
 
-    public GameObject SettingPanel;//¿ªÊ¼½çÃæ
+    public GameObject SettingPanel;//ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½
     public Button SettingBtn;
 
-    public GameObject StartPanel;//¿ªÊ¼½çÃæ
+    public GameObject StartPanel;//ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½
     public Button StartBtn;
-    public RotaryTablePanel DrawPanel;//³é½±½çÃæ
-    public GameObject SelectPanel;//Ñ¡µ°½çÃæ
+    public RotaryTablePanel DrawPanel;//ï¿½é½±ï¿½ï¿½ï¿½ï¿½
+    public GameObject SelectPanel;//Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-    public GameObject LuckyGetPanel;//ÖÐµ°½çÃæ
+    public GameObject LuckyGetPanel;//ï¿½Ðµï¿½ï¿½ï¿½ï¿½ï¿½
     public Image LuckyGetEggImg;
     public Sprite[] EggSprites;
     public Button StartHatchBtn;   
 
-    public GameObject HatchPanel;//·õµ°½çÃæ   
+    public GameObject HatchPanel;//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½   
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
@@ -47,7 +47,7 @@ public class UiManager : MonoBehaviour
     {
 
         HatchProgress.fillAmount = 0;
-        tips.text = "µ±Ç°·õ»¯½ø¶È:0%";
+        tips.text = "ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:0%";
         Progress.fillAmount = 0;
 
         ADManager._instance.onEvent("enterGame");
@@ -56,7 +56,7 @@ public class UiManager : MonoBehaviour
             StartPanel.SetActive(false);
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
-            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//Ã»ÓÐ´æµµ¼ÇÂ¼
+            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//Ã»ï¿½Ð´æµµï¿½ï¿½Â¼
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
                     DrawPanel.gameObject.SetActive(true);
@@ -95,21 +95,19 @@ public class UiManager : MonoBehaviour
 
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
-            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//Ã»ÓÐ´æµµ¼ÇÂ¼
+            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//Ã»ï¿½Ð´æµµï¿½ï¿½Â¼
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
                 {
-                     ADManager._instance.onEvent("enterSelectionInterface");
+                    ADManager._instance.onEvent("enterSelectionInterface");
                     DrawPanel.gameObject.SetActive(true);
                 }
                 else
-                {                   
                     SelectPanel.SetActive(true);
-                }
-                   
             }
             else
             {
+                DrawPanel.hatchEgg.HatchEffect.SetActive(false);
                 StartGameBtn.gameObject.SetActive(true);
                 ShowPlayerModel();
                 DrawPanel.hatchEgg.ShowOrNot(false);
@@ -118,7 +116,7 @@ public class UiManager : MonoBehaviour
 
         StartHatchBtn.onClick.AddListener(delegate
         {
-             ADManager._instance.onEvent("clickStartHatch");
+            ADManager._instance.onEvent("clickStartHatch");
             MusicManager.Instance.PlaySound(12);           
             StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
@@ -155,7 +153,7 @@ public class UiManager : MonoBehaviour
         HatchProgress.DOFillAmount(1, OtherSetting.Instance.HatchTime)
             .OnUpdate(delegate 
             {
-                tips.text = "µ±Ç°·õ»¯½ø¶È:" + (int)(HatchProgress.fillAmount * 100) + "%";
+                tips.text = "ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:" + (int)(HatchProgress.fillAmount * 100) + "%";
             })
             .OnComplete(delegate 
             {
@@ -165,7 +163,7 @@ public class UiManager : MonoBehaviour
                 HatchProgress.transform.parent.gameObject.SetActive(false);
                 DrawPanel.hatchEgg.ShowOrNot(false);
                 DrawPanel.hatchEgg.HatchEffect.SetActive(false);
-                ShowPlayerModel(true);
+                ShowPlayerModel(true);                
 
                 TimeManager.DelayCallBack(1f, delegate
                 {
@@ -179,16 +177,18 @@ public class UiManager : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
         {
-            PlayerTable.Instance.stateType = StateType.Ó×ÊÞ;
+            PlayerTable.Instance.stateType = StateType.ï¿½ï¿½ï¿½ï¿½;
             PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
         }         
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name.Equals("Ê¨ðÕ(Clone)"))
+        if (PlayerModel.name.Equals("Ê¨ï¿½ï¿½(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0, 2f);
-        else if (PlayerModel.name.Equals("ÎÄ÷¥(Clone)"))
+        else if (PlayerModel.name.Equals("ï¿½ï¿½ï¿½ï¿½(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 1.8f, 0f);
-        else if (PlayerModel.name.Equals("×¦ÍÜ(Clone)"))
+        else if (PlayerModel.name.Equals("×¦ï¿½ï¿½(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
+        else if (PlayerModel.name.Equals("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -207,18 +207,21 @@ public class UiManager : MonoBehaviour
                 .OnComplete(delegate
                 {
                     PlayerMaterial.shader = oldShader;
-                    StartGameBtn.gameObject.SetActive(true);
+                    TimeManager.DelayCallBack(0.1f, delegate
+                    {
+                        StartGameBtn.gameObject.SetActive(true);
+                    });
                 });
             PlayerModel.transform.localScale = Vector3.zero;
-            if (PlayerModel.name == "×¦ÍÜ(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 25f, 0.5f);
+            if (PlayerModel.name == "×¦ï¿½ï¿½(Clone)")
+                PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
             else
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
         }
         else
         {
-            if (PlayerModel.name == "×¦ÍÜ(Clone)")
-                PlayerModel.transform.localScale = Vector3.one * 25f;
+            if (PlayerModel.name == "×¦ï¿½ï¿½(Clone)")
+                PlayerModel.transform.localScale = Vector3.one * 20f;
             else
                 PlayerModel.transform.localScale = Vector3.one * 4f;
         }       

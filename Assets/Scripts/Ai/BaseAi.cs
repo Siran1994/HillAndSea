@@ -43,7 +43,7 @@ public class BaseAi : MonoBehaviour
     public Animator anim;
 
     public AudioSource audioSource;
-    public AudioClip atk, hurt, die, skill;
+    public AudioClip atk, hurt, die, skill,bellow;
 
     public bool CheckTargetIsForword(Vector3 target, bool isLookAt)//前方目标物检测
     {

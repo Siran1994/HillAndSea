@@ -29,7 +29,9 @@ public class SceneCtrl : MonoBehaviour
         Instance = this;
         Messenger.AddListener("EnterBossScene", (int SceneId) =>
         {
-            InitScene(false);
+            PlayerPrefs.SetInt("InBossRoom", 1);
+
+            InitScene(false);           
 
             switch (SceneId)
             {
@@ -40,7 +42,7 @@ public class SceneCtrl : MonoBehaviour
                     {
                         skybox.material = skyboxMate[0];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = DesertStartPos.rotation;
+                        PlayerCtrl.Instance.transform.localRotation = DesertStartPos.rotation;                       
                     });
                      ADManager._instance.onEvent("enterFirstBossRoom");
                     break;
@@ -51,7 +53,7 @@ public class SceneCtrl : MonoBehaviour
                     {
                         skybox.material = skyboxMate[0];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = ForestStartPos.localRotation;
+                        PlayerCtrl.Instance.transform.localRotation = ForestStartPos.localRotation;                      
                     });
                      ADManager._instance.onEvent("enterSecondBossRoom");
                     break;               
@@ -62,7 +64,7 @@ public class SceneCtrl : MonoBehaviour
                     {
                         skybox.material = skyboxMate[0];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = VolcanoStartPos.localRotation;
+                        PlayerCtrl.Instance.transform.localRotation = VolcanoStartPos.localRotation;                       
                     });                   
                     ADManager._instance.onEvent("enterThirdBossRoom");
                     break;
@@ -73,7 +75,7 @@ public class SceneCtrl : MonoBehaviour
                     {
                         skybox.material = skyboxMate[1];
                         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = SeaStartPos.localRotation;
+                        PlayerCtrl.Instance.transform.localRotation = SeaStartPos.localRotation;                       
                     });
                     ADManager._instance.onEvent("enterFourthBossRoom");
                     break;
@@ -86,6 +88,7 @@ public class SceneCtrl : MonoBehaviour
     }  
     private void Start()
     {
+        InitData();
         DesertScene.SetActive(false);
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
@@ -180,8 +183,14 @@ public class SceneCtrl : MonoBehaviour
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SeaSceneDoor.SetActive(true);
-        
+            SeaSceneDoor.SetActive(true);        
+    }
+
+    private void InitData()
+    {
+        skybox.material.SetFloat("_Exposure", 1);       
+        dirLight.color = new Color(1, 1, 1);
+        skybox.material.SetFloat("_Rotation", v);
     }
 
     public Transform XLY, JXHA, ZHD, HKPY, FYP, SSY, PYG, WLY;
@@ -270,7 +279,7 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowBossComing(int lv)
     {
-        if (lv == 6 || lv == 12 || lv == 22 || lv == 32 || lv == 42 || lv == 52 || lv == 62 || lv == 72 || lv == 82 || lv == 92)
+        if ((lv == 6 || lv == 12 || lv == 23 || lv == 33 || lv == 43 || lv == 53 || lv == 63 || lv == 73 || lv == 83 || lv == 93) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
         {
             Messenger.Broadcast("BossComingEvent");
             ADManager._instance.onEvent("firstGragonAttack");
@@ -279,7 +288,7 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowEggComing(int lv)
     {
-        if (lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96)
+        if ((lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
         {
             Messenger.Broadcast("EggComingEvent");
             ADManager._instance.onEvent("eggEventTrigger");
@@ -335,5 +344,5 @@ public class SceneCtrl : MonoBehaviour
                 });
                 break;
         }
-    }
+    }  
 }

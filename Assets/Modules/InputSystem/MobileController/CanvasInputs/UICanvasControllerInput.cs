@@ -5,41 +5,74 @@ using StarterAssets;
 
 public class UICanvasControllerInput : MonoBehaviour
 {
-    [Header("¾µÍ·ÒÆ¶¯ÁéÃô¶È")]
+    public static UICanvasControllerInput Instance;
+
+    [Header("ï¿½ï¿½Í·ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½")]
     public float Sensitivity = 2f;
     [Header("Output")]
     public StarterAssets.StarterAssetsInputs starterAssetsInputs;
     public Button RunBtn;
+    public Button SkillBtn;
+    public GameObject SkillTip;
+    public Text SkillName;
     public Button SetBtn;
     public Button ChallengeBtn;
+    public Button TurnBtn;
+
     public GameObject ChallengeTip;
     public Button EvolveBtn;
     public Button EatBtn;
     public Text expText;
     public BtnWave bigUpWave;
     public Image SpeedCD;
+    public Image SKillIcon;
+    public Image SKillCD;
+    public Text CDText;
 
     public Button ExpUpBtn;
     public Button EggCallBtn;
     public Button OnLineBtn;
 
-    public GameObject RunEffect;
-
-    // ×Ô¶¨Òå±äÁ¿
+    public GameObject RunEffect;   
+    // ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public Button EggBtn;
     public GameObject ExpPopupPanel;
     public Button ExpPopupOkay;
     public GameObject EggFallPanel;
     public Button EggFallOkayBtn;
 
+    private void Awake()
+    {
+        Instance = this;
+    }
     private void Start()
     {
+        Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+        SkillTip.SetActive(false);
         Speed();
+        Skill();
 
         ChallengeTip.SetActive(false);
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
         Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
+        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
+        Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
+        Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
+        {
+            if (isHaveSkill)
+            {
+                SkillBtn.gameObject.SetActive(true);
+                SkillName.text = skillName;
+                SKillIcon.sprite = skillImg;
+                CDText.text = PlayerTable.Instance.skillCd.ToString();
+                SKillCD.fillAmount = 1;
+                CDText.gameObject.SetActive(false);
+                SKillCD.gameObject.SetActive(false);
+            }
+            else
+                SkillBtn.gameObject.SetActive(false);
+        });
         EvolveBtn.gameObject.SetActive(false);
         EatBtn.gameObject.SetActive(false);
         RunBtn.onClick.AddListener(delegate
@@ -54,6 +87,36 @@ public class UICanvasControllerInput : MonoBehaviour
                 Speed();
             });
         });
+        SkillBtn.onClick.AddListener(delegate
+        {
+            if (SkillTip.activeInHierarchy)
+                SkillTip.SetActive(false);
+            PlayerCtrl.Instance.isGod = true;
+            SkillBtn.enabled = false;
+            MusicManager.Instance.PlaySound(12);
+            CDText.gameObject.SetActive(true);
+            SKillCD.gameObject.SetActive(true);
+            float v = PlayerTable.Instance.skillCd;
+            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCd)
+                .OnUpdate(delegate
+                {
+                    CDText.text = ((int)v).ToString();
+                })
+                .OnComplete(delegate
+                {
+                    CDText.text = "0";
+                    CDText.gameObject.SetActive(false);
+                });
+            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCd)
+            .OnUpdate(delegate 
+            {
+               
+            })
+            .OnComplete(delegate
+            {               
+                Skill();
+            });
+        });
         SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
         ChallengeBtn.onClick.AddListener(delegate
         {
@@ -61,6 +124,15 @@ public class UICanvasControllerInput : MonoBehaviour
             ChallengeTip.SetActive(false);
             GameManager.Instance.BossFightPanel.BtnEffect.SetActive(false);
             PlayerCtrl.Instance.isGod = true;
+        });
+        TurnBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);          
+            GameManager.Instance.ShowBossTipPanel(true, "ï¿½Ö»ï¿½×ªï¿½ï¿½,ï¿½ï¿½ï¿½Â¿ï¿½ï¿½ï¿½ï¿½ÂµÄ½ï¿½ï¿½ï¿½Â·ï¿½ï¿½!", delegate
+            {
+                GameManager.Instance.Turn();
+            },
+            "ï¿½Ö»ï¿½×ªï¿½ï¿½");
         });
         EvolveBtn.onClick.AddListener(delegate {
             EvolveBtn.enabled = false;
@@ -78,10 +150,10 @@ public class UICanvasControllerInput : MonoBehaviour
         Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
         TimeManager.DelayCallBack(0.05f, delegate
         {
-            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//Éý½×Ìõ¼þ
+            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 EvolveBtn.gameObject.SetActive(true);
         });
-        // ×Ô¶¨Òå¾­ÑéÃæ°å
+        // ï¿½Ô¶ï¿½ï¿½å¾­ï¿½ï¿½ï¿½ï¿½ï¿½
         ExpUpBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -89,34 +161,33 @@ public class UICanvasControllerInput : MonoBehaviour
             ExpPopupPanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 3);
         });
-        // ×Ô¶¨Òå¾­ÑéÃæ°åµÄÈ·¶¨°´Å¥
+        // ï¿½Ô¶ï¿½ï¿½å¾­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½ï¿½ï¿½Å¥
         ExpPopupOkay.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
 
-                GameManager.Instance.ShowMissonTips("3·ÖÖÓÄÚ,»÷°Ü¹ÖÎï½«´ó·ùÌáÉý¾­ÑéÖµ!");
+                GameManager.Instance.ShowMissonTips("3ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½Ü¹ï¿½ï¿½ï½«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "¾­ÑéÌáÉý";
+                    expText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½";
                     totalTime = 180;
                 });
             });
-
         });
 
-        // ×Ô¶¨ÒåÌì½µÉñµ°
+        // ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ì½µï¿½ï¿½
         EggCallBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
             EggFallPanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 14);
         });
-        // ×Ô¶¨ÒåÌì½µÉñµ°µÄ¹¦ÄÜ
+        // ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ì½µï¿½ñµ°µÄ¹ï¿½ï¿½ï¿½
         EggFallOkayBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -124,7 +195,7 @@ public class UICanvasControllerInput : MonoBehaviour
             {
                 EggCallBtn.enabled = false;
                 EggFallPanel.SetActive(false);
-                GameManager.Instance.ShowMissonTips("5sºóÉñµ°½µÁÙ!");
+                GameManager.Instance.ShowMissonTips("5sï¿½ï¿½ï¿½ñµ°½ï¿½ï¿½ï¿½!");
                 Messenger.Broadcast("EggComingEvent");
                 TimeManager.DelayCallBack(10, delegate
                 {
@@ -136,27 +207,35 @@ public class UICanvasControllerInput : MonoBehaviour
 
         //OnLineBtn.onClick.AddListener(delegate
         //{
-        //       °´Å¥µã»÷ÊÂ¼þÔÚ TimerReward Õâ¸ö½Å±¾Àï
-        //    GameManager.Instance.ShowMissonTips("Çë¸øÓèÔÚÏß½±Àø!");               
+        //       ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½ TimerReward ï¿½ï¿½ï¿½ï¿½Å±ï¿½ï¿½ï¿½
+        //    GameManager.Instance.ShowMissonTips("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½ï¿½!");               
         //});
 
-        // ×Ô¶¨Òå°´Å¥ÊÂ¼þ
+        // ï¿½Ô¶ï¿½ï¿½å°´Å¥ï¿½Â¼ï¿½
         EggBtn.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("3·ÖÖÓÄÚ,»÷°Ü¹ÖÎï½«´ó·ùÌáÉý¾­ÑéÖµ!");
+                GameManager.Instance.ShowMissonTips("3ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½Ü¹ï¿½ï¿½ï½«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Öµ!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "¾­ÑéÌáÉý";
+                    expText.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½";
+                    totalTime = 180;
                 });
             });
         });
+
+        if (PlayerPrefs.GetInt("GameOver", 0) == 2)
+            TurnBtn.gameObject.SetActive(true);
+        else
+            TurnBtn.gameObject.SetActive(false);
+
+
     }
     float totalTime = 180;
     private void Update()
@@ -167,7 +246,7 @@ public class UICanvasControllerInput : MonoBehaviour
             if (totalTime <= 0)
                 totalTime = 0;
             expText.text = ((int)totalTime) + "s";
-        }
+        }        
     }
 
     public void Speed()
@@ -176,6 +255,24 @@ public class UICanvasControllerInput : MonoBehaviour
         SpeedCD.fillAmount = 0;
         SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed).OnComplete(delegate { RunBtn.enabled = true; });
     }
+
+    public void Skill()
+    {
+        if (PlayerTable.Instance.skill)
+        {
+            SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
+            SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
+            SkillBtn.gameObject.SetActive(true);
+            SkillBtn.enabled = true;          
+            CDText.text = PlayerTable.Instance.skillCd.ToString();
+            SKillCD.fillAmount = 1;
+            CDText.gameObject.SetActive(false);
+            SKillCD.gameObject.SetActive(false);
+        }
+        else
+            SkillBtn.gameObject.SetActive(false);
+    }
+
     public void VirtualMoveInput(Vector2 virtualMoveDirection)
     {
         starterAssetsInputs.MoveInput(virtualMoveDirection);

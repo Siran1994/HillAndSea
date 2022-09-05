@@ -33,25 +33,24 @@ public class GameManager : MonoBehaviour
 
     public GameObject BossTipPanel;
     public GameObject TipBg;
+    public Text title;
     public Text tip;
     public Button ConfirmBtn;
 
     public BossFightPanel BossFightPanel;
 
     public GameObject UserGuidePanel;
+    // ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-    // ×Ô¶¨Òå±äÁ¿
     public GameObject EggPopPanel;
     public GameObject BackFromBossPop;
     public static bool BackFromBoss = false;
     public GameObject RevivePanel;
     public GameObject HaopingPanel;
 
-
     private void Init()
     {
-         ADManager._instance.onEvent("enterGameInterface");
-        Application.targetFrameRate = 30;
+        ADManager._instance.onEvent("enterGameInterface");       
         progress.fillAmount = 0;
         if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
             RewardPanel.SetActive(true);
@@ -61,12 +60,12 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
-        BossFightPanel.gameObject.SetActive(false);       
+        BossFightPanel.gameObject.SetActive(false);        
     }
 
     public void Turn()
     {
-         ADManager._instance.onEvent("clickReborn");
+        ADManager._instance.onEvent("clickReborn");
         PlayerPrefs.SetInt("isFirstGame", 1);
         PlayerPrefs.SetInt("isHaveRole", 0);
         LoadingPanel.SetActive(true);
@@ -85,7 +84,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Init();
-        // ½øÈëÓÎÏ·ºóµ¹¼ÆÊ±15·ÖÖÓºóµ¯³öºÃÆÀ´°¿Ú
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï·ï¿½óµ¹¼ï¿½Ê±15ï¿½ï¿½ï¿½Óºóµ¯³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if (PlayerPrefs.GetInt("Haoping") == 0)
         {
             Invoke("OpenHaoping", 900);
@@ -101,14 +100,15 @@ public class GameManager : MonoBehaviour
              }
          });
         
-        ResumeBtn.onClick.AddListener(delegate   //¼ÌÐøÓÎÏ·
+        ResumeBtn.onClick.AddListener(delegate   //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï·
         {
             PlayerPrefs.SetInt("GameOver", 2);
             WinPanel.SetActive(false);
              ADManager._instance.onEvent("clickContinue");
+            Messenger.Broadcast("ShowTurn");
         });
 
-        TurnBtn.onClick.AddListener(delegate     //ÂÖ»Ø×ªÊÀ
+        TurnBtn.onClick.AddListener(delegate     //ï¿½Ö»ï¿½×ªï¿½ï¿½
         {
              ADManager._instance.onEvent("clickReborn");
             PlayerPrefs.SetInt("isFirstGame", 1);
@@ -130,21 +130,21 @@ public class GameManager : MonoBehaviour
         {
             ADManager._instance.showVideo(() =>
             {
-                ShowMissonTips("³É¹¦½âËø<color=#ffff00>ºìÁ«»ðÁúµ°</color>!");
+                ShowMissonTips("ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½<color=#ffff00>ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½</color>!");
                 RewardPanel.SetActive(false);
             });
             
         });
-        ReStartBtn.onClick.AddListener(delegate
+        ReStartBtn.onClick.AddListener(delegate  //ï¿½ï¿½ï¿½ã¿ªÊ¼,ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½
         {
-             ADManager._instance.onEvent("clickStartAgainWhendeath");
+            ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
             LoadingPanel.SetActive(true);
             progress.fillAmount = 0;
+            Debug.Log("ï¿½ï¿½ï¿½ï¿½Ê±ï¿½È¼ï¿½: "+PlayerTable.Instance.lv);
+            DeadPunishment(PlayerTable.Instance.lv);
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
-            {
-                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp / 2;
-                PlayerTable.Instance.exp = 0;
+            {               
                 LevelMgr.LoadNextLv(1);
             });
         });
@@ -153,15 +153,9 @@ public class GameManager : MonoBehaviour
             RevivePanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 12);
             ADManager._instance.onEvent("clickResurrection");
-
-            //ADManager._instance.showVideo(() =>
-            //{
-            
-            //});
-
         });      
     }
-    // µã»÷¸´»î
+    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     public void Revive()
     {
         ADManager._instance.showVideo(() =>
@@ -178,7 +172,7 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.canMove = true;
                 Messenger.Broadcast("InitData");
                 PlayerCtrl.Instance.isDie = false;
-                ShowMissonTips("ÖØÉú3ÃëÄÚ´¦ÓÚÎÞµÐ×´Ì¬!");
+                ShowMissonTips("ï¿½ï¿½ï¿½ï¿½3ï¿½ï¿½ï¿½Ú´ï¿½ï¿½ï¿½ï¿½Þµï¿½×´Ì¬!");
             });
             TimeManager.DelayCallBack(3, delegate
             {
@@ -188,7 +182,8 @@ public class GameManager : MonoBehaviour
 
     }
 
-    public void ShowBossTipPanel(bool isShow,string Tips,Action callBack)
+
+    public void ShowBossTipPanel(bool isShow, string Tips, Action callBack, string Title = "Bossï¿½ï¿½Õ½")
     {       
         if (isShow)
         {
@@ -204,7 +199,8 @@ public class GameManager : MonoBehaviour
                 BossTipPanel.SetActive(isShow);
             })
             .SetEase(Ease.Linear);
-        }       
+        }
+        title.text = Title;
         tip.text = Tips;
         ConfirmBtn.onClick.AddListener(delegate { 
             callBack();
@@ -228,8 +224,8 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    #region ÌáÊ¾Ä£¿é
-    [Header("[ÍÂË¾ÌáÊ¾]")]
+    #region ï¿½ï¿½Ê¾Ä£ï¿½ï¿½
+    [Header("[ï¿½ï¿½Ë¾ï¿½ï¿½Ê¾]")]
     public Text tipsText;
     public void ShowMissonTips(string tipsMessage)
     {
@@ -266,7 +262,7 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    // ×Ô¶¨Òå¹ã¸æÓÃµÄ¹¦ÄÜº¯Êý
+    // ï¿½Ô¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÃµÄ¹ï¿½ï¿½Üºï¿½ï¿½ï¿½
     private void OpenHaoping()
     {
         HaopingPanel.SetActive(true);
@@ -277,12 +273,72 @@ public class GameManager : MonoBehaviour
     {
         ADManager._instance.haoping();
         HaopingPanel.SetActive(false);
-        Debug.Log("ºÃÆÀ½±Àø");
+        Debug.Log("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
         TimeManager.DelayCallBack(1f, delegate
         {
             PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
             Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f));
         });
+    }
+
+    public void DeadPunishment(int lv)//ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½
+    {
+        PlayerTable.Instance.exp = 0;
+
+        if (lv >= 1 && lv <= 10)
+        {
+            PlayerTable.Instance.lv = 1;
+            PlayerTable.Instance.hpReceiveRate = 50;          
+            PlayerTable.Instance.maxExp = 80;
+            PlayerTable.Instance.maxHp = 400;
+            PlayerTable.Instance.atkValue = 35;
+            PlayerTable.Instance.def = 5;                    
+        }
+        else if (lv >= 11 && lv <= 20)
+        {          
+            PlayerTable.Instance.lv = 11;
+            PlayerTable.Instance.hpReceiveRate = 240;          
+            PlayerTable.Instance.maxExp = 640;
+            PlayerTable.Instance.maxHp = 2400;
+            PlayerTable.Instance.atkValue = 190;
+            PlayerTable.Instance.def = 55;                       
+        }
+        else if (lv >= 21 && lv <= 30)
+        {           
+            PlayerTable.Instance.lv = 21;
+            PlayerTable.Instance.hpReceiveRate = 590;           
+            PlayerTable.Instance.maxExp = 1710;
+            PlayerTable.Instance.maxHp = 5900;
+            PlayerTable.Instance.atkValue = 619;
+            PlayerTable.Instance.def = 164;                  
+        }
+        else if (lv >= 31 && lv <= 40)
+        {            
+            PlayerTable.Instance.lv = 31;
+            PlayerTable.Instance.hpReceiveRate = 1500;           
+            PlayerTable.Instance.maxExp = 3450;
+            PlayerTable.Instance.maxHp = 15000;
+            PlayerTable.Instance.atkValue = 1500;
+            PlayerTable.Instance.def = 360;                   
+        }
+        else if (lv >= 41 && lv <= 50)
+        {            
+            PlayerTable.Instance.lv = 41;
+            PlayerTable.Instance.hpReceiveRate = 3550;           
+            PlayerTable.Instance.maxExp = 6200;
+            PlayerTable.Instance.maxHp = 35500;
+            PlayerTable.Instance.atkValue = 3700;
+            PlayerTable.Instance.def = 900;                     
+        }
+        else
+        {           
+            PlayerTable.Instance.lv = 51;
+            PlayerTable.Instance.hpReceiveRate = 5800;            
+            PlayerTable.Instance.maxExp = 18100;
+            PlayerTable.Instance.hp = 58000;
+            PlayerTable.Instance.atkValue = 6100;
+            PlayerTable.Instance.def = 2300;                   
+        }
     }
 }

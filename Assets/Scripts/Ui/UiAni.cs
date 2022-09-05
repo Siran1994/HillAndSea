@@ -20,5 +20,5 @@ public class UiAni : MonoBehaviour
     {
         ADManager._instance.onEvent("closeIntroduce");
         PlayerCtrl.Instance.isGod = false;
-    }
+    }   
 }

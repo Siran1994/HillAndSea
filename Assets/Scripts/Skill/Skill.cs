@@ -1,0 +1,39 @@
+using NaughtyAttributes;
+using UnityEngine;
+public class Skill : MonoBehaviour
+{
+    public GameObject SkillInstance;
+    public string SkillName;
+    [ShowAssetPreview(64, 64)]
+    public Sprite SkillImg;//¼¼ÄÜ
+    public float SkillCD;  
+
+    private void Start()
+    {        
+        SkillInstance.SetActive(false);       
+    }
+
+    public void SetFree()
+    {
+        PlayerCtrl.Instance.isGod = false;
+        SkillInstance.SetActive(true);      
+        SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
+        if (SkillName == "·çÀ×Õðµ´")
+            SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.4f, 0);
+        else
+            SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 2 + new Vector3(0, 0.2f, 0);
+
+        if (SkillName == "µØ±¬" || SkillName == "±¬ÁÑ½¦")
+        {
+        }
+        else
+            SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;       
+
+        TimeManager.DelayCallBack(SkillCD, delegate
+        {            
+            SkillInstance.SetActive(false);
+            SkillInstance.transform.SetParent(transform);
+            SkillInstance.transform.localPosition = Vector3.zero;
+        });
+    }
+}

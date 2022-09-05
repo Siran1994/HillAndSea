@@ -965,8 +965,8 @@ MonoBehaviour:
   hurt: {fileID: 8300000, guid: 15b074bb784532745a477f0ba3f00c21, type: 3}
   die: {fileID: 8300000, guid: be719cfaac4abe944ae31a74e194ba04, type: 3}
   skill: {fileID: 0}
-  run: {fileID: 8300000, guid: 7746b54ec986fc54bb7d17f244c68f0c, type: 3}
-  enemyType: 8
+  bellow: {fileID: 0}
+  enemyType: 9
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -986,8 +986,6 @@ MonoBehaviour:
     safeDistance: 0
     atkDis: 0
     prefab: {fileID: 0}
-    headPortrait: {fileID: 0}
-  dieEnemys: {fileID: 0}
   isDying: 0
   isBorn: 0
   AICollider: {fileID: 6913458440854815094}
@@ -998,6 +996,8 @@ MonoBehaviour:
   dissolve: {fileID: 1722989419279692280}
   player: {fileID: 0}
   OutLineNode: {fileID: 7151502683797967806}
+  OutDoor: {fileID: 0}
+  isChaseAi: 0
 --- !u!195 &1044714842
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1265,7 +1265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 2.264
+      value: 2.114
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

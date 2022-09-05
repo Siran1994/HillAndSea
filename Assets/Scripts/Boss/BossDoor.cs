@@ -26,6 +26,8 @@ public class BossDoor : MonoBehaviour
                 hint = "ÊÇ·ñ·µ»ØÂù»Ä´óÂ½£¿";               
                 GameManager.Instance.ShowBossTipPanel(true, hint, delegate
                 {
+                    PlayerPrefs.SetInt("InBossRoom", 0);
+
                     ShowEffect();
                     TimeManager.DelayCallBack(3f, delegate
                      {
@@ -82,8 +84,7 @@ public class BossDoor : MonoBehaviour
                      });
                     TimeManager.DelayCallBack(3, delegate
                     {
-                        MusicManager.Instance.PlayMusic(1, 0);
-                        FindObjectOfType<UICanvasControllerInput>().ChallengeBtn.gameObject.SetActive(true);
+                        MusicManager.Instance.PlayMusic(1, 0);                        
                     });
                 });
             }               
@@ -94,6 +95,8 @@ public class BossDoor : MonoBehaviour
 
                 GameManager.Instance.ShowBossTipPanel(true, hint, delegate
                 {
+                    PlayerPrefs.SetInt("InBossRoom", 1);
+
                     ShowEffect();
                     TimeManager.DelayCallBack(3f, delegate 
                     {
@@ -142,12 +145,11 @@ public class BossDoor : MonoBehaviour
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });
                                 ADManager._instance.onEvent("enterFourthBossRoom");
-                                break;
-                           
+                                break;                           
                         }
                         TimeManager.DelayCallBack(3, delegate
                         {
-                            MusicManager.Instance.PlayMusic(3, 0);
+                            MusicManager.Instance.PlayMusic(3, 0);                           
                         });
                     });                    
                 });
@@ -181,9 +183,7 @@ public class BossDoor : MonoBehaviour
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SceneCtrl.Instance.SeaSceneDoor.SetActive(true);
-       
-        
+            SceneCtrl.Instance.SeaSceneDoor.SetActive(true);       
     }
 
 }

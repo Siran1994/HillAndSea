@@ -70,7 +70,7 @@ public class BossAI : BaseAi
         headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
         OutDoor.SetActive(false);
-        InitData();
+        InitData();       
     }
     private void InitData()
     {
@@ -109,7 +109,7 @@ public class BossAI : BaseAi
     }
     public void SetBossState(AIState state)
     {       
-        if (bossState == AIState.Die) return;
+       // if (bossState == AIState.Die) return;
         lastState = bossState;
         bossState = state;
         switch (state)
@@ -201,6 +201,7 @@ public class BossAI : BaseAi
             case AIState.Idle:
                 if (GetDistanceWithTarget(DisUnit.M, player, true) < 20 && isFirst)
                 {
+                    PlaySound(bellow);
                     isFirst = false;
                     if (canFly)
                         SetBossState(AIState.TakeOff);
@@ -211,8 +212,7 @@ public class BossAI : BaseAi
                         isBellow = true;
                         anim.Play("Bellow");
                     }
-                     StartCoroutine("Timer");
-                   // SoundManager.instance.PlayAnimalSound(sound_bellow);
+                     StartCoroutine("Timer");                  
                 }
                 if (!isBellow && lastState == AIState.Chase && (GetDistanceWithTarget(DisUnit.CM, player, true) > currentEnemyInfo.atkDis || fightTime - atkTime > 3))
                 {
@@ -398,26 +398,28 @@ public class BossAI : BaseAi
              if (currentEnemyInfo.enemyType != EnemyType.¾ÞÐ«)
                  OutDoor.transform.localPosition = transform.localPosition;
          });
-        //TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
-        //{
-        //    if (gameObject)
-        //    {
-        //        gameObject.SetActive(true);
-        //        gameObject.layer = LayerMask.NameToLayer("Enemy");
-        //        isDying = false;              
-        //        atkTime = 0;
-        //        AICollider.enabled = true;
-        //        currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-        //        headHPPanel.ShowEnemyInfo(-1f);
-        //        transform.localScale = scale;             
-        //        navMeshAgent.enabled = true;
-        //        if (dissolve)
-        //            dissolve.FadeIn();
-        //        if (navMeshAgent.isOnNavMesh)
-        //            navMeshAgent.isStopped = false;
-        //        InitData();               
-        //    }
-        //});
+        TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
+        {
+            if (gameObject)
+            {                
+                OutDoor.SetActive(false);
+                gameObject.SetActive(true);
+                gameObject.layer = LayerMask.NameToLayer("Enemy");
+                isDying = false;
+                atkTime = 0;
+                AICollider.enabled = true;
+                currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+                headHPPanel.ShowEnemyInfo(-1f);
+                transform.localScale = scale;
+                isFocusPlayer = true;
+                isFirst = true;
+                navMeshAgent.enabled = true;
+                if (dissolve)
+                    dissolve.FadeIn();
+                ResuemNaviGation();             
+                SetBossState(AIState.Idle);
+            }
+        });
 
     }
     private void StopNaviGation()

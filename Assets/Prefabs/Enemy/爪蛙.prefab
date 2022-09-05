@@ -31,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 21475573964346311}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.8, y: 1.8, z: 1.8}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_Children:
   - {fileID: 6241823711308190025}
   - {fileID: 4133153673521907874}
@@ -65,8 +65,8 @@ MonoBehaviour:
   hurt: {fileID: 8300000, guid: 96c56e66f5583774a89a39a117377632, type: 3}
   die: {fileID: 8300000, guid: 96c56e66f5583774a89a39a117377632, type: 3}
   skill: {fileID: 0}
-  run: {fileID: 0}
-  enemyType: 4
+  bellow: {fileID: 0}
+  enemyType: 5
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -86,7 +86,6 @@ MonoBehaviour:
     safeDistance: 0
     atkDis: 0
     prefab: {fileID: 0}
-    headPortrait: {fileID: 0}
   isDying: 0
   isBorn: 0
   AICollider: {fileID: 904416734041288351}
@@ -97,6 +96,8 @@ MonoBehaviour:
   dissolve: {fileID: 904416734041288349}
   player: {fileID: 0}
   OutLineNode: {fileID: 820319081578523318}
+  OutDoor: {fileID: 0}
+  isChaseAi: 0
 --- !u!195 &904416734041288350
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -106,7 +107,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 21475573964346311}
   m_Enabled: 0
   m_AgentTypeID: 0
-  m_Radius: 0.3
+  m_Radius: 0.25
   m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50
@@ -130,8 +131,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.5727663, y: 0.38924718, z: 0.61385506}
-  m_Center: {x: 0.011167049, y: 0.19434208, z: 0.014073223}
+  m_Size: {x: 0.38484493, y: 0.27360326, z: 0.61385506}
+  m_Center: {x: -0.0153346695, y: 0.13652006, z: 0.01407322}
 --- !u!65 &904416734041288351
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -143,8 +144,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 0.5586786, y: 0.40524948, z: 0.5994835}
-  m_Center: {x: 0.015397072, y: 0.19424385, z: -0.0023784637}
+  m_Size: {x: 0.37798506, y: 0.28478694, z: 0.5994835}
+  m_Center: {x: -0.0147185065, y: 0.13401262, z: -0.0023784572}
 --- !u!95 &904416734041288347
 Animator:
   serializedVersion: 3

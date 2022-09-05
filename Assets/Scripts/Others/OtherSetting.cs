@@ -35,8 +35,8 @@ public class OtherSetting : ScriptableObject
     public float Speed = 6f;
     [Header("玩家加速CD")]
     public float SpeedCd = 5f;
-    [Header("玩家加速CD")]
-    public float RecoverSpeed = 5f;
+    [Header("玩家加速恢复CD")]
+    public float RecoverSpeed = 5f;   
     [Header("经验提示倍率")]
     public float ExpRate = 1.3f;
     [Header("音乐音量")]

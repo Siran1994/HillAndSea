@@ -1194,8 +1194,8 @@ MonoBehaviour:
   hurt: {fileID: 8300000, guid: e52eec116b26d3a4f9f03bf8395baed0, type: 3}
   die: {fileID: 8300000, guid: ee9085e5eeec5d0478e412fb9f07a13c, type: 3}
   skill: {fileID: 0}
-  run: {fileID: 8300000, guid: 4cbc1ebf699b4a543a7306eb2539f990, type: 3}
-  enemyType: 10
+  bellow: {fileID: 0}
+  enemyType: 11
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -1215,7 +1215,6 @@ MonoBehaviour:
     safeDistance: 0
     atkDis: 0
     prefab: {fileID: 0}
-    headPortrait: {fileID: 0}
   isDying: 0
   isBorn: 0
   AICollider: {fileID: 8711247856769061445}
@@ -1226,6 +1225,8 @@ MonoBehaviour:
   dissolve: {fileID: 0}
   player: {fileID: 0}
   OutLineNode: {fileID: 646231756400391328}
+  OutDoor: {fileID: 0}
+  isChaseAi: 0
 --- !u!195 &8711247856769061444
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1444,7 +1445,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.016
+      value: 1.215
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1468,7 +1469,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 2.589
+      value: 2.272
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

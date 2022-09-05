@@ -17,8 +17,10 @@ public class Dissolve : MonoBehaviour
     {
         Material[] materals;
         SkinnedMeshRenderer[] meshRendererer = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
-        if (transform.name == "Z_DODO" || transform.name == "Z_DODO(Clone)") oriMode = MaterialModify.RenderingMode.Cutout;
-        else oriMode = MaterialModify.RenderingMode.Opaque;
+        if (transform.name == "ÇàÁú(Clone)" || transform.name == "÷è÷ë(Clone)" || transform.name == "¹Æµñ(Clone)")
+            oriMode = MaterialModify.RenderingMode.Cutout;
+        else
+            oriMode = MaterialModify.RenderingMode.Opaque;
         foreach (var item in meshRendererer)
         {
             materals = item.materials;

@@ -78,8 +78,7 @@ public class PlayerCtrl : MonoBehaviour
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
 
-        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
-
+        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();       
         if (IsPlayScaleAni)
         {
             Shader shader = Shader.Find("Custom/InnerGloss");
@@ -101,11 +100,10 @@ public class PlayerCtrl : MonoBehaviour
         }
         else
             PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
-        _animator = PlayerModel.GetComponent<Animator>();
-        Debug.Log(PlayerTable.Instance.lv);
+        _animator = PlayerModel.GetComponent<Animator>();      
         transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
       
-        CameraCtrl.Instance.CameraAdjust();
+        CameraCtrl.Instance.CameraAdjust();           
     }
 
     public bool isAutoRecive = false;
@@ -202,10 +200,19 @@ public class PlayerCtrl : MonoBehaviour
         _animator.SetFloat("MotionSpeed", inputMagnitude);            
     }
 
+    public bool SetFreeSkill = false;
+    //¼¼ÄÜ
+    public void Skill()
+    {
+         SetFreeSkill = true;
+        _animator.Play("Atk_1");
+    }
+
     //¹¥»÷
     bool isAtkCD = true;
     public void Attack()
     {
+         SetFreeSkill = false;
          ADManager._instance.onEvent("firstAttack");
         if (isAtkCD && isDie == false)
         {
@@ -222,7 +229,8 @@ public class PlayerCtrl : MonoBehaviour
     //ÍÌÊÉ
     public void Eat()
     {
-         ADManager._instance.onEvent("firstEat");
+        SetFreeSkill = false;
+        ADManager._instance.onEvent("firstEat");
         if (isAtkCD && isDie == false)
         {
             isAtkCD = false;
@@ -248,7 +256,7 @@ public class PlayerCtrl : MonoBehaviour
             GameManager.Instance.LosePanel.SetActive(true);
         });       
     }
-
+ 
     private void Delay_ResetAtkCD()
     {        
         isAtkCD = true;

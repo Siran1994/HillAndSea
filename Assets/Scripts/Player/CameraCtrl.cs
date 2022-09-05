@@ -28,6 +28,7 @@ public class CameraCtrl : MonoBehaviour
     [HideInInspector]
     public StarterAssets.StarterAssetsInputs _input; 
     public CinemachineVirtualCamera VirtualCamera;
+    public CinemachineComposer Arm;
     public Cinemachine3rdPersonFollow Follow;
 
     private float _cinemachineTargetYaw;
@@ -39,18 +40,26 @@ public class CameraCtrl : MonoBehaviour
     {
         Instance = this;
       
-        Follow = VirtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();       
+        Follow = VirtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
+        Arm = VirtualCamera.GetCinemachineComponent<CinemachineComposer>();
     }
 
     private void Start()
     {
         CameraAdjust();
+
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);
     }
 
     public void CameraAdjust()
     {
         Follow.CameraDistance = PlayerTable.Instance.cameraDis;
         Follow.ShoulderOffset.y = PlayerTable.Instance.cameraHight;
+        Arm.m_TrackedObjectOffset.y = PlayerTable.Instance.cameraOffset;
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
     }
     private void LateUpdate()
     {

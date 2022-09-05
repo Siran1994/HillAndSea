@@ -573,8 +573,8 @@ MonoBehaviour:
   hurt: {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
   die: {fileID: 8300000, guid: 0270429aadcf21f4ea27d6901c97995a, type: 3}
   skill: {fileID: 0}
-  run: {fileID: 0}
-  enemyType: 22
+  bellow: {fileID: 0}
+  enemyType: 27
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -594,7 +594,6 @@ MonoBehaviour:
     safeDistance: 0
     atkDis: 0
     prefab: {fileID: 0}
-    headPortrait: {fileID: 0}
   isDying: 0
   isBorn: 0
   AICollider: {fileID: 2351364844518925319}
@@ -605,6 +604,8 @@ MonoBehaviour:
   dissolve: {fileID: 0}
   player: {fileID: 0}
   OutLineNode: {fileID: 3700348964660525197}
+  OutDoor: {fileID: 0}
+  isChaseAi: 0
 --- !u!195 &2351364844518925312
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -638,8 +639,8 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1.998949, y: 4.1579823, z: 2.8905811}
-  m_Center: {x: -0.0032224655, y: 2.0989912, z: 0.17743587}
+  m_Size: {x: 1.463798, y: 3.7159011, z: 2.5415704}
+  m_Center: {x: -0.022612017, y: 1.8779504, z: 0.3519419}
 --- !u!65 &2351364844518925318
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -651,8 +652,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 2.0212708, y: 4.135658, z: 2.9129047}
-  m_Center: {x: 0.007940292, y: 2.0878289, z: 0.18859768}
+  m_Size: {x: 1.4628524, y: 3.709088, z: 2.5561378}
+  m_Center: {x: -0.015327057, y: 1.8745445, z: 0.34371406}
 --- !u!1 &3251742918945502831
 GameObject:
   m_ObjectHideFlags: 0

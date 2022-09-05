@@ -106,13 +106,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
+  - enemyType: 7
+    maxCount: 1
+    count: 0
   - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 5
+  - enemyType: 8
     maxCount: 1
     count: 0
-  - enemyType: 7
+  - enemyType: 9
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -127,7 +130,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 40
+  m_Radius: 35
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &196545056
 GameObject:
@@ -175,13 +178,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 20
   enemyBorn:
-  - enemyType: 6
-    maxCount: 3
-    count: 0
   - enemyType: 12
-    maxCount: 2
+    maxCount: 1
+    count: 0
+  - enemyType: 6
+    maxCount: 1
     count: 0
   - enemyType: 14
+    maxCount: 1
+    count: 0
+  - enemyType: 18
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -245,12 +251,12 @@ MonoBehaviour:
   radius: 18
   enemyBorn:
   - enemyType: 14
-    maxCount: 2
-    count: 0
-  - enemyType: 10
     maxCount: 1
     count: 0
-  - enemyType: 9
+  - enemyType: 17
+    maxCount: 1
+    count: 0
+  - enemyType: 15
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -404,14 +410,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 20
   enemyBorn:
+  - enemyType: 12
+    maxCount: 1
+    count: 0
   - enemyType: 7
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
+  - enemyType: 6
+    maxCount: 1
     count: 0
-  - enemyType: 10
-    maxCount: 2
+  - enemyType: 11
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &656106579
@@ -533,14 +542,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 20
   enemyBorn:
-  - enemyType: 8
-    maxCount: 2
+  - enemyType: 13
+    maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
+  - enemyType: 8
+    maxCount: 1
     count: 0
   - enemyType: 10
-    maxCount: 2
+    maxCount: 1
+    count: 0
+  - enemyType: 11
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &685996922
@@ -722,13 +734,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 21
+  - enemyType: 26
     maxCount: 1
     count: 0
-  - enemyType: 20
+  - enemyType: 27
     maxCount: 1
     count: 0
-  - enemyType: 22
+  - enemyType: 28
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -911,13 +923,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 6
+  - enemyType: 22
     maxCount: 1
     count: 0
-  - enemyType: 11
+  - enemyType: 21
     maxCount: 1
     count: 0
-  - enemyType: 14
+  - enemyType: 19
+    maxCount: 1
+    count: 0
+  - enemyType: 20
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -980,14 +995,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 7
-    maxCount: 2
+  - enemyType: 13
+    maxCount: 1
     count: 0
-  - enemyType: 8
-    maxCount: 2
+  - enemyType: 7
+    maxCount: 1
+    count: 0
+  - enemyType: 12
+    maxCount: 1
     count: 0
   - enemyType: 9
-    maxCount: 2
+    maxCount: 1
+    count: 0
+  - enemyType: 11
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &1678667223
@@ -1767,7 +1788,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3320291404628984233}
   m_LocalRotation: {x: 0.020116132, y: -0.943098, z: -0.21706752, w: -0.25108424}
-  m_LocalPosition: {x: 59.3, y: 3.4, z: 179.7}
+  m_LocalPosition: {x: 56.4, y: 3.4, z: 178.9}
   m_LocalScale: {x: 986.3888, y: 986.3887, z: 986.38885}
   m_Children: []
   m_Father: {fileID: 2959562259899566663}
@@ -4139,17 +4160,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 35
   enemyBorn:
-  - enemyType: 8
-    maxCount: 2
+  - enemyType: 15
+    maxCount: 1
+    count: 0
+  - enemyType: 18
+    maxCount: 1
     count: 0
   - enemyType: 10
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 11
-    maxCount: 2
-    count: 0
-  - enemyType: 12
-    maxCount: 2
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6109800495733390310
@@ -4211,22 +4232,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 19
-    maxCount: 1
-    count: 0
   - enemyType: 17
     maxCount: 1
     count: 0
-  - enemyType: 11
-    maxCount: 2
-    count: 0
-  - enemyType: 18
-    maxCount: 2
-    count: 0
-  - enemyType: 16
+  - enemyType: 19
     maxCount: 1
     count: 0
-  - enemyType: 14
+  - enemyType: 21
+    maxCount: 1
+    count: 0
+  - enemyType: 24
+    maxCount: 1
+    count: 0
+  - enemyType: 22
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -4289,8 +4307,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 45
   enemyBorn:
+  - enemyType: 19
+    maxCount: 1
+    count: 0
   - enemyType: 10
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 11
     maxCount: 1
@@ -4358,20 +4379,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 35
   enemyBorn:
-  - enemyType: 6
-    maxCount: 2
-    count: 0
-  - enemyType: 14
-    maxCount: 2
-    count: 0
-  - enemyType: 13
+  - enemyType: 19
     maxCount: 1
     count: 0
   - enemyType: 18
     maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
+  - enemyType: 6
+    maxCount: 1
+    count: 0
+  - enemyType: 17
+    maxCount: 1
+    count: 0
+  - enemyType: 21
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6109800497153069068
@@ -4433,10 +4454,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 12
-    maxCount: 2
+  - enemyType: 17
+    maxCount: 1
     count: 0
-  - enemyType: 11
+  - enemyType: 14
+    maxCount: 1
+    count: 0
+  - enemyType: 15
+    maxCount: 1
+    count: 0
+  - enemyType: 6
     maxCount: 2
     count: 0
   isPlayerIn: 0
@@ -4499,22 +4526,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 15
+  - enemyType: 22
     maxCount: 1
     count: 0
-  - enemyType: 16
+  - enemyType: 24
     maxCount: 1
     count: 0
-  - enemyType: 17
-    maxCount: 1
-    count: 0
-  - enemyType: 18
-    maxCount: 1
-    count: 0
-  - enemyType: 19
-    maxCount: 1
-    count: 0
-  - enemyType: 12
+  - enemyType: 23
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -4577,14 +4595,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 4
-    maxCount: 3
-    count: 0
   - enemyType: 5
+    maxCount: 4
+    count: 0
+  - enemyType: 4
     maxCount: 2
     count: 0
-  - enemyType: 7
-    maxCount: 2
+  - enemyType: 8
+    maxCount: 1
+    count: 0
+  - enemyType: 9
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6109800497243966476
@@ -4598,7 +4619,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 60
+  m_Radius: 50
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6109800497307388731
 GameObject:
@@ -4626,7 +4647,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6109800497307388731}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -180.9, y: 138.4, z: 114.3}
+  m_LocalPosition: {x: -171.6, y: 146.4, z: 124.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 8036736199338202892}
@@ -4644,25 +4665,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 55
+  radius: 40
   enemyBorn:
+  - enemyType: 13
+    maxCount: 1
+    count: 0
   - enemyType: 10
-    maxCount: 2
-    count: 0
-  - enemyType: 7
-    maxCount: 2
-    count: 0
-  - enemyType: 8
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 9
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 14
-    maxCount: 2
+  - enemyType: 8
+    maxCount: 1
     count: 0
   - enemyType: 6
-    maxCount: 2
+    maxCount: 1
+    count: 0
+  - enemyType: 11
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6109800497307388729
@@ -4676,7 +4697,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 80
+  m_Radius: 50
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6109800497356636558
 GameObject:
@@ -4724,17 +4745,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 20
   enemyBorn:
-  - enemyType: 7
-    maxCount: 2
+  - enemyType: 11
+    maxCount: 1
     count: 0
   - enemyType: 8
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 9
-    maxCount: 2
-    count: 0
-  - enemyType: 10
-    maxCount: 2
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6109800497356636556
@@ -4796,14 +4814,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 7
-    maxCount: 2
-    count: 0
   - enemyType: 8
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 14
-    maxCount: 2
+  - enemyType: 13
+    maxCount: 1
+    count: 0
+  - enemyType: 12
+    maxCount: 1
+    count: 0
+  - enemyType: 7
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6109800497407093569
@@ -4865,13 +4886,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 20
   enemyBorn:
-  - enemyType: 7
+  - enemyType: 18
     maxCount: 1
     count: 0
-  - enemyType: 8
+  - enemyType: 17
     maxCount: 1
     count: 0
-  - enemyType: 9
+  - enemyType: 10
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -4934,17 +4955,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
+  - enemyType: 15
+    maxCount: 1
+    count: 0
   - enemyType: 7
-    maxCount: 3
+    maxCount: 2
     count: 0
   - enemyType: 6
     maxCount: 2
     count: 0
-  - enemyType: 5
-    maxCount: 2
-    count: 0
-  - enemyType: 4
-    maxCount: 2
+  - enemyType: 14
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6109800497640919593
@@ -4970,7 +4991,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6155743584863289237}
   m_Layer: 0
-  m_Name: "\u5F81\u7687\u5C9B10-20"
+  m_Name: "\u5F81\u7687\u5C9B15-20"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5044,13 +5065,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 16
+  - enemyType: 25
     maxCount: 1
     count: 0
-  - enemyType: 18
+  - enemyType: 24
     maxCount: 1
     count: 0
-  - enemyType: 17
+  - enemyType: 26
+    maxCount: 1
+    count: 0
+  - enemyType: 23
+    maxCount: 1
+    count: 0
+  - enemyType: 28
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -5113,17 +5140,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 3
-    maxCount: 2
+  - enemyType: 8
+    maxCount: 1
+    count: 0
+  - enemyType: 6
+    maxCount: 1
     count: 0
   - enemyType: 4
     maxCount: 2
     count: 0
   - enemyType: 5
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 7
-    maxCount: 2
+  - enemyType: 9
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6155743585185425468
@@ -5137,7 +5167,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 70
+  m_Radius: 60
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6155743585222360549
 GameObject:
@@ -5185,14 +5215,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 11
-    maxCount: 2
+  - enemyType: 13
+    maxCount: 1
     count: 0
   - enemyType: 6
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 12
-    maxCount: 2
+    maxCount: 1
+    count: 0
+  - enemyType: 14
+    maxCount: 1
+    count: 0
+  - enemyType: 7
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6155743585222360571
@@ -5288,10 +5324,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 15
+  - enemyType: 24
     maxCount: 1
     count: 0
   - enemyType: 17
+    maxCount: 1
+    count: 0
+  - enemyType: 21
+    maxCount: 1
+    count: 0
+  - enemyType: 18
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -5354,19 +5396,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 20
+  - enemyType: 28
     maxCount: 1
     count: 0
-  - enemyType: 21
+  - enemyType: 24
     maxCount: 1
     count: 0
-  - enemyType: 22
+  - enemyType: 25
     maxCount: 1
     count: 0
-  - enemyType: 17
+  - enemyType: 26
     maxCount: 1
     count: 0
-  - enemyType: 23
+  - enemyType: 27
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -5429,17 +5471,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 8
+  - enemyType: 13
     maxCount: 1
     count: 0
-  - enemyType: 6
-    maxCount: 3
-    count: 0
   - enemyType: 5
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 4
-    maxCount: 2
+  - enemyType: 15
+    maxCount: 1
+    count: 0
+  - enemyType: 17
+    maxCount: 1
+    count: 0
+  - enemyType: 10
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6155743585764598036
@@ -5465,7 +5510,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6155743585774050079}
   m_Layer: 0
-  m_Name: "\u6C5C\u6C34\u539F20-30"
+  m_Name: "\u6C5C\u6C34\u539F20-35"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5535,19 +5580,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 6
-    maxCount: 2
-    count: 0
-  - enemyType: 11
+  - enemyType: 21
     maxCount: 1
     count: 0
-  - enemyType: 14
+  - enemyType: 20
     maxCount: 1
     count: 0
-  - enemyType: 13
-    maxCount: 1
-    count: 0
-  - enemyType: 9
+  - enemyType: 22
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -5574,7 +5613,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6155743586119513927}
   m_Layer: 0
-  m_Name: "\u67AB\u53F6\u576120-30"
+  m_Name: "\u67AB\u53F6\u576125-30"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5643,7 +5682,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6155743586295231502}
   m_Layer: 0
-  m_Name: "\u58F6\u53E3\u5E73\u539F10-20"
+  m_Name: "\u58F6\u53E3\u5E73\u539F20-25"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5717,16 +5756,16 @@ MonoBehaviour:
   radius: 40
   enemyBorn:
   - enemyType: 12
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 14
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 17
     maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
+  - enemyType: 15
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &6155743586364639801
@@ -5752,7 +5791,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6155743586490898958}
   m_Layer: 0
-  m_Name: "\u5367\u9F99\u5D1635-45"
+  m_Name: "\u5367\u9F99\u5D1640-50"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5823,16 +5862,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 19
+  - enemyType: 21
     maxCount: 1
     count: 0
   - enemyType: 17
     maxCount: 1
     count: 0
-  - enemyType: 11
+  - enemyType: 22
     maxCount: 1
     count: 0
-  - enemyType: 16
+  - enemyType: 19
+    maxCount: 1
+    count: 0
+  - enemyType: 24
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -5895,13 +5937,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 20
   enemyBorn:
+  - enemyType: 13
+    maxCount: 1
+    count: 0
   - enemyType: 6
-    maxCount: 3
+    maxCount: 1
     count: 0
-  - enemyType: 8
-    maxCount: 2
+  - enemyType: 7
+    maxCount: 1
     count: 0
-  - enemyType: 14
+  - enemyType: 18
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -6777,14 +6822,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 11
-    maxCount: 2
+  - enemyType: 14
+    maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
+  - enemyType: 16
+    maxCount: 1
     count: 0
   - enemyType: 6
     maxCount: 2
+    count: 0
+  - enemyType: 13
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &5671834943908256809
@@ -6846,16 +6894,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 10
-    maxCount: 3
+  - enemyType: 18
+    maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
+  - enemyType: 17
+    maxCount: 1
     count: 0
-  - enemyType: 11
+  - enemyType: 14
     maxCount: 1
     count: 0
   - enemyType: 12
+    maxCount: 1
+    count: 0
+  - enemyType: 16
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -6918,16 +6969,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 19
+  - enemyType: 20
     maxCount: 1
     count: 0
-  - enemyType: 13
+  - enemyType: 21
     maxCount: 1
     count: 0
-  - enemyType: 11
+  - enemyType: 22
     maxCount: 1
     count: 0
-  - enemyType: 14
+  - enemyType: 15
+    maxCount: 1
+    count: 0
+  - enemyType: 17
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -6990,16 +7044,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
+  - enemyType: 10
+    maxCount: 1
+    count: 0
+  - enemyType: 19
+    maxCount: 1
+    count: 0
   - enemyType: 7
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 8
-    maxCount: 2
+  - enemyType: 15
+    maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
-    count: 0
-  - enemyType: 5
+  - enemyType: 18
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -7138,23 +7195,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 75
   enemyBorn:
+  - enemyType: 13
+    maxCount: 1
+    count: 0
+  - enemyType: 17
+    maxCount: 1
+    count: 0
   - enemyType: 14
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 11
-    maxCount: 2
-    count: 0
-  - enemyType: 9
-    maxCount: 2
-    count: 0
-  - enemyType: 6
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 12
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 13
-    maxCount: 2
+  - enemyType: 18
+    maxCount: 1
+    count: 0
+  - enemyType: 19
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &3284100783745339913
@@ -7216,14 +7276,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 35
   enemyBorn:
-  - enemyType: 3
+  - enemyType: 5
+    maxCount: 2
+    count: 0
+  - enemyType: 6
     maxCount: 3
     count: 0
   - enemyType: 4
     maxCount: 3
-    count: 0
-  - enemyType: 5
-    maxCount: 2
     count: 0
   isPlayerIn: 0
 --- !u!135 &5422056463023096540
@@ -7237,7 +7297,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 55
+  m_Radius: 45
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8036736199338202883
 GameObject:
@@ -7323,19 +7383,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 15
+  - enemyType: 25
     maxCount: 1
     count: 0
-  - enemyType: 11
+  - enemyType: 21
     maxCount: 1
     count: 0
-  - enemyType: 19
+  - enemyType: 26
     maxCount: 1
     count: 0
-  - enemyType: 16
+  - enemyType: 23
     maxCount: 1
     count: 0
-  - enemyType: 17
+  - enemyType: 21
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -7398,14 +7458,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
+  - enemyType: 10
+    maxCount: 1
+    count: 0
+  - enemyType: 11
+    maxCount: 1
+    count: 0
   - enemyType: 6
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 5
-    maxCount: 2
-    count: 0
-  - enemyType: 8
-    maxCount: 2
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &3122473145875994715
@@ -7467,23 +7530,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 19
+  - enemyType: 24
     maxCount: 1
     count: 0
-  - enemyType: 18
+  - enemyType: 25
     maxCount: 1
     count: 0
-  - enemyType: 15
+  - enemyType: 26
     maxCount: 1
     count: 0
-  - enemyType: 16
+  - enemyType: 23
     maxCount: 1
-    count: 0
-  - enemyType: 12
-    maxCount: 2
-    count: 0
-  - enemyType: 11
-    maxCount: 2
     count: 0
   isPlayerIn: 0
 --- !u!135 &7746183936232452713
@@ -7545,16 +7602,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 8
-    maxCount: 2
-    count: 0
-  - enemyType: 10
-    maxCount: 2
-    count: 0
-  - enemyType: 9
+  - enemyType: 14
     maxCount: 1
     count: 0
-  - enemyType: 14
+  - enemyType: 15
+    maxCount: 1
+    count: 0
+  - enemyType: 18
+    maxCount: 1
+    count: 0
+  - enemyType: 12
+    maxCount: 1
+    count: 0
+  - enemyType: 6
+    maxCount: 1
+    count: 0
+  - enemyType: 17
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -7617,17 +7680,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 3
+  - enemyType: 7
+    maxCount: 1
+    count: 0
+  - enemyType: 6
     maxCount: 3
     count: 0
   - enemyType: 4
     maxCount: 2
     count: 0
   - enemyType: 5
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 7
-    maxCount: 2
+  - enemyType: 8
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &5377441943963319483
@@ -7641,7 +7707,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 60
+  m_Radius: 50
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8036736200380147101
 GameObject:
@@ -7689,14 +7755,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
+  - enemyType: 6
+    maxCount: 4
+    count: 0
   - enemyType: 5
-    maxCount: 6
+    maxCount: 4
     count: 0
   - enemyType: 4
     maxCount: 4
-    count: 0
-  - enemyType: 3
-    maxCount: 6
     count: 0
   isPlayerIn: 0
 --- !u!135 &8039844022242914
@@ -7710,7 +7776,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 60
+  m_Radius: 50
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8036736200434195337
 GameObject:
@@ -7758,20 +7824,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
+  - enemyType: 12
+    maxCount: 1
+    count: 0
+  - enemyType: 16
+    maxCount: 1
+    count: 0
   - enemyType: 11
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 10
-    maxCount: 2
-    count: 0
-  - enemyType: 12
-    maxCount: 2
+    maxCount: 1
     count: 0
   - enemyType: 13
-    maxCount: 2
+    maxCount: 1
     count: 0
-  - enemyType: 9
-    maxCount: 2
+  - enemyType: 18
+    maxCount: 1
     count: 0
   isPlayerIn: 0
 --- !u!135 &1810347101370038358
@@ -7833,13 +7902,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 21
+  - enemyType: 27
     maxCount: 1
     count: 0
-  - enemyType: 20
+  - enemyType: 28
     maxCount: 1
     count: 0
-  - enemyType: 23
+  - enemyType: 26
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -18312,43 +18381,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 93.51
+      value: 307.36
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 26.65
+      value: 44.21
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 96.57
+      value: 135.66
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9987205
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.020319078
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.008454729
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.045530517
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -2.282
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 1.075
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -5.242
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
@@ -28061,43 +28130,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 307.36
+      value: 93.51
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 44.21
+      value: 26.65
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 135.66
+      value: 96.57
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9987205
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.020319078
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.008454729
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.045530517
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -2.282
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 1.075
       objectReference: {fileID: 0}
     - target: {fileID: 7824259510612450051, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: -5.242
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}

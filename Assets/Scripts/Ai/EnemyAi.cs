@@ -62,6 +62,8 @@ public class EnemyAi : BaseAi
         }
         if (OutDoor)
             OutDoor.SetActive(false);
+
+        AITrigger.enabled = false;
     }
 
     private void Start()
@@ -101,9 +103,9 @@ public class EnemyAi : BaseAi
             var lv = PlayerTable.Instance.lv;
             currentEnemyInfo.lv = lv + 3;
             headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
-            currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 10f;
+            currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 30f;
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-            currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 20;
+            currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 10;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
             currentEnemyInfo.territorialLimits = 600;
             currentEnemyInfo.resetTime = 99999;
@@ -329,8 +331,7 @@ public class EnemyAi : BaseAi
             case AIState.Chase:
                 attackTarget = player;
                 if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, true))
-                {              
-                   // Debug.Log("攻击开始");
+                {                    
                     SetEnemyState(AIState.Attack);
                     return;
                 }
@@ -441,7 +442,8 @@ public class EnemyAi : BaseAi
             if (!canFly)
             {
                 navMeshAgent.velocity = Vector3.zero;
-                navMeshAgent.isStopped = true;
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.isStopped = true;
             }
             if (CheckClipName("Atk_2"))
             {
@@ -494,6 +496,10 @@ public class EnemyAi : BaseAi
     public void PlayRunSound()
     {       
     }
+
+    public void HurtAnimEvent() { }
+
+    public void HurtAnimOverEvent() { }
     #endregion
 
     private Vector3 GetRandomPos()//获取随机点位
@@ -513,7 +519,9 @@ public class EnemyAi : BaseAi
     }
 
     public void UpdateEnemyHp(float damage)
-    {       
+    {
+        if (CheckClipName("Hurt"))
+            anim.Play("Hurt");
         currentEnemyInfo.hp -= damage;        
         headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
@@ -596,7 +604,7 @@ public class EnemyAi : BaseAi
 
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
-            if (gameObject)
+            if (this)
             {              
                 gameObject.SetActive(true);
                 gameObject.layer = LayerMask.NameToLayer("Enemy");
@@ -690,6 +698,6 @@ public class EnemyAi : BaseAi
             CancelInvoke("AutoReceive");
             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
         }
-    }
+    }   
 }
 

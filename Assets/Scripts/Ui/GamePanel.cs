@@ -79,7 +79,7 @@ public class GamePanel : MonoBehaviour
             case "神兽":
                 classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
                 break;
-        }
+        }       
         classText.text = PlayerTable.Instance.classInfo;       
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "等级 " + PlayerTable.Instance.lv;        
@@ -93,10 +93,7 @@ public class GamePanel : MonoBehaviour
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         if (hurtProgress.fillAmount != hpProgress.fillAmount)
             hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
-
     }
-
-
   
     public static float rate = 1f;
     int tmpLv = 0;
@@ -107,9 +104,7 @@ public class GamePanel : MonoBehaviour
         {
             exp = exp - PlayerTable.Instance.maxExp;
             tmpLv += 1;
-            count += 1;
-            Debug.Log("当前叠加等级:" + tmpLv);
-            Debug.Log("当前叠加次数:" + count);
+            count += 1;           
             PlayerTable.Instance.LvUp(tmpLv, true);
             PlayerTable.Instance.exp = exp;
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
@@ -117,9 +112,12 @@ public class GamePanel : MonoBehaviour
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
-                if (PlayerTable.Instance.lv > 50)
-                    OtherSetting.Instance.ScaleRate = Vector3.zero;
-                PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
+                if (PlayerTable.Instance.lv <= 50)
+                {
+                    PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
+                    if (PlayerTable.Instance.originalScale.y >= 2.5f)
+                        PlayerTable.Instance.originalScale = Vector3.one * 2.5f;
+                }
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
                 TimeManager.DelayCallBack(1f, delegate
                 {
@@ -139,8 +137,7 @@ public class GamePanel : MonoBehaviour
         MusicManager.Instance.PlaySound(6);
         GameManager.Instance.ShowMissonTips("恭喜获得<color=#eee443>" + (int)(exp * rate) + "</color>点经验");
         tmpLv = PlayerTable.Instance.lv;      
-        PlayerPrefs.SetInt("CurrentLv", tmpLv);
-        Debug.Log("当前等级:" + tmpLv);
+        PlayerPrefs.SetInt("CurrentLv", tmpLv);       
         count = 0;
         if (exp > PlayerTable.Instance.maxExp)
             CheckExp(exp);
@@ -157,7 +154,12 @@ public class GamePanel : MonoBehaviour
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                     PlayerCtrl.Instance.ModelNode);
-                    PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
+                    if (PlayerTable.Instance.lv <= 50)
+                    {
+                        PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
+                        if (PlayerTable.Instance.originalScale.y >= 2.5f)
+                            PlayerTable.Instance.originalScale = Vector3.one * 2.5f;
+                    }
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
                     TimeManager.DelayCallBack(1f, delegate
                     {
@@ -181,7 +183,7 @@ public class GamePanel : MonoBehaviour
                 MonsterInfoObj.SetActive(true);
                 MonsterHurtProgress.fillAmount = 1;
             }
-            MonsterHeadIcon.sprite = enemyInfo.headPortrait;
+           // MonsterHeadIcon.sprite = enemyInfo.headPortrait;
             MonsterName.text = enemyInfo.aiName;
             MonsterLv.text = "Lv:" + enemyInfo.lv.ToString();
 
@@ -229,7 +231,14 @@ public class GamePanel : MonoBehaviour
                          PlayerTable.Instance.stateType += 1;
                          if ((int)PlayerTable.Instance.stateType == 4)
                              GameManager.Instance.ShowMissonTips("已进阶最高阶段!");
-                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);                        
+                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
+
+                         if (PlayerTable.Instance.lv <= 50)
+                         {
+                             PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
+                             if (PlayerTable.Instance.originalScale.y >= 2.5f)
+                                 PlayerTable.Instance.originalScale = Vector3.one * 2.5f;
+                         }
 
                          PlayerCtrl.Instance.InitInfo(true);
 
@@ -242,7 +251,13 @@ public class GamePanel : MonoBehaviour
                          ShowClassInfo(
                              PlayerTable.Instance.monsterName,
                              PlayerTable.Instance.classInfo,
-                             PlayerTable.Instance.describe);                       
+                             PlayerTable.Instance.describe);
+
+                         TimeManager.DelayCallBack(1f, delegate
+                         {
+                             if (PlayerTable.Instance.classInfo == "荒兽")
+                                 Messenger.Broadcast("ShowSkillTip");
+                         });
 
                      });
                  });
@@ -265,7 +280,7 @@ public class GamePanel : MonoBehaviour
         {
             ClassInfoObj.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
             {
-                ClassInfoObj.SetActive(false);
+                ClassInfoObj.SetActive(false);               
             });
         });        
     }

@@ -5,15 +5,32 @@ using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
-    public Transform AtkPos;  
-  
+    public Transform AtkPos;
+    GameObject SkillGo;
+    Skill skill;
     #region Ö¡ÊÂ¼þ
+
+    private void Start()
+    {
+        if (PlayerTable.Instance.skill)
+        {
+            if (SkillGo == null)
+                SkillGo = Instantiate(PlayerTable.Instance.skill, transform);
+            if (skill == null)
+                skill = SkillGo.GetComponent<Skill>();         
+                
+            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+        }
+        else
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+    }
+
     public void AttackEvent()//Íæ¼Ò¿ªÊ¼¹¥»÷
     {
         PlaySound(atk);
-        Atk();
+        Atk(PlayerCtrl.Instance.SetFreeSkill);
         if (isCanEat)
-            Eat();
+            Eat(PlayerCtrl.Instance.SetFreeSkill);           
     }  
     public void AttackOverEvent()//Íæ¼Ò¹¥»÷½áÊø
     {
@@ -30,8 +47,7 @@ public class PlayerModelCtrl : MonoBehaviour
         SpeedChangeAni(0.5f);
     }
     public void HurtAnimOverEvent()//Íæ¼ÒÊÜ»÷½áÊø
-    {
-       
+    {       
     }
     public void PlayRunSound()
     {
@@ -47,226 +63,236 @@ public class PlayerModelCtrl : MonoBehaviour
 
     Egg CurrentEgg;
     Trap CurrentTrap;
-    void Atk()//¹¥»÷
+    void Atk(bool isSetFreeSkill)//¹¥»÷
     {
-        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius, 1 << LayerMask.NameToLayer("Enemy")| 1 << LayerMask.NameToLayer("Egg"));
-        if (colliders.Length > 0)
+        if (isSetFreeSkill)
+            skill.SetFree();
+        else
         {
-            if (!colliders[0].gameObject.activeInHierarchy)
-                return;
-           PlaySound(audioHits[Random.Range(0, 3)]);
-            SpeedChangeAni(0.5f);
-            VibrationManager.TapVibrateCustom(100);
-            FrameFrozen(1f);
-            Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position + new Vector3(0, 0.5f, 0), Quaternion.identity);
-            if (colliders[0].transform.CompareTag("Prop"))
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+            if (colliders.Length > 0)
             {
-                chaseTarget = colliders[0].gameObject;
-                isFocusEnemy = true;
-                CurrentEgg = colliders[0].transform.GetComponent<Egg>();
-                var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                if (CurrentEgg.hp <= 0)
+                if (!colliders[0].gameObject.activeInHierarchy)
                     return;
-                CurrentEgg.hp -= damage;
-                CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                CurrentEgg.HatchEffect.SetActive(true);
-                CurrentEgg.tweenAnimation.DOPlay();
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
-                if (CurrentEgg.hp <= 0)
-                    CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
-            }
-            else if(colliders[0].transform.CompareTag("Hand"))
-            {
-                chaseTarget = colliders[0].gameObject;
-                isFocusEnemy = true;
-                CurrentTrap = colliders[0].transform.GetComponent<Trap>();
-                var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                if (CurrentTrap.hp <= 0)
-                    return;
-                CurrentTrap.hp -= damage;
-                CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
-                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);             
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
-                if (CurrentTrap.hp <= 0)
-                    CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-            }
-            else if (colliders[0].transform.CompareTag("Enemy"))
-            {
-                chaseTarget = colliders[0].gameObject;
-                isFocusEnemy = true;
-                var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                if (CurrentEnemy.currentEnemyInfo.hp <= 0)
-                    return;
-                if (isFirst)
+                PlaySound(audioHits[Random.Range(0, 3)]);
+                SpeedChangeAni(0.5f);
+                VibrationManager.TapVibrateCustom(100);
+                FrameFrozen(1f);
+                Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position + new Vector3(0, 0.5f, 0), Quaternion.identity);
+                if (colliders[0].transform.CompareTag("Prop"))
                 {
-                    CurrentEnemy.PlaySound(CurrentEnemy.die);
-                    isFirst = false;
-                }
-                CurrentEnemy.UpdateEnemyHp(damage);
-                CameraPlay.EarthQuakeShake(0.5f, 30, 2f);              
-                PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
-                Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
-                if (CurrentEnemy.currentEnemyInfo.hp <= 0)
-                {
-                    isFirst = true;
-                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                }
-                TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
-            }           
-            else
-            {
-                for (int i = 0; i < colliders.Length; i++)
-                {
-                    if (colliders[i].transform.CompareTag("Boss"))
-                    {
-                        tmpBossAI = null;
-                        if (tmpBossAI == null)
-                            tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                        var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
-                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
-                            return;
-                        tmpBossAI.UpdateEnemyHp(damage);
-                        CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
-                        Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
-                        if (tmpBossAI.currentEnemyInfo.hp <= 0)
-                            tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    chaseTarget = colliders[0].gameObject;
+                    isFocusEnemy = true;
+                    CurrentEgg = colliders[0].transform.GetComponent<Egg>();
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    if (CurrentEgg.hp <= 0)
                         return;
+                    CurrentEgg.hp -= damage;
+                    CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
+                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    CurrentEgg.HatchEffect.SetActive(true);
+                    CurrentEgg.tweenAnimation.DOPlay();
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    if (CurrentEgg.hp <= 0)
+                        CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
+                }
+                else if (colliders[0].transform.CompareTag("Hand"))
+                {
+                    chaseTarget = colliders[0].gameObject;
+                    isFocusEnemy = true;
+                    CurrentTrap = colliders[0].transform.GetComponent<Trap>();
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    if (CurrentTrap.hp <= 0)
+                        return;
+                    CurrentTrap.hp -= damage;
+                    CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
+                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    if (CurrentTrap.hp <= 0)
+                        CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                }
+                else if (colliders[0].transform.CompareTag("Enemy"))
+                {
+                    chaseTarget = colliders[0].gameObject;
+                    isFocusEnemy = true;
+                    var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                        return;
+                    if (isFirst)
+                    {
+                        CurrentEnemy.PlaySound(CurrentEnemy.die);
+                        isFirst = false;
+                    }
+                    CurrentEnemy.UpdateEnemyHp(damage);
+                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                    {
+                        isFirst = true;
+                        CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    }
+                    TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
+                }
+                else
+                {
+                    for (int i = 0; i < colliders.Length; i++)
+                    {
+                        if (colliders[i].transform.CompareTag("Boss"))
+                        {
+                            tmpBossAI = null;
+                            if (tmpBossAI == null)
+                                tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
+                            var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                            if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                                return;
+                            tmpBossAI.UpdateEnemyHp(damage);
+                            CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                            PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                            Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                            if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                                tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                            return;
+                        }
                     }
                 }
             }
         }
     }
    
-    void Eat()//ÍÌÊÉ
+    void Eat(bool isSetFreeSkill)//ÍÌÊÉ
     {
-        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie")| 1 << LayerMask.NameToLayer("EggDie"));
-        if (colliders.Length > 0)
+        if (isSetFreeSkill)
+            skill.SetFree();
+        else
         {
-            if (!colliders[0].gameObject.activeInHierarchy)
-                return;
-            Messenger.Broadcast("Eating");//¿ªÊ¼ÍÌÊÉ
-            Messenger.Broadcast("EndToEat");//½áÊøÍÌÊÉ
-            if (colliders[0].transform.CompareTag("Prop"))
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie") | 1 << LayerMask.NameToLayer("EggDie"));
+            if (colliders.Length > 0)
             {
-                GameManager.Instance.EggPopPanelAct();
-                colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                if (!colliders[0].gameObject.activeInHierarchy)
+                    return;
+                Messenger.Broadcast("Eating");//¿ªÊ¼ÍÌÊÉ
+                Messenger.Broadcast("EndToEat");//½áÊøÍÌÊÉ
+                if (colliders[0].transform.CompareTag("Prop"))
                 {
-                     ADManager._instance.onEvent("eatEgg");
-                    Destroy(colliders[0].gameObject);
-                });
-                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                TimeManager.DelayCallBack(1f, delegate
-                {
-                    isIn = false;
-                    isCanEat = false;
-                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                    Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
-                });                
-            }
-            if (colliders[0].transform.CompareTag("Enemy"))
-            {
-                var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                Dissolve dissolve = null;
-                if (colliders[0].transform.TryGetComponent(out dissolve))
-                {                  
+                    GameManager.Instance.EggPopPanelAct();
                     colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
-                        colliders[0].gameObject.SetActive(false);
-                       // Destroy(colliders[0].gameObject);
+                        ADManager._instance.onEvent("eatEgg");
+                        Destroy(colliders[0].gameObject);
                     });
-                    dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
-                     delegate
-                     {                        
-                         Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
-                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                         isIn = false;
-                         isCanEat = false;
-                     });
-                }
-                else
-                {                                  
-                    colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                    TimeManager.DelayCallBack(1f, delegate
                     {
-                        colliders[0].gameObject.SetActive(false);
                         isIn = false;
                         isCanEat = false;
-                    });                   
-                    Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
-                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                        Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
+                    });
                 }
-
-                switch (CurrentEnemy.enemyType)
+                if (colliders[0].transform.CompareTag("Enemy"))
                 {
-                    case EnemyType.¾Þöï:
-                        TimeManager.DelayCallBack(1f, delegate
+                    var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+                    Dissolve dissolve = null;
+                    if (colliders[0].transform.TryGetComponent(out dissolve))
+                    {
+                        colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                         {
-                            ADManager._instance.onEvent("defeatFourthBoss");
-                            GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
-                            PlayerPrefs.SetInt("KunIsDead", 1);
-                            MusicManager.Instance.PlayMusic(2, 0);
-                            GameManager.Instance.WinPanel.SetActive(true);
+                            colliders[0].gameObject.SetActive(false);
+                        // Destroy(colliders[0].gameObject);
+                    });
+                        dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                         delegate
+                         {
+                             Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                             PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                             isIn = false;
+                             isCanEat = false;
+                         });
+                    }
+                    else
+                    {
+                        colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                        {
+                            colliders[0].gameObject.SetActive(false);
+                            isIn = false;
+                            isCanEat = false;
                         });
-                        break;
+                        Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                        PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                    }
+
+                    switch (CurrentEnemy.enemyType)
+                    {
+                        case EnemyType.¾Þöï:
+                            TimeManager.DelayCallBack(1f, delegate
+                            {
+                                ADManager._instance.onEvent("defeatFourthBoss");
+                                GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
+                                PlayerPrefs.SetInt("KunIsDead", 1);
+                                MusicManager.Instance.PlayMusic(2, 0);
+                                GameManager.Instance.WinPanel.SetActive(true);
+                            });
+                            break;
+                    }
+
+
+                    TimeManager.DelayCallBack(1f, delegate
+                    {
+                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                        Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                    });
+
                 }
-
-
-                TimeManager.DelayCallBack(1f, delegate
+                if (colliders[0].transform.CompareTag("Boss"))
                 {
-                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                    Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
-                });
-                            
-            }
-            if (colliders[0].transform.CompareTag("Boss"))
-            {
-                var CurrentEnemy = colliders[0].transform.GetComponent<BossAI>();
-                colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f);
-                colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
-                    delegate
-                   {
-                       isIn = false;
-                       isCanEat = false;
-                       colliders[0].gameObject.SetActive(false);
-                       TimeManager.DelayCallBack(2f, delegate
+                    var CurrentEnemy = colliders[0].transform.GetComponent<BossAI>();
+                    colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f);
+                    colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                        delegate
                        {
-                           PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                           switch (CurrentEnemy.enemyType)
+                           isIn = false;
+                           isCanEat = false;
+                           colliders[0].gameObject.SetActive(false);
+                           TimeManager.DelayCallBack(2f, delegate
                            {
-                               case EnemyType.¾ÞÐ«:
-                                   TimeManager.DelayCallBack(1f, delegate
-                                   {
-                                        ADManager._instance.onEvent("defeatFirstBoss");
-                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
-                                       PlayerPrefs.SetInt("ScoIsDead", 1);
-                                   });
-                                   break;
-                               case EnemyType.ÑªÔ³:
-                                   TimeManager.DelayCallBack(1f, delegate
-                                   {
-                                        ADManager._instance.onEvent("defeatSecondBoss");
-                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
-                                       PlayerPrefs.SetInt("ApeIsDead", 1);
-                                   });
-                                   break;
-                               case EnemyType.»ðÁú:
-                                   TimeManager.DelayCallBack(1f, delegate
-                                   {                                       
-                                       ADManager._instance.onEvent("defeatThirdBoss");
-                                       GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
-                                       PlayerPrefs.SetInt("DarIsDead", 1);                                      
-                                   });
-                                   break;                             
-                           }
+                               PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                               switch (CurrentEnemy.enemyType)
+                               {
+                                   case EnemyType.¾ÞÐ«:
+                                       TimeManager.DelayCallBack(1f, delegate
+                                       {
+                                           ADManager._instance.onEvent("defeatFirstBoss");
+                                           GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
+                                           PlayerPrefs.SetInt("ScoIsDead", 1);
+                                       });
+                                       break;
+                                   case EnemyType.ÑªÔ³:
+                                       TimeManager.DelayCallBack(1f, delegate
+                                       {
+                                           ADManager._instance.onEvent("defeatSecondBoss");
+                                           GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
+                                           PlayerPrefs.SetInt("ApeIsDead", 1);
+                                       });
+                                       break;
+                                   case EnemyType.»ðÁú:
+                                       TimeManager.DelayCallBack(1f, delegate
+                                       {
+                                           ADManager._instance.onEvent("defeatThirdBoss");
+                                           GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
+                                           PlayerPrefs.SetInt("DarIsDead", 1);
+                                       });
+                                       break;
+                               }
+                           });
                        });
-                   });
-                TimeManager.DelayCallBack(1f, delegate
-                {
-                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                    Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
-                });                      
+                    TimeManager.DelayCallBack(1f, delegate
+                    {
+                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                        Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                    });
+                }
             }
         }
     }
