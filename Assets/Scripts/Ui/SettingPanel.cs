@@ -17,7 +17,7 @@ public class SettingPanel : MonoBehaviour
 
     public Toggle Low, High;
     public Slider Sensitive, Distance,Hight,View;
-    // �Զ������
+    // 自定义变量
     public Button BackHomeBtn;
     public GameObject HomePanel;
     
@@ -60,16 +60,14 @@ public class SettingPanel : MonoBehaviour
             });
 
         });
-        ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+        //ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
         BackHomeBtn.onClick.AddListener(delegate {
             MusicManager.Instance.PlaySound(12);
             LevelMgr.LoadNextLv(1);
         });
         HomeBtn.onClick.AddListener(delegate
         {
-            gameObject.SetActive(false);
-            MusicManager.Instance.PlaySound(12);
-            LevelMgr.LoadNextLv(1);
+            Home();
         });
         SaveSettingBtn.onClick.AddListener(delegate
         {
@@ -86,7 +84,7 @@ public class SettingPanel : MonoBehaviour
                 CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
                 CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);
-                GameManager.Instance.ShowMissonTips("�����ѱ���!");
+                GameManager.Instance.ShowMissonTips("设置已保存!");
             }
            
         });

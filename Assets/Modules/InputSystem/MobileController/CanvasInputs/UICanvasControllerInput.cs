@@ -7,7 +7,7 @@ public class UICanvasControllerInput : MonoBehaviour
 {
     public static UICanvasControllerInput Instance;
 
-    [Header("��ͷ�ƶ�������")]
+    [Header("镜头移动灵敏度")]
     public float Sensitivity = 2f;
     [Header("Output")]
     public StarterAssets.StarterAssetsInputs starterAssetsInputs;
@@ -33,8 +33,8 @@ public class UICanvasControllerInput : MonoBehaviour
     public Button EggCallBtn;
     public Button OnLineBtn;
 
-    public GameObject RunEffect;   
-    // �Զ������
+    public GameObject RunEffect;
+    // 自定义变量
     public Button EggBtn;
     public GameObject ExpPopupPanel;
     public Button ExpPopupOkay;
@@ -128,11 +128,11 @@ public class UICanvasControllerInput : MonoBehaviour
         TurnBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);          
-            GameManager.Instance.ShowBossTipPanel(true, "�ֻ�ת��,���¿����µĽ���·��!", delegate
+            GameManager.Instance.ShowBossTipPanel(true, "轮回转世,重新开启新的进化路线!", delegate
             {
                 GameManager.Instance.Turn();
             },
-            "�ֻ�ת��");
+            "轮回转世");
         });
         EvolveBtn.onClick.AddListener(delegate {
             EvolveBtn.enabled = false;
@@ -150,10 +150,10 @@ public class UICanvasControllerInput : MonoBehaviour
         Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
         TimeManager.DelayCallBack(0.05f, delegate
         {
-            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//��������
+            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
                 EvolveBtn.gameObject.SetActive(true);
         });
-        // �Զ��徭�����
+        // 自定义按钮
         ExpUpBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -161,33 +161,33 @@ public class UICanvasControllerInput : MonoBehaviour
             ExpPopupPanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 3);
         });
-        // �Զ��徭������ȷ����ť
+        // 自定义按钮
         ExpPopupOkay.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
 
-                GameManager.Instance.ShowMissonTips("3������,���ܹ��ｫ�����������ֵ!");
+                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "��������";
+                    expText.text = "经验提升";
                     totalTime = 180;
                 });
             });
         });
 
-        // �Զ����콵��
+        // 自定义按钮：天降神蛋二级界面呼出按钮
         EggCallBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
             EggFallPanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 14);
         });
-        // �Զ����콵�񵰵Ĺ���
+        // 自定义按钮：天降神蛋同意按钮
         EggFallOkayBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -195,7 +195,7 @@ public class UICanvasControllerInput : MonoBehaviour
             {
                 EggCallBtn.enabled = false;
                 EggFallPanel.SetActive(false);
-                GameManager.Instance.ShowMissonTips("5s���񵰽���!");
+                GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
                 Messenger.Broadcast("EggComingEvent");
                 TimeManager.DelayCallBack(10, delegate
                 {
@@ -207,24 +207,24 @@ public class UICanvasControllerInput : MonoBehaviour
 
         //OnLineBtn.onClick.AddListener(delegate
         //{
-        //       ��ť����¼��� TimerReward ����ű���
-        //    GameManager.Instance.ShowMissonTips("��������߽���!");               
+        //       按钮点击事件在 TimerReward 这个脚本里
+        //    GameManager.Instance.ShowMissonTips("请给予在线奖励!");               
         //});
 
-        // �Զ��尴ť�¼�
+        // 自定义按钮事件
         EggBtn.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("3������,���ܹ��ｫ�����������ֵ!");
+                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "��������";
+                    expText.text = "经验提升";
                     totalTime = 180;
                 });
             });

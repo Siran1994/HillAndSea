@@ -40,7 +40,7 @@ public class GameManager : MonoBehaviour
     public BossFightPanel BossFightPanel;
 
     public GameObject UserGuidePanel;
-    // �Զ������
+    // 自定义变量
 
     public GameObject EggPopPanel;
     public GameObject BackFromBossPop;
@@ -84,7 +84,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Init();
-        // ������Ϸ�󵹼�ʱ15���Ӻ󵯳���������
+        // 如果玩家之前没有点击过好评, 900秒后出现窗口
         if (PlayerPrefs.GetInt("Haoping") == 0)
         {
             Invoke("OpenHaoping", 900);
@@ -100,7 +100,7 @@ public class GameManager : MonoBehaviour
              }
          });
         
-        ResumeBtn.onClick.AddListener(delegate   //������Ϸ
+        ResumeBtn.onClick.AddListener(delegate   //继续游戏
         {
             PlayerPrefs.SetInt("GameOver", 2);
             WinPanel.SetActive(false);
@@ -108,7 +108,7 @@ public class GameManager : MonoBehaviour
             Messenger.Broadcast("ShowTurn");
         });
 
-        TurnBtn.onClick.AddListener(delegate     //�ֻ�ת��
+        TurnBtn.onClick.AddListener(delegate     //轮回转世
         {
              ADManager._instance.onEvent("clickReborn");
             PlayerPrefs.SetInt("isFirstGame", 1);
@@ -130,18 +130,18 @@ public class GameManager : MonoBehaviour
         {
             ADManager._instance.showVideo(() =>
             {
-                ShowMissonTips("�ɹ�����<color=#ffff00>����������</color>!");
+                ShowMissonTips("成功解锁<color=#ffff00>红莲火龙蛋</color>!");
                 RewardPanel.SetActive(false);
             });
             
         });
-        ReStartBtn.onClick.AddListener(delegate  //���㿪ʼ,�����ͷ�
+        ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
             LoadingPanel.SetActive(true);
             progress.fillAmount = 0;
-            Debug.Log("����ʱ�ȼ�: "+PlayerTable.Instance.lv);
+            Debug.Log("死亡时等级: " + PlayerTable.Instance.lv);
             DeadPunishment(PlayerTable.Instance.lv);
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {               
@@ -155,7 +155,7 @@ public class GameManager : MonoBehaviour
             ADManager._instance.onEvent("clickResurrection");
         });      
     }
-    // �������
+    // 看视频复活
     public void Revive()
     {
         ADManager._instance.showVideo(() =>
@@ -172,7 +172,7 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.canMove = true;
                 Messenger.Broadcast("InitData");
                 PlayerCtrl.Instance.isDie = false;
-                ShowMissonTips("����3���ڴ����޵�״̬!");
+                ShowMissonTips("重生3秒内处于无敌状态!");
             });
             TimeManager.DelayCallBack(3, delegate
             {
@@ -183,7 +183,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void ShowBossTipPanel(bool isShow, string Tips, Action callBack, string Title = "Boss��ս")
+    public void ShowBossTipPanel(bool isShow, string Tips, Action callBack, string Title = "Boss挑战")
     {       
         if (isShow)
         {
@@ -224,8 +224,8 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    #region ��ʾģ��
-    [Header("[��˾��ʾ]")]
+    #region 提示模块
+    [Header("[吐司提示]")]
     public Text tipsText;
     public void ShowMissonTips(string tipsMessage)
     {
@@ -262,7 +262,7 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    // �Զ������õĹ��ܺ���
+    // 打开好评弹窗窗口
     private void OpenHaoping()
     {
         HaopingPanel.SetActive(true);
@@ -273,7 +273,6 @@ public class GameManager : MonoBehaviour
     {
         ADManager._instance.haoping();
         HaopingPanel.SetActive(false);
-        Debug.Log("��������");
         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
         TimeManager.DelayCallBack(1f, delegate
         {
@@ -282,7 +281,7 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    public void DeadPunishment(int lv)//�����ͷ�
+    public void DeadPunishment(int lv)//死亡惩罚
     {
         PlayerTable.Instance.exp = 0;
 

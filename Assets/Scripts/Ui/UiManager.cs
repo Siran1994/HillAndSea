@@ -6,20 +6,20 @@ public class UiManager : MonoBehaviour
 {
     public static UiManager Instance;
 
-    public GameObject SettingPanel;//��ʼ����
+    public GameObject SettingPanel;//开始界面
     public Button SettingBtn;
 
-    public GameObject StartPanel;//��ʼ����
+    public GameObject StartPanel;//开始界面
     public Button StartBtn;
-    public RotaryTablePanel DrawPanel;//�齱����
-    public GameObject SelectPanel;//ѡ������
+    public RotaryTablePanel DrawPanel;//抽奖界面
+    public GameObject SelectPanel;//选蛋界面
 
-    public GameObject LuckyGetPanel;//�е�����
+    public GameObject LuckyGetPanel;//中蛋界面
     public Image LuckyGetEggImg;
     public Sprite[] EggSprites;
     public Button StartHatchBtn;   
 
-    public GameObject HatchPanel;//��������   
+    public GameObject HatchPanel;//孵蛋界面  
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
@@ -47,7 +47,7 @@ public class UiManager : MonoBehaviour
     {
 
         HatchProgress.fillAmount = 0;
-        tips.text = "��ǰ��������:0%";
+        tips.text = "当前孵化进度:0%";
         Progress.fillAmount = 0;
 
         ADManager._instance.onEvent("enterGame");
@@ -56,7 +56,7 @@ public class UiManager : MonoBehaviour
             StartPanel.SetActive(false);
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
-            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//û�д浵��¼
+            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//没有存档记录
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
                     DrawPanel.gameObject.SetActive(true);
@@ -95,7 +95,7 @@ public class UiManager : MonoBehaviour
 
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
-            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//û�д浵��¼
+            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//没有存档记录
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
                 {
@@ -153,7 +153,7 @@ public class UiManager : MonoBehaviour
         HatchProgress.DOFillAmount(1, OtherSetting.Instance.HatchTime)
             .OnUpdate(delegate 
             {
-                tips.text = "��ǰ��������:" + (int)(HatchProgress.fillAmount * 100) + "%";
+                tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + " %";
             })
             .OnComplete(delegate 
             {
@@ -177,17 +177,17 @@ public class UiManager : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
         {
-            PlayerTable.Instance.stateType = StateType.����;
+            PlayerTable.Instance.stateType = StateType.幼兽;
             PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
         }         
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name.Equals("ʨ��(Clone)"))
+        if (PlayerModel.name.Equals("狮鹫(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0, 2f);
-        else if (PlayerModel.name.Equals("����(Clone)"))
+        else if (PlayerModel.name.Equals("文鳐(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 1.8f, 0f);
-        else if (PlayerModel.name.Equals("צ��(Clone)"))
+        else if (PlayerModel.name.Equals("爪蛙(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
-        else if (PlayerModel.name.Equals("������(Clone)"))
+        else if (PlayerModel.name.Equals("猪刚鬣(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
@@ -213,14 +213,14 @@ public class UiManager : MonoBehaviour
                     });
                 });
             PlayerModel.transform.localScale = Vector3.zero;
-            if (PlayerModel.name == "צ��(Clone)")
+            if (PlayerModel.name == "爪蛙(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
             else
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
         }
         else
         {
-            if (PlayerModel.name == "צ��(Clone)")
+            if (PlayerModel.name == "爪蛙(Clone)")
                 PlayerModel.transform.localScale = Vector3.one * 20f;
             else
                 PlayerModel.transform.localScale = Vector3.one * 4f;
