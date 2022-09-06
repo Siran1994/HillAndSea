@@ -121,7 +121,7 @@ public class ADManager : MonoBehaviour
     }
     void Start()
     {
-        print("===Start==");
+        print("===Start===");
 
       
         if (ggtype == 1)
