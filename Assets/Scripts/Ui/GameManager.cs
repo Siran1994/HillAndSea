@@ -41,7 +41,9 @@ public class GameManager : MonoBehaviour
 
     public GameObject UserGuidePanel;
     // 自定义变量
-    public GameObject EggPopPanel;   
+    public GameObject EggPopPanel;
+    public ItemPanel itemPanel;
+
 
     private void Init()
     {
@@ -55,7 +57,8 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
-        BossFightPanel.gameObject.SetActive(false);        
+        BossFightPanel.gameObject.SetActive(false);
+        itemPanel.gameObject.SetActive(false);
     }
 
     public void Turn()
@@ -79,6 +82,44 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Init();
+
+        Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
+         {
+             itemPanel.gameObject.SetActive(isShow);
+             if (isShow)
+             {
+                 itemPanel.itemIcon.sprite = itemPanel.GetIcon(tmpItem.ItemType);
+                 itemPanel.itmeName.text = tmpItem.ItemName;
+                 itemPanel.itmeDesc.text = tmpItem.ItemDesc;
+
+                 itemPanel.GetBtn.onClick.AddListener(delegate
+                 {
+                     itemPanel.gameObject.SetActive(false);
+                     tmpItem.BeEat();
+                     switch (tmpItem.ItemType)
+                     {
+                         case ItemType.苹果:
+                             Debug.Log("玩家加血!!!");
+                             PlayerCtrl.Instance.HUDRoot.NewText("+ " + 500, PlayerCtrl.Instance.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                             if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
+                             {
+                                 PlayerTable.Instance.hp += 500;                                
+                                 if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
+                                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                             }
+
+                             break;
+                         case ItemType.雪莲:
+                             break;
+                         default:
+                             break;
+                     }
+
+                 });
+             }
+
+         });
+
         TimeManager.DelayCallBack(1.5f, delegate
          {
              if (PlayerPrefs.GetInt("ShowGuide", 0) == 0)

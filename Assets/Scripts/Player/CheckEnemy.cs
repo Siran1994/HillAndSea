@@ -74,8 +74,7 @@ public class CheckEnemy : MonoBehaviour
                 }               
             }
         }
-    }  
-
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Enemy"))
@@ -97,7 +96,7 @@ public class CheckEnemy : MonoBehaviour
                 return;
             }
             BossAI.hpPanel.gameObject.SetActive(true);           
-        }        
+        }       
     }
 
     private void OnTriggerExit(Collider other)

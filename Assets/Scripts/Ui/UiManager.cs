@@ -131,8 +131,7 @@ public class UiManager : MonoBehaviour
 
     void HatchEgg()
     {
-        PlayHatchSound(true);
-        VibrationManager.TapVibrateCustom(100);
+        PlayHatchSound(true);        
         EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();
         EggAni.DOPlay();
         DrawPanel.hatchEgg.HatchEffect.SetActive(true);

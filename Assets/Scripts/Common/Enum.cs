@@ -82,3 +82,9 @@ public enum StateType
     »ÃÊŞ,
     ÉñÊŞ
 }
+
+public enum ItemType
+{
+    Æ»¹û,
+    Ñ©Á«,   
+}

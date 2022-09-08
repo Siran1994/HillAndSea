@@ -37,7 +37,7 @@ public class Trap : MonoBehaviour
             MusicManager.Instance.PlaySound(19);
             if (PlayerCtrl.Instance.isDie == false)
             {
-                VibrationManager.TapVibrateCustom(100);
+                
                 CameraPlay.EarthQuakeShake(1.2f, 20, 2);
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
               new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
@@ -48,8 +48,7 @@ public class Trap : MonoBehaviour
         if (other.name == "Terrain")
         {
             isDown = true;          
-            MusicManager.Instance.PlaySound(19);
-            VibrationManager.TapVibrateCustom(100);
+            MusicManager.Instance.PlaySound(19);          
             CameraPlay.EarthQuakeShake(1.2f, 20, 2);
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
