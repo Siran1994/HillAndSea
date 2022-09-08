@@ -268,7 +268,7 @@ public class PlayerCtrl : MonoBehaviour
         CancelInvoke("PlayerAutoReceive");
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
         PlayerTable.Instance.hp -= damage;
-        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
+       // HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
         if (PlayerTable.Instance.hp <= 0)
         {
             PlayerTable.Instance.hp = 0;

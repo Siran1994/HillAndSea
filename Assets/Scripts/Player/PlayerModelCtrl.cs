@@ -90,7 +90,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
                     CurrentEgg.HatchEffect.SetActive(true);
                     CurrentEgg.tweenAnimation.DOPlay();
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentEgg.hp <= 0)
                         CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
                 }
@@ -105,7 +105,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     CurrentTrap.hp -= damage;
                     CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
                     CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentTrap.hp <= 0)
                         CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                 }
@@ -124,7 +124,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     }
                     CurrentEnemy.UpdateEnemyHp(damage);
                     CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
@@ -147,7 +147,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 return;
                             tmpBossAI.UpdateEnemyHp(damage);
                             CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                            PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                            PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.white, 4, 20f, -1f, 4f, bl_Guidance.Damage);
                             Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                             if (tmpBossAI.currentEnemyInfo.hp <= 0)
                                 tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");

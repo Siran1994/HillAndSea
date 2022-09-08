@@ -692,7 +692,7 @@ public class EnemyAi : BaseAi
     void AutoReceive()
     {       
         UpdateEnemyHp(-currentEnemyInfo.hpReceiveRate);
-        PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -0.5f, 0f, bl_Guidance.Recover);
+        //PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -0.5f, 0f, bl_Guidance.Recover);
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");
