@@ -124,7 +124,7 @@ public class EnemyAi : BaseAi
         scale = scales[Random.Range(0, scales.Length)];
         switch (scale)
         {
-            case 1f:                
+            case 1.25f:                
                 break;
             case 1.5f:
                 currentEnemyInfo.lv += 1;
@@ -133,7 +133,7 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.atkValue *= 1.1f;
                 currentEnemyInfo.exp *= 1.1f;
                 break;
-            case 2:
+            case 1.75f:
                 currentEnemyInfo.lv += 3;
                 currentEnemyInfo.hp *= 1.3f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
@@ -464,10 +464,8 @@ public class EnemyAi : BaseAi
             if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                       new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
+                       new Vector3(transform.position.x, transform.position.y, transform.position.z) + transform.forward,
                        Quaternion.identity);
-
-
                 float damage = 0;
                 if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
                     damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);

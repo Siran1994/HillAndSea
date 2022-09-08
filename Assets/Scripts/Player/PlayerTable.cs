@@ -190,31 +190,19 @@ public class PlayerTable : ScriptableObject
         rateList.Clear();
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 40;
+            lv = 1;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
             hp = 0;
-            atkValue = 5000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }       
         for (int i = 0; i < tmpPool.Monsters.Length; i++)
         {
             rateList.Add(tmpPool.Monsters[i].rate);
-        }
-        //if (tmpPool== Y_Pool)
-        //{
-        //    if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
-        //    {
-        //        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;               
-        //    }
-        //    else
-        //    {
-        //        monsterId = MonsterId.猪刚鬣;               
-        //    }
-        //}
-        //else
+        }        
         monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
         hpReceiveRate += tmpPool.hpReceiveRate;
         hp += tmpPool.hp;

@@ -175,8 +175,10 @@ public class UiManager : MonoBehaviour
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
         else if (PlayerModel.name.Equals("Öí¸Õ÷à(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
+        else if (PlayerModel.name.Equals("°×ùw(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
         else
-            PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
+            PlayerModel.transform.localPosition = new Vector3(0, 0,-2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
         if (IsPlayScaleAni)
         {

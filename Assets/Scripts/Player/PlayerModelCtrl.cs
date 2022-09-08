@@ -76,7 +76,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 PlaySound(audioHits[Random.Range(0, 3)]);
                 SpeedChangeAni(0.5f);               
                 FrameFrozen(1f);
-                Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position + new Vector3(0, 0.5f, 0), Quaternion.identity);
+                Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position, Quaternion.identity);
                 if (colliders[0].transform.CompareTag("Prop"))
                 {
                     chaseTarget = colliders[0].gameObject;
@@ -202,7 +202,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                          delegate
                          {
-                             Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                             Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
                              PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                              isIn = false;
                              isCanEat = false;
@@ -216,7 +216,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             isIn = false;
                             isCanEat = false;
                         });
-                        Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                        Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                     }
 

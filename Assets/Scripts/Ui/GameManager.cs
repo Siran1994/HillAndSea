@@ -106,6 +106,7 @@ public class GameManager : MonoBehaviour
                                  PlayerTable.Instance.hp += 500;                                
                                  if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
                                      PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
                              }
 
                              break;
