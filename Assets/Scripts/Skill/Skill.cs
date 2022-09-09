@@ -6,7 +6,8 @@ public class Skill : MonoBehaviour
     public string SkillName;
     [ShowAssetPreview(64, 64)]
     public Sprite SkillImg;//¼¼ÄÜ
-    public float SkillCD;  
+    public float SkillCD;
+    public bool isFollow = false;
 
     private void Start()
     {        
@@ -16,22 +17,29 @@ public class Skill : MonoBehaviour
     public void SetFree()
     {
         PlayerCtrl.Instance.isGod = false;
-        SkillInstance.SetActive(true);      
-        SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
-        if (SkillName == "·çÀ×Õðµ´")
-            SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.4f, 0);
-        else if (SkillName == "»¢Ð¥ÁúÅØ")
+        SkillInstance.SetActive(true);
+        if (isFollow)
         {
-            SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 4f + new Vector3(0, 4, 0);
-        }
-        else
-            SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 2 + new Vector3(0, 0.2f, 0);
 
-        if (SkillName == "µØ±¬" || SkillName == "±¬ÁÑ½¦")
-        {
         }
         else
-            SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;       
+        {
+            SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
+            if (SkillName == "·çÀ×Õðµ´")
+                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.4f, 0);
+            else if (SkillName == "»¢Ð¥ÁúÅØ")
+            {
+                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 4f + new Vector3(0, 4, 0);
+            }
+            else
+                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 2 + new Vector3(0, 0.2f, 0);
+
+            if (SkillName == "µØ±¬" || SkillName == "±¬ÁÑ½¦")
+            {
+            }
+            else
+                SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
+        }             
 
         TimeManager.DelayCallBack(SkillCD, delegate
         {            
