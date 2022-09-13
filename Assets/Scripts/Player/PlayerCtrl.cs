@@ -3,7 +3,6 @@ using StarterAssets;
 using UnityEngine;
 using DG.Tweening;
 
-
 public class PlayerCtrl : MonoBehaviour
 {
     public static PlayerCtrl Instance;  
@@ -44,7 +43,7 @@ public class PlayerCtrl : MonoBehaviour
 
     public Animator _animator;
     private CharacterController _controller;
-    private StarterAssets.StarterAssetsInputs _input;
+    private StarterAssetsInputs _input;
     private GameObject _mainCamera;
 
     public bool canMove = true;
@@ -217,11 +216,16 @@ public class PlayerCtrl : MonoBehaviour
         if (isAtkCD && isDie == false)
         {
             isAtkCD = false;
-            var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
-            if (CheckClipName(atkString))
-                _animator.Play(atkString);
+            if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
+                _animator.Play("Atk_2");
             else
-                _animator.Play("Atk_1");
+            {
+                var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
+                if (CheckClipName(atkString))
+                    _animator.Play(atkString);
+                else
+                    _animator.Play("Atk_1");
+            }           
             Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);           
         }
         isAutoRecive = false;

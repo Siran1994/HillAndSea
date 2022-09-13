@@ -156,7 +156,7 @@ MonoBehaviour:
     - monsterId: 1
       name: "\u9E92\u9E9F"
       describe: "\u7F8A\u5934\uFF0C\u72FC\u8E44\u3001\u5706\u9876\uFF0C\u8EAB\u6709\u4E94\u5F69\uFF0C\u9E9F\u8005\u4EC1\u517D\uFF0C\u5723\u738B\u4E4B\u5609\u745E\u4E5F\u3002"
-      rate: 30
+      rate: 20
       originalScale: {x: 1.55, y: 1.4, z: 1.4}
       atkRadius: 3.5
       cameraHight: 5
@@ -169,7 +169,7 @@ MonoBehaviour:
     - monsterId: 8
       name: "\u6587\u9CD0"
       describe: "\u9C7C\u8EAB\u800C\u9E1F\u7FFC\uFF0C\u82CD\u6587\u800C\u767D\u9996\uFF0C\u8D64\u5599\uFF0C\u5E38\u884C\u897F\u6D77\uFF0C\u6E38\u4E8E\u4E1C\u6D77\uFF0C\u4EE5\u591C\u98DE"
-      rate: 30
+      rate: 10
       originalScale: {x: 1, y: 1, z: 1}
       atkRadius: 3.5
       cameraHight: 5
@@ -191,6 +191,19 @@ MonoBehaviour:
       headPortrait: {fileID: 21300000, guid: d267ac2da6c4751478ba67e923bd831b, type: 3}
       prefab: {fileID: 7705371361314719093, guid: d9bf4af2eb0ba2b47bb1a11e4e98e06d, type: 3}
       skill: {fileID: 6078792590342473830, guid: 902ffb0313b1c214e83c67f21facf418, type: 3}
+      skillCd: 5
+    - monsterId: 21
+      name: "\u767D\u864E"
+      describe: "\u767D\u864E\uFF0C\u56DB\u8C61\u4E4B\u897F\uFF0C\u4E3B\u6740\u4F10\u3002\u6709\u907F\u90AA\u3001\u79B3\u707E\u3001\u7948\u4E30\u53CA\u60E9\u6076\u626C\u5584\u3001\u53D1\u8D22\u81F4\u5BCC\u3001\u559C\u7ED3\u826F\u7F18\u7B49\u795E\u529B"
+      rate: 30
+      originalScale: {x: 1, y: 1, z: 1}
+      atkRadius: 4
+      cameraHight: 7
+      cameraDis: 9
+      cameraOffset: 4
+      headPortrait: {fileID: 21300000, guid: 94e78ad9a4db60e48a04f760102bf4f5, type: 3}
+      prefab: {fileID: 77334390704542479, guid: 20753151981d37948b86cb18e5118f58, type: 3}
+      skill: {fileID: 4194508110366011353, guid: 05b5ff5c55cbe6342addc21e0d3fdc40, type: 3}
       skillCd: 5
   A_Pool:
     stateType: 3
@@ -241,14 +254,14 @@ MonoBehaviour:
       skillCd: 7
     - monsterId: 20
       name: "\u7384\u6B66"
-      describe: "\u9E7F\u5434\u4E4B\u5C71,\u4E0A\u65E0\u8349\u6728,\u591A\u91D1\u77F3,\u6CFD\u66F4\u4E4B\u6C34,\u6C34\u4E2D\u6709\u517D\u7109,\u540D\u65E5\u86CA\u96D5"
+      describe: "\u7384\u6B66\uFF0C\u53C8\u79F0\u9F9F\u86C7\uFF0C\u56DB\u8C61\u4E4B\u5317\uFF0C\u4E3B\u638C\u98CE\u96E8\uFF0C\u957F\u5BFF\u53C8\u901A\u9634\u9633\uFF0C\u80FD\u591F\u81EA\u7531\u901A\u884C\u51A5\u95F4\uFF0C\u6545\u53C8\u79F0\u771F\u6B66\u5927\u5E1D\u3002"
       rate: 100
       originalScale: {x: 1, y: 1, z: 1}
       atkRadius: 4
       cameraHight: 5.5
       cameraDis: 8
       cameraOffset: 3.4
-      headPortrait: {fileID: 21300000, guid: 5ed53045aed128a429531254c3fb5457, type: 3}
+      headPortrait: {fileID: 21300000, guid: c4077562feb2de04ba72b0581e793ac1, type: 3}
       prefab: {fileID: 2243367462931673073, guid: 252d2fa2dfbfa984681b6753c1b4f1cc, type: 3}
       skill: {fileID: 1577962161804176, guid: e07d37dd5ebf3174c94aeffe25de7280, type: 3}
       skillCd: 7
@@ -263,7 +276,7 @@ MonoBehaviour:
     - monsterId: 7
       name: "\u7280\u6E20"
       describe: "\u4E1C\u5C71\u6709\u517D\uFF0C\u5176\u957F\u6570\u767E\u7C73\uFF0C\u8D1F\u5C71\u800C\u884C\uFF0C\u6709\u4EBA\u5C45\u4E8E\u5176\u80CC\u4E0A\u3002"
-      rate: 0
+      rate: 20
       originalScale: {x: 1.3, y: 1.3, z: 1.3}
       atkRadius: 5
       cameraHight: 4
@@ -276,7 +289,7 @@ MonoBehaviour:
     - monsterId: 12
       name: "\u91D1\u4E4C"
       describe: "\u6C64\u8C37\u4E0A\u6709\u6276\u6851\uFF0C\u5341\u65E5\u6240\u6D74\uFF0C\u65E5\u4E2D\u6709\u8E06\u4E4C\u3002"
-      rate: 0
+      rate: 20
       originalScale: {x: 1.6, y: 1.6, z: 1.6}
       atkRadius: 5
       cameraHight: 3
@@ -289,7 +302,7 @@ MonoBehaviour:
     - monsterId: 13
       name: "\u70DB\u9F99"
       describe: "\u5929\u897F\u5317\u6709\u5E7D\u51A5\u65E0\u65E5\u4E4B\u56FD\uFF0C\u6709\u9F99\u8854\u70DB\u800C\u7167\u4E4B\u4E5F"
-      rate: 0
+      rate: 25
       originalScale: {x: 1.5, y: 1.5, z: 1.5}
       atkRadius: 5
       cameraHight: 8
@@ -297,12 +310,12 @@ MonoBehaviour:
       cameraOffset: 6.8
       headPortrait: {fileID: 21300000, guid: bfcf9b1d2c0d5b845be19702621a3b6b, type: 3}
       prefab: {fileID: 2882090092723091816, guid: 18bbde0b28f36da4ba7c66eafbc13c95, type: 3}
-      skill: {fileID: 8399058065405504123, guid: ff0470d1d01505540b176b192320e568, type: 3}
+      skill: {fileID: 5570722602888594601, guid: d34e179a776e1c345a1c5a4c56c4d19d, type: 3}
       skillCd: 10
     - monsterId: 18
       name: "\u9752\u9F99"
-      describe: "\u5929\u897F\u5317\u6709\u5E7D\u51A5\u65E0\u65E5\u4E4B\u56FD\uFF0C\u6709\u9F99\u8854\u70DB\u800C\u7167\u4E4B\u4E5F"
-      rate: 100
+      describe: "\u9752\u9F99\uFF0C\u53C8\u540D\u82CD\u9F99\uFF0C\u56DB\u8C61\u4E4B\u4E1C\uFF0C\u9752\u9F99\u5C5E\u6728,\u4E3B\u5409\u5229\u559C\u5E86\u4E4B\u4E8B\uFF0C\u53C8\u4E34\u5B98\u723B\uFF0C\u638C\u6CD5\u5F8B\u3002"
+      rate: 35
       originalScale: {x: 1.8, y: 1.8, z: 1.8}
       atkRadius: 5
       cameraHight: 8
