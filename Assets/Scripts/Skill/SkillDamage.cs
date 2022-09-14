@@ -3,7 +3,7 @@ using UnityEngine;
 public class SkillDamage : MonoBehaviour
 {
     public float SkillArea = 2.5f;
-    public int hitCount = 1;
+    public float hitCount = 1;
     public bool isDelay = false;
     public float delayTime = 0.5f;
     private void OnEnable()
@@ -11,21 +11,21 @@ public class SkillDamage : MonoBehaviour
         if (isDelay)
             TimeManager.DelayCallBack(delayTime, delegate { SkillDamageCheck(hitCount); });
         else
-         SkillDamageCheck(hitCount);
+            SkillDamageCheck(hitCount);
     }
     public void OnDrawGizmos()
     {
         Gizmos.DrawWireSphere(transform.position, SkillArea);
     }
 
-    void SkillDamageCheck(int count = 1)
+    public void SkillDamageCheck(float count = 1)
     {
         CheckEnemy(count);
         CheckEgg(count);
         CheckHand(count);
         CheckBoss(count);
     }
-    void CheckBoss(int count = 1)
+    void CheckBoss(float count = 1)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
@@ -52,7 +52,7 @@ public class SkillDamage : MonoBehaviour
         }        
     }
 
-    void CheckEnemy(int count = 1)
+    void CheckEnemy(float count = 1)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
@@ -81,7 +81,7 @@ public class SkillDamage : MonoBehaviour
         }
     }
 
-    void CheckEgg(int count = 1)
+    void CheckEgg(float count = 1)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
@@ -109,7 +109,7 @@ public class SkillDamage : MonoBehaviour
             }
         }
     }
-    void CheckHand(int count = 1)
+    void CheckHand(float count = 1)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)

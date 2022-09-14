@@ -10,21 +10,38 @@ public class MultPlay : MonoBehaviour
     private void OnEnable()
     {
         SkillCounts[0].SetActive(true);
-        TimeManager.DelayCallBack(interval, delegate
-        {           
-            SkillCounts[1].SetActive(true);
-            TimeManager.DelayCallBack(interval, delegate
-            {                
-                SkillCounts[2].SetActive(true);
-                TimeManager.DelayCallBack(2f, delegate
+        if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
+        {
+            TimeManager.DelayCallBack(7, delegate
+             {
+                 PlayerCtrl.Instance._animator.Play("Blend Tree");
+             });
+
+            var damageCheck = SkillCounts[0].GetComponent<SkillDamage>();
+            for (int i = 0; i < 6; i++)
+            {
+                TimeManager.DelayCallBack(i + 0.8f, delegate
                 {
-                    if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
-                        PlayerCtrl.Instance._animator.Play("Blend Tree");
-                    SkillCounts[0].SetActive(false);
-                    SkillCounts[1].SetActive(false);
-                    SkillCounts[2].SetActive(false);
+                    damageCheck.SkillDamageCheck(5);
+                });
+            }
+        }
+        else
+        {
+            TimeManager.DelayCallBack(interval, delegate
+            {
+                SkillCounts[1].SetActive(true);
+                TimeManager.DelayCallBack(interval, delegate
+                {
+                    SkillCounts[2].SetActive(true);
+                    TimeManager.DelayCallBack(2f, delegate
+                    {                       
+                        SkillCounts[0].SetActive(false);
+                        SkillCounts[1].SetActive(false);
+                        SkillCounts[2].SetActive(false);
+                    });
                 });
             });
-        });
+        }
     }    
 }

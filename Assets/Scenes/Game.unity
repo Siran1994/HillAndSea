@@ -1750,7 +1750,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u62FE\u53D6\u53EF\u6062\u590D\u73A9\u5BB6500\u70B9\u8840\u91CF"
+  m_Text: "\u62FE\u53D6\u53EF\u6062\u590D\u73A9\u5BB610%\u7684\u8840\u91CF"
 --- !u!222 &106689094
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -17686,6 +17686,7 @@ MonoBehaviour:
   outlineEffect: {fileID: 205519440}
   isAutoRecive: 0
   SetFreeSkill: 0
+  SkillComplete: 1
 --- !u!143 &1292910991
 CharacterController:
   m_ObjectHideFlags: 0
@@ -31473,6 +31474,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 62341884}
     m_Modifications:
+    - target: {fileID: 685996921, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 685996921, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 119.8
+      objectReference: {fileID: 0}
     - target: {fileID: 2663323842375173621, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
       propertyPath: BornPoint
       value: 
@@ -31485,22 +31494,6 @@ PrefabInstance:
       propertyPath: BornPoint
       value: 
       objectReference: {fileID: 445360007}
-    - target: {fileID: 6155743585166632467, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
-      propertyPath: enemyBorn.Array.data[1].enemyType
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 6155743585166632467, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
-      propertyPath: enemyBorn.Array.data[4].enemyType
-      value: 31
-      objectReference: {fileID: 0}
-    - target: {fileID: 6155743585750105476, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
-      propertyPath: enemyBorn.Array.data[0].enemyType
-      value: 31
-      objectReference: {fileID: 0}
-    - target: {fileID: 6155743585750105476, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
-      propertyPath: enemyBorn.Array.data[1].enemyType
-      value: 30
-      objectReference: {fileID: 0}
     - target: {fileID: 6527493211417903585, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
       propertyPath: m_Name
       value: BigScene
@@ -31553,6 +31546,10 @@ PrefabInstance:
       propertyPath: BornPoint
       value: 
       objectReference: {fileID: 1900981211995613153}
+    - target: {fileID: 8036736199625899599, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 29.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
 --- !u!1001 &6176721818859776672

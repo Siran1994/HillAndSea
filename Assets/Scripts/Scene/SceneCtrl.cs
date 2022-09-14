@@ -221,7 +221,7 @@ public class SceneCtrl : MonoBehaviour
         ShowLandTip(lv);
         ShowBossComing(lv);
         ShowEggComing(lv);
-        ShowChaseAiComing(lv);
+       // ShowChaseAiComing(lv);
         ShowBossChallgePanel(lv);
     }
 
@@ -279,7 +279,7 @@ public class SceneCtrl : MonoBehaviour
 
     public void ShowBossComing(int lv)
     {
-        if ((lv == 6 || lv == 12 || lv == 23 || lv == 33 || lv == 43 || lv == 53 || lv == 63 || lv == 73 || lv == 83 || lv == 93) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
+        if ((lv == 6 || lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74 || lv == 84 || lv == 94) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
         {
             Messenger.Broadcast("BossComingEvent");
             ADManager._instance.onEvent("firstGragonAttack");

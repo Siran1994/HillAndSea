@@ -16,14 +16,14 @@ public class Skill : MonoBehaviour
 
     public void SetFree()
     {
-        PlayerCtrl.Instance.isGod = false;
+        PlayerCtrl.Instance.SkillComplete = false;
+
         SkillInstance.SetActive(true);
         if (isFollow)
-        {
-
-        }
+            TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
         else
         {
+            PlayerCtrl.Instance.SkillComplete = true;
             SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
             if (SkillName == "·çÀ×Õðµ´")
                 SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.4f, 0);
@@ -42,7 +42,8 @@ public class Skill : MonoBehaviour
         }             
 
         TimeManager.DelayCallBack(SkillCD, delegate
-        {            
+        {
+            PlayerCtrl.Instance.isGod = false;
             SkillInstance.SetActive(false);
             SkillInstance.transform.SetParent(transform);
             SkillInstance.transform.localPosition = Vector3.zero;

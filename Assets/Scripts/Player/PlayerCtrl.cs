@@ -200,10 +200,11 @@ public class PlayerCtrl : MonoBehaviour
     }
 
     public bool SetFreeSkill = false;
+    public bool SkillComplete = true;
     //ººƒ‹
     public void Skill()
-    {
-         SetFreeSkill = true;
+    {       
+        SetFreeSkill = true;
         _animator.Play("Atk_1");
     }
 
@@ -211,9 +212,9 @@ public class PlayerCtrl : MonoBehaviour
     bool isAtkCD = true;
     public void Attack()
     {
-         SetFreeSkill = false;
-         ADManager._instance.onEvent("firstAttack");
-        if (isAtkCD && isDie == false)
+        SetFreeSkill = false;
+        ADManager._instance.onEvent("firstAttack");
+        if (isAtkCD && isDie == false && SkillComplete)
         {
             isAtkCD = false;
             if (PlayerTable.Instance.monsterId == MonsterId.–˛Œ‰)
@@ -225,10 +226,10 @@ public class PlayerCtrl : MonoBehaviour
                     _animator.Play(atkString);
                 else
                     _animator.Play("Atk_1");
-            }           
-            Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);           
+            }
+            Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
         }
-        isAutoRecive = false;
+        isAutoRecive = false;            
     }
     //ÕÃ …
     public void Eat()
