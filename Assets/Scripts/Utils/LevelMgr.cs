@@ -16,6 +16,12 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     new void Awake()
     {
         base.Awake();
+        if (PlayerPrefs.GetInt("ClearData", 0) == 0)
+        {
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.SetInt("ClearData", 1);
+        }
+
         image = GameObject.Find("Init/Loading").GetComponent<Image>();       
     }
     private void Start()
