@@ -6,20 +6,20 @@ public class UiManager : MonoBehaviour
 {
     public static UiManager Instance;
 
-    public GameObject SettingPanel;//å¼€å§‹ç•Œé¢
+    public GameObject SettingPanel; //ÉèÖÃ½çÃæ
     public Button SettingBtn;
 
-    public GameObject StartPanel;//å¼€å§‹ç•Œé¢
+    public GameObject StartPanel; //¿ªÊ¼½çÃæ
     public Button StartBtn;
-    public RotaryTablePanel DrawPanel;//æŠ½å¥–ç•Œé¢
-    public GameObject SelectPanel;//é€‰è›‹ç•Œé¢
+    public RotaryTablePanel DrawPanel; //³é½±½çÃæ
+    public GameObject SelectPanel; //Ñ¡µ°½çÃæ
 
-    public GameObject LuckyGetPanel;//ä¸­è›‹ç•Œé¢
+    public GameObject LuckyGetPanel; //ÖĞµ°½çÃæ
     public Image LuckyGetEggImg;
     public Sprite[] EggSprites;
     public Button StartHatchBtn;   
 
-    public GameObject HatchPanel;//å­µè›‹ç•Œé¢  
+    public GameObject HatchPanel; //·õµ°½çÃæ
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
@@ -47,7 +47,7 @@ public class UiManager : MonoBehaviour
     {
 
         HatchProgress.fillAmount = 0;
-        tips.text = "å½“å‰å­µåŒ–è¿›åº¦:0%";
+        tips.text = "µ±Ç°·õ»¯½ø¶È:0%";
         Progress.fillAmount = 0;
 
         ADManager._instance.onEvent("enterGame");
@@ -56,7 +56,7 @@ public class UiManager : MonoBehaviour
             StartPanel.SetActive(false);
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
-            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//æ²¡æœ‰å­˜æ¡£è®°å½•
+            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0) //Ã»ÓĞ´æµµ¼ÇÂ¼
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
                     DrawPanel.gameObject.SetActive(true);
@@ -95,7 +95,7 @@ public class UiManager : MonoBehaviour
 
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
-            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//æ²¡æœ‰å­˜æ¡£è®°å½•
+            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0) //Ã»ÓĞ´æµµ¼ÇÂ¼
             {
                 if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
                 {
@@ -152,7 +152,7 @@ public class UiManager : MonoBehaviour
         HatchProgress.DOFillAmount(1, OtherSetting.Instance.HatchTime)
             .OnUpdate(delegate 
             {
-                tips.text = "å½“å‰å­µåŒ–è¿›åº¦:" + (int)(HatchProgress.fillAmount * 100) + " %";
+                tips.text = "µ±Ç°·õ»¯½ø¶È:" + (int)(HatchProgress.fillAmount * 100) + " %";
             })
             .OnComplete(delegate 
             {
@@ -176,17 +176,17 @@ public class UiManager : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
         {
-            PlayerTable.Instance.stateType = StateType.å¹¼å…½;
+            PlayerTable.Instance.stateType = StateType.Ó×ÊŞ;
             PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
         }         
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name.Equals("ç‹®é¹«(Clone)"))
+        if (PlayerModel.name.Equals("Ê¨ğÕ(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0, 2f);
-        else if (PlayerModel.name.Equals("æ–‡é³(Clone)"))
+        else if (PlayerModel.name.Equals("ÎÄ÷¥(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 1.8f, 0f);
-        else if (PlayerModel.name.Equals("çˆªè›™(Clone)"))
+        else if (PlayerModel.name.Equals("×¦ÍÜ(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
-        else if (PlayerModel.name.Equals("çŒªåˆšé¬£(Clone)"))
+        else if (PlayerModel.name.Equals("Öí¸Õ÷à(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
         else if (PlayerModel.name.Equals("°×ùw(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
@@ -214,14 +214,14 @@ public class UiManager : MonoBehaviour
                     });
                 });
             PlayerModel.transform.localScale = Vector3.zero;
-            if (PlayerModel.name == "çˆªè›™(Clone)")
+            if (PlayerModel.name == "×¦ÍÜ(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
             else
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
         }
         else
         {
-            if (PlayerModel.name == "çˆªè›™(Clone)")
+            if (PlayerModel.name == "×¦ÍÜ(Clone)")
                 PlayerModel.transform.localScale = Vector3.one * 20f;
             else
                 PlayerModel.transform.localScale = Vector3.one * 4f;
