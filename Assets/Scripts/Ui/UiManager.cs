@@ -144,8 +144,7 @@ public class UiManager : MonoBehaviour
 
     void HatchEgg()
     {
-        PlayHatchSound(true);
-        VibrationManager.TapVibrateCustom(100);
+        PlayHatchSound(true);        
         EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();
         EggAni.DOPlay();
         DrawPanel.hatchEgg.HatchEffect.SetActive(true);
@@ -189,8 +188,10 @@ public class UiManager : MonoBehaviour
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
         else if (PlayerModel.name.Equals("çŒªåˆšé¬£(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
+        else if (PlayerModel.name.Equals("°×ùw(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
         else
-            PlayerModel.transform.localPosition = new Vector3(0, 0, -2f);
+            PlayerModel.transform.localPosition = new Vector3(0, 0,-2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
         if (IsPlayScaleAni)
         {

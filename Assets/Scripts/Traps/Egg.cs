@@ -24,8 +24,7 @@ public class Egg : MonoBehaviour
     {       
         if (other.name == "Terrain")
         {
-            MusicManager.Instance.PlaySound(19);
-            VibrationManager.TapVibrateCustom(100);
+            MusicManager.Instance.PlaySound(19);           
             CameraPlay.EarthQuakeShake(0.8f, 15, 1.2f);
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;

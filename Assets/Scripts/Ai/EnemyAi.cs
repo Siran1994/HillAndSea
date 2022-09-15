@@ -124,7 +124,7 @@ public class EnemyAi : BaseAi
         scale = scales[Random.Range(0, scales.Length)];
         switch (scale)
         {
-            case 1f:                
+            case 1.25f:                
                 break;
             case 1.5f:
                 currentEnemyInfo.lv += 1;
@@ -133,7 +133,7 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.atkValue *= 1.1f;
                 currentEnemyInfo.exp *= 1.1f;
                 break;
-            case 2:
+            case 1.75f:
                 currentEnemyInfo.lv += 3;
                 currentEnemyInfo.hp *= 1.3f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
@@ -464,10 +464,8 @@ public class EnemyAi : BaseAi
             if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                       new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
+                       new Vector3(transform.position.x, transform.position.y, transform.position.z) + transform.forward,
                        Quaternion.identity);
-
-
                 float damage = 0;
                 if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
                     damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
@@ -499,7 +497,7 @@ public class EnemyAi : BaseAi
 
     public void HurtAnimEvent() { }
 
-    public void HurtAnimOverEvent() { }
+    public void HurtAnimOverEvent() { anim.SetBool("isDizzy", false); }
     #endregion
 
     private Vector3 GetRandomPos()//获取随机点位
@@ -521,7 +519,10 @@ public class EnemyAi : BaseAi
     public void UpdateEnemyHp(float damage)
     {
         if (CheckClipName("Hurt"))
-            anim.Play("Hurt");
+        {
+            anim.Play("Hurt");            
+        }
+            
         currentEnemyInfo.hp -= damage;        
         headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
@@ -692,7 +693,7 @@ public class EnemyAi : BaseAi
     void AutoReceive()
     {       
         UpdateEnemyHp(-currentEnemyInfo.hpReceiveRate);
-        PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -0.5f, 0f, bl_Guidance.Recover);
+        //PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -0.5f, 0f, bl_Guidance.Recover);
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");

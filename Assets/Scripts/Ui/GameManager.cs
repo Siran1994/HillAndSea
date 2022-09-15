@@ -47,6 +47,8 @@ public class GameManager : MonoBehaviour
     public static bool BackFromBoss = false;
     public GameObject RevivePanel;
     public GameObject HaopingPanel;
+    public ItemPanel itemPanel;
+
 
     private void Init()
     {
@@ -60,7 +62,8 @@ public class GameManager : MonoBehaviour
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
         BossTipPanel.SetActive(false);
-        BossFightPanel.gameObject.SetActive(false);        
+        BossFightPanel.gameObject.SetActive(false);
+        itemPanel.gameObject.SetActive(false);
     }
 
     public void Turn()
@@ -89,6 +92,44 @@ public class GameManager : MonoBehaviour
         {
             Invoke("OpenHaoping", 900);
         }
+
+        Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
+         {
+             itemPanel.gameObject.SetActive(isShow);
+             if (isShow)
+             {
+                 itemPanel.itemIcon.sprite = itemPanel.GetIcon(tmpItem.ItemType);
+                 itemPanel.itmeName.text = tmpItem.ItemName;
+                 itemPanel.itmeDesc.text = tmpItem.ItemDesc;
+
+                 itemPanel.GetBtn.onClick.AddListener(delegate
+                 {
+                     itemPanel.gameObject.SetActive(false);
+                     tmpItem.BeEat();
+                     switch (tmpItem.ItemType)
+                     {
+                         case ItemType.苹果:
+                             Debug.Log("玩家加血!!!");
+                             PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)(PlayerTable.Instance.maxHp / 10), PlayerCtrl.Instance.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                             if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
+                             {
+                                 PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp / 10);                                
+                                 if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
+                                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+                             }
+
+                             break;
+                         case ItemType.雪莲:
+                             break;
+                         default:
+                             break;
+                     }
+
+                 });
+             }
+
+         });
 
         TimeManager.DelayCallBack(1.5f, delegate
          {

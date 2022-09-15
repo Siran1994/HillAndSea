@@ -8,8 +8,7 @@ public class SettingPanel : MonoBehaviour
     public Sprite On;
     public Sprite Off;
     public Button MusicmuteButton;
-    public Button SoundmuteButton;
-    public Button VibratorButton;
+    public Button SoundmuteButton;  
     public Button CloseBtn;
     public Button TranslateBtn;
     public Button HomeBtn;
@@ -156,8 +155,7 @@ public class SettingPanel : MonoBehaviour
     void FixedUpdate()
     {
         CheckMusic();
-        CheckSound();
-       // CheckVibratorMute();
+        CheckSound();     
     }
     public void MusicMuteUnmute()
     {
@@ -182,20 +180,7 @@ public class SettingPanel : MonoBehaviour
         {
             PlayerPrefs.SetInt("SoundMute", 0);
         }
-    }
-
-    public void VibratorUnmute()
-    {
-        MusicManager.Instance.PlaySound(12);
-        if (PlayerPrefs.GetInt("VibratorMute") == 0)
-        {
-            PlayerPrefs.SetInt("VibratorMute", 1);
-        }
-        else if (PlayerPrefs.GetInt("VibratorMute") == 1)
-        {
-            PlayerPrefs.SetInt("VibratorMute", 0);
-        }
-    }
+    }  
 
     void CheckMusic()
     {
@@ -222,14 +207,7 @@ public class SettingPanel : MonoBehaviour
              MusicManager.Instance.audioSource[1].volume = 0;
             SoundmuteButton.GetComponent<Image>().sprite = Off;
         }
-    }
-    void CheckVibratorMute()
-    {
-        if (PlayerPrefs.GetInt("VibratorMute", 0) == 0)
-            VibratorButton.GetComponent<Image>().sprite = Off;
-        else
-            VibratorButton.GetComponent<Image>().sprite = On;
-    }
+    }   
 
     public void Home()
     {
@@ -245,7 +223,7 @@ public class SettingPanel : MonoBehaviour
         switch (value)
         {          
             case 1:
-                Screen.SetResolution(1280, 720, true);
+                Screen.SetResolution(1600, 720, true);
                 break;
             case 2:
                 Screen.SetResolution(2400, 1080, true);

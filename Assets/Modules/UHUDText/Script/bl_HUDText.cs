@@ -68,23 +68,20 @@ public class bl_HUDText : MonoBehaviour
                     texts.Remove(texts[i]);
                 }
                 else
-                {
-                    
+                {                   
                     int mov = ScreenPosition(texts[i].m_Transform);
-
                    
-                    bl_Text m_Text = texts[i];
-                    // m_Text.Yquickness += Time.deltaTime * texts[i].YquicknessScaleFactor;;
+                    bl_Text m_Text = texts[i];                  
 
                     switch (texts[i].movement)
                     {
                         case bl_Guidance.Recover:                           
-                            m_Text.transform.localScale = Vector3.one * 0.5f;
+                            m_Text.transform.localScale = Vector3.one;
                             m_Text.transform.DOMoveY(m_Text.transform.position.y + 10f, 0.5f);
                           
                             break;
                         case bl_Guidance.Damage:
-                            m_Text.transform.localScale = Vector3.one * 0.6f;
+                            m_Text.transform.localScale = Vector3.one;
                             m_Text.transform.DOMove(new Vector3(m_Text.transform.position.x + 10f, m_Text.transform.position.y + 10f, 0), 0.5f);
                             break;
                     }

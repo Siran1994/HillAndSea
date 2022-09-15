@@ -42,8 +42,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     public void HurtAnimEvent()//玩家开始受击
     {
-        PlaySound(audioHits[Random.Range(0, 3)]);
-        VibrationManager.TapVibrateCustom(100);
+        PlaySound(audioHits[Random.Range(0, 3)]);       
         SpeedChangeAni(0.5f);
     }
     public void HurtAnimOverEvent()//玩家受击结束
@@ -75,10 +74,9 @@ public class PlayerModelCtrl : MonoBehaviour
                 if (!colliders[0].gameObject.activeInHierarchy)
                     return;
                 PlaySound(audioHits[Random.Range(0, 3)]);
-                SpeedChangeAni(0.5f);
-                VibrationManager.TapVibrateCustom(100);
+                SpeedChangeAni(0.5f);               
                 FrameFrozen(1f);
-                Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position + new Vector3(0, 0.5f, 0), Quaternion.identity);
+                Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position, Quaternion.identity);
                 if (colliders[0].transform.CompareTag("Prop"))
                 {
                     chaseTarget = colliders[0].gameObject;
@@ -92,7 +90,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
                     CurrentEgg.HatchEffect.SetActive(true);
                     CurrentEgg.tweenAnimation.DOPlay();
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentEgg.hp <= 0)
                         CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
                 }
@@ -107,7 +105,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     CurrentTrap.hp -= damage;
                     CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
                     CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentTrap.hp <= 0)
                         CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                 }
@@ -126,7 +124,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     }
                     CurrentEnemy.UpdateEnemyHp(damage);
                     CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.red, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
@@ -149,7 +147,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 return;
                             tmpBossAI.UpdateEnemyHp(damage);
                             CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
-                            PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.red, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                            PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.white, 4, 20f, -1f, 4f, bl_Guidance.Damage);
                             Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                             if (tmpBossAI.currentEnemyInfo.hp <= 0)
                                 tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -200,12 +198,11 @@ public class PlayerModelCtrl : MonoBehaviour
                         colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                         {
                             colliders[0].gameObject.SetActive(false);
-                        // Destroy(colliders[0].gameObject);
-                    });
+                        });
                         dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                          delegate
                          {
-                             Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                             Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
                              PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                              isIn = false;
                              isCanEat = false;
@@ -219,7 +216,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             isIn = false;
                             isCanEat = false;
                         });
-                        Destroy(CurrentEnemy.OutLineNode.GetComponent<cakeslice.Outline>());
+                        Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                     }
 
@@ -360,8 +357,8 @@ public class PlayerModelCtrl : MonoBehaviour
             {               
                 isCanEat = true;
                 tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
-                if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                    tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
+                if (tmpEnemyAi.OutLineNode.GetComponent<Outline>() == null)
+                    tmpEnemyAi.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
             }
@@ -369,8 +366,8 @@ public class PlayerModelCtrl : MonoBehaviour
             {                
                 isCanEat = true;
                 tmpBossAI = other.gameObject.GetComponent<BossAI>();
-                if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                    tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
+                if (tmpBossAI.OutLineNode.GetComponent<Outline>() == null)
+                    tmpBossAI.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
             }
@@ -380,7 +377,14 @@ public class PlayerModelCtrl : MonoBehaviour
             isCanEat = true;
             Messenger.Broadcast("CanEat", true);
         }
-    }   
+        if (other.gameObject.layer == LayerMask.NameToLayer("Item"))
+        {
+            TmpItem = other.gameObject.GetComponent<Item>();
+            Messenger.Broadcast("ShowItemInfo", true, TmpItem);
+        }
+    }
+
+    Item TmpItem;
     private void OnTriggerStay(Collider other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
@@ -391,8 +395,8 @@ public class PlayerModelCtrl : MonoBehaviour
                 isCanEat = true;
                 tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
 
-                if (tmpEnemyAi.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                    tmpEnemyAi.OutLineNode.AddComponent<cakeslice.Outline>();
+                if (tmpEnemyAi.OutLineNode.GetComponent<Outline>() == null)
+                    tmpEnemyAi.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
             }
@@ -402,8 +406,8 @@ public class PlayerModelCtrl : MonoBehaviour
                 isCanEat = true;
                 tmpBossAI = other.gameObject.GetComponent<BossAI>();
 
-                if (tmpBossAI.OutLineNode.GetComponent<cakeslice.Outline>() == null)
-                    tmpBossAI.OutLineNode.AddComponent<cakeslice.Outline>();
+                if (tmpBossAI.OutLineNode.GetComponent<Outline>() == null)
+                    tmpBossAI.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
             }           
@@ -426,7 +430,12 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.outlineEffect.enabled = false;
             isCanEat = false;
             Messenger.Broadcast("CanEat", false);           
-        }        
+        }
+        if (other.gameObject.layer == LayerMask.NameToLayer("Item"))
+        {
+            TmpItem = other.gameObject.GetComponent<Item>();
+            Messenger.Broadcast("ShowItemInfo", false, TmpItem);
+        }
     }
     #endregion
 

@@ -3,7 +3,6 @@ using StarterAssets;
 using UnityEngine;
 using DG.Tweening;
 
-
 public class PlayerCtrl : MonoBehaviour
 {
     public static PlayerCtrl Instance;  
@@ -44,7 +43,7 @@ public class PlayerCtrl : MonoBehaviour
 
     public Animator _animator;
     private CharacterController _controller;
-    private StarterAssets.StarterAssetsInputs _input;
+    private StarterAssetsInputs _input;
     private GameObject _mainCamera;
 
     public bool canMove = true;
@@ -201,10 +200,11 @@ public class PlayerCtrl : MonoBehaviour
     }
 
     public bool SetFreeSkill = false;
+    public bool SkillComplete = true;
     //技能
     public void Skill()
-    {
-         SetFreeSkill = true;
+    {       
+        SetFreeSkill = true;
         _animator.Play("Atk_1");
     }
 
@@ -212,19 +212,24 @@ public class PlayerCtrl : MonoBehaviour
     bool isAtkCD = true;
     public void Attack()
     {
-         SetFreeSkill = false;
-         ADManager._instance.onEvent("firstAttack");
-        if (isAtkCD && isDie == false)
+        SetFreeSkill = false;
+        ADManager._instance.onEvent("firstAttack");
+        if (isAtkCD && isDie == false && SkillComplete)
         {
             isAtkCD = false;
-            var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
-            if (CheckClipName(atkString))
-                _animator.Play(atkString);
+            if (PlayerTable.Instance.monsterId == MonsterId.玄武)
+                _animator.Play("Atk_2");
             else
-                _animator.Play("Atk_1");
-            Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);           
+            {
+                var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
+                if (CheckClipName(atkString))
+                    _animator.Play(atkString);
+                else
+                    _animator.Play("Atk_1");
+            }
+            Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
         }
-        isAutoRecive = false;
+        isAutoRecive = false;            
     }
     //吞噬
     public void Eat()
@@ -268,7 +273,7 @@ public class PlayerCtrl : MonoBehaviour
         CancelInvoke("PlayerAutoReceive");
         Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
         PlayerTable.Instance.hp -= damage;
-        HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
+       // HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
         if (PlayerTable.Instance.hp <= 0)
         {
             PlayerTable.Instance.hp = 0;

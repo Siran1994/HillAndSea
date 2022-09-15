@@ -10,7 +10,7 @@ public class UICanvasControllerInput : MonoBehaviour
     [Header("镜头移动灵敏度")]
     public float Sensitivity = 2f;
     [Header("Output")]
-    public StarterAssets.StarterAssetsInputs starterAssetsInputs;
+    public StarterAssetsInputs starterAssetsInputs;
     public Button RunBtn;
     public Button SkillBtn;
     public GameObject SkillTip;
@@ -80,10 +80,12 @@ public class UICanvasControllerInput : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             RunEffect.SetActive(true);
             PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.Speed;
+            PlayerCtrl.Instance._animator.speed = 1.5f;
             SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd).OnComplete(delegate
             {
                 RunEffect.SetActive(false);
                 PlayerCtrl.Instance.RunSpeed = 6;
+                PlayerCtrl.Instance._animator.speed = 1f;
                 Speed();
             });
         });

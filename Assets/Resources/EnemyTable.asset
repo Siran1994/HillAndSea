@@ -57,7 +57,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     hpReceiveRate: 400
-    atkValue: 1450
+    atkValue: 1160
     def: 0
     walkSpeed: 6
     runSpeed: 10
@@ -173,7 +173,7 @@ MonoBehaviour:
     resetTime: 60
     territorialLimits: 21
     safeDistance: 8
-    atkDis: 300
+    atkDis: 280
     prefab: {fileID: 2539121152316758532, guid: 2ce090047acde264fa5c5d5ffb5331f6, type: 3}
   - enemyType: 9
     enemyAtkType: 2
@@ -191,7 +191,7 @@ MonoBehaviour:
     resetTime: 60
     territorialLimits: 22
     safeDistance: 9
-    atkDis: 300
+    atkDis: 280
     prefab: {fileID: 7963571037622854558, guid: 8b882557beb67474ea0f42e517cc3d20, type: 3}
   - enemyType: 10
     enemyAtkType: 1
@@ -209,7 +209,7 @@ MonoBehaviour:
     resetTime: 60
     territorialLimits: 23
     safeDistance: 10
-    atkDis: 300
+    atkDis: 280
     prefab: {fileID: 7112088354775606659, guid: af36fce212adf6c4d87fc4831f33b15d, type: 3}
   - enemyType: 11
     enemyAtkType: 2
@@ -267,6 +267,24 @@ MonoBehaviour:
     prefab: {fileID: 2643702830089318137, guid: 13dcd5c1e0877744888dcb5f4e0ebdb2, type: 3}
   - enemyType: 14
     enemyAtkType: 1
+    aiName: "\u767D\u9D7A"
+    describe: "\u5317\u65B9\u6709\u9C7C,\u5176\u540D\u4E3A\u9CB2,\u6276\u6447\u76F4\u4E0A\u4E5D\u4E07\u91CC"
+    lv: 16
+    hp: 1300
+    maxHp: 1300
+    hpReceiveRate: 130
+    atkValue: 450
+    def: 0
+    walkSpeed: 3
+    runSpeed: 5
+    exp: 1000
+    resetTime: 60
+    territorialLimits: 23
+    safeDistance: 10
+    atkDis: 280
+    prefab: {fileID: 6219129301274315104, guid: aabe38e74e912ba42af9ed413cff6077, type: 3}
+  - enemyType: 15
+    enemyAtkType: 1
     aiName: "\u4E3E\u7236"
     describe: "\u7A7A\u4E2D\u662F\u4ED6\u4EEC\u7684\u7EDD\u5BF9\u9886\u5730\uFF0C\u5C0F\u5FC3\u5B83\u4EEC\u4ECE\u4E0A\u65B9\u8FDB\u884C\u653B\u51FB\uFF0C\u4F60\u8981\u6253\u8D25\u4ED6\u4EEC\u6700\u597D\u8981\u6709\u67AA\u3002"
     lv: 17
@@ -283,7 +301,7 @@ MonoBehaviour:
     safeDistance: 13
     atkDis: 300
     prefab: {fileID: 5180000722809568311, guid: fd273123f812b39428b30ec3b0f37b65, type: 3}
-  - enemyType: 15
+  - enemyType: 16
     enemyAtkType: 1
     aiName: "\u6E1A\u8C61"
     describe: "\u4E1C\u5C71\u6709\u517D\uFF0C\u5176\u957F\u6570\u767E\u7C73\uFF0C\u8D1F\u5C71\u800C\u884C\uFF0C\u6709\u4EBA\u5C45\u4E8E\u5176\u80CC\u4E0A\u3002"
@@ -301,42 +319,24 @@ MonoBehaviour:
     safeDistance: 14
     atkDis: 300
     prefab: {fileID: 2539121152316758532, guid: d0899b6ee4534c14abc6067fb1afe54b, type: 3}
-  - enemyType: 16
-    enemyAtkType: 2
-    aiName: "\u5E1D\u6CFD"
-    describe: "\u9ED1\u9996\u767D\u7EB9\uFF0C\u80FD\u8BED\u8A00\uFF0C\u901A\u4E07\u7269\u4E4B\u60C5\uFF0C\u77E5\u9634\u9633\u4E4B\u4E8B\uFF0C\u89C1\u4E4B\u5219\u5723\u4EBA\u73B0"
-    lv: 20
-    hp: 2400
-    maxHp: 2400
-    hpReceiveRate: 255
-    atkValue: 540
-    def: 0
-    walkSpeed: 4
-    runSpeed: 6
-    exp: 1400
-    resetTime: 60
-    territorialLimits: 28
-    safeDistance: 15
-    atkDis: 280
-    prefab: {fileID: 2455919038125636110, guid: e19b833b75d71d04fae6a1c8703b8f43, type: 3}
   - enemyType: 17
     enemyAtkType: 1
-    aiName: "\u6587\u9CD0"
-    describe: "\u9C7C\u8EAB\u800C\u9E1F\u7FFC\uFF0C\u82CD\u6587\u800C\u767D\u9996\uFF0C\u8D64\u5599\uFF0C\u5E38\u884C\u897F\u6D77\uFF0C\u6E38\u4E8E\u4E1C\u6D77\uFF0C\u4EE5\u591C\u98DE"
-    lv: 22
-    hp: 3200
-    maxHp: 3200
-    hpReceiveRate: 320
-    atkValue: 720
+    aiName: "\u9E92\u9E9F"
+    describe: "\u5C0F\u578B\u98DF\u8349\u7C7B\u52A8\u7269\uFF0C\u7ECF\u5E38\u5728\u8349\u4E1B\u8DF3\u6765\u8DF3\u53BB\uFF0C\u4E00\u6709\u52A8\u9759\u5BB9\u6613\u9003\u8DD1\uFF0C\u662F\u6C42\u751F\u8005\u521D\u671F\u8089\u7C7B\u98DF\u7269\u6765\u6E90\u4E4B\u4E00\u3002"
+    lv: 20
+    hp: 2500
+    maxHp: 2500
+    hpReceiveRate: 250
+    atkValue: 710
     def: 0
     walkSpeed: 3
     runSpeed: 5
-    exp: 1600
+    exp: 1550
     resetTime: 60
-    territorialLimits: 27
-    safeDistance: 14
-    atkDis: 200
-    prefab: {fileID: 483769328816901587, guid: a7938a552d49612449f452310a6d9e2a, type: 3}
+    territorialLimits: 30
+    safeDistance: 17
+    atkDis: 250
+    prefab: {fileID: 8457304544931274134, guid: e8badd19bebebf04cb88ad7150fe030c, type: 3}
   - enemyType: 18
     enemyAtkType: 2
     aiName: "\u9A73\u725B"
@@ -357,41 +357,23 @@ MonoBehaviour:
     prefab: {fileID: 3018034391333944974, guid: 9adf3e07c8818394a911b11460291cde, type: 3}
   - enemyType: 19
     enemyAtkType: 1
-    aiName: "\u9E92\u9E9F"
-    describe: "\u5C0F\u578B\u98DF\u8349\u7C7B\u52A8\u7269\uFF0C\u7ECF\u5E38\u5728\u8349\u4E1B\u8DF3\u6765\u8DF3\u53BB\uFF0C\u4E00\u6709\u52A8\u9759\u5BB9\u6613\u9003\u8DD1\uFF0C\u662F\u6C42\u751F\u8005\u521D\u671F\u8089\u7C7B\u98DF\u7269\u6765\u6E90\u4E4B\u4E00\u3002"
+    aiName: "\u5C71\u87F9"
+    describe: "\u5BAA\u7FFC\u4E4B\u6C34\uFF0C\u5176\u4E2D\u591A\u5C71\u87F9\uFF0C\u5176\u94B3\u5927\u53EF\u5236\u864E\u8C79\uFF0C\u591A\u6816\u6276\u4E0E\u6CBC\u6CFD\u4E4B\u5730\uFF0C\u98DF\u4E4B\u4F7F\u4EBA\u4E0D\u772F\u3002"
     lv: 25
-    hp: 4600
-    maxHp: 4600
-    hpReceiveRate: 460
-    atkValue: 930
+    hp: 4500
+    maxHp: 4500
+    hpReceiveRate: 450
+    atkValue: 1150
     def: 0
     walkSpeed: 3
     runSpeed: 5
-    exp: 2000
+    exp: 2150
     resetTime: 60
-    territorialLimits: 30
-    safeDistance: 17
-    atkDis: 250
-    prefab: {fileID: 8457304544931274134, guid: e8badd19bebebf04cb88ad7150fe030c, type: 3}
+    territorialLimits: 32
+    safeDistance: 19
+    atkDis: 220
+    prefab: {fileID: 4734345283654714226, guid: 0846fbbec902f2c4d827f3037eeecfad, type: 3}
   - enemyType: 20
-    enemyAtkType: 1
-    aiName: "\u72EE\u9E6B"
-    describe: "\u897F\u65B9\u4E4B\u9E1F\uFF0C\u9E1F\u517D\u72EE\u8EAB\u9E70\u722A\uFF0C\u5584\u6597\uFF0C\u559C\u98DF\u9A6C\u3002"
-    lv: 27
-    hp: 5700
-    maxHp: 5700
-    hpReceiveRate: 570
-    atkValue: 1100
-    def: 0
-    walkSpeed: 3
-    runSpeed: 5
-    exp: 2350
-    resetTime: 60
-    territorialLimits: 31
-    safeDistance: 18
-    atkDis: 300
-    prefab: {fileID: 1063233700382376022, guid: a9e352d1c7b5ad640b22c97153250ae4, type: 3}
-  - enemyType: 21
     enemyAtkType: 1
     aiName: "\u86CA\u96D5"
     describe: "\u5317\u65B9\u6709\u9C7C,\u5176\u540D\u4E3A\u9CB2,\u6276\u6447\u76F4\u4E0A\u4E5D\u4E07\u91CC"
@@ -399,7 +381,7 @@ MonoBehaviour:
     hp: 6000
     maxHp: 6000
     hpReceiveRate: 600
-    atkValue: 1250
+    atkValue: 1300
     def: 0
     walkSpeed: 4
     runSpeed: 6
@@ -409,50 +391,32 @@ MonoBehaviour:
     safeDistance: 19
     atkDis: 300
     prefab: {fileID: 6513191969198538145, guid: fa2a96580c82bdd4cb96666a8fbff564, type: 3}
-  - enemyType: 22
+  - enemyType: 21
     enemyAtkType: 1
-    aiName: "\u5C71\u87F9"
-    describe: "\u5BAA\u7FFC\u4E4B\u6C34\uFF0C\u5176\u4E2D\u591A\u5C71\u87F9\uFF0C\u5176\u94B3\u5927\u53EF\u5236\u864E\u8C79\uFF0C\u591A\u6816\u6276\u4E0E\u6CBC\u6CFD\u4E4B\u5730\uFF0C\u98DF\u4E4B\u4F7F\u4EBA\u4E0D\u772F\u3002"
+    aiName: "\u767D\u864E"
+    describe: "\u5317\u65B9\u6709\u9C7C,\u5176\u540D\u4E3A\u9CB2,\u6276\u6447\u76F4\u4E0A\u4E5D\u4E07\u91CC"
     lv: 30
-    hp: 8400
-    maxHp: 8400
-    hpReceiveRate: 840
-    atkValue: 1450
+    hp: 8000
+    maxHp: 8000
+    hpReceiveRate: 800
+    atkValue: 1500
     def: 0
-    walkSpeed: 3
-    runSpeed: 5
-    exp: 2600
+    walkSpeed: 4
+    runSpeed: 6
+    exp: 2800
     resetTime: 60
-    territorialLimits: 32
-    safeDistance: 19
-    atkDis: 220
-    prefab: {fileID: 4734345283654714226, guid: 0846fbbec902f2c4d827f3037eeecfad, type: 3}
-  - enemyType: 23
-    enemyAtkType: 2
-    aiName: "\u731B\u72B8"
-    describe: "\u8EAB\u9AD8\u4F53\u58EE\uFF0C\u6709\u7C97\u58EE\u7684\u817F\uFF0C\u8EAB\u4F53\u4E0A\u8986\u76D6\u7740\u539A\u539A\u7684\u76AE\u6BDB\u3002\u522B\u9760\u592A\u8FD1\uFF0C\u5C0F\u5FC3\u5B83\u8E29\u4F60\u4E00\u811A\u3002"
-    lv: 33
-    hp: 9500
-    maxHp: 9500
-    hpReceiveRate: 950
-    atkValue: 1550
-    def: 0
-    walkSpeed: 3
-    runSpeed: 5
-    exp: 3000
-    resetTime: 60
-    territorialLimits: 33
-    safeDistance: 20
-    atkDis: 420
-    prefab: {fileID: 6205927652016545164, guid: 0a399ecde23cb934baf1f6ad3b69a4eb, type: 3}
-  - enemyType: 24
+    territorialLimits: 35
+    safeDistance: 15
+    atkDis: 300
+    prefab: {fileID: 77334390704542479, guid: 20753151981d37948b86cb18e5118f58, type: 3}
+  - enemyType: 22
     enemyAtkType: 1
     aiName: "\u6731\u538C"
     describe: "\u5317\u65B9\u6709\u9C7C,\u5176\u540D\u4E3A\u9CB2,\u6276\u6447\u76F4\u4E0A\u4E5D\u4E07\u91CC"
-    lv: 35
-    hp: 10000
-    maxHp: 10000
-    hpReceiveRate: 1000
+    lv: 32
+    hp: 8800
+    maxHp: 8800
+    hpReceiveRate: 880
     atkValue: 1650
     def: 0
     walkSpeed: 4
@@ -463,47 +427,65 @@ MonoBehaviour:
     safeDistance: 19
     atkDis: 300
     prefab: {fileID: 324550420536652646, guid: 2d681acf229ee6843b91b84376c1fc93, type: 3}
+  - enemyType: 23
+    enemyAtkType: 2
+    aiName: "\u7384\u6B66"
+    describe: "\u5317\u65B9\u6709\u9C7C,\u5176\u540D\u4E3A\u9CB2,\u6276\u6447\u76F4\u4E0A\u4E5D\u4E07\u91CC"
+    lv: 35
+    hp: 10000
+    maxHp: 10000
+    hpReceiveRate: 1000
+    atkValue: 1750
+    def: 0
+    walkSpeed: 4
+    runSpeed: 6
+    exp: 3390
+    resetTime: 60
+    territorialLimits: 35
+    safeDistance: 15
+    atkDis: 300
+    prefab: {fileID: 5700730205489667417, guid: 9ff21a368a847e74f980818032ed81c8, type: 3}
+  - enemyType: 24
+    enemyAtkType: 2
+    aiName: "\u731B\u72B8"
+    describe: "\u8EAB\u9AD8\u4F53\u58EE\uFF0C\u6709\u7C97\u58EE\u7684\u817F\uFF0C\u8EAB\u4F53\u4E0A\u8986\u76D6\u7740\u539A\u539A\u7684\u76AE\u6BDB\u3002\u522B\u9760\u592A\u8FD1\uFF0C\u5C0F\u5FC3\u5B83\u8E29\u4F60\u4E00\u811A\u3002"
+    lv: 36
+    hp: 12550
+    maxHp: 12550
+    hpReceiveRate: 1255
+    atkValue: 1950
+    def: 0
+    walkSpeed: 3
+    runSpeed: 5
+    exp: 3600
+    resetTime: 60
+    territorialLimits: 33
+    safeDistance: 20
+    atkDis: 420
+    prefab: {fileID: 6205927652016545164, guid: 0a399ecde23cb934baf1f6ad3b69a4eb, type: 3}
   - enemyType: 25
     enemyAtkType: 1
     aiName: "\u5730\u9F99"
     describe: "\u8EAB\u578B\u77EB\u6377\uFF0C\u6027\u60C5\u51F6\u6B8B\u7684\u98DF\u8089\u9F99\u3002\u5E38\u5E38\u4E09\u4E24\u53EA\u7ED3\u5BF9\u7684\u8FDB\u884C\u72E9\u730E\uFF0C\u9047\u5230\u5B83\u4EEC\u8981\u5C0F\u5FC3\u88AB\u540E\u65B9\u5077\u88AD\u3002"
-    lv: 37
-    hp: 13000
-    maxHp: 13000
-    hpReceiveRate: 1300
-    atkValue: 1800
+    lv: 38
+    hp: 14000
+    maxHp: 14000
+    hpReceiveRate: 1400
+    atkValue: 2150
     def: 0
     walkSpeed: 3
     runSpeed: 5
-    exp: 3300
+    exp: 3800
     resetTime: 60
     territorialLimits: 34
     safeDistance: 25
     atkDis: 320
     prefab: {fileID: 587250092691285333, guid: dd19c2de71d6074498fd86a1cca2ee04, type: 3}
   - enemyType: 26
-    enemyAtkType: 2
-    aiName: "\u7280\u6E20"
-    describe: "\u4E1C\u5C71\u6709\u517D\uFF0C\u5176\u957F\u6570\u767E\u7C73\uFF0C\u8D1F\u5C71\u800C\u884C\uFF0C\u6709\u4EBA\u5C45\u4E8E\u5176\u80CC\u4E0A\u3002"
-    lv: 40
-    hp: 17500
-    maxHp: 17500
-    hpReceiveRate: 1750
-    atkValue: 2100
-    def: 0
-    walkSpeed: 4
-    runSpeed: 6
-    exp: 3700
-    resetTime: 60
-    territorialLimits: 35
-    safeDistance: 30
-    atkDis: 200
-    prefab: {fileID: 9114430447361198808, guid: 95c5080d858a77241a233e90a0880ecc, type: 3}
-  - enemyType: 27
     enemyAtkType: 1
     aiName: "\u91D1\u4E4C"
     describe: "\u4E1C\u5C71\u6709\u517D\uFF0C\u5176\u957F\u6570\u767E\u7C73\uFF0C\u8D1F\u5C71\u800C\u884C\uFF0C\u6709\u4EBA\u5C45\u4E8E\u5176\u80CC\u4E0A\u3002"
-    lv: 43
+    lv: 40
     hp: 25000
     maxHp: 25000
     hpReceiveRate: 2500
@@ -514,9 +496,27 @@ MonoBehaviour:
     exp: 4000
     resetTime: 60
     territorialLimits: 36
-    safeDistance: 30
+    safeDistance: 15
     atkDis: 300
     prefab: {fileID: 3197784501814647118, guid: 2a654a2d3f344dc4dae86789272431c6, type: 3}
+  - enemyType: 27
+    enemyAtkType: 1
+    aiName: "\u6731\u96C0"
+    describe: "\u5317\u65B9\u6709\u9C7C,\u5176\u540D\u4E3A\u9CB2,\u6276\u6447\u76F4\u4E0A\u4E5D\u4E07\u91CC"
+    lv: 42
+    hp: 28500
+    maxHp: 28500
+    hpReceiveRate: 2850
+    atkValue: 2850
+    def: 0
+    walkSpeed: 6
+    runSpeed: 8
+    exp: 4250
+    resetTime: 60
+    territorialLimits: 32
+    safeDistance: 15
+    atkDis: 300
+    prefab: {fileID: 6048132103465305375, guid: 0e2a12032a1f1944ebabf83a838cd090, type: 3}
   - enemyType: 28
     enemyAtkType: 1
     aiName: "\u9752\u9F99"
@@ -532,6 +532,6 @@ MonoBehaviour:
     exp: 4500
     resetTime: 60
     territorialLimits: 32
-    safeDistance: 30
+    safeDistance: 15
     atkDis: 300
     prefab: {fileID: 5566065507261535125, guid: 476cacff74a7b2147a4febe223e2e303, type: 3}
