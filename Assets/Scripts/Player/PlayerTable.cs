@@ -1,6 +1,5 @@
 using NaughtyAttributes;
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
@@ -161,36 +160,33 @@ public class PlayerTable : ScriptableObject
     [Header("神兽池")]
     [SerializeField]
     public MonsterPool S_Pool;
-
-    public void InitPlayerData(StateType _stateType)
-    {       
+    public void InitPlayerData(StateType _stateType, int index)
+    {
         switch (_stateType)
         {
             case StateType.幼兽:
-                InitData(Y_Pool);
+                InitData(Y_Pool, index);
                 break;
-            case StateType.猛兽:               
-                InitData(M_Pool);
+            case StateType.猛兽:
+                InitData(M_Pool, index);
                 break;
-            case StateType.荒兽:                
-                InitData(H_Pool);
+            case StateType.荒兽:
+                InitData(H_Pool, index);
                 break;
-            case StateType.幻兽:               
-                InitData(A_Pool);
+            case StateType.幻兽:
+                InitData(A_Pool, index);
                 break;
-            case StateType.神兽:              
-                InitData(S_Pool);
-                break;           
-        }                
+            case StateType.神兽:
+                InitData(S_Pool, index);
+                break;
+        }
     }
-
-    List<int> rateList = new List<int>();
-    void InitData(MonsterPool tmpPool)
-    {
-        rateList.Clear();
+  
+    void InitData(MonsterPool tmpPool,int index)
+    {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 1;
+            lv = 10;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
@@ -198,12 +194,8 @@ public class PlayerTable : ScriptableObject
             atkValue = 0;
             def = 0;          
             runSpeed = 0;          
-        }       
-        for (int i = 0; i < tmpPool.Monsters.Length; i++)
-        {
-            rateList.Add(tmpPool.Monsters[i].rate);
-        }        
-        monsterId = tmpPool.Monsters[rand(rateList.ToArray(), 100)].monsterId;
+        }              
+        monsterId = tmpPool.Monsters[index].monsterId;
         hpReceiveRate += tmpPool.hpReceiveRate;
         hp += tmpPool.hp;
         maxHp = hp;
@@ -477,21 +469,6 @@ public class PlayerTable : ScriptableObject
             def += _def;          
         }
         maxExp = _maxExp;
-    }  
-
-    int rand(int[] rate, int total)
-    {
-        int r = UnityEngine.Random.Range(1, total + 1);
-        int t = 0;
-        for (int i = 0; i < rate.Length; i++)
-        {
-            t += rate[i];
-            if (r < t)
-            {
-                return i;
-            }
-        }
-        return 0;
     }    
 }
 
@@ -500,8 +477,7 @@ public class MonsterData
 {
     public MonsterId monsterId;//类型
     public string name;   //名字   
-    public string describe;//描述
-    public int rate;//孵化概率
+    public string describe;//描述    
     public Vector3 originalScale;
     public float atkRadius;
     public float cameraHight;   

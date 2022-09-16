@@ -90,6 +90,6 @@ public enum StateType
 
 public enum ItemType
 {
-    Æ»¹û,
+    ÑªÁú¹û,
     Ñ©Á«,   
 }

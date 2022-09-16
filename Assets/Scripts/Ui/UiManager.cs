@@ -164,7 +164,7 @@ public class UiManager : MonoBehaviour
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
         {
             PlayerTable.Instance.stateType = StateType.Ó×ÊÞ;
-            PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
+            PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, Random.Range(0, 3));
         }         
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         if (PlayerModel.name.Equals("Ê¨ðÕ(Clone)"))

@@ -43,7 +43,7 @@ public class GameManager : MonoBehaviour
     // 自定义变量
     public GameObject EggPopPanel;
     public ItemPanel itemPanel;
-
+    public RoleSelectPanel selectPanel;
 
     private void Init()
     {
@@ -59,6 +59,7 @@ public class GameManager : MonoBehaviour
         BossTipPanel.SetActive(false);
         BossFightPanel.gameObject.SetActive(false);
         itemPanel.gameObject.SetActive(false);
+        selectPanel.gameObject.SetActive(false);
     }
 
     public void Turn()
@@ -98,7 +99,7 @@ public class GameManager : MonoBehaviour
                      tmpItem.BeEat();
                      switch (tmpItem.ItemType)
                      {
-                         case ItemType.苹果:
+                         case ItemType.血龙果:
                              Debug.Log("玩家加血!!!");
                              PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)(PlayerTable.Instance.maxHp / 10), PlayerCtrl.Instance.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
                              if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
@@ -108,7 +109,6 @@ public class GameManager : MonoBehaviour
                                      PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                                  Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
                              }
-
                              break;
                          case ItemType.雪莲:
                              break;

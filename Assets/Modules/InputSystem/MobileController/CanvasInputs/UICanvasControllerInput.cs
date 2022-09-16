@@ -50,8 +50,7 @@ public class UICanvasControllerInput : MonoBehaviour
 
         ChallengeTip.SetActive(false);
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
-        Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
-        Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
+        Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });       
         Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
         Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
         Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
@@ -133,11 +132,13 @@ public class UICanvasControllerInput : MonoBehaviour
             "ÂÖ»Ø×ªÊÀ");
         });
         EvolveBtn.onClick.AddListener(delegate {
+            PlayerCtrl.Instance.isGod = true;
             EvolveBtn.enabled = false;
             MusicManager.Instance.PlaySound(7);
             ADManager._instance.onEvent("clickEvolution");
             PlayerCtrl.Instance.canMove = false;
-            Messenger.Broadcast("StartBigUp");
+            GameManager.Instance.selectPanel.gameObject.SetActive(true);
+            EvolveBtn.gameObject.SetActive(false);
         });
         EatBtn.onClick.AddListener(delegate
         {
