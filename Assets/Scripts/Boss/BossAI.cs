@@ -548,7 +548,9 @@ public class BossAI : BaseAi
        // PlaySound(run);
         //  Debug.Log("PlayRunSound");
     }
+    public void HurtAnimEvent() { }
 
+    public void HurtAnimOverEvent() { anim.SetBool("isDizzy", false); }
     public void Rise()
     {
         anim.SetBool("takeOff", false);

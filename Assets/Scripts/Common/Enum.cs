@@ -77,6 +77,11 @@ public enum MonsterId
     ÖòÁú,  
     ÇàÁú,   
     ÖìÈ¸,
+
+    ¾ŞĞ«,
+    °×Ô³,
+    »ğÁú,
+    ¾Şöï,
 }
 
 public enum StateType

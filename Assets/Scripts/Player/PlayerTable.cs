@@ -127,7 +127,6 @@ public class PlayerTable : ScriptableObject
     {
         get { return GetMonsterData(stateType, monsterId).describe; }
     }
-
     public float skillCd
     {
         get { return GetMonsterData(stateType, monsterId).skillCd; }
