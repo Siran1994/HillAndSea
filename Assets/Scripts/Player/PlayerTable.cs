@@ -73,7 +73,11 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetFloat("runSpeed", 6); }
         set { PlayerPrefs.SetFloat("runSpeed", value); PlayerPrefs.Save(); }
-    }   
+    }
+    public float AtkRadius
+    {
+        get { return GetMonsterData(stateType, monsterId).atkRadius; }       
+    }
     public Vector3 originalScale
     {
         get { return PlayerPrefsTool.GetVector3("originalScale"); }
@@ -181,7 +185,7 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 40;
+            lv = 10;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
@@ -473,7 +477,8 @@ public class MonsterData
     public MonsterId monsterId;//类型
     public string name;   //名字   
     public string describe;//描述    
-    public Vector3 originalScale;   
+    public Vector3 originalScale;
+    public float atkRadius;
     public float cameraHight;   
     public float cameraDis;
     public float cameraOffset;

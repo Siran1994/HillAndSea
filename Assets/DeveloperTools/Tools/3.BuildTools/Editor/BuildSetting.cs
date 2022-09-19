@@ -33,16 +33,16 @@ public class BuildSetting
     public static void OtherSetting()
     {
         //设置横竖屏
-        //if (Screen.width > Screen.height)
+        if (Screen.width > Screen.height)
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
-       // else
-           // PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+        else
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
 
         PlayerSettings.Android.renderOutsideSafeArea = true;//适配刘海和水滴屏
-        //if (GameConfig.Instance.islockFPS)
-        //    QualitySettings.vSyncCount = 1;//0 开启锁帧
-        //else
-        //    QualitySettings.vSyncCount = 0;//0 无锁模式
+        if (GameConfig.Instance.islockFPS)
+            QualitySettings.vSyncCount = 1;//0 开启锁帧
+        else
+            QualitySettings.vSyncCount = 0;//0 无锁模式
        
         PlayerSettings.muteOtherAudioSources = true;//禁用App后台音频 
 
@@ -53,7 +53,7 @@ public class BuildSetting
         PlayerSettings.productName = GetAppName();//项目名
 
         //去掉未使用到的引擎代码（IOS 会奔溃）
-        PlayerSettings.stripEngineCode = true;
+        PlayerSettings.stripEngineCode = false;
 
         PlayerSettings.runInBackground = true;//后台运行         
     }
