@@ -482,11 +482,11 @@ public class MonsterData
     public float cameraHight; //相机高度  
     public float cameraDis;//相机距离
     public float cameraOffset;//相机偏移值
-    [ShowAssetPreview(64, 64)]
+    [ShowAssetPreview(32, 32)]
     public Sprite headPortrait;//怪物头像
-    [ShowAssetPreview(64, 64)]
+    [ShowAssetPreview(32, 32)]
     public GameObject prefab;//模型
-    [ShowAssetPreview(64, 64)]
+    [ShowAssetPreview(32, 32)]
     public GameObject skill;//技能   
     public string skillDesc;//技能介绍
     public float skillCd;//技能CD 
