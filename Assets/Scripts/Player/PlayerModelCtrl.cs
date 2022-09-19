@@ -6,8 +6,10 @@ using StarterAssets;
 public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
+    public float AtkRadius = 2.5f;
     GameObject SkillGo;
-    Skill skill;
+    Skill skill;    
+
     #region Ö¡ÊÂ¼þ
 
     private void Start()
@@ -56,7 +58,7 @@ public class PlayerModelCtrl : MonoBehaviour
     
     public void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(AtkPos.position, PlayerTable.Instance.AtkRadius);
+        Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
     }   
     bool isFirst = true;
 
@@ -68,7 +70,7 @@ public class PlayerModelCtrl : MonoBehaviour
             skill.SetFree();
         else
         {
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
@@ -165,7 +167,7 @@ public class PlayerModelCtrl : MonoBehaviour
             skill.SetFree();
         else
         {
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, PlayerTable.Instance.AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie") | 1 << LayerMask.NameToLayer("EggDie"));
+            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie") | 1 << LayerMask.NameToLayer("EggDie"));
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)

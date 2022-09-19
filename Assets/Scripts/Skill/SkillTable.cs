@@ -29,6 +29,5 @@ public class SkillTable : ScriptableObject
 public struct SkillInfo
 {    
     public GameObject skillPrefab;//技能   
-    public Sprite skillIcon;//技能图标
     public float skillCd;//技能CD 
 }

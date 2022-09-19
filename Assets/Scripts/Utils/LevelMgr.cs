@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 using System.Diagnostics;
 using DG.Tweening;
 using UnityEngine.UI;
+using UnityEditor;
+
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(-999)]

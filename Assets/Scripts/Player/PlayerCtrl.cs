@@ -67,12 +67,12 @@ public class PlayerCtrl : MonoBehaviour
     {        
         RunSpeed = PlayerTable.Instance.runSpeed;
         PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name == "ÎÄ÷¥(Clone)") //Ê¨ðÕ(Clone)
-            PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
-        else if (PlayerModel.name == "Ê¨ðÕ(Clone)"|| PlayerModel.name == "¼¦ÉßÊÞ(Clone)")
+        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);       
+        if (PlayerModel.name == "¾Þöï(Clone)") //Ê¨ðÕ(Clone)
+            PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
+        else if (PlayerModel.name == "¼¦ÉßÊÞ(Clone)")
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
-        else if (PlayerModel.name == "ÖòÁú(Clone)" || PlayerModel.name == "Ê¨ðÕ(Clone)")
+        else if (PlayerModel.name == "ÖòÁú(Clone)")
             PlayerModel.transform.localPosition = new Vector3(0, 0.1f, 0f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
