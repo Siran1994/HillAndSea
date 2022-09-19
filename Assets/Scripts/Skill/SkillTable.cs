@@ -1,6 +1,5 @@
+using NaughtyAttributes;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create SkillTable", fileName = "SkillTable")]
@@ -28,6 +27,8 @@ public class SkillTable : ScriptableObject
 [Serializable]
 public struct SkillInfo
 {    
-    public GameObject skillPrefab;//技能   
+    public GameObject skillPrefab;//技能 
+    [ShowAssetPreview(64, 64)]
+    public Sprite skillIcon;//技能图标
     public float skillCd;//技能CD 
 }

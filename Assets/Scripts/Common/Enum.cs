@@ -42,7 +42,12 @@ public enum EnemyType
     ½ğÎÚ,  //40   
     ÖìÈ¸, //42
     ÇàÁú, //45  
-  
+
+    ¾«ÎÀ,//37
+    µ±¿µ,
+    ½Æ,
+    Òí»¢,//27
+    °×Ôó,
 }
 public enum EffectType
 {
@@ -82,6 +87,15 @@ public enum MonsterId
     °×Ô³,
     »ğÁú,
     ¾Şöï,
+
+    ÃÍáï,
+    ¾«ÎÀ,
+    ÷¢Å£,
+    ¼Ä¾ÓĞ·,
+    µ±¿µ,
+    ½Æ,
+    Òí»¢,
+    °×Ôó,
 }
 
 public enum StateType
@@ -97,4 +111,11 @@ public enum ItemType
 {
     ÑªÁú¹û,
     Ñ©Á«,   
+}
+
+public enum CardType
+{
+    ÆÕÍ¨,
+    Ï¡ÓĞ,
+    ÉñÆ÷
 }

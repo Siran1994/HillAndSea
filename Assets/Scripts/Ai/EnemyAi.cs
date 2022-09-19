@@ -369,10 +369,10 @@ public class EnemyAi : BaseAi
                 {
                     anim.speed = 1;                   
                     SetEnemyState(AIState.EscapeOver);
-                    if (CheckClipName("Idle_02"))
-                        anim.Play("Idle_02");
+                    if (CheckClipName("Run_1"))
+                        anim.Play("Run_1");
                     else
-                        anim.Play("Idle_1");
+                        anim.Play("Walk_1");
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
                 }

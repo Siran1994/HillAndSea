@@ -73,11 +73,7 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetFloat("runSpeed", 6); }
         set { PlayerPrefs.SetFloat("runSpeed", value); PlayerPrefs.Save(); }
-    }
-    public float AtkRadius
-    {
-        get { return GetMonsterData(stateType, monsterId).atkRadius; }       
-    }
+    }   
     public Vector3 originalScale
     {
         get { return PlayerPrefsTool.GetVector3("originalScale"); }
@@ -195,12 +191,12 @@ public class PlayerTable : ScriptableObject
             runSpeed = 0;          
         }              
         monsterId = tmpPool.Monsters[index].monsterId;
-        hpReceiveRate += tmpPool.hpReceiveRate;
-        hp += tmpPool.hp;
+        hpReceiveRate += GetMonsterData(stateType, monsterId).hpReceiveRate;
+        hp += GetMonsterData(stateType, monsterId).hp;
         maxHp = hp;
-        atkValue += tmpPool.atkValue;
-        def += tmpPool.def;      
-        runSpeed = tmpPool.runSpeed;
+        atkValue += GetMonsterData(stateType, monsterId).atkValue;
+        def += GetMonsterData(stateType, monsterId).def;      
+        runSpeed = GetMonsterData(stateType, monsterId).runSpeed;
         originalScale = GetMonsterData(stateType, monsterId).originalScale;
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
@@ -477,17 +473,22 @@ public class MonsterData
     public MonsterId monsterId;//类型
     public string name;   //名字   
     public string describe;//描述    
-    public Vector3 originalScale;
-    public float atkRadius;
-    public float cameraHight;   
-    public float cameraDis;
-    public float cameraOffset;
+    public float hp;//初始血量
+    public float hpReceiveRate;//恢复速度
+    public float atkValue;//攻击力
+    public float def;//防御   
+    public float runSpeed;//奔跑速度  
+    public Vector3 originalScale;//初始比例大小   
+    public float cameraHight; //相机高度  
+    public float cameraDis;//相机距离
+    public float cameraOffset;//相机偏移值
     [ShowAssetPreview(64, 64)]
-    public Sprite headPortrait;
+    public Sprite headPortrait;//怪物头像
     [ShowAssetPreview(64, 64)]
     public GameObject prefab;//模型
     [ShowAssetPreview(64, 64)]
     public GameObject skill;//技能   
+    public string skillDesc;//技能介绍
     public float skillCd;//技能CD 
 }
 
@@ -496,10 +497,5 @@ public class MonsterPool
 {
     [Header("基础属性")]
     public StateType stateType;//阶段   
-    public float hp;//初始血量
-    public float hpReceiveRate;//恢复速度
-    public float atkValue;//攻击力
-    public float def;//防御   
-    public float runSpeed;//奔跑速度   
     public MonsterData[] Monsters;   
 }
