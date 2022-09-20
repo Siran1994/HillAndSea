@@ -181,7 +181,7 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 10;
+            lv = 40;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;

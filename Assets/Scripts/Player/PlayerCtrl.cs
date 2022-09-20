@@ -203,33 +203,38 @@ public class PlayerCtrl : MonoBehaviour
     public bool SkillComplete = true;
     //¼¼ÄÜ
     public void Skill()
-    {       
+    {
+        SkillComplete = false;
         SetFreeSkill = true;
         _animator.Play("Atk_1");
+        TimeManager.DelayCallBack(1.5f, delegate { SkillComplete = true; });
     }
 
     //¹¥»÷
     bool isAtkCD = true;
     public void Attack()
     {
-        SetFreeSkill = false;
-        ADManager._instance.onEvent("firstAttack");
-        if (isAtkCD && isDie == false && SkillComplete)
+        if (SkillComplete)
         {
-            isAtkCD = false;
-            if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
-                _animator.Play("Atk_2");
-            else
+            SetFreeSkill = false;
+            ADManager._instance.onEvent("firstAttack");
+            if (isAtkCD && isDie == false)
             {
-                var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
-                if (CheckClipName(atkString))
-                    _animator.Play(atkString);
+                isAtkCD = false;
+                if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
+                    _animator.Play("Atk_2");
                 else
-                    _animator.Play("Atk_1");
+                {
+                    var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
+                    if (CheckClipName(atkString))
+                        _animator.Play(atkString);
+                    else
+                        _animator.Play("Atk_1");
+                }
+                Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
             }
-            Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
-        }
-        isAutoRecive = false;            
+            isAutoRecive = false;
+        }                  
     }
     //ÍÌÊÉ
     public void Eat()

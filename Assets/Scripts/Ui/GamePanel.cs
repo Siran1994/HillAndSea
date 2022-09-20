@@ -205,6 +205,7 @@ public class GamePanel : MonoBehaviour
    
     void BigUp(int index)//¹ÖÎï½ø½×
     {
+        MusicManager.Instance.PlaySound(7);
         GameObject effct = null;
         if (effct == null && !ClassProgressObj.activeSelf)
         {
@@ -238,6 +239,8 @@ public class GamePanel : MonoBehaviour
                          PlayerCtrl.Instance.InitInfo(true);                       
 
                          PlayerCtrl.Instance.canMove = true;
+
+                         Messenger.Broadcast("BigUpSuccess");
 
                          InitData();
 

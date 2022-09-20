@@ -49,6 +49,7 @@ public class UICanvasControllerInput : MonoBehaviour
         Skill();
 
         ChallengeTip.SetActive(false);
+        Messenger.AddListener("BigUpSuccess", delegate { SkillBtn.enabled = true; });
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });       
         Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
@@ -134,7 +135,7 @@ public class UICanvasControllerInput : MonoBehaviour
         EvolveBtn.onClick.AddListener(delegate {
             PlayerCtrl.Instance.isGod = true;
             EvolveBtn.enabled = false;
-            MusicManager.Instance.PlaySound(7);
+            MusicManager.Instance.PlaySound(12);
             ADManager._instance.onEvent("clickEvolution");
             PlayerCtrl.Instance.canMove = false;
             GameManager.Instance.selectPanel.gameObject.SetActive(true);

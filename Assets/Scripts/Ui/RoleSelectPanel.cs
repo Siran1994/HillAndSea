@@ -64,6 +64,7 @@ public class RoleSelectPanel : MonoBehaviour
                     roleItems[i].RoleName.text = PlayerTable.Instance.M_Pool.Monsters[i].name;
                     roleItems[i].RoleIcon.sprite = PlayerTable.Instance.M_Pool.Monsters[i].headPortrait;
                     roleItems[i].RoleDesc.text = PlayerTable.Instance.M_Pool.Monsters[i].describe;
+                    roleItems[i].index = i;
                 }                
                 break;
             case StateType.ªƒ ﬁ:
@@ -72,6 +73,7 @@ public class RoleSelectPanel : MonoBehaviour
                     roleItems[i].RoleName.text = PlayerTable.Instance.H_Pool.Monsters[i].name;
                     roleItems[i].RoleIcon.sprite = PlayerTable.Instance.H_Pool.Monsters[i].headPortrait;
                     roleItems[i].RoleDesc.text = PlayerTable.Instance.H_Pool.Monsters[i].describe;
+                    roleItems[i].index = i;
                 }
                 break;
             case StateType.ª√ ﬁ:
@@ -80,6 +82,7 @@ public class RoleSelectPanel : MonoBehaviour
                     roleItems[i].RoleName.text = PlayerTable.Instance.A_Pool.Monsters[i].name;
                     roleItems[i].RoleIcon.sprite = PlayerTable.Instance.A_Pool.Monsters[i].headPortrait;
                     roleItems[i].RoleDesc.text = PlayerTable.Instance.A_Pool.Monsters[i].describe;
+                    roleItems[i].index = i;
                 }
                 break;
             case StateType.…Ò ﬁ:
@@ -88,6 +91,7 @@ public class RoleSelectPanel : MonoBehaviour
                     roleItems[i].RoleName.text = PlayerTable.Instance.S_Pool.Monsters[i].name;
                     roleItems[i].RoleIcon.sprite = PlayerTable.Instance.S_Pool.Monsters[i].headPortrait;
                     roleItems[i].RoleDesc.text = PlayerTable.Instance.S_Pool.Monsters[i].describe;
+                    roleItems[i].index = i;
                 }
                 break;             
         }

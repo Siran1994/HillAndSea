@@ -16,25 +16,29 @@ public class Skill : MonoBehaviour
 
     public void SetFree()
     {
-        PlayerCtrl.Instance.SkillComplete = false;
-
         SkillInstance.SetActive(true);
         if (isFollow)
-            TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
-        else
         {
-            PlayerCtrl.Instance.SkillComplete = true;
+            TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
+            if (SkillName == "ÈÛÑÒÍÂÏ¢")
+            {
+                SkillInstance.transform.parent = FindObjectOfType<PlayerModelCtrl>().AtkPos;
+                SkillInstance.transform.localPosition = Vector3.zero;
+            }
+        }           
+        else
+        {            
             SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
             if (SkillName == "·çÀ×Õðµ´")
                 SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.4f, 0);
             else if (SkillName == "»¢Ð¥ÁúÅØ")
             {
                 SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 4f + new Vector3(0, 4, 0);
-            }
+            }           
             else
                 SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 2 + new Vector3(0, 0.2f, 0);
 
-            if (SkillName == "µØ±¬" || SkillName == "±¬ÁÑ½¦")
+            if (SkillName == "º¶µØ" || SkillName == "±¬ÁÑ½¦" || SkillName == "ÕðµØ")
             {
             }
             else
