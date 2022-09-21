@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 104279127}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 3.4}
+  m_LocalPosition: {x: 0, y: 0, z: 2.87}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 5615861692660033281}
@@ -43,10 +43,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SkillArea: 5
+  SkillArea: 6
   hitCount: 2
   isDelay: 1
-  delayTime: 0.5
+  delayTime: 0.3
 --- !u!1 &807410120626973099
 GameObject:
   m_ObjectHideFlags: 0
@@ -72,9 +72,10 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 807410120626973099}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 3.42}
+  m_LocalPosition: {x: 0, y: 0, z: 4.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 2804483641828949906}
   m_Father: {fileID: 7202134559248175156}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -90,10 +91,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SkillArea: 5
+  SkillArea: 6
   hitCount: 2
   isDelay: 1
-  delayTime: 0.5
+  delayTime: 0.3
+--- !u!1 &5208566698130408249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2804483641828949906}
+  - component: {fileID: 9007670373390524200}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2804483641828949906
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5208566698130408249}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.07}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 365268508680656857}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9007670373390524200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5208566698130408249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SkillArea: 6
+  hitCount: 2
+  isDelay: 1
+  delayTime: 0.6
 --- !u!1 &5615861692660191547
 GameObject:
   m_ObjectHideFlags: 0
@@ -244,8 +292,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 6
-      minScalar: 4
+      scalar: 6.5
+      minScalar: 4.5
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -4964,8 +5012,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 7
-      minScalar: 4
+      scalar: 7.5
+      minScalar: 4.5
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -9516,7 +9564,7 @@ Transform:
   m_GameObject: {fileID: 5615861692660231169}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_Children:
   - {fileID: 5615861692660027413}
   - {fileID: 5615861692659985165}
@@ -9661,7 +9709,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 6
+      scalar: 6.5
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -14453,8 +14501,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 3.8
-      minScalar: 2.8
+      scalar: 4
+      minScalar: 3
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -19072,6 +19120,53 @@ MonoBehaviour:
   SkillImg: {fileID: 21300000, guid: 74095f47314a310418fa50f55629a433, type: 3}
   SkillCD: 3
   isFollow: 1
+--- !u!1 &6035734102464490547
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 930379931479817550}
+  - component: {fileID: 65630408939189336}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &930379931479817550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6035734102464490547}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.07}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 8588030198794410484}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &65630408939189336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6035734102464490547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SkillArea: 6
+  hitCount: 2
+  isDelay: 1
+  delayTime: 0.6
 --- !u!1 &6268735396662786556
 GameObject:
   m_ObjectHideFlags: 0
@@ -19097,9 +19192,10 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6268735396662786556}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 3.42}
+  m_LocalPosition: {x: 0, y: 0, z: 4.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 930379931479817550}
   m_Father: {fileID: 7202134559248175156}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -19115,10 +19211,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SkillArea: 5
+  SkillArea: 6
   hitCount: 2
   isDelay: 1
-  delayTime: 0.5
+  delayTime: 0.3
 --- !u!1 &6503780003764292202
 GameObject:
   m_ObjectHideFlags: 0

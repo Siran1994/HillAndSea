@@ -1,0 +1,107 @@
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PropSelectPanel : MonoBehaviour
+{
+    public Button DefaultBtn;
+    public Button SelectBtn1;
+    public Button SelectBtn2;
+    public Button RefashBtn;
+
+    public RoleItem[] propItems;
+
+    public PropCardTable propCardTable;
+
+
+    private void Start()
+    {
+        DefaultBtn.onClick.AddListener(delegate
+        {
+            addProp(propCardTable.NorCardPool, propItems[0].index);
+            ClosePanel();
+        });
+        SelectBtn1.onClick.AddListener(delegate
+        {
+            addProp(propCardTable.RareCardPool, propItems[1].index);
+            ClosePanel();
+        });
+        SelectBtn2.onClick.AddListener(delegate
+        {
+            addProp(propCardTable.BestCardPool, propItems[2].index);
+            ClosePanel();
+        });
+        RefashBtn.onClick.AddListener(delegate
+        {
+            DisPlayPropInfo();
+        });
+    }
+
+    void InitPropItem()
+    {
+        DisPlayPropInfo();
+    }
+
+    public void DisPlayPropInfo()
+    {
+        int index1 = Random.Range(0, propCardTable.NorCardPool.Length);
+        propItems[0].RoleName.text = propCardTable.NorCardPool[index1].cardName;
+        propItems[0].RoleIcon.sprite = propCardTable.NorCardPool[index1].cardIcon;
+        propItems[0].RoleDesc.text = propCardTable.NorCardPool[index1].cardDesc;
+        propItems[0].index = index1;
+
+        int index2 = Random.Range(0, propCardTable.RareCardPool.Length);
+        propItems[1].RoleName.text = propCardTable.RareCardPool[index2].cardName;
+        propItems[1].RoleIcon.sprite = propCardTable.RareCardPool[index2].cardIcon;
+        propItems[1].RoleDesc.text = propCardTable.RareCardPool[index2].cardDesc;
+        propItems[1].index = index2;
+
+        int index3 = Random.Range(0, propCardTable.BestCardPool.Length);
+        propItems[2].RoleName.text = propCardTable.BestCardPool[index3].cardName;
+        propItems[2].RoleIcon.sprite = propCardTable.BestCardPool[index3].cardIcon;
+        propItems[2].RoleDesc.text = propCardTable.BestCardPool[index3].cardDesc;
+        propItems[2].index = index3;
+    }
+
+    public void addProp(CardInfo[] cardInfos,int index)
+    {
+        PlayerTable.Instance.atkValue +=
+            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * (1 + cardInfos[index].addAtk);
+        PlayerTable.Instance.def +=
+            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def * (1 + cardInfos[index].addDef);
+        PlayerTable.Instance.maxHp +=
+            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * (1 + cardInfos[index].addHpMax);
+        Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
+
+        PlayerTable.Instance.originalScale += Vector3.one * cardInfos[index].addVolume;
+        PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
+
+        PlayerTable.Instance.skillDamage += cardInfos[index].addSkillDamage;
+
+        PlayerTable.Instance.runSpeed += cardInfos[index].addMoveSpeed;
+
+        PlayerTable.Instance.skillCD -= PlayerTable.Instance.skillCd * (1 + cardInfos[index].reduceSkillCD);
+
+        Debug.Log("技能CD:"+PlayerTable.Instance.skillCD);
+        Debug.Log("技能伤害系数:" + PlayerTable.Instance.skillDamage);
+        Debug.Log("移动速度:" + PlayerTable.Instance.runSpeed);
+        Debug.Log("怪物体积:" + PlayerTable.Instance.originalScale);
+        Debug.Log("怪物攻击力:" + PlayerTable.Instance.atkValue);
+    }
+
+    
+
+    private void OnEnable()
+    {
+        InitPropItem();
+        transform.localScale = Vector3.one * 0.1f;
+        transform.DOScale(Vector3.one, 0.3f);
+    }
+
+    void ClosePanel()
+    {
+        transform.DOScale(Vector3.zero, 0.3f);
+        gameObject.SetActive(false);
+        PlayerCtrl.Instance.isGod = false;
+    }
+}

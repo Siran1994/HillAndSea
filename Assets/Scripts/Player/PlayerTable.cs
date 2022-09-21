@@ -68,7 +68,19 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetFloat("def", 0); }
         set { PlayerPrefs.SetFloat("def", value); PlayerPrefs.Save(); }
-    }   
+    }
+
+    public float skillDamage
+    {
+        get { return PlayerPrefs.GetFloat("skillDamage", 1); }
+        set { PlayerPrefs.SetFloat("skillDamage", value); PlayerPrefs.Save(); }
+    }
+
+    public float skillCD
+    {
+        get { return PlayerPrefs.GetFloat("skillCD", 5); }
+        set { PlayerPrefs.SetFloat("skillCD", value); PlayerPrefs.Save(); }
+    }
     public float runSpeed
     {
         get { return PlayerPrefs.GetFloat("runSpeed", 6); }
@@ -181,7 +193,7 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 40;
+            lv = 1;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
@@ -201,6 +213,7 @@ public class PlayerTable : ScriptableObject
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
         cameraOffset = GetMonsterData(stateType, monsterId).cameraOffset;
+        skillCD = GetMonsterData(stateType, monsterId).skillCd;
     }   
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)

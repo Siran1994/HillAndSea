@@ -13,8 +13,6 @@ public class RoleSelectPanel : MonoBehaviour
 
     private void Start()
     {
-        InitRoleItem();
-
         DefaultBtn.onClick.AddListener(delegate
         {
             Messenger.Broadcast("StartBigUp", 0);
@@ -57,49 +55,26 @@ public class RoleSelectPanel : MonoBehaviour
             GameManager.Instance.ShowMissonTips("ÒÑ½ø½××î¸ß½×¶Î!");
 
         switch (PlayerTable.Instance.stateType)
-        {           
+        {
             case StateType.ÃÍÊÞ:
-                for (int i = 0; i < 3; i++)
-                {
-                    roleItems[i].RoleName.text = PlayerTable.Instance.M_Pool.Monsters[i].name;
-                    roleItems[i].RoleIcon.sprite = PlayerTable.Instance.M_Pool.Monsters[i].headPortrait;
-                    roleItems[i].RoleDesc.text = PlayerTable.Instance.M_Pool.Monsters[i].describe;
-                    roleItems[i].index = i;
-                }                
+                DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
                 break;
             case StateType.»ÄÊÞ:
-                for (int i = 0; i < 3; i++)
-                {
-                    roleItems[i].RoleName.text = PlayerTable.Instance.H_Pool.Monsters[i].name;
-                    roleItems[i].RoleIcon.sprite = PlayerTable.Instance.H_Pool.Monsters[i].headPortrait;
-                    roleItems[i].RoleDesc.text = PlayerTable.Instance.H_Pool.Monsters[i].describe;
-                    roleItems[i].index = i;
-                }
+                DisPlayRoleInfo(PlayerTable.Instance.H_Pool, true);
                 break;
             case StateType.»ÃÊÞ:
-                for (int i = 0; i < 3; i++)
-                {
-                    roleItems[i].RoleName.text = PlayerTable.Instance.A_Pool.Monsters[i].name;
-                    roleItems[i].RoleIcon.sprite = PlayerTable.Instance.A_Pool.Monsters[i].headPortrait;
-                    roleItems[i].RoleDesc.text = PlayerTable.Instance.A_Pool.Monsters[i].describe;
-                    roleItems[i].index = i;
-                }
+                DisPlayRoleInfo(PlayerTable.Instance.A_Pool, true);
                 break;
             case StateType.ÉñÊÞ:
-                for (int i = 0; i < 3; i++)
-                {
-                    roleItems[i].RoleName.text = PlayerTable.Instance.S_Pool.Monsters[i].name;
-                    roleItems[i].RoleIcon.sprite = PlayerTable.Instance.S_Pool.Monsters[i].headPortrait;
-                    roleItems[i].RoleDesc.text = PlayerTable.Instance.S_Pool.Monsters[i].describe;
-                    roleItems[i].index = i;
-                }
-                break;             
+                DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
+                break;
         }
     }
 
 
     private void OnEnable()
     {
+        InitRoleItem();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
@@ -111,8 +86,15 @@ public class RoleSelectPanel : MonoBehaviour
         PlayerCtrl.Instance.isGod = false;
     }
 
-    public void DisPlayRoleInfo(MonsterPool monsterPool)
+    public void DisPlayRoleInfo(MonsterPool monsterPool, bool isNeedChange = false)
     {
+        if (isNeedChange)
+        {
+            roleItems[0].RoleName.text = monsterPool.Monsters[0].name;
+            roleItems[0].RoleIcon.sprite = monsterPool.Monsters[0].headPortrait;
+            roleItems[0].RoleDesc.text = monsterPool.Monsters[0].describe;
+            roleItems[0].index = 0;
+        }
         int[] indexs = GetRandomSequence2(monsterPool.Monsters.Length, 2);
         for (int i = 0; i < indexs.Length; i++)
         {

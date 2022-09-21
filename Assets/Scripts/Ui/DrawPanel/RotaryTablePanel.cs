@@ -224,8 +224,8 @@ public class RotaryTablePanel : MonoBehaviour
 
             MusicManager.Instance.PlaySound(12);
             // 随机抽中ID
-            //rewardIndex = UnityEngine.Random.Range(0, rewardCellArr.Length);
-            rewardIndex = 0;
+            rewardIndex = UnityEngine.Random.Range(0, rewardCellArr.Length);
+           // rewardIndex = 0;
             //Debug.Log("开始抽奖，本次抽奖随机到的ID是：" + rewardIndex);
 
             IsOnClickPlaying = true;

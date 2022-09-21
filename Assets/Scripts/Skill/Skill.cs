@@ -29,14 +29,14 @@ public class Skill : MonoBehaviour
         else
         {            
             SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
-            if (SkillName == "·çÀ×Õðµ´")
-                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.4f, 0);
-            else if (SkillName == "»¢Ð¥ÁúÅØ")
-            {
+            if (SkillName == "ÁúÖ®ÍÂÏ¢" || SkillName == "ËªÂä")
+                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.5f, 0);
+            else if (SkillName == "ÁúÐ¥ÆÆ")
                 SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 4f + new Vector3(0, 4, 0);
-            }           
+            else if (SkillName == "±ùËª´Ì»÷")
+                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward + new Vector3(0, 0.5f, 0);
             else
-                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 2 + new Vector3(0, 0.2f, 0);
+                SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 2 + new Vector3(0, 0.5f, 0);
 
             if (SkillName == "º¶µØ" || SkillName == "±¬ÁÑ½¦" || SkillName == "ÕðµØ")
             {

@@ -117,5 +117,12 @@ public enum CardType
 {
     普通,
     稀有,
-    神器
+    神话
+}
+public enum MonsterType
+{
+    普通,
+    稀有,
+    神话,
+    史诗
 }

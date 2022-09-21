@@ -12,6 +12,7 @@ public class LevelUpPanel : MonoBehaviour
 
     public void LvUp(int count)
     {
+        PlayerCtrl.Instance.isGod = true;
         gameObject.SetActive(true);
         CurrentLv.text = PlayerPrefs.GetInt("CurrentLv").ToString();      
         CurrentMaxHp.text = ((int)PlayerTable.Instance.maxHp).ToString();

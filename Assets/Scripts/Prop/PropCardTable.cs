@@ -1,23 +1,11 @@
+using NaughtyAttributes;
 using System;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create PropCardTable", fileName = "PropCardTable")]
 [Serializable]
 public class PropCardTable : ScriptableObject
-{
-    private static PropCardTable instance;
-    public static PropCardTable Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                PropCardTable PropCardTable = (PropCardTable)Resources.Load("PropCardTable");
-                instance = PropCardTable;
-            }
-            return instance;
-        }
-    }
+{   
     [Header("普通属性卡牌库")]
     public CardInfo[] NorCardPool;
 
@@ -32,6 +20,8 @@ public class PropCardTable : ScriptableObject
 public struct CardInfo
 {
     public string cardName;
+    [ShowAssetPreview(64, 64)]
+    public Sprite cardIcon;//技能图标
     public string cardDesc;
     public CardType cardType;
     public float addAtk;
@@ -41,5 +31,5 @@ public struct CardInfo
     public float addSkillDamage;
     public float reduceSkillCD;
     public float addMoveSpeed;
-    public float addSkillLv;
+    public float addSkillLv;    
 }

@@ -95,7 +95,7 @@ public class UICanvasControllerInput : MonoBehaviour
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
             float v = PlayerTable.Instance.skillCd;
-            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCd)
+            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD)
                 .OnUpdate(delegate
                 {
                     CDText.text = ((int)v).ToString();
@@ -105,7 +105,7 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.text = "0";
                     CDText.gameObject.SetActive(false);
                 });
-            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCd)
+            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD)
             .OnUpdate(delegate 
             {
                
@@ -246,7 +246,7 @@ public class UICanvasControllerInput : MonoBehaviour
             SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
             SkillBtn.gameObject.SetActive(true);
             SkillBtn.enabled = true;          
-            CDText.text = PlayerTable.Instance.skillCd.ToString();
+            CDText.text = PlayerTable.Instance.skillCD.ToString();
             SKillCD.fillAmount = 1;
             CDText.gameObject.SetActive(false);
             SKillCD.gameObject.SetActive(false);

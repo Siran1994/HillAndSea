@@ -37,7 +37,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                    var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f) / count;
+                    var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * PlayerTable.Instance.skillDamage * UnityEngine.Random.Range(0.85f, 1.15f) / count;
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
                     tmpBossAI.UpdateEnemyHp(damage);
@@ -65,7 +65,7 @@ public class SkillDamage : MonoBehaviour
                 {
                     Debug.Log(colliders[i].name);
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
-                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f) / count;
+                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * PlayerTable.Instance.skillDamage * UnityEngine.Random.Range(0.85f, 1.15f) / count;
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     CurrentEnemy.UpdateEnemyHp(damage);
@@ -93,7 +93,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Prop"))
                 {
                     var CurrentEgg = colliders[i].transform.GetComponent<Egg>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f) / count;
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * UnityEngine.Random.Range(0.85f, 1.15f) / count;
                     if (CurrentEgg.hp <= 0)
                         return;
                     CurrentEgg.hp -= damage;
@@ -121,7 +121,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Hand"))
                 {
                     var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * UnityEngine.Random.Range(0.85f, 1.15f);
                     if (CurrentTrap.hp <= 0)
                         return;
                     CurrentTrap.hp -= damage;
