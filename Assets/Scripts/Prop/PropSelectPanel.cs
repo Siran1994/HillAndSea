@@ -66,11 +66,11 @@ public class PropSelectPanel : MonoBehaviour
     public void addProp(CardInfo[] cardInfos,int index)
     {
         PlayerTable.Instance.atkValue +=
-            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * (1 + cardInfos[index].addAtk);
+            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * cardInfos[index].addAtk;
         PlayerTable.Instance.def +=
-            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def * (1 + cardInfos[index].addDef);
+            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def * cardInfos[index].addDef;
         PlayerTable.Instance.maxHp +=
-            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * (1 + cardInfos[index].addHpMax);
+            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * cardInfos[index].addHpMax;
         Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
 
         PlayerTable.Instance.originalScale += Vector3.one * cardInfos[index].addVolume;
@@ -80,13 +80,15 @@ public class PropSelectPanel : MonoBehaviour
 
         PlayerTable.Instance.runSpeed += cardInfos[index].addMoveSpeed;
 
-        PlayerTable.Instance.skillCD -= PlayerTable.Instance.skillCd * (1 + cardInfos[index].reduceSkillCD);
+        PlayerTable.Instance.skillCD -= PlayerTable.Instance.skillCd * cardInfos[index].reduceSkillCD;
 
         Debug.Log("技能CD:"+PlayerTable.Instance.skillCD);
         Debug.Log("技能伤害系数:" + PlayerTable.Instance.skillDamage);
         Debug.Log("移动速度:" + PlayerTable.Instance.runSpeed);
         Debug.Log("怪物体积:" + PlayerTable.Instance.originalScale);
         Debug.Log("怪物攻击力:" + PlayerTable.Instance.atkValue);
+        Debug.Log("怪物防御:" + PlayerTable.Instance.def);
+        Debug.Log("怪物最大血量:" + PlayerTable.Instance.def);
     }
 
     
