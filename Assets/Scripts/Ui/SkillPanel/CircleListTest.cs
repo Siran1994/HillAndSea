@@ -31,6 +31,10 @@ public class CircleListTest : MonoBehaviour
             skillItem.skillIcon.sprite = skillTable.skillInfos[i].skillIcon;
             skillItem.skillLv.text = PlayerTable.Instance.lv.ToString();
             skillItem.skillDesc.text = skillTable.skillInfos[i].skillDesc;
+            if (true)
+            {
+
+            }
             CircleListInstance.AddItem(itemInstance);
             yield return new WaitForSeconds(0.05f);            
         }
