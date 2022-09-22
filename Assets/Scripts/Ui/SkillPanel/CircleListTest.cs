@@ -1,27 +1,21 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using DG.Tweening;
 
-public class CircleListTest : MonoBehaviour {
+public class CircleListTest : MonoBehaviour
+{
 
     //列表实例
     public CircleList CircleListInstance;
     //item对象
     public RectTransform Item;
     //Sprite列表，用于初始化item
-    public SkillTable skillTable;
-    //添加按钮
-    public Button AddItemBtn;
-    //删除按钮
-    public Button RemoveItemBtn;
-
-
-
+    public SkillTable skillTable; 
+  
 	
-	void Start () {
-        //AddItemBtn.onClick.AddListener(AddOneItem);
-        //RemoveItemBtn.onClick.AddListener(RemoveOneItem);
-
+	void Start ()
+    {
         StartCoroutine(InitSkillItems());
     }
 
@@ -31,27 +25,27 @@ public class CircleListTest : MonoBehaviour {
         for (int i = 0; i < skillTable.skillInfos.Length; i++)
         {
             var itemInstance = Instantiate(Item);
+            itemInstance.SetActive(true);
             var skillItem = itemInstance.GetComponent<SkillItem>();
             skillItem.skillName.text = skillTable.skillInfos[i].skillName;
             skillItem.skillIcon.sprite = skillTable.skillInfos[i].skillIcon;
             skillItem.skillLv.text = PlayerTable.Instance.lv.ToString();
             skillItem.skillDesc.text = skillTable.skillInfos[i].skillDesc;
-            yield return new WaitForSeconds(0.05f);
-            
+            CircleListInstance.AddItem(itemInstance);
+            yield return new WaitForSeconds(0.05f);            
         }
     }
-    //添加一个item
-    public void AddOneItem()
+
+
+    private void OnEnable()
     {
-        var itemInstance = Instantiate(Item);
-       // itemInstance.GetComponent<Image>().sprite = SpriteListInstance.spriteContent[CircleListInstance.ItemTransformList.Count % SpriteListInstance.spriteContent.Count];
-        CircleListInstance.AddItem(itemInstance);
+        transform.localScale = Vector3.one * 0.1f;
+        transform.DOScale(Vector3.one, 0.3f);
     }
 
-    //移除一个item
-    public void RemoveOneItem()
+    public void ClosePanel()
     {
-        if (CircleListInstance.ItemTransformList.Count == 0) return;
-        CircleListInstance.RemoveItem(CircleListInstance.ItemTransformList[0]);
-    }
+        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
+        PlayerCtrl.Instance.isGod = false;
+    }  
 }

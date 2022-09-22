@@ -29,6 +29,7 @@ public class UICanvasControllerInput : MonoBehaviour
     public Image SKillCD;
     public Text CDText;
 
+    public Button SkillSelectBtn;
     public Button ExpUpBtn;
     public Button EggCallBtn;
     public Button OnLineBtn;
@@ -49,10 +50,10 @@ public class UICanvasControllerInput : MonoBehaviour
         Skill();
 
         ChallengeTip.SetActive(false);
-        Messenger.AddListener("BigUpSuccess", delegate { SkillBtn.enabled = true; });
+        Messenger.AddListener("BigUpSuccess", delegate { SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });       
-        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
+        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });       
         Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
         Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
         {
@@ -71,6 +72,12 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         EvolveBtn.gameObject.SetActive(false);
         EatBtn.gameObject.SetActive(false);
+        SkillSelectBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            GameManager.Instance.SkillselectPanel.SetActive(true);
+            PlayerCtrl.Instance.isGod = true;
+        });
         RunBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -217,7 +224,10 @@ public class UICanvasControllerInput : MonoBehaviour
         else
             TurnBtn.gameObject.SetActive(false);
 
-
+        if (PlayerTable.Instance.lv >= 10)
+            SkillSelectBtn.gameObject.SetActive(true);
+        else
+            SkillSelectBtn.gameObject.SetActive(false);
     }
     float totalTime = 180;
     private void Update()

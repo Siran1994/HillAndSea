@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
     public GameObject EggPopPanel;
     public ItemPanel itemPanel;
     public RoleSelectPanel selectPanel;
+    public GameObject SkillselectPanel;
 
     private void Init()
     {
@@ -60,6 +61,7 @@ public class GameManager : MonoBehaviour
         BossFightPanel.gameObject.SetActive(false);
         itemPanel.gameObject.SetActive(false);
         selectPanel.gameObject.SetActive(false);
+        SkillselectPanel.SetActive(false);
     }
 
     public void Turn()

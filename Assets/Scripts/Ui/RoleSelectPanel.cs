@@ -81,8 +81,7 @@ public class RoleSelectPanel : MonoBehaviour
 
     void ClosePanel()
     {
-        transform.DOScale(Vector3.zero, 0.3f);
-        gameObject.SetActive(false);
+        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });        
         PlayerCtrl.Instance.isGod = false;
     }
 
