@@ -1,8 +1,5 @@
-using cakeslice;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
-
 public class EnemyAi : BaseAi
 {
     public EnemyType enemyType;
