@@ -119,7 +119,7 @@ public class SettingPanel : MonoBehaviour
 
     void InitData()
     {
-        if (PlayerPrefs.GetInt("Quality", 1) == 0)
+        if (PlayerPrefs.GetInt("Quality", 0) == 0)
         {
             Low.isOn = true;            
             QualitySettings.SetQualityLevel(1, true);

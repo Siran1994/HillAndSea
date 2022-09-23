@@ -33,17 +33,13 @@ public class BuildSetting
     public static void OtherSetting()
     {
         //设置横竖屏
-        if (Screen.width > Screen.height)
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
-        else
-            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
 
         PlayerSettings.Android.renderOutsideSafeArea = true;//适配刘海和水滴屏
-        if (GameConfig.Instance.islockFPS)
-            QualitySettings.vSyncCount = 1;//0 开启锁帧
-        else
-            QualitySettings.vSyncCount = 0;//0 无锁模式
-       
+        QualitySettings.vSyncCount = 0;//0 无锁模式
+
+        PlayerSettings.stripEngineCode = true;
+            
         PlayerSettings.muteOtherAudioSources = true;//禁用App后台音频 
 
         PlayerSettings.MTRendering = true;//设置多线程渲染        
@@ -53,7 +49,7 @@ public class BuildSetting
         PlayerSettings.productName = GetAppName();//项目名
 
         //去掉未使用到的引擎代码（IOS 会奔溃）
-        PlayerSettings.stripEngineCode = false;
+      //  PlayerSettings.stripEngineCode = false;
 
         PlayerSettings.runInBackground = true;//后台运行         
     }
@@ -69,7 +65,7 @@ public class BuildSetting
         PlayerSettings.Android.keyaliasPass = PlayerSettings.keystorePass;
     }
     //设置Icon
-    public static void SetIcons(BuildTargetGroup btg, string Icon_Path = "Assets/DeveloperTools/Textures/Icon.png")
+    public static void SetIcons(BuildTargetGroup btg, string Icon_Path = "Assets/DeveloperTools/Icon.png")
     {
         if (!File.Exists(Icon_Path))
         {

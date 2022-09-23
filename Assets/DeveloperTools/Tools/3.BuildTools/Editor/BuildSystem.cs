@@ -44,7 +44,7 @@ public class BuildSystem
         EditorUserBuildSettings.buildAppBundle = IsAab ? true : false;
 
         //设置targetAPI
-        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel28;//Android 4.4        
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;//Android 4.4        
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;//最高版本 
 
         //剥离等级
@@ -131,7 +131,7 @@ public class BuildSystem
         EditorUserBuildSettings.buildAppBundle = GameConfig.Instance.isBuildAab ? true : false;
 
         //设置targetAPI
-        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel28;//Android 4.4        
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;//Android 4.4        
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;//最高版本 
 
         //剥离等级

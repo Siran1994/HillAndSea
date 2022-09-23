@@ -627,7 +627,7 @@ public class EnemyAi : BaseAi
             TimeManager.DelayCallBack(3, delegate
             {
                 OutDoor.SetActive(true);
-                OutDoor.transform.localPosition = transform.localPosition;
+                OutDoor.transform.localPosition = new Vector3(transform.localPosition.x,0.2f, transform.localPosition.z);
             });
         }
 
