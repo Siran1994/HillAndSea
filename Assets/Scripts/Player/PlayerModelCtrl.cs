@@ -1,14 +1,13 @@
 using UnityEngine;
 using cakeslice;
 using DG.Tweening;
-using StarterAssets;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
     public float AtkRadius = 2.5f;
-    GameObject SkillGo;
-    Skill skill;    
+    public GameObject SkillGo;
+    public Skill skill;    
 
     #region 帧事件
 
@@ -23,11 +22,11 @@ public class PlayerModelCtrl : MonoBehaviour
                 
             Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
             Debug.Log("当前技能是:"+ skill.SkillName);
-            PlayerPrefs.SetString("SkillName", skill.SkillName);
-
+            PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
+            PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
         }
         else
-            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);       
     }
 
     public void AttackEvent()//玩家开始攻击
@@ -87,12 +86,12 @@ public class PlayerModelCtrl : MonoBehaviour
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
                     CurrentEgg = colliders[0].transform.GetComponent<Egg>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
                     if (CurrentEgg.hp <= 0)
                         return;
                     CurrentEgg.hp -= damage;
                     CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
                     CurrentEgg.HatchEffect.SetActive(true);
                     CurrentEgg.tweenAnimation.DOPlay();
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
@@ -104,12 +103,12 @@ public class PlayerModelCtrl : MonoBehaviour
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
                     CurrentTrap = colliders[0].transform.GetComponent<Trap>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
                     if (CurrentTrap.hp <= 0)
                         return;
                     CurrentTrap.hp -= damage;
                     CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
-                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentTrap.hp <= 0)
                         CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -119,7 +118,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
                     var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * Random.Range(0.85f, 1.15f);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     if (isFirst)
@@ -128,7 +127,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         isFirst = false;
                     }
                     CurrentEnemy.UpdateEnemyHp(damage);
-                    CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -147,11 +146,11 @@ public class PlayerModelCtrl : MonoBehaviour
                             tmpBossAI = null;
                             if (tmpBossAI == null)
                                 tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                            var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                            var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * Random.Range(0.85f, 1.15f);
                             if (tmpBossAI.currentEnemyInfo.hp <= 0)
                                 return;
                             tmpBossAI.UpdateEnemyHp(damage);
-                            CameraPlay.EarthQuakeShake(0.5f, 30, 2f);
+                            CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
                             PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.white, 4, 20f, -1f, 4f, bl_Guidance.Damage);
                             Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                             if (tmpBossAI.currentEnemyInfo.hp <= 0)
@@ -238,7 +237,6 @@ public class PlayerModelCtrl : MonoBehaviour
                             });
                             break;
                     }
-
 
                     TimeManager.DelayCallBack(1f, delegate
                     {

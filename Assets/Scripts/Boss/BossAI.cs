@@ -516,9 +516,9 @@ public class BossAI : BaseAi
 
                         float damage = 0;
                         if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                            damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+                            damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
                         else
-                            damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+                            damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
 
                         PlayerCtrl.Instance.UpdatePlayerHp(damage);
                         return;

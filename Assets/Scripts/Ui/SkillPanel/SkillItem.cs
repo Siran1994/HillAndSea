@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,4 +9,42 @@ public class SkillItem : MonoBehaviour
     public Text skillLv;
     public Button EquipBtn;
     public Text skillDesc;
+
+    public Image EquipBtnImg;
+    public Sprite Equip, Equiped;
+    public Text EquipBtnText;
+
+    public Button AdUnLockBtn;
+    public Text AdDescText;
+    public int adCount;
+    public GameObject SkillInstance;
+    public Sprite SkillIcon;
+    public float SkillCD;
+
+    public void Start()
+    {
+        EquipBtn.onClick.AddListener(delegate
+        {
+            Debug.Log("当前要装备的技能是" + skillName.text);
+            PlayerPrefs.SetString("CurrentSkillName", skillName.text);
+            Messenger.Broadcast("ChangeSkill", SkillInstance);
+            PlayerTable.Instance.skillCD = SkillCD;
+            GameManager.Instance.SkillselectPanel.transform.DOScale(Vector3.zero, 0.3f)
+            .OnComplete(delegate 
+            {
+                GameManager.Instance.SkillselectPanel.SetActive(false);
+            });
+
+            EquipBtnText.text = "已装备";
+            EquipBtnImg.sprite = Equiped;
+            EquipBtn.enabled = false;
+        });
+
+        AdUnLockBtn.onClick.AddListener(delegate
+        {
+            Debug.Log("当前要解锁的技能是" + skillName.text);
+            AdUnLockBtn.gameObject.SetActive(false);
+        });
+    }
+
 }

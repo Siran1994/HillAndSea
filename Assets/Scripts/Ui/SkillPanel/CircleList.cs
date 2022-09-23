@@ -130,6 +130,10 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
             float xPosition = Mathf.Cos(OriginalRotation) * originalXPosition + Mathf.Sin(OriginalRotation) * originalYPosition + CenterX;
             float yPosition = -Mathf.Sin(OriginalRotation) * originalXPosition + Mathf.Cos(OriginalRotation) * originalYPosition + CenterY;
             mItemTransformList[i].anchoredPosition = new Vector2(xPosition, yPosition);
+            if (mItemTransformList[i].anchoredPosition.x > -150 && mItemTransformList[i].anchoredPosition.x < 150)
+                mItemTransformList[i].GetComponent<SkillItem>().skillDesc.gameObject.SetActive(true);
+            else
+                mItemTransformList[i].GetComponent<SkillItem>().skillDesc.gameObject.SetActive(false);
 
             float scaleValue;
             if (realAngle < Mathf.PI)
@@ -141,6 +145,10 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
                 scaleValue = MinScale + (MaxScale - MinScale) * (2 * Mathf.PI - realAngle) / Mathf.PI;
             }
             mItemTransformList[i].localScale = Vector3.one * scaleValue;
+            if (mItemTransformList[i].localScale.x <= 0.85f)
+                mItemTransformList[i].SetActive(false);
+            else
+                mItemTransformList[i].SetActive(true);
         }
         //根据缩放大小判断item之间的遮挡关系，重新进行层级的排序
         mAssistmItemTransformList.Sort(assistItemComparison);

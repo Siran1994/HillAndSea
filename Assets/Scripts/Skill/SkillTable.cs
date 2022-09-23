@@ -18,4 +18,5 @@ public struct SkillInfo
     public Sprite skillIcon;//技能图标   
     public string skillDesc;//技能描述
     public float skillCd;//技能CD 
+    public int Count;
 }

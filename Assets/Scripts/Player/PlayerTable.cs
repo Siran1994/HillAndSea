@@ -188,10 +188,7 @@ public class PlayerTable : ScriptableObject
                 InitData(S_Pool, index);
                 break;
         }
-    }
-
-    public List<string> SkillList = new List<string>();
-  
+    }  
     void InitData(MonsterPool tmpPool,int index)
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据

@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,8 +15,8 @@ public class GameManager : MonoBehaviour
         LoadingPanel.SetActive(false);
         WinPanel.SetActive(false);
         RewardPanel.SetActive(false);
-        LosePanel.SetActive(false);
-    }
+        LosePanel.SetActive(false);          
+    }  
 
     public GameObject LoadingPanel;
     public Image progress;
@@ -46,6 +47,8 @@ public class GameManager : MonoBehaviour
     public RoleSelectPanel selectPanel;
     public GameObject SkillselectPanel;
 
+    public List<string> SkillList = new List<string>();
+
     private void Init()
     {
         ADManager._instance.onEvent("enterGameInterface");       
@@ -61,7 +64,7 @@ public class GameManager : MonoBehaviour
         BossFightPanel.gameObject.SetActive(false);
         itemPanel.gameObject.SetActive(false);
         selectPanel.gameObject.SetActive(false);
-        SkillselectPanel.SetActive(false);
+        SkillselectPanel.SetActive(true);
     }
 
     public void Turn()
@@ -182,9 +185,8 @@ public class GameManager : MonoBehaviour
             });
         });
         AdReceiveBtn.onClick.AddListener(delegate 
-        {   
-
-             ADManager._instance.onEvent("clickResurrection");
+        {
+            ADManager._instance.onEvent("clickResurrection");
             ADManager._instance.showVideo(() =>
             {
                 MusicManager.Instance.PlaySound(1);

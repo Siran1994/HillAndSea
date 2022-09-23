@@ -468,9 +468,9 @@ public class EnemyAi : BaseAi
                        Quaternion.identity);
                 float damage = 0;
                 if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
                 else
-                    damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
                 PlayerCtrl.Instance.UpdatePlayerHp(damage);
             }
         }

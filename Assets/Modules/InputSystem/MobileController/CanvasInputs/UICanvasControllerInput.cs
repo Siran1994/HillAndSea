@@ -38,6 +38,9 @@ public class UICanvasControllerInput : MonoBehaviour
     // 自定义变量
     public Button EggBtn;
 
+    string TmpSkillName;
+    Sprite TmpSkillIcon;
+
     private void Awake()
     {
         Instance = this;
@@ -59,10 +62,13 @@ public class UICanvasControllerInput : MonoBehaviour
         {
             if (isHaveSkill)
             {
+                TmpSkillName = skillName;
+                TmpSkillIcon = skillImg;
+
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = PlayerTable.Instance.skillCd.ToString();
+                CDText.text = PlayerTable.Instance.skillCD.ToString();
                 SKillCD.fillAmount = 1;
                 CDText.gameObject.SetActive(false);
                 SKillCD.gameObject.SetActive(false);
@@ -252,8 +258,17 @@ public class UICanvasControllerInput : MonoBehaviour
     {
         if (PlayerTable.Instance.skill)
         {
-            SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
-            SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
+            if (TmpSkillIcon != null)
+                SKillIcon.sprite = TmpSkillIcon;
+            else
+                SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
+
+            if (TmpSkillName != null)
+                SkillName.text = TmpSkillName;
+            else
+                SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
+
+
             SkillBtn.gameObject.SetActive(true);
             SkillBtn.enabled = true;          
             CDText.text = PlayerTable.Instance.skillCD.ToString();

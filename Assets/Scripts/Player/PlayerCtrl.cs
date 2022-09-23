@@ -60,7 +60,16 @@ public class PlayerCtrl : MonoBehaviour
         TryGetComponent(out _controller);
         TryGetComponent(out _input);
        
-        InitInfo();//根据玩家的选择             
+        InitInfo();//根据玩家的选择    
+
+        Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
+        {
+            var Mc = PlayerModel.GetComponent<PlayerModelCtrl>();
+            Destroy(Mc.SkillGo);
+            var go = Instantiate(skillInstance, Mc.transform);
+            Mc.skill = go.GetComponent<Skill>();
+            Messenger.Broadcast("EnableSkill", true, Mc.skill.SkillName, Mc.skill.SkillImg);
+        });
     }  
 
     public void InitInfo(bool IsPlayScaleAni=false)
