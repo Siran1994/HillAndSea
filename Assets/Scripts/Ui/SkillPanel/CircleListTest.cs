@@ -14,9 +14,12 @@ public class CircleListTest : MonoBehaviour
 
     List<SkillItem> TmpRectList = new List<SkillItem>();
     void Start()
-    {
-        //StartCoroutine(InitSkillItems());
+    {       
         InitSkillItems();
+        Messenger.AddListener("RefreshSkillList", delegate
+         {
+             RefreshSkillList();
+         });
     }
 
 
@@ -30,26 +33,28 @@ public class CircleListTest : MonoBehaviour
             var skillItem = itemInstance.GetComponent<SkillItem>();
             skillItem.skillName.text = skillTable.skillInfos[i].skillName;
             skillItem.skillIcon.sprite = skillTable.skillInfos[i].skillIcon;
-            skillItem.skillLv.text = "技能等级:" + (PlayerTable.Instance.lv - 10);
+            skillItem.skillLv.gameObject.SetActive(false);
+           // skillItem.skillLv.text = "技能等级:" + (PlayerTable.Instance.lv - 10);
             skillItem.skillDesc.text = skillTable.skillInfos[i].skillDesc;
-            skillItem.SkillInstance = skillTable.skillInfos[i].skillPrefab;
-            skillItem.SkillIcon = skillTable.skillInfos[i].skillIcon;
+            skillItem.SkillInstance = skillTable.skillInfos[i].skillPrefab;          
             skillItem.SkillCD = skillTable.skillInfos[i].skillCd;
-            if (PlayerPrefs.HasKey(skillTable.skillInfos[i].skillName))
+            if (PlayerPrefs.HasKey(skillTable.skillInfos[i].skillName))//获得过的技能列表
             {
                 if (skillTable.skillInfos[i].skillName == PlayerPrefs.GetString(skillTable.skillInfos[i].skillName))
                 {
-                    skillItem.AdUnLockBtn.gameObject.SetActive(false);
-
-                    skillItem.EquipBtnText.text = "装备";
-                    skillItem.EquipBtnImg.sprite = skillItem.Equip;
-                    skillItem.EquipBtn.enabled = true;
+                    skillItem.AdUnLockBtn.gameObject.SetActive(false);                   
 
                     if (PlayerPrefs.GetString("CurrentSkillName") == skillTable.skillInfos[i].skillName)
                     {
                         skillItem.EquipBtnText.text = "已装备";
                         skillItem.EquipBtnImg.sprite = skillItem.Equiped;
-                        skillItem.EquipBtn.enabled = false;                      
+                        skillItem.EquipBtn.enabled = false;
+                    }
+                    else
+                    {
+                        skillItem.EquipBtnText.text = "装备";
+                        skillItem.EquipBtnImg.sprite = skillItem.Equip;
+                        skillItem.EquipBtn.enabled = true;
                     }
                 }               
             }
@@ -60,21 +65,20 @@ public class CircleListTest : MonoBehaviour
             }
             if (skillItem.skillName.text == "潮汐旋击")
             {
+                skillItem.AdUnLockBtn.gameObject.SetActive(false);
                 skillItem.EquipBtnText.text = "玄武专属";
                 skillItem.EquipBtnImg.sprite = skillItem.Equiped;
-                skillItem.EquipBtn.enabled = false;
-                skillItem.AdUnLockBtn.gameObject.SetActive(false);
+                skillItem.EquipBtn.enabled = false;               
             }
 
             TmpRectList.Add(skillItem);
-            CircleListInstance.AddItem(itemInstance);            
-           // yield return new WaitForSeconds(0f);            
+            CircleListInstance.AddItem(itemInstance);                     
         }
         GameManager.Instance.SkillselectPanel.SetActive(false);
     }
 
 
-    private void OnEnable()
+    void RefreshSkillList()
     {
         for (int i = 0; i < TmpRectList.Count; i++)
         {
@@ -82,17 +86,19 @@ public class CircleListTest : MonoBehaviour
             {
                 if (skillTable.skillInfos[i].skillName == PlayerPrefs.GetString(skillTable.skillInfos[i].skillName))
                 {
-                    TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);
-
-                    TmpRectList[i].EquipBtnText.text = "装备";
-                    TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equip;
-                    TmpRectList[i].EquipBtn.enabled = true;
+                    TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);                  
 
                     if (PlayerPrefs.GetString("CurrentSkillName") == skillTable.skillInfos[i].skillName)
                     {
                         TmpRectList[i].EquipBtnText.text = "已装备";
                         TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equiped;
-                        TmpRectList[i].EquipBtn.enabled = false;                      
+                        TmpRectList[i].EquipBtn.enabled = false;
+                    }
+                    else
+                    {
+                        TmpRectList[i].EquipBtnText.text = "装备";
+                        TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equip;
+                        TmpRectList[i].EquipBtn.enabled = true;
                     }
                 }
             }
@@ -101,8 +107,19 @@ public class CircleListTest : MonoBehaviour
                 TmpRectList[i].AdUnLockBtn.gameObject.SetActive(true);
                 TmpRectList[i].AdDescText.text = "观看解锁视频(" + skillTable.skillInfos[i].Count + "/" + skillTable.skillInfos[i].Count + ")";
             }
+            if (TmpRectList[i].skillName.text == "潮汐旋击")
+            {
+                TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);
+                TmpRectList[i].EquipBtnText.text = "玄武专属";
+                TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equiped;
+                TmpRectList[i].EquipBtn.enabled = false;
+            }
         }
+    }
 
+    private void OnEnable()
+    {
+        RefreshSkillList();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }

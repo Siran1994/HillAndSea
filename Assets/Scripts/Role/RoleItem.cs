@@ -7,4 +7,10 @@ public class RoleItem : MonoBehaviour
     public Image  RoleIcon;
     public Text RoleDesc;
     public int index;
+    public GameObject SelectUi;
+
+    public Image ItmeBg;
+    public Image NameBg;
+    public Image DescBg;
+    public Image SelectBg;
 }

@@ -11,22 +11,24 @@ public class RoleSelectPanel : MonoBehaviour
 
     public RoleItem[] roleItems;
 
+    public RoleCard roleCard;
+
     private void Start()
     {
         DefaultBtn.onClick.AddListener(delegate
         {
             Messenger.Broadcast("StartBigUp", 0);
-            ClosePanel();
+            ShowSelectUi(0);
         });
         SelectBtn1.onClick.AddListener(delegate
         {
             Messenger.Broadcast("StartBigUp", roleItems[1].index);
-            ClosePanel();
+            ShowSelectUi(1);
         });
         SelectBtn2.onClick.AddListener(delegate
         {
             Messenger.Broadcast("StartBigUp", roleItems[2].index);
-            ClosePanel();
+            ShowSelectUi(2);
         });
         RefashBtn.onClick.AddListener(delegate
         {
@@ -51,8 +53,10 @@ public class RoleSelectPanel : MonoBehaviour
     void InitRoleItem()
     {
         PlayerTable.Instance.stateType += 1;
-        if ((int)PlayerTable.Instance.stateType == 4)
-            GameManager.Instance.ShowMissonTips("已进阶最高阶段!");
+        if ((int)PlayerTable.Instance.stateType > 4)
+            PlayerTable.Instance.stateType = StateType.猛兽;
+        // if ((int)PlayerTable.Instance.stateType == 4)
+        // GameManager.Instance.ShowMissonTips("已进阶最高阶段!");
 
         switch (PlayerTable.Instance.stateType)
         {
@@ -78,27 +82,71 @@ public class RoleSelectPanel : MonoBehaviour
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
-
+    public void ShowSelectUi(int index)
+    {
+        for (int i = 0; i < roleItems.Length; i++)
+        {
+            if (index == i)
+            {
+                roleItems[i].SelectUi.gameObject.SetActive(true);
+                roleItems[i].transform.DOScale(1.2f, 0.2f);
+                roleItems[i].transform.DOScale(1f, 0.2f).SetDelay(0.2f).OnComplete(delegate { ClosePanel(); });
+            }
+            else
+                roleItems[i].SelectUi.gameObject.SetActive(false);
+        }
+    }
     void ClosePanel()
     {
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });        
         PlayerCtrl.Instance.isGod = false;
+        for (int i = 0; i < roleItems.Length; i++)
+        {
+            roleItems[i].SelectUi.gameObject.SetActive(false);
+            roleItems[i].transform.localScale = Vector3.one;
+        }
     }
 
     public void DisPlayRoleInfo(MonsterPool monsterPool, bool isNeedChange = false)
     {
         if (isNeedChange)
         {
+            roleItems[0].ItmeBg.sprite = roleCard.ItemBgs[0];
+            roleItems[0].NameBg.sprite = roleCard.NameBgs[0];
+            roleItems[0].DescBg.sprite = roleCard.DescBgs[0];
+            roleItems[0].SelectBg.sprite = roleCard.SelectBgs[0];
+
             roleItems[0].RoleName.text = monsterPool.Monsters[0].name;
-            roleItems[0].RoleIcon.sprite = monsterPool.Monsters[0].headPortrait;
+            roleItems[0].RoleIcon.sprite = monsterPool.Monsters[0].BigIcon;
             roleItems[0].RoleDesc.text = monsterPool.Monsters[0].describe;
             roleItems[0].index = 0;
         }
         int[] indexs = GetRandomSequence2(monsterPool.Monsters.Length, 2);
         for (int i = 0; i < indexs.Length; i++)
         {
+            switch (monsterPool.Monsters[indexs[i]].monsterType)
+            {               
+                case MonsterType.稀有:
+                    roleItems[i + 1].ItmeBg.sprite = roleCard.ItemBgs[1];
+                    roleItems[i + 1].NameBg.sprite = roleCard.NameBgs[1];
+                    roleItems[i + 1].DescBg.sprite = roleCard.DescBgs[1];
+                    roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[1];
+                    break;
+                case MonsterType.神话:
+                    roleItems[i + 1].ItmeBg.sprite = roleCard.ItemBgs[3];
+                    roleItems[i + 1].NameBg.sprite = roleCard.NameBgs[3];
+                    roleItems[i + 1].DescBg.sprite = roleCard.DescBgs[3];
+                    roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[3];
+                    break;
+                case MonsterType.史诗:
+                    roleItems[i + 1].ItmeBg.sprite = roleCard.ItemBgs[2];
+                    roleItems[i + 1].NameBg.sprite = roleCard.NameBgs[2];
+                    roleItems[i + 1].DescBg.sprite = roleCard.DescBgs[2];
+                    roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[2];
+                    break;               
+            }
             roleItems[i + 1].RoleName.text = monsterPool.Monsters[indexs[i]].name;
-            roleItems[i + 1].RoleIcon.sprite = monsterPool.Monsters[indexs[i]].headPortrait;
+            roleItems[i + 1].RoleIcon.sprite = monsterPool.Monsters[indexs[i]].BigIcon;
             roleItems[i + 1].RoleDesc.text = monsterPool.Monsters[indexs[i]].describe;
             roleItems[i + 1].index = indexs[i];
         }

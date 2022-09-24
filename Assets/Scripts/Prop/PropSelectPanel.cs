@@ -19,17 +19,17 @@ public class PropSelectPanel : MonoBehaviour
         DefaultBtn.onClick.AddListener(delegate
         {
             addProp(propCardTable.NorCardPool, propItems[0].index);
-            ClosePanel();
+            ShowSelectUi(0);            
         });
         SelectBtn1.onClick.AddListener(delegate
         {
             addProp(propCardTable.RareCardPool, propItems[1].index);
-            ClosePanel();
+            ShowSelectUi(1);
         });
         SelectBtn2.onClick.AddListener(delegate
         {
             addProp(propCardTable.BestCardPool, propItems[2].index);
-            ClosePanel();
+            ShowSelectUi(2);           
         });
         RefashBtn.onClick.AddListener(delegate
         {
@@ -91,8 +91,21 @@ public class PropSelectPanel : MonoBehaviour
         Debug.Log("怪物最大血量:" + PlayerTable.Instance.def);
     }
 
-    
 
+    public void ShowSelectUi(int index)
+    {
+        for (int i = 0; i < propItems.Length; i++)
+        {
+            if (index == i)
+            {
+                propItems[i].SelectUi.gameObject.SetActive(true);
+                propItems[i].transform.DOScale(1.2f, 0.2f);
+                propItems[i].transform.DOScale(1f, 0.2f).SetDelay(0.2f).OnComplete(delegate { ClosePanel(); });
+            }                
+            else
+                propItems[i].SelectUi.gameObject.SetActive(false);
+        }
+    }
     private void OnEnable()
     {
         InitPropItem();
@@ -104,5 +117,10 @@ public class PropSelectPanel : MonoBehaviour
     {
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });      
         PlayerCtrl.Instance.isGod = false;
+        for (int i = 0; i < propItems.Length; i++)
+        {
+            propItems[i].SelectUi.gameObject.SetActive(false);
+            propItems[i].transform.localScale = Vector3.one;
+        }
     }
 }

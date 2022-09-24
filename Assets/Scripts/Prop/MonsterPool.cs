@@ -30,6 +30,8 @@ public class MonsterData
     [ShowAssetPreview(64, 64)]
     public Sprite headPortrait;//怪物头像
     [ShowAssetPreview(64, 64)]
+    public Sprite BigIcon;//怪物大头
+    [ShowAssetPreview(64, 64)]
     public GameObject prefab;//模型
     [ShowAssetPreview(64, 64)]
     public GameObject skill;//技能   

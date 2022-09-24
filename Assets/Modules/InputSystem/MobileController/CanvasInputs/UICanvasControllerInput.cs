@@ -164,7 +164,7 @@ public class UICanvasControllerInput : MonoBehaviour
         TimeManager.DelayCallBack(0.05f, delegate
         {
             if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//Éý½×Ìõ¼þ
-                EvolveBtn.gameObject.SetActive(true);
+                EvolveBtn.gameObject.SetActive(true);          
         });
         ExpUpBtn.onClick.AddListener(delegate
         {
@@ -233,7 +233,7 @@ public class UICanvasControllerInput : MonoBehaviour
         if (PlayerTable.Instance.lv >= 10)
             SkillSelectBtn.gameObject.SetActive(true);
         else
-            SkillSelectBtn.gameObject.SetActive(false);
+            SkillSelectBtn.gameObject.SetActive(false);        
     }
     float totalTime = 180;
     private void Update()
@@ -244,7 +244,7 @@ public class UICanvasControllerInput : MonoBehaviour
             if (totalTime <= 0)
                 totalTime = 0;
             expText.text = ((int)totalTime) + "s";
-        }        
+        }      
     }
 
     public void Speed()

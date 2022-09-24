@@ -260,36 +260,41 @@ public class PlayerTable : ScriptableObject
 
     public bool IsCanBig(int lv)
     {
-        if (lv >= 10 && lv <= 19)
-        {
-            if (stateType == StateType.Ó×ÊŞ)
-                return true;
-            else
-                return false;
-        }
-        else if (lv >= 20 && lv <= 29)
-        {
-            if (stateType == StateType.Ó×ÊŞ || stateType == StateType.ÃÍÊŞ)
-                return true;
-            else
-                return false;
-        }
-        else if (lv >= 30 && lv <= 39)
-        {
-            if (stateType == StateType.Ó×ÊŞ || stateType == StateType.ÃÍÊŞ || stateType == StateType.»ÄÊŞ)
-                return true;
-            else
-                return false;
-        }
-        else if (lv >= 40)
-        {
-            if (stateType == StateType.Ó×ÊŞ || stateType == StateType.ÃÍÊŞ || stateType == StateType.»ÄÊŞ || stateType == StateType.»ÃÊŞ)
-                return true;
-            else
-                return false;
-        }
+        if (lv >= 50 && lv % 10 == 0)
+            return true;
         else
-            return false;       
+        {
+            if (lv >= 10 && lv <= 19)
+            {
+                if (stateType == StateType.Ó×ÊŞ)
+                    return true;
+                else
+                    return false;
+            }
+            else if (lv >= 20 && lv <= 29)
+            {
+                if (stateType == StateType.Ó×ÊŞ || stateType == StateType.ÃÍÊŞ)
+                    return true;
+                else
+                    return false;
+            }
+            else if (lv >= 30 && lv <= 39)
+            {
+                if (stateType == StateType.Ó×ÊŞ || stateType == StateType.ÃÍÊŞ || stateType == StateType.»ÄÊŞ)
+                    return true;
+                else
+                    return false;
+            }
+            else if (lv >= 40)
+            {
+                if (stateType == StateType.Ó×ÊŞ || stateType == StateType.ÃÍÊŞ || stateType == StateType.»ÄÊŞ || stateType == StateType.»ÃÊŞ)
+                    return true;
+                else
+                    return false;
+            }
+            else
+                return false;
+        }
     }
 
     public void LvUp(int lv, bool isSetExp = false)

@@ -79,8 +79,12 @@ public class GamePanel : MonoBehaviour
             case "神兽":
                 classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
                 break;
-        }       
-        classText.text = PlayerTable.Instance.classInfo;       
+        }
+        if (PlayerTable.Instance.lv>50)
+            classText.text = "神灵";
+        else
+            classText.text = PlayerTable.Instance.classInfo;
+
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "等级 " + PlayerTable.Instance.lv;        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;

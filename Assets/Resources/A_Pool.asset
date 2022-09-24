@@ -14,23 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   stateType: 3
   Monsters:
-  - monsterId: 22
+  - monsterId: 7
     monsterType: 0
-    name: "\u731B\u72B8"
-    describe: "\u591A\u51FA\u73B0\u4E8E\u6781\u5BD2\u4E4B\u5730\uFF0C\u5F62\u4F53\u4F3C\u8C61\u800C\u957F\u6BDB\uFF0C\u5176\u7259\u957F\u5982\u6708\uFF0C\u53EF\u6467\u91D1\u65AD\u77F3"
+    name: "\u5C71\u87F9"
+    describe: "\u5BAA\u7FFC\u4E4B\u6C34\uFF0C\u5176\u4E2D\u591A\u5C71\u87F9\uFF0C\u5176\u94B3\u5927\u53EF\u5236\u864E\u8C79\uFF0C\u591A\u6816\u6276\u4E0E\u6CBC\u6CFD\u4E4B\u5730\uFF0C\u98DF\u4E4B\u4F7F\u4EBA\u4E0D\u772F\u3002"
     hp: 3200
     hpReceiveRate: 400
     atkValue: 350
     def: 20
     runSpeed: 6
-    originalScale: {x: 1, y: 1, z: 1}
+    originalScale: {x: 1.5, y: 1.5, z: 1.5}
     cameraHight: 4
     cameraDis: 7.5
     cameraOffset: 3.5
-    headPortrait: {fileID: 21300000, guid: 11ad4c168940b9243b7c6d302e815214, type: 3}
-    prefab: {fileID: 6564388875218833729, guid: 1c43b4f718aa6a84283776fc03ac5bf1, type: 3}
-    skill: {fileID: 5344615270630441502, guid: 10b05e28766936b48a2dcbc78291473a, type: 3}
-    skillDesc: "\u8E0F\u51B0\u88C2\u7206\uFF1A\u8DF5\u8E0F\u5730\u9762\u5F62\u6210\u5927\u5B57\u51B0\u9635\uFF0C\u5BF9\u654C\u4EBA\u9020\u6210\u4E8C\u6BB5\u4F24\u5BB3"
+    headPortrait: {fileID: 21300000, guid: 0db0c05f4d6faf045b1cfcd3142ed238, type: 3}
+    BigIcon: {fileID: 21300000, guid: a481c3b20110357498e2071359ce3cc0, type: 3}
+    prefab: {fileID: 4074118632156584194, guid: 1eb49070b1b205d46a3d4972f922bd3b, type: 3}
+    skill: {fileID: 7055576953516825519, guid: 300b0fa28e8b82d4f9409cedb53ce141, type: 3}
+    skillDesc: "\u51B0\u971C\u523A\u51FB\uFF1A\u5728\u5730\u9762\u53EC\u5524\u51FA\u51B0\u523A\u88AD\u51FB\u5730\u65B9"
     skillCd: 11
   - monsterId: 10
     monsterType: 2
@@ -46,6 +47,7 @@ MonoBehaviour:
     cameraDis: 9
     cameraOffset: 4
     headPortrait: {fileID: 21300000, guid: 94e78ad9a4db60e48a04f760102bf4f5, type: 3}
+    BigIcon: {fileID: 21300000, guid: d2f60e07288d2fc4693ddee0f5029c22, type: 3}
     prefab: {fileID: 241453015226000574, guid: c26bbd72afb34294ebabe761a2388910, type: 3}
     skill: {fileID: 4194508110366011353, guid: 05b5ff5c55cbe6342addc21e0d3fdc40, type: 3}
     skillDesc: "\u767D\u826E\u9707\uFF1A\u53EC\u5524\u6570\u9635\u767D\u826E\u5149\u8F70\u70B8\u5468\u56F4\u5730\u9762"
@@ -64,6 +66,7 @@ MonoBehaviour:
     cameraDis: 8
     cameraOffset: 3.4
     headPortrait: {fileID: 21300000, guid: c4077562feb2de04ba72b0581e793ac1, type: 3}
+    BigIcon: {fileID: 21300000, guid: c3c18ad2bac57b445bc940bbeec1c23f, type: 3}
     prefab: {fileID: 2243367462931673073, guid: 252d2fa2dfbfa984681b6753c1b4f1cc, type: 3}
     skill: {fileID: 1577962161804176, guid: e07d37dd5ebf3174c94aeffe25de7280, type: 3}
     skillDesc: "\u6F6E\u6C50\u65CB\u51FB\uFF1A\u65CB\u8F6C\u81EA\u8EAB\u5E26\u8D77\u98CE\u66B4\uFF0C\u5BF9\u5468\u56F4\u654C\u4EBA\u9020\u6210\u6301\u7EED\u4F24\u5BB3"
@@ -82,6 +85,7 @@ MonoBehaviour:
     cameraDis: 8
     cameraOffset: 3.4
     headPortrait: {fileID: 21300000, guid: 5ed53045aed128a429531254c3fb5457, type: 3}
+    BigIcon: {fileID: 21300000, guid: 47ade5db1fab0e645afc7c190917fda7, type: 3}
     prefab: {fileID: 6898743137507302160, guid: f27fba39d3c31974b995f393828fb077, type: 3}
     skill: {fileID: 8343933618150334650, guid: a36c90b479f5ab24b90db56d9cc0403d, type: 3}
     skillDesc: "\u58A8\u4E91\u884C\u96E8\uFF1A\u5236\u9020\u51E0\u9635\u6C34\u810F\u96E8\u653B\u51FB\u654C\u4EBA"
@@ -100,6 +104,7 @@ MonoBehaviour:
     cameraDis: 7.5
     cameraOffset: 3.4
     headPortrait: {fileID: 21300000, guid: 493a6e68f7120d544ae67bf9907f7312, type: 3}
+    BigIcon: {fileID: 21300000, guid: fb8b7905a98cdc64db3e722fa729b811, type: 3}
     prefab: {fileID: 4188245874644257797, guid: 10b633bac7628254cabd6cb60cafb6a9, type: 3}
     skill: {fileID: 5443762566759699809, guid: fd78437cd44e06244b70c2e0e60d3383, type: 3}
     skillDesc: "\u5929\u706B\u706D\uFF1A\u5236\u9020\u9668\u77F3\u96E8\u6301\u7EED\u6253\u51FB\u5730\u9762"
@@ -113,11 +118,12 @@ MonoBehaviour:
     atkValue: 350
     def: 20
     runSpeed: 6
-    originalScale: {x: 1, y: 1, z: 1}
-    cameraHight: 3
+    originalScale: {x: 0.75, y: 0.75, z: 0.75}
+    cameraHight: 4.8
     cameraDis: 7.5
-    cameraOffset: 3.4
-    headPortrait: {fileID: 21300000, guid: d57fb4240feb3c64ba6ce88719e8cf31, type: 3}
+    cameraOffset: 4.3
+    headPortrait: {fileID: 21300000, guid: b0e9ee3d596a2524b87e3c422a9635a1, type: 3}
+    BigIcon: {fileID: 21300000, guid: eac15b0f3baf8104e9cfa2021146d418, type: 3}
     prefab: {fileID: 3685974393938671689, guid: 0e15e1ed236737348b2e1385f753b8f3, type: 3}
     skill: {fileID: 5148230183164826157, guid: f6c572097df954e468bb79f02aadfc5c, type: 3}
     skillDesc: "\u98CE\u5CA9\u66B4\uFF1A\u5438\u9644\u5CA9\u77F3\uFF0C\u538B\u7F29\u7206\u70B8\uFF0C\u4F24\u5BB3\u654C\u4EBA"
