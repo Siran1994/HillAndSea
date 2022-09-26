@@ -80,7 +80,7 @@ public class GamePanel : MonoBehaviour
                 classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
                 break;
         }
-        if (PlayerTable.Instance.lv>50)
+        if (PlayerTable.Instance.lv > 50)
             classText.text = "…Ò¡È";
         else
             classText.text = PlayerTable.Instance.classInfo;

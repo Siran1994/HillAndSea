@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPointerUpHandler
+public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler, IPointerUpHandler
 {
     //item列表
     private List<RectTransform> mItemTransformList = new List<RectTransform>();
@@ -51,7 +51,7 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
     public bool IsAutoMove = true;
 
     const float SpeedArg = 1.0f / 200;
-    
+
     //添加一个item    
     public void AddItem(RectTransform item)
     {
@@ -91,7 +91,7 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
     //批量加入item
     public void BatchAddItem(List<RectTransform> rectTransformList)
     {
-        foreach(var item in rectTransformList)
+        foreach (var item in rectTransformList)
         {
             item.SetParent(transform);
             mItemTransformList.Add(item);
@@ -102,7 +102,7 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
         //重新设置每个item的位置和缩放
         SetPosiztionByDistance();
     }
-    
+
     //根据当前的参数设置所有item的位置和缩放
     void SetPosiztionByDistance()
     {
@@ -134,7 +134,7 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
                 mItemTransformList[i].GetComponent<SkillItem>().skillDesc.gameObject.SetActive(true);
             else
                 mItemTransformList[i].GetComponent<SkillItem>().skillDesc.gameObject.SetActive(false);
-
+            MusicManager.Instance.PlaySound(26);
             float scaleValue;
             if (realAngle < Mathf.PI)
             {
@@ -159,18 +159,18 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
     }
 
     //层级比较函数，这里使用item的y坐标进行比较，可以根据需要进行修改
-    int assistItemComparison(RectTransform x,RectTransform y)
+    int assistItemComparison(RectTransform x, RectTransform y)
     {
-        if(x.localScale.x- y.localScale.x > 0)
+        if (x.localScale.x - y.localScale.x > 0)
         {
             return 1;
         }
-        else if(x.localScale.x - y.localScale.x < 0)
+        else if (x.localScale.x - y.localScale.x < 0)
         {
             return -1;
         }
         return 0;
-    }    
+    }
 
     //将一个角度加到旋转角上，同时要控制旋转角在[0，2π]之间，防止角度过大越界
     public float AddToRotateAngle(float delt)
@@ -179,23 +179,29 @@ public class CircleList : MonoBehaviour, IDragHandler, IPointerDownHandler,IPoin
         mRotateAngle -= Mathf.FloorToInt(mRotateAngle / 2 / Mathf.PI) * 2 * Mathf.PI;
         return mRotateAngle;
     }
-    
+
     public void LateUpdate()
     {
         if (IsAutoMove && mIsDragging == false)
         {
-            AddToRotateAngle(- Speed * Time.unscaledDeltaTime);
+            AddToRotateAngle(-Speed * Time.unscaledDeltaTime);
             SetPosiztionByDistance();
         }
-    }        
+    }
 
     public void OnDrag(PointerEventData eventData)
     {
         Vector2 localCursor;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, eventData.position, eventData.pressEventCamera, out localCursor))
             return;
-        Vector2 localPosition = new Vector2(localCursor.x - CenterX, localCursor.y - CenterY);
-        Vector2 normal = new Vector2(localPosition.y, -localPosition.x);
+        // Vector2 localPosition = new Vector2(localCursor.x - CenterX, localCursor.y - CenterY);
+        Vector2 localPosition = new Vector2(localCursor.x, localCursor.y);
+        //Vector2 normal = new Vector2(localPosition.y, -localPosition.x);
+        Vector2 normal;       
+        if (localPosition.x > 0)
+            normal = new Vector2(-localPosition.x, localPosition.y);
+        else
+            normal = new Vector2(localPosition.x, -localPosition.y);
         normal.Normalize();
         float speed = Vector2.Dot(eventData.delta, normal);
         speed *= Speed * SpeedArg;

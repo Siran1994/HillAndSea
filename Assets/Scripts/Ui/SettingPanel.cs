@@ -88,7 +88,7 @@ public class SettingPanel : MonoBehaviour
                 PlayerPrefs.SetInt("Quality", 0);              
                 QualitySettings.SetQualityLevel(1, true);
                 ResolutionRatio(1);
-                Application.targetFrameRate = 60;
+                Application.targetFrameRate = 30;
             }
         });
 

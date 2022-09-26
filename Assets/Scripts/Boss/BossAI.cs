@@ -414,6 +414,8 @@ public class BossAI : BaseAi
                 isFocusPlayer = true;
                 isFirst = true;
                 navMeshAgent.enabled = true;
+                if (navMeshAgent.isOnNavMesh)
+                    navMeshAgent.isStopped = false;
                 if (dissolve)
                     dissolve.FadeIn();
                 ResuemNaviGation();             

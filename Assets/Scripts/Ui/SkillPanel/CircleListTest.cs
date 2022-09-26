@@ -14,7 +14,8 @@ public class CircleListTest : MonoBehaviour
 
     List<SkillItem> TmpRectList = new List<SkillItem>();
     void Start()
-    {       
+    {
+        MusicManager.Instance.PlaySound(29);
         InitSkillItems();
         Messenger.AddListener("RefreshSkillList", delegate
          {
@@ -49,12 +50,14 @@ public class CircleListTest : MonoBehaviour
                         skillItem.EquipBtnText.text = "已装备";
                         skillItem.EquipBtnImg.sprite = skillItem.Equiped;
                         skillItem.EquipBtn.enabled = false;
+                        skillItem.ItemBg.sprite = skillItem.UnlockSprite;
                     }
                     else
                     {
                         skillItem.EquipBtnText.text = "装备";
                         skillItem.EquipBtnImg.sprite = skillItem.Equip;
                         skillItem.EquipBtn.enabled = true;
+                        skillItem.ItemBg.sprite = skillItem.UnlockSprite;
                     }
                 }               
             }
@@ -62,13 +65,24 @@ public class CircleListTest : MonoBehaviour
             {
                 skillItem.AdUnLockBtn.gameObject.SetActive(true);
                 skillItem.AdDescText.text = "观看解锁视频(" + skillTable.skillInfos[i].Count + "/" + skillTable.skillInfos[i].Count + ")";
+                skillItem.ItemBg.sprite = skillItem.LockSprite;
             }
             if (skillItem.skillName.text == "潮汐旋击")
             {
-                skillItem.AdUnLockBtn.gameObject.SetActive(false);
-                skillItem.EquipBtnText.text = "玄武专属";
-                skillItem.EquipBtnImg.sprite = skillItem.Equiped;
-                skillItem.EquipBtn.enabled = false;               
+                if (PlayerTable.Instance.monsterId == MonsterId.玄武)
+                {
+                    skillItem.EquipBtnText.text = "装备";
+                    skillItem.EquipBtnImg.sprite = skillItem.Equip;
+                    skillItem.EquipBtn.enabled = true;
+                    skillItem.ItemBg.sprite = skillItem.UnlockSprite;
+                }
+                else
+                {
+                    skillItem.AdUnLockBtn.gameObject.SetActive(false);
+                    skillItem.EquipBtnText.text = "玄武专属";
+                    skillItem.EquipBtnImg.sprite = skillItem.Equiped;
+                    skillItem.EquipBtn.enabled = false;
+                }                            
             }
 
             TmpRectList.Add(skillItem);
@@ -93,12 +107,14 @@ public class CircleListTest : MonoBehaviour
                         TmpRectList[i].EquipBtnText.text = "已装备";
                         TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equiped;
                         TmpRectList[i].EquipBtn.enabled = false;
+                        TmpRectList[i].ItemBg.sprite = TmpRectList[i].UnlockSprite;
                     }
                     else
                     {
                         TmpRectList[i].EquipBtnText.text = "装备";
                         TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equip;
                         TmpRectList[i].EquipBtn.enabled = true;
+                        TmpRectList[i].ItemBg.sprite = TmpRectList[i].UnlockSprite;
                     }
                 }
             }
@@ -106,13 +122,24 @@ public class CircleListTest : MonoBehaviour
             {
                 TmpRectList[i].AdUnLockBtn.gameObject.SetActive(true);
                 TmpRectList[i].AdDescText.text = "观看解锁视频(" + skillTable.skillInfos[i].Count + "/" + skillTable.skillInfos[i].Count + ")";
+                TmpRectList[i].ItemBg.sprite = TmpRectList[i].LockSprite;
             }
             if (TmpRectList[i].skillName.text == "潮汐旋击")
             {
-                TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);
-                TmpRectList[i].EquipBtnText.text = "玄武专属";
-                TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equiped;
-                TmpRectList[i].EquipBtn.enabled = false;
+                if (PlayerTable.Instance.monsterId == MonsterId.玄武)
+                {
+                    TmpRectList[i].EquipBtnText.text = "装备";
+                    TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equip;
+                    TmpRectList[i].EquipBtn.enabled = true;
+                    TmpRectList[i].ItemBg.sprite = TmpRectList[i].UnlockSprite;
+                }
+                else
+                {
+                    TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);
+                    TmpRectList[i].EquipBtnText.text = "玄武专属";
+                    TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equiped;
+                    TmpRectList[i].EquipBtn.enabled = false;
+                }
             }
         }
     }

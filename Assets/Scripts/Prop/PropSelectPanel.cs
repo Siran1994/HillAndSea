@@ -18,16 +18,19 @@ public class PropSelectPanel : MonoBehaviour
     {
         DefaultBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(28);
             addProp(propCardTable.NorCardPool, propItems[0].index);
             ShowSelectUi(0);            
         });
         SelectBtn1.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(28);
             addProp(propCardTable.RareCardPool, propItems[1].index);
             ShowSelectUi(1);
         });
         SelectBtn2.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(28);
             addProp(propCardTable.BestCardPool, propItems[2].index);
             ShowSelectUi(2);           
         });
@@ -108,6 +111,7 @@ public class PropSelectPanel : MonoBehaviour
     }
     private void OnEnable()
     {
+        MusicManager.Instance.PlaySound(29);
         InitPropItem();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);

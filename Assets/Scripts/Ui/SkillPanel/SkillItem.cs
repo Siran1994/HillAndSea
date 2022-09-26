@@ -20,11 +20,14 @@ public class SkillItem : MonoBehaviour
     public GameObject SkillInstance;   
     public float SkillCD;
 
+    public Image ItemBg;
+    public Sprite UnlockSprite, LockSprite;
+
     public void Start()
     {
         EquipBtn.onClick.AddListener(delegate
         {
-            Debug.Log("当前要装备的技能是" + skillName.text);
+            MusicManager.Instance.PlaySound(27);           
             PlayerPrefs.SetString("CurrentSkillName", skillName.text);
             Messenger.Broadcast("ChangeSkill", SkillInstance);
             PlayerTable.Instance.skillCD = SkillCD;
@@ -37,7 +40,7 @@ public class SkillItem : MonoBehaviour
                 {
                     GameManager.Instance.SkillselectPanel.SetActive(false);
                 });
-            });           
+            });     
 
             EquipBtnText.text = "已装备";
             EquipBtnImg.sprite = Equiped;           

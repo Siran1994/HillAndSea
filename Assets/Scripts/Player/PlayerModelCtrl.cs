@@ -20,8 +20,7 @@ public class PlayerModelCtrl : MonoBehaviour
             if (skill == null)
                 skill = SkillGo.GetComponent<Skill>();         
                 
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-            Debug.Log("当前技能是:"+ skill.SkillName);
+            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);           
             PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
             PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
         }

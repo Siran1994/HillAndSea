@@ -8,6 +8,7 @@ public class RoleSelectPanel : MonoBehaviour
     public Button SelectBtn1;
     public Button SelectBtn2;
     public Button RefashBtn;
+    public Button CloseBtn;
 
     public RoleItem[] roleItems;
 
@@ -15,18 +16,26 @@ public class RoleSelectPanel : MonoBehaviour
 
     private void Start()
     {
+        CloseBtn.gameObject.SetActive(false);
+
+        if (PlayerTable.Instance.lv >= 50)
+            CloseBtn.gameObject.SetActive(true);
+
         DefaultBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(28);
             Messenger.Broadcast("StartBigUp", 0);
             ShowSelectUi(0);
         });
         SelectBtn1.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(28);
             Messenger.Broadcast("StartBigUp", roleItems[1].index);
             ShowSelectUi(1);
         });
         SelectBtn2.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(28);
             Messenger.Broadcast("StartBigUp", roleItems[2].index);
             ShowSelectUi(2);
         });
@@ -48,13 +57,14 @@ public class RoleSelectPanel : MonoBehaviour
                     break;
             }
         });
+        CloseBtn.onClick.AddListener(delegate { ClosePanel(); });
     }
 
     void InitRoleItem()
     {
         PlayerTable.Instance.stateType += 1;
         if ((int)PlayerTable.Instance.stateType > 4)
-            PlayerTable.Instance.stateType = StateType.ÃÍÊÞ;
+            PlayerTable.Instance.stateType = StateType.»ÃÊÞ;
         // if ((int)PlayerTable.Instance.stateType == 4)
         // GameManager.Instance.ShowMissonTips("ÒÑ½ø½××î¸ß½×¶Î!");
 
@@ -78,6 +88,11 @@ public class RoleSelectPanel : MonoBehaviour
 
     private void OnEnable()
     {
+        MusicManager.Instance.PlaySound(29);
+
+        if (PlayerTable.Instance.lv >= 50)
+            CloseBtn.gameObject.SetActive(true);
+
         InitRoleItem();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);

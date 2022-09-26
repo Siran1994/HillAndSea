@@ -244,6 +244,7 @@ public class EnemyAi : BaseAi
                     navMeshAgent.speed = currentEnemyInfo.runSpeed;
                     float randomNum = Random.Range(10f, 20f);
                     point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);
+                   // point = GetRandomPos();
                     if (navMeshAgent.isOnNavMesh)
                         navMeshAgent.destination = point;
                     if (CheckClipName("Run_1"))
@@ -337,10 +338,7 @@ public class EnemyAi : BaseAi
                     SetEnemyState(AIState.ChaseOver);
                     if (!canFly)
                     {
-                        if (CheckClipName("Idle_02"))
-                            anim.Play("Idle_02");
-                        else
-                            anim.Play("Idle_1");
+                        anim.Play("Idle_1");
                     }
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
@@ -362,7 +360,7 @@ public class EnemyAi : BaseAi
                 }
                 break;
             case AIState.Escape:
-                if (GetDistanceWithTarget(DisUnit.M, attackTarget) >= currentEnemyInfo.safeDistance * 1.2 && !isHurtting)
+                if (GetDistanceWithTarget(DisUnit.M, attackTarget) >= currentEnemyInfo.safeDistance * 1.5 && !isHurtting)
                 {
                     anim.speed = 1;                   
                     SetEnemyState(AIState.EscapeOver);
@@ -400,10 +398,7 @@ public class EnemyAi : BaseAi
                 {
                     anim.speed = 1;
                     SetEnemyState(AIState.EscapeOver);
-                    if (CheckClipName("Idle_02"))
-                        anim.Play("Idle_02");
-                    else
-                        anim.Play("Idle_1");
+                    anim.Play("Idle_1");
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
                 }                
@@ -494,7 +489,14 @@ public class EnemyAi : BaseAi
 
     public void HurtAnimEvent() { }
 
-    public void HurtAnimOverEvent() { anim.SetBool("isDizzy", false); }
+    public void HurtAnimOverEvent()
+    {
+        if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
+            anim.SetBool("isDizzy", true);
+        else
+            anim.SetBool("isDizzy", false);
+
+    }
     #endregion
 
     private Vector3 GetRandomPos()//获取随机点位

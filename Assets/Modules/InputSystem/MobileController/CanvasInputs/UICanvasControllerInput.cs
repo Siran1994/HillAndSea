@@ -160,12 +160,7 @@ public class UICanvasControllerInput : MonoBehaviour
             PlayerCtrl.Instance.Eat();
         });
         Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
-        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
-        TimeManager.DelayCallBack(0.05f, delegate
-        {
-            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
-                EvolveBtn.gameObject.SetActive(true);          
-        });
+        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });        
         ExpUpBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -233,7 +228,13 @@ public class UICanvasControllerInput : MonoBehaviour
         if (PlayerTable.Instance.lv >= 10)
             SkillSelectBtn.gameObject.SetActive(true);
         else
-            SkillSelectBtn.gameObject.SetActive(false);        
+            SkillSelectBtn.gameObject.SetActive(false);
+
+        TimeManager.DelayCallBack(0.05f, delegate
+        {
+            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
+                EvolveBtn.gameObject.SetActive(true);
+        });
     }
     float totalTime = 180;
     private void Update()
