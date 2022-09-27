@@ -17,6 +17,7 @@ public class SkillItem : MonoBehaviour
     public Button AdUnLockBtn;
     public Text AdDescText;
     public int adCount;
+    public int totalLockNum;
     public GameObject SkillInstance;   
     public float SkillCD;
 
@@ -48,11 +49,28 @@ public class SkillItem : MonoBehaviour
 
         AdUnLockBtn.onClick.AddListener(delegate
         {
-            Debug.Log("当前要解锁的技能是" + skillName.text);
-            AdUnLockBtn.gameObject.SetActive(false);
-            PlayerPrefs.SetString(skillName.text, skillName.text);
-            Messenger.Broadcast("RefreshSkillList");            
+            // 观看视频，记录看视频次数
+            ADManager._instance.showVideo(() =>
+            {
+                adCount++;
+                string skillAdCount = skillName.text + "_skill";
+                PlayerPrefs.SetInt(skillAdCount, adCount);
+                Messenger.Broadcast("RefreshSkillList");
+                // 满足次数要求后，解锁技能
+                if (adCount == totalLockNum)
+                {
+                    UnlockSkill();
+                }
+            });
         });
+    }
+
+    private void UnlockSkill()
+    {
+        Debug.Log("当前要解锁的技能是" + skillName.text);
+        AdUnLockBtn.gameObject.SetActive(false);
+        PlayerPrefs.SetString(skillName.text, skillName.text);
+        Messenger.Broadcast("RefreshSkillList");
     }
 
 }

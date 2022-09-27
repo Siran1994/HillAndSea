@@ -35,6 +35,8 @@ public class CircleListTest : MonoBehaviour
             skillItem.skillName.text = skillTable.skillInfos[i].skillName;
             skillItem.skillIcon.sprite = skillTable.skillInfos[i].skillIcon;
             skillItem.skillLv.gameObject.SetActive(false);
+            // 获得解锁所需要的广告次数
+            skillItem.totalLockNum = skillTable.skillInfos[i].Count;
            // skillItem.skillLv.text = "技能等级:" + (PlayerTable.Instance.lv - 10);
             skillItem.skillDesc.text = skillTable.skillInfos[i].skillDesc;
             skillItem.SkillInstance = skillTable.skillInfos[i].skillPrefab;          
@@ -64,7 +66,9 @@ public class CircleListTest : MonoBehaviour
             else
             {
                 skillItem.AdUnLockBtn.gameObject.SetActive(true);
-                skillItem.AdDescText.text = "观看解锁视频(" + skillTable.skillInfos[i].Count + "/" + skillTable.skillInfos[i].Count + ")";
+                // 记录观看广告次数
+                string skillAdCount = skillTable.skillInfos[i].skillName + "_skill";
+                skillItem.AdDescText.text = "观看解锁视频(" + PlayerPrefs.GetInt(skillAdCount) + "/" + skillTable.skillInfos[i].Count + ")";
                 skillItem.ItemBg.sprite = skillItem.LockSprite;
             }
             if (skillItem.skillName.text == "潮汐旋击")
@@ -121,7 +125,8 @@ public class CircleListTest : MonoBehaviour
             else
             {
                 TmpRectList[i].AdUnLockBtn.gameObject.SetActive(true);
-                TmpRectList[i].AdDescText.text = "观看解锁视频(" + skillTable.skillInfos[i].Count + "/" + skillTable.skillInfos[i].Count + ")";
+                string skillAdCount = skillTable.skillInfos[i].skillName + "_skill";
+                TmpRectList[i].AdDescText.text = "观看解锁视频(" + PlayerPrefs.GetInt(skillAdCount) + "/" + skillTable.skillInfos[i].Count + ")";
                 TmpRectList[i].ItemBg.sprite = TmpRectList[i].LockSprite;
             }
             if (TmpRectList[i].skillName.text == "潮汐旋击")

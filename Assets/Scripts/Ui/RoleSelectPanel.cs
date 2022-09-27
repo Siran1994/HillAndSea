@@ -26,36 +26,49 @@ public class RoleSelectPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(28);
             Messenger.Broadcast("StartBigUp", 0);
             ShowSelectUi(0);
+            
         });
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            Messenger.Broadcast("StartBigUp", roleItems[1].index);
-            ShowSelectUi(1);
+            ADManager._instance.showVideo(() =>
+            {
+                Messenger.Broadcast("StartBigUp", roleItems[1].index);
+                ShowSelectUi(1);
+            });
+            
         });
         SelectBtn2.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            Messenger.Broadcast("StartBigUp", roleItems[2].index);
-            ShowSelectUi(2);
+            ADManager._instance.showVideo(() =>
+            {
+                Messenger.Broadcast("StartBigUp", roleItems[2].index);
+                ShowSelectUi(2);
+            });
+            
         });
         RefashBtn.onClick.AddListener(delegate
         {
-            switch (PlayerTable.Instance.stateType)
+            ADManager._instance.showVideo(() =>
             {
-                case StateType.√Õ ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
-                    break;
-                case StateType.ªƒ ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
-                    break;
-                case StateType.ª√ ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
-                    break;
-                case StateType.…Ò ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
-                    break;
-            }
+                switch (PlayerTable.Instance.stateType)
+                {
+                    case StateType.√Õ ﬁ:
+                        DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                        break;
+                    case StateType.ªƒ ﬁ:
+                        DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                        break;
+                    case StateType.ª√ ﬁ:
+                        DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                        break;
+                    case StateType.…Ò ﬁ:
+                        DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                        break;
+                }
+            });
+           
         });
         CloseBtn.onClick.AddListener(delegate { ClosePanel(); });
     }

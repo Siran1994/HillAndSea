@@ -20,23 +20,36 @@ public class PropSelectPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(28);
             addProp(propCardTable.NorCardPool, propItems[0].index);
-            ShowSelectUi(0);            
+            ShowSelectUi(0);
+                     
         });
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            addProp(propCardTable.RareCardPool, propItems[1].index);
-            ShowSelectUi(1);
+            ADManager._instance.showVideo(() =>
+            {
+                addProp(propCardTable.RareCardPool, propItems[1].index);
+                ShowSelectUi(1);
+            });
+            
         });
         SelectBtn2.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            addProp(propCardTable.BestCardPool, propItems[2].index);
-            ShowSelectUi(2);           
+            ADManager._instance.showVideo(() =>
+            {
+                addProp(propCardTable.BestCardPool, propItems[2].index);
+                ShowSelectUi(2);
+            });
+                   
         });
         RefashBtn.onClick.AddListener(delegate
         {
-            DisPlayPropInfo();
+            ADManager._instance.showVideo(() =>
+            {
+                DisPlayPropInfo();
+            });
+            
         });
     }
 

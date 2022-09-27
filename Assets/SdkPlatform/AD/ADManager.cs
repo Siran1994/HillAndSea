@@ -687,7 +687,7 @@ public class ADManager : MonoBehaviour
     public void exitGame()
     {
 
-        showInsert();
+       // showInsert();
 #if UNITY_EDITOR
         print("==exitGame==");
         unityExitGame();
