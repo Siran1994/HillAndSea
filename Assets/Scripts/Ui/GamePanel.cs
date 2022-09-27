@@ -56,7 +56,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息    
         Messenger.AddListener("InitData", () => { InitData();});
         Messenger.AddListener("Eating", delegate { PlayerEat(); });
-        Messenger.AddListener("StartBigUp", delegate { BigUp(); });//进阶        
+        Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶        
     }
 
     void InitData()//初始化玩家信息
@@ -79,8 +79,12 @@ public class GamePanel : MonoBehaviour
             case "神兽":
                 classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
                 break;
-        }       
-        classText.text = PlayerTable.Instance.classInfo;       
+        }
+        if (PlayerTable.Instance.lv > 50)
+            classText.text = "神灵";
+        else
+            classText.text = PlayerTable.Instance.classInfo;
+
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "等级 " + PlayerTable.Instance.lv;        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
@@ -203,8 +207,9 @@ public class GamePanel : MonoBehaviour
 
     }
    
-    void BigUp()//进阶
+    void BigUp(int index)//怪物进阶
     {
+        MusicManager.Instance.PlaySound(7);
         GameObject effct = null;
         if (effct == null && !ClassProgressObj.activeSelf)
         {
@@ -226,13 +231,8 @@ public class GamePanel : MonoBehaviour
                  {
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
                      {
-                         Destroy(PlayerCtrl.Instance.PlayerModel);
-
-                         PlayerTable.Instance.stateType += 1;
-                         if ((int)PlayerTable.Instance.stateType == 4)
-                             GameManager.Instance.ShowMissonTips("已进阶最高阶段!");
-                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
-
+                         Destroy(PlayerCtrl.Instance.PlayerModel);                         
+                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);
                          if (PlayerTable.Instance.lv <= 50)
                          {
                              PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
@@ -240,11 +240,11 @@ public class GamePanel : MonoBehaviour
                                  PlayerTable.Instance.originalScale = Vector3.one * 2.5f;
                          }
 
-                         PlayerCtrl.Instance.InitInfo(true);
-
-                         Messenger.Broadcast("BigUpSuccess");
+                         PlayerCtrl.Instance.InitInfo(true);                       
 
                          PlayerCtrl.Instance.canMove = true;
+
+                         Messenger.Broadcast("BigUpSuccess");
 
                          InitData();
 
@@ -255,7 +255,7 @@ public class GamePanel : MonoBehaviour
 
                          TimeManager.DelayCallBack(1f, delegate
                          {
-                             if (PlayerTable.Instance.classInfo == "荒兽")
+                             if (PlayerTable.Instance.classInfo == "猛兽")
                                  Messenger.Broadcast("ShowSkillTip");
                          });
 

@@ -3,6 +3,8 @@ using UnityEngine.SceneManagement;
 using System.Diagnostics;
 using DG.Tweening;
 using UnityEngine.UI;
+using UnityEditor;
+
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(-999)]
@@ -16,10 +18,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     new void Awake()
     {
         base.Awake();
-        if (PlayerPrefs.GetInt("ClearData", 0) == 0)
+        if (PlayerPrefs.GetInt("ClearDat", 0) == 0)
         {
             PlayerPrefs.DeleteAll();
-            PlayerPrefs.SetInt("ClearData", 1);
+            PlayerPrefs.SetInt("ClearDat", 1);
         }
         image = GameObject.Find("Init/Loading").GetComponent<Image>();       
     }

@@ -11,7 +11,7 @@ public class CheckEnemy : MonoBehaviour
         TryGetComponent(out sphereCollider);
         sphereCollider.radius = OtherSetting.Instance.CanSeeEnemy;
 
-        Messenger.AddListener("StartBigUp", delegate 
+        Messenger.AddListener("StartBigUp", (int index) =>
         {
             CameraCtrl.Instance.Follow.CameraDistance = 7f;
             CameraCtrl.Instance.Follow.ShoulderOffset.y = 3;

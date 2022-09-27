@@ -60,19 +60,28 @@ public class PlayerCtrl : MonoBehaviour
         TryGetComponent(out _controller);
         TryGetComponent(out _input);
        
-        InitInfo();//¸ù¾ÝÍæ¼ÒµÄÑ¡Ôñ             
+        InitInfo();//¸ù¾ÝÍæ¼ÒµÄÑ¡Ôñ    
+
+        Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
+        {
+            var Mc = PlayerModel.GetComponent<PlayerModelCtrl>();
+            Destroy(Mc.SkillGo);
+            var go = Instantiate(skillInstance, Mc.transform);
+            Mc.skill = go.GetComponent<Skill>();
+            Messenger.Broadcast("EnableSkill", true, Mc.skill.SkillName, Mc.skill.SkillImg);
+        });
     }  
 
     public void InitInfo(bool IsPlayScaleAni=false)
     {        
         RunSpeed = PlayerTable.Instance.runSpeed;
         PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name == "ÎÄ÷¥(Clone)") //Ê¨ðÕ(Clone)
-            PlayerModel.transform.localPosition = new Vector3(0, 1f, -0.5f);
-        else if (PlayerModel.name == "Ê¨ðÕ(Clone)"|| PlayerModel.name == "¼¦ÉßÊÞ(Clone)")
+        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);       
+        if (PlayerModel.name == "¾Þöï(Clone)") //Ê¨ðÕ(Clone)
+            PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
+        else if (PlayerModel.name == "¼¦ÉßÊÞ(Clone)")
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
-        else if (PlayerModel.name == "ÖòÁú(Clone)" || PlayerModel.name == "Ê¨ðÕ(Clone)")
+        else if (PlayerModel.name == "ÖòÁú(Clone)")
             PlayerModel.transform.localPosition = new Vector3(0, 0.1f, 0f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
@@ -203,33 +212,38 @@ public class PlayerCtrl : MonoBehaviour
     public bool SkillComplete = true;
     //¼¼ÄÜ
     public void Skill()
-    {       
+    {
+        SkillComplete = false;
         SetFreeSkill = true;
         _animator.Play("Atk_1");
+        TimeManager.DelayCallBack(1.5f, delegate { SkillComplete = true; });
     }
 
     //¹¥»÷
     bool isAtkCD = true;
     public void Attack()
     {
-        SetFreeSkill = false;
-        ADManager._instance.onEvent("firstAttack");
-        if (isAtkCD && isDie == false && SkillComplete)
+        if (SkillComplete)
         {
-            isAtkCD = false;
-            if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
-                _animator.Play("Atk_2");
-            else
+            SetFreeSkill = false;
+            ADManager._instance.onEvent("firstAttack");
+            if (isAtkCD && isDie == false)
             {
-                var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
-                if (CheckClipName(atkString))
-                    _animator.Play(atkString);
+                isAtkCD = false;
+                if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
+                    _animator.Play("Atk_2");
                 else
-                    _animator.Play("Atk_1");
+                {
+                    var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
+                    if (CheckClipName(atkString))
+                        _animator.Play(atkString);
+                    else
+                        _animator.Play("Atk_1");
+                }
+                Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
             }
-            Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
-        }
-        isAutoRecive = false;            
+            isAutoRecive = false;
+        }                  
     }
     //ÍÌÊÉ
     public void Eat()

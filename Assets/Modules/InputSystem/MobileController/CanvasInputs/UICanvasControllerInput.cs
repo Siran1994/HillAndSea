@@ -7,7 +7,7 @@ public class UICanvasControllerInput : MonoBehaviour
 {
     public static UICanvasControllerInput Instance;
 
-    [Header("镜头移动灵敏度")]
+    [Header("???????")]
     public float Sensitivity = 2f;
     [Header("Output")]
     public StarterAssetsInputs starterAssetsInputs;
@@ -29,17 +29,21 @@ public class UICanvasControllerInput : MonoBehaviour
     public Image SKillCD;
     public Text CDText;
 
+    public Button SkillSelectBtn;
     public Button ExpUpBtn;
     public Button EggCallBtn;
     public Button OnLineBtn;
 
     public GameObject RunEffect;
-    // 自定义变量
+    // ?????
     public Button EggBtn;
     public GameObject ExpPopupPanel;
     public Button ExpPopupOkay;
     public GameObject EggFallPanel;
     public Button EggFallOkayBtn;
+
+    string TmpSkillName;
+    Sprite TmpSkillIcon;
 
     private void Awake()
     {
@@ -53,19 +57,22 @@ public class UICanvasControllerInput : MonoBehaviour
         Skill();
 
         ChallengeTip.SetActive(false);
+        Messenger.AddListener("BigUpSuccess", delegate { SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
-        Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });
-        Messenger.AddListener("BigUpSuccess", delegate { EvolveBtn.gameObject.SetActive(false); });
-        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
+        Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });       
+        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });       
         Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
         Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
         {
             if (isHaveSkill)
             {
+                TmpSkillName = skillName;
+                TmpSkillIcon = skillImg;
+
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = PlayerTable.Instance.skillCd.ToString();
+                CDText.text = PlayerTable.Instance.skillCD.ToString();
                 SKillCD.fillAmount = 1;
                 CDText.gameObject.SetActive(false);
                 SKillCD.gameObject.SetActive(false);
@@ -75,6 +82,12 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         EvolveBtn.gameObject.SetActive(false);
         EatBtn.gameObject.SetActive(false);
+        SkillSelectBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            GameManager.Instance.SkillselectPanel.SetActive(true);
+            PlayerCtrl.Instance.isGod = true;
+        });
         RunBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -99,7 +112,7 @@ public class UICanvasControllerInput : MonoBehaviour
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
             float v = PlayerTable.Instance.skillCd;
-            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCd)
+            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD)
                 .OnUpdate(delegate
                 {
                     CDText.text = ((int)v).ToString();
@@ -109,7 +122,7 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.text = "0";
                     CDText.gameObject.SetActive(false);
                 });
-            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCd)
+            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD)
             .OnUpdate(delegate 
             {
                
@@ -130,18 +143,20 @@ public class UICanvasControllerInput : MonoBehaviour
         TurnBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);          
-            GameManager.Instance.ShowBossTipPanel(true, "轮回转世,重新开启新的进化路线!", delegate
+            GameManager.Instance.ShowBossTipPanel(true, "????,??????????!", delegate
             {
                 GameManager.Instance.Turn();
             },
-            "轮回转世");
+            "????");
         });
         EvolveBtn.onClick.AddListener(delegate {
+            PlayerCtrl.Instance.isGod = true;
             EvolveBtn.enabled = false;
-            MusicManager.Instance.PlaySound(7);
+            MusicManager.Instance.PlaySound(12);
             ADManager._instance.onEvent("clickEvolution");
             PlayerCtrl.Instance.canMove = false;
-            Messenger.Broadcast("StartBigUp");
+            GameManager.Instance.selectPanel.gameObject.SetActive(true);
+            EvolveBtn.gameObject.SetActive(false);
         });
         EatBtn.onClick.AddListener(delegate
         {
@@ -149,13 +164,7 @@ public class UICanvasControllerInput : MonoBehaviour
             PlayerCtrl.Instance.Eat();
         });
         Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
-        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
-        TimeManager.DelayCallBack(0.05f, delegate
-        {
-            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
-                EvolveBtn.gameObject.SetActive(true);
-        });
-        // 自定义按钮
+        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });        
         ExpUpBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -163,33 +172,33 @@ public class UICanvasControllerInput : MonoBehaviour
             ExpPopupPanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 3);
         });
-        // 自定义按钮
+        // ?????
         ExpPopupOkay.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
 
-                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
+                GameManager.Instance.ShowMissonTips("3???,????????????!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "经验提升";
+                    expText.text = "????";
                     totalTime = 180;
                 });
             });
         });
 
-        // 自定义按钮：天降神蛋二级界面呼出按钮
+        // ??????????????????
         EggCallBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
             EggFallPanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 14);
         });
-        // 自定义按钮：天降神蛋同意按钮
+        // ??????????????
         EggFallOkayBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -197,7 +206,7 @@ public class UICanvasControllerInput : MonoBehaviour
             {
                 EggCallBtn.enabled = false;
                 EggFallPanel.SetActive(false);
-                GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
+                GameManager.Instance.ShowMissonTips("5s?????!");
                 Messenger.Broadcast("EggComingEvent");
                 TimeManager.DelayCallBack(10, delegate
                 {
@@ -206,27 +215,20 @@ public class UICanvasControllerInput : MonoBehaviour
             });
         });
 
-
-        //OnLineBtn.onClick.AddListener(delegate
-        //{
-        //       按钮点击事件在 TimerReward 这个脚本里
-        //    GameManager.Instance.ShowMissonTips("请给予在线奖励!");               
-        //});
-
-        // 自定义按钮事件
+        // ???????
         EggBtn.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
+                GameManager.Instance.ShowMissonTips("3???,????????????!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "经验提升";
+                    expText.text = "????";
                     totalTime = 180;
                 });
             });
@@ -237,7 +239,16 @@ public class UICanvasControllerInput : MonoBehaviour
         else
             TurnBtn.gameObject.SetActive(false);
 
+        if (PlayerTable.Instance.lv >= 10)
+            SkillSelectBtn.gameObject.SetActive(true);
+        else
+            SkillSelectBtn.gameObject.SetActive(false);
 
+        TimeManager.DelayCallBack(0.05f, delegate
+        {
+            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//????
+                EvolveBtn.gameObject.SetActive(true);
+        });
     }
     float totalTime = 180;
     private void Update()
@@ -248,7 +259,7 @@ public class UICanvasControllerInput : MonoBehaviour
             if (totalTime <= 0)
                 totalTime = 0;
             expText.text = ((int)totalTime) + "s";
-        }        
+        }      
     }
 
     public void Speed()
@@ -262,11 +273,20 @@ public class UICanvasControllerInput : MonoBehaviour
     {
         if (PlayerTable.Instance.skill)
         {
-            SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
-            SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
+            if (TmpSkillIcon != null)
+                SKillIcon.sprite = TmpSkillIcon;
+            else
+                SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
+
+            if (TmpSkillName != null)
+                SkillName.text = TmpSkillName;
+            else
+                SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
+
+
             SkillBtn.gameObject.SetActive(true);
             SkillBtn.enabled = true;          
-            CDText.text = PlayerTable.Instance.skillCd.ToString();
+            CDText.text = PlayerTable.Instance.skillCD.ToString();
             SKillCD.fillAmount = 1;
             CDText.gameObject.SetActive(false);
             SKillCD.gameObject.SetActive(false);

@@ -177,19 +177,21 @@ public class UiManager : MonoBehaviour
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
         {
             PlayerTable.Instance.stateType = StateType.Ó×ÊÞ;
-            PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType);
+            PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, Random.Range(0, PlayerTable.Instance.Y_Pool.Monsters.Length));
         }         
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name.Equals("Ê¨ðÕ(Clone)"))
-            PlayerModel.transform.localPosition = new Vector3(0, 0, 2f);
-        else if (PlayerModel.name.Equals("ÎÄ÷¥(Clone)"))
-            PlayerModel.transform.localPosition = new Vector3(0, 1.8f, 0f);
+        if (PlayerModel.name.Equals("¾Þöï(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(0, 4f, 0f);            
         else if (PlayerModel.name.Equals("×¦ÍÜ(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
         else if (PlayerModel.name.Equals("Öí¸Õ÷à(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
         else if (PlayerModel.name.Equals("°×ùw(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
+        else if (PlayerModel.name == "¼Ä¾ÓÐ·(Clone)")
+            PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
+        else if (PlayerModel.name.Equals("¾«ÎÀ(Clone)"))
+            PlayerModel.transform.localPosition = new Vector3(0, -4f, -2f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, 0,-2f);
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -216,6 +218,8 @@ public class UiManager : MonoBehaviour
             PlayerModel.transform.localScale = Vector3.zero;
             if (PlayerModel.name == "×¦ÍÜ(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
+            else if (PlayerModel.name == "¼Ä¾ÓÐ·(Clone)")
+                PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
             else
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
         }
@@ -223,6 +227,8 @@ public class UiManager : MonoBehaviour
         {
             if (PlayerModel.name == "×¦ÍÜ(Clone)")
                 PlayerModel.transform.localScale = Vector3.one * 20f;
+            else if (PlayerModel.name == "¼Ä¾ÓÐ·(Clone)")
+                PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
             else
                 PlayerModel.transform.localScale = Vector3.one * 4f;
         }       

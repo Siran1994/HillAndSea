@@ -94,7 +94,7 @@ public class SettingPanel : MonoBehaviour
                 PlayerPrefs.SetInt("Quality", 0);              
                 QualitySettings.SetQualityLevel(1, true);
                 ResolutionRatio(1);
-                Application.targetFrameRate = 60;
+                Application.targetFrameRate = 30;
             }
         });
 
@@ -125,7 +125,7 @@ public class SettingPanel : MonoBehaviour
 
     void InitData()
     {
-        if (PlayerPrefs.GetInt("Quality", 1) == 0)
+        if (PlayerPrefs.GetInt("Quality", 0) == 0)
         {
             Low.isOn = true;            
             QualitySettings.SetQualityLevel(1, true);

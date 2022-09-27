@@ -1,8 +1,5 @@
-using cakeslice;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
-
 public class EnemyAi : BaseAi
 {
     public EnemyType enemyType;
@@ -247,6 +244,7 @@ public class EnemyAi : BaseAi
                     navMeshAgent.speed = currentEnemyInfo.runSpeed;
                     float randomNum = Random.Range(10f, 20f);
                     point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);
+                   // point = GetRandomPos();
                     if (navMeshAgent.isOnNavMesh)
                         navMeshAgent.destination = point;
                     if (CheckClipName("Run_1"))
@@ -340,10 +338,7 @@ public class EnemyAi : BaseAi
                     SetEnemyState(AIState.ChaseOver);
                     if (!canFly)
                     {
-                        if (CheckClipName("Idle_02"))
-                            anim.Play("Idle_02");
-                        else
-                            anim.Play("Idle_1");
+                        anim.Play("Idle_1");
                     }
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
@@ -365,14 +360,14 @@ public class EnemyAi : BaseAi
                 }
                 break;
             case AIState.Escape:
-                if (GetDistanceWithTarget(DisUnit.M, attackTarget) >= currentEnemyInfo.safeDistance * 1.2 && !isHurtting)
+                if (GetDistanceWithTarget(DisUnit.M, attackTarget) >= currentEnemyInfo.safeDistance * 1.5 && !isHurtting)
                 {
                     anim.speed = 1;                   
                     SetEnemyState(AIState.EscapeOver);
-                    if (CheckClipName("Idle_02"))
-                        anim.Play("Idle_02");
+                    if (CheckClipName("Run_1"))
+                        anim.Play("Run_1");
                     else
-                        anim.Play("Idle_1");
+                        anim.Play("Walk_1");
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
                 }
@@ -403,10 +398,7 @@ public class EnemyAi : BaseAi
                 {
                     anim.speed = 1;
                     SetEnemyState(AIState.EscapeOver);
-                    if (CheckClipName("Idle_02"))
-                        anim.Play("Idle_02");
-                    else
-                        anim.Play("Idle_1");
+                    anim.Play("Idle_1");
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
                 }                
@@ -468,9 +460,9 @@ public class EnemyAi : BaseAi
                        Quaternion.identity);
                 float damage = 0;
                 if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = currentEnemyInfo.atkValue * UnityEngine.Random.Range(0.85f, 1.15f);
+                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
                 else
-                    damage = (currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1 * UnityEngine.Random.Range(0.85f, 1.15f);
+                    damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
                 PlayerCtrl.Instance.UpdatePlayerHp(damage);
             }
         }
@@ -497,7 +489,14 @@ public class EnemyAi : BaseAi
 
     public void HurtAnimEvent() { }
 
-    public void HurtAnimOverEvent() { anim.SetBool("isDizzy", false); }
+    public void HurtAnimOverEvent()
+    {
+        if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
+            anim.SetBool("isDizzy", true);
+        else
+            anim.SetBool("isDizzy", false);
+
+    }
     #endregion
 
     private Vector3 GetRandomPos()//获取随机点位
@@ -630,7 +629,7 @@ public class EnemyAi : BaseAi
             TimeManager.DelayCallBack(3, delegate
             {
                 OutDoor.SetActive(true);
-                OutDoor.transform.localPosition = transform.localPosition;
+                OutDoor.transform.localPosition = new Vector3(transform.localPosition.x,0.2f, transform.localPosition.z);
             });
         }
 

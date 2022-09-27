@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,8 +15,8 @@ public class GameManager : MonoBehaviour
         LoadingPanel.SetActive(false);
         WinPanel.SetActive(false);
         RewardPanel.SetActive(false);
-        LosePanel.SetActive(false);
-    }
+        LosePanel.SetActive(false);          
+    }  
 
     public GameObject LoadingPanel;
     public Image progress;
@@ -40,7 +41,7 @@ public class GameManager : MonoBehaviour
     public BossFightPanel BossFightPanel;
 
     public GameObject UserGuidePanel;
-    // è‡ªå®šä¹‰å˜é‡
+    // ×Ô¶¨Òå±äÁ¿
 
     public GameObject EggPopPanel;
     public GameObject BackFromBossPop;
@@ -48,7 +49,10 @@ public class GameManager : MonoBehaviour
     public GameObject RevivePanel;
     public GameObject HaopingPanel;
     public ItemPanel itemPanel;
+    public RoleSelectPanel selectPanel;
+    public GameObject SkillselectPanel;
 
+    public List<string> SkillList = new List<string>();
 
     private void Init()
     {
@@ -64,6 +68,8 @@ public class GameManager : MonoBehaviour
         BossTipPanel.SetActive(false);
         BossFightPanel.gameObject.SetActive(false);
         itemPanel.gameObject.SetActive(false);
+        selectPanel.gameObject.SetActive(false);
+        SkillselectPanel.SetActive(true);
     }
 
     public void Turn()
@@ -87,7 +93,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Init();
-        // å¦‚æœç©å®¶ä¹‹å‰æ²¡æœ‰ç‚¹å‡»è¿‡å¥½è¯„, 900ç§’åå‡ºç°çª—å£
+        // Èç¹ûÍæ¼ÒÖ®Ç°Ã»ÓĞµã»÷¹ıºÃÆÀ, 900Ãëºó³öÏÖ´°¿Ú
         if (PlayerPrefs.GetInt("Haoping") == 0)
         {
             Invoke("OpenHaoping", 900);
@@ -108,19 +114,18 @@ public class GameManager : MonoBehaviour
                      tmpItem.BeEat();
                      switch (tmpItem.ItemType)
                      {
-                         case ItemType.è‹¹æœ:
-                             Debug.Log("ç©å®¶åŠ è¡€!!!");
+                         case ItemType.ÑªÁú¹û:
+                             Debug.Log("Íæ¼Ò¼ÓÑª!!!");
                              PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)(PlayerTable.Instance.maxHp / 10), PlayerCtrl.Instance.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
                              if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
                              {
                                  PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp / 10);                                
                                  if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
                                      PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-                                 Messenger.Broadcast("UpdatePlayerHp"); //æ›´æ–°ç©å®¶ä¿¡æ¯
+                                 Messenger.Broadcast("UpdatePlayerHp"); //¸üĞÂÍæ¼ÒĞÅÏ¢
                              }
-
                              break;
-                         case ItemType.é›ªè²:
+                         case ItemType.Ñ©Á«:
                              break;
                          default:
                              break;
@@ -141,7 +146,7 @@ public class GameManager : MonoBehaviour
              }
          });
         
-        ResumeBtn.onClick.AddListener(delegate   //ç»§ç»­æ¸¸æˆ
+        ResumeBtn.onClick.AddListener(delegate   //¼ÌĞøÓÎÏ·
         {
             PlayerPrefs.SetInt("GameOver", 2);
             WinPanel.SetActive(false);
@@ -149,7 +154,7 @@ public class GameManager : MonoBehaviour
             Messenger.Broadcast("ShowTurn");
         });
 
-        TurnBtn.onClick.AddListener(delegate     //è½®å›è½¬ä¸–
+        TurnBtn.onClick.AddListener(delegate     //ÂÖ»Ø×ªÊÀ
         {
              ADManager._instance.onEvent("clickReborn");
             PlayerPrefs.SetInt("isFirstGame", 1);
@@ -171,18 +176,18 @@ public class GameManager : MonoBehaviour
         {
             ADManager._instance.showVideo(() =>
             {
-                ShowMissonTips("æˆåŠŸè§£é”<color=#ffff00>çº¢è²ç«é¾™è›‹</color>!");
+                ShowMissonTips("³É¹¦½âËø<color=#ffff00>ºìÁ«»ğÁúµ°</color>!");
                 RewardPanel.SetActive(false);
             });
             
         });
-        ReStartBtn.onClick.AddListener(delegate  //ä»é›¶å¼€å§‹,æ­»äº¡æƒ©ç½š
+        ReStartBtn.onClick.AddListener(delegate  //´ÓÁã¿ªÊ¼,ËÀÍö³Í·£
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
             LoadingPanel.SetActive(true);
             progress.fillAmount = 0;
-            Debug.Log("æ­»äº¡æ—¶ç­‰çº§: " + PlayerTable.Instance.lv);
+            Debug.Log("ËÀÍöÊ±µÈ¼¶: " + PlayerTable.Instance.lv);
             DeadPunishment(PlayerTable.Instance.lv);
             progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
             {               
@@ -196,7 +201,7 @@ public class GameManager : MonoBehaviour
             ADManager._instance.onEvent("clickResurrection");
         });      
     }
-    // çœ‹è§†é¢‘å¤æ´»
+    // ¿´ÊÓÆµ¸´»î
     public void Revive()
     {
         ADManager._instance.showVideo(() =>
@@ -213,7 +218,7 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.canMove = true;
                 Messenger.Broadcast("InitData");
                 PlayerCtrl.Instance.isDie = false;
-                ShowMissonTips("é‡ç”Ÿ3ç§’å†…å¤„äºæ— æ•ŒçŠ¶æ€!");
+                ShowMissonTips("ÖØÉú3ÃëÄÚ´¦ÓÚÎŞµĞ×´Ì¬!");
             });
             TimeManager.DelayCallBack(3, delegate
             {
@@ -224,7 +229,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void ShowBossTipPanel(bool isShow, string Tips, Action callBack, string Title = "BossæŒ‘æˆ˜")
+    public void ShowBossTipPanel(bool isShow, string Tips, Action callBack, string Title = "BossÌôÕ½")
     {       
         if (isShow)
         {
@@ -265,8 +270,8 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    #region æç¤ºæ¨¡å—
-    [Header("[åå¸æç¤º]")]
+    #region ÌáÊ¾Ä£¿é
+    [Header("[ÍÂË¾ÌáÊ¾]")]
     public Text tipsText;
     public void ShowMissonTips(string tipsMessage)
     {
@@ -303,7 +308,7 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    // æ‰“å¼€å¥½è¯„å¼¹çª—çª—å£
+    // ´ò¿ªºÃÆÀµ¯´°´°¿Ú
     private void OpenHaoping()
     {
         HaopingPanel.SetActive(true);
@@ -322,7 +327,7 @@ public class GameManager : MonoBehaviour
         });
     }
 
-    public void DeadPunishment(int lv)//æ­»äº¡æƒ©ç½š
+    public void DeadPunishment(int lv)//ËÀÍö³Í·£
     {
         PlayerTable.Instance.exp = 0;
 
