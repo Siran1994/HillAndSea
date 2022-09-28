@@ -14,10 +14,14 @@ public class RoleSelectPanel : MonoBehaviour
 
     public RoleCard roleCard;
 
+    public GameObject AdIcon;
+    public Text RefashBtnText;   
+
     // 非Taptap版本的二级弹窗
     public GameObject RoleSelectPopup;
     private int roleSelectIndex;
     public GameObject RoleSelectRefreshPopup;
+
 
     private void Start()
     {
@@ -67,28 +71,42 @@ public class RoleSelectPanel : MonoBehaviour
         {
             if (ADManager._instance.isNotTapTap)
             {
-                RoleSelectRefreshPopup.SetActive(true);
-                ADManager._instance.showInsertDelay(0.8f, 18);
+                if (PlayerPrefs.GetInt("FreeCount", 2) > 0) {
+                    RefreshRole();
+                }
+                else {
+                    RoleSelectRefreshPopup.SetActive(true);
+                    ADManager._instance.showInsertDelay(0.8f, 18);
+                }
+                
             }
             else
             {
                 RefreshRole();
             }
-           
-           
+ 
         });
-       // CloseBtn.onClick.AddListener(delegate { ClosePanel(); });
+        
+        RefashBtn.onClick.AddListener(delegate
+        {
+            
+        });
+        CloseBtn.onClick.AddListener(delegate 
+        {
+            transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
+            PlayerCtrl.Instance.isGod = false;
+            PlayerCtrl.Instance.canMove = true;
+            Messenger.Broadcast("CanBigUp");
+        });
     }
 
+    StateType TmpStateType;
     void InitRoleItem()
     {
-        PlayerTable.Instance.stateType += 1;
-        if ((int)PlayerTable.Instance.stateType > 4)
-            PlayerTable.Instance.stateType = StateType.幻兽;
-        // if ((int)PlayerTable.Instance.stateType == 4)
-        // GameManager.Instance.ShowMissonTips("已进阶最高阶段!");
-
-        switch (PlayerTable.Instance.stateType)
+        TmpStateType += 1;
+        if ((int)TmpStateType > 4)
+            TmpStateType = StateType.幻兽;
+        switch (TmpStateType)
         {
             case StateType.猛兽:
                 DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
@@ -115,6 +133,22 @@ public class RoleSelectPanel : MonoBehaviour
         }
         //if (PlayerTable.Instance.lv >= 50)
         //    CloseBtn.gameObject.SetActive(true);
+        TmpStateType = PlayerTable.Instance.stateType;
+
+        if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
+        {
+            AdIcon.SetActive(false);
+            RefashBtnText.text = "免费刷新(" + PlayerPrefs.GetInt("FreeCount", 2) + "/2)";
+        }
+        else
+        {
+            AdIcon.SetActive(true);
+            RefashBtnText.text = "立即刷新";
+        }        
+
+        MusicManager.Instance.PlaySound(29);
+        if (PlayerTable.Instance.lv >= 50)
+            CloseBtn.gameObject.SetActive(true);
 
         InitRoleItem();
         transform.localScale = Vector3.one * 0.1f;
@@ -133,6 +167,7 @@ public class RoleSelectPanel : MonoBehaviour
             else
                 roleItems[i].SelectUi.gameObject.SetActive(false);
         }
+        PlayerTable.Instance.stateType = TmpStateType;
     }
     void ClosePanel()
     {
@@ -233,24 +268,54 @@ public class RoleSelectPanel : MonoBehaviour
     // 视频回调奖励，刷新选择列表
     private void RefreshRole()
     {
-        ADManager._instance.showVideo(() =>
-        {
-            switch (PlayerTable.Instance.stateType)
+        if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
             {
-                case StateType.猛兽:
-                    DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
-                    break;
-                case StateType.荒兽:
-                    DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
-                    break;
-                case StateType.幻兽:
-                    DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
-                    break;
-                case StateType.神兽:
-                    DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
-                    break;
+                switch (TmpStateType)
+                {
+                    case StateType.猛兽:
+                        DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                        break;
+                    case StateType.荒兽:
+                        DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                        break;
+                    case StateType.幻兽:
+                        DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                        break;
+                    case StateType.神兽:
+                        DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                        break;
+                }
             }
-        });
+            else
+            {
+                ADManager._instance.showVideo(() =>
+                {
+                    switch (TmpStateType)
+                    {
+                        case StateType.猛兽:
+                            DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                            break;
+                        case StateType.荒兽:
+                            DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                            break;
+                        case StateType.幻兽:
+                            DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                            break;
+                        case StateType.神兽:
+                            DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                            break;
+                    }
+                });
+            }
+            PlayerPrefs.SetInt("FreeCount", (PlayerPrefs.GetInt("FreeCount",2) - 1));
+            RefashBtnText.text = "免费刷新(" + PlayerPrefs.GetInt("FreeCount", 2) + "/2)";
+
+            if (PlayerPrefs.GetInt("FreeCount") <= 0)
+            {
+                AdIcon.SetActive(true);
+                RefashBtnText.text = "立即刷新";
+            }
+
     }
 
     // 编辑器界面调用，看视频刷新列表

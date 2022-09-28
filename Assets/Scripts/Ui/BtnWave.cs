@@ -47,7 +47,7 @@ public class BtnWave : MonoBehaviour, IPointerDownHandler
     private Image CreateImage()
     {
         Image template = Resources.Load<Image>("UI/WaveUi");
-        Image image = GameObject.Instantiate<Image>(template, transform);
+        Image image = Instantiate(template, transform);
         var imageTrans = image.transform;
         imageTrans.localPosition = Vector3.zero;
         imageTrans.localScale = Vector3.zero;

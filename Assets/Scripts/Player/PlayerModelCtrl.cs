@@ -25,7 +25,7 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
         }
         else
-            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);       
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);        
     }
 
     public void AttackEvent()//玩家开始攻击
@@ -35,6 +35,7 @@ public class PlayerModelCtrl : MonoBehaviour
         if (isCanEat)
             Eat(PlayerCtrl.Instance.SetFreeSkill);           
     }  
+    
     public void AttackOverEvent()//玩家攻击结束
     {
         if (CurrentEgg)
@@ -59,7 +60,10 @@ public class PlayerModelCtrl : MonoBehaviour
     
     public void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
+        if (PlayerTable.Instance.lv >= 50)
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 50) * 0.05f));
+        else
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
     }   
     bool isFirst = true;
 
@@ -71,7 +75,11 @@ public class PlayerModelCtrl : MonoBehaviour
             skill.SetFree();
         else
         {
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+            Collider[] colliders;
+            if (PlayerTable.Instance.lv >= 50)
+                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 50) * 0.05f), 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+            else
+                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
