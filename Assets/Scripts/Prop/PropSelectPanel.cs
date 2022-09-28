@@ -48,8 +48,7 @@ public class PropSelectPanel : MonoBehaviour
             ADManager._instance.showVideo(() =>
             {
                 DisPlayPropInfo();
-            });
-            
+            });            
         });
     }
 
