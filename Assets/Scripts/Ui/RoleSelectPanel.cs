@@ -8,7 +8,7 @@ public class RoleSelectPanel : MonoBehaviour
     public Button SelectBtn1;
     public Button SelectBtn2;
     public Button RefashBtn;
-  //  public Button CloseBtn;
+    public Button CloseBtn;
 
     public RoleItem[] roleItems;
 
@@ -25,10 +25,10 @@ public class RoleSelectPanel : MonoBehaviour
 
     private void Start()
     {
-        //CloseBtn.gameObject.SetActive(false);
+        CloseBtn.gameObject.SetActive(false);
 
-        //if (PlayerTable.Instance.lv >= 50)
-        //    CloseBtn.gameObject.SetActive(true);
+        if (PlayerTable.Instance.lv >= 50)
+            CloseBtn.gameObject.SetActive(true);
 
         DefaultBtn.onClick.AddListener(delegate
         {
@@ -87,10 +87,6 @@ public class RoleSelectPanel : MonoBehaviour
  
         });
         
-        RefashBtn.onClick.AddListener(delegate
-        {
-            
-        });
         CloseBtn.onClick.AddListener(delegate 
         {
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
@@ -131,8 +127,8 @@ public class RoleSelectPanel : MonoBehaviour
         {
             ADManager._instance.showInsertDelay(0.8f, 13);
         }
-        //if (PlayerTable.Instance.lv >= 50)
-        //    CloseBtn.gameObject.SetActive(true);
+        if (PlayerTable.Instance.lv >= 50)
+            CloseBtn.gameObject.SetActive(true);
         TmpStateType = PlayerTable.Instance.stateType;
 
         if (PlayerPrefs.GetInt("FreeCount", 2) > 0)

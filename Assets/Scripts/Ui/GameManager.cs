@@ -96,7 +96,7 @@ public class GameManager : MonoBehaviour
         // 如果玩家之前没有点击过好评, 900秒后出现窗口
         if (PlayerPrefs.GetInt("Haoping") == 0 && ADManager._instance.isNotTapTap)
         {
-            Invoke("OpenHaoping", 60);
+            Invoke("OpenHaoping", 900);
         }
 
         Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
