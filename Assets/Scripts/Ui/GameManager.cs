@@ -94,9 +94,9 @@ public class GameManager : MonoBehaviour
     {
         Init();
         // 如果玩家之前没有点击过好评, 900秒后出现窗口
-        if (PlayerPrefs.GetInt("Haoping") == 0)
+        if (PlayerPrefs.GetInt("Haoping") == 0 && ADManager._instance.isNotTapTap)
         {
-            Invoke("OpenHaoping", 900);
+            Invoke("OpenHaoping", 60);
         }
 
         Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
@@ -196,9 +196,18 @@ public class GameManager : MonoBehaviour
         });
         AdReceiveBtn.onClick.AddListener(delegate 
         {
-            RevivePanel.SetActive(true);
-            ADManager._instance.showInsertDelay(0.8f, 12);
             ADManager._instance.onEvent("clickResurrection");
+            if (ADManager._instance.isNotTapTap)
+            {
+                RevivePanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 12);
+            }
+            else
+            {
+                Revive();
+            }
+            
+            
         });      
     }
     // 看视频复活

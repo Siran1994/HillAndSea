@@ -13,6 +13,11 @@ public class PropSelectPanel : MonoBehaviour
 
     public PropCardTable propCardTable;
 
+    // 非Taptap版本的二级弹窗
+    public GameObject LevelUpPopup;
+    private int AttributeSelectIndex;
+    public GameObject LevelUpRefreshPopup;
+
 
     private void Start()
     {
@@ -26,29 +31,45 @@ public class PropSelectPanel : MonoBehaviour
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            ADManager._instance.showVideo(() =>
+            if (ADManager._instance.isNotTapTap)
             {
-                addProp(propCardTable.RareCardPool, propItems[1].index);
-                ShowSelectUi(1);
-            });
-            
+                LevelUpPopup.SetActive(true);
+                AttributeSelectIndex = 1;
+                ADManager._instance.showInsertDelay(0.8f, 20);
+            }
+            else
+            {
+                AttributeSelect(1);
+            }
+
         });
         SelectBtn2.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            ADManager._instance.showVideo(() =>
+            if (ADManager._instance.isNotTapTap)
             {
-                addProp(propCardTable.BestCardPool, propItems[2].index);
-                ShowSelectUi(2);
-            });
-                   
+                LevelUpPopup.SetActive(true);
+                AttributeSelectIndex = 2;
+                ADManager._instance.showInsertDelay(0.8f, 21);
+            }
+            else
+            {
+                AttributeSelect(2);
+            }
         });
+
         RefashBtn.onClick.AddListener(delegate
         {
-            ADManager._instance.showVideo(() =>
+            if (ADManager._instance.isNotTapTap)
             {
-                DisPlayPropInfo();
-            });
+                LevelUpRefreshPopup.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 22);
+            }
+            else
+            {
+                WatchVideoToRefresh();
+            }
+            
             
         });
     }
@@ -139,5 +160,30 @@ public class PropSelectPanel : MonoBehaviour
             propItems[i].SelectUi.gameObject.SetActive(false);
             propItems[i].transform.localScale = Vector3.one;
         }
+    }
+
+    // 视频回调奖励，获得增强属性
+    private void AttributeSelect(int index)
+    {
+        ADManager._instance.showVideo(() =>
+        {
+            addProp(propCardTable.RareCardPool, propItems[index].index);
+            ShowSelectUi(index);
+        });
+    }
+
+    // 看视频，刷新属性选择界面, 编辑器界面也有调用
+    public void WatchVideoToRefresh()
+    {
+        ADManager._instance.showVideo(() =>
+        {
+            DisPlayPropInfo();
+        });
+    }
+
+    // 编辑器界面调用，看视频选择增强的属性
+    public void WatchVideoToSelect()
+    {
+        AttributeSelect(AttributeSelectIndex);
     }
 }

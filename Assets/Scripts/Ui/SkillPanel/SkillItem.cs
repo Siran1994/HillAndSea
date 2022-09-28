@@ -24,6 +24,11 @@ public class SkillItem : MonoBehaviour
     public Image ItemBg;
     public Sprite UnlockSprite, LockSprite;
 
+    // 非Taptap版本的二级弹窗
+    public GameObject SkillSelectPopup;
+    public Button OkayBtn;
+    public static string tempSkillName;
+
     public void Start()
     {
         EquipBtn.onClick.AddListener(delegate
@@ -49,19 +54,21 @@ public class SkillItem : MonoBehaviour
 
         AdUnLockBtn.onClick.AddListener(delegate
         {
-            // 观看视频，记录看视频次数
-            ADManager._instance.showVideo(() =>
+            if (ADManager._instance.isNotTapTap)
             {
-                adCount++;
-                string skillAdCount = skillName.text + "_skill";
-                PlayerPrefs.SetInt(skillAdCount, adCount);
-                Messenger.Broadcast("RefreshSkillList");
-                // 满足次数要求后，解锁技能
-                if (adCount == totalLockNum)
-                {
-                    UnlockSkill();
-                }
-            });
+                SkillSelectPopup.SetActive(true);
+                tempSkillName = skillName.text;
+                ADManager._instance.showInsertDelay(0.8f, 19);
+            }
+            else
+            {
+                UnlockSkillRecall();
+            }
+        });
+
+        OkayBtn.onClick.AddListener(delegate
+        {
+            UnlockSkillRecall();
         });
     }
 
@@ -71,6 +78,35 @@ public class SkillItem : MonoBehaviour
         AdUnLockBtn.gameObject.SetActive(false);
         PlayerPrefs.SetString(skillName.text, skillName.text);
         Messenger.Broadcast("RefreshSkillList");
+    }
+
+    // 视频回调奖励，观看视频解锁技能
+    public void UnlockSkillRecall()
+    {
+        // 因为在 SkillItem 里面调用视频回调，会让所有的 SkillItem 个体都调用一次
+        // 所以要先判断调用该方法的技能名字是否和点击的按钮一样
+        if (ADManager._instance.isNotTapTap)
+        {
+            if (skillName.text != tempSkillName)
+            {
+                return;
+            }
+        }
+        // 观看视频，记录看视频次数
+        ADManager._instance.showVideo(() =>
+        {
+            adCount++;
+            string skillAdCount = "";
+            skillAdCount = skillName.text + "_skill";
+            Debug.Log("当前解锁的技能名字是: "+ skillName.text);
+            PlayerPrefs.SetInt(skillAdCount, adCount);
+            Messenger.Broadcast("RefreshSkillList");
+            // 满足次数要求后，解锁技能
+            if (adCount == totalLockNum)
+            {
+                UnlockSkill();
+            }
+        });
     }
 
 }

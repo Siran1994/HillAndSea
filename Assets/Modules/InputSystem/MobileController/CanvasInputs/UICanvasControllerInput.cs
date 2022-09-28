@@ -7,7 +7,7 @@ public class UICanvasControllerInput : MonoBehaviour
 {
     public static UICanvasControllerInput Instance;
 
-    [Header("???????")]
+    [Header("镜头移动灵敏度")]
     public float Sensitivity = 2f;
     [Header("Output")]
     public StarterAssetsInputs starterAssetsInputs;
@@ -35,7 +35,7 @@ public class UICanvasControllerInput : MonoBehaviour
     public Button OnLineBtn;
 
     public GameObject RunEffect;
-    // ?????
+    // 自定义变量
     public Button EggBtn;
     public GameObject ExpPopupPanel;
     public Button ExpPopupOkay;
@@ -143,11 +143,11 @@ public class UICanvasControllerInput : MonoBehaviour
         TurnBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);          
-            GameManager.Instance.ShowBossTipPanel(true, "????,??????????!", delegate
+            GameManager.Instance.ShowBossTipPanel(true, "轮回转世,重新开启新的进化路线!", delegate
             {
                 GameManager.Instance.Turn();
             },
-            "????");
+            "轮回转世");
         });
         EvolveBtn.onClick.AddListener(delegate {
             PlayerCtrl.Instance.isGod = true;
@@ -172,63 +172,60 @@ public class UICanvasControllerInput : MonoBehaviour
             ExpPopupPanel.SetActive(true);
             ADManager._instance.showInsertDelay(0.8f, 3);
         });
-        // ?????
+        // 自定义按钮事件
         ExpPopupOkay.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
 
-                GameManager.Instance.ShowMissonTips("3???,????????????!");
+                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "????";
+                    expText.text = "经验提升";
                     totalTime = 180;
                 });
             });
         });
 
-        // ??????????????????
+        // 天降神蛋按钮
         EggCallBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(12);
-            EggFallPanel.SetActive(true);
-            ADManager._instance.showInsertDelay(0.8f, 14);
+            if (ADManager._instance.isNotTapTap)
+            {
+                MusicManager.Instance.PlaySound(12);
+                EggFallPanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 14);
+            }
+            else
+            {
+                EggFallVideo();
+            }    
         });
-        // ??????????????
+
         EggFallOkayBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            ADManager._instance.showVideo(() =>
-            {
-                EggCallBtn.enabled = false;
-                EggFallPanel.SetActive(false);
-                GameManager.Instance.ShowMissonTips("5s?????!");
-                Messenger.Broadcast("EggComingEvent");
-                TimeManager.DelayCallBack(10, delegate
-                {
-                    EggCallBtn.enabled = true;
-                });
-            });
+            EggFallVideo();
         });
 
-        // ???????
+        // 天降神蛋吃完后的按钮
         EggBtn.onClick.AddListener(delegate
         {
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("3???,????????????!");
+                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
                 {
                     GamePanel.rate = 1;
                     ExpUpBtn.enabled = true;
-                    expText.text = "????";
+                    expText.text = "经验提升";
                     totalTime = 180;
                 });
             });
@@ -246,7 +243,7 @@ public class UICanvasControllerInput : MonoBehaviour
 
         TimeManager.DelayCallBack(0.05f, delegate
         {
-            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//????
+            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
                 EvolveBtn.gameObject.SetActive(true);
         });
     }
@@ -260,6 +257,22 @@ public class UICanvasControllerInput : MonoBehaviour
                 totalTime = 0;
             expText.text = ((int)totalTime) + "s";
         }      
+    }
+
+    // 看视频，天降神蛋
+    private void EggFallVideo()
+    {
+        ADManager._instance.showVideo(() =>
+        {
+            EggCallBtn.enabled = false;
+            EggFallPanel.SetActive(false);
+            GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
+            Messenger.Broadcast("EggComingEvent");
+            TimeManager.DelayCallBack(10, delegate
+            {
+                EggCallBtn.enabled = true;
+            });
+        });
     }
 
     public void Speed()

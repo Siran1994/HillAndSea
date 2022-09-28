@@ -8,18 +8,23 @@ public class RoleSelectPanel : MonoBehaviour
     public Button SelectBtn1;
     public Button SelectBtn2;
     public Button RefashBtn;
-    public Button CloseBtn;
+  //  public Button CloseBtn;
 
     public RoleItem[] roleItems;
 
     public RoleCard roleCard;
 
+    // 非Taptap版本的二级弹窗
+    public GameObject RoleSelectPopup;
+    private int roleSelectIndex;
+    public GameObject RoleSelectRefreshPopup;
+
     private void Start()
     {
-        CloseBtn.gameObject.SetActive(false);
+        //CloseBtn.gameObject.SetActive(false);
 
-        if (PlayerTable.Instance.lv >= 50)
-            CloseBtn.gameObject.SetActive(true);
+        //if (PlayerTable.Instance.lv >= 50)
+        //    CloseBtn.gameObject.SetActive(true);
 
         DefaultBtn.onClick.AddListener(delegate
         {
@@ -31,46 +36,48 @@ public class RoleSelectPanel : MonoBehaviour
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            ADManager._instance.showVideo(() =>
+            if (ADManager._instance.isNotTapTap)
             {
-                Messenger.Broadcast("StartBigUp", roleItems[1].index);
-                ShowSelectUi(1);
-            });
-            
+                RoleSelectPopup.SetActive(true);
+                roleSelectIndex = 1;
+                ADManager._instance.showInsertDelay(0.8f, 16);
+            }
+            else
+            {
+                RoleEvolve(1);
+            }
         });
+
         SelectBtn2.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            ADManager._instance.showVideo(() =>
+            if (ADManager._instance.isNotTapTap)
             {
-                Messenger.Broadcast("StartBigUp", roleItems[2].index);
-                ShowSelectUi(2);
-            });
-            
+                RoleSelectPopup.SetActive(true);
+                roleSelectIndex = 2;
+                ADManager._instance.showInsertDelay(0.8f, 17);
+            }
+            else
+            {
+                RoleEvolve(2);
+            }
+
         });
         RefashBtn.onClick.AddListener(delegate
         {
-            ADManager._instance.showVideo(() =>
+            if (ADManager._instance.isNotTapTap)
             {
-                switch (PlayerTable.Instance.stateType)
-                {
-                    case StateType.猛兽:
-                        DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
-                        break;
-                    case StateType.荒兽:
-                        DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
-                        break;
-                    case StateType.幻兽:
-                        DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
-                        break;
-                    case StateType.神兽:
-                        DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
-                        break;
-                }
-            });
+                RoleSelectRefreshPopup.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 18);
+            }
+            else
+            {
+                RefreshRole();
+            }
+           
            
         });
-        CloseBtn.onClick.AddListener(delegate { ClosePanel(); });
+       // CloseBtn.onClick.AddListener(delegate { ClosePanel(); });
     }
 
     void InitRoleItem()
@@ -102,9 +109,12 @@ public class RoleSelectPanel : MonoBehaviour
     private void OnEnable()
     {
         MusicManager.Instance.PlaySound(29);
-
-        if (PlayerTable.Instance.lv >= 50)
-            CloseBtn.gameObject.SetActive(true);
+        if (ADManager._instance.isNotTapTap)
+        {
+            ADManager._instance.showInsertDelay(0.8f, 13);
+        }
+        //if (PlayerTable.Instance.lv >= 50)
+        //    CloseBtn.gameObject.SetActive(true);
 
         InitRoleItem();
         transform.localScale = Vector3.one * 0.1f;
@@ -202,5 +212,50 @@ public class RoleSelectPanel : MonoBehaviour
             //则下次随机区间变为1,5,3,4;
         }
         return output;
+    }
+
+    // 视频回调奖励，进化成稀有异兽
+    private void RoleEvolve(int index)
+    {
+        ADManager._instance.showVideo(() =>
+        {
+            Messenger.Broadcast("StartBigUp", roleItems[index].index);
+            ShowSelectUi(index);
+        });
+    }
+
+    // 编辑器界面调用，看视频进化成稀有异兽
+    public void WatchVideoToEvolve()
+    {
+        RoleEvolve(roleSelectIndex);
+    }
+
+    // 视频回调奖励，刷新选择列表
+    private void RefreshRole()
+    {
+        ADManager._instance.showVideo(() =>
+        {
+            switch (PlayerTable.Instance.stateType)
+            {
+                case StateType.猛兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                    break;
+                case StateType.荒兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                    break;
+                case StateType.幻兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                    break;
+                case StateType.神兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                    break;
+            }
+        });
+    }
+
+    // 编辑器界面调用，看视频刷新列表
+    public void WatchVideoToRefresh()
+    {
+        RefreshRole();
     }
 }

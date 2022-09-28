@@ -10,7 +10,9 @@ public class CircleListTest : MonoBehaviour
     //item对象
     public RectTransform Item;
     //Sprite列表，用于初始化item
-    public SkillTable skillTable;   
+    public SkillTable skillTable;
+    // 仅仅用于跳过第一次onEnable的判断
+    private bool firstTime = true;
 
     List<SkillItem> TmpRectList = new List<SkillItem>();
     void Start()
@@ -45,7 +47,7 @@ public class CircleListTest : MonoBehaviour
             {
                 if (skillTable.skillInfos[i].skillName == PlayerPrefs.GetString(skillTable.skillInfos[i].skillName))
                 {
-                    skillItem.AdUnLockBtn.gameObject.SetActive(false);                   
+                    skillItem.AdUnLockBtn.gameObject.SetActive(false);
 
                     if (PlayerPrefs.GetString("CurrentSkillName") == skillTable.skillInfos[i].skillName)
                     {
@@ -104,7 +106,7 @@ public class CircleListTest : MonoBehaviour
             {
                 if (skillTable.skillInfos[i].skillName == PlayerPrefs.GetString(skillTable.skillInfos[i].skillName))
                 {
-                    TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);                  
+                    TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);
 
                     if (PlayerPrefs.GetString("CurrentSkillName") == skillTable.skillInfos[i].skillName)
                     {
@@ -154,6 +156,14 @@ public class CircleListTest : MonoBehaviour
         RefreshSkillList();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
+        if (ADManager._instance.isNotTapTap && !firstTime)
+        {
+            ADManager._instance.showInsertDelay(0.8f, 12);
+        }
+        else
+        {
+            firstTime = false;
+        }
     }
 
     public void ClosePanel()

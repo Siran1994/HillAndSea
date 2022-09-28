@@ -74,7 +74,7 @@ public class TimerReward : MonoBehaviour
             ReceivePanel.SetActive(true);
             RewardExp = PlayerTable.Instance.lv * 50 * Random.Range(0.8f, 1.2f);
             RewardPanelText.text = "获得 " + (int)RewardExp + " 经验";
-            //ADManager._instance.showInsertDelay(0.8f, 15);
+            ADManager._instance.showInsertDelay(0.8f, 15);
             finishTime = 300;
             shines.SetActive(false);
             UnopenBox.sprite = closeSprite;
