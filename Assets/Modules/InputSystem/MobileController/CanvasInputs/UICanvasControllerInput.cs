@@ -175,10 +175,11 @@ public class UICanvasControllerInput : MonoBehaviour
         // 自定义按钮事件
         ExpPopupOkay.onClick.AddListener(delegate
         {
+            PlayerCtrl.Instance.isGod = true;
             ADManager._instance.showVideo(() =>
             {
                 ExpUpBtn.enabled = false;
-
+                PlayerCtrl.Instance.isGod = false;
                 GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
                 GamePanel.rate = OtherSetting.Instance.ExpRate;
                 TimeManager.DelayCallBack(180, delegate
@@ -215,8 +216,10 @@ public class UICanvasControllerInput : MonoBehaviour
         // 天降神蛋吃完后的按钮
         EggBtn.onClick.AddListener(delegate
         {
+            PlayerCtrl.Instance.isGod = true;
             ADManager._instance.showVideo(() =>
             {
+                PlayerCtrl.Instance.isGod = false;
                 ExpUpBtn.enabled = false;
                 MusicManager.Instance.PlaySound(12);
                 GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
@@ -262,8 +265,10 @@ public class UICanvasControllerInput : MonoBehaviour
     // 看视频，天降神蛋
     private void EggFallVideo()
     {
+        PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
         {
+            PlayerCtrl.Instance.isGod = false;
             EggCallBtn.enabled = false;
             EggFallPanel.SetActive(false);
             GameManager.Instance.ShowMissonTips("5s后神蛋降临!");

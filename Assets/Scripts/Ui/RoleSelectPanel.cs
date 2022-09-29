@@ -248,8 +248,10 @@ public class RoleSelectPanel : MonoBehaviour
     // 视频回调奖励，进化成稀有异兽
     private void RoleEvolve(int index)
     {
+        PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
         {
+            PlayerCtrl.Instance.isGod = false;
             Messenger.Broadcast("StartBigUp", roleItems[index].index);
             ShowSelectUi(index);
         });
@@ -284,8 +286,10 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
             {
-                ADManager._instance.showVideo(() =>
+            PlayerCtrl.Instance.isGod = true;
+            ADManager._instance.showVideo(() =>
                 {
+                    PlayerCtrl.Instance.isGod = false;
                     switch (TmpStateType)
                     {
                         case StateType.猛兽:

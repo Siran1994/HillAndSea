@@ -165,8 +165,10 @@ public class PropSelectPanel : MonoBehaviour
     // 视频回调奖励，获得增强属性
     private void AttributeSelect(int index)
     {
+        PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
         {
+            PlayerCtrl.Instance.isGod = false;
             addProp(propCardTable.RareCardPool, propItems[index].index);
             ShowSelectUi(index);
         });
@@ -175,8 +177,10 @@ public class PropSelectPanel : MonoBehaviour
     // 看视频，刷新属性选择界面, 编辑器界面也有调用
     public void WatchVideoToRefresh()
     {
+        PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
         {
+            PlayerCtrl.Instance.isGod = false;
             DisPlayPropInfo();
         });
     }

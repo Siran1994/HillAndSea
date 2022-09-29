@@ -174,8 +174,10 @@ public class GameManager : MonoBehaviour
 
         AdGetBtn.onClick.AddListener(delegate 
         {
+            PlayerCtrl.Instance.isGod = true;
             ADManager._instance.showVideo(() =>
             {
+                PlayerCtrl.Instance.isGod = false;
                 ShowMissonTips("成功解锁<color=#ffff00>红莲火龙蛋</color>!");
                 RewardPanel.SetActive(false);
             });
@@ -213,6 +215,7 @@ public class GameManager : MonoBehaviour
     // 看视频复活
     public void Revive()
     {
+        PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
         {
             MusicManager.Instance.PlaySound(1);

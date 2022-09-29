@@ -111,8 +111,10 @@ public class TimerReward : MonoBehaviour
     public void DoubleReward()
     {
         MusicManager.Instance.PlaySound(12);
+        PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
         {
+            PlayerCtrl.Instance.isGod = false;
             PlayerTable.Instance.exp += RewardExp * 2;
             PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
             Messenger.Broadcast("UpdatePlayerExp", RewardExp * 2);

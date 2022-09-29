@@ -93,8 +93,10 @@ public class SkillItem : MonoBehaviour
             }
         }
         // 观看视频，记录看视频次数
+        PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
         {
+            PlayerCtrl.Instance.isGod = false;
             adCount++;
             string skillAdCount = "";
             skillAdCount = skillName.text + "_skill";
