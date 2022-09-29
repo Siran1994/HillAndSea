@@ -125,7 +125,7 @@ public class PropSelectPanel : MonoBehaviour
         Debug.Log("怪物体积:" + PlayerTable.Instance.originalScale);
         Debug.Log("怪物攻击力:" + PlayerTable.Instance.atkValue);
         Debug.Log("怪物防御:" + PlayerTable.Instance.def);
-        Debug.Log("怪物最大血量:" + PlayerTable.Instance.def);
+        Debug.Log("怪物最大血量:" + PlayerTable.Instance.maxHp);
     }
 
 

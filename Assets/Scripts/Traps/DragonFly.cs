@@ -33,7 +33,7 @@ public class DragonFly : MonoBehaviour
         Dragon.transform.DOPath(posList.ToArray(), 60).OnComplete(delegate { Dragon.SetActive(false); });
         TimeManager.DelayCallBack(5, delegate
         {
-            CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
+            CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
             DragonWarning.sprite = sprites[0];
             DragonWarning.gameObject.SetActive(true);
             DragonWarning.DOFade(1, 1)

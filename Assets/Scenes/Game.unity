@@ -308,7 +308,7 @@ GameObject:
   - component: {fileID: 12024098}
   m_Layer: 5
   m_Name: SecondPopupPanel
-  m_TagString: Untagged
+  m_TagString: EditorOnly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -338,10 +338,10 @@ RectTransform:
   m_Father: {fileID: 934647295}
   m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &16088300
 GameObject:
@@ -1094,14 +1094,14 @@ MonoBehaviour:
   SelectBtn1: {fileID: 27515521}
   SelectBtn2: {fileID: 449167148}
   RefashBtn: {fileID: 1384518996}
-  CloseBtn: {fileID: 0}
+  CloseBtn: {fileID: 860043433}
   roleItems:
   - {fileID: 1782034374}
   - {fileID: 27515520}
   - {fileID: 449167147}
   roleCard: {fileID: 1003930338}
-  AdIcon: {fileID: 0}
-  RefashBtnText: {fileID: 0}
+  AdIcon: {fileID: 991461999}
+  RefashBtnText: {fileID: 2063731249}
   RoleSelectPopup: {fileID: 586299958}
   RoleSelectRefreshPopup: {fileID: 129675655}
 --- !u!1 &40329692
@@ -3342,7 +3342,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2060, y: 980}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &129675657
 MonoBehaviour:
@@ -3663,7 +3663,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2060, y: 980}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &141123775
 MonoBehaviour:
@@ -9573,6 +9573,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HaopingPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 2100077847839245049, guid: fcb261efe1513034687ec05f13779aeb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2100077848327008927, guid: fcb261efe1513034687ec05f13779aeb, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -12851,7 +12855,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2060, y: 980}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &586299960
 MonoBehaviour:
@@ -21608,6 +21612,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BackFromBossPop
       objectReference: {fileID: 0}
+    - target: {fileID: 1210457251899302091, guid: c2575fcf470560d48832a9a99ebce2f9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c2575fcf470560d48832a9a99ebce2f9, type: 3}
 --- !u!224 &1060070972 stripped
@@ -23209,7 +23217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114978836411083104, guid: 65ce045c0a7c4b34395c426688e562a3, type: 3}
       propertyPath: isNotTapTap
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 114978836411083104, guid: 65ce045c0a7c4b34395c426688e562a3, type: 3}
       propertyPath: screenOrientation
@@ -30032,6 +30040,10 @@ PrefabInstance:
     - target: {fileID: 3424692530321860112, guid: db50d5f7f6cda414ea3a62f1bb6b8c99, type: 3}
       propertyPath: m_Name
       value: ExpPopupPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 3424692530321860112, guid: db50d5f7f6cda414ea3a62f1bb6b8c99, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3424692530321860127, guid: db50d5f7f6cda414ea3a62f1bb6b8c99, type: 3}
       propertyPath: m_Pivot.x
@@ -37562,7 +37574,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2060, y: 980}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1988290231
 MonoBehaviour:
@@ -39514,7 +39526,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 2060, y: 980}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2108385827
 MonoBehaviour:

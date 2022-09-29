@@ -79,7 +79,9 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt("isHaveRole", 0);
         LoadingPanel.SetActive(true);
         progress.fillAmount = 0;
-        progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
+        progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f))
+        .SetEase(Ease.Linear)
+        .OnComplete(delegate
         {
             PlayerPrefs.SetInt("ScoIsDead", 0);
             PlayerPrefs.SetInt("ApeIsDead", 0);
@@ -161,7 +163,9 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("isHaveRole", 0);
             LoadingPanel.SetActive(true);
             progress.fillAmount = 0;
-            progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
+            progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f))
+            .SetEase(Ease.Linear)
+            .OnComplete(delegate
             {
                 PlayerPrefs.SetInt("ScoIsDead", 0);
                 PlayerPrefs.SetInt("ApeIsDead", 0);

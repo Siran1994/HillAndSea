@@ -12,7 +12,8 @@ public class MultPlay : MonoBehaviour
         SkillCounts[0].SetActive(true);
         if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
         {
-            TimeManager.DelayCallBack(7, delegate
+
+            TimeManager.DelayCallBack(6, delegate
              {
                  PlayerCtrl.Instance._animator.Play("Blend Tree");
              });

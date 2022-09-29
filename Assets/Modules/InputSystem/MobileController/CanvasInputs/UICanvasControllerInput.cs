@@ -94,7 +94,9 @@ public class UICanvasControllerInput : MonoBehaviour
             RunEffect.SetActive(true);
             PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.Speed;
             PlayerCtrl.Instance._animator.speed = 1.5f;
-            SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd).OnComplete(delegate
+            SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd)
+            .SetEase(Ease.Linear)
+            .OnComplete(delegate
             {
                 RunEffect.SetActive(false);
                 PlayerCtrl.Instance.RunSpeed = 6;
@@ -123,6 +125,7 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.gameObject.SetActive(false);
                 });
             SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD)
+            .SetEase(Ease.Linear)
             .OnUpdate(delegate 
             {
                
@@ -284,7 +287,7 @@ public class UICanvasControllerInput : MonoBehaviour
     {
         RunBtn.enabled = false;
         SpeedCD.fillAmount = 0;
-        SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed).OnComplete(delegate { RunBtn.enabled = true; });
+        SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed).SetEase(Ease.Linear).OnComplete(delegate { RunBtn.enabled = true; });
     }
 
     public void Skill()
