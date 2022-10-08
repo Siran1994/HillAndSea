@@ -22,6 +22,7 @@ public class RoleSelectPanel : MonoBehaviour
     private int roleSelectIndex;
     public GameObject RoleSelectRefreshPopup;
 
+    bool isCanReFrash = true;
 
     private void Start()
     {
@@ -32,13 +33,14 @@ public class RoleSelectPanel : MonoBehaviour
 
         DefaultBtn.onClick.AddListener(delegate
         {
+            isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
             Messenger.Broadcast("StartBigUp", 0);
-            ShowSelectUi(0);
-            
+            ShowSelectUi(0);            
         });
         SelectBtn1.onClick.AddListener(delegate
         {
+            isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
             if (ADManager._instance.isNotTapTap)
             {
@@ -49,11 +51,12 @@ public class RoleSelectPanel : MonoBehaviour
             else
             {
                 RoleEvolve(1);
-            }
+            }            
         });
 
         SelectBtn2.onClick.AddListener(delegate
         {
+            isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
             if (ADManager._instance.isNotTapTap)
             {
@@ -64,11 +67,11 @@ public class RoleSelectPanel : MonoBehaviour
             else
             {
                 RoleEvolve(2);
-            }
-
+            }           
         });
         RefashBtn.onClick.AddListener(delegate
         {
+            isCanReFrash = true;
             if (ADManager._instance.isNotTapTap)
             {
                 if (PlayerPrefs.GetInt("FreeCount", 2) > 0) {
@@ -93,6 +96,8 @@ public class RoleSelectPanel : MonoBehaviour
             PlayerCtrl.Instance.isGod = false;
             PlayerCtrl.Instance.canMove = true;
             Messenger.Broadcast("CanBigUp");
+            if (PlayerTable.Instance.lv >= 50)
+                isCanReFrash = false;
         });
     }
 
@@ -178,6 +183,8 @@ public class RoleSelectPanel : MonoBehaviour
 
     public void DisPlayRoleInfo(MonsterPool monsterPool, bool isNeedChange = false)
     {
+        if (isCanReFrash == false)
+            return;
         if (isNeedChange)
         {
             roleItems[0].ItmeBg.sprite = roleCard.ItemBgs[0];
@@ -267,7 +274,29 @@ public class RoleSelectPanel : MonoBehaviour
     private void RefreshRole()
     {
         if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
+        {
+            switch (TmpStateType)
             {
+                case StateType.猛兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                    break;
+                case StateType.荒兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                    break;
+                case StateType.幻兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                    break;
+                case StateType.神兽:
+                    DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                    break;
+            }
+        }
+        else
+        {
+            PlayerCtrl.Instance.isGod = true;
+            ADManager._instance.showVideo(() =>
+            {
+                PlayerCtrl.Instance.isGod = false;
                 switch (TmpStateType)
                 {
                     case StateType.猛兽:
@@ -283,39 +312,16 @@ public class RoleSelectPanel : MonoBehaviour
                         DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
                         break;
                 }
-            }
-            else
-            {
-            PlayerCtrl.Instance.isGod = true;
-            ADManager._instance.showVideo(() =>
-                {
-                    PlayerCtrl.Instance.isGod = false;
-                    switch (TmpStateType)
-                    {
-                        case StateType.猛兽:
-                            DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
-                            break;
-                        case StateType.荒兽:
-                            DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
-                            break;
-                        case StateType.幻兽:
-                            DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
-                            break;
-                        case StateType.神兽:
-                            DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
-                            break;
-                    }
-                });
-            }
-            PlayerPrefs.SetInt("FreeCount", (PlayerPrefs.GetInt("FreeCount",2) - 1));
-            RefashBtnText.text = "免费刷新(" + PlayerPrefs.GetInt("FreeCount", 2) + "/2)";
+            });
+        }
+        PlayerPrefs.SetInt("FreeCount", (PlayerPrefs.GetInt("FreeCount", 2) - 1));
+        RefashBtnText.text = "免费刷新(" + PlayerPrefs.GetInt("FreeCount", 2) + "/2)";
 
-            if (PlayerPrefs.GetInt("FreeCount") <= 0)
-            {
-                AdIcon.SetActive(true);
-                RefashBtnText.text = "立即刷新";
-            }
-
+        if (PlayerPrefs.GetInt("FreeCount") <= 0)
+        {
+            AdIcon.SetActive(true);
+            RefashBtnText.text = "立即刷新";
+        }
     }
 
     // 编辑器界面调用，看视频刷新列表

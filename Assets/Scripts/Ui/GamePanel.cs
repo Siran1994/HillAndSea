@@ -116,13 +116,11 @@ public class GamePanel : MonoBehaviour
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
+                //体型增大
                 if (PlayerTable.Instance.lv <= 50)
-                {
                     PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
-                    if (PlayerTable.Instance.originalScale.y >= 2.5f)
-                        PlayerTable.Instance.originalScale = Vector3.one * 2.5f;
-                }
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
+
                 TimeManager.DelayCallBack(1f, delegate
                 {
                     LvUpPanel.LvUp(tmpLv);
@@ -158,13 +156,11 @@ public class GamePanel : MonoBehaviour
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                     PlayerCtrl.Instance.ModelNode);
+                    //体型增大
                     if (PlayerTable.Instance.lv <= 50)
-                    {
                         PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
-                        if (PlayerTable.Instance.originalScale.y >= 2.5f)
-                            PlayerTable.Instance.originalScale = Vector3.one * 2.5f;
-                    }
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
+
                     TimeManager.DelayCallBack(1f, delegate
                     {
                         LvUpPanel.LvUp(0);
@@ -233,12 +229,9 @@ public class GamePanel : MonoBehaviour
                      {
                          Destroy(PlayerCtrl.Instance.PlayerModel);                         
                          PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);
+
                          if (PlayerTable.Instance.lv <= 50)
-                         {
                              PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
-                             if (PlayerTable.Instance.originalScale.y >= 2.5f)
-                                 PlayerTable.Instance.originalScale = Vector3.one * 2.5f;
-                         }
 
                          PlayerCtrl.Instance.InitInfo(true);                       
 

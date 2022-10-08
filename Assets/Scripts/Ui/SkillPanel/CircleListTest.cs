@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using System.Collections;
 using DG.Tweening;
 using System.Collections.Generic;
 
@@ -24,9 +23,6 @@ public class CircleListTest : MonoBehaviour
              RefreshSkillList();
          });
     }
-
-
-
     void InitSkillItems()
     {
         for (int i = 0; i < skillTable.skillInfos.Length; i++)       

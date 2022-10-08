@@ -70,9 +70,8 @@ public class PlayerCtrl : MonoBehaviour
             Mc.skill = go.GetComponent<Skill>();
             Messenger.Broadcast("EnableSkill", true, Mc.skill.SkillName, Mc.skill.SkillImg);
         });
-    }  
-
-    public void InitInfo(bool IsPlayScaleAni=false)
+    }
+    public void InitInfo(bool IsPlayScaleAni = false)
     {        
         RunSpeed = PlayerTable.Instance.runSpeed;
         PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;

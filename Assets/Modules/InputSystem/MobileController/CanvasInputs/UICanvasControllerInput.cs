@@ -72,7 +72,7 @@ public class UICanvasControllerInput : MonoBehaviour
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = PlayerTable.Instance.skillCD.ToString();
+                CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();
                 SKillCD.fillAmount = 1;
                 CDText.gameObject.SetActive(false);
                 SKillCD.gameObject.SetActive(false);
@@ -106,6 +106,9 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         SkillBtn.onClick.AddListener(delegate
         {
+
+            Debug.Log(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD));
+
             if (SkillTip.activeInHierarchy)
                 SkillTip.SetActive(false);
             PlayerCtrl.Instance.isGod = true;
@@ -113,8 +116,9 @@ public class UICanvasControllerInput : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
-            float v = PlayerTable.Instance.skillCd;
-            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD)
+            float v = PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD);
+            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
+                .SetEase(Ease.Linear)
                 .OnUpdate(delegate
                 {
                     CDText.text = ((int)v).ToString();
@@ -124,7 +128,7 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.text = "0";
                     CDText.gameObject.SetActive(false);
                 });
-            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD)
+            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
             .SetEase(Ease.Linear)
             .OnUpdate(delegate 
             {
@@ -287,7 +291,9 @@ public class UICanvasControllerInput : MonoBehaviour
     {
         RunBtn.enabled = false;
         SpeedCD.fillAmount = 0;
-        SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed).SetEase(Ease.Linear).OnComplete(delegate { RunBtn.enabled = true; });
+        SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed)
+            .SetEase(Ease.Linear)
+            .OnComplete(delegate { RunBtn.enabled = true; });
     }
 
     public void Skill()
@@ -307,7 +313,7 @@ public class UICanvasControllerInput : MonoBehaviour
 
             SkillBtn.gameObject.SetActive(true);
             SkillBtn.enabled = true;          
-            CDText.text = PlayerTable.Instance.skillCD.ToString();
+            CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();
             SKillCD.fillAmount = 1;
             CDText.gameObject.SetActive(false);
             SKillCD.gameObject.SetActive(false);

@@ -75,11 +75,11 @@ public class PlayerTable : ScriptableObject
         set { PlayerPrefs.SetFloat("skillDamage", value); PlayerPrefs.Save(); }
     }
 
-    public float skillCD
-    {
-        get { return PlayerPrefs.GetFloat("skillCD", 5); }
-        set { PlayerPrefs.SetFloat("skillCD", value); PlayerPrefs.Save(); }
-    }
+    public float skillCD;
+    //{
+    //    get { return PlayerPrefs.GetFloat("skillCD", 5); }
+    //    set { PlayerPrefs.SetFloat("skillCD", value); PlayerPrefs.Save(); }
+    //}
     public float runSpeed
     {
         get { return PlayerPrefs.GetFloat("runSpeed", 6); }

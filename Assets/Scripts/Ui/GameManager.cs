@@ -393,8 +393,12 @@ public class GameManager : MonoBehaviour
             PlayerTable.Instance.def = 900;                     
         }
         else
-        {           
-            PlayerTable.Instance.lv = 51;
+        {
+            if (PlayerTable.Instance.lv - 10 <= 51)
+                PlayerTable.Instance.lv = 51;
+            else
+                PlayerTable.Instance.lv -= 10;
+
             PlayerTable.Instance.hpReceiveRate = 5800;            
             PlayerTable.Instance.maxExp = 18100;
             PlayerTable.Instance.hp = 58000;

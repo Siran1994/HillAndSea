@@ -68,9 +68,7 @@ public class PropSelectPanel : MonoBehaviour
             else
             {
                 WatchVideoToRefresh();
-            }
-            
-            
+            }             
         });
     }
 
@@ -115,11 +113,15 @@ public class PropSelectPanel : MonoBehaviour
 
         PlayerTable.Instance.skillDamage += cardInfos[index].addSkillDamage;
 
-        PlayerTable.Instance.runSpeed += cardInfos[index].addMoveSpeed;
+        PropData.addSpeed += cardInfos[index].addMoveSpeed;
 
-        PlayerTable.Instance.skillCD -= PlayerTable.Instance.skillCd * cardInfos[index].reduceSkillCD;
+        PlayerTable.Instance.runSpeed += PropData.addSpeed;
 
-        Debug.Log("技能CD:"+PlayerTable.Instance.skillCD);
+        PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
+
+        PlayerTable.Instance.skillCD *= 1 - PropData.reduceSkillCD;
+
+        Debug.Log("技能CD:" + PlayerTable.Instance.skillCD);
         Debug.Log("技能伤害系数:" + PlayerTable.Instance.skillDamage);
         Debug.Log("移动速度:" + PlayerTable.Instance.runSpeed);
         Debug.Log("怪物体积:" + PlayerTable.Instance.originalScale);
@@ -127,8 +129,6 @@ public class PropSelectPanel : MonoBehaviour
         Debug.Log("怪物防御:" + PlayerTable.Instance.def);
         Debug.Log("怪物最大血量:" + PlayerTable.Instance.maxHp);
     }
-
-
     public void ShowSelectUi(int index)
     {
         for (int i = 0; i < propItems.Length; i++)
@@ -161,7 +161,6 @@ public class PropSelectPanel : MonoBehaviour
             propItems[i].transform.localScale = Vector3.one;
         }
     }
-
     // 视频回调奖励，获得增强属性
     private void AttributeSelect(int index)
     {

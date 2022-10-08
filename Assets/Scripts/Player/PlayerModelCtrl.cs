@@ -10,7 +10,6 @@ public class PlayerModelCtrl : MonoBehaviour
     public Skill skill;    
 
     #region Ö¡ÊÂ¼þ
-
     private void Start()
     {
         if (PlayerTable.Instance.skill)

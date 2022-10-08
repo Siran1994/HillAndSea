@@ -33,3 +33,31 @@ public struct CardInfo
     public float addMoveSpeed;
     public float addSkillLv;    
 }
+
+public class PropData
+{
+    public static float addSpeed
+    {
+        get
+        {
+            return PlayerPrefs.GetFloat("addSpeed", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetFloat("addSpeed", value);
+            PlayerPrefs.Save();
+        }
+    }
+    public static float reduceSkillCD
+    {
+        get
+        {
+            return PlayerPrefs.GetFloat("reduceSkillCD", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetFloat("reduceSkillCD", value);
+            PlayerPrefs.Save();
+        }
+    }
+}
