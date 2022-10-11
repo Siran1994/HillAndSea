@@ -248,12 +248,16 @@ public class PlayerModelCtrl : MonoBehaviour
                             break;
                     }
 
-                    TimeManager.DelayCallBack(1f, delegate
+                    TimeManager.DelayCallBack(2f, delegate
                     {
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                         Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
                     });
 
+                    var TmpCoin = Random.Range(CurrentEnemy.currentEnemyInfo.minCoin, CurrentEnemy.currentEnemyInfo.maxCoin);
+                    PlayerTable.Instance.coin += TmpCoin;
+                    GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>½ð±Ò");
+                    Messenger.Broadcast("UpdateCoin");
                 }
                 if (colliders[0].transform.CompareTag("Boss"))
                 {

@@ -406,4 +406,9 @@ public class GameManager : MonoBehaviour
             PlayerTable.Instance.def = 2300;                   
         }
     }
+
+    private void OnDestroy()
+    {
+        Messenger.ClearAllDelegate();
+    }
 }

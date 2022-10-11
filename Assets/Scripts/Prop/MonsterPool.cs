@@ -37,5 +37,6 @@ public class MonsterData
     public GameObject skill;//技能   
     public string skillDesc;//技能介绍
     public float skillCd;//技能CD 
+    public int price;//技能CD 
 }
 

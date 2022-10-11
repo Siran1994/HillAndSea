@@ -31,31 +31,48 @@ public class PropSelectPanel : MonoBehaviour
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            if (ADManager._instance.isNotTapTap)
+            if (propItems[1].CoinObj.activeInHierarchy)
             {
-                LevelUpPopup.SetActive(true);
-                AttributeSelectIndex = 1;
-                ADManager._instance.showInsertDelay(0.8f, 20);
+                PlayerTable.Instance.coin -= propItems[1].price;
+                Messenger.Broadcast("UpdateCoin");
+                PlayerCtrl.Instance.isGod = false;
+                addProp(propCardTable.RareCardPool, propItems[1].index);
+                ShowSelectUi(1);
             }
             else
             {
-                AttributeSelect(1);
+                if (ADManager._instance.isNotTapTap)
+                {
+                    LevelUpPopup.SetActive(true);
+                    AttributeSelectIndex = 1;
+                    ADManager._instance.showInsertDelay(0.8f, 20);
+                }
+                else
+                    AttributeSelect(1);
             }
-
         });
         SelectBtn2.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(28);
-            if (ADManager._instance.isNotTapTap)
+            MusicManager.Instance.PlaySound(28);           
+            if (propItems[2].CoinObj.activeInHierarchy)
             {
-                LevelUpPopup.SetActive(true);
-                AttributeSelectIndex = 2;
-                ADManager._instance.showInsertDelay(0.8f, 21);
+                PlayerTable.Instance.coin -= propItems[2].price;
+                Messenger.Broadcast("UpdateCoin");
+                PlayerCtrl.Instance.isGod = false;
+                addProp(propCardTable.BestCardPool, propItems[2].index);
+                ShowSelectUi(2);
             }
             else
             {
-                AttributeSelect(2);
-            }
+                if (ADManager._instance.isNotTapTap)
+                {
+                    LevelUpPopup.SetActive(true);
+                    AttributeSelectIndex = 2;
+                    ADManager._instance.showInsertDelay(0.8f, 21);
+                }
+                else
+                    AttributeSelect(2);
+            }           
         });
 
         RefashBtn.onClick.AddListener(delegate
@@ -99,8 +116,7 @@ public class PropSelectPanel : MonoBehaviour
     }
 
     public void addProp(CardInfo[] cardInfos,int index)
-    {
-        Debug.Log("当前下标是:"+ index);
+    {       
         PlayerTable.Instance.atkValue +=
             PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * cardInfos[index].addAtk;
         PlayerTable.Instance.def +=
@@ -148,9 +164,30 @@ public class PropSelectPanel : MonoBehaviour
     private void OnEnable()
     {
         MusicManager.Instance.PlaySound(29);
+        PlayerCtrl.Instance.isGod = true;
         InitPropItem();
+        CheckCoin();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
+    }
+
+    void CheckCoin()
+    {
+        for (int i = 1; i < 3; i++)
+        {
+            if (PlayerTable.Instance.coin >= propItems[i].price)
+            {
+                propItems[i].CoinObj.SetActive(true);
+                propItems[i].AdObj.SetActive(false);
+                propItems[i].RoleDesc.alignment = TextAnchor.UpperCenter;
+            }
+            else
+            {
+                propItems[i].CoinObj.SetActive(false);
+                propItems[i].AdObj.SetActive(true);
+                propItems[i].RoleDesc.alignment = TextAnchor.MiddleCenter;
+            }
+        }        
     }
 
     void ClosePanel()
@@ -166,18 +203,15 @@ public class PropSelectPanel : MonoBehaviour
     // 视频回调奖励，获得增强属性
     private void AttributeSelect(int index)
     {
-        PlayerCtrl.Instance.isGod = true;
+        PlayerCtrl.Instance.isGod = true;        
+
         ADManager._instance.showVideo(() =>
         {
             PlayerCtrl.Instance.isGod = false;
-            if (index  == 1)
-            {
+            if (index == 1)
                 addProp(propCardTable.RareCardPool, propItems[index].index);
-            }
             else
-            {
                 addProp(propCardTable.BestCardPool, propItems[index].index);
-            }
             ShowSelectUi(index);
         });
     }
@@ -190,6 +224,7 @@ public class PropSelectPanel : MonoBehaviour
         {
             PlayerCtrl.Instance.isGod = false;
             DisPlayPropInfo();
+            CheckCoin();
         });
     }
 

@@ -250,4 +250,9 @@ public class UiManager : MonoBehaviour
         else
             audioSource.Stop();
     }
+
+    private void OnDestroy()
+    {
+        Messenger.ClearAllDelegate();
+    }
 }

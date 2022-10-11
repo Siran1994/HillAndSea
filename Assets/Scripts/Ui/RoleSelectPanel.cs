@@ -42,32 +42,50 @@ public class RoleSelectPanel : MonoBehaviour
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (ADManager._instance.isNotTapTap)
+            if (roleItems[1].CoinObj.activeInHierarchy)
             {
-                RoleSelectPopup.SetActive(true);
-                roleSelectIndex = 1;
-                ADManager._instance.showInsertDelay(0.8f, 16);
+                PlayerTable.Instance.coin -= roleItems[1].price;
+                Messenger.Broadcast("UpdateCoin");
+                PlayerCtrl.Instance.isGod = false;
+                Messenger.Broadcast("StartBigUp", roleItems[1].index);
+                ShowSelectUi(1);
             }
             else
             {
-                RoleEvolve(1);
-            }            
+                if (ADManager._instance.isNotTapTap)
+                {
+                    RoleSelectPopup.SetActive(true);
+                    roleSelectIndex = 1;
+                    ADManager._instance.showInsertDelay(0.8f, 16);
+                }
+                else
+                    RoleEvolve(1);
+            }                       
         });
 
         SelectBtn2.onClick.AddListener(delegate
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (ADManager._instance.isNotTapTap)
+            if (roleItems[2].CoinObj.activeInHierarchy)
             {
-                RoleSelectPopup.SetActive(true);
-                roleSelectIndex = 2;
-                ADManager._instance.showInsertDelay(0.8f, 17);
+                PlayerTable.Instance.coin -= roleItems[2].price;
+                Messenger.Broadcast("UpdateCoin");
+                PlayerCtrl.Instance.isGod = false;
+                Messenger.Broadcast("StartBigUp", roleItems[2].index);
+                ShowSelectUi(2);
             }
             else
             {
-                RoleEvolve(2);
-            }           
+                if (ADManager._instance.isNotTapTap)
+                {
+                    RoleSelectPopup.SetActive(true);
+                    roleSelectIndex = 2;
+                    ADManager._instance.showInsertDelay(0.8f, 17);
+                }
+                else
+                    RoleEvolve(2);
+            }                    
         });
         RefashBtn.onClick.AddListener(delegate
         {
@@ -128,6 +146,7 @@ public class RoleSelectPanel : MonoBehaviour
     private void OnEnable()
     {
         MusicManager.Instance.PlaySound(29);
+        PlayerCtrl.Instance.isGod = true;
         if (ADManager._instance.isNotTapTap)
         {
             ADManager._instance.showInsertDelay(0.8f, 13);
@@ -152,9 +171,29 @@ public class RoleSelectPanel : MonoBehaviour
             CloseBtn.gameObject.SetActive(true);
 
         InitRoleItem();
+        CheckCoin();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
+    void CheckCoin()
+    { 
+        for (int i = 1; i < 3; i++)
+        {
+            if (PlayerTable.Instance.coin >= roleItems[i].price)
+            {
+                roleItems[i].CoinObj.SetActive(true);
+                roleItems[i].AdObj.SetActive(false);
+                roleItems[i].RoleDesc.alignment = TextAnchor.UpperCenter;
+            }
+            else
+            {
+                roleItems[i].CoinObj.SetActive(false);
+                roleItems[i].AdObj.SetActive(true);
+                roleItems[i].RoleDesc.alignment = TextAnchor.MiddleCenter;
+            }
+        }
+    }
+
     public void ShowSelectUi(int index)
     {
         for (int i = 0; i < roleItems.Length; i++)
@@ -225,7 +264,11 @@ public class RoleSelectPanel : MonoBehaviour
             roleItems[i + 1].RoleIcon.sprite = monsterPool.Monsters[indexs[i]].BigIcon;
             roleItems[i + 1].RoleDesc.text = monsterPool.Monsters[indexs[i]].describe;
             roleItems[i + 1].index = indexs[i];
+            roleItems[i + 1].price = monsterPool.Monsters[indexs[i]].price;
+            roleItems[i + 1].CoinObj.GetComponentInChildren<Text>().text = roleItems[i + 1].price.ToString();
         }
+
+        CheckCoin();
     }
     public int[] GetRandomSequence2(int total, int n)
     {
@@ -322,6 +365,7 @@ public class RoleSelectPanel : MonoBehaviour
             AdIcon.SetActive(true);
             RefashBtnText.text = "立即刷新";
         }
+        CheckCoin();
     }
 
     // 编辑器界面调用，看视频刷新列表

@@ -37,7 +37,7 @@ public class PlayerTable : ScriptableObject
     }
     public int coin
     {
-        get { return PlayerPrefs.GetInt("coin", 1); }
+        get { return PlayerPrefs.GetInt("coin", 9999); }
         set { PlayerPrefs.SetInt("coin", value); PlayerPrefs.Save(); }
     }
     public float hpReceiveRate

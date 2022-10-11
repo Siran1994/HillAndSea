@@ -55,8 +55,10 @@ public struct EnemyInfo
     public int resetTime;
     public int territorialLimits;
     public int safeDistance;
-    public float atkDis;
-    [ShowAssetPreview]
+    public float atkDis;    
+    public int minCoin;
+    public int maxCoin;
+    [ShowAssetPreview(32,32)]
     public GameObject prefab;    
 }
 
