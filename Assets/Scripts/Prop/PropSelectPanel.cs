@@ -170,7 +170,14 @@ public class PropSelectPanel : MonoBehaviour
         ADManager._instance.showVideo(() =>
         {
             PlayerCtrl.Instance.isGod = false;
-            addProp(propCardTable.RareCardPool, propItems[index].index);
+            if (index  == 1)
+            {
+                addProp(propCardTable.RareCardPool, propItems[index].index);
+            }
+            else
+            {
+                addProp(propCardTable.BestCardPool, propItems[index].index);
+            }
             ShowSelectUi(index);
         });
     }
