@@ -100,6 +100,7 @@ public class PropSelectPanel : MonoBehaviour
 
     public void addProp(CardInfo[] cardInfos,int index)
     {
+        Debug.Log("当前下标是:"+ index);
         PlayerTable.Instance.atkValue +=
             PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * cardInfos[index].addAtk;
         PlayerTable.Instance.def +=
@@ -118,10 +119,11 @@ public class PropSelectPanel : MonoBehaviour
         PlayerTable.Instance.runSpeed += PropData.addSpeed;
 
         PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
+        if (PropData.reduceSkillCD >= 0.8f)
+            PropData.reduceSkillCD = 0.8f;
+        //  PlayerTable.Instance.skillCD *= 1 - PropData.reduceSkillCD;
 
-        PlayerTable.Instance.skillCD *= 1 - PropData.reduceSkillCD;
-
-        Debug.Log("技能CD:" + PlayerTable.Instance.skillCD);
+        Debug.Log("技能CD:" + PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD));
         Debug.Log("技能伤害系数:" + PlayerTable.Instance.skillDamage);
         Debug.Log("移动速度:" + PlayerTable.Instance.runSpeed);
         Debug.Log("怪物体积:" + PlayerTable.Instance.originalScale);

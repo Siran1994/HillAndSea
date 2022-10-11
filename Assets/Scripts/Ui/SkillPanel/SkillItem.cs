@@ -37,6 +37,7 @@ public class SkillItem : MonoBehaviour
             PlayerPrefs.SetString("CurrentSkillName", skillName.text);
             Messenger.Broadcast("ChangeSkill", SkillInstance);
             PlayerTable.Instance.skillCD = SkillCD;
+            Debug.Log("当前更换技能CD是" + PlayerTable.Instance.skillCD);
 
             transform.DOScale(1.2f, 0.2f);
             transform.DOScale(1f, 0.2f).SetDelay(0.2f).OnComplete(delegate 

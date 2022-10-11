@@ -18,6 +18,8 @@ public class PlayerTable : ScriptableObject
             return instance;
         }
     }
+    public float skillCD;
+
     public StateType stateType
     {
         get { return (StateType)PlayerPrefs.GetInt("stateType", 0); }
@@ -32,6 +34,11 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetInt("lv", 1); }
         set { PlayerPrefs.SetInt("lv", value); PlayerPrefs.Save(); }
+    }
+    public int coin
+    {
+        get { return PlayerPrefs.GetInt("coin", 1); }
+        set { PlayerPrefs.SetInt("coin", value); PlayerPrefs.Save(); }
     }
     public float hpReceiveRate
     {
@@ -67,19 +74,13 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetFloat("def", 0); }
         set { PlayerPrefs.SetFloat("def", value); PlayerPrefs.Save(); }
-    }
+    }   
 
     public float skillDamage
     {
         get { return PlayerPrefs.GetFloat("skillDamage", 1); }
         set { PlayerPrefs.SetFloat("skillDamage", value); PlayerPrefs.Save(); }
-    }
-
-    public float skillCD;
-    //{
-    //    get { return PlayerPrefs.GetFloat("skillCD", 5); }
-    //    set { PlayerPrefs.SetFloat("skillCD", value); PlayerPrefs.Save(); }
-    //}
+    }   
     public float runSpeed
     {
         get { return PlayerPrefs.GetFloat("runSpeed", 6); }
@@ -136,7 +137,7 @@ public class PlayerTable : ScriptableObject
     }
     public float skillCd
     {
-        get { return GetMonsterData(stateType, monsterId).skillCd; }
+        get { return GetMonsterData(stateType, monsterId).skillCd; }       
     }
     public GameObject prefab
     {
@@ -211,7 +212,7 @@ public class PlayerTable : ScriptableObject
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
         cameraOffset = GetMonsterData(stateType, monsterId).cameraOffset;
-        skillCD = GetMonsterData(stateType, monsterId).skillCd;
+        skillCD = skillCd;
     }   
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)

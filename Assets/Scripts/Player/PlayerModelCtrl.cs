@@ -17,7 +17,11 @@ public class PlayerModelCtrl : MonoBehaviour
             if (SkillGo == null)
                 SkillGo = Instantiate(PlayerTable.Instance.skill, transform);
             if (skill == null)
-                skill = SkillGo.GetComponent<Skill>();         
+                skill = SkillGo.GetComponent<Skill>();
+
+            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
+
+            Debug.Log("当前技能CD:" + PlayerTable.Instance.skillCD);
                 
             Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);           
             PlayerPrefs.SetString(skill.SkillName, skill.SkillName);

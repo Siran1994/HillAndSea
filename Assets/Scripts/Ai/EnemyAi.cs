@@ -554,7 +554,7 @@ public class EnemyAi : BaseAi
                 SetEnemyState(AIState.Chase);
             }
 
-            if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
+            if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 4)
             {
                 if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk)
                 {
