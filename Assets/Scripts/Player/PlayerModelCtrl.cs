@@ -254,7 +254,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
                     });
 
-                    var TmpCoin = Random.Range(CurrentEnemy.currentEnemyInfo.minCoin, CurrentEnemy.currentEnemyInfo.maxCoin);
+                    var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin *Random.Range(0.8f, 1.2f));
                     PlayerTable.Instance.coin += TmpCoin;
                     GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>½ð±Ò");
                     Messenger.Broadcast("UpdateCoin");

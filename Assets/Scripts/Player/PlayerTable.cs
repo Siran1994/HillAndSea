@@ -37,7 +37,7 @@ public class PlayerTable : ScriptableObject
     }
     public int coin
     {
-        get { return PlayerPrefs.GetInt("coin", 9999); }
+        get { return PlayerPrefs.GetInt("coin", 0); }
         set { PlayerPrefs.SetInt("coin", value); PlayerPrefs.Save(); }
     }
     public float hpReceiveRate
@@ -192,12 +192,12 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 40;
+            lv = 1;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
             hp = 0;
-            atkValue = 50000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }              
