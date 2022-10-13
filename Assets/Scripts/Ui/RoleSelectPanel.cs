@@ -15,7 +15,8 @@ public class RoleSelectPanel : MonoBehaviour
     public RoleCard roleCard;
 
     public GameObject AdIcon;
-    public Text RefashBtnText;   
+    public Text RefashBtnText;
+    public Popup _Popup;
 
     // 非Taptap版本的二级弹窗
     public GameObject RoleSelectPopup;
@@ -42,7 +43,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (roleItems[1].CoinObj.activeInHierarchy)
+            if (PlayerTable.Instance.coin >= roleItems[1].price)
             {
                 PlayerTable.Instance.coin -= roleItems[1].price;
                 Messenger.Broadcast("UpdateCoin");
@@ -52,14 +53,17 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
             {
-                if (ADManager._instance.isNotTapTap)
+                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
-                    RoleSelectPopup.SetActive(true);
-                    roleSelectIndex = 1;
-                    ADManager._instance.showInsertDelay(0.8f, 16);
-                }
-                else
-                    RoleEvolve(1);
+                    if (ADManager._instance.isNotTapTap)
+                    {
+                        RoleSelectPopup.SetActive(true);
+                        roleSelectIndex = 1;
+                        ADManager._instance.showInsertDelay(0.8f, 16);
+                    }
+                    else
+                        RoleEvolve(1);
+                });               
             }                       
         });
 
@@ -67,7 +71,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (roleItems[2].CoinObj.activeInHierarchy)
+            if (PlayerTable.Instance.coin >= roleItems[2].price)
             {
                 PlayerTable.Instance.coin -= roleItems[2].price;
                 Messenger.Broadcast("UpdateCoin");
@@ -77,14 +81,17 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
             {
-                if (ADManager._instance.isNotTapTap)
+                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
-                    RoleSelectPopup.SetActive(true);
-                    roleSelectIndex = 2;
-                    ADManager._instance.showInsertDelay(0.8f, 17);
-                }
-                else
-                    RoleEvolve(2);
+                    if (ADManager._instance.isNotTapTap)
+                    {
+                        RoleSelectPopup.SetActive(true);
+                        roleSelectIndex = 2;
+                        ADManager._instance.showInsertDelay(0.8f, 17);
+                    }
+                    else
+                        RoleEvolve(2);
+                });                
             }                    
         });
         RefashBtn.onClick.AddListener(delegate
@@ -170,29 +177,10 @@ public class RoleSelectPanel : MonoBehaviour
         if (PlayerTable.Instance.lv >= 50)
             CloseBtn.gameObject.SetActive(true);
 
-        InitRoleItem();
-        CheckCoin();
+        InitRoleItem();      
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }
-    void CheckCoin()
-    { 
-        for (int i = 1; i < 3; i++)
-        {
-            if (PlayerTable.Instance.coin >= roleItems[i].price)
-            {
-                roleItems[i].CoinObj.SetActive(true);
-                roleItems[i].AdObj.SetActive(false);
-                roleItems[i].RoleDesc.alignment = TextAnchor.UpperCenter;
-            }
-            else
-            {
-                roleItems[i].CoinObj.SetActive(false);
-                roleItems[i].AdObj.SetActive(true);
-                roleItems[i].RoleDesc.alignment = TextAnchor.MiddleCenter;
-            }
-        }
-    }
+    }   
 
     public void ShowSelectUi(int index)
     {
@@ -266,9 +254,7 @@ public class RoleSelectPanel : MonoBehaviour
             roleItems[i + 1].index = indexs[i];
             roleItems[i + 1].price = monsterPool.Monsters[indexs[i]].price;
             roleItems[i + 1].CoinObj.GetComponentInChildren<Text>().text = roleItems[i + 1].price.ToString();
-        }
-
-        CheckCoin();
+        }        
     }
     public int[] GetRandomSequence2(int total, int n)
     {
@@ -364,8 +350,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             AdIcon.SetActive(true);
             RefashBtnText.text = "立即刷新";
-        }
-        CheckCoin();
+        }       
     }
 
     // 编辑器界面调用，看视频刷新列表

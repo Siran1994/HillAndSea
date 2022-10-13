@@ -12,6 +12,7 @@ public class PropSelectPanel : MonoBehaviour
     public RoleItem[] propItems;
 
     public PropCardTable propCardTable;
+    public Popup _Popup;
 
     // 非Taptap版本的二级弹窗
     public GameObject LevelUpPopup;
@@ -31,7 +32,7 @@ public class PropSelectPanel : MonoBehaviour
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            if (propItems[1].CoinObj.activeInHierarchy)
+            if (PlayerTable.Instance.coin >= propItems[1].price)
             {
                 PlayerTable.Instance.coin -= propItems[1].price;
                 Messenger.Broadcast("UpdateCoin");
@@ -41,20 +42,23 @@ public class PropSelectPanel : MonoBehaviour
             }
             else
             {
-                if (ADManager._instance.isNotTapTap)
+                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
                 {
-                    LevelUpPopup.SetActive(true);
-                    AttributeSelectIndex = 1;
-                    ADManager._instance.showInsertDelay(0.8f, 20);
-                }
-                else
-                    AttributeSelect(1);
+                    if (ADManager._instance.isNotTapTap)
+                    {
+                        LevelUpPopup.SetActive(true);
+                        AttributeSelectIndex = 1;
+                        ADManager._instance.showInsertDelay(0.8f, 20);
+                    }
+                    else
+                        AttributeSelect(1);
+                });                
             }
         });
         SelectBtn2.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(28);           
-            if (propItems[2].CoinObj.activeInHierarchy)
+            MusicManager.Instance.PlaySound(28);
+            if (PlayerTable.Instance.coin >= propItems[2].price)
             {
                 PlayerTable.Instance.coin -= propItems[2].price;
                 Messenger.Broadcast("UpdateCoin");
@@ -64,14 +68,17 @@ public class PropSelectPanel : MonoBehaviour
             }
             else
             {
-                if (ADManager._instance.isNotTapTap)
+                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
                 {
-                    LevelUpPopup.SetActive(true);
-                    AttributeSelectIndex = 2;
-                    ADManager._instance.showInsertDelay(0.8f, 21);
-                }
-                else
-                    AttributeSelect(2);
+                    if (ADManager._instance.isNotTapTap)
+                    {
+                        LevelUpPopup.SetActive(true);
+                        AttributeSelectIndex = 2;
+                        ADManager._instance.showInsertDelay(0.8f, 21);
+                    }
+                    else
+                        AttributeSelect(2);
+                });                
             }           
         });
 
@@ -165,30 +172,10 @@ public class PropSelectPanel : MonoBehaviour
     {
         MusicManager.Instance.PlaySound(29);
         PlayerCtrl.Instance.isGod = true;
-        InitPropItem();
-        CheckCoin();
+        InitPropItem();        
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }
-
-    void CheckCoin()
-    {
-        for (int i = 1; i < 3; i++)
-        {
-            if (PlayerTable.Instance.coin >= propItems[i].price)
-            {
-                propItems[i].CoinObj.SetActive(true);
-                propItems[i].AdObj.SetActive(false);
-                propItems[i].RoleDesc.alignment = TextAnchor.UpperCenter;
-            }
-            else
-            {
-                propItems[i].CoinObj.SetActive(false);
-                propItems[i].AdObj.SetActive(true);
-                propItems[i].RoleDesc.alignment = TextAnchor.MiddleCenter;
-            }
-        }        
-    }
+    }  
 
     void ClosePanel()
     {
@@ -223,8 +210,7 @@ public class PropSelectPanel : MonoBehaviour
         ADManager._instance.showVideo(() =>
         {
             PlayerCtrl.Instance.isGod = false;
-            DisPlayPropInfo();
-            CheckCoin();
+            DisPlayPropInfo();           
         });
     }
 

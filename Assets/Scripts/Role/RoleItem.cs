@@ -8,8 +8,7 @@ public class RoleItem : MonoBehaviour
     public Text RoleDesc;
     public int index;
 
-    public GameObject SelectUi;
-    public GameObject AdObj;
+    public GameObject SelectUi;   
     public GameObject CoinObj;
 
     public Image ItmeBg;
