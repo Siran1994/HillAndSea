@@ -254,10 +254,23 @@ public class PlayerModelCtrl : MonoBehaviour
                         Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
                     });
 
-                    var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin *Random.Range(0.8f, 1.2f));
-                    PlayerTable.Instance.coin += TmpCoin;
-                    GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>½ð±Ò");
-                    Messenger.Broadcast("UpdateCoin");
+                    PlayerCtrl.Instance.CoinEffect.transform.parent = null;
+                    PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
+                    PlayerCtrl.Instance.CoinEffect.SetActive(true);
+                    PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
+                        .SetDelay(0.5f)
+                        .OnComplete(delegate
+                        {
+                            PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
+                            PlayerCtrl.Instance.CoinEffect.SetActive(false);
+                            PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
+                            TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
+
+                            var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
+                            PlayerTable.Instance.coin += TmpCoin;
+                            GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>¿ÅÑýµ¤");
+                            Messenger.Broadcast("UpdateCoin");
+                        });                  
                 }
                 if (colliders[0].transform.CompareTag("Boss"))
                 {
@@ -306,6 +319,24 @@ public class PlayerModelCtrl : MonoBehaviour
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                         Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
                     });
+
+                    PlayerCtrl.Instance.CoinEffect.transform.parent = null;
+                    PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
+                    PlayerCtrl.Instance.CoinEffect.SetActive(true);
+                    PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
+                        .SetDelay(0.5f)
+                        .OnComplete(delegate
+                        {
+                            PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
+                            PlayerCtrl.Instance.CoinEffect.SetActive(false);
+                            PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
+                            TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
+
+                            var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
+                            PlayerTable.Instance.coin += TmpCoin;
+                            GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>¿ÅÑýµ¤");
+                            Messenger.Broadcast("UpdateCoin");
+                        });   
                 }
             }
         }

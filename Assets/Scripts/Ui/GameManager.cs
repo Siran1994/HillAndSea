@@ -211,9 +211,7 @@ public class GameManager : MonoBehaviour
             else
             {
                 Revive();
-            }
-            
-            
+            }           
         });      
     }
     // ø¥ ”∆µ∏¥ªÓ

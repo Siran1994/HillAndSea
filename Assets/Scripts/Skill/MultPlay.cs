@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class MultPlay : MonoBehaviour
@@ -23,7 +22,7 @@ public class MultPlay : MonoBehaviour
             {
                 TimeManager.DelayCallBack(i + 0.8f, delegate
                 {
-                    damageCheck.SkillDamageCheck(5);
+                    damageCheck.SkillDamageCheck(0.5f);
                 });
             }
         }

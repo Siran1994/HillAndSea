@@ -137,7 +137,7 @@ public class GamePanel : MonoBehaviour
     private void UpdatePlayerExp(float exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
-        GameManager.Instance.ShowMissonTips("恭喜获得<color=green>" + (int)(exp * rate) + "</color>点经验");
+        GameManager.Instance.ShowMissonTips("恭喜获得<color=#00ff00>" + (int)(exp * rate) + "</color>点经验");
         tmpLv = PlayerTable.Instance.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);       
         count = 0;

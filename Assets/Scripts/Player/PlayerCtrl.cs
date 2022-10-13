@@ -23,6 +23,9 @@ public class PlayerCtrl : MonoBehaviour
     public GameObject PlayerModel;
     public GameObject HealthLoopEffect;
     public GameObject ExperienceEffect;
+    public GameObject CoinEffect;
+    public GameObject CoinDisappearEffect;
+
     //重力
     public float Gravity = -15.0f;
     public bool Grounded = true;
@@ -170,8 +173,9 @@ public class PlayerCtrl : MonoBehaviour
     //移动
     private void Move()
     {
-        float targetSpeed;
-        targetSpeed = RunSpeed; 
+        float targetSpeed;       
+        targetSpeed = RunSpeed;
+        Debug.Log("当前移动速度是: " + RunSpeed);
         if (_input.move == Vector2.zero) targetSpeed = 0.0f;        
         float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
         float speedOffset = 0.1f;

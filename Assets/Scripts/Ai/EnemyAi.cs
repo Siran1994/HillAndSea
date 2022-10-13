@@ -235,7 +235,7 @@ public class EnemyAi : BaseAi
 
                 break;
             case AIState.ReadyToEscape:
-                anim.Play("Idle_1");
+                anim.Play("Idle_1");                
                 StartCoroutine(ReadyToEscape());
                 break;
             case AIState.Escape:
@@ -338,7 +338,7 @@ public class EnemyAi : BaseAi
                     SetEnemyState(AIState.ChaseOver);
                     if (!canFly)
                     {
-                        anim.Play("Idle_1");
+                        anim.Play("Idle_1");                        
                     }
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
