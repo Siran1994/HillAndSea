@@ -106,9 +106,6 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         SkillBtn.onClick.AddListener(delegate
         {
-
-            Debug.Log(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD));
-
             if (SkillTip.activeInHierarchy)
                 SkillTip.SetActive(false);
             PlayerCtrl.Instance.isGod = true;

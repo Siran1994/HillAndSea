@@ -139,3 +139,11 @@ public enum MonsterType
     Éñ»°,
     Ê·Ê«
 }
+
+public enum EggType
+{
+    ÈÛÑÒµ°,
+    ĞşÚ¤µ°,
+    ÁÛ¼×µ°,
+    »ğÁúµ°,      
+}

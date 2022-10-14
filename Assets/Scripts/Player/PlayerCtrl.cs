@@ -174,8 +174,7 @@ public class PlayerCtrl : MonoBehaviour
     private void Move()
     {
         float targetSpeed;       
-        targetSpeed = RunSpeed;
-        Debug.Log("当前移动速度是: " + RunSpeed);
+        targetSpeed = RunSpeed;        
         if (_input.move == Vector2.zero) targetSpeed = 0.0f;        
         float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
         float speedOffset = 0.1f;

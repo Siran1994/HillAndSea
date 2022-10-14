@@ -20,11 +20,8 @@ public class ChallengePanel : MonoBehaviour
     public Button EnterBtn;
     public void OpenChallengePanel()
     {
-        //ADManager._instance.showInsertDelay(0.8f, 8);
-
-        Debug.Log("玩家当前等级" + PlayerTable.Instance.lv);
+        //ADManager._instance.showInsertDelay(0.8f, 8);        
         BossPanel.SetActive(false);
-
         if (PlayerTable.Instance.lv >= 10)
         {
             BossItems[0].GetChild(1).gameObject.SetActive(false);

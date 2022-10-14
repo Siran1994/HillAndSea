@@ -74,7 +74,7 @@ public class ADManager : MonoBehaviour
     private int InsertIndex = 0;
     private void Awake()
     {
-        print("===awake==");
+        //print("===awake==");
 
         //if (_instance == null)
         //{
@@ -123,7 +123,7 @@ public class ADManager : MonoBehaviour
     }
     void Start()
     {
-        print("===Start===");
+        //print("===Start===");
 
       
         if (ggtype == 1)
@@ -263,7 +263,7 @@ public class ADManager : MonoBehaviour
         insertDelay = 0;
         insertDelaySetTime = time;
         canShowInsert = true;
-        Debug.Log("这是插屏: " + number);
+        //Debug.Log("这是插屏: " + number);
     }
 
 
@@ -289,7 +289,7 @@ public class ADManager : MonoBehaviour
     }
     public void onEvent(string str)
     {
-        print("====unit=====onEvent:"+str);
+        //print("====unit=====onEvent:"+str);
 #if UNITY_EDITOR
         native.SetActive(false);
 #else
@@ -302,15 +302,15 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+           // print("==haspaynoad==");
             return;
         }
         if (ggtype == 0)
         {
-            print("==ggtype == 0==");
+           // print("==ggtype == 0==");
             return;
         }
-        print("====unit=====showFullScreenVideo");
+       // print("====unit=====showFullScreenVideo");
 #if UNITY_EDITOR
         fullScreenVideo.SetActive(true);
 #else
@@ -328,17 +328,17 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             snircb(null);
             return;
         }
         if (ggtype == 0)
         {
             snircb(null);
-            print("==ggtype == 0==");
+            //print("==ggtype == 0==");
             return;
         }
-        print("====unit=====showNativeImage");
+       // print("====unit=====showNativeImage");
 #if UNITY_EDITOR
 
         int w = UnityEngine.Screen.width;
@@ -363,17 +363,17 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             snircb(null);
             return;
         }
         if (ggtype == 0)
         {
             snircb(null);
-            print("==ggtype == 0==");
+            //print("==ggtype == 0==");
             return;
         }
-        print("====unit=====showNativeImage");
+        //print("====unit=====showNativeImage");
 #if UNITY_EDITOR
 
         int w = UnityEngine.Screen.width;
@@ -395,7 +395,7 @@ public class ADManager : MonoBehaviour
 
     public void nativeImageBtnClicked()
     {
-        print("====unit=====nativeImageBtnClicked");
+        //print("====unit=====nativeImageBtnClicked");
 #if UNITY_EDITOR
         nativeImg.SetActive(false);
 #else
@@ -411,15 +411,15 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             return;
         }
         if (ggtype == 0)
         {
-            print("==ggtype == 0==");
+            //print("==ggtype == 0==");
             return;
         }
-        print("====unit=====showNative");
+        //print("====unit=====showNative");
 #if UNITY_EDITOR
 
         int w = UnityEngine.Screen.width;
@@ -437,7 +437,7 @@ public class ADManager : MonoBehaviour
 
     public void hideNative()
     {
-        print("====unit=====hideNative");
+        //print("====unit=====hideNative");
 #if UNITY_EDITOR
         native.SetActive(false);
 #else
@@ -447,7 +447,7 @@ public class ADManager : MonoBehaviour
     }
     public void hideBanner()
     {
-        print("====unit=====hideBanner");
+        //print("====unit=====hideBanner");
 #if UNITY_EDITOR
         native.SetActive(false);
 #else
@@ -462,21 +462,21 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             return;
         }
         if (ggtype == 0)
         {
-            print("==ggtype == 0==");
+            //print("==ggtype == 0==");
             return;
         }
         if (insertTimeCount > 0)
         {
-            print("==插屏间隔未到==" + insertTimeCount);
+            //print("==插屏间隔未到==" + insertTimeCount);
             return;
         }
         insertTimeCount = insertTimeLimit;
-        print("==showInsert==");
+        //print("==showInsert==");
 #if UNITY_EDITOR
         insertobj.SetActive(true);
 #else
@@ -492,21 +492,21 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             return;
         }
         if (ggtype == 0)
         {
-            print("==ggtype == 0==");
+            //print("==ggtype == 0==");
             return;
         }
         if (insertTimeCount > 0)
         {
-            print("==插屏间隔未到==" + insertTimeCount);
+            //print("==插屏间隔未到==" + insertTimeCount);
             return;
         }
         insertTimeCount = insertTimeLimit;
-        print("==showInsertIdIndex==" + id);
+        //print("==showInsertIdIndex==" + id);
 #if UNITY_EDITOR
         insertobj.SetActive(true);
 #else
@@ -520,21 +520,21 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             return;
         }
         if (ggtype == 0)
         {
-            print("==ggtype == 0==");
+            //print("==ggtype == 0==");
             return;
         }
         if (insertTimeCount > 0)
         {
-            print("==插屏间隔未到==" + insertTimeCount);
+            //print("==插屏间隔未到==" + insertTimeCount);
             return;
         }
         insertTimeCount = insertTimeLimit;
-        print("==showInsertId=="+id);
+        //print("==showInsertId=="+id);
 #if UNITY_EDITOR
         insertobj.SetActive(true);
 #else
@@ -548,22 +548,22 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             return;
         }
         if (ggtype == 0)
         {
-            print("==ggtype == 0==");
+            //print("==ggtype == 0==");
             return;
         }
         if (insertTimeCount > 0)
         {
-            print("==插屏间隔未到==" + insertTimeCount);
+            //print("==插屏间隔未到==" + insertTimeCount);
             return;
         }
 
         insertTimeCount = insertTimeLimit;
-        print("==showInsert==");
+        //print("==showInsert==");
 #if UNITY_EDITOR
         insertobj.SetActive(true);
 #else
@@ -579,16 +579,16 @@ public class ADManager : MonoBehaviour
         }
         if (ggtype == 0)
         {
-            print("==ggtype=0=");
+            //print("==ggtype=0=");
             return;
         }
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             return;
         }
-        print("==showBanner==");
+        //print("==showBanner==");
 #if UNITY_EDITOR
         banerobj.SetActive(true);
 #else
@@ -605,17 +605,17 @@ public class ADManager : MonoBehaviour
         }
         if (ggtype == 0)
         {
-            print("==ggtype=0=");
+           // print("==ggtype=0=");
             return;
         }
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+           // print("==haspaynoad==");
             return;
         }
         baneradcallback = adc;
-        print("==showBanner==");
+        //print("==showBanner==");
 #if UNITY_EDITOR
         banerobj.SetActive(true);
 #else
@@ -631,19 +631,19 @@ public class ADManager : MonoBehaviour
 
 
         action = null;
-        print("==showVideo==");
+        //print("==showVideo==");
         ADIndex = index;
         adcallback = adc;
         if (ggtype == 0)
         {
-            print("==ggtype=0=");
+            //print("==ggtype=0=");
             onVideoComplete();
             return;
         }
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             onVideoComplete();
             return;
         }
@@ -660,7 +660,7 @@ public class ADManager : MonoBehaviour
     }
     public void yizc()
     {
-        print("==yszc==");
+        //print("==yszc==");
 #if UNITY_EDITOR
 
 #else
@@ -670,7 +670,7 @@ public class ADManager : MonoBehaviour
     }
     public void more()
     {
-        print("==more==");
+        //print("==more==");
 #if UNITY_EDITOR
 
 #else
@@ -690,11 +690,11 @@ public class ADManager : MonoBehaviour
         int haspaynoad = PlayerPrefs.GetInt("pay_noad");
         if (haspaynoad == 1)
         {
-            print("==haspaynoad==");
+            //print("==haspaynoad==");
             onVideoComplete();
             return;
         }
-        print("==showVideo==");
+        //print("==showVideo==");
 
 
 #if UNITY_EDITOR
@@ -714,7 +714,7 @@ public class ADManager : MonoBehaviour
     public void showslts(int age,String content=null)
     {
 #if UNITY_EDITOR
-        print(age+"==showslts=="+ content);
+        //print(age+"==showslts=="+ content);
 
 #else
           AndroidJavaClass jc = new AndroidJavaClass(calssl);
@@ -724,7 +724,7 @@ public class ADManager : MonoBehaviour
     Action exitcb;
     public void unityExitGame()
     {
-        print("==unityExitGame==");
+        //print("==unityExitGame==");
         if (exitcb != null)
         {
             exitcb();
@@ -740,7 +740,7 @@ public class ADManager : MonoBehaviour
 
         showInsert();
 #if UNITY_EDITOR
-        print("==exitGame==");
+        //print("==exitGame==");
         unityExitGame();
 #else
           AndroidJavaClass jc = new AndroidJavaClass(calssl);
@@ -763,7 +763,7 @@ public class ADManager : MonoBehaviour
             ggtype = 3;
         }
 
-        print("==ggtype==" + ggtype);
+        //print("==ggtype==" + ggtype);
         return ggtype;
 
 
@@ -784,11 +784,11 @@ public class ADManager : MonoBehaviour
     {
         if (GameObject.Find("ADManager") == null)
         {
-            print("ADManager");
+            //print("ADManager");
             return;
         }
 
-        print("==onVideoComplete==");
+        //print("==onVideoComplete==");
         if (action != null)
         {
             action();
@@ -813,7 +813,7 @@ public class ADManager : MonoBehaviour
     public void onVideoFailed()
     {
 
-        print("==onVideoFailed==");
+        //print("==onVideoFailed==");
         if (adcallback != null)
         {
             adcallback.onVideoFailed(ADIndex);
@@ -835,7 +835,7 @@ public class ADManager : MonoBehaviour
     }
     public void onVideoClose()
     {
-        print("==onVideoClose==");
+        //print("==onVideoClose==");
         if (adcallback != null)
         {
             adcallback.onVideoClose(ADIndex);
@@ -856,7 +856,7 @@ public class ADManager : MonoBehaviour
     }
     public void onVideoShow()
     {
-        print("==onVideoShow==");
+        //print("==onVideoShow==");
         if (adcallback != null)
         {
             adcallback.onVideoShow(ADIndex);
@@ -880,7 +880,7 @@ public class ADManager : MonoBehaviour
     public void haoping()
     {
 #if UNITY_EDITOR
-        print("haoping");
+        //print("haoping");
 #else
         AndroidJavaClass jc = new AndroidJavaClass(calssl);
         jc.CallStatic("haoping");     // 调用静态方法(

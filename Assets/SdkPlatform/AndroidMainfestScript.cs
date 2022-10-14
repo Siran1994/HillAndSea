@@ -35,7 +35,7 @@ public class AndroidMainfestScript
     {
 #if UNITY_EDITOR
         islandscape = ADManager.islandscape;
-        MonoBehaviour.print(ADManager._instance.isGuoNei);
+        //MonoBehaviour.print(ADManager._instance.isGuoNei);
         if (ADManager._instance.isGuoNei)
         {
             init_pkg_value(chinese_packageName, chinese_umentKey);
@@ -84,7 +84,7 @@ public class AndroidMainfestScript
 
     public void ReplaceValue(string fpath, string bjStr, string bfStr, string afStr, string rpconent)
     {
-        MonoBehaviour.print(rpconent);
+        //MonoBehaviour.print(rpconent);
 
         string strFilePath = fpath;
 

@@ -388,6 +388,7 @@ public class BossAI : BaseAi
 
     public void Die()
     {
+        navMeshAgent.enabled = false;
         PlaySound(die);
         anim.Play("Die");
         StopNaviGation();
@@ -400,7 +401,7 @@ public class BossAI : BaseAi
          });
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
-            if (gameObject)
+            if (gameObject.activeInHierarchy)
             {                
                 OutDoor.SetActive(false);
                 gameObject.SetActive(true);
@@ -428,7 +429,7 @@ public class BossAI : BaseAi
     {
         if (navMeshAgent.isOnNavMesh)
             navMeshAgent.isStopped = true;
-        navMeshAgent.velocity = Vector3.zero;
+        navMeshAgent.velocity = Vector3.zero;       
     }
     private void ResuemNaviGation()
     {

@@ -19,10 +19,7 @@ public class PlayerModelCtrl : MonoBehaviour
             if (skill == null)
                 skill = SkillGo.GetComponent<Skill>();
 
-            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
-
-            Debug.Log("当前技能CD:" + PlayerTable.Instance.skillCD);
-                
+            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;              
             Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);           
             PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
             PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
@@ -192,7 +189,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
                         ADManager._instance.onEvent("eatEgg");
-                        Destroy(colliders[0].gameObject);
+                        Destroy(colliders[0].gameObject);                        
                     });
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                     TimeManager.DelayCallBack(1f, delegate
@@ -202,6 +199,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                         Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
                     });
+                    colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                    
                 }
                 if (colliders[0].transform.CompareTag("Enemy"))
                 {
@@ -237,6 +235,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     switch (CurrentEnemy.enemyType)
                     {
                         case EnemyType.巨鲲:
+                            colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position + Vector3.down * 4f);
                             TimeManager.DelayCallBack(1f, delegate
                             {
                                 ADManager._instance.onEvent("defeatFourthBoss");
@@ -336,7 +335,9 @@ public class PlayerModelCtrl : MonoBehaviour
                             PlayerTable.Instance.coin += TmpCoin;
                             GameManager.Instance.ShowMissonTips("恭喜获得<color=yellow>" + TmpCoin + "</color>颗妖丹");
                             Messenger.Broadcast("UpdateCoin");
-                        });   
+                        });
+
+                    colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                                          
                 }
             }
         }
