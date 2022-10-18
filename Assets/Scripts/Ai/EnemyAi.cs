@@ -175,11 +175,11 @@ public class EnemyAi : BaseAi
     float currentRSpeed = 0;
     void FixedUpdate()
     {
-        UpdateStateInfo();
-        if (currentEnemyInfo.enemyType==EnemyType.¾Þöï)
-            return;
+        UpdateStateInfo();      
         if (isChaseAi == false && isDying == false)
         {
+            if (currentEnemyInfo.enemyType == EnemyType.¾Þöï || currentEnemyInfo.enemyType == EnemyType.¾ÅÎ²)
+                return;
             if (Time.frameCount % 20 == 0)
             {
                 if (Vector3.Distance(player.transform.position, transform.position) >= 40)

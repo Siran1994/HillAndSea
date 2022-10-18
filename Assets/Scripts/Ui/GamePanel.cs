@@ -79,9 +79,12 @@ public class GamePanel : MonoBehaviour
             case "神兽":
                 classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
                 break;
+            case "真灵":
+                classText.color = Color.red;
+                break;
         }
-        if (PlayerTable.Instance.lv > 50)
-            classText.text = "神灵";
+        if (PlayerTable.Instance.lv > 60)
+            classText.text = "神明";
         else
             classText.text = PlayerTable.Instance.classInfo;
 
@@ -117,7 +120,7 @@ public class GamePanel : MonoBehaviour
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
                 //体型增大
-                if (PlayerTable.Instance.lv <= 50)
+                if (PlayerTable.Instance.lv <= 60)
                     PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
                 PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
 
@@ -157,7 +160,7 @@ public class GamePanel : MonoBehaviour
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                     PlayerCtrl.Instance.ModelNode);
                     //体型增大
-                    if (PlayerTable.Instance.lv <= 50)
+                    if (PlayerTable.Instance.lv <= 60)
                         PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
                     PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
 
@@ -230,7 +233,7 @@ public class GamePanel : MonoBehaviour
                          Destroy(PlayerCtrl.Instance.PlayerModel);                         
                          PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);
 
-                         if (PlayerTable.Instance.lv <= 50)
+                         if (PlayerTable.Instance.lv <= 60)
                              PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
 
                          PlayerCtrl.Instance.InitInfo(true);                       

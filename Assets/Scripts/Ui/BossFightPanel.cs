@@ -83,7 +83,18 @@ public class BossFightPanel : MonoBehaviour
                     Messenger.Broadcast("EnterBossScene", 3);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
-                break;           
+                break;
+            case 4:
+                BossImg.sprite = BossIcons[4];
+                EnterBtn.onClick.AddListener(delegate
+                {
+                    //ADManager._instance.onEvent("fourthClickBossChallenge");
+                    MusicManager.Instance.PlaySound(23);
+                    gameObject.SetActive(false);
+                    Messenger.Broadcast("EnterBossScene", 4);
+                    EnterBtn.onClick.RemoveAllListeners();
+                });
+                break;
         }
     }
 }

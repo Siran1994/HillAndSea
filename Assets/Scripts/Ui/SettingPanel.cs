@@ -38,6 +38,7 @@ public class SettingPanel : MonoBehaviour
             SceneCtrl.Instance.ForestScene.SetActive(false);
             SceneCtrl.Instance.VolcanoScene.SetActive(false);
             SceneCtrl.Instance.SeaScene.SetActive(false);
+            SceneCtrl.Instance.FoxScene.SetActive(false);
             PlayerCtrl.Instance.canMove = true;
 
             if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
@@ -48,6 +49,8 @@ public class SettingPanel : MonoBehaviour
                 SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
             if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
                 SceneCtrl.Instance.SeaSceneDoor.SetActive(true);
+            if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
+                SceneCtrl.Instance.FoxSceneDoor.SetActive(true);
 
             PlayerCtrl.Instance.transform.parent.position= SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
 

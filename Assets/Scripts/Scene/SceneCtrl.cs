@@ -10,19 +10,24 @@ public class SceneCtrl : MonoBehaviour
     public GameObject ForestScene;
     public GameObject VolcanoScene;
     public GameObject SeaScene;
+    public GameObject FoxScene;
 
     //主场景Boos传送门
     public Transform Player;
+    public Transform SunNode;
+    public CharacterController characterController;
     public GameObject DesertSceneDoor;
     public GameObject ForestSceneDoor;
     public GameObject VolcanoSceneDoor;
     public GameObject SeaSceneDoor;
+    public GameObject FoxSceneDoor;
 
     //Boos房落脚点
     public Transform DesertStartPos;
     public Transform ForestStartPos;
     public Transform VolcanoStartPos;
     public Transform SeaStartPos;
+    public Transform FoxStartPos;
 
     private void Awake()
     {
@@ -31,53 +36,61 @@ public class SceneCtrl : MonoBehaviour
         {
             PlayerPrefs.SetInt("InBossRoom", 1);
 
-            InitScene(false);           
+            InitScene(false);
+
+            characterController.enabled = false;
 
             switch (SceneId)
             {
                 case 0:
                     DesertScene.SetActive(true);
-                    Player.SetPositionAndRotation(DesertStartPos.position, DesertStartPos.rotation);
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        skybox.material = skyboxMate[0];
-                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = DesertStartPos.rotation;                       
-                    });
-                     ADManager._instance.onEvent("enterFirstBossRoom");
+                    Player.position = DesertStartPos.position;
+                    SunNode.localPosition = Vector3.zero;
+                    SunNode.localRotation = DesertStartPos.localRotation;          
+
+                    skybox.material = skyboxMate[0];
+                    characterController.enabled = true;
+                    ADManager._instance.onEvent("enterFirstBossRoom");
                     break;
                 case 1:
                     ForestScene.SetActive(true);
-                    Player.SetPositionAndRotation(ForestStartPos.position, ForestStartPos.rotation);
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        skybox.material = skyboxMate[0];
-                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = ForestStartPos.localRotation;                      
-                    });
-                     ADManager._instance.onEvent("enterSecondBossRoom");
+                    Player.position = ForestStartPos.position;
+                    SunNode.localPosition = Vector3.zero;
+                    SunNode.localRotation = ForestStartPos.localRotation;
+
+                    skybox.material = skyboxMate[0];
+                    characterController.enabled = true;
+                    ADManager._instance.onEvent("enterSecondBossRoom");
                     break;               
                 case 2:
                     VolcanoScene.SetActive(true);
-                    Player.SetPositionAndRotation(VolcanoStartPos.position, VolcanoStartPos.rotation);
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        skybox.material = skyboxMate[0];
-                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = VolcanoStartPos.localRotation;                       
-                    });                   
-                    ADManager._instance.onEvent("enterThirdBossRoom");
+                    Player.position = VolcanoStartPos.position;
+                    SunNode.localPosition = Vector3.zero;
+                    SunNode.localRotation = VolcanoStartPos.localRotation;
+
+                    skybox.material = skyboxMate[0];
+                    characterController.enabled = true;
+                    ADManager._instance.onEvent("enterThirdBossRoom");                    
                     break;
                 case 3:
                     SeaScene.SetActive(true);
-                    Player.SetPositionAndRotation(SeaStartPos.position, SeaStartPos.rotation);
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        skybox.material = skyboxMate[1];
-                        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                        PlayerCtrl.Instance.transform.localRotation = SeaStartPos.localRotation;                       
-                    });
+                    Player.position = SeaStartPos.position;
+                    SunNode.localPosition = Vector3.zero;
+                    SunNode.localRotation = SeaStartPos.localRotation;
+
+                    skybox.material = skyboxMate[1];
+                    characterController.enabled = true;                    
                     ADManager._instance.onEvent("enterFourthBossRoom");
+                    break;
+                case 4:
+                    FoxScene.SetActive(true);                   
+                    Player.position = FoxStartPos.position;
+                    SunNode.localPosition = Vector3.zero;
+                    SunNode.localRotation = FoxStartPos.localRotation;
+
+                    CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
+                    skybox.material = skyboxMate[2];                   
+                    characterController.enabled = true;                                    
                     break;
             }
             TimeManager.DelayCallBack(3, delegate
@@ -93,6 +106,7 @@ public class SceneCtrl : MonoBehaviour
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
         SeaScene.SetActive(false);
+        FoxScene.SetActive(false);
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             DesertSceneDoor.SetActive(true);
@@ -102,6 +116,8 @@ public class SceneCtrl : MonoBehaviour
             VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
             SeaSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
+            FoxSceneDoor.SetActive(true);
 
         Messenger.AddListener("BossComing", delegate
         {
@@ -174,6 +190,7 @@ public class SceneCtrl : MonoBehaviour
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
         SeaScene.SetActive(false);
+        FoxScene.SetActive(false);
         PlayerCtrl.Instance.canMove = true;
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
@@ -183,7 +200,9 @@ public class SceneCtrl : MonoBehaviour
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SeaSceneDoor.SetActive(true);        
+            SeaSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
+            FoxSceneDoor.SetActive(true);
     }
 
     private void InitData()
@@ -341,6 +360,15 @@ public class SceneCtrl : MonoBehaviour
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(3);
+                });
+                break;
+            case 51:
+                FoxSceneDoor.SetActive(true);
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>妖媚九尾</color>已出现,请前往传送门挑战!");
+                Messenger.Broadcast("BossChallenge");
+                TimeManager.DelayCallBack(6f, delegate
+                {
+                    GameManager.Instance.BossFightPanel.ShowBossChallengePanel(4);
                 });
                 break;
         }

@@ -1,0 +1,156 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ee629fc909e6f94381c668fbfbc3dd0, type: 3}
+  m_Name: Z_Pool
+  m_EditorClassIdentifier: 
+  stateType: 5
+  Monsters:
+  - monsterId: 34
+    monsterType: 0
+    name: "\u6DF7\u6C8C"
+    describe: "\u6DF7\u5B50"
+    hp: 3000
+    hpReceiveRate: 1125
+    atkValue: 250
+    def: 200
+    runSpeed: 8
+    originalScale: {x: 1.5, y: 1.5, z: 1.5}
+    cameraHight: 10
+    cameraDis: 14
+    cameraOffset: 7
+    headPortrait: {fileID: 21300000, guid: c59218c33af3be14aa5bd35c58c4f803, type: 3}
+    BigIcon: {fileID: 21300000, guid: 90a68f6db50985040af3279066850d8b, type: 3}
+    prefab: {fileID: 6528244653690493387, guid: aac43f75b84a8ca48b79f5eb1b4b3c4f, type: 3}
+    skill: {fileID: 8333577103912514263, guid: 5fc9333796879da468a7201c506cdbaf, type: 3}
+    skillDesc: "\u51B0\u955C\u7206\uFF1A\u5236\u9020\u51E0\u80A1\u5BD2\u6C14\u7206\u70B8"
+    skillCd: 11
+    price: 0
+  - monsterId: 15
+    monsterType: 1
+    name: "\u70DB\u9F99"
+    describe: "\u5929\u897F\u5317\u6709\u5E7D\u51A5\u65E0\u65E5\u4E4B\u56FD\uFF0C\u6709\u9F99\u8854\u70DB\u800C\u7167\u4E4B\u4E5F"
+    hp: 4000
+    hpReceiveRate: 1125
+    atkValue: 350
+    def: 300
+    runSpeed: 8
+    originalScale: {x: 1.5, y: 1.5, z: 1.5}
+    cameraHight: 8
+    cameraDis: 10
+    cameraOffset: 6.8
+    headPortrait: {fileID: 21300000, guid: bfcf9b1d2c0d5b845be19702621a3b6b, type: 3}
+    BigIcon: {fileID: 21300000, guid: a21cddf17b1ff2940a3f3f561ceeec6d, type: 3}
+    prefab: {fileID: 2882090092723091816, guid: 18bbde0b28f36da4ba7c66eafbc13c95, type: 3}
+    skill: {fileID: 8399058065405504123, guid: ff0470d1d01505540b176b192320e568, type: 3}
+    skillDesc: "\u9F99\u4E4B\u5410\u606F:\u5BF9\u524D\u65B9\u53D1\u5C04\u96F7\u9706\u5410\u606F\uFF0C\u5BF9\u524D\u65B9\u654C\u4EBA\u9020\u6210\u4F24\u5BB3"
+    skillCd: 13
+    price: 2800
+  - monsterId: 17
+    monsterType: 2
+    name: "\u6731\u96C0"
+    describe: "\u6731\u96C0\uFF0C\u53C8\u540D\u6731\u9E1F\u3002\u56DB\u8C61\u4E4B\u5357\uFF0C\u5C5E\u706B\uFF0C\u5728\u53E4\u4EE3\u90E8\u843D\u5F80\u5F80\u88AB\u5F53\u6210\u201C\u592A\u9633\u201D\u7684\u5F62\u8C61\u5D07\u62DC"
+    hp: 5500
+    hpReceiveRate: 1125
+    atkValue: 500
+    def: 300
+    runSpeed: 8
+    originalScale: {x: 1.1, y: 1.1, z: 1.1}
+    cameraHight: 8
+    cameraDis: 12
+    cameraOffset: 4
+    headPortrait: {fileID: 21300000, guid: 1a8615764909fa543af7c964bd446946, type: 3}
+    BigIcon: {fileID: 21300000, guid: ca13fdf8beab7b3419931cce4cdd80ac, type: 3}
+    prefab: {fileID: 5326152395944683696, guid: 58856ec4f6b15cd48baa7280eb84e5e7, type: 3}
+    skill: {fileID: 5570722602888594601, guid: d34e179a776e1c345a1c5a4c56c4d19d, type: 3}
+    skillDesc: "\u4E09\u5473\u771F\u706B\uFF1A\u5BF9\u524D\u65B9\u6301\u7EED\u706B\u7130\u7206\u7834"
+    skillCd: 13
+    price: 5000
+  - monsterId: 16
+    monsterType: 2
+    name: "\u9752\u9F99"
+    describe: "\u9752\u9F99\uFF0C\u53C8\u540D\u82CD\u9F99\uFF0C\u56DB\u8C61\u4E4B\u4E1C\uFF0C\u9752\u9F99\u5C5E\u6728,\u4E3B\u5409\u5229\u559C\u5E86\u4E4B\u4E8B\uFF0C\u53C8\u4E34\u5B98\u723B\uFF0C\u638C\u6CD5\u5F8B\u3002"
+    hp: 5500
+    hpReceiveRate: 1125
+    atkValue: 500
+    def: 450
+    runSpeed: 8
+    originalScale: {x: 1.8, y: 1.8, z: 1.8}
+    cameraHight: 8
+    cameraDis: 12
+    cameraOffset: 6
+    headPortrait: {fileID: 21300000, guid: 2c64335299185cb498b72b05c6fea924, type: 3}
+    BigIcon: {fileID: 21300000, guid: f1c9390161b52234f9a420326ffee890, type: 3}
+    prefab: {fileID: 8429565848236757890, guid: 16714ac1703986f46a8970b3a4fecb94, type: 3}
+    skill: {fileID: 3223309757699420964, guid: 70881cc9a9b6cd949a42ffbb32366906, type: 3}
+    skillDesc: "\u9F99\u5578\u7834\uFF1A\u53D1\u51FA\u9F99\u543C\u5BF9\u524D\u65B9\u654C\u4EBA\u9020\u6210\u5DE8\u5927\u4F24\u5BB3"
+    skillCd: 13
+    price: 5000
+  - monsterId: 20
+    monsterType: 3
+    name: "\u708E\u9F99"
+    describe: "\u80FD\u4ECE\u53E3\u4E2D\u5410\u51FA\u706B\u7130\uFF0C\u6709\u6781\u9AD8\u7684\u98DE\u884C\u80FD\u529B\uFF0C\u591A\u6D3B\u52A8\u4E8E\u706B\u5C71\u708E\u70ED\u5730\u5E26"
+    hp: 4500
+    hpReceiveRate: 1125
+    atkValue: 400
+    def: 350
+    runSpeed: 8
+    originalScale: {x: 1, y: 1, z: 1}
+    cameraHight: 10
+    cameraDis: 10
+    cameraOffset: 6
+    headPortrait: {fileID: 21300000, guid: 5b9379435b8aa3a4982cf268aa96ae2f, type: 3}
+    BigIcon: {fileID: 21300000, guid: d6837027d06980748953d0955ad00be3, type: 3}
+    prefab: {fileID: 2691501114463183806, guid: 6d8b6c516808fd14cbd1205ce80fd02b, type: 3}
+    skill: {fileID: 5615861693657197116, guid: 696d29e485fbeb24d9953a8d3e60fb25, type: 3}
+    skillDesc: "\u7194\u5CA9\u5410\u606F:\u55B7\u5C04\u706B\u7130\uFF0C\u6301\u7EED\u5BF9\u654C\u4EBA\u9020\u6210\u4F24\u5BB3"
+    skillCd: 13
+    price: 3600
+  - monsterId: 21
+    monsterType: 2
+    name: "\u5DE8\u9CB2"
+    describe: "\u5317\u51A5\u6709\u9C7C\uFF0C\u5176\u540D\u4E3A\u9CB2\u3002\u9CB2\u4E4B\u5927\uFF0C\u4E0D\u77E5\u5176\u51E0\u5343\u91CC\u4E5F\u3002"
+    hp: 5500
+    hpReceiveRate: 1125
+    atkValue: 500
+    def: 450
+    runSpeed: 8
+    originalScale: {x: 1.2, y: 1.2, z: 1.2}
+    cameraHight: 14
+    cameraDis: 12
+    cameraOffset: 6
+    headPortrait: {fileID: 21300000, guid: 2b2fbdf529676294da0a5cebd46591bd, type: 3}
+    BigIcon: {fileID: 21300000, guid: d4985c4983e1f7e4f97039fda0d0c2e0, type: 3}
+    prefab: {fileID: 1003162582490453422, guid: 1ea12fc9e2df3464c8e77199adbce34c, type: 3}
+    skill: {fileID: 588816419664055044, guid: ef95d45ca6231e74c87181492723a6da, type: 3}
+    skillDesc: "\u6012\u6D77\u72C2\u9CA8:\u53EC\u55245\u6761\u6DF1\u6D77\u72C2\u9CA8\u51B2\u51FB"
+    skillCd: 13
+    price: 5000
+  - monsterId: 36
+    monsterType: 2
+    name: "\u4E5D\u5C3E\u72D0"
+    describe: "\u5317\u51A5\u6709\u9C7C\uFF0C\u5176\u540D\u4E3A\u9CB2\u3002\u9CB2\u4E4B\u5927\uFF0C\u4E0D\u77E5\u5176\u51E0\u5343\u91CC\u4E5F\u3002"
+    hp: 5500
+    hpReceiveRate: 1125
+    atkValue: 500
+    def: 450
+    runSpeed: 8
+    originalScale: {x: 0.5, y: 0.5, z: 0.5}
+    cameraHight: 14
+    cameraDis: 12
+    cameraOffset: 6
+    headPortrait: {fileID: 21300000, guid: 2b2fbdf529676294da0a5cebd46591bd, type: 3}
+    BigIcon: {fileID: 21300000, guid: d4985c4983e1f7e4f97039fda0d0c2e0, type: 3}
+    prefab: {fileID: 804582677680282078, guid: 2c19e61c33acbd1488f4950afa85f348, type: 3}
+    skill: {fileID: 5691900030418471914, guid: 005ec7afab260584b96af55a6e11b670, type: 3}
+    skillDesc: "\u6012\u6D77\u72C2\u9CA8:\u53EC\u55245\u6761\u6DF1\u6D77\u72C2\u9CA8\u51B2\u51FB"
+    skillCd: 13
+    price: 5000

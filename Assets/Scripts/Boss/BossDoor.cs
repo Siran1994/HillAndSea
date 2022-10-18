@@ -18,7 +18,8 @@ public class BossDoor : MonoBehaviour
                 case "DesertSceneDoor": bs_name = "Ä§÷é¾ÞÐ«"; sc_name = "»Æ½ðÉ³Ä®"; PlayerPrefs.SetInt("SceneId", 0); break;
                 case "ForestSceneDoor": bs_name = "ÆëÌì¾ÞÔ³"; sc_name = "¿õÒ°É­ÁÖ"; PlayerPrefs.SetInt("SceneId", 1); break;
                 case "VolcanoSceneDoor": bs_name = "Á¶ÓüÄ§Áú"; sc_name = "Ñ×ÈÈµØÓü"; PlayerPrefs.SetInt("SceneId", 2); break;
-                case "SeaSceneDoor": bs_name = "ÊÉÔÂ¾Þöï"; sc_name = "ÎÞ¾¡´óº£"; PlayerPrefs.SetInt("SceneId", 3); break;              
+                case "SeaSceneDoor": bs_name = "ÊÉÔÂ¾Þöï"; sc_name = "ÎÞ¾¡´óº£"; PlayerPrefs.SetInt("SceneId", 3); break;
+                case "FoxSceneDoor": bs_name = "ÑýÃÄ¾ÅÎ²"; sc_name = "ÇàÇðÖ®É½"; PlayerPrefs.SetInt("SceneId", 4); break;
             }
             if (transform.name == "BigSceneDoor")
             {
@@ -79,7 +80,19 @@ public class BossDoor : MonoBehaviour
                                          SceneCtrl.Instance.SeaSceneDoor.SetActive(false);
                                      ADManager._instance.onEvent("useFourthPortal");                                    
                                  });
-                                 break;                            
+                                 break;
+                             case 4:
+                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
+                                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                                 PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
+                                 TimeManager.DelayCallBack(2f, delegate
+                                 {
+                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
+                                     if (PlayerPrefs.GetInt("FoxIsDead") == 1)
+                                         SceneCtrl.Instance.FoxSceneDoor.SetActive(false);
+                                     //ADManager._instance.onEvent("useFourthPortal");
+                                 });
+                                 break;
                          }                        
                      });
                     TimeManager.DelayCallBack(3, delegate
@@ -145,7 +158,19 @@ public class BossDoor : MonoBehaviour
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });
                                 ADManager._instance.onEvent("enterFourthBossRoom");
-                                break;                           
+                                break;
+                            case 4:
+                                SceneCtrl.Instance.FoxScene.SetActive(true);
+                                SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
+                                TimeManager.DelayCallBack(1f, delegate
+                                {
+                                    CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
+                                    SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[2];
+                                    PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                                    PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
+                                });
+                               // ADManager._instance.onEvent("enterFourthBossRoom");
+                                break;
                         }
                         TimeManager.DelayCallBack(3, delegate
                         {
@@ -174,6 +199,7 @@ public class BossDoor : MonoBehaviour
         SceneCtrl.Instance.ForestScene.SetActive(false);
         SceneCtrl.Instance.VolcanoScene.SetActive(false);
         SceneCtrl.Instance.SeaScene.SetActive(false);
+        SceneCtrl.Instance.FoxScene.SetActive(false);
         PlayerCtrl.Instance.canMove = true;
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
@@ -183,7 +209,9 @@ public class BossDoor : MonoBehaviour
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SceneCtrl.Instance.SeaSceneDoor.SetActive(true);       
+            SceneCtrl.Instance.SeaSceneDoor.SetActive(true);
+        if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
+            SceneCtrl.Instance.FoxSceneDoor.SetActive(true);
     }
 
 }

@@ -87,6 +87,7 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("ApeIsDead", 0);
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
+            PlayerPrefs.SetInt("FoxIsDead", 0);
             LevelMgr.LoadNextLv(1);
             PlayerPrefs.SetInt("GameOver", 1);
         });
@@ -171,6 +172,7 @@ public class GameManager : MonoBehaviour
                 PlayerPrefs.SetInt("ApeIsDead", 0);
                 PlayerPrefs.SetInt("DarIsDead", 0);
                 PlayerPrefs.SetInt("KunIsDead", 0);
+                PlayerPrefs.SetInt("FoxIsDead", 0);
                 LevelMgr.LoadNextLv(1);
                 PlayerPrefs.SetInt("GameOver", 1);
             });

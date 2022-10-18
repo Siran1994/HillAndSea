@@ -29,7 +29,7 @@ public class RoleSelectPanel : MonoBehaviour
     {
         CloseBtn.gameObject.SetActive(false);
 
-        if (PlayerTable.Instance.lv >= 50)
+        if (PlayerTable.Instance.lv >= 60)
             CloseBtn.gameObject.SetActive(true);
 
         DefaultBtn.onClick.AddListener(delegate
@@ -121,7 +121,7 @@ public class RoleSelectPanel : MonoBehaviour
             PlayerCtrl.Instance.isGod = false;
             PlayerCtrl.Instance.canMove = true;
             Messenger.Broadcast("CanBigUp");
-            if (PlayerTable.Instance.lv >= 50)
+            if (PlayerTable.Instance.lv >= 60)
                 isCanReFrash = false;
         });
     }
@@ -130,8 +130,8 @@ public class RoleSelectPanel : MonoBehaviour
     void InitRoleItem()
     {
         TmpStateType += 1;
-        if ((int)TmpStateType > 4)
-            TmpStateType = StateType.ª√ ﬁ;
+        if ((int)TmpStateType > 5)
+            TmpStateType = StateType.…Ò ﬁ;
         switch (TmpStateType)
         {
             case StateType.√Õ ﬁ:
@@ -146,6 +146,9 @@ public class RoleSelectPanel : MonoBehaviour
             case StateType.…Ò ﬁ:
                 DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
                 break;
+            case StateType.’Ê¡È:
+                DisPlayRoleInfo(PlayerTable.Instance.Z_Pool, true);
+                break;
         }
     }
 
@@ -158,7 +161,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             ADManager._instance.showInsertDelay(0.8f, 13);
         }
-        if (PlayerTable.Instance.lv >= 50)
+        if (PlayerTable.Instance.lv >= 60)
             CloseBtn.gameObject.SetActive(true);
         TmpStateType = PlayerTable.Instance.stateType;
 
@@ -174,7 +177,7 @@ public class RoleSelectPanel : MonoBehaviour
         }        
 
         MusicManager.Instance.PlaySound(29);
-        if (PlayerTable.Instance.lv >= 50)
+        if (PlayerTable.Instance.lv >= 60)
             CloseBtn.gameObject.SetActive(true);
 
         InitRoleItem();      
@@ -318,6 +321,9 @@ public class RoleSelectPanel : MonoBehaviour
                 case StateType.…Ò ﬁ:
                     DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
                     break;
+                case StateType.’Ê¡È:
+                    DisPlayRoleInfo(PlayerTable.Instance.Z_Pool);
+                    break;
             }
         }
         else
@@ -339,6 +345,9 @@ public class RoleSelectPanel : MonoBehaviour
                         break;
                     case StateType.…Ò ﬁ:
                         DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                        break;
+                    case StateType.’Ê¡È:
+                        DisPlayRoleInfo(PlayerTable.Instance.Z_Pool);
                         break;
                 }
             });

@@ -122,7 +122,9 @@ public class PlayerTable : ScriptableObject
                 case StateType.幻兽:
                     return "幻兽";                   
                 case StateType.神兽:
-                    return "神兽";                              
+                    return "神兽";
+                case StateType.真灵:
+                    return "真灵";
             }
             return "";
         }        
@@ -167,6 +169,9 @@ public class PlayerTable : ScriptableObject
     [Header("神兽池")]
     [SerializeField]
     public MonsterPool S_Pool;
+    [Header("真灵池")]
+    [SerializeField]
+    public MonsterPool Z_Pool;
     public void InitPlayerData(StateType _stateType, int index)
     {
         switch (_stateType)
@@ -186,13 +191,16 @@ public class PlayerTable : ScriptableObject
             case StateType.神兽:
                 InitData(S_Pool, index);
                 break;
+            case StateType.真灵:
+                InitData(Z_Pool, index);
+                break;
         }
     }  
     void InitData(MonsterPool tmpPool,int index)
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 40;
+            lv = 50;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
@@ -254,14 +262,21 @@ public class PlayerTable : ScriptableObject
                     if (monsterId == S_Pool.Monsters[i].monsterId)
                         tmpData = S_Pool.Monsters[i];
                 }
-                break;          
+                break;
+            case StateType.真灵:
+                for (int i = 0; i < Z_Pool.Monsters.Length; i++)
+                {
+                    if (monsterId == Z_Pool.Monsters[i].monsterId)
+                        tmpData = Z_Pool.Monsters[i];
+                }
+                break;
         }
         return tmpData;
     }
 
     public bool IsCanBig(int lv)
     {     
-        if (lv >= 50 && lv % 10 == 0)
+        if (lv >= 60 && lv % 10 == 0)
             return true;
         else
         {           
@@ -293,6 +308,13 @@ public class PlayerTable : ScriptableObject
                 else
                     return false;
             }
+            else if (lv >= 50 && lv <= 59)
+            {
+                if (stateType == StateType.幼兽 || stateType == StateType.猛兽 || stateType == StateType.荒兽 || stateType == StateType.幻兽 || stateType == StateType.神兽)
+                    return true;
+                else
+                    return false;
+            }
             else
                 return false;
         }
@@ -301,13 +323,13 @@ public class PlayerTable : ScriptableObject
     public void LvUp(int lv, bool isSetExp = false)
     {
         SceneCtrl.Instance.LvEvent(lv);
-        if (lv > 50)
+        if (lv > 60)
         {
             PlayerPrefs.SetInt("ScoIsDead", 0);
             PlayerPrefs.SetInt("ApeIsDead", 0);
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
-            ADManager._instance.onEvent("level50");
+            PlayerPrefs.SetInt("FoxIsDead", 0);          
             SetProps(600, 350f, 130, 60, 11000, isSetExp);
             return;
         }
@@ -466,6 +488,38 @@ public class PlayerTable : ScriptableObject
                 break;
             case 49:
                 SetProps(600, 333.5f, 130, 60, 11520, isSetExp);
+                break;
+            case 50:
+                SetProps(900, 366.25f, 250, 95, 12550, isSetExp);
+                ADManager._instance.onEvent("level50");
+                break;
+            case 51:
+                SetProps(900, 369.25f, 250, 95, 13550, isSetExp);
+                break;
+            case 52:
+                SetProps(900, 370.25f, 250, 95, 14590, isSetExp);
+                break;
+            case 53:
+                SetProps(900, 388.5f, 250, 95, 15890, isSetExp);
+                break;
+            case 54:
+                SetProps(900, 370.75f, 250, 95, 16780, isSetExp);
+                break;
+            case 55:
+                SetProps(900, 360.5f, 250, 95, 17990, isSetExp);
+               // ADManager._instance.onEvent("level45");
+                break;
+            case 56:
+                SetProps(900, 380.25f, 250, 95, 18880, isSetExp);
+                break;
+            case 57:
+                SetProps(900, 375.25f, 250, 95, 19970, isSetExp);
+                break;
+            case 58:
+                SetProps(900, 365.25f, 250, 95, 20860, isSetExp);
+                break;
+            case 59:
+                SetProps(900, 390.5f, 250, 95, 21520, isSetExp);
                 break;
         }
     }

@@ -9,6 +9,7 @@ public class ChallengePanel : MonoBehaviour
     public Button ApeBtn;//猿猴  
     public Button DarBtn;//火龙  
     public Button KunBtn;//巨鲲
+    public Button FoxBtn;//九尾
 
     public GameObject BossPanel;
     public Text tip1, tip2;
@@ -79,7 +80,21 @@ public class ChallengePanel : MonoBehaviour
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(false);
                 KunBtn.enabled = true;
             }                
-        }      
+        }
+        if (PlayerTable.Instance.lv >= 50)
+        {
+            BossItems[4].GetChild(1).gameObject.SetActive(false);
+            if (PlayerPrefs.GetInt("FoxIsDead", 0) == 1)
+            {
+                BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(true);
+                FoxBtn.enabled = false;
+            }
+            else
+            {
+                BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                FoxBtn.enabled = true;
+            }
+        }
     }
 
     private void Start()
@@ -99,6 +114,10 @@ public class ChallengePanel : MonoBehaviour
         KunBtn.onClick.AddListener(delegate
         {
             ShowBossChallengePanel(3);
+        });
+        FoxBtn.onClick.AddListener(delegate
+        {
+            ShowBossChallengePanel(4);
         });
         ReturnBtn.onClick.AddListener(delegate 
         {
@@ -181,7 +200,23 @@ public class ChallengePanel : MonoBehaviour
                     EnterBtn.onClick.RemoveAllListeners();
                     PlayerCtrl.Instance.isGod = false;                    
                 });
-                break;           
+                break;
+            case 4:
+                tip1.text = "推荐等级: 55";
+                tip2.text = "是否进入青丘之山,挑战妖媚九尾?";
+                BossImg.sprite = BossIcons[4];
+                BossPanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 13);
+                EnterBtn.onClick.AddListener(delegate
+                {
+                    //ADManager._instance.onEvent("fourthClickBossChallenge");
+                    MusicManager.Instance.PlaySound(16);
+                    this.gameObject.SetActive(false);
+                    Messenger.Broadcast("EnterBossScene", 4);
+                    EnterBtn.onClick.RemoveAllListeners();
+                    PlayerCtrl.Instance.isGod = false;                   
+                });
+                break;
         }        
     }
 }

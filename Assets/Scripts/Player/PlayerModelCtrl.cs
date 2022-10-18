@@ -60,8 +60,8 @@ public class PlayerModelCtrl : MonoBehaviour
     
     public void OnDrawGizmos()
     {
-        if (PlayerTable.Instance.lv >= 50)
-            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 50) * 0.05f));
+        if (PlayerTable.Instance.lv >= 60)
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f));
         else
             Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
     }   
@@ -76,8 +76,8 @@ public class PlayerModelCtrl : MonoBehaviour
         else
         {
             Collider[] colliders;
-            if (PlayerTable.Instance.lv >= 50)
-                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 50) * 0.05f), 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+            if (PlayerTable.Instance.lv >= 60)
+                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f), 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             else
                 colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             if (colliders.Length > 0)
@@ -199,7 +199,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                         Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
                     });
-                    colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                    
+                    //colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                    
                 }
                 if (colliders[0].transform.CompareTag("Enemy"))
                 {
@@ -235,12 +235,21 @@ public class PlayerModelCtrl : MonoBehaviour
                     switch (CurrentEnemy.enemyType)
                     {
                         case EnemyType.¾Þöï:
-                            colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position + Vector3.down * 4f);
+                           // colliders[0].GetComponent<EggDrop>().EggDropOut(new Vector3(colliders[0].gameObject.transform.position.x, 23f, colliders[0].gameObject.transform.position.z));
                             TimeManager.DelayCallBack(1f, delegate
                             {
                                 ADManager._instance.onEvent("defeatFourthBoss");
                                 GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
-                                PlayerPrefs.SetInt("KunIsDead", 1);
+                                PlayerPrefs.SetInt("KunIsDead", 1);                              
+                            });
+                            break;
+                        case EnemyType.¾ÅÎ²:
+                            // colliders[0].GetComponent<EggDrop>().EggDropOut(new Vector3(colliders[0].gameObject.transform.position.x, 23f, colliders[0].gameObject.transform.position.z));
+                            TimeManager.DelayCallBack(1f, delegate
+                            {
+                               // ADManager._instance.onEvent("defeatFourthBoss");
+                                GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÑýÃÄ¾ÅÎ²</color>!");
+                                PlayerPrefs.SetInt("FoxIsDead", 1);
                                 MusicManager.Instance.PlayMusic(2, 0);
                                 GameManager.Instance.WinPanel.SetActive(true);
                             });
@@ -337,7 +346,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             Messenger.Broadcast("UpdateCoin");
                         });
 
-                    colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                                          
+                    //colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                                          
                 }
             }
         }
