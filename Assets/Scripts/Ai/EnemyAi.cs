@@ -57,6 +57,10 @@ public class EnemyAi : BaseAi
         {
             OutDoor = GameObject.Find("SeaScene/BigSceneDoor").gameObject;
         }
+        if (enemyType == EnemyType.æ≈Œ≤)
+        {
+            OutDoor = GameObject.Find("FoxScene/BigSceneDoor").gameObject;
+        }
         if (OutDoor)
             OutDoor.SetActive(false);
 
@@ -543,7 +547,7 @@ public class EnemyAi : BaseAi
                 dissolve.HurtFade();
             }             
         }
-        if (enemyType == EnemyType.æﬁˆÔ)
+        if (enemyType == EnemyType.æﬁˆÔ|| enemyType == EnemyType.æ≈Œ≤)
             return;
 
         if (isChaseAi == false)
@@ -629,7 +633,8 @@ public class EnemyAi : BaseAi
             TimeManager.DelayCallBack(3, delegate
             {
                 OutDoor.SetActive(true);
-                OutDoor.transform.localPosition = new Vector3(transform.localPosition.x,0.2f, transform.localPosition.z);
+                if (enemyType != EnemyType.æ≈Œ≤)
+                    OutDoor.transform.localPosition = new Vector3(transform.localPosition.x, 0.2f, transform.localPosition.z);
             });
         }
 

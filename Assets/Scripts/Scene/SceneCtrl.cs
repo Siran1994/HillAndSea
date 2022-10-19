@@ -230,7 +230,7 @@ public class SceneCtrl : MonoBehaviour
             return SSY;
         if (lv > 35 && lv <= 40)
             return PYG;
-        if (lv > 40 && lv <= 50)
+        if (lv > 40)
             return WLY;
         return WLY;
     }
