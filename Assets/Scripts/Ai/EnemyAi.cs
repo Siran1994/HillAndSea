@@ -224,13 +224,15 @@ public class EnemyAi : BaseAi
             case AIState.ReadyToChase:
                 if (!canFly) anim.Play("Idle_1");
                 StartCoroutine(ReadyToChase());
+                isFocusPlayer = true;
+                SetFreeSkill(2);
                 break;
             case AIState.Chase:
                 isCanTrun = false;
                 navMeshAgent.speed = currentEnemyInfo.runSpeed;
                 navMeshAgent.stoppingDistance = currentEnemyInfo.atkDis / 100;
                 if (navMeshAgent.isOnNavMesh)
-                    navMeshAgent.isStopped = false;
+                    navMeshAgent.isStopped = false;               
                 break;
             case AIState.ChaseOver:
                 StartCoroutine(ChaseOver());
@@ -241,6 +243,8 @@ public class EnemyAi : BaseAi
             case AIState.ReadyToEscape:
                 anim.Play("Idle_1");                
                 StartCoroutine(ReadyToEscape());
+                isFocusPlayer = true;
+                SetFreeSkill(3);
                 break;
             case AIState.Escape:
                 if (navMeshAgent.enabled && gameObject.activeInHierarchy)
@@ -309,7 +313,7 @@ public class EnemyAi : BaseAi
                 if (isWalking && !navMeshAgent.hasPath)
                 {
                     isWalking = false;
-                    SetEnemyState(AIState.Idle);
+                    SetEnemyState(AIState.Idle);                  
                 }
                 if (canFly && navMeshAgent.baseOffset < 10) navMeshAgent.baseOffset += .05f;
                 attackTarget = player;
@@ -324,10 +328,10 @@ public class EnemyAi : BaseAi
                 break;
             case AIState.ReadyToChase:
                 if (isCanTrun)
-                {
+                {                   
                     Vector3 vec = (player.transform.position - transform.position);
                     Quaternion rotate = Quaternion.LookRotation(vec);
-                    transform.localRotation = Quaternion.Lerp(transform.localRotation, rotate, 0.05f);
+                    transform.localRotation = Quaternion.Lerp(transform.localRotation, rotate, 0.1f);                   
                 }
                 break;
             case AIState.Chase:
@@ -341,8 +345,8 @@ public class EnemyAi : BaseAi
                 {
                     SetEnemyState(AIState.ChaseOver);
                     if (!canFly)
-                    {
-                        anim.Play("Idle_1");                        
+                    {                       
+                        anim.Play("Idle_1");                       
                     }
                     navMeshAgent.speed = 0;
                     navMeshAgent.velocity = Vector3.zero;
@@ -373,7 +377,7 @@ public class EnemyAi : BaseAi
                     else
                         anim.Play("Walk_1");
                     navMeshAgent.speed = 0;
-                    navMeshAgent.velocity = Vector3.zero;
+                    navMeshAgent.velocity = Vector3.zero;                   
                 }
                 if (Vector3.Distance(transform.position, startPoint) >= currentEnemyInfo.territorialLimits * 1.2)
                 {
@@ -444,16 +448,56 @@ public class EnemyAi : BaseAi
             if (CheckClipName("Atk_2"))
             {
                 var atkString = "Atk_" + Random.Range(1, 3);
-                anim.Play(atkString);
+                anim.Play(atkString);                
             }
             else
                 anim.Play("Atk_1");
         }        
     }
 
+    #region ¾ÅÎ²×¨Êô
+    [HideInInspector]
+    public GameObject ÉÁµç, ºü»ð, µØÑÜ»ð;
+
+    public void SetFreeSkill(int index)
+    {
+        if (enemyType == EnemyType.¾ÅÎ²)
+        {
+            switch (index)
+            {
+                case 1:
+                    if (Random.Range(0, 10) < 5)
+                        return;
+                    ÉÁµç.SetActive(true);
+                    ÉÁµç.transform.parent = null;
+                    ÉÁµç.transform.position = PlayerCtrl.Instance.transform.position;
+                    break;
+                case 2:                   
+                    ºü»ð.SetActive(true);                                   
+                    break;
+                case 3:
+                    µØÑÜ»ð.SetActive(true);                   
+                    break;
+            }
+            isFocusPlayer = false;
+        }       
+    }
+    private bool isFocusPlayer = false;
+    private void LateUpdate()
+    {       
+        if (isFocusPlayer) FocusPlayer();
+    }
+    private void FocusPlayer()
+    {
+        Quaternion landRotation = Quaternion.LookRotation(PlayerCtrl.Instance.transform.position - transform.position, Vector3.up);
+        transform.rotation = Quaternion.Slerp(transform.rotation, landRotation, Time.deltaTime * 2f);
+    }
+    #endregion
+
     #region Ö¡ÊÂ¼þ
     public void AttackEvent()
     {
+        SetFreeSkill(1);
         PlaySound(atk);
         if (PlayerCtrl.Instance.isGod == false)
         {
@@ -547,6 +591,12 @@ public class EnemyAi : BaseAi
                 dissolve.HurtFade();
             }             
         }
+        if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 2)
+        {
+            isFocusPlayer = true;
+            SetFreeSkill(3);
+        }        
+
         if (enemyType == EnemyType.¾Þöï|| enemyType == EnemyType.¾ÅÎ²)
             return;
 
@@ -646,7 +696,7 @@ public class EnemyAi : BaseAi
         yield return new WaitForSeconds(1);
         isChaseOver = true;
         SetEnemyState(AIState.Patrol);
-        AutoLifeBack();
+        AutoLifeBack();        
     }
 
     IEnumerator EscapeOver()

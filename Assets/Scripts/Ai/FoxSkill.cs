@@ -1,0 +1,73 @@
+using DG.Tweening;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class FoxSkill : MonoBehaviour
+{
+    public GameObject SkillArea;
+    public GameObject Skill;
+    public MeshRenderer meshRenderer;
+    public BoxCollider boxCollider;
+
+    public float FoxAtk = 5000f;
+    
+    private void Start()
+    {
+        Init();       
+    }
+
+    private void Init()
+    {        
+        Skill.SetActive(false);
+        SkillArea.SetActive(true);
+        boxCollider.enabled = false;
+        meshRenderer.material.DOFade(0, 0f);      
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            if (PlayerCtrl.Instance.isGod == false)
+            {
+                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
+                           new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
+                           Quaternion.identity);
+
+
+                float damage = 0;
+                if (FoxAtk < PlayerTable.Instance.def)
+                    damage = FoxAtk * Random.Range(0.85f, 1.15f);
+                else
+                    damage = (FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+                PlayerCtrl.Instance.UpdatePlayerHp(damage);
+            }
+        }
+    }
+
+    void OnEnable()
+    {
+        Init();
+        meshRenderer.material.DOFade(1, 1f).OnComplete(delegate
+        {
+            meshRenderer.material.DOFade(0, 1f)
+            .OnComplete(delegate
+            {               
+                SkillArea.SetActive(false);              
+                Skill.SetActive(true);
+                boxCollider.enabled = true;
+                TimeManager.DelayCallBack(2f, delegate
+                {
+                    boxCollider.enabled = false;
+                    gameObject.SetActive(false);
+                });
+            });
+        });
+    }
+
+    private void OnDisable()
+    {
+        Init();
+    }
+}
