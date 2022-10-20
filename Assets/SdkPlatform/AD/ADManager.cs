@@ -132,7 +132,7 @@ public class ADManager : MonoBehaviour
         }
         else if (ggtype == 2)
         {
-            insertTimeLimit = 20;
+            insertTimeLimit = 30;
         }
         else if (ggtype == 3)
         {
@@ -738,7 +738,7 @@ public class ADManager : MonoBehaviour
     public void exitGame()
     {
 
-        showInsert();
+        //showInsert();
 #if UNITY_EDITOR
         //print("==exitGame==");
         unityExitGame();

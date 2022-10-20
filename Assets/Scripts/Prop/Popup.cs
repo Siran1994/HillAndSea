@@ -40,7 +40,8 @@ public class Popup : MonoBehaviour
             transform.DOScale(Vector3.zero, 0.3f)
             .OnComplete(delegate { gameObject.SetActive(false); });
             callBack();
-            PlayerCtrl.Instance.isGod = false;           
+            PlayerCtrl.Instance.isGod = false;
+            ConfirmBtn.onClick.RemoveAllListeners();
         });
     }
 }

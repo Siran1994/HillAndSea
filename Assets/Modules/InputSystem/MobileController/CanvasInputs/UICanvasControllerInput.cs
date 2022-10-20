@@ -171,29 +171,23 @@ public class UICanvasControllerInput : MonoBehaviour
         Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });        
         ExpUpBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(12);
-            ADManager._instance.onEvent("clickExperienceImprovement");
-            ExpPopupPanel.SetActive(true);
-            ADManager._instance.showInsertDelay(0.8f, 3);
+            if (ADManager._instance.isNotTapTap)
+            {
+                MusicManager.Instance.PlaySound(12);
+                ADManager._instance.onEvent("clickExperienceImprovement");
+                ExpPopupPanel.SetActive(true);
+                ADManager._instance.showInsertDelay(0.8f, 3);
+            }
+            else
+            {
+                ExpDoubleVideo();
+            }
+            
         });
         // 自定义按钮事件
         ExpPopupOkay.onClick.AddListener(delegate
         {
-            PlayerCtrl.Instance.isGod = true;
-            ADManager._instance.showVideo(() =>
-            {
-                ExpUpBtn.enabled = false;
-                PlayerCtrl.Instance.isGod = false;
-                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
-                GamePanel.rate = OtherSetting.Instance.ExpRate;
-                TimeManager.DelayCallBack(180, delegate
-                {
-                    GamePanel.rate = 1;
-                    ExpUpBtn.enabled = true;
-                    expText.text = "经验提升";
-                    totalTime = 180;
-                });
-            });
+            ExpDoubleVideo();
         });
 
         // 天降神蛋按钮
@@ -264,6 +258,26 @@ public class UICanvasControllerInput : MonoBehaviour
                 totalTime = 0;
             expText.text = ((int)totalTime) + "s";
         }      
+    }
+
+    // 看视频，获得经验提升
+    private void ExpDoubleVideo()
+    {
+        PlayerCtrl.Instance.isGod = true;
+        ADManager._instance.showVideo(() =>
+        {
+            ExpUpBtn.enabled = false;
+            PlayerCtrl.Instance.isGod = false;
+            GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
+            GamePanel.rate = OtherSetting.Instance.ExpRate;
+            TimeManager.DelayCallBack(180, delegate
+            {
+                GamePanel.rate = 1;
+                ExpUpBtn.enabled = true;
+                expText.text = "经验提升";
+                totalTime = 180;
+            });
+        });
     }
 
     // 看视频，天降神蛋
