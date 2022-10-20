@@ -201,6 +201,7 @@ public class UICanvasControllerInput : MonoBehaviour
             }
             else
             {
+                MusicManager.Instance.PlaySound(12);
                 EggFallVideo();
             }    
         });

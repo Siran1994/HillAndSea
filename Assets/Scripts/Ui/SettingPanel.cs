@@ -133,7 +133,7 @@ public class SettingPanel : MonoBehaviour
             Low.isOn = true;            
             QualitySettings.SetQualityLevel(1, true);
             ResolutionRatio(1);
-            Application.targetFrameRate = 60;
+            Application.targetFrameRate = 30;
         }
         else
         {
