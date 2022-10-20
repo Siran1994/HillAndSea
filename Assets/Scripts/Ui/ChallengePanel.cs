@@ -203,7 +203,7 @@ public class ChallengePanel : MonoBehaviour
                 break;
             case 4:
                 tip1.text = "推荐等级: 55";
-                tip2.text = "是否进入青丘之山,挑战妖媚九尾?";
+                tip2.text = "是否进入青丘之山,挑战涂山九尾?";
                 BossImg.sprite = BossIcons[4];
                 BossPanel.SetActive(true);
                 ADManager._instance.showInsertDelay(0.8f, 13);

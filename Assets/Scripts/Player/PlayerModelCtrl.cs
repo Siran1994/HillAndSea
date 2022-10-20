@@ -248,7 +248,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             TimeManager.DelayCallBack(1f, delegate
                             {
                                // ADManager._instance.onEvent("defeatFourthBoss");
-                                GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÑýÃÄ¾ÅÎ²</color>!");
+                                GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");
                                 PlayerPrefs.SetInt("FoxIsDead", 1);
                                 MusicManager.Instance.PlayMusic(2, 0);
                                 GameManager.Instance.WinPanel.SetActive(true);

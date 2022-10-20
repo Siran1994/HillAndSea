@@ -203,7 +203,8 @@ public class EnemyAi : BaseAi
             case AIState.Idle:
                 if (!canFly) anim.Play("Idle_1");
                 else anim.Play("Fly_01");
-                if (navMeshAgent.isOnNavMesh) SetEnemyState(AIState.Patrol);
+                if (navMeshAgent.isOnNavMesh)
+                    SetEnemyState(AIState.Patrol);
                 break;
             case AIState.Patrol:
                 if (!isChaseOver)
@@ -307,7 +308,7 @@ public class EnemyAi : BaseAi
                     else anim.Play("Fly_01");
                 }
                 if (Vector3.Distance(transform.position, new Vector3(startPoint.x, transform.position.y, startPoint.z)) >= currentEnemyInfo.territorialLimits * 0.8)
-                {
+                {                    
                     navMeshAgent.destination = startPoint;
                 }
                 if (isWalking && !navMeshAgent.hasPath)

@@ -364,7 +364,7 @@ public class SceneCtrl : MonoBehaviour
                 break;
             case 51:
                 FoxSceneDoor.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>妖媚九尾</color>已出现,请前往传送门挑战!");
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>涂山九尾</color>已出现,请前往传送门挑战!");
                 Messenger.Broadcast("BossChallenge");
                 TimeManager.DelayCallBack(6f, delegate
                 {
