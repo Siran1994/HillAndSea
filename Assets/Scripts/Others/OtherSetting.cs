@@ -20,9 +20,7 @@ public class OtherSetting : ScriptableObject
     }
 
     [Header("怪物检测距离")]
-    public float CanSeeEnemy = 15f;
-    [Header("玩家升级体积加成")]
-    public Vector3 ScaleRate = new Vector3(0.03f, 0.03f, 0.03f);     
+    public float CanSeeEnemy = 15f;    
     [Header("玩家孵蛋速度")]
     public float HatchTime = 5f;
     [Header("玩家进阶时间")]

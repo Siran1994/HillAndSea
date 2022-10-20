@@ -118,11 +118,7 @@ public class GamePanel : MonoBehaviour
 
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
-                //体型增大
-                if (PlayerTable.Instance.lv <= 60)
-                    PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
-                PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
+                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);              
 
                 TimeManager.DelayCallBack(1f, delegate
                 {
@@ -159,10 +155,10 @@ public class GamePanel : MonoBehaviour
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
                     PlayerCtrl.Instance.ModelNode);
-                    //体型增大
-                    if (PlayerTable.Instance.lv <= 60)
-                        PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
-                    PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
+                    ////体型增大
+                    //if (PlayerTable.Instance.lv <= 60)
+                    //    PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
+                    //PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
 
                     TimeManager.DelayCallBack(1f, delegate
                     {
@@ -231,10 +227,7 @@ public class GamePanel : MonoBehaviour
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
                      {
                          Destroy(PlayerCtrl.Instance.PlayerModel);                         
-                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);
-
-                         if (PlayerTable.Instance.lv <= 60)
-                             PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate;
+                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);                       
 
                          PlayerCtrl.Instance.InitInfo(true);                       
 
