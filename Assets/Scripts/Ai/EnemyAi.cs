@@ -485,8 +485,9 @@ public class EnemyAi : BaseAi
     }
     private bool isFocusPlayer = false;
     private void LateUpdate()
-    {       
-        if (isFocusPlayer) FocusPlayer();
+    {
+        if (isFocusPlayer && enemyType == EnemyType.æ≈Œ≤)
+            FocusPlayer();
     }
     private void FocusPlayer()
     {
@@ -500,20 +501,17 @@ public class EnemyAi : BaseAi
     {
         SetFreeSkill(1);
         PlaySound(atk);
-        if (PlayerCtrl.Instance.isGod == false)
+        if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
         {
-            if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
-            {
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                       new Vector3(transform.position.x, transform.position.y, transform.position.z) + transform.forward,
-                       Quaternion.identity);
-                float damage = 0;
-                if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
-                else
-                    damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
-                PlayerCtrl.Instance.UpdatePlayerHp(damage);
-            }
+            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
+                   new Vector3(transform.position.x, transform.position.y, transform.position.z) + transform.forward,
+                   Quaternion.identity);
+            float damage = 0;
+            if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+            else
+                damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+            PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }
     public void AttackOverEvent()
@@ -644,6 +642,7 @@ public class EnemyAi : BaseAi
     }
     public virtual void Die()
     {
+        isFocusPlayer = false;
         PlaySound(die);
         anim.Play("Die");
         if (AITrigger) AITrigger.enabled = true;        

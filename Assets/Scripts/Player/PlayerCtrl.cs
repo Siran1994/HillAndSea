@@ -285,18 +285,21 @@ public class PlayerCtrl : MonoBehaviour
 
     public void UpdatePlayerHp(float damage)
     {
-        _animator.Play("Hurt");
-        CancelInvoke("PlayerAutoReceive");
-        Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
-        PlayerTable.Instance.hp -= damage;
-       // HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
-        if (PlayerTable.Instance.hp <= 0)
+        if (isGod == false)
         {
-            PlayerTable.Instance.hp = 0;
-            Die();
+            _animator.Play("Hurt");
+            CancelInvoke("PlayerAutoReceive");
+            Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
+            PlayerTable.Instance.hp -= damage;
+            HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
+            if (PlayerTable.Instance.hp <= 0)
+            {
+                PlayerTable.Instance.hp = 0;
+                Die();
+            }
+            Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+            isAutoRecive = false;
         }
-        Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-        isAutoRecive = false;
     }
     public bool CheckClipName(string clipName)
     {
