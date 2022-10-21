@@ -9,6 +9,7 @@ public class Popup : MonoBehaviour
     public Text Tips;
     public Button ConfirmBtn;
     public Button CloseBtn;
+    public GameObject VideoIcon;
 
     private void Start()
     {
@@ -29,9 +30,15 @@ public class Popup : MonoBehaviour
         transform.DOScale(Vector3.one, 0.3f);
     }
 
-    public void ShowPopup(string title,string tips, Action callBack)
+    public void ShowPopup(string title,string tips, Action callBack, bool isVideo = true, bool hasCloseBtn = true)
     {
+        // 关闭或开启看视频的Icon
+        VideoIcon.SetActive(isVideo);
+        // 如果是没有closeBtn的界面
+        CloseBtn.transform.gameObject.SetActive(hasCloseBtn);
+
         gameObject.SetActive(true);
+        ADManager._instance.showInsertDelay(0.8f, 20);
         Title.text = title;
         Tips.text = tips;
         ConfirmBtn.onClick.AddListener(delegate 

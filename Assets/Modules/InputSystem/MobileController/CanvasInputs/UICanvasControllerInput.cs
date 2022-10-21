@@ -35,12 +35,9 @@ public class UICanvasControllerInput : MonoBehaviour
     public Button OnLineBtn;
 
     public GameObject RunEffect;
-    // 自定义变量
-    public Button EggBtn;
-    public GameObject ExpPopupPanel;
-    public Button ExpPopupOkay;
-    public GameObject EggFallPanel;
-    public Button EggFallOkayBtn;
+
+    // 公用的二级窗口界面
+    public Popup _Popup;
 
     string TmpSkillName;
     Sprite TmpSkillIcon;
@@ -173,21 +170,16 @@ public class UICanvasControllerInput : MonoBehaviour
         {
             if (ADManager._instance.isNotTapTap)
             {
-                MusicManager.Instance.PlaySound(12);
-                ADManager._instance.onEvent("clickExperienceImprovement");
-                ExpPopupPanel.SetActive(true);
-                ADManager._instance.showInsertDelay(0.8f, 3);
+                _Popup.ShowPopup("经验提升", "是否观看视频获得经验迅速提升?", delegate
+                {
+                    ExpDoubleVideo();
+                });
             }
             else
             {
                 ExpDoubleVideo();
             }
-            
-        });
-        // 自定义按钮事件
-        ExpPopupOkay.onClick.AddListener(delegate
-        {
-            ExpDoubleVideo();
+
         });
 
         // 天降神蛋按钮
@@ -195,42 +187,15 @@ public class UICanvasControllerInput : MonoBehaviour
         {
             if (ADManager._instance.isNotTapTap)
             {
-                MusicManager.Instance.PlaySound(12);
-                EggFallPanel.SetActive(true);
-                ADManager._instance.showInsertDelay(0.8f, 14);
+                _Popup.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
+                {
+                    EggFallVideo();
+                });
             }
             else
             {
-                MusicManager.Instance.PlaySound(12);
                 EggFallVideo();
-            }    
-        });
-
-        EggFallOkayBtn.onClick.AddListener(delegate
-        {
-            MusicManager.Instance.PlaySound(12);
-            EggFallVideo();
-        });
-
-        // 天降神蛋吃完后的按钮
-        EggBtn.onClick.AddListener(delegate
-        {
-            PlayerCtrl.Instance.isGod = true;
-            ADManager._instance.showVideo(() =>
-            {
-                PlayerCtrl.Instance.isGod = false;
-                ExpUpBtn.enabled = false;
-                MusicManager.Instance.PlaySound(12);
-                GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
-                GamePanel.rate = OtherSetting.Instance.ExpRate;
-                TimeManager.DelayCallBack(180, delegate
-                {
-                    GamePanel.rate = 1;
-                    ExpUpBtn.enabled = true;
-                    expText.text = "经验提升";
-                    totalTime = 180;
-                });
-            });
+            }
         });
 
         if (PlayerPrefs.GetInt("GameOver", 0) == 2)
@@ -262,7 +227,7 @@ public class UICanvasControllerInput : MonoBehaviour
     }
 
     // 看视频，获得经验提升
-    private void ExpDoubleVideo()
+    public void ExpDoubleVideo()
     {
         PlayerCtrl.Instance.isGod = true;
         ADManager._instance.showVideo(() =>
@@ -281,6 +246,7 @@ public class UICanvasControllerInput : MonoBehaviour
         });
     }
 
+
     // 看视频，天降神蛋
     private void EggFallVideo()
     {
@@ -289,7 +255,6 @@ public class UICanvasControllerInput : MonoBehaviour
         {
             PlayerCtrl.Instance.isGod = false;
             EggCallBtn.enabled = false;
-            EggFallPanel.SetActive(false);
             GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
             Messenger.Broadcast("EggComingEvent");
             TimeManager.DelayCallBack(10, delegate

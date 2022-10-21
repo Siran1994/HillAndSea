@@ -42,15 +42,12 @@ public class GameManager : MonoBehaviour
 
     public GameObject UserGuidePanel;
     // 自定义变量
-
-    public GameObject EggPopPanel;
-    public GameObject BackFromBossPop;
-    public static bool BackFromBoss = false;
-    public GameObject RevivePanel;
-    public GameObject HaopingPanel;
+    public static bool BackFromBoss = true;
     public ItemPanel itemPanel;
     public RoleSelectPanel selectPanel;
     public GameObject SkillselectPanel;
+    // 二级弹窗公用界面
+    public Popup _Popup;
 
     public List<string> SkillList = new List<string>();
 
@@ -207,8 +204,10 @@ public class GameManager : MonoBehaviour
             ADManager._instance.onEvent("clickResurrection");
             if (ADManager._instance.isNotTapTap)
             {
-                RevivePanel.SetActive(true);
-                ADManager._instance.showInsertDelay(0.8f, 12);
+                _Popup.ShowPopup("原地复活", "是否观看视频原地满血复活?", delegate
+                {
+                    Revive();
+                });
             }
             else
             {
@@ -270,8 +269,11 @@ public class GameManager : MonoBehaviour
             {
                 BackFromBoss = false;
                 TimeManager.DelayCallBack(5f, delegate {
-                    BackFromBossPop.SetActive(true);
-                    ADManager._instance.showInsertDelay(0.5f, 6);
+                    _Popup.ShowPopup("提示", "点击地图, 前往合适的地点去升级", delegate
+                    {
+                        Debug.Log("单纯关闭界面");
+                        BackFromBoss = true;
+                    }, false, false);
                 });
             }
         });
@@ -319,22 +321,25 @@ public class GameManager : MonoBehaviour
     {
         TimeManager.DelayCallBack(5f, delegate
         {
-            EggPopPanel.SetActive(true);
-            ADManager._instance.showInsertDelay(0.8f, 7);
+            _Popup.ShowPopup("经验提升", "是否进一步消化神蛋?\n3分钟内获取经验提升", delegate
+            {
+                UICanvasControllerInput.Instance.ExpDoubleVideo();
+            });
         });
     }
 
     // 打开好评弹窗窗口
     private void OpenHaoping()
     {
-        HaopingPanel.SetActive(true);
+        _Popup.ShowPopup("意见收集", "喜欢这个游戏吗?\n给予我们好评, 获得经验奖励", delegate {
+            ClickHaoping();
+        }, false);
         PlayerPrefs.SetInt("Haoping", 1);
     }
 
     public void ClickHaoping()
     {
         ADManager._instance.haoping();
-        HaopingPanel.SetActive(false);
         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
         TimeManager.DelayCallBack(1f, delegate
         {

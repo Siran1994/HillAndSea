@@ -18,11 +18,6 @@ public class RoleSelectPanel : MonoBehaviour
     public Text RefashBtnText;
     public Popup _Popup;
 
-    // 非Taptap版本的二级弹窗
-    public GameObject RoleSelectPopup;
-    private int roleSelectIndex;
-    public GameObject RoleSelectRefreshPopup;
-
     bool isCanReFrash = true;
 
     private void Start()
@@ -55,14 +50,7 @@ public class RoleSelectPanel : MonoBehaviour
             {
                 _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
-                    if (ADManager._instance.isNotTapTap)
-                    {
-                        RoleSelectPopup.SetActive(true);
-                        roleSelectIndex = 1;
-                        ADManager._instance.showInsertDelay(0.8f, 16);
-                    }
-                    else
-                        RoleEvolve(1);
+                    RoleEvolve(1);
                 });               
             }                       
         });
@@ -83,34 +71,30 @@ public class RoleSelectPanel : MonoBehaviour
             {
                 _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
-                    if (ADManager._instance.isNotTapTap)
-                    {
-                        RoleSelectPopup.SetActive(true);
-                        roleSelectIndex = 2;
-                        ADManager._instance.showInsertDelay(0.8f, 17);
-                    }
-                    else
-                        RoleEvolve(2);
+                    RoleEvolve(2);                   
                 });                
             }                    
         });
         RefashBtn.onClick.AddListener(delegate
         {
             isCanReFrash = true;
-            if (ADManager._instance.isNotTapTap)
+            if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
             {
-                if (PlayerPrefs.GetInt("FreeCount", 2) > 0) {
-                    RefreshRole();
-                }
-                else {
-                    RoleSelectRefreshPopup.SetActive(true);
-                    ADManager._instance.showInsertDelay(0.8f, 18);
-                }
-                
+                RefreshRole();
             }
             else
             {
-                RefreshRole();
+                if (ADManager._instance.isNotTapTap)
+                {
+                    _Popup.ShowPopup("刷新列表", "是否观看视频刷新进化列表?", delegate
+                    {
+                        RefreshRole();
+                    });
+                }
+                else
+                {
+                    RefreshRole();
+                }
             }
  
         });
@@ -296,11 +280,11 @@ public class RoleSelectPanel : MonoBehaviour
         });
     }
 
-    // 编辑器界面调用，看视频进化成稀有异兽
-    public void WatchVideoToEvolve()
-    {
-        RoleEvolve(roleSelectIndex);
-    }
+    //// 编辑器界面调用，看视频进化成稀有异兽
+    //public void WatchVideoToEvolve()
+    //{
+    //    RoleEvolve(roleSelectIndex);
+    //}
 
     // 视频回调奖励，刷新选择列表
     private void RefreshRole()

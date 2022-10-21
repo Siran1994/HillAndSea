@@ -16,9 +16,8 @@ public class SettingPanel : MonoBehaviour
 
     public Toggle Low, High;
     public Slider Sensitive, Distance,Hight,View;
-    // 自定义变量
-    public Button BackHomeBtn;
-    public GameObject HomePanel;
+
+    public Popup _Popup;
     
 
     private void Awake()
@@ -63,10 +62,6 @@ public class SettingPanel : MonoBehaviour
 
         });
         //ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
-        BackHomeBtn.onClick.AddListener(delegate {
-            MusicManager.Instance.PlaySound(12);
-            LevelMgr.LoadNextLv(1);
-        });
         HomeBtn.onClick.AddListener(delegate
         {
             Home();
@@ -215,8 +210,9 @@ public class SettingPanel : MonoBehaviour
     public void Home()
     {
         MusicManager.Instance.PlaySound(12);
-        HomePanel.SetActive(true);
-        ADManager._instance.showInsertDelay(0.8f, 10);
+        _Popup.ShowPopup("提示", "是否回到主界面", delegate {
+            LevelMgr.LoadNextLv(1);
+        }, false);
 
     }
         

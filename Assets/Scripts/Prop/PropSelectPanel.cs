@@ -14,12 +14,6 @@ public class PropSelectPanel : MonoBehaviour
     public PropCardTable propCardTable;
     public Popup _Popup;
 
-    // 非Taptap版本的二级弹窗
-    public GameObject LevelUpPopup;
-    private int AttributeSelectIndex;
-    public GameObject LevelUpRefreshPopup;
-
-
     private void Start()
     {
         DefaultBtn.onClick.AddListener(delegate
@@ -44,14 +38,7 @@ public class PropSelectPanel : MonoBehaviour
             {
                 _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
                 {
-                    if (ADManager._instance.isNotTapTap)
-                    {
-                        LevelUpPopup.SetActive(true);
-                        AttributeSelectIndex = 1;
-                        ADManager._instance.showInsertDelay(0.8f, 20);
-                    }
-                    else
-                        AttributeSelect(1);
+                    AttributeSelect(1);                        
                 });                
             }
         });
@@ -70,14 +57,7 @@ public class PropSelectPanel : MonoBehaviour
             {
                 _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
                 {
-                    if (ADManager._instance.isNotTapTap)
-                    {
-                        LevelUpPopup.SetActive(true);
-                        AttributeSelectIndex = 2;
-                        ADManager._instance.showInsertDelay(0.8f, 21);
-                    }
-                    else
-                        AttributeSelect(2);
+                    AttributeSelect(2);                    
                 });                
             }           
         });
@@ -86,8 +66,10 @@ public class PropSelectPanel : MonoBehaviour
         {
             if (ADManager._instance.isNotTapTap)
             {
-                LevelUpRefreshPopup.SetActive(true);
-                ADManager._instance.showInsertDelay(0.8f, 22);
+                _Popup.ShowPopup("刷新属性", "是否观看视频刷新属性选择列表?", delegate
+                {
+                    WatchVideoToRefresh();
+                });
             }
             else
             {
@@ -213,9 +195,9 @@ public class PropSelectPanel : MonoBehaviour
         });
     }
 
-    // 编辑器界面调用，看视频选择增强的属性
-    public void WatchVideoToSelect()
-    {
-        AttributeSelect(AttributeSelectIndex);
-    }
+    //// 编辑器界面调用，看视频选择增强的属性
+    //public void WatchVideoToSelect()
+    //{
+    //    AttributeSelect(AttributeSelectIndex);
+    //}
 }
