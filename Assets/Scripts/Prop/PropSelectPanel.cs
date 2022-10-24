@@ -96,12 +96,20 @@ public class PropSelectPanel : MonoBehaviour
         propItems[1].RoleIcon.sprite = propCardTable.RareCardPool[index2].cardIcon;
         propItems[1].RoleDesc.text = propCardTable.RareCardPool[index2].cardDesc;
         propItems[1].index = index2;
+        propItems[1].price = 400 + PlayerTable.Instance.lv * 20;       
+        if (PlayerTable.Instance.lv >= 60)
+            propItems[1].price = 1600;
+        propItems[1].CoinObj.GetComponentInChildren<Text>().text = propItems[1].price.ToString();
 
         int index3 = Random.Range(0, propCardTable.BestCardPool.Length);
         propItems[2].RoleName.text = propCardTable.BestCardPool[index3].cardName;
         propItems[2].RoleIcon.sprite = propCardTable.BestCardPool[index3].cardIcon;
         propItems[2].RoleDesc.text = propCardTable.BestCardPool[index3].cardDesc;
         propItems[2].index = index3;
+        propItems[2].price = 600 + PlayerTable.Instance.lv * 40;
+        if (PlayerTable.Instance.lv >= 60)
+            propItems[2].price = 3000;
+        propItems[2].CoinObj.GetComponentInChildren<Text>().text = propItems[2].price.ToString();
     }
 
     public void addProp(CardInfo[] cardInfos,int index)
@@ -193,11 +201,5 @@ public class PropSelectPanel : MonoBehaviour
             PlayerCtrl.Instance.isGod = false;
             DisPlayPropInfo();           
         });
-    }
-
-    //// 编辑器界面调用，看视频选择增强的属性
-    //public void WatchVideoToSelect()
-    //{
-    //    AttributeSelect(AttributeSelectIndex);
-    //}
+    }    
 }
