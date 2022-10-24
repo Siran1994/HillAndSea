@@ -118,14 +118,16 @@ public class EnemyAi : BaseAi
         }
     }
 
-    float[] scales = { 1f, 1.5f, 2f };
+    float[] scales = { 1f, 1.5f, 1.75f };
     public void InitData(Vector3 pos)
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
         scale = scales[Random.Range(0, scales.Length)];
+        if (enemyType == EnemyType.æ≈Œ≤)
+            scale = 1;
         switch (scale)
         {
-            case 1.25f:                
+            case 1f:                
                 break;
             case 1.5f:
                 currentEnemyInfo.lv += 1;
