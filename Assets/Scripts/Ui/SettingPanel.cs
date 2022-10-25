@@ -210,7 +210,7 @@ public class SettingPanel : MonoBehaviour
     public void Home()
     {
         MusicManager.Instance.PlaySound(12);
-        _Popup.ShowPopup("提示", "是否回到主界面", delegate {
+        _Popup.ShowPopup("提示", "是否回到主界面?", delegate {
             LevelMgr.LoadNextLv(1);
         }, false);
 
