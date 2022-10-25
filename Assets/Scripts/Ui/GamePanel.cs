@@ -36,7 +36,7 @@ public class GamePanel : MonoBehaviour
     public Image EatProgress;
 
     [Header("Éý¼¶½çÃæ")]
-    public LevelUpPanel LvUpPanel;
+    public PropSelectPanel LvUpPanel;
     public Animation hitAnim;   
 
     public void Awake()

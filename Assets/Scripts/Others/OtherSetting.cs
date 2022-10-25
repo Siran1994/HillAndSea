@@ -28,9 +28,7 @@ public class OtherSetting : ScriptableObject
     [Header("玩家攻击间隔")]
     public float AtkSpeed = 1;
     [Header("玩家吞噬速度秒")]
-    public float EatSpeed = 1f;
-    [Header("玩家加速")]
-    public float Speed = 6f;
+    public float EatSpeed = 1f;   
     [Header("玩家加速CD")]
     public float SpeedCd = 5f;
     [Header("玩家加速恢复CD")]

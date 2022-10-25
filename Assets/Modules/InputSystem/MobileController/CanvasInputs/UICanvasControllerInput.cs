@@ -11,34 +11,19 @@ public class UICanvasControllerInput : MonoBehaviour
     public float Sensitivity = 2f;
     [Header("Output")]
     public StarterAssetsInputs starterAssetsInputs;
+
     public Button RunBtn;
     public Button SkillBtn;
     public GameObject SkillTip;
-    public Text SkillName;
-    public Button SetBtn;
-    public Button ChallengeBtn;
-    public Button TurnBtn;
-
-    public GameObject ChallengeTip;
+    public Text SkillName;    
     public Button EvolveBtn;
-    public Button EatBtn;
-    public Text expText;
+    public Button EatBtn;   
     public BtnWave bigUpWave;
     public Image SpeedCD;
     public Image SKillIcon;
     public Image SKillCD;
     public Text CDText;
-
-    public Button SkillSelectBtn;
-    public Button ExpUpBtn;
-    public Button EggCallBtn;
-    public Button OnLineBtn;
-
     public GameObject RunEffect;
-
-    // 公用的二级窗口界面
-    public Popup _Popup;
-
     string TmpSkillName;
     Sprite TmpSkillIcon;
 
@@ -46,18 +31,22 @@ public class UICanvasControllerInput : MonoBehaviour
     {
         Instance = this;
     }
-    private void Start()
+
+    void Init()
     {
         Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
         SkillTip.SetActive(false);
+        EvolveBtn.gameObject.SetActive(false);
+        EatBtn.gameObject.SetActive(false);
         Speed();
         Skill();
-
-        ChallengeTip.SetActive(false);
-        Messenger.AddListener("BigUpSuccess", delegate { SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
-        Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
-        Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });       
-        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });       
+    }
+    private void Start()
+    {
+        Init();
+        Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
+        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
+        Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });         
         Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
         Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
         {
@@ -76,27 +65,21 @@ public class UICanvasControllerInput : MonoBehaviour
             }
             else
                 SkillBtn.gameObject.SetActive(false);
-        });
-        EvolveBtn.gameObject.SetActive(false);
-        EatBtn.gameObject.SetActive(false);
-        SkillSelectBtn.onClick.AddListener(delegate
-        {
-            MusicManager.Instance.PlaySound(12);
-            GameManager.Instance.SkillselectPanel.SetActive(true);
-            PlayerCtrl.Instance.isGod = true;
-        });
+        });        
         RunBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
+            RunBtn.enabled = false;
             RunEffect.SetActive(true);
-            PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.Speed;
+            PlayerCtrl.Instance.RunSpeed *= 2;
             PlayerCtrl.Instance._animator.speed = 1.5f;
             SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {
+                RunBtn.enabled = true;
                 RunEffect.SetActive(false);
-                PlayerCtrl.Instance.RunSpeed = 6;
+                PlayerCtrl.Instance.RunSpeed /= 2;
                 PlayerCtrl.Instance._animator.speed = 1f;
                 Speed();
             });
@@ -132,24 +115,7 @@ public class UICanvasControllerInput : MonoBehaviour
             {               
                 Skill();
             });
-        });
-        SetBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
-        ChallengeBtn.onClick.AddListener(delegate
-        {
-            MusicManager.Instance.PlaySound(12);
-            ChallengeTip.SetActive(false);
-            GameManager.Instance.BossFightPanel.BtnEffect.SetActive(false);
-            PlayerCtrl.Instance.isGod = true;
-        });
-        TurnBtn.onClick.AddListener(delegate
-        {
-            MusicManager.Instance.PlaySound(12);          
-            GameManager.Instance.ShowBossTipPanel(true, "轮回转世,重新开启新的进化路线!", delegate
-            {
-                GameManager.Instance.Turn();
-            },
-            "轮回转世");
-        });
+        });      
         EvolveBtn.onClick.AddListener(delegate {
             PlayerCtrl.Instance.isGod = true;
             EvolveBtn.enabled = false;
@@ -164,105 +130,12 @@ public class UICanvasControllerInput : MonoBehaviour
             MusicManager.Instance.PlaySound(4);
             PlayerCtrl.Instance.Eat();
         });
-        Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
-        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });        
-        ExpUpBtn.onClick.AddListener(delegate
-        {
-            if (ADManager._instance.isNotTapTap)
-            {
-                _Popup.ShowPopup("经验提升", "是否观看视频获得经验迅速提升?", delegate
-                {
-                    ExpDoubleVideo();
-                });
-            }
-            else
-            {
-                ExpDoubleVideo();
-            }
-
-        });
-
-        // 天降神蛋按钮
-        EggCallBtn.onClick.AddListener(delegate
-        {
-            if (ADManager._instance.isNotTapTap)
-            {
-                _Popup.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
-                {
-                    EggFallVideo();
-                });
-            }
-            else
-            {
-                EggFallVideo();
-            }
-        });
-
-        if (PlayerPrefs.GetInt("GameOver", 0) == 2)
-            TurnBtn.gameObject.SetActive(true);
-        else
-            TurnBtn.gameObject.SetActive(false);
-
-        if (PlayerTable.Instance.lv >= 10)
-            SkillSelectBtn.gameObject.SetActive(true);
-        else
-            SkillSelectBtn.gameObject.SetActive(false);
-
         TimeManager.DelayCallBack(0.05f, delegate
         {
             if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
                 EvolveBtn.gameObject.SetActive(true);
         });
-    }
-    float totalTime = 180;
-    private void Update()
-    {
-        if (ExpUpBtn.enabled == false)
-        {
-            totalTime -= Time.deltaTime;
-            if (totalTime <= 0)
-                totalTime = 0;
-            expText.text = ((int)totalTime) + "s";
-        }      
-    }
-
-    // 看视频，获得经验提升
-    public void ExpDoubleVideo()
-    {
-        PlayerCtrl.Instance.isGod = true;
-        ADManager._instance.showVideo(() =>
-        {
-            ExpUpBtn.enabled = false;
-            PlayerCtrl.Instance.isGod = false;
-            GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
-            GamePanel.rate = OtherSetting.Instance.ExpRate;
-            TimeManager.DelayCallBack(180, delegate
-            {
-                GamePanel.rate = 1;
-                ExpUpBtn.enabled = true;
-                expText.text = "经验提升";
-                totalTime = 180;
-            });
-        });
-    }
-
-
-    // 看视频，天降神蛋
-    private void EggFallVideo()
-    {
-        PlayerCtrl.Instance.isGod = true;
-        ADManager._instance.showVideo(() =>
-        {
-            PlayerCtrl.Instance.isGod = false;
-            EggCallBtn.enabled = false;
-            GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
-            Messenger.Broadcast("EggComingEvent");
-            TimeManager.DelayCallBack(10, delegate
-            {
-                EggCallBtn.enabled = true;
-            });
-        });
-    }
+    }   
 
     public void Speed()
     {
@@ -272,7 +145,6 @@ public class UICanvasControllerInput : MonoBehaviour
             .SetEase(Ease.Linear)
             .OnComplete(delegate { RunBtn.enabled = true; });
     }
-
     public void Skill()
     {
         if (PlayerTable.Instance.skill)

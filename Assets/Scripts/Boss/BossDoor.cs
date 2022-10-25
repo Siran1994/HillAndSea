@@ -20,12 +20,13 @@ public class BossDoor : MonoBehaviour
                 case "VolcanoSceneDoor": bs_name = "炼狱魔龙"; sc_name = "炎热地狱"; PlayerPrefs.SetInt("SceneId", 2); break;
                 case "SeaSceneDoor": bs_name = "噬月巨鲲"; sc_name = "无尽大海"; PlayerPrefs.SetInt("SceneId", 3); break;
                 case "FoxSceneDoor": bs_name = "涂山九尾"; sc_name = "青丘之山"; PlayerPrefs.SetInt("SceneId", 4); break;
+                case "GDSceneDoor": bs_name = "诸神之战"; sc_name = "涿鹿中原"; PlayerPrefs.SetInt("SceneId", 5); break;
             }
             if (transform.name == "BigSceneDoor")
             {
                 MusicManager.Instance.PlaySound(15);
-                hint = "是否返回蛮荒大陆？";               
-                GameManager.Instance.ShowBossTipPanel(true, hint, delegate
+                hint = "是否返回蛮荒大陆？";
+                GameManager.Instance._Popup.ShowPopup("返回大陆", hint, delegate
                 {
                     PlayerPrefs.SetInt("InBossRoom", 0);
 
@@ -89,8 +90,17 @@ public class BossDoor : MonoBehaviour
                                  {
                                      CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
                                      if (PlayerPrefs.GetInt("FoxIsDead") == 1)
-                                         SceneCtrl.Instance.FoxSceneDoor.SetActive(false);
-                                     //ADManager._instance.onEvent("useFourthPortal");
+                                         SceneCtrl.Instance.FoxSceneDoor.SetActive(false);                                     
+                                 });
+                                 break;
+                             case 5://返回大世界
+                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
+                                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                                 PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
+                                 TimeManager.DelayCallBack(2f, delegate
+                                 {
+                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
+                                     GameManager.Instance.isGodWarMode = false;                                     
                                  });
                                  break;
                          }                        
@@ -99,14 +109,14 @@ public class BossDoor : MonoBehaviour
                     {
                         MusicManager.Instance.PlayMusic(1, 0);                        
                     });
-                });
+                }, false, true);
             }               
             else               
             {
                 MusicManager.Instance.PlaySound(15);
                 hint = "是否进入" + sc_name + "挑战Boss" + bs_name+"?";
 
-                GameManager.Instance.ShowBossTipPanel(true, hint, delegate
+                GameManager.Instance._Popup.ShowPopup("Boss挑战", hint, delegate
                 {
                     PlayerPrefs.SetInt("InBossRoom", 1);
 
@@ -171,13 +181,26 @@ public class BossDoor : MonoBehaviour
                                 });
                                // ADManager._instance.onEvent("enterFourthBossRoom");
                                 break;
+                            case 5:
+                                SceneCtrl.Instance.GAndDScene.SetActive(true);
+                                SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
+                                TimeManager.DelayCallBack(1f, delegate
+                                {
+                                    CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
+                                    GameManager.Instance.isGodWarMode = true;
+                                   // SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[2];
+                                    PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                                    PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
+                                });
+                                // ADManager._instance.onEvent("enterFourthBossRoom");
+                                break;
                         }
                         TimeManager.DelayCallBack(3, delegate
                         {
                             MusicManager.Instance.PlayMusic(3, 0);                           
                         });
                     });                    
-                });
+                },false,true);
             }
         }           
     }
@@ -200,6 +223,8 @@ public class BossDoor : MonoBehaviour
         SceneCtrl.Instance.VolcanoScene.SetActive(false);
         SceneCtrl.Instance.SeaScene.SetActive(false);
         SceneCtrl.Instance.FoxScene.SetActive(false);
+        SceneCtrl.Instance.GAndDScene.SetActive(false);
+
         PlayerCtrl.Instance.canMove = true;
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)

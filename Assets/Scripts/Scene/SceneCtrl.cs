@@ -4,13 +4,14 @@ public class SceneCtrl : MonoBehaviour
 {
     public static SceneCtrl Instance;
 
-    //五个场景
+    //七个场景
     public GameObject BigScene;
     public GameObject DesertScene;
     public GameObject ForestScene;
     public GameObject VolcanoScene;
     public GameObject SeaScene;
     public GameObject FoxScene;
+    public GameObject GAndDScene;//神魔场景
 
     //主场景Boos传送门
     public Transform Player;
@@ -21,6 +22,7 @@ public class SceneCtrl : MonoBehaviour
     public GameObject VolcanoSceneDoor;
     public GameObject SeaSceneDoor;
     public GameObject FoxSceneDoor;
+    public GameObject GandDSceneDoor;
 
     //Boos房落脚点
     public Transform DesertStartPos;
@@ -28,6 +30,7 @@ public class SceneCtrl : MonoBehaviour
     public Transform VolcanoStartPos;
     public Transform SeaStartPos;
     public Transform FoxStartPos;
+    public Transform GandDStartPos;
 
     private void Awake()
     {
@@ -107,6 +110,7 @@ public class SceneCtrl : MonoBehaviour
         VolcanoScene.SetActive(false);
         SeaScene.SetActive(false);
         FoxScene.SetActive(false);
+        GAndDScene.SetActive(false);
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             DesertSceneDoor.SetActive(true);
@@ -191,6 +195,8 @@ public class SceneCtrl : MonoBehaviour
         VolcanoScene.SetActive(false);
         SeaScene.SetActive(false);
         FoxScene.SetActive(false);
+        GAndDScene.SetActive(false);
+
         PlayerCtrl.Instance.canMove = true;
 
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)

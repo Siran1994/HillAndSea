@@ -15,8 +15,7 @@ public class RoleSelectPanel : MonoBehaviour
     public RoleCard roleCard;
 
     public GameObject AdIcon;
-    public Text RefashBtnText;
-    public Popup _Popup;
+    public Text RefashBtnText;   
 
     bool isCanReFrash = true;
 
@@ -48,7 +47,7 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
             {
-                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
+                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
                     RoleEvolve(1);
                 });               
@@ -69,7 +68,7 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
             {
-                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
+                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
                     RoleEvolve(2);                   
                 });                
@@ -86,7 +85,7 @@ public class RoleSelectPanel : MonoBehaviour
             {
                 if (ADManager._instance.isNotTapTap)
                 {
-                    _Popup.ShowPopup("刷新列表", "是否观看视频刷新进化列表?", delegate
+                    GameManager.Instance._Popup.ShowPopup("刷新列表", "是否观看视频刷新进化列表?", delegate
                     {
                         RefreshRole();
                     });

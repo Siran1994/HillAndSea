@@ -11,8 +11,7 @@ public class PropSelectPanel : MonoBehaviour
 
     public RoleItem[] propItems;
 
-    public PropCardTable propCardTable;
-    public Popup _Popup;
+    public PropCardTable propCardTable;    
 
     private void Start()
     {
@@ -36,7 +35,7 @@ public class PropSelectPanel : MonoBehaviour
             }
             else
             {
-                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
+                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
                 {
                     AttributeSelect(1);                        
                 });                
@@ -55,7 +54,7 @@ public class PropSelectPanel : MonoBehaviour
             }
             else
             {
-                _Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
+                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
                 {
                     AttributeSelect(2);                    
                 });                
@@ -66,7 +65,7 @@ public class PropSelectPanel : MonoBehaviour
         {
             if (ADManager._instance.isNotTapTap)
             {
-                _Popup.ShowPopup("刷新属性", "是否观看视频刷新属性选择列表?", delegate
+                GameManager.Instance._Popup.ShowPopup("刷新属性", "是否观看视频刷新属性选择列表?", delegate
                 {
                     WatchVideoToRefresh();
                 });
@@ -83,6 +82,19 @@ public class PropSelectPanel : MonoBehaviour
         DisPlayPropInfo();
     }
 
+    public void LvUp(int count)
+    {
+        gameObject.SetActive(true);
+        if (count != 0)
+            PlayerTable.Instance.lv = count;
+        else
+            PlayerTable.Instance.lv += 1;
+
+        PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
+        Messenger.Broadcast("UpDatePlayerInfo");
+        if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
+            Messenger.Broadcast("CanBigUp");
+    }
     public void DisPlayPropInfo()
     {
         int index1 = Random.Range(0, propCardTable.NorCardPool.Length);
@@ -164,6 +176,10 @@ public class PropSelectPanel : MonoBehaviour
         InitPropItem();        
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
+        if (PlayerTable.Instance.lv > 5 && ADManager._instance.isNotTapTap)
+        {
+            ADManager._instance.showInsertDelay(0.8f, 2);
+        }
     }  
 
     void ClosePanel()

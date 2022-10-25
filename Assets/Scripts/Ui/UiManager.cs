@@ -133,7 +133,7 @@ public class UiManager : MonoBehaviour
              ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
             LoadingPanel.SetActive(true);
-            Progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
+            Progress.DOFillAmount(1, 1f).OnComplete(delegate
             {
                 LevelMgr.LoadNextLv(2);               
             });

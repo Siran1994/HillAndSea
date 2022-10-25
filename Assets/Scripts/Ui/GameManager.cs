@@ -8,61 +8,49 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    public bool isGodWarMode = false;
     private void Awake()
     {
         Instance = this;
 
         LoadingPanel.SetActive(false);
-        WinPanel.SetActive(false);
-        RewardPanel.SetActive(false);
+        WinPanel.SetActive(false);       
         LosePanel.SetActive(false);          
     }  
-
+    //加载界面
     public GameObject LoadingPanel;
     public Image progress;
 
+    //胜利界面
     public GameObject WinPanel;
     public Button ResumeBtn;
     public Button TurnBtn;
-    public Text Desc;
-    public GameObject RewardPanel;
-    public Button AdGetBtn;
+    public Text Desc;      
 
+    //失败界面
     public GameObject LosePanel;
     public Button ReStartBtn;
-    public Button AdReceiveBtn;   
-
-    public GameObject BossTipPanel;
-    public GameObject TipBg;
-    public Text title;
-    public Text tip;
-    public Button ConfirmBtn;
+    public Button AdReceiveBtn;    
 
     public BossFightPanel BossFightPanel;
-
     public GameObject UserGuidePanel;
+
     // 自定义变量
     public static bool BackFromBoss = true;
     public ItemPanel itemPanel;
     public RoleSelectPanel selectPanel;
+    public BtnGroups btnGroups;
     public GameObject SkillselectPanel;
     // 二级弹窗公用界面
-    public Popup _Popup;
-
-    public List<string> SkillList = new List<string>();
+    public Popup _Popup;   
 
     private void Init()
     {
         ADManager._instance.onEvent("enterGameInterface");       
-        progress.fillAmount = 0;
-        if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
-            RewardPanel.SetActive(true);
-        else
-            RewardPanel.SetActive(false);
+        progress.fillAmount = 0;        
         LoadingPanel.SetActive(false);
         WinPanel.SetActive(false);
-        LosePanel.SetActive(false);
-        BossTipPanel.SetActive(false);
+        LosePanel.SetActive(false);       
         BossFightPanel.gameObject.SetActive(false);
         itemPanel.gameObject.SetActive(false);
         selectPanel.gameObject.SetActive(false);
@@ -174,18 +162,7 @@ public class GameManager : MonoBehaviour
                 PlayerPrefs.SetInt("GameOver", 1);
             });
         });
-
-        AdGetBtn.onClick.AddListener(delegate 
-        {
-            PlayerCtrl.Instance.isGod = true;
-            ADManager._instance.showVideo(() =>
-            {
-                PlayerCtrl.Instance.isGod = false;
-                ShowMissonTips("成功解锁<color=#ffff00>红莲火龙蛋</color>!");
-                RewardPanel.SetActive(false);
-            });
-            
-        });
+        
         ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
@@ -240,44 +217,8 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.isGod = false;
             });
         });
-
     }
-
-
-    public void ShowBossTipPanel(bool isShow, string Tips, Action callBack, string Title = "Boss挑战")
-    {       
-        if (isShow)
-        {
-            BossTipPanel.SetActive(isShow);
-            TipBg.transform.localScale = Vector3.zero;
-            TipBg.transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.Linear);
-        }
-        else
-        {
-            TipBg.transform.localScale = Vector3.one;
-            TipBg.transform.DOScale(Vector3.zero, 0.5f).OnComplete(delegate 
-            {
-                BossTipPanel.SetActive(isShow);
-            })
-            .SetEase(Ease.Linear);
-        }
-        title.text = Title;
-        tip.text = Tips;
-        ConfirmBtn.onClick.AddListener(delegate { 
-            callBack();
-            if (BackFromBoss)
-            {
-                BackFromBoss = false;
-                TimeManager.DelayCallBack(5f, delegate {
-                    _Popup.ShowPopup("提示", "点击地图, 前往合适的地点去升级", delegate
-                    {
-                        Debug.Log("单纯关闭界面");
-                        BackFromBoss = true;
-                    }, false, false);
-                });
-            }
-        });
-    }
+    
     public void ShowLoadingPanel()
     {
         progress.fillAmount = 0;
@@ -323,7 +264,7 @@ public class GameManager : MonoBehaviour
         {
             _Popup.ShowPopup("经验提升", "是否进一步消化神蛋?\n3分钟内获取经验提升", delegate
             {
-                UICanvasControllerInput.Instance.ExpDoubleVideo();
+                btnGroups.ExpDoubleVideo();
             });
         });
     }

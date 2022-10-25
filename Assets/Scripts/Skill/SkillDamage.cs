@@ -62,8 +62,7 @@ public class SkillDamage : MonoBehaviour
             for (int i = 0; i < colliders.Length; i++)
             {
                 if (colliders[i].transform.CompareTag("Enemy"))
-                {
-                    Debug.Log(colliders[i].name);
+                {                    
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
                     var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * count;
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -74,8 +73,7 @@ public class SkillDamage : MonoBehaviour
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                    TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
-                   // return;
+                    TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });                   
                 }
             }
         }
