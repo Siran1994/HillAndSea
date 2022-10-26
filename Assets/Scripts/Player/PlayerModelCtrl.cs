@@ -25,7 +25,17 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
         }
         else
-            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);        
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+
+        #region 吃鸡模式
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        {
+            if (isGDMode)
+                Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+            else
+                Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+        });
+        #endregion
     }
 
     public void AttackEvent()//玩家开始攻击
@@ -246,12 +256,11 @@ public class PlayerModelCtrl : MonoBehaviour
                         case EnemyType.九尾:
                             // colliders[0].GetComponent<EggDrop>().EggDropOut(new Vector3(colliders[0].gameObject.transform.position.x, 23f, colliders[0].gameObject.transform.position.z));
                             TimeManager.DelayCallBack(1f, delegate
-                            {
-                               // ADManager._instance.onEvent("defeatFourthBoss");
+                            {                              
                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
                                 PlayerPrefs.SetInt("FoxIsDead", 1);
                                 MusicManager.Instance.PlayMusic(2, 0);
-                                GameManager.Instance.WinPanel.SetActive(true);
+                                TimeManager.DelayCallBack(2f, delegate { GameManager.Instance.WinPanel.SetActive(true); });
                             });
                             break;
                     }

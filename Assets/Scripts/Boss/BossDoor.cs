@@ -93,14 +93,15 @@ public class BossDoor : MonoBehaviour
                                          SceneCtrl.Instance.FoxSceneDoor.SetActive(false);                                     
                                  });
                                  break;
-                             case 5://返回大世界
+                             case 5://-------------------------返回大世界------------------------
                                  SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                  PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                  TimeManager.DelayCallBack(2f, delegate
                                  {
                                      CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
-                                     GameManager.Instance.isGodWarMode = false;                                     
+                                     GameManager.Instance.isGodWarMode = false;
+                                     Messenger.Broadcast("EnterGDMode", false);
                                  });
                                  break;
                          }                        
@@ -178,21 +179,19 @@ public class BossDoor : MonoBehaviour
                                     SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[2];
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
-                                });
-                               // ADManager._instance.onEvent("enterFourthBossRoom");
+                                });                               
                                 break;
-                            case 5:
+                            case 5://---------------------进入吃鸡模式-------------------
                                 SceneCtrl.Instance.GAndDScene.SetActive(true);
                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
-                                    CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
+                                    CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 500;
                                     GameManager.Instance.isGodWarMode = true;
-                                   // SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[2];
+                                    Messenger.Broadcast("EnterGDMode", true);
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
-                                });
-                                // ADManager._instance.onEvent("enterFourthBossRoom");
+                                });                               
                                 break;
                         }
                         TimeManager.DelayCallBack(3, delegate

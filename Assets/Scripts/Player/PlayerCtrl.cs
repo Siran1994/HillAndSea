@@ -106,13 +106,30 @@ public class PlayerCtrl : MonoBehaviour
                     PlayerMaterial.shader= oldShader;
                 });
             PlayerModel.transform.localScale = Vector3.zero * 0.3f;
-            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });
+            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
         }
         else
             PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
         _animator = PlayerModel.GetComponent<Animator>();      
         transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
-      
+        #region ³Ô¼¦Ä£Ê½
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        {
+            if (isGDMode)
+            {                
+                PlayerModel.transform.localScale = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).originalScale;
+                RunSpeed = GDModeData.Instance.runSpeed;
+                transform.localScale = Vector3.one * GDModeData.Instance.VolumeCount;                
+            }               
+            else
+            {              
+                PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
+                RunSpeed = PlayerTable.Instance.runSpeed;
+                transform.localScale = Vector3.one;
+            }
+                
+        });
+        #endregion
         CameraCtrl.Instance.CameraAdjust();           
     }
 

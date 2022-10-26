@@ -51,11 +51,48 @@ public class FoxSkill : MonoBehaviour
             {               
                 SkillArea.SetActive(false);              
                 Skill.SetActive(true);
-                boxCollider.enabled = true;
+                MultDamage();
                 TimeManager.DelayCallBack(2f, delegate
                 {
                     boxCollider.enabled = false;
                     gameObject.SetActive(false);
+                });
+            });
+        });
+    }
+
+    void MultDamage()
+    {
+        boxCollider.enabled = false;
+        TimeManager.DelayCallBack(0.25f, delegate
+        {
+            boxCollider.enabled = true;
+            TimeManager.DelayCallBack(0.25f, delegate
+            {
+                boxCollider.enabled = false;
+                TimeManager.DelayCallBack(0.25f, delegate
+                {
+                    boxCollider.enabled = true;
+                    TimeManager.DelayCallBack(0.25f, delegate
+                    {
+                        boxCollider.enabled = false;
+                        TimeManager.DelayCallBack(0.25f, delegate
+                        {
+                            boxCollider.enabled = true;
+                            TimeManager.DelayCallBack(0.25f, delegate
+                            {
+                                boxCollider.enabled = false;
+                                TimeManager.DelayCallBack(0.25f, delegate
+                                {
+                                    boxCollider.enabled = true;
+                                    TimeManager.DelayCallBack(0.25f, delegate
+                                    {
+                                        boxCollider.enabled = false;
+                                    });
+                                });
+                            });
+                        });
+                    });
                 });
             });
         });

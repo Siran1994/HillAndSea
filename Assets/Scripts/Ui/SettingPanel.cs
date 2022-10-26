@@ -15,10 +15,7 @@ public class SettingPanel : MonoBehaviour
     public Button SaveSettingBtn;
 
     public Toggle Low, High;
-    public Slider Sensitive, Distance,Hight,View;
-
-    public Popup _Popup;
-    
+    public Slider Sensitive, Distance,Hight,View;   
 
     private void Awake()
     {
@@ -38,6 +35,7 @@ public class SettingPanel : MonoBehaviour
             SceneCtrl.Instance.VolcanoScene.SetActive(false);
             SceneCtrl.Instance.SeaScene.SetActive(false);
             SceneCtrl.Instance.FoxScene.SetActive(false);
+            SceneCtrl.Instance.GAndDScene.SetActive(false);
             PlayerCtrl.Instance.canMove = true;
 
             if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
@@ -210,7 +208,7 @@ public class SettingPanel : MonoBehaviour
     public void Home()
     {
         MusicManager.Instance.PlaySound(12);
-        _Popup.ShowPopup("提示", "是否回到主界面?", delegate {
+        GameManager.Instance._Popup.ShowPopup("提示", "是否回到主界面?", delegate {
             LevelMgr.LoadNextLv(1);
         }, false);
 

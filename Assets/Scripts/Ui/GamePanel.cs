@@ -92,9 +92,34 @@ public class GamePanel : MonoBehaviour
         lvText.text = "等级 " + PlayerTable.Instance.lv;        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
-        expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;       
-    }
-   
+        expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+
+        #region 吃鸡模式       
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        {
+            TmpData.TmpHp = PlayerTable.Instance.hp;
+            TmpData.TmpMaxHp = PlayerTable.Instance.maxHp;
+
+            if (isGDMode)
+            {
+                lvText.text = "等级 " + GDModeData.Instance.Lv;
+                expProgress.fillAmount = 0;
+                hpProgress.fillAmount = 1;
+                PlayerTable.Instance.hp = GDModeData.Instance.Hp;
+                PlayerTable.Instance.maxHp = GDModeData.Instance.MaxHp;
+            }
+            else
+            {
+                PlayerTable.Instance.hp = TmpData.TmpHp;
+                PlayerTable.Instance.maxHp = TmpData.TmpMaxHp;
+                lvText.text = "等级 " + PlayerTable.Instance.lv;
+                hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+                hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+                expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+            }
+        });
+        #endregion
+    }   
     private void UpdatePlayerHp()//更新玩家血量
     {        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;

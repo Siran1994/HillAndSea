@@ -18,6 +18,12 @@ public class BtnGroups : MonoBehaviour
     void Init()
     {
         ChallengeTip.SetActive(false);
+        #region ³Ô¼¦Ä£Ê½
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) => 
+        {           
+            gameObject.SetActive(!isGDMode);
+        });
+        #endregion
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("BigUpSuccess", delegate { UICanvasControllerInput.Instance.SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
         Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });

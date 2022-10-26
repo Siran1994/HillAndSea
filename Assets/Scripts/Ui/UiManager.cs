@@ -186,7 +186,7 @@ public class UiManager : MonoBehaviour
             PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
         else if (PlayerModel.name.Equals("Öí¸Õ÷à(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
-        else if (PlayerModel.name.Equals("°×ùw(Clone)"))
+        else if (PlayerModel.name.Equals("°×ùw(Clone)")|| PlayerModel.name.Equals("¾ÞÐ«(Clone)"))
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
         else if (PlayerModel.name == "¼Ä¾ÓÐ·(Clone)"|| PlayerModel.name == "µ±¿µ(Clone)")
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
@@ -222,7 +222,7 @@ public class UiManager : MonoBehaviour
                 PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
             else if (PlayerModel.name == "¾ÅÎ²(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one, 0.5f);
-            else if (PlayerModel.name == "»ðÁú(Clone)" || PlayerModel.name == "°×Ô³(Clone)")
+            else if (PlayerModel.name == "»ðÁú(Clone)" || PlayerModel.name == "°×Ô³(Clone)"|| PlayerModel.name == "¾ÞÐ«(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
             else if (PlayerModel.name == "µ±¿µ(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
@@ -237,7 +237,7 @@ public class UiManager : MonoBehaviour
                 PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
             else if (PlayerModel.name == "¾ÅÎ²(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one, 0.5f);
-            else if (PlayerModel.name == "»ðÁú(Clone)" || PlayerModel.name == "°×Ô³(Clone)")
+            else if (PlayerModel.name == "»ðÁú(Clone)" || PlayerModel.name == "°×Ô³(Clone)" || PlayerModel.name == "¾ÞÐ«(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
             else if (PlayerModel.name == "µ±¿µ(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);

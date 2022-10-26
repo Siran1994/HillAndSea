@@ -204,7 +204,7 @@ public class PlayerTable : ScriptableObject
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
-            hp = 0;
+            hp = 50000;
             atkValue = 5000;
             def = 0;          
             runSpeed = 0;          
@@ -536,5 +536,33 @@ public class PlayerTable : ScriptableObject
         }
         maxExp = _maxExp;
     }    
+}
+
+public class TmpData
+{
+    public static float TmpHp
+    {
+        get
+        {
+            return PlayerPrefs.GetFloat("TmpHp", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetFloat("TmpHp", value);
+            PlayerPrefs.Save();
+        }
+    }
+    public static float TmpMaxHp
+    {
+        get
+        {
+            return PlayerPrefs.GetFloat("TmpMaxHp", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetFloat("TmpMaxHp", value);
+            PlayerPrefs.Save();
+        }
+    }   
 }
 
