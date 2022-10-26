@@ -233,6 +233,8 @@ public class PlayerTable : ScriptableObject
                 {
                     if (monsterId == Y_Pool.Monsters[i].monsterId)
                         tmpData = Y_Pool.Monsters[i];
+                    else
+                        tmpData = Y_Pool.Monsters[0];
                 }
                 break;
             case StateType.√Õ ﬁ:
@@ -240,6 +242,8 @@ public class PlayerTable : ScriptableObject
                 {
                     if (monsterId == M_Pool.Monsters[i].monsterId)
                         tmpData = M_Pool.Monsters[i];
+                    else
+                        tmpData = M_Pool.Monsters[0];
                 }
                 break;
             case StateType.ªƒ ﬁ:
@@ -247,6 +251,8 @@ public class PlayerTable : ScriptableObject
                 {
                     if (monsterId == H_Pool.Monsters[i].monsterId)
                         tmpData = H_Pool.Monsters[i];
+                    else
+                        tmpData = H_Pool.Monsters[0];
                 }
                 break;
             case StateType.ª√ ﬁ:
@@ -254,6 +260,8 @@ public class PlayerTable : ScriptableObject
                 {
                     if (monsterId == A_Pool.Monsters[i].monsterId)
                         tmpData = A_Pool.Monsters[i];
+                    else
+                        tmpData = A_Pool.Monsters[0];
                 }
                 break;
             case StateType.…Ò ﬁ:
@@ -261,13 +269,17 @@ public class PlayerTable : ScriptableObject
                 {
                     if (monsterId == S_Pool.Monsters[i].monsterId)
                         tmpData = S_Pool.Monsters[i];
+                    else
+                        tmpData = S_Pool.Monsters[0];
                 }
                 break;
             case StateType.’Ê¡È:
                 for (int i = 0; i < Z_Pool.Monsters.Length; i++)
-                {
+                {                                
                     if (monsterId == Z_Pool.Monsters[i].monsterId)
                         tmpData = Z_Pool.Monsters[i];
+                    else
+                        tmpData = Z_Pool.Monsters[0];
                 }
                 break;
         }

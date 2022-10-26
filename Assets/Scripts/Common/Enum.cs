@@ -67,6 +67,7 @@ public enum EffectType
 
 public enum MonsterId
 {
+   
     ×¦ÍÜ,
     ÏÉÑò,
     Öí¸Õ÷à,
@@ -106,9 +107,8 @@ public enum MonsterId
     °×Ôó,
     ×’,
     ÅÌğ­,   
-    »ìãç,   
+    »ìãç,
     ¾ÅÎ²,
-    
 }
 
 public enum StateType
