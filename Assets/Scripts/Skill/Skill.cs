@@ -43,14 +43,24 @@ public class Skill : MonoBehaviour
             }
             else
                 SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
+            SkillInstance.transform.localScale = Vector3.one;
         }             
 
         TimeManager.DelayCallBack(SkillCD, delegate
         {
+            if (isDes)
+                return;
             PlayerCtrl.Instance.isGod = false;
             SkillInstance.SetActive(false);
             SkillInstance.transform.SetParent(transform);
-            SkillInstance.transform.localPosition = Vector3.zero;
+            //SkillInstance.transform.localPosition = Vector3.zero;
         });
+    }
+
+    bool isDes = false;
+    private void OnDestroy()
+    {
+        isDes = true;
+        Destroy(SkillInstance);
     }
 }

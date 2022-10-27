@@ -13,6 +13,8 @@ public class BtnGroups : MonoBehaviour
     public Button SkillSelectBtn;//技能选择
     public Button TurnBtn;//轮回转世
 
+    public GameObject GDModeUi;
+
     float totalTime = 180;
 
     void Init()
@@ -22,6 +24,7 @@ public class BtnGroups : MonoBehaviour
         Messenger.AddListener("EnterGDMode", (bool isGDMode) => 
         {           
             gameObject.SetActive(!isGDMode);
+            GDModeUi.SetActive(isGDMode);
         });
         #endregion
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });

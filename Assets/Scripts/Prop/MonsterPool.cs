@@ -15,7 +15,7 @@ public class MonsterPool : ScriptableObject
 public class MonsterData
 {
     public MonsterId monsterId;//类型
-    public MonsterType monsterType;//怪物等级
+    public QualityType monsterType;//怪物等级
     public string name;   //名字   
     public string describe;//描述    
     public float hp;//初始血量

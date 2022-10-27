@@ -126,14 +126,7 @@ public enum ItemType
     血龙果,
     雪莲,   
 }
-
-public enum CardType
-{
-    普通,
-    稀有,
-    神话
-}
-public enum MonsterType
+public enum QualityType
 {
     普通,
     稀有,
@@ -147,4 +140,10 @@ public enum EggType
     玄冥蛋,
     鳞甲蛋,
     火龙蛋,      
+}
+public enum DropType
+{
+    蛋,
+    技能,
+    Buff,
 }

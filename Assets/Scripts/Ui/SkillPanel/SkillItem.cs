@@ -22,10 +22,7 @@ public class SkillItem : MonoBehaviour
     public float SkillCD;
 
     public Image ItemBg;
-    public Sprite UnlockSprite, LockSprite;
-
-    // 公用二级弹窗界面
-    public Popup _Popup;
+    public Sprite UnlockSprite, LockSprite;    
     public static string tempSkillName;
 
     public void Start()
@@ -57,7 +54,7 @@ public class SkillItem : MonoBehaviour
             if (ADManager._instance.isNotTapTap)
             {
                 tempSkillName = skillName.text;
-                _Popup.ShowPopup("技能选择", "是否观看视频来解锁技能?",delegate
+                GameManager.Instance._Popup.ShowPopup("技能选择", "是否观看视频来解锁技能?",delegate
                 {
                     UnlockSkillRecall();
                 });

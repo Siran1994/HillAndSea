@@ -33,7 +33,7 @@ public class EggTable : ScriptableObject
 public struct EggInfo
 {
     public EggType eggType;//类型
-    public MonsterType monsterType;
+    public QualityType monsterType;
     public string name;   //名字   
     public string describe;//描述   
     public float hatchTime;//孵化时间

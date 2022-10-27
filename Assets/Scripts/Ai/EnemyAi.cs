@@ -59,7 +59,10 @@ public class EnemyAi : BaseAi
         }
         if (enemyType == EnemyType.¾ÅÎ²)
         {
-            OutDoor = GameObject.Find("FoxScene/BigSceneDoor").gameObject;
+            if (GameManager.Instance.isGodWarMode)
+                OutDoor = GameObject.Find("GAndDScene/BigSceneDoor").gameObject;
+            else
+                OutDoor = GameObject.Find("FoxScene/BigSceneDoor").gameObject;
         }
         if (OutDoor)
             OutDoor.SetActive(false);
@@ -124,7 +127,7 @@ public class EnemyAi : BaseAi
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
         scale = scales[Random.Range(0, scales.Length)];
         if (enemyType == EnemyType.¾ÅÎ²)
-            scale = 1;
+            scale = 1;       
         switch (scale)
         {
             case 1f:                
@@ -144,6 +147,22 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.exp *= 1.3f;
                 break;
         }
+        #region ³Ô¼¦Ä£Ê½
+        if (GameManager.Instance.isGodWarMode)
+        {
+            scale = GDModeData.Instance.EnemyVolumeCount;
+            currentEnemyInfo.lv = GDModeData.Instance.Lv;
+            currentEnemyInfo.hp = GDModeData.Instance.Hp;
+            currentEnemyInfo.maxHp = GDModeData.Instance.MaxHp;
+            currentEnemyInfo.atkValue = GDModeData.Instance.Atk;
+            currentEnemyInfo.walkSpeed = GDModeData.Instance.walkSpeed;
+            currentEnemyInfo.runSpeed = GDModeData.Instance.runSpeed;
+            currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
+            currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
+            currentEnemyInfo.atkDis = GDModeData.Instance.EnemyAtkDis;
+        }
+        #endregion
+
         headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
         transform.localScale *= scale;
@@ -188,10 +207,11 @@ public class EnemyAi : BaseAi
                 return;
             if (Time.frameCount % 20 == 0)
             {
-                if (Vector3.Distance(player.transform.position, transform.position) >= 40)
+                if (Vector3.Distance(player.transform.position, transform.position) >= 40 && GameManager.Instance.isGodWarMode == false)
                     ShowAi(false);
                 else
                     ShowAi(true);
+
             }
         }
     }
@@ -657,7 +677,7 @@ public class EnemyAi : BaseAi
         StopAllCoroutines();            
        
         CancelInvoke("AutoReceive");
-
+        
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
             if (this)

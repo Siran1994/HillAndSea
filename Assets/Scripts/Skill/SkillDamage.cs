@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class SkillDamage : MonoBehaviour
@@ -72,7 +73,26 @@ public class SkillDamage : MonoBehaviour
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
-                        CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    {
+                        #region 吃鸡模式
+                        if (GameManager.Instance.isGodWarMode)
+                        {
+                            CurrentEnemy.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                            {
+                                Destroy(CurrentEnemy.gameObject);
+                                //装备掉落
+                                Debug.Log("掉落!!!!!!!!!!!!!!!!!!!!!");
+                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                            });
+                        }
+                        else
+                        {
+                            Debug.Log("掉落!!!!!!!!!!!!!!!!!!!!!");
+                            DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                            CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                        }
+                        #endregion
+                    }
                     TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });                   
                 }
             }

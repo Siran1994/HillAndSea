@@ -23,7 +23,7 @@ public struct CardInfo
     [ShowAssetPreview(64, 64)]
     public Sprite cardIcon;//¼¼ÄÜÍ¼±ê
     public string cardDesc;
-    public CardType cardType;
+    public QualityType cardType;
     public float addAtk;
     public float addDef;
     public float addHpMax;

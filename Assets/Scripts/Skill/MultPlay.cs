@@ -30,12 +30,18 @@ public class MultPlay : MonoBehaviour
         {
             TimeManager.DelayCallBack(interval, delegate
             {
+                if (isDes)
+                    return;
                 SkillCounts[1].SetActive(true);
                 TimeManager.DelayCallBack(interval, delegate
                 {
+                    if (isDes)
+                        return;
                     SkillCounts[2].SetActive(true);
                     TimeManager.DelayCallBack(2f, delegate
-                    {                       
+                    {
+                        if (isDes)
+                            return;
                         SkillCounts[0].SetActive(false);
                         SkillCounts[1].SetActive(false);
                         SkillCounts[2].SetActive(false);
@@ -43,5 +49,11 @@ public class MultPlay : MonoBehaviour
                 });
             });
         }
-    }    
+    }
+
+    bool isDes = false;
+    private void OnDestroy()
+    {
+        isDes = true;       
+    }
 }

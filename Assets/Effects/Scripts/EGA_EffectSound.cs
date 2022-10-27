@@ -31,6 +31,7 @@ public class EGA_EffectSound : MonoBehaviour
 
     void RepeatSound()
     {
-        soundComponent.PlayOneShot(clip);
+        if (gameObject.activeInHierarchy)
+            soundComponent.PlayOneShot(clip);
     }
 }

@@ -1927,7 +1927,6 @@ GameObject:
   - component: {fileID: 6110277213039240091}
   - component: {fileID: 6110277213039240088}
   - component: {fileID: 6110277213039240089}
-  - component: {fileID: 4104302509123963448}
   m_Layer: 7
   m_Name: "\u5DE8\u9CB2"
   m_TagString: Enemy
@@ -2051,6 +2050,9 @@ MonoBehaviour:
   OutLineNode: {fileID: 2146020242086564802}
   OutDoor: {fileID: 0}
   isChaseAi: 0
+  "\u95EA\u7535": {fileID: 0}
+  "\u72D0\u706B": {fileID: 0}
+  "\u5730\u884D\u706B": {fileID: 0}
 --- !u!195 &6110277213039240090
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -2111,27 +2113,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a40633e2d5238d448cb64b36b2cded4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &4104302509123963448
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6344860566344113860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9397c18cd5afb8e47aa843a809fa150d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eggDropList:
-  - eggType: 0
-    rate: 0.5
-  - eggType: 1
-    rate: 0.3
-  - eggType: 2
-    rate: 0.2
-  - eggType: 3
-    rate: 0.2
 --- !u!1 &6395605820501483463
 GameObject:
   m_ObjectHideFlags: 0

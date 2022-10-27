@@ -150,7 +150,26 @@ public class PlayerModelCtrl : MonoBehaviour
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
                         isFirst = true;
-                        CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                        #region ³Ô¼¦Ä£Ê½
+                        if (GameManager.Instance.isGodWarMode)
+                        {
+                            CurrentEnemy.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                            {
+                                Destroy(CurrentEnemy.gameObject);
+                                //×°±¸µôÂä
+                                Debug.Log("µôÂä!!!!!!!!!!!!!!!!!!!!!");
+                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//µôÂäÏµÍ³ 
+                            });
+                        }
+                        else
+                        {
+                            Debug.Log("µôÂä!!!!!!!!!!!!!!!!!!!!!");
+                            DropManager.Instance.DropItemOut(colliders[0].transform.position);//µôÂäÏµÍ³ 
+                            CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                        }
+                            
+                        #endregion
+
                     }
                     TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
                 }
@@ -209,7 +228,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                         Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
                     });
-                    //colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                    
+                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position);//µ°µôÂäÏµÍ³                    
                 }
                 if (colliders[0].transform.CompareTag("Enemy"))
                 {
@@ -245,7 +264,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     switch (CurrentEnemy.enemyType)
                     {
                         case EnemyType.¾Þöï:
-                           // colliders[0].GetComponent<EggDrop>().EggDropOut(new Vector3(colliders[0].gameObject.transform.position.x, 23f, colliders[0].gameObject.transform.position.z));
+                            DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, 23f, colliders[0].transform.position.z));
                             TimeManager.DelayCallBack(1f, delegate
                             {
                                 ADManager._instance.onEvent("defeatFourthBoss");
@@ -254,7 +273,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             });
                             break;
                         case EnemyType.¾ÅÎ²:
-                            // colliders[0].GetComponent<EggDrop>().EggDropOut(new Vector3(colliders[0].gameObject.transform.position.x, 23f, colliders[0].gameObject.transform.position.z));
+                            DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
                             TimeManager.DelayCallBack(1f, delegate
                             {                              
                                 GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");
@@ -299,6 +318,7 @@ public class PlayerModelCtrl : MonoBehaviour
                            isIn = false;
                            isCanEat = false;
                            colliders[0].gameObject.SetActive(false);
+                           DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
                            TimeManager.DelayCallBack(2f, delegate
                            {
                                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
@@ -353,9 +373,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             PlayerTable.Instance.coin += TmpCoin;
                             GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>¿ÅÑýµ¤");
                             Messenger.Broadcast("UpdateCoin");
-                        });
-
-                    //colliders[0].GetComponent<EggDrop>().EggDropOut(colliders[0].gameObject.transform.position);                                          
+                        });                                                          
                 }
             }
         }
@@ -365,8 +383,17 @@ public class PlayerModelCtrl : MonoBehaviour
     public void SpeedChangeAni(float interval)//¼õËÙ
     {
         PlayerCtrl.Instance.RunSpeed = 0;
-        DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval * 2f)
-            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed; });
+        if (GameManager.Instance.isGodWarMode)
+        {
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, GDModeData.Instance.runSpeed, interval * 2f)
+                       .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed; });
+        }
+        else
+        {
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval * 2f)
+           .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed; });
+        }
+       
     }
     #endregion
 

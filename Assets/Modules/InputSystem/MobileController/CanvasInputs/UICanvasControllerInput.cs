@@ -55,13 +55,13 @@ public class UICanvasControllerInput : MonoBehaviour
                 TmpSkillName = skillName;
                 TmpSkillIcon = skillImg;
 
-                SkillBtn.gameObject.SetActive(true);
+                SkillBtn.gameObject.SetActive(true);              
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
                 CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();
-                SKillCD.fillAmount = 1;
-                CDText.gameObject.SetActive(false);
-                SKillCD.gameObject.SetActive(false);
+               // SKillCD.fillAmount = 1;
+                //CDText.gameObject.SetActive(false);
+               // SKillCD.gameObject.SetActive(false);
             }
             else
                 SkillBtn.gameObject.SetActive(false);
