@@ -10,8 +10,10 @@ using Random = UnityEngine.Random;
 public class DropManager : MonoBehaviour
 {
     public static DropManager Instance;
-
+    [Header("是否开启掉落系统")]
     public bool isEnableDropSystem = false;
+    [Header("普通模式是否开启掉落系统")]
+    public bool isEnableNorMode = true;
     private void Awake()
     {
         Instance = this;
@@ -25,6 +27,7 @@ public class DropManager : MonoBehaviour
     [ShowAssetPreview(64, 64)]
     public Sprite[] buffIcon;
 
+    public GameObject DropEffect;
     public SkillInfo CurrentSkillInfo;
     public Sprite CurrentSprite;
 
@@ -53,8 +56,9 @@ public class DropManager : MonoBehaviour
                         pos,
                         Quaternion.identity);
         go.transform.localScale = Vector3.zero;
-        go.transform.DOScale(Vector3.one * 5, 0.5f);
+        go.transform.DOScale(Vector3.one * 8, 0.3f);
         go.transform.position = pos + new Vector3(Random.Range(-2f, 2f), 1f, Random.Range(-2f, 2f));
+        Destroy(go, 15);
     }
     #endregion
 
@@ -94,11 +98,12 @@ public class DropManager : MonoBehaviour
                         pos,
                         Quaternion.identity);
         go.GetComponent<Drop>().DropIcon.sprite = sprite;
+        go.GetComponent<Drop>().dropType = dropType;
         go.transform.localScale = Vector3.zero;
-        go.transform.DOScale(Vector3.one * 5, 0.5f);
+        go.transform.DOScale(Vector3.one * 5, 0.3f);
         go.transform.position = pos + new Vector3(Random.Range(-2f, 2f), 1f, Random.Range(-2f, 2f));
+        Destroy(go, 15);
     }
-
     #endregion
 }
 

@@ -164,7 +164,8 @@ public class PlayerModelCtrl : MonoBehaviour
                         else
                         {
                             Debug.Log("掉落!!!!!!!!!!!!!!!!!!!!!");
-                            DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                            if (DropManager.Instance.isEnableNorMode)
+                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
                             CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                         }
                             

@@ -68,4 +68,16 @@ public class GDModeData : ScriptableObject
     public float ShoulderOffset = 15f;
     [Header("吃鸡模式相机差距")]
     public float ArmOffset = 15f;
+
+    [Header("吃鸡模式buff持续时间")]
+    public float BuffTime = 15f;
+
+    [Header("吃鸡模式血量加成")]
+    public float addHp = 500f;
+
+    [Header("吃鸡模式防御加成")]
+    public float addDef = 500f;
+
+    [Header("吃鸡模式攻击加成")]
+    public float addAtk = 500f;
 }
