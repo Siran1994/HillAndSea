@@ -205,7 +205,7 @@ public class PlayerTable : ScriptableObject
             exp = 0;
             maxExp = 80;
             hp = 50000;
-            atkValue = 5000;
+            atkValue = 50000;
             def = 0;          
             runSpeed = 0;          
         }              
@@ -225,7 +225,9 @@ public class PlayerTable : ScriptableObject
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
-        MonsterData tmpData=null;
+        MonsterData tmpData = null;
+        Debug.Log("µ±«∞“Ï ﬁΩ◊∂Œ: " + stateType);
+        Debug.Log("µ±«∞“Ï ﬁID: "+ monsterId);
         switch (stateType)
         {
             case StateType.”◊ ﬁ:
@@ -233,54 +235,54 @@ public class PlayerTable : ScriptableObject
                 {
                     if (monsterId == Y_Pool.Monsters[i].monsterId)
                         tmpData = Y_Pool.Monsters[i];
-                    else
-                        tmpData = Y_Pool.Monsters[0];
                 }
+                if (tmpData == null)
+                    tmpData = Y_Pool.Monsters[0];
                 break;
             case StateType.√Õ ﬁ:
                 for (int i = 0; i < M_Pool.Monsters.Length; i++)
                 {
                     if (monsterId == M_Pool.Monsters[i].monsterId)
-                        tmpData = M_Pool.Monsters[i];
-                    else
-                        tmpData = M_Pool.Monsters[0];
+                        tmpData = M_Pool.Monsters[i];                   
                 }
+                if (tmpData == null)
+                    tmpData = M_Pool.Monsters[0];
                 break;
             case StateType.ªƒ ﬁ:
                 for (int i = 0; i < H_Pool.Monsters.Length; i++)
                 {
                     if (monsterId == H_Pool.Monsters[i].monsterId)
-                        tmpData = H_Pool.Monsters[i];
-                    else
-                        tmpData = H_Pool.Monsters[0];
+                        tmpData = H_Pool.Monsters[i];                    
                 }
+                if (tmpData == null)
+                    tmpData = H_Pool.Monsters[0];
                 break;
             case StateType.ª√ ﬁ:
                 for (int i = 0; i < A_Pool.Monsters.Length; i++)
                 {
                     if (monsterId == A_Pool.Monsters[i].monsterId)
-                        tmpData = A_Pool.Monsters[i];
-                    else
-                        tmpData = A_Pool.Monsters[0];
+                        tmpData = A_Pool.Monsters[i];                   
                 }
+                if (tmpData == null)
+                    tmpData = A_Pool.Monsters[0];
                 break;
             case StateType.…Ò ﬁ:
                 for (int i = 0; i < S_Pool.Monsters.Length; i++)
                 {
                     if (monsterId == S_Pool.Monsters[i].monsterId)
-                        tmpData = S_Pool.Monsters[i];
-                    else
-                        tmpData = S_Pool.Monsters[0];
+                        tmpData = S_Pool.Monsters[i];                   
                 }
+                if (tmpData == null)
+                    tmpData = S_Pool.Monsters[0];
                 break;
             case StateType.’Ê¡È:
                 for (int i = 0; i < Z_Pool.Monsters.Length; i++)
                 {                                
                     if (monsterId == Z_Pool.Monsters[i].monsterId)
-                        tmpData = Z_Pool.Monsters[i];
-                    else
-                        tmpData = Z_Pool.Monsters[0];
+                        tmpData = Z_Pool.Monsters[i];                    
                 }
+                if (tmpData == null)
+                    tmpData = S_Pool.Monsters[0];
                 break;
         }
         return tmpData;

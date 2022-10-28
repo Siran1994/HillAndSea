@@ -52,8 +52,7 @@ public class Drop : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
-            Debug.Log("Åöµ½Íæ¼Ò!!!!");
+        {           
             var go = Instantiate(DropManager.Instance.DropEffect);
             go.transform.localPosition = transform.localPosition;
             Destroy(go, 2f);

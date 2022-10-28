@@ -278,13 +278,23 @@ public class PlayerModelCtrl : MonoBehaviour
                             TimeManager.DelayCallBack(1f, delegate
                             {                              
                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
-                                PlayerPrefs.SetInt("FoxIsDead", 1);
-                                MusicManager.Instance.PlayMusic(2, 0);
-                                TimeManager.DelayCallBack(2f, delegate { GameManager.Instance.WinPanel.SetActive(true); });
+                                PlayerPrefs.SetInt("FoxIsDead", 1);                                
+                                TimeManager.DelayCallBack(2f, delegate 
+                                {
+                                    PlayerPrefs.SetInt("FireSwordEnable", 1);
+                                    GameManager.Instance.ShowMissonTips("大陆出现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
+                                    TimeManager.DelayCallBack(5f, delegate
+                                    {
+                                        GameManager.Instance.ShowMissonTips("大陆出现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
+                                        TimeManager.DelayCallBack(5f, delegate
+                                        {
+                                            GameManager.Instance.ShowMissonTips("大陆出现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
+                                        });
+                                    });                                    
+                                });
                             });
                             break;
                     }
-
                     TimeManager.DelayCallBack(2f, delegate
                     {
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);

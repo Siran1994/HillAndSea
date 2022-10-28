@@ -80,14 +80,12 @@ public class SkillDamage : MonoBehaviour
                             CurrentEnemy.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                             {
                                 Destroy(CurrentEnemy.gameObject);
-                                //装备掉落
-                                Debug.Log("掉落!!!!!!!!!!!!!!!!!!!!!");
+                                //装备掉落                               
                                 DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
                             });
                         }
                         else
-                        {
-                            Debug.Log("掉落!!!!!!!!!!!!!!!!!!!!!");
+                        {                          
                             if (DropManager.Instance.isEnableNorMode)
                                 DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
                             CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");

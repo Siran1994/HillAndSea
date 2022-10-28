@@ -67,8 +67,7 @@ public class PlayerCtrl : MonoBehaviour
 
         Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
         {
-            var Mc = PlayerModel.GetComponent<PlayerModelCtrl>();
-            // Destroy(Mc.SkillGo);
+            var Mc = PlayerModel.GetComponent<PlayerModelCtrl>();            
             Destroy(Mc.GetComponentInChildren<Skill>().gameObject);
             var go = Instantiate(skillInstance, Mc.transform);
             Mc.skill = go.GetComponent<Skill>();

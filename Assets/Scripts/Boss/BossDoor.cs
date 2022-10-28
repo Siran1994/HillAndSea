@@ -22,7 +22,7 @@ public class BossDoor : MonoBehaviour
                 case "FoxSceneDoor": bs_name = "涂山九尾"; sc_name = "青丘之山"; PlayerPrefs.SetInt("SceneId", 4); break;
                 case "GDSceneDoor": bs_name = "诸神之战"; sc_name = "涿鹿中原"; PlayerPrefs.SetInt("SceneId", 5); break;
             }
-            if (transform.name == "BigSceneDoor")
+            if (transform.name == "BigSceneDoor")//--------------返回大陆
             {
                 MusicManager.Instance.PlaySound(15);
                 hint = "是否返回蛮荒大陆？";
@@ -88,7 +88,7 @@ public class BossDoor : MonoBehaviour
                                  PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                  TimeManager.DelayCallBack(2f, delegate
                                  {
-                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
+                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
                                      if (PlayerPrefs.GetInt("FoxIsDead") == 1)
                                          SceneCtrl.Instance.FoxSceneDoor.SetActive(false);                                     
                                  });
@@ -99,20 +99,20 @@ public class BossDoor : MonoBehaviour
                                  PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                  TimeManager.DelayCallBack(2f, delegate
                                  {
-                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
+                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
                                      GameManager.Instance.isGodWarMode = false;
                                      Messenger.Broadcast("EnterGDMode", false);
                                  });
                                  break;
                          }                        
                      });
-                    TimeManager.DelayCallBack(3, delegate
+                    TimeManager.DelayCallBack(2, delegate
                     {
                         MusicManager.Instance.PlayMusic(1, 0);                        
                     });
                 }, false, true);
             }               
-            else               
+            else         //---------------------进入Boss房------------      
             {
                 MusicManager.Instance.PlaySound(15);
                 hint = "是否进入" + sc_name + "挑战Boss" + bs_name+"?";
@@ -194,7 +194,7 @@ public class BossDoor : MonoBehaviour
                                 });                               
                                 break;
                         }
-                        TimeManager.DelayCallBack(3, delegate
+                        TimeManager.DelayCallBack(2, delegate
                         {
                             MusicManager.Instance.PlayMusic(3, 0);                           
                         });
@@ -206,36 +206,21 @@ public class BossDoor : MonoBehaviour
 
     void ShowEffect()
     {
-        animator.CrossFade("Chuansng", 0, 0, 0);
-        Effect.SetActive(true);
+        if (animator)
+            animator.CrossFade("Chuansng", 0, 0, 0);
+        if (Effect)
+            Effect.SetActive(true);
         PlayerCtrl.Instance.canMove = false;
         MusicManager.Instance.PlaySound(25);
     }
 
     void InitScene(bool IsBack)
     {
-        Effect.SetActive(false);
+        if (Effect)
+            Effect.SetActive(false);
         GameManager.Instance.ShowLoadingPanel();
         SceneCtrl.Instance.BigScene.SetActive(IsBack);
-        SceneCtrl.Instance.DesertScene.SetActive(false);
-        SceneCtrl.Instance.ForestScene.SetActive(false);
-        SceneCtrl.Instance.VolcanoScene.SetActive(false);
-        SceneCtrl.Instance.SeaScene.SetActive(false);
-        SceneCtrl.Instance.FoxScene.SetActive(false);
-        SceneCtrl.Instance.GAndDScene.SetActive(false);
-
         PlayerCtrl.Instance.canMove = true;
-
-        if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
-            SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
-            SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
-            SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SceneCtrl.Instance.SeaSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
-            SceneCtrl.Instance.FoxSceneDoor.SetActive(true);
+        SceneCtrl.Instance.InitScene();        
     }
-
 }

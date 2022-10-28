@@ -1,4 +1,4 @@
-Shader "Hovl/Particles/DissolveNoise"
+Shader "ERB/Particles/DissolveNoise"
 {
 	Properties
 	{
@@ -33,9 +33,7 @@ Shader "Hovl/Particles/DissolveNoise"
 			Pass {
 			
 				CGPROGRAM
-				#ifndef UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX
-				#define UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input)
-				#endif
+				
 				#pragma vertex vert
 				#pragma fragment frag
 				#pragma target 2.0
@@ -118,9 +116,6 @@ Shader "Hovl/Particles/DissolveNoise"
 
 				fixed4 frag ( v2f i  ) : SV_Target
 				{
-					UNITY_SETUP_INSTANCE_ID( i );
-					UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX( i );
-				
 					float lp = 1;
 					#ifdef SOFTPARTICLES_ON
 						float sceneZ = LinearEyeDepth (SAMPLE_DEPTH_TEXTURE_PROJ(_CameraDepthTexture, UNITY_PROJ_COORD(i.projPos)));
@@ -229,7 +224,7 @@ Node;AmplifyShaderEditor.ClampOpNode;99;-276.761,649.803;Float;False;3;0;FLOAT;0
 Node;AmplifyShaderEditor.ComponentMaskNode;5;387.0235,-14.18318;Float;False;True;True;True;False;1;0;COLOR;0,0,0,0;False;1;FLOAT3;0
 Node;AmplifyShaderEditor.SimpleMultiplyOpNode;41;239.3105,376.0516;Float;False;4;4;0;FLOAT;0;False;1;FLOAT;1;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT;0
 Node;AmplifyShaderEditor.DynamicAppendNode;2;639.802,0.6767869;Float;False;FLOAT4;4;0;FLOAT3;0,0,0;False;1;FLOAT;0;False;2;FLOAT;0;False;3;FLOAT;0;False;1;FLOAT4;0
-Node;AmplifyShaderEditor.TemplateMultiPassMasterNode;116;868.134,5.849471;Float;False;True;2;Float;;0;11;Hovl/Particles/DissolveNoise;0b6a9f8b4f707c74ca64c0be8e590de0;True;SubShader 0 Pass 0;0;0;SubShader 0 Pass 0;2;True;2;5;False;-1;10;False;-1;0;1;False;-1;0;False;-1;False;False;True;2;False;-1;True;True;True;True;False;0;False;-1;False;True;2;False;-1;True;3;False;-1;False;True;4;Queue=Transparent=Queue=0;IgnoreProjector=True;RenderType=Transparent=RenderType;PreviewType=Plane;False;0;False;False;False;False;False;False;False;False;False;False;True;0;0;;0;0;Standard;0;0;1;True;False;2;0;FLOAT4;0,0,0,0;False;1;FLOAT3;0,0,0;False;0
+Node;AmplifyShaderEditor.TemplateMultiPassMasterNode;116;868.134,5.849471;Float;False;True;2;Float;;0;11;ERB/Particles/DissolveNoise;0b6a9f8b4f707c74ca64c0be8e590de0;True;SubShader 0 Pass 0;0;0;SubShader 0 Pass 0;2;True;2;5;False;-1;10;False;-1;0;1;False;-1;0;False;-1;False;False;True;2;False;-1;True;True;True;True;False;0;False;-1;False;True;2;False;-1;True;3;False;-1;False;True;4;Queue=Transparent=Queue=0;IgnoreProjector=True;RenderType=Transparent=RenderType;PreviewType=Plane;False;0;False;False;False;False;False;False;False;False;False;False;True;0;0;;0;0;Standard;0;0;1;True;False;2;0;FLOAT4;0,0,0,0;False;1;FLOAT3;0,0,0;False;0
 WireConnection;120;0;110;3
 WireConnection;118;0;110;0
 WireConnection;65;0;40;0

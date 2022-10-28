@@ -32,17 +32,24 @@ public class SceneCtrl : MonoBehaviour
     public Transform FoxStartPos;
     public Transform GandDStartPos;
 
+    //天空盒相关
+    public Skybox skybox;
+    public Material[] skyboxMate;
+    public Light dirLight;
+    float v = 176f;
+    float Speed = 0.5f;
     private void Awake()
     {
         Instance = this;
+
+        //进入Boss房间事件
         Messenger.AddListener("EnterBossScene", (int SceneId) =>
         {
             PlayerPrefs.SetInt("InBossRoom", 1);
-
-            InitScene(false);
-
+            GameManager.Instance.ShowLoadingPanel();
+            BigScene.SetActive(false);
             characterController.enabled = false;
-
+            PlayerCtrl.Instance.canMove = true;
             switch (SceneId)
             {
                 case 0:
@@ -101,28 +108,7 @@ public class SceneCtrl : MonoBehaviour
                 MusicManager.Instance.PlayMusic(3, 0);
             });
         });
-    }  
-    private void Start()
-    {
-        InitData();
-        DesertScene.SetActive(false);
-        ForestScene.SetActive(false);
-        VolcanoScene.SetActive(false);
-        SeaScene.SetActive(false);
-        FoxScene.SetActive(false);
-        GAndDScene.SetActive(false);
-
-        if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
-            DesertSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
-            ForestSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
-            VolcanoSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SeaSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
-            FoxSceneDoor.SetActive(true);
-
+        //巨龙降临事件
         Messenger.AddListener("BossComing", delegate
         {
             TimeManager.DelayCallBack(0.5f, delegate
@@ -130,7 +116,7 @@ public class SceneCtrl : MonoBehaviour
                 Speed += 1;
                 float v = 1;
                 DOTween.To(() => v, x => v = x, 0.3f, 3f)
-                    .OnStart(delegate 
+                    .OnStart(delegate
                     {
                         MusicManager.Instance.PlaySound(18);
                     })
@@ -147,38 +133,44 @@ public class SceneCtrl : MonoBehaviour
                 dirLight.DOColor(new Color(0.25f, 0.25f, 0.25f), 3);
 
                 TimeManager.DelayCallBack(23, delegate
-                 {
-                     Speed = 0.5f;
-                     float v1 = 0.3f;
-                     DOTween.To(() => v1, x => v1 = x, 1, 3f)
-                          .OnStart(delegate
-                          {
-                              MusicManager.Instance.PlaySound(18);
-                          })
-                         .OnUpdate(delegate
+                {
+                    Speed = 0.5f;
+                    float v1 = 0.3f;
+                    DOTween.To(() => v1, x => v1 = x, 1, 3f)
+                         .OnStart(delegate
                          {
-                             skybox.material.SetFloat("_Exposure", v1);
+                             MusicManager.Instance.PlaySound(18);
                          })
-                         .OnComplete(delegate
-                         {
-                             skybox.material.SetFloat("_Exposure", 1);                            
-                         });
+                        .OnUpdate(delegate
+                        {
+                            skybox.material.SetFloat("_Exposure", v1);
+                        })
+                        .OnComplete(delegate
+                        {
+                            skybox.material.SetFloat("_Exposure", 1);
+                        });
 
-                     dirLight.DOColor(new Color(1, 1, 1), 3);
-                     MusicManager.Instance.PlayMusic(1, 0);
+                    dirLight.DOColor(new Color(1, 1, 1), 3);
+                    MusicManager.Instance.PlayMusic(1, 0);
 
-                     GameManager.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");
-                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 80;
-                 });
+                    GameManager.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");
+                    CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
+                });
             });
         });
     }
 
-    public Skybox skybox;
-    public Material[] skyboxMate;
-    public Light dirLight;
-    float v = 176f;
-    float Speed = 0.5f;
+    private void Start()
+    {
+        InitData();
+    }    
+    private void InitData()
+    {
+        skybox.material.SetFloat("_Exposure", 1);
+        dirLight.color = new Color(1, 1, 1);
+        skybox.material.SetFloat("_Rotation", v);
+        InitScene();
+    }
     private void FixedUpdate()
     {
         v += Time.fixedDeltaTime * Speed;
@@ -186,10 +178,8 @@ public class SceneCtrl : MonoBehaviour
             v = 0;
         skybox.material.SetFloat("_Rotation", v);
     }
-    void InitScene(bool IsBack)
-    {       
-        GameManager.Instance.ShowLoadingPanel();
-        BigScene.SetActive(IsBack);
+    public void InitScene()
+    {
         DesertScene.SetActive(false);
         ForestScene.SetActive(false);
         VolcanoScene.SetActive(false);
@@ -197,29 +187,58 @@ public class SceneCtrl : MonoBehaviour
         FoxScene.SetActive(false);
         GAndDScene.SetActive(false);
 
-        PlayerCtrl.Instance.canMove = true;
-
         if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
             DesertSceneDoor.SetActive(true);
+        else
+            DesertSceneDoor.SetActive(false);
         if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
             ForestSceneDoor.SetActive(true);
+        else
+            ForestSceneDoor.SetActive(false);
         if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
             VolcanoSceneDoor.SetActive(true);
+        else
+            VolcanoSceneDoor.SetActive(false);
         if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
             SeaSceneDoor.SetActive(true);
+        else
+            SeaSceneDoor.SetActive(false);
         if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
             FoxSceneDoor.SetActive(true);
-    }
+        else
+            FoxSceneDoor.SetActive(false);
 
-    private void InitData()
+        if (PlayerTable.Instance.lv >= 51 && PlayerPrefs.GetInt("FireSwordEnable", 0) == 1)
+            GandDSceneDoor.SetActive(true);
+        else
+            GandDSceneDoor.SetActive(false);
+
+        Debug.Log("火箭状态: "+ PlayerPrefs.GetInt("FireSwordEnable", 0));
+        TimeManager.DelayCallBack(2, delegate
+        {
+            MusicManager.Instance.PlayMusic(1, 0);
+        });
+    }
+    public void ReturnBigScene()
     {
-        skybox.material.SetFloat("_Exposure", 1);       
-        dirLight.color = new Color(1, 1, 1);
-        skybox.material.SetFloat("_Rotation", v);
+        MusicManager.Instance.PlaySound(12);
+        GameManager.Instance.ShowLoadingPanel();
+        PlayerCtrl.Instance.canMove = true;
+        BigScene.SetActive(true);        
+        InitScene();
+        CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
+        PlayerCtrl.Instance.transform.parent.position = GetBornPoint(PlayerTable.Instance.lv).position;
+
+        TimeManager.DelayCallBack(1f, delegate
+        {
+            skybox.material = skyboxMate[0];
+            PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+            PlayerCtrl.Instance.transform.localRotation = GetBornPoint(PlayerTable.Instance.lv).rotation;
+        });
     }
 
+    #region 地标提示系统
     public Transform XLY, JXHA, ZHD, HKPY, FYP, SSY, PYG, WLY;
-
     public Transform GetBornPoint(int lv)
     {
         if (lv > 0 && lv <= 10)
@@ -240,16 +259,6 @@ public class SceneCtrl : MonoBehaviour
             return WLY;
         return WLY;
     }
-
-    public void LvEvent(int lv)
-    {
-        ShowLandTip(lv);
-        ShowBossComing(lv);
-        ShowEggComing(lv);
-       // ShowChaseAiComing(lv);
-        ShowBossChallgePanel(lv);
-    }
-
     public void ShowLandTip(int lv)
     {
         if (lv >= 11 && lv < 16)
@@ -301,7 +310,17 @@ public class SceneCtrl : MonoBehaviour
             }
         }
     }
+    #endregion
 
+    #region 特殊事件系统
+    public void LvEvent(int lv)
+    {
+        ShowLandTip(lv);
+        ShowBossComing(lv);
+        ShowEggComing(lv);
+        // ShowChaseAiComing(lv);
+        ShowBossChallgePanel(lv);
+    }
     public void ShowBossComing(int lv)
     {
         if ((lv == 6 || lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74 || lv == 84 || lv == 94) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
@@ -310,7 +329,6 @@ public class SceneCtrl : MonoBehaviour
             ADManager._instance.onEvent("firstGragonAttack");
         }
     }
-
     public void ShowEggComing(int lv)
     {
         if ((lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
@@ -319,7 +337,6 @@ public class SceneCtrl : MonoBehaviour
             ADManager._instance.onEvent("eggEventTrigger");
         }
     }
-
     public void ShowChaseAiComing(int lv)
     {
         if (lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74|| lv == 84|| lv == 94)
@@ -327,7 +344,6 @@ public class SceneCtrl : MonoBehaviour
             Messenger.Broadcast("ChaseAiComingEvent");
         }
     }
-
     public void ShowBossChallgePanel(int lv)
     {
         switch (lv)
@@ -378,5 +394,6 @@ public class SceneCtrl : MonoBehaviour
                 });
                 break;
         }
-    }  
+    }
+    #endregion
 }

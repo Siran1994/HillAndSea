@@ -13,61 +13,28 @@ public class SettingPanel : MonoBehaviour
     public Button TranslateBtn;
     public Button HomeBtn;
     public Button SaveSettingBtn;
-
     public Toggle Low, High;
-    public Slider Sensitive, Distance,Hight,View;   
-
-    private void Awake()
-    {
-        InitData();
-    }
+    public Slider Sensitive, Distance,Hight,View;
+    
     private void Start()
     {
+        InitData();
+
         CloseBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
         TranslateBtn.onClick.AddListener(delegate 
         {
             gameObject.SetActive(false);
-            MusicManager.Instance.PlaySound(12);
-            GameManager.Instance.ShowLoadingPanel();
-            SceneCtrl.Instance.BigScene.SetActive(true);
-            SceneCtrl.Instance.DesertScene.SetActive(false);
-            SceneCtrl.Instance.ForestScene.SetActive(false);
-            SceneCtrl.Instance.VolcanoScene.SetActive(false);
-            SceneCtrl.Instance.SeaScene.SetActive(false);
-            SceneCtrl.Instance.FoxScene.SetActive(false);
-            SceneCtrl.Instance.GAndDScene.SetActive(false);
-            PlayerCtrl.Instance.canMove = true;
-
-            if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
-                SceneCtrl.Instance.DesertSceneDoor.SetActive(true);
-            if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
-                SceneCtrl.Instance.ForestSceneDoor.SetActive(true);
-            if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
-                SceneCtrl.Instance.VolcanoSceneDoor.SetActive(true);
-            if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-                SceneCtrl.Instance.SeaSceneDoor.SetActive(true);
-            if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
-                SceneCtrl.Instance.FoxSceneDoor.SetActive(true);
-
-            PlayerCtrl.Instance.transform.parent.position= SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
-
-            TimeManager.DelayCallBack(1f, delegate
-            {
-                SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[0];
-                PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                PlayerCtrl.Instance.transform.localRotation = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).rotation;
-            });
-
-        });
-        //ResumeButton.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); });
+            SceneCtrl.Instance.ReturnBigScene();
+        });       
         HomeBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
             Home();
         });
         SaveSettingBtn.onClick.AddListener(delegate
         {
-            gameObject.SetActive(false);
-            MusicManager.Instance.PlaySound(12);           
+            MusicManager.Instance.PlaySound(12);
+            gameObject.SetActive(false);                   
             PlayerPrefs.SetFloat("Sensitive", Sensitive.value);
             PlayerPrefs.SetFloat("Distance", Distance.value);
             PlayerPrefs.SetFloat("Hight", Hight.value);
@@ -78,45 +45,32 @@ public class SettingPanel : MonoBehaviour
                 UICanvasControllerInput.Instance.Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
                 CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
                 CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);
                 GameManager.Instance.ShowMissonTips("设置已保存!");
-            }
-           
+            }           
         });
         Low.onValueChanged.AddListener((bool isOn) =>
         {
             if (isOn)
             {
+                MusicManager.Instance.PlaySound(12);
                 PlayerPrefs.SetInt("Quality", 0);              
                 QualitySettings.SetQualityLevel(1, true);
                 ResolutionRatio(1);
                 Application.targetFrameRate = 30;
             }
         });
-
         High.onValueChanged.AddListener((bool isOn) =>
         {
             if (isOn)
             {
+                MusicManager.Instance.PlaySound(12);
                 PlayerPrefs.SetInt("Quality", 1);               
                 QualitySettings.SetQualityLevel(0, true);
                 ResolutionRatio(2);
                 Application.targetFrameRate = 30;
             }
-        });
-
-        Sensitive.onValueChanged.AddListener((float value) =>
-        {            
-        });
-        Distance.onValueChanged.AddListener((float value) =>
-        {           
-        });
-        Hight.onValueChanged.AddListener((float value) =>
-        { 
-        });
-        View.onValueChanged.AddListener((float value) =>
-        {            
-        });
+        });        
     }
 
     void InitData()
@@ -138,8 +92,10 @@ public class SettingPanel : MonoBehaviour
         Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 2);
         Distance.value = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
         Hight.value = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-        View.value = PlayerPrefs.GetFloat("View", 80);
+        View.value = PlayerPrefs.GetFloat("View", 100);
     }
+
+
     private void OnEnable()
     {
         InitData();
@@ -211,11 +167,9 @@ public class SettingPanel : MonoBehaviour
         GameManager.Instance._Popup.ShowPopup("提示", "是否回到主界面?", delegate {
             LevelMgr.LoadNextLv(1);
         }, false);
-
-    }
-        
-        //LevelMgr.LoadNextLv(1);
-    public void ResolutionRatio(int value)
+    }        
+       
+    public void ResolutionRatio(int value)//设置分辨率
     {       
         switch (value)
         {          

@@ -778,7 +778,7 @@ public class ADManager : MonoBehaviour
         jc.CallStatic("androidToast",str);     // 调用静态方法(
 #endif
     }
-    int lianxfailedtime = 0;
+   
     //--------------video callback-------------
     public void onVideoComplete()
     {

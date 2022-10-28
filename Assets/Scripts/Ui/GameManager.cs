@@ -1,6 +1,5 @@
 using DG.Tweening;
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,11 +10,7 @@ public class GameManager : MonoBehaviour
     public bool isGodWarMode = false;
     private void Awake()
     {
-        Instance = this;
-
-        LoadingPanel.SetActive(false);
-        WinPanel.SetActive(false);       
-        LosePanel.SetActive(false);          
+        Instance = this;            
     }  
     //º”‘ÿΩÁ√Ê
     public GameObject LoadingPanel;
@@ -73,8 +68,9 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
             PlayerPrefs.SetInt("FoxIsDead", 0);
-            LevelMgr.LoadNextLv(1);
+            PlayerPrefs.SetInt("FireSwordEnable", 0);
             PlayerPrefs.SetInt("GameOver", 1);
+            LevelMgr.LoadNextLv(1);           
         });
     }  
 
@@ -351,6 +347,12 @@ public class GameManager : MonoBehaviour
             PlayerTable.Instance.atkValue = 6100;
             PlayerTable.Instance.def = 2300;                   
         }
+    }
+
+    public void GameOver()
+    {
+        MusicManager.Instance.PlayMusic(2, 0);
+        WinPanel.SetActive(true);
     }
 
     private void OnDestroy()

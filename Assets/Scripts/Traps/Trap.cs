@@ -8,15 +8,14 @@ using DG.Tweening;
  *****************************************/
  [HelpURL("https://github.com/Siran1994")]
 public class Trap : MonoBehaviour
-{  
-    Rigidbody rigidbody;
+{
+    new Rigidbody rigidbody;
     public GameObject SmokeEffect;
     public GameObject HandArea;
     public EggHpPanel headHPPanel;
     [HideInInspector]
     public float hp, maxhp;
-    bool isDown = false;
-    bool isIn = false;
+    bool isDown = false;   
     private void Start()
     {      
         TryGetComponent(out rigidbody);

@@ -50,7 +50,7 @@ public class CameraCtrl : MonoBehaviour
 
         Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
         Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 80);
+        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);
 
         #region ³Ô¼¦Ä£Ê½
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
