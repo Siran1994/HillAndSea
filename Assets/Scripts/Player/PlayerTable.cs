@@ -237,7 +237,10 @@ public class PlayerTable : ScriptableObject
                         tmpData = Y_Pool.Monsters[i];
                 }
                 if (tmpData == null)
+                {
+                    monsterId = MonsterId.◊¶Õ‹;
                     tmpData = Y_Pool.Monsters[0];
+                }                    
                 break;
             case StateType.√Õ ﬁ:
                 for (int i = 0; i < M_Pool.Monsters.Length; i++)
@@ -246,7 +249,10 @@ public class PlayerTable : ScriptableObject
                         tmpData = M_Pool.Monsters[i];                   
                 }
                 if (tmpData == null)
+                {
+                    monsterId = MonsterId.º¶…ﬂ ﬁ;
                     tmpData = M_Pool.Monsters[0];
+                }                    
                 break;
             case StateType.ªƒ ﬁ:
                 for (int i = 0; i < H_Pool.Monsters.Length; i++)
@@ -255,7 +261,10 @@ public class PlayerTable : ScriptableObject
                         tmpData = H_Pool.Monsters[i];                    
                 }
                 if (tmpData == null)
+                {
+                    monsterId = MonsterId.“Ìª¢;
                     tmpData = H_Pool.Monsters[0];
+                }                    
                 break;
             case StateType.ª√ ﬁ:
                 for (int i = 0; i < A_Pool.Monsters.Length; i++)
@@ -264,7 +273,10 @@ public class PlayerTable : ScriptableObject
                         tmpData = A_Pool.Monsters[i];                   
                 }
                 if (tmpData == null)
+                {
+                    monsterId = MonsterId.Û¶–∑;
                     tmpData = A_Pool.Monsters[0];
+                }                    
                 break;
             case StateType.…Ò ﬁ:
                 for (int i = 0; i < S_Pool.Monsters.Length; i++)
@@ -273,7 +285,10 @@ public class PlayerTable : ScriptableObject
                         tmpData = S_Pool.Monsters[i];                   
                 }
                 if (tmpData == null)
+                {
+                    monsterId = MonsterId.˜¢≈£;
                     tmpData = S_Pool.Monsters[0];
+                }                    
                 break;
             case StateType.’Ê¡È:
                 for (int i = 0; i < Z_Pool.Monsters.Length; i++)
@@ -282,7 +297,10 @@ public class PlayerTable : ScriptableObject
                         tmpData = Z_Pool.Monsters[i];                    
                 }
                 if (tmpData == null)
+                {
+                    monsterId = MonsterId.ªÏ„Á;
                     tmpData = S_Pool.Monsters[0];
+                }                    
                 break;
         }
         return tmpData;

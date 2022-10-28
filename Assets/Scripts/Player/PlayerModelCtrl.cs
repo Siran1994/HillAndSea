@@ -155,15 +155,12 @@ public class PlayerModelCtrl : MonoBehaviour
                         {
                             CurrentEnemy.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                             {
-                                Destroy(CurrentEnemy.gameObject);
-                                //装备掉落
-                                Debug.Log("掉落!!!!!!!!!!!!!!!!!!!!!");
+                                Destroy(CurrentEnemy.gameObject);                               //装备掉落                                
                                 DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
                             });
                         }
                         else
-                        {
-                            Debug.Log("掉落!!!!!!!!!!!!!!!!!!!!!");
+                        {                           
                             if (DropManager.Instance.isEnableNorMode)
                                 DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
                             CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -282,13 +279,13 @@ public class PlayerModelCtrl : MonoBehaviour
                                 TimeManager.DelayCallBack(2f, delegate 
                                 {
                                     PlayerPrefs.SetInt("FireSwordEnable", 1);
-                                    GameManager.Instance.ShowMissonTips("大陆出现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
+                                    GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
                                     TimeManager.DelayCallBack(5f, delegate
                                     {
-                                        GameManager.Instance.ShowMissonTips("大陆出现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
+                                        GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
                                         TimeManager.DelayCallBack(5f, delegate
                                         {
-                                            GameManager.Instance.ShowMissonTips("大陆出现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
+                                            GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
                                         });
                                     });                                    
                                 });
