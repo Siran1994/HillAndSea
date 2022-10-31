@@ -71,7 +71,12 @@ public class UICanvasControllerInput : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             RunBtn.enabled = false;
             RunEffect.SetActive(true);
-            PlayerCtrl.Instance.RunSpeed *= 2;
+
+            if (GameManager.Instance.isGodWarMode)
+                PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.GdSpeed;
+            else
+                PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.NorSpeed;
+
             PlayerCtrl.Instance._animator.speed = 1.5f;
             SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd)
             .SetEase(Ease.Linear)
@@ -79,7 +84,10 @@ public class UICanvasControllerInput : MonoBehaviour
             {
                 RunBtn.enabled = true;
                 RunEffect.SetActive(false);
-                PlayerCtrl.Instance.RunSpeed /= 2;
+                if (GameManager.Instance.isGodWarMode)
+                    PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
+                else
+                    PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
                 PlayerCtrl.Instance._animator.speed = 1f;
                 Speed();
             });

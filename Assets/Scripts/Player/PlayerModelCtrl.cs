@@ -53,6 +53,10 @@ public class PlayerModelCtrl : MonoBehaviour
             CurrentEgg.HatchEffect.SetActive(false);
             CurrentEgg.tweenAnimation.DOPause();
         }
+        if (GameManager.Instance.isGodWarMode)
+            PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
+        else
+            PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
     }
     public void HurtAnimEvent()//玩家开始受击
     {
@@ -60,7 +64,11 @@ public class PlayerModelCtrl : MonoBehaviour
         SpeedChangeAni(0.5f);
     }
     public void HurtAnimOverEvent()//玩家受击结束
-    {       
+    {
+        if (GameManager.Instance.isGodWarMode)
+            PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
+        else
+            PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
     }
     public void PlayRunSound()
     {
@@ -153,11 +161,17 @@ public class PlayerModelCtrl : MonoBehaviour
                         #region 吃鸡模式
                         if (GameManager.Instance.isGodWarMode)
                         {
-                            CurrentEnemy.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
-                            {
-                                Destroy(CurrentEnemy.gameObject);                               //装备掉落                                
-                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
-                            });
+                            GameManager.Instance.ShowMissonTips("击败了<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");                           
+                            Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
+                            DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                            TimeManager.DelayCallBack(1.5f, delegate
+                             {
+                                 CurrentEnemy.dissolve.DoFade(delegate {},
+                                 delegate 
+                                 {
+                                     Destroy(CurrentEnemy.gameObject);
+                                 });
+                             });                           
                         }
                         else
                         {                           

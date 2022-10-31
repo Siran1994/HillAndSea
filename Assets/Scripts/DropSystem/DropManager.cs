@@ -1,10 +1,8 @@
 using DG.Tweening;
-using NaughtyAttributes;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
 public class DropManager : MonoBehaviour
@@ -21,15 +19,13 @@ public class DropManager : MonoBehaviour
     public List<EggDropItem> eggDropList = new List<EggDropItem>();
     public List<DropItem> dropItmeList = new List<DropItem>();
     public SkillTable skillTable;
-
-    [ShowAssetPreview(64, 64)]
-    public GameObject DropItemPrefab;
-    [ShowAssetPreview(64, 64)]
-    public Sprite[] buffIcon;
+    
+    public GameObject SkillItemPrefab;    
+    public GameObject[] BuffItemPrefab;
 
     public GameObject DropEffect;
     public SkillInfo CurrentSkillInfo;
-    public Sprite CurrentSprite;
+   
 
     #region 蛋掉落
     public void EggDropOut(Vector3 pos)
@@ -58,15 +54,15 @@ public class DropManager : MonoBehaviour
         go.transform.localScale = Vector3.zero;
         go.transform.DOScale(Vector3.one * 10, 0.3f);
         go.transform.position = pos + new Vector3(Random.Range(-2f, 2f), 1f, Random.Range(-2f, 2f));
-        Destroy(go, 15);
+        Destroy(go, 30);
     }
     #endregion
 
     #region 技能和Buff掉落
     public void DropItemOut(Vector3 pos)
     {
-         if (isEnableDropSystem)
-        StartCoroutine(ItemDropOut(pos));
+        if (isEnableDropSystem)
+            StartCoroutine(ItemDropOut(pos));
     }
     IEnumerator ItemDropOut(Vector3 pos)
     {
@@ -79,36 +75,33 @@ public class DropManager : MonoBehaviour
                 switch (dropItmeList[i].dropType)
                 {                   
                     case DropType.技能://技能掉落
-                        CurrentSkillInfo = skillTable.skillInfos[Random.Range(0, skillTable.skillInfos.Length)];
-                        CreateItem(DropType.技能, CurrentSkillInfo.skillIcon, pos);
+                        CurrentSkillInfo = skillTable.skillInfos[Random.Range(17, skillTable.skillInfos.Length)];
+                        CreateItem(DropType.技能, SkillItemPrefab, pos);
                         break;
-                    case DropType.Buff://Buff掉落
-                        CurrentSprite = buffIcon[Random.Range(0, buffIcon.Length)];
-                        CreateItem(DropType.Buff, CurrentSprite, pos);
+                    case DropType.Buff://Buff掉落                       
+                        CreateItem(DropType.Buff, BuffItemPrefab[Random.Range(0, BuffItemPrefab.Length)], pos);
                         break;                    
                 }
             }                
             yield return new WaitForSeconds(0.1f);
         }
     }
-    void CreateItem(DropType dropType, Sprite sprite, Vector3 pos)
+    void CreateItem(DropType dropType, GameObject dropObj, Vector3 pos)
     {
         var go = Instantiate(
-                        DropItemPrefab,
+                        dropObj,
                         pos,
-                        Quaternion.identity);
-        go.GetComponent<Drop>().DropIcon.sprite = sprite;
+                        Quaternion.identity);       
         go.GetComponent<Drop>().dropType = dropType;
         go.transform.localScale = Vector3.zero;
         #region 吃鸡模式
         if (GameManager.Instance.isGodWarMode)
-            go.transform.DOScale(Vector3.one * 15, 0.3f);
-        else
             go.transform.DOScale(Vector3.one * 5, 0.3f);
+        else
+            go.transform.DOScale(Vector3.one * 2, 0.3f);
         #endregion
-
-        go.transform.position = pos + new Vector3(Random.Range(-2f, 2f), 1f, Random.Range(-2f, 2f));
-        Destroy(go, 15);
+        go.transform.position = pos + new Vector3(Random.Range(-5f, 5f), 1f, Random.Range(-5f, 5f));
+        Destroy(go, 30);
     }
     #endregion
 }

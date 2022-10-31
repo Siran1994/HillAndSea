@@ -51,7 +51,7 @@ public class Dissolve : MonoBehaviour
             Material m = materials[i];
             Color color = m.color;                      
             MaterialModify.SetMaterialRenderingMode(materials[i], MaterialModify.RenderingMode.Fade);           
-            materials[i].DOColor(new Color(color.r, color.g, color.b, 0), 0.45f)
+            materials[i].DOColor(new Color(color.r, color.g, color.b, 0), 1f)
                 .OnStart(delegate 
                 {
                     StartcallBack();

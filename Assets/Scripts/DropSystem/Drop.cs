@@ -4,8 +4,7 @@ using UnityEngine;
 public class Drop : MonoBehaviour
 {
     public DropType dropType;
-    public GameObject go;
-    public SpriteRenderer DropIcon;
+    public GameObject go;    
     private float _a = 0.0f;
     private float _b = 0.0f;
     public float jumpDuration = 3f; //弹起的时间
@@ -44,9 +43,7 @@ public class Drop : MonoBehaviour
                 jumpDuration = 0.5f * jumpDuration;
                 CalculateAAndB();
             }
-        }
-        if (DropIcon)
-            DropIcon.transform.rotation = Camera.main.transform.rotation;
+        }        
     }
 
     private void OnTriggerEnter(Collider other)
@@ -55,6 +52,10 @@ public class Drop : MonoBehaviour
         {           
             var go = Instantiate(DropManager.Instance.DropEffect);
             go.transform.localPosition = transform.localPosition;
+            if (GameManager.Instance.isGodWarMode)
+                go.transform.localScale = Vector3.one * 25;
+            else
+                go.transform.localScale = Vector3.one * 10;
             Destroy(go, 2f);
             switch (dropType)
             {
@@ -84,20 +85,20 @@ public class Drop : MonoBehaviour
                     {
                         GameManager.Instance.ShowMissonTips("恭喜获得技能<color=#FFCD85>" + DropManager.Instance.CurrentSkillInfo.skillName + "</color>!");
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
-                        {
-                            Destroy(gameObject);
+                        {                           
                             Messenger.Broadcast("ChangeSkill", DropManager.Instance.CurrentSkillInfo.skillPrefab);
                             PlayerTable.Instance.skillCD = DropManager.Instance.CurrentSkillInfo.skillCd;
+                            Destroy(gameObject);                            
                         });
                     }
                     break;
                 case DropType.Buff:
                     transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                     {                       
-                        switch (DropManager.Instance.CurrentSprite.name)
+                        switch (gameObject.name)
                         {
-                            case "HP":
-                                Debug.Log("当前是: 加血");                                
+                            case "Hp(Clone)":                               
+                                GameManager.Instance.ShowMissonTips("获得<color=blue>" + GDModeData.Instance.addHp + "</color>点血量恢复!");
                                 PlayerCtrl.Instance.HUDRoot.NewText("+ " + GDModeData.Instance.addHp, PlayerCtrl.Instance.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
                                 if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
                                 {
@@ -107,24 +108,16 @@ public class Drop : MonoBehaviour
                                     Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
                                 }
                                 break;
-                            case "DEF":
-                                Debug.Log("当前是: 加防");
+                            case "Def(Clone)":                               
                                 GameManager.Instance.ShowMissonTips(GDModeData.Instance.BuffTime + "s内获得<color=blue>" + GDModeData.Instance.addDef + "</color>点防御加成!");
                                 PlayerTable.Instance.def += GDModeData.Instance.addDef;
                                 TimeManager.DelayCallBack(GDModeData.Instance.BuffTime, delegate { PlayerTable.Instance.def -= GDModeData.Instance.addDef; });
                                 break;
-                            case "ATK":
-                                Debug.Log("当前是: 加攻");
+                            case "Atk(Clone)":                                
                                 GameManager.Instance.ShowMissonTips(GDModeData.Instance.BuffTime + "s内获得<color=red>" + GDModeData.Instance.addAtk + "</color>点攻击加成!");
                                 PlayerTable.Instance.atkValue += GDModeData.Instance.addAtk;
                                 TimeManager.DelayCallBack(GDModeData.Instance.BuffTime, delegate { PlayerTable.Instance.atkValue -= GDModeData.Instance.addAtk; });
-                                break;
-                            case "SPEED":
-                                Debug.Log("当前是: 加速");
-                                //GameManager.Instance.ShowMissonTips("15s内获得<color=#00ff00>" + "20%" + "</color>的速度加成!");
-                               // PlayerCtrl.Instance.RunSpeed *= 1.2f;
-                                //TimeManager.DelayCallBack(15f, delegate { PlayerCtrl.Instance.RunSpeed /= 1.2f; });
-                                break;
+                                break;                            
                         }
                         Destroy(gameObject);
                     });

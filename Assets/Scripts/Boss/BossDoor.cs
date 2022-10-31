@@ -187,6 +187,7 @@ public class BossDoor : MonoBehaviour
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 500;
+                                    SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[3];
                                     GameManager.Instance.isGodWarMode = true;
                                     Messenger.Broadcast("EnterGDMode", true);
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;

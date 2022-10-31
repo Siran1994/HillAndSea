@@ -213,7 +213,7 @@ public class SceneCtrl : MonoBehaviour
         else
             GandDSceneDoor.SetActive(false);
 
-        Debug.Log("»ð¼ý×´Ì¬: "+ PlayerPrefs.GetInt("FireSwordEnable", 0));
+        Debug.Log("ÐùÔ¯½£×´Ì¬: "+ PlayerPrefs.GetInt("FireSwordEnable", 0));
         TimeManager.DelayCallBack(2, delegate
         {
             MusicManager.Instance.PlayMusic(1, 0);

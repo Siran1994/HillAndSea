@@ -151,12 +151,13 @@ public class EnemyAi : BaseAi
         if (GameManager.Instance.isGodWarMode)
         {
             scale = GDModeData.Instance.EnemyVolumeCount;
+            currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
             currentEnemyInfo.lv = GDModeData.Instance.Lv;
             currentEnemyInfo.hp = GDModeData.Instance.Hp;
             currentEnemyInfo.maxHp = GDModeData.Instance.MaxHp;
             currentEnemyInfo.atkValue = GDModeData.Instance.Atk;
             currentEnemyInfo.walkSpeed = GDModeData.Instance.walkSpeed;
-            currentEnemyInfo.runSpeed = GDModeData.Instance.runSpeed;
+            currentEnemyInfo.runSpeed = GDModeData.Instance.MonsterRunSpeed;
             currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
             currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
             currentEnemyInfo.atkDis = GDModeData.Instance.EnemyAtkDis;
@@ -523,7 +524,7 @@ public class EnemyAi : BaseAi
     {
         SetFreeSkill(1);
         PlaySound(atk);
-        if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, false))
+        if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
         {
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
                    new Vector3(transform.position.x, transform.position.y, transform.position.z) + transform.forward,

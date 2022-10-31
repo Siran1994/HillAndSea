@@ -1,12 +1,24 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 public class GDModeUi : MonoBehaviour
 {
     public Button ExitModeBtn;//退出GD模式
-    public Text MonsterCount;//剩余怪物数量
+    public Text SurplusCountText;//剩余怪物数量
+    public Text WeedOutCountText;//淘汰怪物数量   
+
+    public Text KilledInfo;
+
+    Coroutine inits;
+
+    public int SurplusCount = 40;
+    public int WeedOutCount = 0;
 
     private void Start()
     {
+        SurplusCountText.text = SurplusCount.ToString();
+
         ExitModeBtn.onClick.AddListener(delegate
         {
             GameManager.Instance.isGodWarMode = false;
@@ -14,7 +26,67 @@ public class GDModeUi : MonoBehaviour
             gameObject.SetActive(false);
             SceneCtrl.Instance.ReturnBigScene();
         });
+        UpdateCountUi();                 
+    }
 
-        MonsterCount.text = GDModeData.Instance.MonsterCount + "/" + GDModeData.Instance.MonsterCount;
+    private void OnEnable()
+    {
+        SurplusCount = 40;
+        WeedOutCount = 0;
+
+        if (GameManager.Instance.isGodWarMode)
+            inits = StartCoroutine(UpdateInfo());
+        else
+        {
+            if (inits != null)
+                StopCoroutine(inits);
+        }
+    }
+    void UpdateCountUi()
+    {
+        Messenger.AddListener("UpdateCountUi", (string AiName)=>
+        {
+            SurplusCount -= 1;
+            WeedOutCount += 1;
+            SurplusCountText.text = SurplusCount.ToString();
+            WeedOutCountText.text = WeedOutCount.ToString();
+            ShowKillInfo("你", AiName);
+        });
+    }
+    IEnumerator UpdateInfo()
+    {
+        yield return new WaitForSeconds(Random.Range(8, 15));
+
+        SurplusCount -= 1;
+        SurplusCountText.text = SurplusCount.ToString();
+        var TmpAiInfo1 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(11, 41));
+        var TmpAiInfo2 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(11, 41));
+        ShowKillInfo(TmpAiInfo1.aiName, TmpAiInfo2.aiName);
+        GameManager.Instance.ShowMissonTips(
+            "<color=white>" + TmpAiInfo1.aiName + "</color>"
+             + "淘汰了"
+             + "<color=white>" + TmpAiInfo2.aiName + "</color>"
+             +"!");
+
+        if (SurplusCount <= 10)
+            StopCoroutine(inits);
+        else
+            StartCoroutine(UpdateInfo());
+    }
+    public void ShowKillInfo(string killer, string beKiller)
+    {
+        KilledInfo.text =
+            "<color=white>" + killer + "</color>"
+            + "淘汰了"
+            + "<color=white>" + beKiller + "</color>"
+            + "!";
+        KilledInfo.DOFade(0, 1)
+            .SetEase(Ease.Linear)
+            .SetDelay(1f)
+            .OnComplete(delegate
+            {
+                KilledInfo.text = null;
+                KilledInfo.color = new Color(1, 1, 1, 1);
+            });
     }
 }

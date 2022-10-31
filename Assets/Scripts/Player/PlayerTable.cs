@@ -226,8 +226,8 @@ public class PlayerTable : ScriptableObject
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
         MonsterData tmpData = null;
-        Debug.Log("当前异兽阶段: " + stateType);
-        Debug.Log("当前异兽ID: "+ monsterId);
+        //Debug.Log("当前异兽阶段: " + stateType);
+        //Debug.Log("当前异兽ID: "+ monsterId);
         switch (stateType)
         {
             case StateType.幼兽:

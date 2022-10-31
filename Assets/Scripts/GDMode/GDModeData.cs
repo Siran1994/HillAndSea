@@ -41,6 +41,9 @@ public class GDModeData : ScriptableObject
     [Header("吃鸡模式跑步速度")]
     public float runSpeed = 20f;
 
+    [Header("吃鸡模式怪物跑步速度")]
+    public float MonsterRunSpeed = 30f;
+
     [Header("吃鸡模式玩家体型倍数")]
     public float VolumeCount = 4f;
 
@@ -54,13 +57,7 @@ public class GDModeData : ScriptableObject
     public float EnemySafeArea = 500f;
 
     [Header("吃鸡模式敌人攻击范围")]
-    public float EnemyAtkDis = 100f;
-
-    [Header("吃鸡模式技能使用次数")]
-    public int SkillUseCount = 3;
-
-    [Header("吃鸡模式怪物数量")]
-    public int MonsterCount = 40;
+    public float EnemyAtkDis = 100f;    
 
     [Header("吃鸡模式相机距离")]
     public float CameDis = 40f;

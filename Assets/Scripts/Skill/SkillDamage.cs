@@ -77,11 +77,15 @@ public class SkillDamage : MonoBehaviour
                         #region 吃鸡模式
                         if (GameManager.Instance.isGodWarMode)
                         {
-                            CurrentEnemy.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                            GameManager.Instance.ShowMissonTips("击败了<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");
+                            Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
+                            TimeManager.DelayCallBack(1.5f, delegate
                             {
-                                Destroy(CurrentEnemy.gameObject);
-                                //装备掉落                               
-                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                                CurrentEnemy.dissolve.DoFade(delegate { },
+                                delegate
+                                {
+                                    Destroy(CurrentEnemy.gameObject);
+                                });
                             });
                         }
                         else

@@ -5,11 +5,11 @@ using DG.Tweening;
 
 public class PlayerCtrl : MonoBehaviour
 {
-    public static PlayerCtrl Instance;  
+    public static PlayerCtrl Instance;
 
-    [Header("Player")]  
+    [Header("Player")]
     [Header("±¼ÅÜ")]
-    public float RunSpeed = 6f;
+    public float RunSpeed;
     [Header("Ðý×ªËÙ¶È")]
     [Range(0.0f, 0.3f)]
     public float RotationSmoothTime = 0.12f;

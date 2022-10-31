@@ -31,6 +31,10 @@ public class OtherSetting : ScriptableObject
     public float EatSpeed = 1f;   
     [Header("玩家加速CD")]
     public float SpeedCd = 5f;
+    [Header("玩家普通模式加速")]
+    public float NorSpeed = 20f;
+    [Header("玩家神魔模式加速")]
+    public float GdSpeed = 40f;
     [Header("玩家加速恢复CD")]
     public float RecoverSpeed = 5f;   
     [Header("经验提升倍率")]
