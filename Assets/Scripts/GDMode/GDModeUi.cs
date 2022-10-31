@@ -21,10 +21,13 @@ public class GDModeUi : MonoBehaviour
 
         ExitModeBtn.onClick.AddListener(delegate
         {
-            GameManager.Instance.isGodWarMode = false;
-            Messenger.Broadcast("EnterGDMode", false);
-            gameObject.SetActive(false);
-            SceneCtrl.Instance.ReturnBigScene();
+            GameManager.Instance._Popup.ShowPopup("退出副本", "退出副本将不会保留当前数据,确定?", delegate 
+            {
+                GameManager.Instance.isGodWarMode = false;
+                Messenger.Broadcast("EnterGDMode", false);
+                gameObject.SetActive(false);
+                SceneCtrl.Instance.ReturnBigScene();
+            },false);            
         });
         UpdateCountUi();                 
     }
@@ -66,9 +69,9 @@ public class GDModeUi : MonoBehaviour
             "<color=white>" + TmpAiInfo1.aiName + "</color>"
              + "淘汰了"
              + "<color=white>" + TmpAiInfo2.aiName + "</color>"
-             +"!");
+             + "!");
 
-        if (SurplusCount <= 10)
+        if (SurplusCount <= 3)
             StopCoroutine(inits);
         else
             StartCoroutine(UpdateInfo());

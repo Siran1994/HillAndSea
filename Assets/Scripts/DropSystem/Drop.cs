@@ -85,7 +85,8 @@ public class Drop : MonoBehaviour
                     {
                         GameManager.Instance.ShowMissonTips("恭喜获得技能<color=#FFCD85>" + DropManager.Instance.CurrentSkillInfo.skillName + "</color>!");
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
-                        {                           
+                        {
+                            GameManager.Instance.isGetDropSkill = true;
                             Messenger.Broadcast("ChangeSkill", DropManager.Instance.CurrentSkillInfo.skillPrefab);
                             PlayerTable.Instance.skillCD = DropManager.Instance.CurrentSkillInfo.skillCd;
                             Destroy(gameObject);                            

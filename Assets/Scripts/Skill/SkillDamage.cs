@@ -7,8 +7,15 @@ public class SkillDamage : MonoBehaviour
     public float damageRate = 1;//ÉËº¦±¶ÂÊ
     public bool isDelay = false;
     public float delayTime = 0.5f;
+    int addArea = 0;
     private void OnEnable()
     {
+        #region ³Ô¼¦Ä£Ê½
+        if (GameManager.Instance.isGodWarMode)
+            SkillArea = 10;
+        else
+            addArea = 0;
+        #endregion
         if (isDelay)
             TimeManager.DelayCallBack(delayTime, delegate { SkillDamageCheck(damageRate); });
         else
@@ -55,7 +62,7 @@ public class SkillDamage : MonoBehaviour
 
     void CheckEnemy(float count = 1)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -81,11 +88,16 @@ public class SkillDamage : MonoBehaviour
                             Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
                             TimeManager.DelayCallBack(1.5f, delegate
                             {
-                                CurrentEnemy.dissolve.DoFade(delegate { },
-                                delegate
+                                if (CurrentEnemy.dissolve)
                                 {
-                                    Destroy(CurrentEnemy.gameObject);
-                                });
+                                    CurrentEnemy.dissolve.DoFade(delegate { },
+                                                                     delegate
+                                                                     {
+                                                                         Destroy(CurrentEnemy.gameObject);
+                                                                     });
+                                }
+                                else
+                                    Destroy(CurrentEnemy.gameObject, 1);
                             });
                         }
                         else

@@ -75,7 +75,7 @@ public class DropManager : MonoBehaviour
                 switch (dropItmeList[i].dropType)
                 {                   
                     case DropType.技能://技能掉落
-                        CurrentSkillInfo = skillTable.skillInfos[Random.Range(17, skillTable.skillInfos.Length)];
+                        CurrentSkillInfo = skillTable.skillInfos[Random.Range(17, skillTable.skillInfos.Length)];                       
                         CreateItem(DropType.技能, SkillItemPrefab, pos);
                         break;
                     case DropType.Buff://Buff掉落                       

@@ -166,11 +166,16 @@ public class PlayerModelCtrl : MonoBehaviour
                             DropManager.Instance.DropItemOut(colliders[0].transform.position);//µÙ¬‰œµÕ≥ 
                             TimeManager.DelayCallBack(1.5f, delegate
                              {
-                                 CurrentEnemy.dissolve.DoFade(delegate {},
-                                 delegate 
+                                 if (CurrentEnemy.dissolve)
                                  {
-                                     Destroy(CurrentEnemy.gameObject);
-                                 });
+                                     CurrentEnemy.dissolve.DoFade(delegate { },
+                                                                      delegate
+                                                                      {
+                                                                          Destroy(CurrentEnemy.gameObject);
+                                                                      });
+                                 }
+                                 else
+                                     Destroy(CurrentEnemy.gameObject,1);
                              });                           
                         }
                         else

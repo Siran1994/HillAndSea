@@ -23,6 +23,8 @@ public class UICanvasControllerInput : MonoBehaviour
     public Image SKillIcon;
     public Image SKillCD;
     public Text CDText;
+    public Text UseText;
+    int UseCount = 3;
     public GameObject RunEffect;
     string TmpSkillName;
     Sprite TmpSkillIcon;
@@ -44,6 +46,15 @@ public class UICanvasControllerInput : MonoBehaviour
     private void Start()
     {
         Init();
+        #region ³Ô¼¦Ä£Ê½
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        {
+            EvolveBtn.gameObject.SetActive(!isGDMode);
+            EatBtn.gameObject.SetActive(!isGDMode);
+            SkillBtn.gameObject.SetActive(!isGDMode);
+            UseText.gameObject.SetActive(isGDMode);
+        });
+        #endregion
         Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
         Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
         Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });         
@@ -54,14 +65,12 @@ public class UICanvasControllerInput : MonoBehaviour
             {
                 TmpSkillName = skillName;
                 TmpSkillIcon = skillImg;
-
+                UseCount = 3;
+                UseText.text = UseCount.ToString();
                 SkillBtn.gameObject.SetActive(true);              
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();
-               // SKillCD.fillAmount = 1;
-                //CDText.gameObject.SetActive(false);
-               // SKillCD.gameObject.SetActive(false);
+                CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();               
             }
             else
                 SkillBtn.gameObject.SetActive(false);
@@ -94,6 +103,13 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         SkillBtn.onClick.AddListener(delegate
         {
+            if (UseText.gameObject.activeInHierarchy)
+            {
+                UseCount -= 1;
+                UseText.text = UseCount.ToString();
+                if (UseCount <= 0)
+                    SkillBtn.gameObject.SetActive(false);
+            }
             if (SkillTip.activeInHierarchy)
                 SkillTip.SetActive(false);
             PlayerCtrl.Instance.isGod = true;
@@ -114,14 +130,10 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.gameObject.SetActive(false);
                 });
             SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
-            .SetEase(Ease.Linear)
-            .OnUpdate(delegate 
-            {
-               
-            })
+            .SetEase(Ease.Linear)            
             .OnComplete(delegate
-            {               
-                Skill();
+            {
+                Skill();                
             });
         });      
         EvolveBtn.onClick.AddListener(delegate {
@@ -167,8 +179,14 @@ public class UICanvasControllerInput : MonoBehaviour
             else
                 SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
 
+            if (GameManager.Instance.isGetDropSkill || GameManager.Instance.isGodWarMode == false)
+            {
+                if (UseCount <= 0)
+                    SkillBtn.gameObject.SetActive(false);
+                else
+                    SkillBtn.gameObject.SetActive(true);
+            }                
 
-            SkillBtn.gameObject.SetActive(true);
             SkillBtn.enabled = true;          
             CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();
             SKillCD.fillAmount = 1;

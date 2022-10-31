@@ -18,7 +18,7 @@ public class GDModeData : ScriptableObject
             }
             return instance;
         }
-    }
+    }   
 
     [Header("吃鸡模式等级")]
     public int Lv = 1;

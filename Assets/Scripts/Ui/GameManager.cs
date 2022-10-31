@@ -7,7 +7,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public bool isGodWarMode = false;
+    public bool isGodWarMode = false;   
+    public bool isGetDropSkill = false;
     private void Awake()
     {
         Instance = this;            
