@@ -13,11 +13,15 @@ public class Drop : MonoBehaviour
     public int count = 3; //弹起的次数
     private Vector3 _homePos = Vector3.zero;
     private Vector3 _tempPos = Vector3.zero;
-
+    public SkillInfo CurrentSkillInfo;
+    public bool isJump = true;
     void Start()
     {
-        _homePos = go.transform.position;
-        CalculateAAndB();
+        if (isJump)
+        {
+            _homePos = go.transform.position;
+            CalculateAAndB();
+        }        
     }
 
     private void CalculateAAndB()
@@ -27,7 +31,7 @@ public class Drop : MonoBehaviour
     }    
     void FixedUpdate()
     {
-        if (gameObject)
+        if (gameObject && isJump)
         {
             if (_curTime < jumpDuration)
             {
@@ -49,13 +53,15 @@ public class Drop : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {           
-            var go = Instantiate(DropManager.Instance.DropEffect);
-            go.transform.localPosition = transform.localPosition;
-            if (GameManager.Instance.isGodWarMode)
-                go.transform.localScale = Vector3.one * 25;
+        {
+            GameObject go = null;
+            if (gameObject.name != "Hp(Clone)")
+                go = Instantiate(DropManager.Instance.DropEffect);
             else
-                go.transform.localScale = Vector3.one * 10;
+                go = Instantiate(DropManager.Instance.HpEffect);
+            go.transform.SetParent(PlayerCtrl.Instance.ModelNode);
+            go.transform.localPosition = Vector3.zero;
+            go.transform.localScale = Vector3.one * 10;
             Destroy(go, 2f);
             switch (dropType)
             {
@@ -81,14 +87,14 @@ public class Drop : MonoBehaviour
                     });
                     break;
                 case DropType.技能:
-                    if (DropManager.Instance.CurrentSkillInfo.skillPrefab != null)
+                    if (CurrentSkillInfo.skillPrefab != null)
                     {
-                        GameManager.Instance.ShowMissonTips("恭喜获得技能<color=#FFCD85>" + DropManager.Instance.CurrentSkillInfo.skillName + "</color>!");
+                        GameManager.Instance.ShowMissonTips("恭喜获得技能<color=#FFCD85>" + CurrentSkillInfo.skillName + "</color>!");
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                         {
                             GameManager.Instance.isGetDropSkill = true;
-                            Messenger.Broadcast("ChangeSkill", DropManager.Instance.CurrentSkillInfo.skillPrefab);
-                            PlayerTable.Instance.skillCD = DropManager.Instance.CurrentSkillInfo.skillCd;
+                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo.skillPrefab);
+                            PlayerTable.Instance.skillCD = CurrentSkillInfo.skillCd;
                             Destroy(gameObject);                            
                         });
                     }
@@ -107,7 +113,7 @@ public class Drop : MonoBehaviour
                                     if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
                                         PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                                     Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                                }
+                                }                                                              
                                 break;
                             case "Def(Clone)":                               
                                 GameManager.Instance.ShowMissonTips(GDModeData.Instance.BuffTime + "s内获得<color=blue>" + GDModeData.Instance.addDef + "</color>点防御加成!");

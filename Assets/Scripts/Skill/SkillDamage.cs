@@ -12,7 +12,7 @@ public class SkillDamage : MonoBehaviour
     {
         #region ³Ô¼¦Ä£Ê½
         if (GameManager.Instance.isGodWarMode)
-            SkillArea = 10;
+            addArea = 10;
         else
             addArea = 0;
         #endregion
@@ -23,7 +23,7 @@ public class SkillDamage : MonoBehaviour
     }
     public void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(transform.position, SkillArea);
+        Gizmos.DrawWireSphere(transform.position, SkillArea + addArea);
     }
 
     public void SkillDamageCheck(float count = 1)

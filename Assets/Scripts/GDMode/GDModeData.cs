@@ -66,6 +66,9 @@ public class GDModeData : ScriptableObject
     [Header("吃鸡模式相机差距")]
     public float ArmOffset = 15f;
 
+    [Header("吃鸡模式道具刷新时间")]
+    public float AutoDropTime = 60f;
+
     [Header("吃鸡模式buff持续时间")]
     public float BuffTime = 15f;
 

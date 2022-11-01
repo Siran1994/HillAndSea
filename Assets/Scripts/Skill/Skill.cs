@@ -39,6 +39,8 @@ public class Skill : MonoBehaviour
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 8f + new Vector3(0, 8, 0);
                 else if (SkillName == "±ùËª´Ì»÷")
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward + new Vector3(0, 1f, 0);
+                else if (SkillName == "ºü»ð")
+                    SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 8f + new Vector3(0, 3f, 0);
                 else
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 10 + new Vector3(0, 1f, 0);
 

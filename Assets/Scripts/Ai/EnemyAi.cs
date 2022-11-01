@@ -525,9 +525,9 @@ public class EnemyAi : BaseAi
         SetFreeSkill(1);
         PlaySound(atk);
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
-        {
+        {            
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                   new Vector3(transform.position.x, transform.position.y, transform.position.z) + transform.forward,
+                   PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
                    Quaternion.identity);
             float damage = 0;
             if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)

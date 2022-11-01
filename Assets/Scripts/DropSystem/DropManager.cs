@@ -24,8 +24,9 @@ public class DropManager : MonoBehaviour
     public GameObject[] BuffItemPrefab;
 
     public GameObject DropEffect;
-    public SkillInfo CurrentSkillInfo;
-   
+    public GameObject HpEffect;
+
+
 
     #region 蛋掉落
     public void EggDropOut(Vector3 pos)
@@ -74,8 +75,7 @@ public class DropManager : MonoBehaviour
             {
                 switch (dropItmeList[i].dropType)
                 {                   
-                    case DropType.技能://技能掉落
-                        CurrentSkillInfo = skillTable.skillInfos[Random.Range(17, skillTable.skillInfos.Length)];                       
+                    case DropType.技能://技能掉落                                          
                         CreateItem(DropType.技能, SkillItemPrefab, pos);
                         break;
                     case DropType.Buff://Buff掉落                       
@@ -93,12 +93,14 @@ public class DropManager : MonoBehaviour
                         pos,
                         Quaternion.identity);       
         go.GetComponent<Drop>().dropType = dropType;
+        if (dropType == DropType.技能)
+            go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(17, skillTable.skillInfos.Length)];
         go.transform.localScale = Vector3.zero;
         #region 吃鸡模式
         if (GameManager.Instance.isGodWarMode)
-            go.transform.DOScale(Vector3.one * 5, 0.3f);
+            go.transform.DOScale(Vector3.one * 4, 0.3f);
         else
-            go.transform.DOScale(Vector3.one * 2, 0.3f);
+            go.transform.DOScale(Vector3.one * 1.5f, 0.3f);
         #endregion
         go.transform.position = pos + new Vector3(Random.Range(-5f, 5f), 1f, Random.Range(-5f, 5f));
         Destroy(go, 30);
