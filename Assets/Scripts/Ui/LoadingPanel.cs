@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
@@ -9,7 +10,7 @@ public class LoadingPanel : MonoBehaviour
     public static LoadingPanel Instance;
 
     public Image BgImg;
-    public Sprite[] sprites;
+    public Sprite[] Bgs;
 
     public GameObject NorLoad;  
     public Text title;
@@ -20,7 +21,8 @@ public class LoadingPanel : MonoBehaviour
     public Text Desc;
     public Text Count;
     public Transform PlayerHeadIconList;
-
+    public Sprite[] HeadPortrait;
+    public Image[] HeadPortraitImgs;
     private void OnEnable()
     {
         progress.fillAmount = 0;
@@ -35,7 +37,7 @@ public class LoadingPanel : MonoBehaviour
         {
             NorLoad.SetActive(true);
             GdLoad.SetActive(false);           
-            BgImg.sprite = sprites[0];
+            BgImg.sprite = Bgs[0];
             progress.fillAmount = 0;
             progress.DOFillAmount(1, 2)
            .SetEase(Ease.Linear)
@@ -48,7 +50,7 @@ public class LoadingPanel : MonoBehaviour
         {
             NorLoad.SetActive(false);
             GdLoad.SetActive(true);
-            BgImg.sprite = sprites[1];
+            BgImg.sprite = Bgs[1];
         }
     }
 
@@ -61,7 +63,7 @@ public class LoadingPanel : MonoBehaviour
             NorLoad.SetActive(true);
             GdLoad.SetActive(false);
             progress.fillAmount = 0;
-            BgImg.sprite = sprites[0];
+            BgImg.sprite = Bgs[0];
             progress.DOFillAmount(1, 1)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
@@ -73,8 +75,51 @@ public class LoadingPanel : MonoBehaviour
         {
             NorLoad.SetActive(false);
             GdLoad.SetActive(true);
-            BgImg.sprite = sprites[1];
+            BgImg.sprite = Bgs[1];
         }
     }
-    
+    //吃鸡加载
+    public void ShowLoadingPanel(string desc, int loadType = 2)
+    {
+        gameObject.SetActive(true);
+        if (loadType == 2)
+        {
+            NorLoad.SetActive(false);
+            GdLoad.SetActive(true);
+            BgImg.sprite = Bgs[1];
+
+            StartCoroutine(InitHeadPortrait());
+        }
+    }
+    IEnumerator InitHeadPortrait()
+    {
+        for (int i = 0; i < HeadPortraitImgs.Length; i++)
+        {
+            HeadPortraitImgs[i].enabled = true;
+            if (i == 0)
+                HeadPortraitImgs[i].sprite = PlayerTable.Instance.headPortrait;
+            else
+                HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
+            ConnectAni(i);
+            Count.text = 31 + i + "/" + 40;
+            yield return new WaitForSeconds(Random.Range(0.5f,1.5f));
+        }
+        gameObject.SetActive(false);
+    }
+
+    void ConnectAni(int index)
+    {
+        switch (index % 2)
+        {
+            case 0:
+                Desc.text = "等待其他剑魂归位.";
+                break;
+            case 1:
+                Desc.text = "等待其他剑魂归位..";
+                break;
+            case 2:
+                Desc.text = "等待其他剑魂归位...";
+                break;
+        }       
+    }
 }

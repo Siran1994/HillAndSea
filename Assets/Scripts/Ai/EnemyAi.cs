@@ -153,9 +153,10 @@ public class EnemyAi : BaseAi
             scale = GDModeData.Instance.EnemyVolumeCount;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
             currentEnemyInfo.lv = GDModeData.Instance.Lv;
-            currentEnemyInfo.hp = GDModeData.Instance.Hp;
-            currentEnemyInfo.maxHp = GDModeData.Instance.MaxHp;
-            currentEnemyInfo.atkValue = GDModeData.Instance.Atk;
+            currentEnemyInfo.hp = GDModeData.Instance.m_Hp;
+            currentEnemyInfo.maxHp = GDModeData.Instance.m_MaxHp;
+            currentEnemyInfo.atkValue = GDModeData.Instance.m_Atk;
+            currentEnemyInfo.def = GDModeData.Instance.m_Def;
             currentEnemyInfo.walkSpeed = GDModeData.Instance.walkSpeed;
             currentEnemyInfo.runSpeed = GDModeData.Instance.MonsterRunSpeed;
             currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
