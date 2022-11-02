@@ -212,6 +212,7 @@ public class BossDoor : MonoBehaviour
         if (Effect)
             Effect.SetActive(true);
         PlayerCtrl.Instance.canMove = false;
+        PlayerCtrl.Instance.isGod = true;
         MusicManager.Instance.PlaySound(25);
     }
 
@@ -225,6 +226,7 @@ public class BossDoor : MonoBehaviour
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel("³Ô¼¦Ä£Ê½");
         SceneCtrl.Instance.BigScene.SetActive(IsBack);
         PlayerCtrl.Instance.canMove = true;
+        PlayerCtrl.Instance.isGod = false;
         SceneCtrl.Instance.InitScene();        
     }
 }

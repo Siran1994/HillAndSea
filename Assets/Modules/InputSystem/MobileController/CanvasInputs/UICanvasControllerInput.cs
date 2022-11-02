@@ -50,6 +50,7 @@ public class UICanvasControllerInput : MonoBehaviour
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
             EvolveBtn.gameObject.SetActive(!isGDMode);
+            EvolveBtn.enabled = !isGDMode;
             EatBtn.gameObject.SetActive(!isGDMode);
             SkillBtn.gameObject.SetActive(!isGDMode);
             UseText.gameObject.SetActive(isGDMode);

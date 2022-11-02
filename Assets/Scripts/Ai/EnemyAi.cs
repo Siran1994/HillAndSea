@@ -184,7 +184,7 @@ public class EnemyAi : BaseAi
         boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
         SetEnemyState(AIState.Idle);
         currentWSpeed = currentEnemyInfo.walkSpeed;
-        currentRSpeed = currentEnemyInfo.runSpeed;
+        currentRSpeed = currentEnemyInfo.runSpeed;       
         TmpatkType = currentEnemyInfo.enemyAtkType;
     }
 
@@ -213,7 +213,6 @@ public class EnemyAi : BaseAi
                     ShowAi(false);
                 else
                     ShowAi(true);
-
             }
         }
     }

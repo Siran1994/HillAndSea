@@ -29,7 +29,7 @@ public class GDModeUi : MonoBehaviour
                 SceneCtrl.Instance.ReturnBigScene();
             },false);            
         });
-        UpdateCountUi();                 
+        TimeManager.DelayCallBack(3f, delegate { UpdateCountUi(); });                      
     }
 
     private void OnEnable()

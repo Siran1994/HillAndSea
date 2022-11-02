@@ -12,6 +12,11 @@ public class DropManager : MonoBehaviour
     public bool isEnableDropSystem = false;
     [Header("普通模式是否开启掉落系统")]
     public bool isEnableNorMode = true;
+
+    public float HpBuffRate = 0.5f;
+    public float DefBuffRate = 0.3f;
+    public float AtkBuffRate = 0.2f;
+
     private void Awake()
     {
         Instance = this;
@@ -78,8 +83,14 @@ public class DropManager : MonoBehaviour
                     case DropType.技能://技能掉落                                          
                         CreateItem(DropType.技能, SkillItemPrefab, pos);
                         break;
-                    case DropType.Buff://Buff掉落                       
-                        CreateItem(DropType.Buff, BuffItemPrefab[Random.Range(0, BuffItemPrefab.Length)], pos);
+                    case DropType.Buff://Buff掉落   
+                        float buffRate = Random.Range(0, 100) * 0.01f;
+                        if (buffRate >= 0 && buffRate <= 0.5f)
+                            CreateItem(DropType.Buff, BuffItemPrefab[0], pos);
+                        else if (buffRate > 0.5 && buffRate <= 0.7f)
+                            CreateItem(DropType.Buff, BuffItemPrefab[1], pos);
+                        else
+                            CreateItem(DropType.Buff, BuffItemPrefab[2], pos);
                         break;                    
                 }
             }                

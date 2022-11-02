@@ -6,6 +6,9 @@ using Random = UnityEngine.Random;
 public class DropBorn : MonoBehaviour
 {
     public float skillRate = 0.3f;
+    public float HpBuffRate = 0.5f;
+    public float DefBuffRate = 0.3f;
+    public float AtkBuffRate = 0.2f;
     BoxCollider boxCollider;
     private void Start()
     {
@@ -26,7 +29,15 @@ public class DropBorn : MonoBehaviour
         if (tmpRate <= skillRate)
             CreateItem(DropType.¼¼ÄÜ, DropManager.Instance.SkillItemPrefab, pos);
         else
-            CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[Random.Range(0, DropManager.Instance.BuffItemPrefab.Length)], pos);
+        {
+            float buffRate = Random.Range(0, 100) * 0.01f;
+            if (buffRate >= 0 && buffRate <= 0.5f)
+                CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[0], pos);
+            else if (buffRate > 0.5 && buffRate <= 0.7f)
+                CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[1], pos);
+            else
+                CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[2], pos);
+        }            
         yield return new WaitForSeconds(0.1f);
     }
     void CreateItem(DropType dropType, GameObject dropObj, Vector3 pos)

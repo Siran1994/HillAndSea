@@ -27,15 +27,15 @@ public class PlayerModelCtrl : MonoBehaviour
         else
             Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
 
-        #region 吃鸡模式
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        {
-            if (isGDMode)
-                Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
-            else
-                Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-        });
-        #endregion
+        //#region 吃鸡模式
+        //Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        //{
+        //    if (isGDMode)
+        //        Messenger.Broadcast("EnableSkill", false, skill.SkillName, skill.SkillImg);
+        //    else
+        //        Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+        //});
+        //#endregion
     }
 
     public void AttackEvent()//玩家开始攻击
@@ -168,11 +168,11 @@ public class PlayerModelCtrl : MonoBehaviour
                              {
                                  if (CurrentEnemy.dissolve)
                                  {
-                                     CurrentEnemy.dissolve.DoFade(delegate { },
-                                                                      delegate
-                                                                      {
-                                                                          Destroy(CurrentEnemy.gameObject);
-                                                                      });
+                                     CurrentEnemy.dissolve.DoFade(
+                                    delegate {},
+                                    delegate {Destroy(CurrentEnemy.gameObject);});
+                                     TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
+                                    
                                  }
                                  else
                                      Destroy(CurrentEnemy.gameObject,1);

@@ -105,8 +105,17 @@ public class LoadingPanel : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(0.5f,1.5f));
         }
         gameObject.SetActive(false);
+        Init();
     }
 
+    void Init()
+    {
+        for (int i = 0; i < HeadPortraitImgs.Length; i++)
+        {
+            HeadPortraitImgs[i].sprite = null;
+            HeadPortraitImgs[i].enabled = false;           
+        }
+    }
     void ConnectAni(int index)
     {
         switch (index % 2)
