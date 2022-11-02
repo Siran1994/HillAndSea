@@ -23,10 +23,8 @@ public class UiManager : MonoBehaviour
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
-    public Transform ModelNode;
-
-    public GameObject LoadingPanel;
-    public Image Progress;
+    public Transform ModelNode;    
+    
 
     private void Init()
     {
@@ -35,8 +33,7 @@ public class UiManager : MonoBehaviour
         DrawPanel.gameObject.SetActive(false);
         SelectPanel.SetActive(false);
         LuckyGetPanel.SetActive(false);
-        HatchPanel.SetActive(false);
-        LoadingPanel.SetActive(false);     
+        HatchPanel.SetActive(false);        
     }
 
     private void Awake()
@@ -47,8 +44,7 @@ public class UiManager : MonoBehaviour
     {
 
         HatchProgress.fillAmount = 0;
-        tips.text = "当前孵化进度:0%";
-        Progress.fillAmount = 0;
+        tips.text = "当前孵化进度:0%";      
 
         ADManager._instance.onEvent("enterGame");
         if (PlayerPrefs.GetInt("GameOver", 0) == 1)
@@ -132,11 +128,7 @@ public class UiManager : MonoBehaviour
         {
              ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
-            LoadingPanel.SetActive(true);
-            Progress.DOFillAmount(1, 1f).OnComplete(delegate
-            {
-                LevelMgr.LoadNextLv(2);               
-            });
+            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate { LevelMgr.Instance.LoadNextLv(2); });            
         });        
     }
 

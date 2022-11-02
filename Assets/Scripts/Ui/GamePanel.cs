@@ -99,6 +99,8 @@ public class GamePanel : MonoBehaviour
         {
             TmpData.TmpHp = PlayerTable.Instance.hp;
             TmpData.TmpMaxHp = PlayerTable.Instance.maxHp;
+            TmpData.TmpAtk = PlayerTable.Instance.atkValue;
+            TmpData.TmpDef = PlayerTable.Instance.def;
 
             if (isGDMode)
             {
@@ -107,12 +109,16 @@ public class GamePanel : MonoBehaviour
                 hpProgress.fillAmount = 1;
                 PlayerTable.Instance.hp = GDModeData.Instance.Hp;
                 PlayerTable.Instance.maxHp = GDModeData.Instance.MaxHp;
+                PlayerTable.Instance.atkValue = GDModeData.Instance.Atk;
+                PlayerTable.Instance.def = GDModeData.Instance.Def;
             }
             else
             {
                 PlayerTable.Instance.hp = TmpData.TmpHp;
                 PlayerTable.Instance.maxHp = TmpData.TmpMaxHp;
-                lvText.text = "等级 " + PlayerTable.Instance.lv;
+                PlayerTable.Instance.atkValue = TmpData.TmpAtk;
+                PlayerTable.Instance.def = TmpData.TmpDef;
+                lvText.text = "等级 " + PlayerTable.Instance.lv;                
                 hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
                 hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
                 expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;

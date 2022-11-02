@@ -1,6 +1,5 @@
-using DG.Tweening;
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class SkillDamage : MonoBehaviour
 {
     public float SkillArea = 2.5f;
@@ -11,10 +10,13 @@ public class SkillDamage : MonoBehaviour
     private void OnEnable()
     {
         #region 吃鸡模式
-        if (GameManager.Instance.isGodWarMode)
-            addArea = 10;
-        else
-            addArea = 0;
+        if (SceneManager.GetActiveScene().buildIndex != 1)
+        {
+            if (GameManager.Instance.isGodWarMode)
+                addArea = 10;
+            else
+                addArea = 0;
+        }        
         #endregion
         if (isDelay)
             TimeManager.DelayCallBack(delayTime, delegate { SkillDamageCheck(damageRate); });
@@ -72,7 +74,13 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Enemy"))
                 {                    
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
-                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * count;
+                    #region 吃鸡模式
+                    float damage = 0;
+                    if (GameManager.Instance.isGodWarMode)
+                        damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * GDModeData.Instance.SkillDamageRate * Random.Range(0.85f, 1.15f) * count;
+                    else
+                        damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * count;
+                    #endregion
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     CurrentEnemy.UpdateEnemyHp(damage);

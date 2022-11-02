@@ -595,6 +595,30 @@ public class TmpData
             PlayerPrefs.SetFloat("TmpMaxHp", value);
             PlayerPrefs.Save();
         }
-    }   
+    }
+    public static float TmpAtk
+    {
+        get
+        {
+            return PlayerPrefs.GetFloat("TmpAtk", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetFloat("TmpAtk", value);
+            PlayerPrefs.Save();
+        }
+    }
+    public static float TmpDef
+    {
+        get
+        {
+            return PlayerPrefs.GetFloat("TmpDef", 0);
+        }
+        set
+        {
+            PlayerPrefs.SetFloat("TmpDef", value);
+            PlayerPrefs.Save();
+        }
+    }
 }
 

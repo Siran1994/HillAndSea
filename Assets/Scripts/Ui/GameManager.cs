@@ -13,9 +13,7 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;            
     }  
-    //加载界面
-    public GameObject LoadingPanel;
-    public Image progress;
+   
 
     //胜利界面
     public GameObject WinPanel;
@@ -42,9 +40,8 @@ public class GameManager : MonoBehaviour
 
     private void Init()
     {
-        ADManager._instance.onEvent("enterGameInterface");       
-        progress.fillAmount = 0;        
-        LoadingPanel.SetActive(false);
+        ADManager._instance.onEvent("enterGameInterface");            
+       
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);       
         BossFightPanel.gameObject.SetActive(false);
@@ -58,11 +55,7 @@ public class GameManager : MonoBehaviour
         ADManager._instance.onEvent("clickReborn");
         PlayerPrefs.SetInt("isFirstGame", 1);
         PlayerPrefs.SetInt("isHaveRole", 0);
-        LoadingPanel.SetActive(true);
-        progress.fillAmount = 0;
-        progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f))
-        .SetEase(Ease.Linear)
-        .OnComplete(delegate
+        LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
         {
             PlayerPrefs.SetInt("ScoIsDead", 0);
             PlayerPrefs.SetInt("ApeIsDead", 0);
@@ -71,8 +64,8 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("FoxIsDead", 0);
             PlayerPrefs.SetInt("FireSwordEnable", 0);
             PlayerPrefs.SetInt("GameOver", 1);
-            LevelMgr.LoadNextLv(1);           
-        });
+            LevelMgr.Instance.LoadNextLv(1);
+        });       
     }  
 
     private void Start()
@@ -144,34 +137,28 @@ public class GameManager : MonoBehaviour
              ADManager._instance.onEvent("clickReborn");
             PlayerPrefs.SetInt("isFirstGame", 1);
             PlayerPrefs.SetInt("isHaveRole", 0);
-            LoadingPanel.SetActive(true);
-            progress.fillAmount = 0;
-            progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f))
-            .SetEase(Ease.Linear)
-            .OnComplete(delegate
+            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
             {
                 PlayerPrefs.SetInt("ScoIsDead", 0);
                 PlayerPrefs.SetInt("ApeIsDead", 0);
                 PlayerPrefs.SetInt("DarIsDead", 0);
                 PlayerPrefs.SetInt("KunIsDead", 0);
                 PlayerPrefs.SetInt("FoxIsDead", 0);
-                LevelMgr.LoadNextLv(1);
+                LevelMgr.Instance.LoadNextLv(1);
                 PlayerPrefs.SetInt("GameOver", 1);
-            });
+            });           
         });
         
         ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
-            LoadingPanel.SetActive(true);
-            progress.fillAmount = 0;
             Debug.Log("死亡时等级: " + PlayerTable.Instance.lv);
             DeadPunishment(PlayerTable.Instance.lv);
-            progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
-            {               
-                LevelMgr.LoadNextLv(1);
-            });
+            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
+            {
+                LevelMgr.Instance.LoadNextLv(1);
+            });            
         });
         AdReceiveBtn.onClick.AddListener(delegate 
         {
@@ -184,9 +171,7 @@ public class GameManager : MonoBehaviour
                 });
             }
             else
-            {
                 Revive();
-            }           
         });      
     }
     // 看视频复活
@@ -214,17 +199,7 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.isGod = false;
             });
         });
-    }
-    
-    public void ShowLoadingPanel()
-    {
-        progress.fillAmount = 0;
-        LoadingPanel.SetActive(true);
-        progress.DOFillAmount(1, UnityEngine.Random.Range(1, 2.5f)).OnComplete(delegate
-        {
-            LoadingPanel.SetActive(false);
-        });
-    }
+    }  
 
     #region 提示模块
     [Header("[吐司提示]")]
@@ -244,9 +219,8 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-
+    #region 内存回收
     float interval = 50;
-
     private void LateUpdate()
     {
         if (Time.frameCount % interval == 0)
@@ -254,7 +228,7 @@ public class GameManager : MonoBehaviour
             GC.Collect();
         }      
     }
-
+    #endregion 
     public void EggPopPanelAct()
     {
         TimeManager.DelayCallBack(5f, delegate

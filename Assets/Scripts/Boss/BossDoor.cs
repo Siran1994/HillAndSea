@@ -219,7 +219,7 @@ public class BossDoor : MonoBehaviour
     {
         if (Effect)
             Effect.SetActive(false);
-        GameManager.Instance.ShowLoadingPanel();
+        LevelMgr.Instance.loadingPanel.ShowLoadingPanel();
         SceneCtrl.Instance.BigScene.SetActive(IsBack);
         PlayerCtrl.Instance.canMove = true;
         SceneCtrl.Instance.InitScene();        

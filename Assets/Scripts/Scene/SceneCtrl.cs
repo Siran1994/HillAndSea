@@ -46,7 +46,7 @@ public class SceneCtrl : MonoBehaviour
         Messenger.AddListener("EnterBossScene", (int SceneId) =>
         {
             PlayerPrefs.SetInt("InBossRoom", 1);
-            GameManager.Instance.ShowLoadingPanel();
+            LevelMgr.Instance.loadingPanel.ShowLoadingPanel();
             BigScene.SetActive(false);
             characterController.enabled = false;
             PlayerCtrl.Instance.canMove = true;
@@ -222,7 +222,7 @@ public class SceneCtrl : MonoBehaviour
     public void ReturnBigScene()
     {
         MusicManager.Instance.PlaySound(12);
-        GameManager.Instance.ShowLoadingPanel();
+        LevelMgr.Instance.loadingPanel.ShowLoadingPanel();
         PlayerCtrl.Instance.canMove = true;
         BigScene.SetActive(true);        
         InitScene();

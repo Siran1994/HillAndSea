@@ -26,6 +26,9 @@ public class GDModeData : ScriptableObject
     [Header("吃鸡模式攻击力")]
     public float Atk = 2000f;
 
+    [Header("吃鸡模式技能伤害倍率")]
+    public float SkillDamageRate = 1.5f;
+
     [Header("吃鸡模式血量")]
     public float Hp = 20000f;
 
