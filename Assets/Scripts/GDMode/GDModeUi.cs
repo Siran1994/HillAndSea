@@ -21,9 +21,10 @@ public class GDModeUi : MonoBehaviour
 
         ExitModeBtn.onClick.AddListener(delegate
         {
-            Messenger.Broadcast("EnterGDMode", false);
+            MusicManager.Instance.PlaySound(12);
             GameManager.Instance._Popup.ShowPopup("退出副本", "退出副本将不会保留当前数据,确定?", delegate 
             {
+                Messenger.Broadcast("EnterGDMode", false);
                 GameManager.Instance.isGodWarMode = false;               
                 gameObject.SetActive(false);
                 SceneCtrl.Instance.ReturnBigScene();

@@ -111,9 +111,10 @@ public class LoadingPanel : MonoBehaviour
             }          
             ConnectAni(i);
             Count.text = 31 + i + "/" + 40;
-            yield return new WaitForSeconds(Random.Range(0.5f,1.5f));
+            yield return new WaitForSeconds(Random.Range(0.3f,1.1f));
         }
         gameObject.SetActive(false);
+        PlayerCtrl.Instance.isGod = false;
         Init();
     }    
 

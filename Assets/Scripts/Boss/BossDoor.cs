@@ -7,9 +7,10 @@ public class BossDoor : MonoBehaviour
     public Transform BornPoint;  
 
     private void OnTriggerEnter(Collider other)
-    {
+    {       
         if (other.CompareTag("Player"))
-        {          
+        {
+            PlayerCtrl.Instance.isGod = true;
             string bs_name = "";
             string sc_name = "";
             string hint = "";         
@@ -189,7 +190,7 @@ public class BossDoor : MonoBehaviour
                                     CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 500;
                                     SceneCtrl.Instance.skybox.material = SceneCtrl.Instance.skyboxMate[3];
                                     GameManager.Instance.isGodWarMode = true;
-                                    Messenger.Broadcast("EnterGDMode", true);
+                                    Messenger.Broadcast("EnterGDMode", true);                                   
                                     PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });                               
@@ -208,14 +209,18 @@ public class BossDoor : MonoBehaviour
         }           
     }
 
+    private void OnTriggerExit(Collider other)
+    {        
+        if (other.CompareTag("Player"))
+            PlayerCtrl.Instance.isGod = false;
+    }
     void ShowEffect()
     {
         if (animator)
             animator.CrossFade("Chuansng", 0, 0, 0);
         if (Effect)
             Effect.SetActive(true);
-        PlayerCtrl.Instance.canMove = false;
-        PlayerCtrl.Instance.isGod = true;
+        PlayerCtrl.Instance.canMove = false;       
         MusicManager.Instance.PlaySound(25);
     }
 
@@ -228,8 +233,7 @@ public class BossDoor : MonoBehaviour
         else
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel("³Ô¼¦Ä£Ê½");
         SceneCtrl.Instance.BigScene.SetActive(IsBack);
-        PlayerCtrl.Instance.canMove = true;
-        PlayerCtrl.Instance.isGod = false;
+        PlayerCtrl.Instance.canMove = true;       
         SceneCtrl.Instance.InitScene();        
     }
 }

@@ -1,0 +1,764 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!200 &20000000
+ShaderVariantCollection:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ShaderVariants
+  m_Shaders:
+  - first: {fileID: 10770, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: UNITY_HDR_ON
+        passType: 0
+      - keywords: UNITY_UI_ALPHACLIP
+        passType: 0
+  - first: {fileID: 66, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 46, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _EMISSION
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _EMISSION
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH UNITY_HDR_ON
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _EMISSION
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _EMISSION
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _EMISSION _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _EMISSION _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _ALPHATEST_ON
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _ALPHATEST_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHATEST_ON _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _ALPHATEST_ON _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _ALPHATEST_ON _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _ALPHATEST_ON _EMISSION
+          _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _EMISSION
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _ALPHABLEND_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _EMISSION _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHAPREMULTIPLY_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _METALLICGLOSSMAP _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _METALLICGLOSSMAP _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _EMISSION _METALLICGLOSSMAP _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _EMISSION _METALLICGLOSSMAP
+          _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _METALLICGLOSSMAP _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _EMISSION _METALLICGLOSSMAP
+          _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _METALLICGLOSSMAP _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _METALLICGLOSSMAP _NORMALMAP
+          _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+        passType: 4
+      - keywords: DIRECTIONAL
+        passType: 5
+      - keywords: POINT
+        passType: 5
+      - keywords: DIRECTIONAL SHADOWS_SCREEN
+        passType: 5
+      - keywords: DIRECTIONAL SHADOWS_SCREEN _EMISSION
+        passType: 5
+      - keywords: DIRECTIONAL UNITY_HDR_ON
+        passType: 5
+      - keywords: DIRECTIONAL _NORMALMAP
+        passType: 5
+      - keywords: POINT _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL SHADOWS_SCREEN _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL _ALPHATEST_ON
+        passType: 5
+      - keywords: DIRECTIONAL _ALPHATEST_ON _EMISSION _NORMALMAP _WINDQUALITY_NONE
+        passType: 5
+      - keywords: DIRECTIONAL _ALPHABLEND_ON
+        passType: 5
+      - keywords: POINT _ALPHABLEND_ON
+        passType: 5
+      - keywords: POINT _ALPHABLEND_ON _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL _ALPHAPREMULTIPLY_ON
+        passType: 5
+      - keywords: DIRECTIONAL _METALLICGLOSSMAP _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL _METALLICGLOSSMAP _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+        passType: 5
+      - keywords: POINT _METALLICGLOSSMAP _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+        passType: 5
+      - keywords: DIRECTIONAL SHADOWS_SCREEN _METALLICGLOSSMAP _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+        passType: 5
+      - keywords: SHADOWS_DEPTH
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHATEST_ON
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _ALPHATEST_ON
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHABLEND_ON
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHAPREMULTIPLY_ON
+        passType: 8
+      - keywords: SHADOWS_DEPTH _METALLICGLOSSMAP
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _METALLICGLOSSMAP
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHABLEND_ON _METALLICGLOSSMAP
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON _METALLICGLOSSMAP
+        passType: 8
+      - keywords: SHADOWS_DEPTH _METALLICGLOSSMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+        passType: 8
+  - first: {fileID: 103, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: UNITY_HDR_ON
+        passType: 0
+  - first: {fileID: 104, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: _SUNDISK_HIGH_QUALITY
+        passType: 0
+  - first: {fileID: 200, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: _ALPHABLEND_ON _GLOSSYREFLECTIONS_OFF _SPECULARHIGHLIGHTS_OFF
+        passType: 0
+      - keywords: _ALPHABLEND_ON _FADING_ON _REQUIRE_UV2 _USEDEPTH_ON
+        passType: 0
+  - first: {fileID: 203, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 207, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 210, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH VERTEXLIGHT_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN VERTEXLIGHT_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHATEST_ON _METALLICGLOSSMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _ALPHATEST_ON _METALLICGLOSSMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _METALLICGLOSSMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _EMISSION _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHATEST_ON _EMISSION _METALLICGLOSSMAP
+          _NORMALMAP _SPECGLOSSMAP
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHABLEND_ON _EMISSION _METALLICGLOSSMAP
+          _NORMALMAP
+        passType: 4
+      - keywords: SHADOWS_DEPTH _ALPHATEST_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHATEST_ON
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHABLEND_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHATEST_ON _METALLICGLOSSMAP
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHATEST_ON _METALLICGLOSSMAP
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHABLEND_ON _METALLICGLOSSMAP
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON _METALLICGLOSSMAP
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON _ALPHABLEND_ON _EMISSION _NORMALMAP
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHATEST_ON _EMISSION _METALLICGLOSSMAP _NORMALMAP
+          _SPECGLOSSMAP
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON _ALPHATEST_ON _EMISSION _METALLICGLOSSMAP
+          _NORMALMAP _SPECGLOSSMAP
+        passType: 8
+      - keywords: 
+        passType: 13
+      - keywords: _ALPHATEST_ON
+        passType: 13
+  - first: {fileID: 211, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 4
+      - keywords: _ALPHATEST_ON
+        passType: 4
+      - keywords: _ALPHABLEND_ON
+        passType: 4
+      - keywords: _ALPHABLEND_ON _COLOROVERLAY_ON
+        passType: 4
+      - keywords: _FADING_ON
+        passType: 4
+      - keywords: _ALPHABLEND_ON _FADING_ON
+        passType: 4
+      - keywords: _ALPHABLEND_ON _EMISSION _FADING_ON
+        passType: 4
+      - keywords: _FADING_ON _REQUIRE_UV2
+        passType: 4
+      - keywords: _ALPHABLEND_ON _EMISSION _FADING_ON _REQUIRE_UV2
+        passType: 4
+      - keywords: SHADOWS_DEPTH _ALPHATEST_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHATEST_ON
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHABLEND_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHAPREMULTIPLY_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON _REQUIRE_UV2
+        passType: 8
+      - keywords: SHADOWS_DEPTH _ALPHABLEND_ON _COLOROVERLAY_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHABLEND_ON _COLOROVERLAY_ON
+        passType: 8
+      - keywords: PROCEDURAL_INSTANCING_ON SHADOWS_DEPTH _ALPHAPREMULTIPLY_ON _COLOROVERLAY_ON
+        passType: 8
+  - first: {fileID: 10500, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 8
+  - first: {fileID: 10501, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 8
+  - first: {fileID: 10502, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 8
+  - first: {fileID: 10504, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON
+        passType: 5
+      - keywords: 
+        passType: 8
+      - keywords: INSTANCING_ON
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH
+        passType: 8
+  - first: {fileID: 10506, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: _NORMALMAP
+        passType: 0
+      - keywords: UNITY_HDR_ON _NORMALMAP
+        passType: 0
+  - first: {fileID: 10503, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _NORMALMAP
+        passType: 4
+      - keywords: INSTANCING_ON POINT _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN _NORMALMAP
+        passType: 5
+  - first: {fileID: 10505, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _NORMALMAP
+        passType: 4
+      - keywords: INSTANCING_ON POINT _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN _NORMALMAP
+        passType: 5
+      - keywords: 
+        passType: 8
+      - keywords: INSTANCING_ON
+        passType: 8
+      - keywords: INSTANCING_ON _NORMALMAP
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _NORMALMAP
+        passType: 8
+  - first: {fileID: 9000, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 9001, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 9002, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 9003, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 9004, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 9007, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 9101, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 9103, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 10624, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON
+        passType: 5
+      - keywords: INSTANCING_ON POINT
+        passType: 5
+      - keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN
+        passType: 5
+      - keywords: DIRECTIONAL INSTANCING_ON _NORMALMAP
+        passType: 5
+      - keywords: INSTANCING_ON POINT _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN _NORMALMAP
+        passType: 5
+  - first: {fileID: 10625, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON
+        passType: 5
+      - keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN
+        passType: 5
+      - keywords: 
+        passType: 8
+      - keywords: INSTANCING_ON
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH
+        passType: 8
+  - first: {fileID: 10626, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: _NORMALMAP
+        passType: 0
+  - first: {fileID: 10623, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _NORMALMAP
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON _NORMALMAP
+        passType: 5
+      - keywords: INSTANCING_ON POINT _NORMALMAP
+        passType: 5
+      - keywords: DIRECTIONAL INSTANCING_ON SHADOWS_SCREEN _NORMALMAP
+        passType: 5
+      - keywords: 
+        passType: 8
+      - keywords: INSTANCING_ON
+        passType: 8
+      - keywords: INSTANCING_ON _NORMALMAP
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _NORMALMAP
+        passType: 8
+      - keywords: INSTANCING_ON _NORMALMAP
+        passType: 13
+  - first: {fileID: 10720, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 14000, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 8
+      - keywords: INSTANCING_ON _WINDQUALITY_NONE
+        passType: 8
+  - first: {fileID: 14001, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: _WINDQUALITY_NONE
+        passType: 8
+  - first: {fileID: 14002, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _WINDQUALITY_NONE
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _WINDQUALITY_NONE
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+          _WINDQUALITY_NONE
+        passType: 4
+      - keywords: DIRECTIONAL INSTANCING_ON LIGHTPROBE_SH SHADOWS_SCREEN _NORMALMAP
+          _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A _WINDQUALITY_NONE
+        passType: 4
+      - keywords: DIRECTIONAL _WINDQUALITY_NONE
+        passType: 5
+      - keywords: POINT _WINDQUALITY_NONE
+        passType: 5
+      - keywords: DIRECTIONAL SHADOWS_SCREEN _WINDQUALITY_NONE
+        passType: 5
+      - keywords: DIRECTIONAL LOD_FADE_PERCENTAGE _WINDQUALITY_NONE
+        passType: 5
+      - keywords: DIRECTIONAL SHADOWS_SCREEN _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+          _WINDQUALITY_NONE
+        passType: 5
+      - keywords: INSTANCING_ON _WINDQUALITY_NONE
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _WINDQUALITY_NONE
+        passType: 8
+      - keywords: INSTANCING_ON _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A _WINDQUALITY_NONE
+        passType: 8
+      - keywords: INSTANCING_ON SHADOWS_DEPTH _NORMALMAP _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+          _WINDQUALITY_NONE
+        passType: 8
+  - first: {fileID: 18001, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 18002, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 18004, guid: 0000000000000000f000000000000000, type: 0}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 54f68e9aecd426844a7b16bcf20aad7b, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN VERTEXLIGHT_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _EMISSION _WINDQUALITY_FASTEST
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN _EMISSION _WINDQUALITY_FASTEST
+        passType: 4
+  - first: {fileID: 4800000, guid: 1f188647a75b39045b5196ba330c3add, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _INVERSEDIRECTION_ON _INVERSEWAVES_ON
+          _RADIALWAVES_ON _USEDISPWAVES_ON _USEFAKEREFLECTION_ON _USEMASK_ON _USERADIALMASK_ON
+          _USEREFLECTION_ON
+        passType: 4
+      - keywords: DIRECTIONAL _INVERSEDIRECTION_ON _INVERSEWAVES_ON _RADIALWAVES_ON
+          _USEDISPWAVES_ON _USEFAKEREFLECTION_ON _USEMASK_ON _USERADIALMASK_ON _USEREFLECTION_ON
+        passType: 5
+      - keywords: POINT _INVERSEDIRECTION_ON _INVERSEWAVES_ON _RADIALWAVES_ON _USEDISPWAVES_ON
+          _USEFAKEREFLECTION_ON _USEMASK_ON _USERADIALMASK_ON _USEREFLECTION_ON
+        passType: 5
+      - keywords: _INVERSEDIRECTION_ON _INVERSEWAVES_ON _RADIALWAVES_ON _USEDISPWAVES_ON
+          _USEFAKEREFLECTION_ON _USEMASK_ON _USERADIALMASK_ON _USEREFLECTION_ON
+        passType: 8
+      - keywords: SHADOWS_DEPTH _INVERSEDIRECTION_ON _INVERSEWAVES_ON _RADIALWAVES_ON
+          _USEDISPWAVES_ON _USEFAKEREFLECTION_ON _USEMASK_ON _USERADIALMASK_ON _USEREFLECTION_ON
+        passType: 8
+  - first: {fileID: 4800000, guid: 74ef9576d9446cd47aa079f45b844feb, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 17f3e80406929b64f90154b46d4f453c, type: 3}
+    second:
+      variants:
+      - keywords: _ALPHABLEND_ON
+        passType: 4
+  - first: {fileID: 4800000, guid: 3c30d1a2a85b9d4499dfc9ebea9ade8b, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: 
+        passType: 8
+  - first: {fileID: 4800000, guid: b68b99c2e57cef4419465c63c527201b, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: bd6af5d577c618947b73aa60db554e51, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 36121c42b945b624fb938cb9637f28d0, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 56bedbcbfe68e1345a5e87fe73790dab, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH
+        passType: 4
+  - first: {fileID: 4800000, guid: 8c2cf25938ad10e488af128db712bc21, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH SHADOWS_SCREEN VERTEXLIGHT_ON
+        passType: 4
+      - keywords: SHADOWS_DEPTH
+        passType: 8
+  - first: {fileID: 4800000, guid: fb2e39275576ae5439a7cf5e62ea1cb1, type: 3}
+    second:
+      variants:
+      - keywords: UNITY_HDR_ON
+        passType: 0
+  - first: {fileID: 4800000, guid: 1e0f1dbb082984a56a302f21ebbccc21, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 8f82d0b2dabfe634ba15302572a79bff, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 1bc9b14ff230e2242b248daff64546f6, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 6eb86e4931b506a408fd1477edec61ea, type: 3}
+    second:
+      variants:
+      - keywords: ADDITIVECONFIG_ON ALPHAFADEINPUTSTREAM_ON ALPHAFADE_ON COLORRAMPGRAD_ON
+          COLORRAMP_ON GLOW_ON
+        passType: 0
+      - keywords: ADDITIVECONFIG_ON GLOW_ON PREMULTIPLYCOLOR_ON
+        passType: 0
+      - keywords: ADDITIVECONFIG_ON GLOW_ON HSV_ON MASK_ON PREMULTIPLYCOLOR_ON SHAPE1DISTORT_ON
+        passType: 0
+      - keywords: ADDITIVECONFIG_ON DOODLE_ON GLOW_ON HSV_ON MASK_ON PREMULTIPLYCOLOR_ON
+          SHAPE1DISTORT_ON SHAPE2_ON WAVEUV_ON
+        passType: 0
+  - first: {fileID: 4800000, guid: 13a43378542625f489f7c1c85ba6a4c4, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH
+        passType: 4
+  - first: {fileID: 4800000, guid: 145bae762d8de8f4c8fb1b284128fae7, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: _TOGGLESWITCH0_ON _USETEXTURECOLOR_ON
+        passType: 0
+  - first: {fileID: 4800000, guid: a94def2acffda4e4bb6a001369871457, type: 3}
+    second:
+      variants:
+      - keywords: _USEDEPTH_ON
+        passType: 0
+  - first: {fileID: 4800000, guid: fea6d98214cdf6a4dbf053c0070e54e1, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 9fe369639c8078e4baabb30604c81ab5, type: 3}
+    second:
+      variants:
+      - keywords: _USEDEPTH_ON
+        passType: 0
+  - first: {fileID: 4800000, guid: 47a26899f1db4a248a5836c9e345cfae, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: 9fcbb735800f51f4496e87cc6ece3e83, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+  - first: {fileID: 4800000, guid: b309b09653e5aeb458755d0763613288, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER_RGBA _BLENDMODE_ADD _DISABLE_SSR
+          _MAINTEXTURELAYER_RGBA _MASKTEXTURELAYER_ALPHA _NORMALMAP_TANGENT_SPACE
+          _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: POINT _ALPHALAYER_RGBA _BLENDMODE_ADD _DISABLE_SSR _MAINTEXTURELAYER_RGBA
+          _MASKTEXTURELAYER_ALPHA _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+        passType: 5
+  - first: {fileID: 4800000, guid: 07513da48c7a0174f989813b951c454d, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER_RED _BLENDMODE_ADD _DISABLE_SSR
+          _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_RED _NORMALMAP_TANGENT_SPACE
+          _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER_GREEN _BLENDMODE_ADD _DISABLE_SSR
+          _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_GREEN _NORMALMAP_TANGENT_SPACE
+          _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER_BLUE _BLENDMODE_ADD _DISABLE_SSR
+          _MAINTEXTURELAYER_BLUE _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER_ALPHA _BLENDMODE_ADD _DISABLE_SSR
+          _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_RGBA _NORMALMAP_TANGENT_SPACE
+          _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER_ALPHA _BLENDMODE_ADD _DISABLE_SSR
+          _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_ALPHA _NORMALMAP_TANGENT_SPACE
+          _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER_BLUE _BLENDMODE_ADD _DISABLE_SSR
+          _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_ALPHA _MASKTEXTURELAYER_BLUE
+          _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER1_ALPHA _ALPHALAYER_MASKTEXTURE
+          _BLENDMODE_ADD _DISABLE_SSR _DOUBLESIDED_ON _ENABLE_FOG_ON_TRANSPARENT
+          _MAINTEXTURELAYER_RGBA _MASKTEXTURELAYER_BLUE _MASKTEXTURE_ALPHA _NORMALMAP_TANGENT_SPACE
+          _SURFACE_TYPE_TRANSPARENT _USEMASK_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER1_ALPHA _ALPHALAYER_MASKTEXTURE
+          _BLENDMODE_ADD _DISABLE_SSR _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_RED
+          _MASKTEXTURELAYER_BLUE _MASKTEXTURE_ALPHA _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+          _USEMASK_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER1_ALPHA _ALPHALAYER_MASKTEXTURE
+          _BLENDMODE_ADD _DISABLE_SSR _DOUBLESIDED_ON _ENABLE_FOG_ON_TRANSPARENT
+          _MAINTEXTURELAYER_RED _MASKTEXTURELAYER_BLUE _MASKTEXTURE_ALPHA _NORMALMAP_TANGENT_SPACE
+          _SURFACE_TYPE_TRANSPARENT _USEMASK_ON
+        passType: 4
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER1_ALPHA _ALPHALAYER_MASKTEXTURE
+          _BLENDMODE_ADD _DISABLE_SSR _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_BLUE
+          _MASKTEXTURELAYER_BLUE _MASKTEXTURE_ALPHA _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+          _USEMASK_ON
+        passType: 4
+      - keywords: POINT _ALPHALAYER_ALPHA _BLENDMODE_ADD _DISABLE_SSR _ENABLE_FOG_ON_TRANSPARENT
+          _MAINTEXTURELAYER_ALPHA _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+        passType: 5
+      - keywords: POINT _ALPHALAYER_RED _MAINTEXTURELAYER_RED _MASKTEXTURELAYER_RGBA
+        passType: 5
+      - keywords: POINT _ALPHALAYER_GREEN _MAINTEXTURELAYER_GREEN _MASKTEXTURELAYER_RGBA
+        passType: 5
+      - keywords: POINT _ALPHALAYER_BLUE _MAINTEXTURELAYER_BLUE _MASKTEXTURELAYER_RGBA
+        passType: 5
+      - keywords: POINT _ALPHALAYER_ALPHA _MAINTEXTURELAYER_RGBA _MASKTEXTURELAYER_RGBA
+        passType: 5
+      - keywords: POINT _ALPHALAYER_BLUE _MAINTEXTURELAYER_ALPHA _MASKTEXTURELAYER_BLUE
+        passType: 5
+      - keywords: POINT _ALPHALAYER_MASKTEXTURE _MAINTEXTURELAYER_RGBA _MASKTEXTURELAYER_BLUE
+          _USEMASK_ON
+        passType: 5
+      - keywords: POINT _ALPHALAYER_MASKTEXTURE _MAINTEXTURELAYER_BLUE _MASKTEXTURELAYER_BLUE
+          _USEMASK_ON
+        passType: 5
+  - first: {fileID: 4800000, guid: 9f35e324228597a4d8f389374abfa4ba, type: 3}
+    second:
+      variants:
+      - keywords: DIRECTIONAL LIGHTPROBE_SH _ALPHALAYER1_ALPHA _ALPHALAYER_ALPHA
+          _BLENDMODE_ALPHA _DISABLE_SSR _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_RED
+          _MASKTEXTURELAYER_BLUE _MASKTEXTURE_ALPHA _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+        passType: 4
+      - keywords: POINT _ALPHALAYER1_ALPHA _ALPHALAYER_ALPHA _BLENDMODE_ALPHA _DISABLE_SSR
+          _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_RED _MASKTEXTURELAYER_BLUE
+          _MASKTEXTURE_ALPHA _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+        passType: 5
+      - keywords: _ALPHALAYER1_ALPHA _ALPHALAYER_ALPHA _BLENDMODE_ALPHA _DISABLE_SSR
+          _ENABLE_FOG_ON_TRANSPARENT _MAINTEXTURELAYER_RED _MASKTEXTURELAYER_BLUE
+          _MASKTEXTURE_ALPHA _NORMALMAP_TANGENT_SPACE _SURFACE_TYPE_TRANSPARENT
+        passType: 8

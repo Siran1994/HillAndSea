@@ -31,7 +31,7 @@ public class PlayerModelCtrl : MonoBehaviour
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
             if (isGDMode)
-                addArea = 10;
+                addArea = 15;
             else
                 addArea = 0;
         });

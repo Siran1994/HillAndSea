@@ -9,6 +9,8 @@ public class SkillDamage : MonoBehaviour
     int addArea = 0;
     private void OnEnable()
     {
+        if (isDes)
+            return;
         #region ³Ô¼¦Ä£Ê½
         if (SceneManager.GetActiveScene().buildIndex != 1)
         {
@@ -25,11 +27,15 @@ public class SkillDamage : MonoBehaviour
     }
     public void OnDrawGizmos()
     {
+        if (isDes)
+            return;
         Gizmos.DrawWireSphere(transform.position, SkillArea + addArea);
     }
 
     public void SkillDamageCheck(float count = 1)
     {
+        if (isDes)
+            return;
         CheckEnemy(count);
         CheckEgg(count);
         CheckHand(count);
@@ -175,5 +181,11 @@ public class SkillDamage : MonoBehaviour
                 }
             }
         }
-    }     
+    }
+
+    bool isDes = false;
+    private void OnDestroy()
+    {
+        isDes = true;        
+    }
 }

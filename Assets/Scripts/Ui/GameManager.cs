@@ -1,8 +1,6 @@
-using DG.Tweening;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -12,9 +10,7 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;            
-    }  
-   
-
+    } 
     //Ê¤Àû½çÃæ
     public GameObject WinPanel;
     public Button ResumeBtn;
@@ -76,7 +72,6 @@ public class GameManager : MonoBehaviour
         {
             Invoke("OpenHaoping", 900);
         }
-
         Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
          {
              itemPanel.gameObject.SetActive(isShow);
@@ -182,7 +177,11 @@ public class GameManager : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
-            PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+            if (isGodWarMode)
+                PlayerTable.Instance.hp = GDModeData.Instance.MaxHp;
+            else
+                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+
             Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
 
             TimeManager.DelayCallBack(0.3f, delegate
