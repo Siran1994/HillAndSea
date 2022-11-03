@@ -57,10 +57,7 @@ public class GDModeData : ScriptableObject
     public float runSpeed = 20f;
 
     [Header("怪物跑步速度")]
-    public float MonsterRunSpeed = 30f;
-
-    [Header("玩家体型倍数")]
-    public float VolumeCount = 4f;
+    public float MonsterRunSpeed = 30f; 
 
     [Header("怪物体型倍数")]
     public float EnemyVolumeCount = 8f;

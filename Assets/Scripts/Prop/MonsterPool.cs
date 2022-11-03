@@ -23,7 +23,8 @@ public class MonsterData
     public float atkValue;//攻击力
     public float def;//防御   
     public float runSpeed;//奔跑速度  
-    public Vector3 originalScale;//初始比例大小   
+    public Vector3 originalScale;//初始比例大小 
+    public Vector3 gdModeScale = new Vector3(4, 4, 4);//吃鸡模式比例大小
     public float cameraHight; //相机高度  
     public float cameraDis;//相机距离
     public float cameraOffset;//相机偏移值

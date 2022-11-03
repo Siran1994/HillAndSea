@@ -93,11 +93,18 @@ public class GamePanel : MonoBehaviour
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-
+        if (TmpData.TmpHp != 0)
+            PlayerTable.Instance.hp = TmpData.TmpHp;
+        if (TmpData.TmpMaxHp != 0)
+            PlayerTable.Instance.maxHp = TmpData.TmpMaxHp;
+        if (TmpData.TmpAtk != 0)
+            PlayerTable.Instance.atkValue = TmpData.TmpAtk;
+        if (TmpData.TmpDef != 0)
+            PlayerTable.Instance.def = TmpData.TmpDef;
         TmpData.TmpHp = PlayerTable.Instance.hp;
         TmpData.TmpMaxHp = PlayerTable.Instance.maxHp;
         TmpData.TmpAtk = PlayerTable.Instance.atkValue;
-        TmpData.TmpDef = PlayerTable.Instance.def;
+        TmpData.TmpDef = PlayerTable.Instance.def;       
         #region 吃鸡模式       
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
@@ -121,7 +128,8 @@ public class GamePanel : MonoBehaviour
                 hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
                 hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
                 expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-            }           
+            }
+            Debug.Log("当前玩家攻击力: " + PlayerTable.Instance.atkValue);
         });
         #endregion
         Debug.Log("当前玩家攻击力: " + PlayerTable.Instance.atkValue);

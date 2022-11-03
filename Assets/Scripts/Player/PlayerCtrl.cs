@@ -119,7 +119,7 @@ public class PlayerCtrl : MonoBehaviour
             {                
                 PlayerModel.transform.localScale = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).originalScale;
                 RunSpeed = GDModeData.Instance.runSpeed;
-                transform.localScale = Vector3.one * GDModeData.Instance.VolumeCount;                
+                transform.localScale =  PlayerTable.Instance.gdModeScale;                
             }               
             else
             {              

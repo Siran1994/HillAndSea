@@ -12,6 +12,24 @@ public class GDEnemyBorn : MonoBehaviour
         {
             EnemyBorn();
         });
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        {
+            if (isGDMode)
+            {
+                EnemyBorn();
+            }
+            else
+            {
+                for (int i = 0; i < EnemyBornList.Length; i++)
+                {
+                    if (EnemyBornList[i].transform.childCount > 0)
+                    {
+                        Destroy(EnemyBornList[i].transform.GetChild(0).gameObject);
+                    }
+                    EnemyBornList[i].SetActive(false);
+                }
+            }
+        });
     }
 
     void EnemyBorn()

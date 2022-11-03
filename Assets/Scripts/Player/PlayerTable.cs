@@ -91,6 +91,11 @@ public class PlayerTable : ScriptableObject
         get { return PlayerPrefsTool.GetVector3("originalScale"); }
         set { PlayerPrefsTool.SetVector3("originalScale", value); PlayerPrefsTool.Save(); }
     }
+    public Vector3 gdModeScale
+    {
+        get { return PlayerPrefsTool.GetVector3("gdModeScale"); }
+        set { PlayerPrefsTool.SetVector3("gdModeScale", value); PlayerPrefsTool.Save(); }
+    }
     public float cameraHight
     {
         get { return PlayerPrefs.GetFloat("cameraHight", 2); }
@@ -217,6 +222,7 @@ public class PlayerTable : ScriptableObject
         def += GetMonsterData(stateType, monsterId).def;      
         runSpeed = GetMonsterData(stateType, monsterId).runSpeed;
         originalScale = GetMonsterData(stateType, monsterId).originalScale;
+        gdModeScale = GetMonsterData(stateType, monsterId).gdModeScale;
         cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
         cameraOffset = GetMonsterData(stateType, monsterId).cameraOffset;

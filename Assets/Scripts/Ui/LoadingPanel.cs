@@ -4,7 +4,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
-
 public class LoadingPanel : MonoBehaviour
 {
     public static LoadingPanel Instance;
@@ -93,27 +92,39 @@ public class LoadingPanel : MonoBehaviour
     }
     IEnumerator InitHeadPortrait()
     {
+        HeadPortraitImgs.SortRandom<Image>();
+
         for (int i = 0; i < HeadPortraitImgs.Length; i++)
         {
             HeadPortraitImgs[i].enabled = true;
             if (i == 0)
+            {
                 HeadPortraitImgs[i].sprite = PlayerTable.Instance.headPortrait;
+                HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(true);
+                HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().DOFillAmount(1, 1f);
+            }               
             else
+            {
                 HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
+                HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(true);
+                HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().DOFillAmount(1, 1f);
+            }          
             ConnectAni(i);
             Count.text = 31 + i + "/" + 40;
             yield return new WaitForSeconds(Random.Range(0.5f,1.5f));
         }
         gameObject.SetActive(false);
         Init();
-    }
+    }    
 
     void Init()
     {
         for (int i = 0; i < HeadPortraitImgs.Length; i++)
         {
             HeadPortraitImgs[i].sprite = null;
-            HeadPortraitImgs[i].enabled = false;           
+            HeadPortraitImgs[i].enabled = false;
+            HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(false);
+            HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().fillAmount = 0;
         }
     }
     void ConnectAni(int index)

@@ -7,8 +7,8 @@ public class PlayerModelCtrl : MonoBehaviour
     public Transform AtkPos;
     public float AtkRadius = 2.5f;
     public GameObject SkillGo;
-    public Skill skill;    
-
+    public Skill skill;
+    int addArea = 0;
     #region 帧事件
     private void Start()
     {
@@ -27,16 +27,17 @@ public class PlayerModelCtrl : MonoBehaviour
         else
             Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
 
-        //#region 吃鸡模式
-        //Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        //{
-        //    if (isGDMode)
-        //        Messenger.Broadcast("EnableSkill", false, skill.SkillName, skill.SkillImg);
-        //    else
-        //        Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-        //});
-        //#endregion
+        #region 吃鸡模式
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        {
+            if (isGDMode)
+                addArea = 10;
+            else
+                addArea = 0;
+        });
+        #endregion
     }
+
 
     public void AttackEvent()//玩家开始攻击
     {
@@ -79,9 +80,9 @@ public class PlayerModelCtrl : MonoBehaviour
     public void OnDrawGizmos()
     {
         if (PlayerTable.Instance.lv >= 60)
-            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f));
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f) + addArea);
         else
-            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius);
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius + addArea);
     }   
     bool isFirst = true;
 
@@ -95,7 +96,7 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             Collider[] colliders;
             if (PlayerTable.Instance.lv >= 60)
-                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f), 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f)+addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             else
                 colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             if (colliders.Length > 0)
