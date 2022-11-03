@@ -195,9 +195,12 @@ public class BossDoor : MonoBehaviour
                                 });                               
                                 break;
                         }
-                        TimeManager.DelayCallBack(2, delegate
+                        TimeManager.DelayCallBack(3, delegate
                         {
-                            MusicManager.Instance.PlayMusic(3, 0);                           
+                            if (GameManager.Instance.isGodWarMode)
+                                MusicManager.Instance.PlayMusic(6, 0);
+                            else
+                                MusicManager.Instance.PlayMusic(3, 0);
                         });
                     });                    
                 },false,true);

@@ -639,8 +639,7 @@ public class EnemyAi : BaseAi
                 }
             }
         }
-    }   
-
+    }
     private void PlayHurtAnim()
     {
         if (canShowHurt)
@@ -710,7 +709,6 @@ public class EnemyAi : BaseAi
                     OutDoor.transform.localPosition = new Vector3(transform.localPosition.x, 0.2f, transform.localPosition.z);
             });
         }
-
         if (isChaseAi)
             isHavedChaseAi = false;
     }
@@ -756,8 +754,6 @@ public class EnemyAi : BaseAi
         yield return new WaitForSeconds(0.5f);
         SetEnemyState(AIState.Patrol);
     }
-
-
     void AutoLifeBack()//×Ô¶¯»Ö¸´
     {
         if (currentEnemyInfo.hp < currentEnemyInfo.maxHp)
