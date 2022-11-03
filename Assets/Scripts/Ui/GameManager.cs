@@ -181,7 +181,7 @@ public class GameManager : MonoBehaviour
                 PlayerTable.Instance.hp = GDModeData.Instance.MaxHp;
             else
                 PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-
+           
             Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
 
             TimeManager.DelayCallBack(0.3f, delegate
@@ -189,7 +189,7 @@ public class GameManager : MonoBehaviour
                 MusicManager.Instance.PlaySound(24);
                 PlayerCtrl.Instance._animator.Play("Blend Tree");
                 PlayerCtrl.Instance.canMove = true;
-                Messenger.Broadcast("InitData");
+                Messenger.Broadcast("UpdatePlayerHp");
                 PlayerCtrl.Instance.isDie = false;
                 ShowMissonTips("重生3秒内处于无敌状态!");
             });

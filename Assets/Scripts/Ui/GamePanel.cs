@@ -48,18 +48,18 @@ public class GamePanel : MonoBehaviour
 
     private void Start()
     {
-        InitData();
+        UpDatePlayerInfo();
         Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});//播放受击动画
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
-        Messenger.AddListener("UpDatePlayerInfo", delegate { InitData(); });//更新玩家信息    
-        Messenger.AddListener("InitData", () => { InitData();});
+        Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息           
         Messenger.AddListener("Eating", delegate { PlayerEat(); });
-        Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶        
+        Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) => { UpdateGDModeData(isGDMode); });//进入吃鸡模式
     }
 
-    void InitData()//初始化玩家信息
+    void UpDatePlayerInfo()//初始化玩家信息
     {
         HeadProtrait.sprite= PlayerTable.Instance.headPortrait;
         switch (PlayerTable.Instance.classInfo)
@@ -93,6 +93,7 @@ public class GamePanel : MonoBehaviour
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+
         if (TmpData.TmpHp != 0)
             PlayerTable.Instance.hp = TmpData.TmpHp;
         if (TmpData.TmpMaxHp != 0)
@@ -104,41 +105,38 @@ public class GamePanel : MonoBehaviour
         TmpData.TmpHp = PlayerTable.Instance.hp;
         TmpData.TmpMaxHp = PlayerTable.Instance.maxHp;
         TmpData.TmpAtk = PlayerTable.Instance.atkValue;
-        TmpData.TmpDef = PlayerTable.Instance.def;       
-        #region 吃鸡模式       
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+        TmpData.TmpDef = PlayerTable.Instance.def;        
+    }
+
+    void UpdateGDModeData(bool isGDMode)
+    {
+        if (isGDMode)
         {
-            if (isGDMode)
-            {
-                lvText.text = "等级 " + GDModeData.Instance.Lv;
-                expProgress.fillAmount = 0;
-                hpProgress.fillAmount = 1;
-                PlayerTable.Instance.hp = GDModeData.Instance.Hp;
-                PlayerTable.Instance.maxHp = GDModeData.Instance.MaxHp;
-                PlayerTable.Instance.atkValue = GDModeData.Instance.Atk;
-                PlayerTable.Instance.def = GDModeData.Instance.Def;
-            }
-            else
-            {
-                PlayerTable.Instance.hp = TmpData.TmpHp;
-                PlayerTable.Instance.maxHp = TmpData.TmpMaxHp;
-                PlayerTable.Instance.atkValue = TmpData.TmpAtk;
-                PlayerTable.Instance.def = TmpData.TmpDef;
-                lvText.text = "等级 " + PlayerTable.Instance.lv;                
-                hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-                hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
-                expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-            }
-            Debug.Log("当前玩家攻击力: " + PlayerTable.Instance.atkValue);
-        });
-        #endregion
-        Debug.Log("当前玩家攻击力: " + PlayerTable.Instance.atkValue);
-    }   
+            lvText.text = "等级 " + GDModeData.Instance.Lv;
+            expProgress.fillAmount = 0;
+            hpProgress.fillAmount = 1;
+            PlayerTable.Instance.hp = GDModeData.Instance.Hp;
+            PlayerTable.Instance.maxHp = GDModeData.Instance.MaxHp;
+            PlayerTable.Instance.atkValue = GDModeData.Instance.Atk;
+            PlayerTable.Instance.def = GDModeData.Instance.Def;
+        }
+        else
+        {
+            PlayerTable.Instance.hp = TmpData.TmpHp;
+            PlayerTable.Instance.maxHp = TmpData.TmpMaxHp;
+            PlayerTable.Instance.atkValue = TmpData.TmpAtk;
+            PlayerTable.Instance.def = TmpData.TmpDef;
+            lvText.text = "等级 " + PlayerTable.Instance.lv;
+            hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+            expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+        }        
+    }
     private void UpdatePlayerHp()//更新玩家血量
-    {        
+    {
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         if (hurtProgress.fillAmount != hpProgress.fillAmount)
-            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);        
     }
   
     public static float rate = 1f;
@@ -193,11 +191,7 @@ public class GamePanel : MonoBehaviour
                 if (expProgress.fillAmount >= 1)//升级
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
-                    PlayerCtrl.Instance.ModelNode);
-                    ////体型增大
-                    //if (PlayerTable.Instance.lv <= 60)
-                    //    PlayerTable.Instance.originalScale += OtherSetting.Instance.ScaleRate * count;
-                    //PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
+                    PlayerCtrl.Instance.ModelNode);           
 
                     TimeManager.DelayCallBack(1f, delegate
                     {
@@ -220,8 +214,7 @@ public class GamePanel : MonoBehaviour
             {
                 MonsterInfoObj.SetActive(true);
                 MonsterHurtProgress.fillAmount = 1;
-            }
-           // MonsterHeadIcon.sprite = enemyInfo.headPortrait;
+            }           
             MonsterName.text = enemyInfo.aiName;
             MonsterLv.text = "Lv:" + enemyInfo.lv.ToString();
 
@@ -274,7 +267,7 @@ public class GamePanel : MonoBehaviour
 
                          Messenger.Broadcast("BigUpSuccess");
 
-                         InitData();
+                         UpDatePlayerInfo();
 
                          ShowClassInfo(
                              PlayerTable.Instance.monsterName,

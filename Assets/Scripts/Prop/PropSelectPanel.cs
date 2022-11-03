@@ -145,15 +145,7 @@ public class PropSelectPanel : MonoBehaviour
 
         PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
         if (PropData.reduceSkillCD >= 0.8f)
-            PropData.reduceSkillCD = 0.8f;        
-
-        //Debug.Log("技能CD:" + PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD));
-        //Debug.Log("技能伤害系数:" + PlayerTable.Instance.skillDamage);
-        //Debug.Log("移动速度:" + PlayerTable.Instance.runSpeed);
-        //Debug.Log("怪物体积:" + PlayerTable.Instance.originalScale);
-        //Debug.Log("怪物攻击力:" + PlayerTable.Instance.atkValue);
-        //Debug.Log("怪物防御:" + PlayerTable.Instance.def);
-        //Debug.Log("怪物最大血量:" + PlayerTable.Instance.maxHp);
+            PropData.reduceSkillCD = 0.8f;       
     }
     public void ShowSelectUi(int index)
     {
