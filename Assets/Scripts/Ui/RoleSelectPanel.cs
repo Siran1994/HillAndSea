@@ -40,8 +40,7 @@ public class RoleSelectPanel : MonoBehaviour
             if (PlayerTable.Instance.coin >= roleItems[1].price)
             {
                 PlayerTable.Instance.coin -= roleItems[1].price;
-                Messenger.Broadcast("UpdateCoin");
-                PlayerCtrl.Instance.isGod = false;
+                Messenger.Broadcast("UpdateCoin");                
                 Messenger.Broadcast("StartBigUp", roleItems[1].index);
                 ShowSelectUi(1);
             }
@@ -61,8 +60,7 @@ public class RoleSelectPanel : MonoBehaviour
             if (PlayerTable.Instance.coin >= roleItems[2].price)
             {
                 PlayerTable.Instance.coin -= roleItems[2].price;
-                Messenger.Broadcast("UpdateCoin");
-                PlayerCtrl.Instance.isGod = false;
+                Messenger.Broadcast("UpdateCoin");                
                 Messenger.Broadcast("StartBigUp", roleItems[2].index);
                 ShowSelectUi(2);
             }
@@ -100,8 +98,7 @@ public class RoleSelectPanel : MonoBehaviour
         
         CloseBtn.onClick.AddListener(delegate 
         {
-            transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
-            PlayerCtrl.Instance.isGod = false;
+            transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });            
             PlayerCtrl.Instance.canMove = true;
             Messenger.Broadcast("CanBigUp");
             if (PlayerTable.Instance.lv >= 60)
@@ -138,8 +135,8 @@ public class RoleSelectPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        MusicManager.Instance.PlaySound(29);
         PlayerCtrl.Instance.isGod = true;
+        MusicManager.Instance.PlaySound(29);        
         if (ADManager._instance.isNotTapTap)
         {
             ADManager._instance.showInsertDelay(0.8f, 13);
@@ -166,8 +163,11 @@ public class RoleSelectPanel : MonoBehaviour
         InitRoleItem();      
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }   
-
+    }
+    private void OnDisable()
+    {
+        PlayerCtrl.Instance.isGod = false;
+    }
     public void ShowSelectUi(int index)
     {
         for (int i = 0; i < roleItems.Length; i++)
@@ -185,8 +185,7 @@ public class RoleSelectPanel : MonoBehaviour
     }
     void ClosePanel()
     {
-        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });        
-        PlayerCtrl.Instance.isGod = false;
+        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });       
         for (int i = 0; i < roleItems.Length; i++)
         {
             roleItems[i].SelectUi.gameObject.SetActive(false);
@@ -269,21 +268,13 @@ public class RoleSelectPanel : MonoBehaviour
 
     // 视频回调奖励，进化成稀有异兽
     private void RoleEvolve(int index)
-    {
-        PlayerCtrl.Instance.isGod = true;
+    {        
         ADManager._instance.showVideo(() =>
-        {
-            PlayerCtrl.Instance.isGod = false;
+        {            
             Messenger.Broadcast("StartBigUp", roleItems[index].index);
             ShowSelectUi(index);
         });
     }
-
-    //// 编辑器界面调用，看视频进化成稀有异兽
-    //public void WatchVideoToEvolve()
-    //{
-    //    RoleEvolve(roleSelectIndex);
-    //}
 
     // 视频回调奖励，刷新选择列表
     private void RefreshRole()
@@ -310,11 +301,9 @@ public class RoleSelectPanel : MonoBehaviour
             }
         }
         else
-        {
-            PlayerCtrl.Instance.isGod = true;
+        {            
             ADManager._instance.showVideo(() =>
             {
-                PlayerCtrl.Instance.isGod = false;
                 switch (TmpStateType)
                 {
                     case StateType.猛兽:

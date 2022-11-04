@@ -9,7 +9,7 @@ public class Lightting : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
+            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                             new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                             Quaternion.identity);
 

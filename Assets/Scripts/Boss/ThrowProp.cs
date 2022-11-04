@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 public enum SkillType 
 {
@@ -22,26 +20,23 @@ public class ThrowProp : MonoBehaviour
             transform.position = Vector3.MoveTowards(transform.position,targetPos,Time.deltaTime*speed);
             if (transform.position == targetPos)
             {
-                GameObject effect;
-              //  AssetsManager.instance.RecycleEffect(transform.name, gameObject);
+                GameObject effect;              
                 if (skillType == SkillType.Fire)
                 {
-                    effect = Instantiate(Resources.Load<GameObject>("Effect/FireExplosionDirectionalHR"));                    
+                    effect = Instantiate(EffectTable.Instance.GetEffect(11));                    
                     effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
                     effect.transform.position = targetPos;
                     GroundFire();
                 }
                 else if(skillType==SkillType.Poisonous)
                 {
-                    effect = Instantiate(Resources.Load<GameObject>("Effect/PoisonousFog"));
-                   // effect = AssetsManager.instance.GetEffect("PoisonousFog");
+                    effect = Instantiate(EffectTable.Instance.GetEffect(13));                   
                     effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
                     effect.transform.position = targetPos;
                 }
                 else if(skillType==SkillType.Stone)
                 {
-                    effect = Instantiate(Resources.Load<GameObject>("Effect/Smoke"));
-                    //effect = AssetsManager.instance.GetEffect("Smoke");
+                    effect = Instantiate(EffectTable.Instance.GetEffect(10));                    
                     effect.transform.position =new Vector3(targetPos.x,targetPos.y+1,targetPos.z);
                 }
                 move = false;
@@ -51,8 +46,7 @@ public class ThrowProp : MonoBehaviour
     }
     private void GroundFire()
     {
-        GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/FireFieldHR"));
-       // GameObject groundFire= AssetsManager.instance.GetEffect("FireFieldHR");
+        GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(12));      
         groundFire.transform.localEulerAngles = new Vector3(-90,0,0);
         groundFire.transform.position = targetPos;
     }

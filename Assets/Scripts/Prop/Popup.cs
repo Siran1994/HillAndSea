@@ -17,8 +17,7 @@ public class Popup : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             transform.DOScale(Vector3.zero, 0.3f)
-            .OnComplete(delegate { gameObject.SetActive(false); });
-            PlayerCtrl.Instance.isGod = false;
+            .OnComplete(delegate { gameObject.SetActive(false); });            
         });
     }
 
@@ -30,6 +29,10 @@ public class Popup : MonoBehaviour
         transform.DOScale(Vector3.one, 0.3f);
     }
 
+    private void OnDisable()
+    {
+        PlayerCtrl.Instance.isGod = false;
+    }
     public void ShowPopup(string title,string tips, Action callBack, bool isVideo = true, bool hasCloseBtn = true)
     {
         // 关闭或开启看视频的Icon
@@ -46,8 +49,7 @@ public class Popup : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             transform.DOScale(Vector3.zero, 0.3f)
             .OnComplete(delegate { gameObject.SetActive(false); });
-            callBack();
-            PlayerCtrl.Instance.isGod = false;
+            callBack();           
             ConfirmBtn.onClick.RemoveAllListeners();
         });
     }

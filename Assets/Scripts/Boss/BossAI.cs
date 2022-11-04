@@ -82,7 +82,7 @@ public class BossAI : BaseAi
         SetBossState(AIState.Idle);
         StartCoroutine("Timer");        
         chaseTarget = player.transform;
-        if (!skillIndicator) skillIndicator = Instantiate(Resources.Load<GameObject>("Effect/SkillArea").GetComponent<SkillIndicator>());
+        if (!skillIndicator) skillIndicator = Instantiate(EffectTable.Instance.GetEffect(1)).GetComponent<SkillIndicator>();
         scale = transform.localScale;
     }
     private void FixedUpdate()
@@ -103,7 +103,7 @@ public class BossAI : BaseAi
         if (!anim.GetBool("isDizzy"))
         {
             SetBossState(AIState.Dizzy);
-            GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Tornado"),transform);
+            GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(5), transform);
             groundFire.transform.localPosition = Vector3.zero;           
         }      
     }
@@ -182,7 +182,7 @@ public class BossAI : BaseAi
                 StopNaviGation();
                 anim.SetBool("isDizzy", true);
                 anim.SetBool("isWalk", false);
-                GameObject effect = Instantiate(Resources.Load<GameObject>("Effect/Dizzy"));
+                GameObject effect = Instantiate(EffectTable.Instance.GetEffect(6));
                 effect.transform.localEulerAngles = new Vector3(0, 0, -90);
                 anim.Play("Dizzy");
                 break;
@@ -333,15 +333,15 @@ public class BossAI : BaseAi
     {      
         PlaySound(skill);
         if (enemyType == EnemyType.»ðÁú)
-            throwProp = Instantiate(Resources.Load<GameObject>("Effect/FireHR"), shotPoint.transform);   
+            throwProp = Instantiate(EffectTable.Instance.GetEffect(7), shotPoint.transform);   
      
         else if (enemyType == EnemyType.¾ÞÐ«)
         {
-            throwProp = Instantiate(Resources.Load<GameObject>("Effect/Poisonous"), shotPoint.transform);             
+            throwProp = Instantiate(EffectTable.Instance.GetEffect(8), shotPoint.transform);             
             throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
         }
         else if (enemyType == EnemyType.ÑªÔ³)
-            throwProp = Instantiate(Resources.Load<GameObject>("Effect/RockCubicA"), shotPoint.transform);        
+            throwProp = Instantiate(EffectTable.Instance.GetEffect(9), shotPoint.transform);        
     }
     private void ThrowProp()
     {       
@@ -383,7 +383,7 @@ public class BossAI : BaseAi
     public void SetEffect(Vector3 vector3)
     {
         hurtPoint.transform.position = vector3;
-        GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Blood"), hurtPoint.transform);
+        GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(0), hurtPoint.transform);
     }
 
     public void Die()
@@ -499,33 +499,29 @@ public class BossAI : BaseAi
     private  void AttackEvent()
     {       
         PlaySound(atk);
-        if (PlayerCtrl.Instance.isGod == false)
+        Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
+        if (enemyType == EnemyType.ÑªÔ³)
         {
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
-            if (enemyType == EnemyType.ÑªÔ³)
+            GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(10), smokePoint.transform);
+            groundFire.transform.SetParent(smokePoint);
+        }
+        if (colliders.Length > 0)
+        {
+            for (int i = 0; i < colliders.Length; i++)
             {
-                GameObject groundFire = Instantiate(Resources.Load<GameObject>("Effect/Smoke"), smokePoint.transform);
-                groundFire.transform.SetParent(smokePoint);
-            }
-            if (colliders.Length > 0)
-            {
-                for (int i = 0; i < colliders.Length; i++)
+                if (colliders[i].CompareTag("Player"))
                 {
-                    if (colliders[i].CompareTag("Player"))
-                    {
-                        GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
-                       new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
-                       Quaternion.identity);
+                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+                   new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
+                   Quaternion.identity);
 
-                        float damage = 0;
-                        if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                            damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
-                        else
-                            damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
-
-                        PlayerCtrl.Instance.UpdatePlayerHp(damage);
-                        return;
-                    }
+                    float damage = 0;
+                    if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                        damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                    else
+                        damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
+                    PlayerCtrl.Instance.UpdatePlayerHp(damage);
+                    return;
                 }
             }
         }

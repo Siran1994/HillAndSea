@@ -209,6 +209,11 @@ public class BossDoor : MonoBehaviour
         }           
     }
 
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.CompareTag("Player"))
+            PlayerCtrl.Instance.isGod = true;
+    }
     private void OnTriggerExit(Collider other)
     {        
         if (other.CompareTag("Player"))

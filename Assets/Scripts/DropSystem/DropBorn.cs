@@ -19,7 +19,7 @@ public class DropBorn : MonoBehaviour
     #region ¼¼ÄÜºÍBuffµôÂä
     public void DropItemOut(Vector3 pos)
     {
-        if (DropManager.Instance.isEnableDropSystem)
+        if (DropManager.Instance.isEnableDropSystem && gameObject.activeInHierarchy)
             StartCoroutine(ItemDropOut(pos));
     }
     IEnumerator ItemDropOut(Vector3 pos)

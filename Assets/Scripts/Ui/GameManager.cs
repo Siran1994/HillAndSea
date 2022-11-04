@@ -182,7 +182,7 @@ public class GameManager : MonoBehaviour
             else
                 PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
            
-            Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);
+            Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);
 
             TimeManager.DelayCallBack(0.3f, delegate
             {

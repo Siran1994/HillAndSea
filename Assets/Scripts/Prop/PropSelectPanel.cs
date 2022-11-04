@@ -28,8 +28,7 @@ public class PropSelectPanel : MonoBehaviour
             if (PlayerTable.Instance.coin >= propItems[1].price)
             {
                 PlayerTable.Instance.coin -= propItems[1].price;
-                Messenger.Broadcast("UpdateCoin");
-                PlayerCtrl.Instance.isGod = false;
+                Messenger.Broadcast("UpdateCoin");                
                 addProp(propCardTable.RareCardPool, propItems[1].index);
                 ShowSelectUi(1);
             }
@@ -47,8 +46,7 @@ public class PropSelectPanel : MonoBehaviour
             if (PlayerTable.Instance.coin >= propItems[2].price)
             {
                 PlayerTable.Instance.coin -= propItems[2].price;
-                Messenger.Broadcast("UpdateCoin");
-                PlayerCtrl.Instance.isGod = false;
+                Messenger.Broadcast("UpdateCoin");                
                 addProp(propCardTable.BestCardPool, propItems[2].index);
                 ShowSelectUi(2);
             }
@@ -163,8 +161,8 @@ public class PropSelectPanel : MonoBehaviour
     }
     private void OnEnable()
     {
-        MusicManager.Instance.PlaySound(29);
         PlayerCtrl.Instance.isGod = true;
+        MusicManager.Instance.PlaySound(29);       
         InitPropItem();        
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
@@ -172,12 +170,14 @@ public class PropSelectPanel : MonoBehaviour
         {
             ADManager._instance.showInsertDelay(0.8f, 2);
         }
-    }  
-
+    }
+    private void OnDisable()
+    {
+        PlayerCtrl.Instance.isGod = false;
+    }
     void ClosePanel()
     {
-        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });      
-        PlayerCtrl.Instance.isGod = false;
+        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });       
         for (int i = 0; i < propItems.Length; i++)
         {
             propItems[i].SelectUi.gameObject.SetActive(false);
@@ -187,11 +187,8 @@ public class PropSelectPanel : MonoBehaviour
     // 视频回调奖励，获得增强属性
     private void AttributeSelect(int index)
     {
-        PlayerCtrl.Instance.isGod = true;        
-
         ADManager._instance.showVideo(() =>
-        {
-            PlayerCtrl.Instance.isGod = false;
+        {            
             if (index == 1)
                 addProp(propCardTable.RareCardPool, propItems[index].index);
             else
@@ -202,11 +199,9 @@ public class PropSelectPanel : MonoBehaviour
 
     // 看视频，刷新属性选择界面, 编辑器界面也有调用
     public void WatchVideoToRefresh()
-    {
-        PlayerCtrl.Instance.isGod = true;
+    {        
         ADManager._instance.showVideo(() =>
-        {
-            PlayerCtrl.Instance.isGod = false;
+        {            
             DisPlayPropInfo();           
         });
     }    

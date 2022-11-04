@@ -45,9 +45,8 @@ public class BtnWave : MonoBehaviour, IPointerDownHandler
         rectTrans = this.transform as RectTransform;
     }
     private Image CreateImage()
-    {
-        Image template = Resources.Load<Image>("UI/WaveUi");
-        Image image = Instantiate(template, transform);
+    {       
+        Image image = Instantiate(EffectTable.Instance.GetEffect(14).GetComponent<Image>(), transform);
         var imageTrans = image.transform;
         imageTrans.localPosition = Vector3.zero;
         imageTrans.localScale = Vector3.zero;

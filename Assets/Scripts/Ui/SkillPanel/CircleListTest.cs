@@ -147,6 +147,7 @@ public class CircleListTest : MonoBehaviour
 
     private void OnEnable()
     {
+        PlayerCtrl.Instance.isGod = true;
         RefreshSkillList();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
@@ -159,10 +160,12 @@ public class CircleListTest : MonoBehaviour
             firstTime = false;
         }
     }
-
+    private void OnDisable()
+    {
+        PlayerCtrl.Instance.isGod = false;
+    }
     public void ClosePanel()
     {
-        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
-        PlayerCtrl.Instance.isGod = false;
+        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });        
     }  
 }

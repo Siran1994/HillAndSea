@@ -155,7 +155,7 @@ public class GamePanel : MonoBehaviour
 
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp), PlayerCtrl.Instance.ModelNode);              
+                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
 
                 TimeManager.DelayCallBack(1f, delegate
                 {
@@ -190,7 +190,7 @@ public class GamePanel : MonoBehaviour
                 expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
                 if (expProgress.fillAmount >= 1)//Éý¼¶
                 {
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.LvUp),
+                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2),
                     PlayerCtrl.Instance.ModelNode);           
 
                     TimeManager.DelayCallBack(1f, delegate
@@ -240,7 +240,7 @@ public class GamePanel : MonoBehaviour
         GameObject effct = null;
         if (effct == null && !ClassProgressObj.activeSelf)
         {
-            effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUping), PlayerCtrl.Instance.ModelNode.parent);
+            effct = Instantiate(EffectTable.Instance.GetEffect(3), PlayerCtrl.Instance.ModelNode.parent);
             effct.transform.localPosition = Vector3.up * 0.3f;
             effct.transform.localScale = Vector3.one * 1.8f;
             ClassProgressObj.SetActive(true);
@@ -250,7 +250,7 @@ public class GamePanel : MonoBehaviour
                  MusicManager.Instance.PlaySound(9);
                  ClassProgressObj.SetActive(false);
                  effct.SetActive(false);
-                 var go = Instantiate(EffectTable.Instance.GetEffect(EffectType.BigUpOver), PlayerCtrl.Instance.ModelNode);
+                 var go = Instantiate(EffectTable.Instance.GetEffect(4), PlayerCtrl.Instance.ModelNode);
 
                  PlayerTable.Instance.lv += 1;
                  PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);                

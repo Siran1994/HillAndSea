@@ -51,8 +51,7 @@ public class SkillIndicator : MonoBehaviour
             ++index;
             material.color=new Color(material.color.r, material.color.g, material.color.b, material.color.a+0.02f);
             projector.material = material;
-        }
-        //CheckDamage(1);
+        }        
     }
     public Vector3 GetSkillPos()
     {
@@ -75,9 +74,7 @@ public class SkillIndicator : MonoBehaviour
     public void CheckDamage(int value)
     {
         gameObject.SetActive(false);
-        Collider[] colliders = Physics.OverlapSphere(transform.position, radius,1 << LayerMask.NameToLayer("Player"));
-        //if (targetAI.enemyType != EnemyType.巨蝎)
-           // SoundManager.instance.PlayAnimalSound(targetAI.sound_skill);
+        Collider[] colliders = Physics.OverlapSphere(transform.position, radius,1 << LayerMask.NameToLayer("Player"));       
         if (colliders.Length > 0)
         {
             nearObj = GameObject.FindGameObjectWithTag("Player").gameObject;          
@@ -87,7 +84,7 @@ public class SkillIndicator : MonoBehaviour
                 if (targetAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
                     damage = targetAI.currentEnemyInfo.atkValue * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
                 else
-                    damage = (targetAI.currentEnemyInfo.atkValue /*- PlayerTable.Instance.def*/) * 1.5f * UnityEngine.Random.Range(0.85f, 1.15f);
+                    damage = (targetAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1.5f * Random.Range(0.85f, 1.15f);
                 PlayerCtrl.Instance.UpdatePlayerHp(damage);
             }
             if (targetAI.enemyType == EnemyType.巨蝎)
@@ -111,8 +108,7 @@ public class SkillIndicator : MonoBehaviour
     }
 
     private void ResurmSpeed()
-    {
-        //GameScene.instance.player.joystick.tmSpeed =oriSpeed;
+    {        
         PlayerCtrl.Instance._speed = oriSpeed;
     }
 }

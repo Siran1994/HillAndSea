@@ -106,7 +106,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 PlaySound(audioHits[Random.Range(0, 3)]);
                 SpeedChangeAni(0.5f);               
                 FrameFrozen(1f);
-                Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood), AtkPos.position, Quaternion.identity);
+                Instantiate(EffectTable.Instance.GetEffect(0), AtkPos.position, Quaternion.identity);
                 if (colliders[0].transform.CompareTag("Prop"))
                 {
                     chaseTarget = colliders[0].gameObject;

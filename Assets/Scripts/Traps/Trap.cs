@@ -38,7 +38,7 @@ public class Trap : MonoBehaviour
             {
                 
                 CameraPlay.EarthQuakeShake(1.2f, 20, 2);
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(EffectType.Blood),
+                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
               new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
               Quaternion.identity);
                 PlayerCtrl.Instance.UpdatePlayerHp(999999);

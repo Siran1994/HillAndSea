@@ -149,8 +149,7 @@ public class ChallengePanel : MonoBehaviour
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 0);
-                    EnterBtn.onClick.RemoveAllListeners();
-                    PlayerCtrl.Instance.isGod = false;                    
+                    EnterBtn.onClick.RemoveAllListeners();                                      
                 });
                 break;
             case 1:
@@ -165,8 +164,7 @@ public class ChallengePanel : MonoBehaviour
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 1);
-                    EnterBtn.onClick.RemoveAllListeners();
-                    PlayerCtrl.Instance.isGod = false;                    
+                    EnterBtn.onClick.RemoveAllListeners();                                        
                 });
                 break;
             case 2:
@@ -181,8 +179,7 @@ public class ChallengePanel : MonoBehaviour
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 2);
-                    EnterBtn.onClick.RemoveAllListeners();
-                    PlayerCtrl.Instance.isGod = false;                    
+                    EnterBtn.onClick.RemoveAllListeners();                                 
                 });
                 break;
             case 3:
@@ -197,8 +194,7 @@ public class ChallengePanel : MonoBehaviour
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 3);
-                    EnterBtn.onClick.RemoveAllListeners();
-                    PlayerCtrl.Instance.isGod = false;                    
+                    EnterBtn.onClick.RemoveAllListeners();                                    
                 });
                 break;
             case 4:
@@ -213,10 +209,18 @@ public class ChallengePanel : MonoBehaviour
                     MusicManager.Instance.PlaySound(16);
                     this.gameObject.SetActive(false);
                     Messenger.Broadcast("EnterBossScene", 4);
-                    EnterBtn.onClick.RemoveAllListeners();
-                    PlayerCtrl.Instance.isGod = false;                   
+                    EnterBtn.onClick.RemoveAllListeners();                                
                 });
                 break;
         }        
+    }
+
+    private void OnEnable()
+    {
+        PlayerCtrl.Instance.isGod = true;
+    }
+    private void OnDisable()
+    {
+        PlayerCtrl.Instance.isGod = false;
     }
 }
