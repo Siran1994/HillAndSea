@@ -34,29 +34,25 @@ public class Slashes_MobileBloom : MonoBehaviour
 
             return _bloomMaterial;
         }
-    }
-
-    void Start()
-    {
-
-    }
-
-    //void OnRenderImage(RenderTexture Source, RenderTexture Dest)
-    //{
-    //    UpdateBloom(Source, Dest);
-    //}
+    }  
 
     void OnPreRender()
     {
-        Source = RenderTexture.GetTemporary(Screen.width, Screen.height, 24, SupportedHdrFormat());
-        Camera.main.targetTexture = Source;
+        if (PlayerPrefs.GetInt("Quality", 0) == 1)
+        {
+            Source = RenderTexture.GetTemporary(Screen.width, Screen.height, 24, SupportedHdrFormat());
+            Camera.main.targetTexture = Source;
+        }       
     }
 
     void OnPostRender()
     {
-        Camera.main.targetTexture = null;
-        UpdateBloom(Source, null as RenderTexture);
-        RenderTexture.ReleaseTemporary(Source);
+        if (PlayerPrefs.GetInt("Quality", 0) == 1)
+        {
+            Camera.main.targetTexture = null;
+            UpdateBloom(Source, null as RenderTexture);
+            RenderTexture.ReleaseTemporary(Source);
+        }        
     }
 
     RenderTextureFormat SupportedHdrFormat()

@@ -111,7 +111,7 @@ public class PlayerCtrl : MonoBehaviour
         else
             PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
         _animator = PlayerModel.GetComponent<Animator>();      
-        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
+        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;        
         #region ³Ô¼¦Ä£Ê½
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {

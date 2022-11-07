@@ -211,7 +211,7 @@ public class PlayerTable : ScriptableObject
             maxExp = 80;
             hp = 50000;
             atkValue = 50000;
-            def = 50000;          
+            def = 0;          
             runSpeed = 0;          
         }              
         monsterId = tmpPool.Monsters[index].monsterId;
@@ -231,9 +231,7 @@ public class PlayerTable : ScriptableObject
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
-        MonsterData tmpData = null;
-        //Debug.Log("µ±«∞“Ï ﬁΩ◊∂Œ: " + stateType);
-        //Debug.Log("µ±«∞“Ï ﬁID: "+ monsterId);
+        MonsterData tmpData = null;       
         switch (stateType)
         {
             case StateType.”◊ ﬁ:
@@ -246,6 +244,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.◊¶Õ‹;
                     tmpData = Y_Pool.Monsters[0];
+                    originalScale = tmpData.originalScale;
                 }                    
                 break;
             case StateType.√Õ ﬁ:
@@ -258,6 +257,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.º¶…ﬂ ﬁ;
                     tmpData = M_Pool.Monsters[0];
+                    originalScale = tmpData.originalScale;
                 }                    
                 break;
             case StateType.ªƒ ﬁ:
@@ -270,6 +270,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.“Ìª¢;
                     tmpData = H_Pool.Monsters[0];
+                    originalScale = tmpData.originalScale;
                 }                    
                 break;
             case StateType.ª√ ﬁ:
@@ -282,6 +283,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.Û¶–∑;
                     tmpData = A_Pool.Monsters[0];
+                    originalScale = tmpData.originalScale;
                 }                    
                 break;
             case StateType.…Ò ﬁ:
@@ -294,6 +296,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.˜¢≈£;
                     tmpData = S_Pool.Monsters[0];
+                    originalScale = tmpData.originalScale;
                 }                    
                 break;
             case StateType.’Ê¡È:
@@ -305,11 +308,11 @@ public class PlayerTable : ScriptableObject
                 if (tmpData == null)
                 {
                     monsterId = MonsterId.ªÏ„Á;
-                    tmpData = S_Pool.Monsters[0];                   
+                    tmpData = S_Pool.Monsters[0];
+                    originalScale = tmpData.originalScale;
                 }                    
                 break;
-        }
-        Debug.Log("µ±«∞π÷ŒÔÃÂ–Õ «: "+ tmpData.originalScale);
+        }       
         return tmpData;
     }
 
