@@ -125,7 +125,7 @@ public class BossDoor : MonoBehaviour
                     ShowEffect();
                     TimeManager.DelayCallBack(3f, delegate 
                     {
-                        InitScene(false);
+                        InitScene(false, PlayerPrefs.GetInt("SceneId"));
                         MusicManager.Instance.PlaySound(16);
                         
                         switch (PlayerPrefs.GetInt("SceneId"))
@@ -182,7 +182,7 @@ public class BossDoor : MonoBehaviour
                                     PlayerCtrl.Instance.transform.localRotation = BornPoint.rotation;
                                 });                               
                                 break;
-                            case 5://---------------------进入吃鸡模式-------------------
+                            case 5://---------------------进入吃鸡模式-------------------                              
                                 SceneCtrl.Instance.GAndDScene.SetActive(true);
                                 SceneCtrl.Instance.Player.SetPositionAndRotation(BornPoint.position, BornPoint.rotation);
                                 TimeManager.DelayCallBack(1f, delegate
@@ -228,17 +228,18 @@ public class BossDoor : MonoBehaviour
         PlayerCtrl.Instance.canMove = false;       
         MusicManager.Instance.PlaySound(25);
     }
-
-    void InitScene(bool IsBack)
+    void InitScene(bool IsBack, int SceneId = 0)
     {
         if (Effect)
             Effect.SetActive(false);
-        if (IsBack)
+        if (SceneId!=5)
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel();
         else
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel("吃鸡模式");
+
         SceneCtrl.Instance.BigScene.SetActive(IsBack);
-        PlayerCtrl.Instance.canMove = true;       
+        PlayerCtrl.Instance.canMove = true;
+        PlayerCtrl.Instance.isGod = false;
         SceneCtrl.Instance.InitScene();        
     }
 }

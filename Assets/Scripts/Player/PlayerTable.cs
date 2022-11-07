@@ -209,9 +209,9 @@ public class PlayerTable : ScriptableObject
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
-            hp = 0;
+            hp = 50000;
             atkValue = 50000;
-            def = 0;          
+            def = 50000;          
             runSpeed = 0;          
         }              
         monsterId = tmpPool.Monsters[index].monsterId;
@@ -305,10 +305,11 @@ public class PlayerTable : ScriptableObject
                 if (tmpData == null)
                 {
                     monsterId = MonsterId.混沌;
-                    tmpData = S_Pool.Monsters[0];
+                    tmpData = S_Pool.Monsters[0];                   
                 }                    
                 break;
         }
+        Debug.Log("当前怪物体型是: "+ tmpData.originalScale);
         return tmpData;
     }
 
