@@ -26,13 +26,8 @@ public class LoadingPanel : MonoBehaviour
     {
         progress.fillAmount = 0;
         title.text = OtherSetting.Instance.Stories[Random.Range(0, OtherSetting.Instance.Stories.Length)];
-        tip.text = "Tips:" + OtherSetting.Instance.Tips[Random.Range(0, OtherSetting.Instance.Tips.Length)];
-        PlayerCtrl.Instance.isGod = true;
-    }
-    private void OnDisable()
-    {
-        PlayerCtrl.Instance.isGod = false;
-    }
+        tip.text = "Tips:" + OtherSetting.Instance.Tips[Random.Range(0, OtherSetting.Instance.Tips.Length)];        
+    }   
     //∆’Õ®º”‘ÿ
     public void ShowLoadingPanel(int loadType = 1)
     {

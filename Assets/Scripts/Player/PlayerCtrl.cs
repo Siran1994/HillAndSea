@@ -109,7 +109,7 @@ public class PlayerCtrl : MonoBehaviour
             PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
         }
         else
-            PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
+            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
         _animator = PlayerModel.GetComponent<Animator>();      
         transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
         #region ³Ô¼¦Ä£Ê½
@@ -117,13 +117,13 @@ public class PlayerCtrl : MonoBehaviour
         {
             if (isGDMode)
             {                
-                PlayerModel.transform.localScale = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).originalScale;
+                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).originalScale;
                 RunSpeed = GDModeData.Instance.runSpeed;
-                transform.localScale =  PlayerTable.Instance.gdModeScale;                
+                transform.localScale = Vector3.one * PlayerTable.Instance.gdModeScale;                
             }               
             else
             {              
-                PlayerModel.transform.localScale = PlayerTable.Instance.originalScale;
+                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
                 RunSpeed = PlayerTable.Instance.runSpeed;
                 transform.localScale = Vector3.one;
             }

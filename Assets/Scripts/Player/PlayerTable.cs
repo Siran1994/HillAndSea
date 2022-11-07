@@ -86,15 +86,15 @@ public class PlayerTable : ScriptableObject
         get { return PlayerPrefs.GetFloat("runSpeed", 6); }
         set { PlayerPrefs.SetFloat("runSpeed", value); PlayerPrefs.Save(); }
     }   
-    public Vector3 originalScale
+    public float originalScale
     {
-        get { return PlayerPrefsTool.GetVector3("originalScale"); }
-        set { PlayerPrefsTool.SetVector3("originalScale", value); PlayerPrefsTool.Save(); }
+        get { return PlayerPrefsTool.GetFloat("originalScale"); }
+        set { PlayerPrefsTool.SetFloat("originalScale", value); PlayerPrefsTool.Save(); }
     }
-    public Vector3 gdModeScale
+    public float gdModeScale
     {
-        get { return PlayerPrefsTool.GetVector3("gdModeScale"); }
-        set { PlayerPrefsTool.SetVector3("gdModeScale", value); PlayerPrefsTool.Save(); }
+        get { return PlayerPrefsTool.GetFloat("gdModeScale"); }
+        set { PlayerPrefsTool.SetFloat("gdModeScale", value); PlayerPrefsTool.Save(); }
     }
     public float cameraHight
     {
@@ -209,7 +209,7 @@ public class PlayerTable : ScriptableObject
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
-            hp = 50000;
+            hp = 0;
             atkValue = 50000;
             def = 0;          
             runSpeed = 0;          

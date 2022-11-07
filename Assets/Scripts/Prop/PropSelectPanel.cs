@@ -132,7 +132,7 @@ public class PropSelectPanel : MonoBehaviour
             PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * cardInfos[index].addHpMax;
         Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
 
-        PlayerTable.Instance.originalScale += Vector3.one * cardInfos[index].addVolume;
+        PlayerTable.Instance.originalScale += cardInfos[index].addVolume;
         PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
 
         PlayerTable.Instance.skillDamage += cardInfos[index].addSkillDamage;
