@@ -48,6 +48,7 @@ Transform:
   - {fileID: 481155611}
   - {fileID: 1392618951}
   - {fileID: 175846078}
+  - {fileID: 1283783091}
   m_Father: {fileID: 2522979390707472547}
   m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -106,7 +107,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 175846077}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 601, y: 0, z: 570.25}
+  m_LocalPosition: {x: 620, y: 0, z: 620}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 175564793}
@@ -123,7 +124,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 150
+  m_Radius: 180
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &175846079
 MonoBehaviour:
@@ -137,7 +138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 120
+  radius: 150
   enemyBorn:
   - enemyType: 35
     maxCount: 1
@@ -200,7 +201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 33
     maxCount: 1
@@ -263,7 +264,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 28
     maxCount: 1
@@ -326,7 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 36
     maxCount: 1
@@ -358,7 +359,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481155610}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 601, y: 0, z: 252}
+  m_LocalPosition: {x: 620, y: 0, z: 190}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 175564793}
@@ -375,7 +376,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 150
+  m_Radius: 180
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &481155612
 MonoBehaviour:
@@ -389,7 +390,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 120
+  radius: 150
   enemyBorn:
   - enemyType: 38
     maxCount: 1
@@ -452,7 +453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 40
     maxCount: 1
@@ -515,7 +516,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 30
     maxCount: 1
@@ -578,7 +579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 29
     maxCount: 1
@@ -641,9 +642,72 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 26
+    maxCount: 1
+    count: 0
+  isPlayerIn: 0
+--- !u!1 &1283783090
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1283783091}
+  - component: {fileID: 1283783093}
+  - component: {fileID: 1283783092}
+  m_Layer: 0
+  m_Name: EnemyBorn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 4294967295
+  m_IsActive: 1
+--- !u!4 &1283783091
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283783090}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 400, y: 0, z: 400}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 175564793}
+  m_RootOrder: 20
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1283783093
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283783090}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 180
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1283783092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283783090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  radius: 150
+  enemyBorn:
+  - enemyType: 40
     maxCount: 1
     count: 0
   isPlayerIn: 0
@@ -704,7 +768,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 38
     maxCount: 1
@@ -767,7 +831,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 39
     maxCount: 1
@@ -799,7 +863,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1392618950}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 209, y: 0, z: 570.25}
+  m_LocalPosition: {x: 190, y: 0, z: 620}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 175564793}
@@ -816,7 +880,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 150
+  m_Radius: 180
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1392618952
 MonoBehaviour:
@@ -830,7 +894,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 120
+  radius: 150
   enemyBorn:
   - enemyType: 39
     maxCount: 1
@@ -862,7 +926,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1439482162}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 209, y: 0, z: 252}
+  m_LocalPosition: {x: 190, y: 0, z: 190}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 175564793}
@@ -879,7 +943,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 150
+  m_Radius: 180
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1439482164
 MonoBehaviour:
@@ -893,7 +957,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 120
+  radius: 150
   enemyBorn:
   - enemyType: 36
     maxCount: 1
@@ -956,7 +1020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 37
     maxCount: 1
@@ -1019,7 +1083,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 32
     maxCount: 1
@@ -1082,7 +1146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 34
     maxCount: 1
@@ -1190,7 +1254,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 27
     maxCount: 1
@@ -1253,7 +1317,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 23
     maxCount: 1
@@ -1316,7 +1380,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 35
     maxCount: 1
@@ -1379,7 +1443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 380
+  radius: 300
   enemyBorn:
   - enemyType: 31
     maxCount: 1
@@ -1966,7 +2030,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2032,7 +2104,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2098,7 +2178,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2164,7 +2252,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2230,7 +2326,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2452,7 +2556,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2518,7 +2630,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2662,7 +2782,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -2948,7 +3076,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -3014,7 +3150,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -3158,7 +3302,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -3224,7 +3376,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -3290,7 +3450,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -3434,7 +3602,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
@@ -3500,7 +3676,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
       propertyPath: skillRate
-      value: 0.3
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: HpBuffRate
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 5269137541815968140, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}
+      propertyPath: DefBuffRate
+      value: 0.25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f66a885dd0bffc7488165a1abe724e2e, type: 3}

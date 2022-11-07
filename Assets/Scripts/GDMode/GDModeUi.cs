@@ -12,8 +12,8 @@ public class GDModeUi : MonoBehaviour
 
     Coroutine inits;
 
-    public int SurplusCount = 40;
-    public int WeedOutCount = 0;
+    public int SurplusCount = 40;//Ê£ÓàÊý
+    public int WeedOutCount = 0;//ÌÔÌ­Êý
 
     private void Start()
     {
@@ -46,22 +46,26 @@ public class GDModeUi : MonoBehaviour
                 StopCoroutine(inits);
         }
     }
-    void UpdateCountUi()
+    void UpdateCountUi()//Íæ¼Ò»÷É±
     {
         Messenger.AddListener("UpdateCountUi", (string AiName)=>
         {
             SurplusCount -= 1;
             WeedOutCount += 1;
+            if (SurplusCount <= 1)
+                SurplusCount = 1;
             SurplusCountText.text = SurplusCount.ToString();
             WeedOutCountText.text = WeedOutCount.ToString();
             ShowKillInfo("Äã", AiName);
         });
     }
-    IEnumerator UpdateInfo()
+    IEnumerator UpdateInfo()//Ai»÷É±
     {
-        yield return new WaitForSeconds(Random.Range(8, 15));
+        yield return new WaitForSeconds(Random.Range(2, 3));
 
         SurplusCount -= 1;
+        if (SurplusCount <= 1)
+            SurplusCount = 1;
         SurplusCountText.text = SurplusCount.ToString();
         var TmpAiInfo1 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(11, 41));
         var TmpAiInfo2 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(11, 41));
@@ -72,7 +76,7 @@ public class GDModeUi : MonoBehaviour
              + "<color=white>" + TmpAiInfo2.aiName + "</color>"
              + "!");
 
-        if (SurplusCount <= 3)
+        if (WeedOutCount >= 10 || WeedOutCount + SurplusCount == 10)
             StopCoroutine(inits);
         else
             StartCoroutine(UpdateInfo());

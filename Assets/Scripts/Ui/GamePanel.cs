@@ -119,6 +119,7 @@ public class GamePanel : MonoBehaviour
             PlayerTable.Instance.maxHp = GDModeData.Instance.MaxHp;
             PlayerTable.Instance.atkValue = GDModeData.Instance.Atk;
             PlayerTable.Instance.def = GDModeData.Instance.Def;
+            PlayerCtrl.Instance.isGod = false;
         }
         else
         {
@@ -130,7 +131,9 @@ public class GamePanel : MonoBehaviour
             hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
             hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
             expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-        }        
+            PlayerCtrl.Instance.isGod = false;
+        }
+        Debug.Log("玩家防御: " + PlayerTable.Instance.def);
     }
     private void UpdatePlayerHp()//更新玩家血量
     {

@@ -234,7 +234,11 @@ public class PlayerCtrl : MonoBehaviour
     {
         SkillComplete = false;
         SetFreeSkill = true;
-        _animator.Play("Atk_1");
+
+        if (CheckClipName("Skill_1"))
+            _animator.Play("Skill_1");
+        else
+            _animator.Play("Atk_1");
         TimeManager.DelayCallBack(1.5f, delegate { SkillComplete = true; });
     }
 
@@ -307,6 +311,7 @@ public class PlayerCtrl : MonoBehaviour
             _animator.Play("Hurt");
             CancelInvoke("PlayerAutoReceive");
             Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
+            CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
             PlayerTable.Instance.hp -= damage;
             HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
             if (PlayerTable.Instance.hp <= 0)

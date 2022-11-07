@@ -296,7 +296,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             {                              
                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
                                 PlayerPrefs.SetInt("FoxIsDead", 1);                                
-                                TimeManager.DelayCallBack(2f, delegate 
+                                TimeManager.DelayCallBack(4f, delegate 
                                 {
                                     PlayerPrefs.SetInt("FireSwordEnable", 1);
                                     GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
