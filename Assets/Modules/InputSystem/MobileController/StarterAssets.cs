@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-namespace Assets.Modules.InputSystem.MobileController
+namespace StarterAssets
 {
     public class @StarterAssets : IInputActionCollection, IDisposable
     {
@@ -476,3 +476,4 @@ namespace Assets.Modules.InputSystem.MobileController
         }
     }
 }
+

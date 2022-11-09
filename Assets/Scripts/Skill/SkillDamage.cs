@@ -7,6 +7,7 @@ public class SkillDamage : MonoBehaviour
     public bool isDelay = false;
     public float delayTime = 0.5f;
     int addArea = 0;
+    public bool isPlayer = true;
     private void OnEnable()
     {
         if (isDes)
@@ -36,10 +37,15 @@ public class SkillDamage : MonoBehaviour
     {
         if (isDes)
             return;
-        CheckEnemy(count);
-        CheckEgg(count);
-        CheckHand(count);
-        CheckBoss(count);
+        if (isPlayer)
+        {
+            CheckEnemy(count);
+            CheckEgg(count);
+            CheckHand(count);
+            CheckBoss(count);
+        }
+        else
+            CheckPlayer(count);
     }
     void CheckBoss(float count = 1)
     {
@@ -98,21 +104,29 @@ public class SkillDamage : MonoBehaviour
                         #region 吃鸡模式
                         if (GameManager.Instance.isGodWarMode)
                         {
-                            GameManager.Instance.ShowMissonTips("击败了<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");
-                            Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
-                            TimeManager.DelayCallBack(1.5f, delegate
+                            if (CurrentEnemy.enemyType == EnemyType.刑天)
                             {
-                                if (CurrentEnemy.dissolve)
+                                CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                            }
+                            else
+                            {
+                                GameManager.Instance.ShowMissonTips("击败了<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");
+                                Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
+                                TimeManager.DelayCallBack(1.5f, delegate
                                 {
-                                    CurrentEnemy.dissolve.DoFade(
-                                   delegate { },
-                                   delegate { Destroy(CurrentEnemy.gameObject); });
-                                    TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
+                                    if (CurrentEnemy.dissolve)
+                                    {
+                                        CurrentEnemy.dissolve.DoFade(
+                                       delegate { },
+                                       delegate { Destroy(CurrentEnemy.gameObject); });
+                                        TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
 
-                                }
-                                else
-                                    Destroy(CurrentEnemy.gameObject, 1);
-                            });
+                                    }
+                                    else
+                                        Destroy(CurrentEnemy.gameObject, 1);
+                                    DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                                });
+                            }                            
                         }
                         else
                         {                          
@@ -177,6 +191,32 @@ public class SkillDamage : MonoBehaviour
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentTrap.hp <= 0)
                         CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    return;
+                }
+            }
+        }
+    }
+
+    void CheckPlayer(float count = 1)
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Player") | 1 << LayerMask.NameToLayer("Player"));
+        if (colliders.Length > 0)
+        {
+            if (!colliders[0].gameObject.activeInHierarchy)
+                return;
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i].transform.CompareTag("Player"))
+                {
+                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+                           new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
+                           Quaternion.identity);
+                    float damage = 0;
+                    if (1000 < PlayerTable.Instance.def)
+                        damage = 1000 * Random.Range(0.85f, 1.15f);
+                    else
+                        damage = (1000 - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+                    PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     return;
                 }
             }

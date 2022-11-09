@@ -3,14 +3,15 @@ using UnityEngine;
 public class GDEnemyBorn : MonoBehaviour
 {
     public GameObject[] EnemyBornList;
+    public GameObject BossBorn;
 
-    int index = 0;
     private void Start()
     {
         TimeManager.DelayCallBack(4f, delegate { EnemyBorn(); });
         Messenger.AddListener("BornNext", delegate
         {
-            EnemyBorn();
+            if (GDModeUi.bossComing==false)
+                EnemyBorn();
         });
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
@@ -30,6 +31,8 @@ public class GDEnemyBorn : MonoBehaviour
                 }
             }
         });
+
+        Messenger.AddListener("BossBorn", delegate { BossBorn.SetActive(true); });
     }
 
     void EnemyBorn()

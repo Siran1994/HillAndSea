@@ -58,7 +58,13 @@ public class DropManager : MonoBehaviour
                         pos,
                         Quaternion.identity);
         go.transform.localScale = Vector3.zero;
-        go.transform.DOScale(Vector3.one * 10, 0.3f);
+        #region ³Ô¼¦Ä£Ê½
+        if (GameManager.Instance.isGodWarMode)
+            go.transform.DOScale(Vector3.one * 40, 0.3f);
+        else
+            go.transform.DOScale(Vector3.one * 10, 0.3f);
+        #endregion
+
         go.transform.position = pos + new Vector3(Random.Range(-2f, 2f), 1f, Random.Range(-2f, 2f));
         Destroy(go, 30);
     }

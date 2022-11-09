@@ -45,7 +45,7 @@ public class GDModeData : ScriptableObject
     public float m_MaxHp = 20000f;
 
     [Header("怪物防御")]
-    public float m_Def = 1000f;
+    public float m_Def = 1000f;   
 
     [Header("玩家技能伤害倍率")]
     public float SkillDamageRate = 1.5f;

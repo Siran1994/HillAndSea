@@ -23,10 +23,9 @@ public class EnemyTable : ScriptableObject
     public EnemyInfo[] enemyInfos;
 
     public EnemyInfo GetEnemyInfo(EnemyType enemyType)
-    {
-        Debug.Log("数组的长度是: " + enemyInfos.Length);
+    {        
         return enemyInfos[(int)enemyType];
-    }   
+    }
 }
 
 [Serializable]

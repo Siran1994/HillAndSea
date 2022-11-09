@@ -162,22 +162,27 @@ public class PlayerModelCtrl : MonoBehaviour
                         #region 吃鸡模式
                         if (GameManager.Instance.isGodWarMode)
                         {
-                            GameManager.Instance.ShowMissonTips("击败了<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");                           
-                            Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
-                            DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
-                            TimeManager.DelayCallBack(1.5f, delegate
-                             {
-                                 if (CurrentEnemy.dissolve)
-                                 {
-                                     CurrentEnemy.dissolve.DoFade(
-                                    delegate {},
-                                    delegate {Destroy(CurrentEnemy.gameObject);});
-                                     TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
-                                    
-                                 }
-                                 else
-                                     Destroy(CurrentEnemy.gameObject,1);
-                             });                           
+                            if (CurrentEnemy.enemyType == EnemyType.刑天)
+                                CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                            else
+                            {
+                                GameManager.Instance.ShowMissonTips("击败了<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");
+                                Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
+                                TimeManager.DelayCallBack(1.5f, delegate
+                                {
+                                    if (CurrentEnemy.dissolve)
+                                    {
+                                        CurrentEnemy.dissolve.DoFade(
+                                       delegate { },
+                                       delegate { Destroy(CurrentEnemy.gameObject); });
+                                        TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
+
+                                    }
+                                    else
+                                        Destroy(CurrentEnemy.gameObject, 1);
+                                });
+                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                            }
                         }
                         else
                         {                           
@@ -308,6 +313,18 @@ public class PlayerModelCtrl : MonoBehaviour
                                             GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
                                         });
                                     });                                    
+                                });
+                            });
+                            break;
+                        case EnemyType.刑天:
+                            DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
+                            TimeManager.DelayCallBack(1f, delegate
+                            {
+                                GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔兵刑天</color>!");
+                                PlayerPrefs.SetInt("SkyHitIsDead", 1);
+                                TimeManager.DelayCallBack(1f, delegate
+                                {
+                                    GameManager.Instance.GameOver();
                                 });
                             });
                             break;

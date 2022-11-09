@@ -89,8 +89,7 @@ public class EnemyBorn : MonoBehaviour
     }
 
     void CreateEnemy(EnemyType enemyType,Vector3 pos)
-    {
-        Debug.Log(enemyType);
+    {       
         var go = Instantiate(
                         EnemyTable.Instance.GetEnemyInfo(enemyType).prefab,
                         pos,

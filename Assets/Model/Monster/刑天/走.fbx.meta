@@ -26,7 +26,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -116,7 +116,147 @@ ModelImporter:
   humanDescription:
     serializedVersion: 3
     human: []
-    skeleton: []
+    skeleton:
+    - name: "\u8D70(Clone)"
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Root
+      parentName: "\u8D70(Clone)"
+      position: {x: -0.52588975, y: -0.42047742, z: -0.850228}
+      rotation: {x: -0.6775372, y: 0.019787116, z: -0.012402659, w: 0.7351177}
+      scale: {x: 0.39370102, y: 0.39370102, z: 0.39370102}
+    - name: Pelvis
+      parentName: Root
+      position: {x: 0.22373258, y: 0.03759216, z: 24.240433}
+      rotation: {x: 0.72242296, y: -0.032483418, z: -0.6902319, w: 0.025097154}
+      scale: {x: 0.99999994, y: 1.0000001, z: 0.99999994}
+    - name: add_skirt_FL
+      parentName: Pelvis
+      position: {x: 0.7072591, y: 1.2407724, z: 7.266794}
+      rotation: {x: -0.09210138, y: 0.8292506, z: 0.5466487, w: 0.07096569}
+      scale: {x: 1, y: 1, z: 1}
+    - name: add_skirt_FR
+      parentName: Pelvis
+      position: {x: 0.7072591, y: 1.2407537, z: -7.2667975}
+      rotation: {x: -0.09210143, y: 0.8292509, z: -0.5466481, w: -0.07096633}
+      scale: {x: 1, y: 1, z: 1}
+    - name: add_skirt_BR
+      parentName: Pelvis
+      position: {x: -1.0769125, y: -5.2414637, z: -4.6239986}
+      rotation: {x: -0.011087536, y: 0.29514673, z: -0.95265746, w: -0.07217529}
+      scale: {x: 1.0000004, y: 1.0000001, z: 1.0000001}
+    - name: Thigh_R
+      parentName: Pelvis
+      position: {x: -0, y: -0.000003930235, z: -3.8875227}
+      rotation: {x: -0.027203336, y: 0.99647653, z: -0.058612958, w: -0.053470373}
+      scale: {x: 1, y: 0.99999994, z: 0.99999994}
+    - name: calf_r
+      parentName: Thigh_R
+      position: {x: -10.637426, y: -0.00000058135987, z: -0.000003100586}
+      rotation: {x: -0.000000555301, y: -0.0000002607703, z: 0.06769571, w: 0.99770606}
+      scale: {x: 1, y: 1, z: 1.0000001}
+    - name: Foot_R
+      parentName: calf_r
+      position: {x: -10.20866, y: -0.000000048446655, z: 0.0000019378663}
+      rotation: {x: 0.032059506, y: -0.05296181, z: -0.03548214, w: 0.99745095}
+      scale: {x: 0.99999994, y: 0.9999999, z: 0.99999976}
+    - name: Thigh_L
+      parentName: Pelvis
+      position: {x: -0, y: 0.000006049776, z: 3.8875227}
+      rotation: {x: -0.027203359, y: 0.99647665, z: 0.058611576, w: 0.053469878}
+      scale: {x: 1.0000011, y: 1, z: 0.99999994}
+    - name: calf_l
+      parentName: Thigh_L
+      position: {x: -10.637425, y: 0.00000019378662, z: -0.0000011627197}
+      rotation: {x: 0.00000036531122, y: -0.000000119209275, z: 0.067695655, w: 0.99770606}
+      scale: {x: 0.9999995, y: 1.0000013, z: 1.0000002}
+    - name: Foot_L
+      parentName: calf_l
+      position: {x: -10.208662, y: -0.00000021800994, z: 0}
+      rotation: {x: -0.032060027, y: 0.052957505, z: -0.035482824, w: 0.99745107}
+      scale: {x: 0.9999997, y: 0.9999996, z: 0.9999997}
+    - name: spine_01
+      parentName: Pelvis
+      position: {x: -2.3227837, y: -0.6531099, z: 0.0000009054533}
+      rotation: {x: 0.00003574044, y: 0.000000026600903, z: -0.00039728548, w: 0.99999994}
+      scale: {x: 0.9999999, y: 1.0000001, z: 1.0000001}
+    - name: spine_02
+      parentName: spine_01
+      position: {x: -6.2691984, y: -0.009418515, z: 0.00000050461813}
+      rotation: {x: 0.00014975105, y: 0.00000006089237, z: 0.000000041035396, w: 1}
+      scale: {x: 1, y: 0.99999976, z: 1}
+    - name: clavicle_l
+      parentName: spine_02
+      position: {x: -5.9134126, y: -0.87466717, z: 1.9958963}
+      rotation: {x: -0.70710677, y: 0.00001923235, z: 0.7071068, w: -0.00024489546}
+      scale: {x: 1, y: 1.0000001, z: 1.0000001}
+    - name: UpperArm_L
+      parentName: clavicle_l
+      position: {x: -6.3616676, y: 0.000008914184, z: 0}
+      rotation: {x: 0.27348912, y: -0.024300104, z: 0.0039863875, w: 0.9615599}
+      scale: {x: 0.99999994, y: 0.99999964, z: 1}
+    - name: lowerarm_l
+      parentName: UpperArm_L
+      position: {x: -9.691193, y: 0.000006201172, z: 0.000003100586}
+      rotation: {x: -0.004521309, y: 0.019453319, z: 0.020940289, w: 0.9995813}
+      scale: {x: 1.0000001, y: 0.9999998, z: 0.9999999}
+    - name: Hand_L
+      parentName: lowerarm_l
+      position: {x: -7.419226, y: 0.0000038757325, z: 0}
+      rotation: {x: 0.6655111, y: 0.0000002719462, z: -0.0000004172325, w: -0.746388}
+      scale: {x: 1.0000001, y: 1.0000002, z: 1.0000002}
+    - name: neck_01
+      parentName: spine_02
+      position: {x: -9.139218, y: 2.350765, z: -0.0008858905}
+      rotation: {x: -0.0001873709, y: -0.000019538234, z: -0.1046936, w: 0.9945045}
+      scale: {x: 1.0000005, y: 1.0000005, z: 1.0000001}
+    - name: head
+      parentName: neck_01
+      position: {x: -2.5989451, y: 0.65855515, z: -0.0000001646311}
+      rotation: {x: 0.0000016151896, y: -0.00000024405014, z: 0.39795056, w: 0.91740686}
+      scale: {x: 0.9999989, y: 1.0000001, z: 1.0000001}
+    - name: clavicle_r
+      parentName: spine_02
+      position: {x: -5.9134035, y: -0.8761527, z: -1.9952455}
+      rotation: {x: -0.70710677, y: -0.0003558462, z: -0.70710677, w: 0.00009266421}
+      scale: {x: 1.0000002, y: 0.99999994, z: 1.0000001}
+    - name: UpperArm_R
+      parentName: clavicle_r
+      position: {x: -6.361668, y: -0.00000029067994, z: -0.000003100586}
+      rotation: {x: -0.27348885, y: 0.024301486, z: 0.0039868793, w: 0.96155995}
+      scale: {x: 0.99999964, y: 0.99999976, z: 0.9999998}
+    - name: lowerarm_r
+      parentName: UpperArm_R
+      position: {x: -9.691187, y: -0.000003100586, z: 0}
+      rotation: {x: 0.004521965, y: -0.019454002, z: 0.020940647, w: 0.9995813}
+      scale: {x: 1, y: 0.99999994, z: 1.0000002}
+    - name: Hand_R
+      parentName: lowerarm_r
+      position: {x: -7.4192286, y: -0.000004650879, z: 0.000003100586}
+      rotation: {x: -0.6517445, y: 0.19892707, z: -0.037062008, w: -0.730947}
+      scale: {x: 0.9999997, y: 0.99999934, z: 0.99999994}
+    - name: weapon01
+      parentName: Hand_R
+      position: {x: -3.164172, y: 0.033508033, z: 3.1537378}
+      rotation: {x: 0.79872745, y: 0.43261915, z: -0.39712998, w: 0.13100712}
+      scale: {x: 1.0000001, y: 1.0000002, z: 1.0000001}
+    - name: add_skirt_F
+      parentName: Pelvis
+      position: {x: 0.21415281, y: 5.9661117, z: -0.000010580679}
+      rotation: {x: -0.00000023841858, y: 0.00000041536987, z: -0.9971947, w: 0.07485162}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: add_skirt_LB
+      parentName: Pelvis
+      position: {x: -1.0769125, y: -5.2414503, z: 4.6240115}
+      rotation: {x: -0.011087865, y: 0.29514483, z: 0.9526581, w: 0.072175056}
+      scale: {x: 0.9999998, y: 1.0000001, z: 0.99999994}
+    - name: Mon_DarkMen02
+      parentName: "\u8D70(Clone)"
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 0.39370102, y: 0.39370102, z: 0.39370102}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -127,7 +267,7 @@ ModelImporter:
     globalScale: 8
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1

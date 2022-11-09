@@ -7,7 +7,7 @@ public enum EnemyAtkType
 }
 public enum EnemyType
 {
-    ¾ŞĞ«,//10
+    ¾ŞĞ« = 0,//10
     ÑªÔ³,//20
     »ğÁú,//30 
     ¾Şöï,//40

@@ -162,6 +162,20 @@ public class EnemyAi : BaseAi
             currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
             currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
             currentEnemyInfo.atkDis = GDModeData.Instance.EnemyAtkDis;
+            if (enemyType == EnemyType.ÐÌÌì)
+            {
+                currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
+                currentEnemyInfo.lv = 60;
+                currentEnemyInfo.hp = 50000;
+                currentEnemyInfo.maxHp = 50000;
+                currentEnemyInfo.atkValue = 1200;
+                currentEnemyInfo.def = 0;
+                currentEnemyInfo.walkSpeed = 40;
+                currentEnemyInfo.runSpeed = 60;
+                currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
+                currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
+                currentEnemyInfo.atkDis = 500;
+            }
         }
         #endregion
 
@@ -469,13 +483,22 @@ public class EnemyAi : BaseAi
                 if (navMeshAgent.isOnNavMesh)
                     navMeshAgent.isStopped = true;
             }
-            if (CheckClipName("Atk_2"))
+            if (enemyType == EnemyType.ÐÌÌì)
             {
-                var atkString = "Atk_" + Random.Range(1, 3);
-                anim.Play(atkString);                
+                var atkString = "Atk_" + Random.Range(1, 6);
+                anim.Play(atkString);
             }
             else
-                anim.Play("Atk_1");
+            {
+                if (CheckClipName("Atk_2"))
+                {
+                    var atkString = "Atk_" + Random.Range(1, 3);
+                    anim.Play(atkString);
+                }
+                else
+                    anim.Play("Atk_1");
+            }
+          
         }        
     }
 

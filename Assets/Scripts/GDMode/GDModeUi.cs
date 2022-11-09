@@ -14,9 +14,10 @@ public class GDModeUi : MonoBehaviour
 
     public int SurplusCount = 40;//Ê£ÓàÊý
     public int WeedOutCount = 0;//ÌÔÌ­Êý
-
+    public static bool bossComing = false;
     private void Start()
     {
+        bossComing = false;
         SurplusCountText.text = SurplusCount.ToString();
 
         ExitModeBtn.onClick.AddListener(delegate
@@ -53,7 +54,11 @@ public class GDModeUi : MonoBehaviour
             SurplusCount -= 1;
             WeedOutCount += 1;
             if (SurplusCount <= 1)
+            {
                 SurplusCount = 1;
+                Messenger.Broadcast("BossBorn");
+                bossComing = true;
+            }               
             SurplusCountText.text = SurplusCount.ToString();
             WeedOutCountText.text = WeedOutCount.ToString();
             ShowKillInfo("Äã", AiName);
@@ -61,11 +66,15 @@ public class GDModeUi : MonoBehaviour
     }
     IEnumerator UpdateInfo()//Ai»÷É±
     {
-        yield return new WaitForSeconds(Random.Range(2, 3));
+        yield return new WaitForSeconds(Random.Range(6, 8));
 
         SurplusCount -= 1;
         if (SurplusCount <= 1)
+        {
             SurplusCount = 1;
+            StopCoroutine(inits);            
+        }
+           
         SurplusCountText.text = SurplusCount.ToString();
         var TmpAiInfo1 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(11, 41));
         var TmpAiInfo2 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(11, 41));
@@ -76,7 +85,7 @@ public class GDModeUi : MonoBehaviour
              + "<color=white>" + TmpAiInfo2.aiName + "</color>"
              + "!");
 
-        if (WeedOutCount >= 10 || WeedOutCount + SurplusCount == 10)
+        if (WeedOutCount >= 10 || WeedOutCount + SurplusCount == 10) 
             StopCoroutine(inits);
         else
             StartCoroutine(UpdateInfo());
