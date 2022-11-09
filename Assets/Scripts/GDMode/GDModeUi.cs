@@ -66,7 +66,7 @@ public class GDModeUi : MonoBehaviour
     }
     IEnumerator UpdateInfo()//Ai»÷É±
     {
-        yield return new WaitForSeconds(Random.Range(6, 8));
+        yield return new WaitForSeconds(Random.Range(2, 3));
 
         SurplusCount -= 1;
         if (SurplusCount <= 1)
