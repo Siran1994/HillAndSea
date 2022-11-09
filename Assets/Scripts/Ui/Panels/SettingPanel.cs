@@ -1,0 +1,191 @@
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class SettingPanel : MonoBehaviour
+{
+    public Sprite On;
+    public Sprite Off;
+    public Button MusicmuteButton;
+    public Button SoundmuteButton;  
+    public Button CloseBtn;
+    public Button TranslateBtn;
+    public Button HomeBtn;
+    public Button SaveSettingBtn;
+    public Toggle Low, High;
+    public Slider Sensitive, Distance,Hight,View;
+    
+    private void Start()
+    {
+        InitData();
+
+        CloseBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); PlayerCtrl.Instance.isGod = false; });
+        TranslateBtn.onClick.AddListener(delegate 
+        {
+            gameObject.SetActive(false);
+            SceneCtrl.Instance.ReturnBigScene();
+        });       
+        HomeBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            Home();
+        });
+        SaveSettingBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            gameObject.SetActive(false);                   
+            PlayerPrefs.SetFloat("Sensitive", Sensitive.value);
+            PlayerPrefs.SetFloat("Distance", Distance.value);
+            PlayerPrefs.SetFloat("Hight", Hight.value);
+            PlayerPrefs.SetFloat("View", View.value);
+
+            if (SceneManager.GetActiveScene().buildIndex != 1)
+            {
+                UICanvasControllerInput.Instance.Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+                CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
+                CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);
+                GameManager.Instance.ShowMissonTips("设置已保存!");
+            }           
+        });
+        Low.onValueChanged.AddListener((bool isOn) =>
+        {
+            if (isOn)
+            {
+                MusicManager.Instance.PlaySound(12);
+                PlayerPrefs.SetInt("Quality", 0);              
+                QualitySettings.SetQualityLevel(1, true);
+                ResolutionRatio(1);
+                Application.targetFrameRate = 30;
+            }
+        });
+        High.onValueChanged.AddListener((bool isOn) =>
+        {
+            if (isOn)
+            {
+                MusicManager.Instance.PlaySound(12);
+                PlayerPrefs.SetInt("Quality", 1);               
+                QualitySettings.SetQualityLevel(0, true);
+                ResolutionRatio(2);
+                Application.targetFrameRate = 30;
+            }
+        });        
+    }
+
+    void InitData()
+    {
+        if (PlayerPrefs.GetInt("Quality", 0) == 0)
+        {
+            Low.isOn = true;            
+            QualitySettings.SetQualityLevel(1, true);
+            ResolutionRatio(1);
+            Application.targetFrameRate = 30;
+        }
+        else
+        {
+            High.isOn = true;          
+            QualitySettings.SetQualityLevel(0, true);
+            ResolutionRatio(2);
+            Application.targetFrameRate = 30;
+        }           
+        Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 2);
+        Distance.value = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
+        Hight.value = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        View.value = PlayerPrefs.GetFloat("View", 100);
+        if (SceneManager.GetActiveScene().buildIndex != 1)
+            HomeBtn.gameObject.SetActive(true);
+        else
+            HomeBtn.gameObject.SetActive(false);
+    }
+
+
+    private void OnEnable()
+    {
+        InitData();
+        ADManager._instance.showInsertDelay(0.8f, 9);
+        transform.localScale = Vector3.one * 0.1f;
+        transform.DOScale(Vector3.one, 0.3f);                
+    }
+
+    void FixedUpdate()
+    {
+        CheckMusic();
+        CheckSound();     
+    }
+    public void MusicMuteUnmute()
+    {
+        MusicManager.Instance.PlaySound(12);
+        if (PlayerPrefs.GetInt("MusicMute") == 0)
+        {
+            PlayerPrefs.SetInt("MusicMute", 1);
+        }
+        else if (PlayerPrefs.GetInt("MusicMute") == 1)
+        {
+            PlayerPrefs.SetInt("MusicMute", 0);
+        }
+    }
+    public void SounduteUnmute()
+    {
+        MusicManager.Instance.PlaySound(12);
+        if (PlayerPrefs.GetInt("SoundMute") == 0)
+        {
+            PlayerPrefs.SetInt("SoundMute", 1);
+        }
+        else if (PlayerPrefs.GetInt("SoundMute") == 1)
+        {
+            PlayerPrefs.SetInt("SoundMute", 0);
+        }
+    }  
+
+    void CheckMusic()
+    {
+        if (PlayerPrefs.GetInt("MusicMute") == 0)
+        {
+            MusicManager.Instance.audioSource[0].volume = 1;
+            MusicmuteButton.GetComponent<Image>().sprite = On;
+        }
+        else
+        {
+            MusicManager.Instance.audioSource[0].volume = 0;
+            MusicmuteButton.GetComponent<Image>().sprite = Off;
+        }
+    }
+    void CheckSound()
+    {
+        if (PlayerPrefs.GetInt("SoundMute") == 0)
+        {
+             MusicManager.Instance.audioSource[1].volume = 1;
+            SoundmuteButton.GetComponent<Image>().sprite = On;
+        }
+        else
+        {
+             MusicManager.Instance.audioSource[1].volume = 0;
+            SoundmuteButton.GetComponent<Image>().sprite = Off;
+        }
+    }   
+
+    public void Home()
+    {
+        MusicManager.Instance.PlaySound(12);
+        GameManager.Instance._Popup.ShowPopup("提示", "是否回到主界面?", delegate {
+            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
+            {
+                LevelMgr.Instance.LoadNextLv(1);
+            });
+        }, false);
+    }        
+       
+    public void ResolutionRatio(int value)//设置分辨率
+    {       
+        switch (value)
+        {          
+            case 1:
+                Screen.SetResolution(1600, 720, true);
+                break;
+            case 2:
+                Screen.SetResolution(2400, 1080, true);
+                break;           
+        }
+    }
+}

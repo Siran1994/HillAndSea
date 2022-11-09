@@ -51,7 +51,7 @@ public class DropBorn : MonoBehaviour
         if (dropType == DropType.¼¼ÄÜ)
             go.GetComponent<Drop>().CurrentSkillInfo = 
                 DropManager.Instance.skillTable
-                .skillInfos[Random.Range(17, 
+                .skillInfos[Random.Range(18, 
                 DropManager.Instance.skillTable.skillInfos.Length)];
         go.transform.localScale = Vector3.zero;
         go.transform.SetParent(transform);

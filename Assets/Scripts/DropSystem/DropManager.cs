@@ -105,7 +105,7 @@ public class DropManager : MonoBehaviour
                         Quaternion.identity);       
         go.GetComponent<Drop>().dropType = dropType;
         if (dropType == DropType.技能)
-            go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(17, skillTable.skillInfos.Length)];
+            go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(18, skillTable.skillInfos.Length)];
         go.transform.localScale = Vector3.zero;
         #region 吃鸡模式
         if (GameManager.Instance.isGodWarMode)

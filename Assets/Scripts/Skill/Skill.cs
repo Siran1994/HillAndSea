@@ -81,7 +81,7 @@ public class Skill : MonoBehaviour
                 }
                 else
                     SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
-                SkillInstance.transform.localScale = Vector3.one;
+               // SkillInstance.transform.localScale = Vector3.one;
             }
         }        
         #endregion

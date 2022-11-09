@@ -1,5 +1,52 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &803434102520161541
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3531616819403127184}
+  - component: {fileID: 7471960847052604836}
+  m_Layer: 0
+  m_Name: SKillDamage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3531616819403127184
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803434102520161541}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4830526172801098651}
+  m_RootOrder: 9
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7471960847052604836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803434102520161541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SkillArea: 3
+  damageRate: 1.8
+  isDelay: 0
+  delayTime: 0.5
 --- !u!1 &4836478369370476751
 GameObject:
   m_ObjectHideFlags: 0
@@ -11,7 +58,6 @@ GameObject:
   - component: {fileID: 4830526172801098651}
   - component: {fileID: 4730965072835190379}
   - component: {fileID: 4745478778898501815}
-  - component: {fileID: 8344288762302933761}
   - component: {fileID: 8495912829734444337}
   m_Layer: 0
   m_Name: "\u9707\u5730"
@@ -40,6 +86,7 @@ Transform:
   - {fileID: 7070694552646841209}
   - {fileID: 7079497676542934445}
   - {fileID: 7071177166189523753}
+  - {fileID: 3531616819403127184}
   m_Father: {fileID: 7079199543365806569}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
@@ -4903,22 +4950,6 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
---- !u!114 &8344288762302933761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4836478369370476751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SkillArea: 3
-  damageRate: 1.8
-  isDelay: 0
-  delayTime: 0.5
 --- !u!82 &8495912829734444337
 AudioSource:
   m_ObjectHideFlags: 0
