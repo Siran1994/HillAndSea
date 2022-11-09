@@ -1,6 +1,5 @@
 using NaughtyAttributes;
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create EnemyTable", fileName = "EnemyTable")]
@@ -54,4 +53,3 @@ public struct EnemyInfo
     [ShowAssetPreview(32, 32)]
     public GameObject prefab;
 }
-
