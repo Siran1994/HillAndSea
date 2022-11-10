@@ -312,13 +312,28 @@ public class PlayerCtrl : MonoBehaviour
             CancelInvoke("PlayerAutoReceive");
             Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
             CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
-            PlayerTable.Instance.hp -= damage;
+            if (GameManager.Instance.isGodWarMode)
+                GDModeData.Instance.Hp -= damage;
+            else
+                PlayerTable.Instance.hp -= damage;
+
             HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
-            if (PlayerTable.Instance.hp <= 0)
+            if (GameManager.Instance.isGodWarMode)
             {
-                PlayerTable.Instance.hp = 0;
-                Die();
+                if (GDModeData.Instance.Hp <= 0)
+                {
+                    GDModeData.Instance.Hp = 0;
+                    Die();
+                }
             }
+            else
+            {
+                if (PlayerTable.Instance.hp <= 0)
+                {
+                    PlayerTable.Instance.hp = 0;
+                    Die();
+                }
+            }           
             Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             isAutoRecive = false;
         }

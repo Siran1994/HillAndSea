@@ -31,7 +31,6 @@ public class GDEnemyBorn : MonoBehaviour
                 }
             }
         });
-
         Messenger.AddListener("BossBorn", delegate { BossBorn.SetActive(true); });
     }
 

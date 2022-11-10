@@ -18,10 +18,7 @@ public class GDModeData : ScriptableObject
             }
             return instance;
         }
-    }   
-
-    [Header("等级")]
-    public int Lv = 1;
+    }      
 
     [Header("玩家攻击力")]
     public float Atk = 2000f;   
@@ -29,23 +26,23 @@ public class GDModeData : ScriptableObject
     [Header("玩家血量")]
     public float Hp = 20000f;
 
-    [Header("玩家最大血量")]
-    public float MaxHp = 20000f;
-
     [Header("玩家防御")]
-    public float Def = 1000f;
+    public float Def = 0;
+
+    [Header("玩家最大血量")]
+    public float MaxHp = 20000f;   
 
     [Header("怪物攻击力")]
     public float m_Atk = 2000f;
+
+    [Header("Boss攻击力")]
+    public float b_Atk = 1000f;
 
     [Header("怪物血量")]
     public float m_Hp = 20000f;
 
     [Header("怪物最大血量")]
-    public float m_MaxHp = 20000f;
-
-    [Header("怪物防御")]
-    public float m_Def = 1000f;   
+    public float m_MaxHp = 20000f;       
 
     [Header("玩家技能伤害倍率")]
     public float SkillDamageRate = 1.5f;
@@ -92,4 +89,32 @@ public class GDModeData : ScriptableObject
 
     [Header("攻击加成")]
     public float addAtk = 500f;
+
+    public void InitData()
+    {
+        Atk = 2800;
+        Hp = 20000f;
+        Def = 0;
+        MaxHp = 20000f;
+        m_Atk = 2300f;
+        b_Atk = 1000f;
+        m_Hp = 20000f;
+        m_MaxHp = 20000f;
+        SkillDamageRate = 1.3f;
+        walkSpeed = 25f;
+        runSpeed = 30f;
+        MonsterRunSpeed = 50f;
+        EnemyVolumeCount = 7;
+        EnemyLordCircle = 300;
+        EnemySafeArea = 100;
+        EnemyAtkDis = 300;
+        CameDis = 50;
+        ShoulderOffset = 40;
+        ArmOffset = 30f;
+        AutoDropTime = 60f;
+        BuffTime = 30;
+        addHp = 8000f;
+        addDef = 500f;
+        addAtk = 900f;
+    } 
 }

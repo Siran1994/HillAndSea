@@ -321,36 +321,36 @@ public class PlayerTable : ScriptableObject
         if (lv >= 60 && lv % 10 == 0)
             return true;
         else
-        {           
-            if (lv >= 10 && lv <= 19)
+        {
+            if (lv == 10)
             {
                 if (stateType == StateType.Ó×ÊÞ)
                     return true;
                 else
                     return false;
             }
-            else if (lv >= 20 && lv <= 29)
+            else if (lv == 20)
             {
                 if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ)
                     return true;
                 else
                     return false;
             }
-            else if (lv >= 30 && lv <= 39)
+            else if (lv == 30)
             {
                 if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ)
                     return true;
                 else
                     return false;
             }
-            else if (lv >= 40 && lv <= 49)
+            else if (lv == 40)
             {
                 if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ)
                     return true;
                 else
                     return false;
             }
-            else if (lv >= 50 && lv <= 59)
+            else if (lv == 50)
             {
                 if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ || stateType == StateType.ÉñÊÞ)
                     return true;
@@ -548,8 +548,7 @@ public class PlayerTable : ScriptableObject
                 SetProps(900, 370.75f, 250, 95, 16780, isSetExp);
                 break;
             case 55:
-                SetProps(900, 360.5f, 250, 95, 17990, isSetExp);
-               // ADManager._instance.onEvent("level45");
+                SetProps(900, 360.5f, 250, 95, 17990, isSetExp);              
                 break;
             case 56:
                 SetProps(900, 380.25f, 250, 95, 18880, isSetExp);
@@ -576,59 +575,6 @@ public class PlayerTable : ScriptableObject
             atkValue += _atk;
             def += _def;          
         }
-        maxExp = _maxExp;
+        maxExp = _maxExp;        
     }    
 }
-
-public class TmpData
-{
-    public static float TmpHp
-    {
-        get
-        {
-            return PlayerPrefs.GetFloat("TmpHp", 0);
-        }
-        set
-        {
-            PlayerPrefs.SetFloat("TmpHp", value);
-            PlayerPrefs.Save();
-        }
-    }
-    public static float TmpMaxHp
-    {
-        get
-        {
-            return PlayerPrefs.GetFloat("TmpMaxHp", 0);
-        }
-        set
-        {
-            PlayerPrefs.SetFloat("TmpMaxHp", value);
-            PlayerPrefs.Save();
-        }
-    }
-    public static float TmpAtk
-    {
-        get
-        {
-            return PlayerPrefs.GetFloat("TmpAtk", 0);
-        }
-        set
-        {
-            PlayerPrefs.SetFloat("TmpAtk", value);
-            PlayerPrefs.Save();
-        }
-    }
-    public static float TmpDef
-    {
-        get
-        {
-            return PlayerPrefs.GetFloat("TmpDef", 0);
-        }
-        set
-        {
-            PlayerPrefs.SetFloat("TmpDef", value);
-            PlayerPrefs.Save();
-        }
-    }
-}
-

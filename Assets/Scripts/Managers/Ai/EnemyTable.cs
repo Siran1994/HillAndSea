@@ -39,8 +39,7 @@ public struct EnemyInfo
     public float hp;
     public float maxHp;
     public int hpReceiveRate;
-    public float atkValue;
-    public float def;
+    public float atkValue;   
     public float walkSpeed;
     public float runSpeed;
     public float exp;

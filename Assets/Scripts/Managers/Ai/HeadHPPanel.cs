@@ -9,12 +9,15 @@ public class HeadHPPanel : MonoBehaviour
     public Image hurt;
     private void Start()
     {
-        this.gameObject.SetActive(false);
+        gameObject.SetActive(false);
         hurt.fillAmount = hp.fillAmount = 1f;
     }
     public void InitData(int lv, string name)
     {
-        LvAndName.text = string.Format("Lv{0} {1}", lv, name);       
+        if (lv == 0)
+            LvAndName.text = name;
+        else
+            LvAndName.text = string.Format("Lv{0} {1}", lv, name);
     }   
     public void ShowEnemyInfo(float hp)
     {

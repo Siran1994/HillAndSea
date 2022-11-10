@@ -26,30 +26,15 @@ public class GDModeUi : MonoBehaviour
             GameManager.Instance._Popup.ShowPopup("退出副本", "退出副本将不会保留当前数据,确定?", delegate 
             {
                 Messenger.Broadcast("EnterGDMode", false);
-                GameManager.Instance.isGodWarMode = false;               
+                GameManager.Instance.isGodWarMode = false;
+                LevelMgr.Instance.settingPanel.IsEnterGDMode();
                 gameObject.SetActive(false);
                 SceneCtrl.Instance.ReturnBigScene();
+                if (inits != null)
+                    StopCoroutine(inits);
             },false);            
         });
-        TimeManager.DelayCallBack(3f, delegate { UpdateCountUi(); });                      
-    }
-
-    private void OnEnable()
-    {
-        SurplusCount = 40;
-        WeedOutCount = 0;
-
-        if (GameManager.Instance.isGodWarMode)
-            inits = StartCoroutine(UpdateInfo());
-        else
-        {
-            if (inits != null)
-                StopCoroutine(inits);
-        }
-    }
-    void UpdateCountUi()//玩家击杀
-    {
-        Messenger.AddListener("UpdateCountUi", (string AiName)=>
+        Messenger.AddListener("UpdateCountUi", (string AiName) =>
         {
             SurplusCount -= 1;
             WeedOutCount += 1;
@@ -58,15 +43,36 @@ public class GDModeUi : MonoBehaviour
                 SurplusCount = 1;
                 Messenger.Broadcast("BossBorn");
                 bossComing = true;
-            }               
+            }
             SurplusCountText.text = SurplusCount.ToString();
             WeedOutCountText.text = WeedOutCount.ToString();
             ShowKillInfo("你", AiName);
         });
     }
+
+    private void OnEnable()
+    {
+        SurplusCount = 40;
+        WeedOutCount = 0;
+        SurplusCountText.text = SurplusCount.ToString();
+        WeedOutCountText.text = WeedOutCount.ToString();
+
+        TimeManager.DelayCallBack(7f, delegate
+        {
+            if (GameManager.Instance.isGodWarMode)
+                inits = StartCoroutine(UpdateInfo());
+            else
+            {
+                if (inits != null)
+                    StopCoroutine(inits);
+            }
+        });
+        LevelMgr.Instance.settingPanel.IsEnterGDMode();
+    }
+    
     IEnumerator UpdateInfo()//Ai击杀
     {
-        yield return new WaitForSeconds(Random.Range(2, 3));
+        yield return new WaitForSeconds(Random.Range(6, 8));
 
         SurplusCount -= 1;
         if (SurplusCount <= 1)
@@ -85,7 +91,7 @@ public class GDModeUi : MonoBehaviour
              + "<color=white>" + TmpAiInfo2.aiName + "</color>"
              + "!");
 
-        if (WeedOutCount >= 10 || WeedOutCount + SurplusCount == 10) 
+        if (WeedOutCount >= 10 || WeedOutCount + SurplusCount <= 10)
             StopCoroutine(inits);
         else
             StartCoroutine(UpdateInfo());

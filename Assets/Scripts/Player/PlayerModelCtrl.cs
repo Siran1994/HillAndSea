@@ -31,7 +31,7 @@ public class PlayerModelCtrl : MonoBehaviour
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
             if (isGDMode)
-                addArea = 15;
+                addArea = 30;
             else
                 addArea = 0;
         });
@@ -117,7 +117,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         return;
                     CurrentEgg.hp -= damage;
                     CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     CurrentEgg.HatchEffect.SetActive(true);
                     CurrentEgg.tweenAnimation.DOPlay();
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
@@ -134,7 +134,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         return;
                     CurrentTrap.hp -= damage;
                     CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentTrap.hp <= 0)
                         CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -144,7 +144,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
                     var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                    var damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * 1 * Random.Range(0.85f, 1.15f);
+                    var damage = GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     if (isFirst)
@@ -153,7 +153,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         isFirst = false;
                     }
                     CurrentEnemy.UpdateEnemyHp(damage);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -205,11 +205,11 @@ public class PlayerModelCtrl : MonoBehaviour
                             tmpBossAI = null;
                             if (tmpBossAI == null)
                                 tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                            var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * 1 * Random.Range(0.85f, 1.15f);
+                            var damage = PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f);
                             if (tmpBossAI.currentEnemyInfo.hp <= 0)
                                 return;
                             tmpBossAI.UpdateEnemyHp(damage);
-                            CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                            CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                             PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.white, 4, 20f, -1f, 4f, bl_Guidance.Damage);
                             Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                             if (tmpBossAI.currentEnemyInfo.hp <= 0)

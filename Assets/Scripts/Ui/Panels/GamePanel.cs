@@ -92,54 +92,38 @@ public class GamePanel : MonoBehaviour
         lvText.text = "等级 " + PlayerTable.Instance.lv;        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
-        expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-
-        if (TmpData.TmpHp != 0)
-            PlayerTable.Instance.hp = TmpData.TmpHp;
-        if (TmpData.TmpMaxHp != 0)
-            PlayerTable.Instance.maxHp = TmpData.TmpMaxHp;
-        if (TmpData.TmpAtk != 0)
-            PlayerTable.Instance.atkValue = TmpData.TmpAtk;
-        if (TmpData.TmpDef != 0)
-            PlayerTable.Instance.def = TmpData.TmpDef;
-        TmpData.TmpHp = PlayerTable.Instance.hp;
-        TmpData.TmpMaxHp = PlayerTable.Instance.maxHp;
-        TmpData.TmpAtk = PlayerTable.Instance.atkValue;
-        TmpData.TmpDef = PlayerTable.Instance.def;        
+        expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;                      
     }
 
     void UpdateGDModeData(bool isGDMode)
     {
         if (isGDMode)
         {
-            lvText.text = "等级 " + GDModeData.Instance.Lv;
-            expProgress.fillAmount = 0;
-            hpProgress.fillAmount = 1;
-            PlayerTable.Instance.hp = GDModeData.Instance.Hp;
-            PlayerTable.Instance.maxHp = GDModeData.Instance.MaxHp;
-            PlayerTable.Instance.atkValue = GDModeData.Instance.Atk;
-            PlayerTable.Instance.def = GDModeData.Instance.Def;
+            GDModeData.Instance.InitData();                  
+            hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
             PlayerCtrl.Instance.isGod = false;
         }
         else
-        {
-            PlayerTable.Instance.hp = TmpData.TmpHp;
-            PlayerTable.Instance.maxHp = TmpData.TmpMaxHp;
-            PlayerTable.Instance.atkValue = TmpData.TmpAtk;
-            PlayerTable.Instance.def = TmpData.TmpDef;
-            lvText.text = "等级 " + PlayerTable.Instance.lv;
+        {          
             hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
-            expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);           
             PlayerCtrl.Instance.isGod = false;
-        }
-        Debug.Log("玩家防御: " + PlayerTable.Instance.def);
+        }        
     }
     private void UpdatePlayerHp()//更新玩家血量
     {
-        hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-        if (hurtProgress.fillAmount != hpProgress.fillAmount)
-            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);        
+        if (GameManager.Instance.isGodWarMode)
+        {            
+            hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
+            if (hurtProgress.fillAmount != hpProgress.fillAmount)
+                hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+        }
+        else
+        {
+            hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+            if (hurtProgress.fillAmount != hpProgress.fillAmount)
+                hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+        }              
     }
   
     public static float rate = 1f;

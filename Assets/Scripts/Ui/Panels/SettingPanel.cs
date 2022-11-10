@@ -20,7 +20,12 @@ public class SettingPanel : MonoBehaviour
     {
         InitData();
 
-        CloseBtn.onClick.AddListener(delegate { MusicManager.Instance.PlaySound(12); PlayerCtrl.Instance.isGod = false; });
+        CloseBtn.onClick.AddListener(delegate 
+        {
+            MusicManager.Instance.PlaySound(12);
+            if (SceneManager.GetActiveScene().buildIndex != 1)
+                PlayerCtrl.Instance.isGod = false;
+        });
         TranslateBtn.onClick.AddListener(delegate 
         {
             gameObject.SetActive(false);
@@ -186,6 +191,24 @@ public class SettingPanel : MonoBehaviour
             case 2:
                 Screen.SetResolution(2400, 1080, true);
                 break;           
+        }
+    }
+
+    public void IsEnterGDMode()
+    {
+        if (GameManager.Instance.isGodWarMode)
+        {
+            PlayerPrefs.SetInt("Quality", 0);
+            QualitySettings.SetQualityLevel(1, true);
+            ResolutionRatio(1);
+            Application.targetFrameRate = 30;
+        }
+        else
+        {
+            PlayerPrefs.SetInt("Quality", 1);
+            QualitySettings.SetQualityLevel(0, true);
+            ResolutionRatio(2);
+            Application.targetFrameRate = 30;
         }
     }
 }

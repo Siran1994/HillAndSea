@@ -16,7 +16,7 @@ public class SkillDamage : MonoBehaviour
         if (SceneManager.GetActiveScene().buildIndex != 1)
         {
             if (GameManager.Instance.isGodWarMode)
-                addArea = 10;
+                addArea = 20;
             else
                 addArea = 0;
         }        
@@ -33,21 +33,21 @@ public class SkillDamage : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, SkillArea + addArea);
     }
 
-    public void SkillDamageCheck(float count = 1)
+    public void SkillDamageCheck(float rate)
     {
         if (isDes)
             return;
         if (isPlayer)
         {
-            CheckEnemy(count);
-            CheckEgg(count);
-            CheckHand(count);
-            CheckBoss(count);
+            CheckEnemy(rate);
+            CheckEgg(rate);
+            CheckHand(rate);
+            CheckBoss(rate);
         }
         else
-            CheckPlayer(count);
+            CheckPlayer(rate);
     }
-    void CheckBoss(float count = 1)
+    void CheckBoss(float rate)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
@@ -59,11 +59,11 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                    var damage = (PlayerTable.Instance.atkValue - tmpBossAI.currentEnemyInfo.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * count;
+                    var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
                     tmpBossAI.UpdateEnemyHp(damage);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.yellow, 4, 20f, -1f, 4f, bl_Guidance.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
@@ -74,7 +74,7 @@ public class SkillDamage : MonoBehaviour
         }        
     }
 
-    void CheckEnemy(float count = 1)
+    void CheckEnemy(float rate)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
@@ -89,14 +89,14 @@ public class SkillDamage : MonoBehaviour
                     #region ³Ô¼¦Ä£Ê½
                     float damage = 0;
                     if (GameManager.Instance.isGodWarMode)
-                        damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * GDModeData.Instance.SkillDamageRate * Random.Range(0.85f, 1.15f) * count;
+                        damage = GDModeData.Instance.Atk * GDModeData.Instance.SkillDamageRate * Random.Range(0.85f, 1.15f) * rate;
                     else
-                        damage = (PlayerTable.Instance.atkValue - CurrentEnemy.currentEnemyInfo.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * count;
+                        damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     #endregion
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     CurrentEnemy.UpdateEnemyHp(damage);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -142,7 +142,7 @@ public class SkillDamage : MonoBehaviour
         }
     }
 
-    void CheckEgg(float count = 1)
+    void CheckEgg(float rate)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
@@ -154,12 +154,12 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Prop"))
                 {
                     var CurrentEgg = colliders[i].transform.GetComponent<Egg>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * count;
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     if (CurrentEgg.hp <= 0)
                         return;
                     CurrentEgg.hp -= damage;
                     CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     CurrentEgg.HatchEffect.SetActive(true);
                     CurrentEgg.tweenAnimation.DOPlay();
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
@@ -170,7 +170,7 @@ public class SkillDamage : MonoBehaviour
             }
         }
     }
-    void CheckHand(float count = 1)
+    void CheckHand(float rate)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
@@ -182,12 +182,12 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Hand"))
                 {
                     var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f);
+                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     if (CurrentTrap.hp <= 0)
                         return;
                     CurrentTrap.hp -= damage;
                     CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
                     if (CurrentTrap.hp <= 0)
                         CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -197,7 +197,7 @@ public class SkillDamage : MonoBehaviour
         }
     }
 
-    void CheckPlayer(float count = 1)
+    void CheckPlayer(float rate)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Player") | 1 << LayerMask.NameToLayer("Player"));
         if (colliders.Length > 0)
@@ -211,11 +211,12 @@ public class SkillDamage : MonoBehaviour
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                            new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                            Quaternion.identity);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     float damage = 0;
-                    if (1000 < PlayerTable.Instance.def)
-                        damage = 1000 * Random.Range(0.85f, 1.15f);
+                    if (GDModeData.Instance.b_Atk < PlayerTable.Instance.def)
+                        damage = GDModeData.Instance.b_Atk * Random.Range(0.85f, 1.15f) * rate;
                     else
-                        damage = (1000 - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+                        damage = (GDModeData.Instance.b_Atk - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f) * rate;
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     return;
                 }

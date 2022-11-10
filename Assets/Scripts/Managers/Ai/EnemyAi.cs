@@ -152,11 +152,10 @@ public class EnemyAi : BaseAi
         {
             scale = GDModeData.Instance.EnemyVolumeCount;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
-            currentEnemyInfo.lv = GDModeData.Instance.Lv;
+            currentEnemyInfo.lv = 0;
             currentEnemyInfo.hp = GDModeData.Instance.m_Hp;
             currentEnemyInfo.maxHp = GDModeData.Instance.m_MaxHp;
-            currentEnemyInfo.atkValue = GDModeData.Instance.m_Atk;
-            currentEnemyInfo.def = GDModeData.Instance.m_Def;
+            currentEnemyInfo.atkValue = GDModeData.Instance.m_Atk;            
             currentEnemyInfo.walkSpeed = GDModeData.Instance.walkSpeed;
             currentEnemyInfo.runSpeed = GDModeData.Instance.MonsterRunSpeed;
             currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
@@ -168,8 +167,7 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.lv = 60;
                 currentEnemyInfo.hp = 50000;
                 currentEnemyInfo.maxHp = 50000;
-                currentEnemyInfo.atkValue = 1200;
-                currentEnemyInfo.def = 0;
+                currentEnemyInfo.atkValue = 1200;                
                 currentEnemyInfo.walkSpeed = 40;
                 currentEnemyInfo.runSpeed = 60;
                 currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
@@ -202,6 +200,10 @@ public class EnemyAi : BaseAi
         TmpatkType = currentEnemyInfo.enemyAtkType;
     }
 
+    private void OnEnable()
+    {
+        SetEnemyState(AIState.Idle);
+    }
     public void ShowAi(bool isShow)
     {
         for (int i = 0; i < meshRenderers.Length; i++)
@@ -214,7 +216,7 @@ public class EnemyAi : BaseAi
 
     float currentWSpeed = 0;
     float currentRSpeed = 0;
-    void FixedUpdate()
+    void Update()
     {
         UpdateStateInfo();      
         if (isChaseAi == false && isDying == false)
@@ -289,8 +291,7 @@ public class EnemyAi : BaseAi
                 {
                     navMeshAgent.speed = currentEnemyInfo.runSpeed;
                     float randomNum = Random.Range(10f, 20f);
-                    point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);
-                   // point = GetRandomPos();
+                    point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);                  
                     if (navMeshAgent.isOnNavMesh)
                         navMeshAgent.destination = point;
                     if (CheckClipName("Run_1"))
@@ -328,7 +329,7 @@ public class EnemyAi : BaseAi
     }
 
     public virtual void UpdateStateInfo()
-    {
+    {       
         switch (AIState)
         {
             case AIState.Idle:
@@ -374,7 +375,7 @@ public class EnemyAi : BaseAi
                 break;
             case AIState.Chase:
                 attackTarget = player;
-                if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= currentEnemyInfo.atkDis && CheckTargetIsForword(attackTarget.transform.position, true))
+                if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, true)*/)
                 {                    
                     SetEnemyState(AIState.Attack);
                     return;
@@ -464,8 +465,8 @@ public class EnemyAi : BaseAi
 
     float TotalTime = 0;
     private bool IsChaseOver()
-    {        
-        if (Vector3.Distance(attackTarget.transform.position, startPoint) >= currentEnemyInfo.territorialLimits * 1.2)
+    {
+        if (Vector3.Distance(player.transform.position, startPoint) >= currentEnemyInfo.territorialLimits * 1.2)
             return true;
         return false;
     }
@@ -476,7 +477,7 @@ public class EnemyAi : BaseAi
         {
             StartCoroutine(AttackTime());
             canShowHurt = false;
-            isAttack = true;           
+            isAttack = true;
             if (!canFly)
             {
                 navMeshAgent.velocity = Vector3.zero;
@@ -498,8 +499,7 @@ public class EnemyAi : BaseAi
                 else
                     anim.Play("Atk_1");
             }
-          
-        }        
+        }       
     }
 
     #region ¾ÅÎ²×¨Êô
@@ -553,10 +553,21 @@ public class EnemyAi : BaseAi
                    PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
                    Quaternion.identity);
             float damage = 0;
-            if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+            if (GameManager.Instance.isGodWarMode)
+            {
+                if (currentEnemyInfo.atkValue < GDModeData.Instance.Def)
+                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                else
+                    damage = (currentEnemyInfo.atkValue - GDModeData.Instance.Def) * Random.Range(0.85f, 1.15f);
+            }
             else
-                damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+            {
+                if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                else
+                    damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
+            }
+            
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

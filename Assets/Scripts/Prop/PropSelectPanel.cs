@@ -143,7 +143,7 @@ public class PropSelectPanel : MonoBehaviour
 
         PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
         if (PropData.reduceSkillCD >= 0.8f)
-            PropData.reduceSkillCD = 0.8f;       
+            PropData.reduceSkillCD = 0.8f;        
     }
     public void ShowSelectUi(int index)
     {
