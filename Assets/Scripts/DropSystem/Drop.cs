@@ -90,8 +90,8 @@ public class Drop : MonoBehaviour
                 case DropType.技能:
                     MusicManager.Instance.PlaySound(32);
                     if (CurrentSkillInfo.skillPrefab != null)
-                    {
-                        GameManager.Instance.ShowMissonTips("恭喜获得技能<color=#FFCD85>" + CurrentSkillInfo.skillName + "</color>!");
+                    {                      
+                        PlayerCtrl.Instance.HUDRoot.NewText("获得" + CurrentSkillInfo.skillName, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Recover, 1);
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                         {
                             GameManager.Instance.isGetDropSkill = true;
@@ -107,9 +107,8 @@ public class Drop : MonoBehaviour
                         switch (gameObject.name)
                         {
                             case "Hp(Clone)":
-                                MusicManager.Instance.PlaySound(30);
-                                GameManager.Instance.ShowMissonTips("获得<color=blue>" + GDModeData.Instance.addHp + "</color>点血量恢复!");
-                                PlayerCtrl.Instance.HUDRoot.NewText("+ " + GDModeData.Instance.addHp, PlayerCtrl.Instance.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                                MusicManager.Instance.PlaySound(30);                               
+                                PlayerCtrl.Instance.HUDRoot.NewText("血量+" + GDModeData.Instance.addHp, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Recover, 1);
                                 if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
                                 {
                                     GDModeData.Instance.Hp += GDModeData.Instance.addHp;
@@ -120,15 +119,13 @@ public class Drop : MonoBehaviour
                                 break;
                             case "Def(Clone)":
                                 MusicManager.Instance.PlaySound(31);
-                                GameManager.Instance.ShowMissonTips(GDModeData.Instance.BuffTime + "s内获得<color=blue>" + GDModeData.Instance.addDef + "</color>点防御加成!");
-                                GDModeData.Instance.Def += GDModeData.Instance.addDef;
-                                TimeManager.DelayCallBack(GDModeData.Instance.BuffTime, delegate { GDModeData.Instance.Def -= GDModeData.Instance.addDef; });
+                                PlayerCtrl.Instance.HUDRoot.NewText("防御+" + GDModeData.Instance.addDef, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage, 1);
+                                GDModeData.Instance.Def += GDModeData.Instance.addDef;                              
                                 break;
                             case "Atk(Clone)":
-                                MusicManager.Instance.PlaySound(31);
-                                GameManager.Instance.ShowMissonTips(GDModeData.Instance.BuffTime + "s内获得<color=red>" + GDModeData.Instance.addAtk + "</color>点攻击加成!");
-                                GDModeData.Instance.Atk += GDModeData.Instance.addAtk;
-                                TimeManager.DelayCallBack(GDModeData.Instance.BuffTime, delegate { GDModeData.Instance.Atk -= GDModeData.Instance.addAtk; });
+                                MusicManager.Instance.PlaySound(31);                               
+                                PlayerCtrl.Instance.HUDRoot.NewText("攻击+" + GDModeData.Instance.addAtk, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage,1);
+                                GDModeData.Instance.Atk += GDModeData.Instance.addAtk;                               
                                 break;                            
                         }
                         Destroy(gameObject);

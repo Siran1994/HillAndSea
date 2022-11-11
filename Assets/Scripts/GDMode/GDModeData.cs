@@ -21,74 +21,74 @@ public class GDModeData : ScriptableObject
     }      
 
     [Header("玩家攻击力")]
-    public float Atk = 2000f;   
+    public float Atk;   
 
     [Header("玩家血量")]
-    public float Hp = 20000f;
+    public float Hp;
 
     [Header("玩家防御")]
-    public float Def = 0;
+    public float Def;
 
     [Header("玩家最大血量")]
-    public float MaxHp = 20000f;   
+    public float MaxHp;   
 
     [Header("怪物攻击力")]
-    public float m_Atk = 2000f;
+    public float m_Atk;
 
     [Header("Boss攻击力")]
-    public float b_Atk = 1000f;
+    public float b_Atk;
 
     [Header("怪物血量")]
-    public float m_Hp = 20000f;
+    public float m_Hp;
 
     [Header("怪物最大血量")]
-    public float m_MaxHp = 20000f;       
+    public float m_MaxHp;       
 
     [Header("玩家技能伤害倍率")]
-    public float SkillDamageRate = 1.5f;
+    public float SkillDamageRate;
 
     [Header("怪物移动速度")]
-    public float walkSpeed = 15f;
+    public float walkSpeed;
 
     [Header("玩家跑步速度")]
-    public float runSpeed = 20f;
+    public float runSpeed;
 
     [Header("怪物跑步速度")]
-    public float MonsterRunSpeed = 30f; 
+    public float MonsterRunSpeed; 
 
     [Header("怪物体型倍数")]
-    public float EnemyVolumeCount = 8f;
+    public float EnemyVolumeCount;
 
     [Header("敌人领地范围")]
-    public int EnemyLordCircle = 600;
+    public int EnemyLordCircle;
 
     [Header("敌人安全范围")]
-    public float EnemySafeArea = 500f;
+    public float EnemySafeArea;
 
     [Header("敌人攻击范围")]
-    public float EnemyAtkDis = 100f;    
+    public float EnemyAtkDis;    
 
     [Header("相机距离")]
-    public float CameDis = 40f;
+    public float CameDis;
     [Header("相机高度")]
-    public float ShoulderOffset = 15f;
+    public float ShoulderOffset;
     [Header("相机差距")]
-    public float ArmOffset = 15f;
+    public float ArmOffset;
 
     [Header("道具刷新时间")]
-    public float AutoDropTime = 60f;
+    public float AutoDropTime;
 
     [Header("buff持续时间")]
-    public float BuffTime = 15f;
+    public float BuffTime;
 
     [Header("血量加成")]
-    public float addHp = 500f;
+    public float addHp;
 
     [Header("防御加成")]
-    public float addDef = 500f;
+    public float addDef;
 
     [Header("攻击加成")]
-    public float addAtk = 500f;
+    public float addAtk;
 
     public void InitData()
     {
@@ -104,13 +104,13 @@ public class GDModeData : ScriptableObject
         walkSpeed = 25f;
         runSpeed = 30f;
         MonsterRunSpeed = 50f;
-        EnemyVolumeCount = 7;
+        EnemyVolumeCount = 4;
         EnemyLordCircle = 300;
         EnemySafeArea = 100;
         EnemyAtkDis = 300;
-        CameDis = 50;
-        ShoulderOffset = 40;
-        ArmOffset = 30f;
+        CameDis = 25;
+        ShoulderOffset = 14f;
+        ArmOffset = 8f;
         AutoDropTime = 60f;
         BuffTime = 30;
         addHp = 8000f;

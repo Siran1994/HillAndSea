@@ -10,7 +10,7 @@ public class bl_HUDText : MonoBehaviour
 {
    
     public Transform CanvasParent;   
-    public GameObject TextPrefab;
+    public GameObject[] TextPrefabs;
     [Space(10)]
     public float FadeSpeed;
     public float FloatingSpeed;
@@ -113,11 +113,11 @@ public class bl_HUDText : MonoBehaviour
                 }
             }
         }
-    } 
-  
-    public void NewText(string text, Transform trans, Color color, int size, float speed, float yAcceleration, float yAccelerationScaleFactor, bl_Guidance movement)
+    }
+
+    public void NewText(string text, Transform trans, Color color, int size, float speed, float yAcceleration, float yAccelerationScaleFactor, bl_Guidance movement, int index = 0)
     {
-        GameObject t = Instantiate(TextPrefab) as GameObject;      
+        GameObject t = Instantiate(TextPrefabs[index]) as GameObject;      
         bl_Text item = t.GetComponent<bl_Text>();
 
         item.m_Speed = speed;
