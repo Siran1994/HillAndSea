@@ -148,7 +148,7 @@ public class EnemyAi : BaseAi
                 break;
         }
         #region ³Ô¼¦Ä£Ê½
-        if (GameManager.Instance.isGodWarMode)
+        if (true/*GameManager.Instance.isGodWarMode == true*/)
         {
             scale = GDModeData.Instance.EnemyVolumeCount;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
@@ -225,7 +225,7 @@ public class EnemyAi : BaseAi
                 return;
             if (Time.frameCount % 20 == 0)
             {
-                if (Vector3.Distance(player.transform.position, transform.position) >= 40 && GameManager.Instance.isGodWarMode == false)
+                if (Vector3.Distance(player.transform.position, transform.position) >= 40 && false/*GameManager.Instance.isGodWarMode == false*/)
                     ShowAi(false);
                 else
                     ShowAi(true);
@@ -651,9 +651,9 @@ public class EnemyAi : BaseAi
         {
             isFocusPlayer = true;
             SetFreeSkill(3);
-        }        
+        }
 
-        if (enemyType == EnemyType.¾Þöï|| enemyType == EnemyType.¾ÅÎ²)
+        if (enemyType == EnemyType.¾Þöï || enemyType == EnemyType.¾ÅÎ² || GameManager.Instance.isGodWarMode)
             return;
 
         if (isChaseAi == false)

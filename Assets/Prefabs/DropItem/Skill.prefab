@@ -24555,9 +24555,9 @@ GameObject:
   - component: {fileID: 1788471180928866063}
   - component: {fileID: 1788471180928866060}
   - component: {fileID: 1788471180928866061}
-  - component: {fileID: 1788471180928866098}
   - component: {fileID: 1316702932}
   - component: {fileID: 1316702933}
+  - component: {fileID: 5807196045779557281}
   m_Layer: 0
   m_Name: Skill
   m_TagString: Untagged
@@ -29453,20 +29453,6 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
---- !u!136 &1788471180928866098
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1788471180928866099}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_Enabled: 1
-  m_Radius: 0.68
-  m_Height: 3
-  m_Direction: 1
-  m_Center: {x: 0, y: 1.52, z: 0}
 --- !u!54 &1316702932
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -29500,6 +29486,27 @@ MonoBehaviour:
   jumpDuration: 0.8
   height: 3
   count: 2
+  CurrentSkillInfo:
+    skillPrefab: {fileID: 0}
+    skillName: 
+    skillIcon: {fileID: 0}
+    skillDesc: 
+    skillCd: 0
+    Count: 0
+  isJump: 1
+--- !u!65 &5807196045779557281
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1788471180928866099}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 3, y: 4, z: 3}
+  m_Center: {x: 0, y: 2, z: 0}
 --- !u!1 &1788471181530105920
 GameObject:
   m_ObjectHideFlags: 0

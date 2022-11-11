@@ -51,7 +51,7 @@ public class bl_HUDText : MonoBehaviour
                     if (DestroyTextOnDeath)
                     {
                         if (texts[i].Rect)
-                            Destroy(texts[i].Rect.gameObject, 2f);
+                            Destroy(texts[i].Rect.gameObject, 1.5f);
                         texts[i] = null;
                     }
                     texts.Remove(texts[i]);
@@ -59,11 +59,11 @@ public class bl_HUDText : MonoBehaviour
                 }
                 bl_Text temporal = texts[i];
                
-                temporal.m_Color -= new Color(0f, 0f, 0f, (Time.deltaTime * FadeSpeed) / 100f);               
+                temporal.m_Color -= new Color(0f, 0f, 0f, (Time.deltaTime * FadeSpeed) / 100f);   
               
                 if (texts[i].m_Color.a <= 0f)
                 {
-                    Destroy(texts[i].Rect.gameObject,2f);
+                    Destroy(texts[i].Rect.gameObject,1.5f);
                     texts[i] = null;
                     texts.Remove(texts[i]);
                 }
@@ -77,12 +77,12 @@ public class bl_HUDText : MonoBehaviour
                     {
                         case bl_Guidance.Recover:                           
                             m_Text.transform.localScale = Vector3.one;
-                            m_Text.transform.DOMoveY(m_Text.transform.position.y + 10f, 0.5f);
+                            m_Text.transform.DOMoveY(m_Text.transform.position.y + 20f+ m_Text.Yquickness, 0.5f);
                           
                             break;
                         case bl_Guidance.Damage:
                             m_Text.transform.localScale = Vector3.one;
-                            m_Text.transform.DOMove(new Vector3(m_Text.transform.position.x + 10f, m_Text.transform.position.y + 10f, 0), 0.5f);
+                            m_Text.transform.DOMove(new Vector3(m_Text.transform.position.x + 20f, m_Text.transform.position.y + 10f, 0), 0.5f);
                             break;
                     }
 
@@ -96,8 +96,8 @@ public class bl_HUDText : MonoBehaviour
                         //Convert position to view port
                         Vector2 v = MCamera.WorldToViewportPoint(position);
                         //configure each text
-                        var fontsize= ((int)(((mov / 2) * 1)) + texts[i].m_Size) / 2;
-                        texts[i].m_Text.fontSize = Mathf.Clamp(fontsize, 85, 105);
+                        var fontsize= ((((mov / 2) * 1)) + texts[i].m_Size) / 2;
+                        texts[i].m_Text.fontSize = Mathf.Clamp(fontsize, 45, 75);
                         texts[i].m_Text.text = texts[i].m_text;
                         Vector2 size = GUI.skin.label.CalcSize(new GUIContent(texts[i].m_text));
 

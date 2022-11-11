@@ -15,13 +15,17 @@ public class Drop : MonoBehaviour
     private Vector3 _tempPos = Vector3.zero;
     public SkillInfo CurrentSkillInfo;
     public bool isJump = true;
+    BoxCollider boxCollider;
     void Start()
     {
         if (isJump)
         {
             _homePos = go.transform.position;
             CalculateAAndB();
-        }        
+        }
+        TryGetComponent(out boxCollider);
+        boxCollider.enabled = false;
+        TimeManager.DelayCallBack(1.5f, delegate { boxCollider.enabled = true; });
     }
 
     private void CalculateAAndB()
@@ -90,8 +94,8 @@ public class Drop : MonoBehaviour
                 case DropType.技能:
                     MusicManager.Instance.PlaySound(32);
                     if (CurrentSkillInfo.skillPrefab != null)
-                    {                      
-                        PlayerCtrl.Instance.HUDRoot.NewText("获得" + CurrentSkillInfo.skillName, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Recover, 1);
+                    {
+                        PlayerCtrl.Instance.HUDRoot.NewText("获得<color=#286fe5>" + CurrentSkillInfo.skillName + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 8f, 4f, bl_Guidance.Recover, 1);
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                         {
                             GameManager.Instance.isGetDropSkill = true;
@@ -99,6 +103,7 @@ public class Drop : MonoBehaviour
                             PlayerTable.Instance.skillCD = CurrentSkillInfo.skillCd;
                             Destroy(gameObject);                            
                         });
+                        return;
                     }
                     break;
                 case DropType.Buff:
@@ -107,8 +112,8 @@ public class Drop : MonoBehaviour
                         switch (gameObject.name)
                         {
                             case "Hp(Clone)":
-                                MusicManager.Instance.PlaySound(30);                               
-                                PlayerCtrl.Instance.HUDRoot.NewText("血量+" + GDModeData.Instance.addHp, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Recover, 1);
+                                MusicManager.Instance.PlaySound(30);
+                                PlayerCtrl.Instance.HUDRoot.NewText("<color=#53c45b>血量+" + GDModeData.Instance.addHp + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 6f, 4f, bl_Guidance.Recover, 1);
                                 if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
                                 {
                                     GDModeData.Instance.Hp += GDModeData.Instance.addHp;
@@ -119,12 +124,12 @@ public class Drop : MonoBehaviour
                                 break;
                             case "Def(Clone)":
                                 MusicManager.Instance.PlaySound(31);
-                                PlayerCtrl.Instance.HUDRoot.NewText("防御+" + GDModeData.Instance.addDef, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage, 1);
+                                PlayerCtrl.Instance.HUDRoot.NewText("<color=#f1b83e>防御+" + GDModeData.Instance.addDef + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 4f, 4f, bl_Guidance.Recover, 1);
                                 GDModeData.Instance.Def += GDModeData.Instance.addDef;                              
                                 break;
                             case "Atk(Clone)":
-                                MusicManager.Instance.PlaySound(31);                               
-                                PlayerCtrl.Instance.HUDRoot.NewText("攻击+" + GDModeData.Instance.addAtk, PlayerCtrl.Instance.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage,1);
+                                MusicManager.Instance.PlaySound(31);
+                                PlayerCtrl.Instance.HUDRoot.NewText("<color=#f1783e>攻击+" + GDModeData.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 2f, 4f, bl_Guidance.Recover, 1);
                                 GDModeData.Instance.Atk += GDModeData.Instance.addAtk;                               
                                 break;                            
                         }

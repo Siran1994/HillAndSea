@@ -7,7 +7,7 @@ public class GDModeUi : MonoBehaviour
     public Button ExitModeBtn;//退出GD模式
     public Text SurplusCountText;//剩余怪物数量
     public Text WeedOutCountText;//淘汰怪物数量   
-
+    public GameObject MiniMap;
     public Text KilledInfo;
 
     Coroutine inits;
@@ -28,6 +28,7 @@ public class GDModeUi : MonoBehaviour
                 Messenger.Broadcast("EnterGDMode", false);
                 GameManager.Instance.isGodWarMode = false;
                 LevelMgr.Instance.settingPanel.IsEnterGDMode();
+                MiniMap.SetActive(false);
                 gameObject.SetActive(false);
                 SceneCtrl.Instance.ReturnBigScene();
                 if (inits != null)
@@ -56,6 +57,7 @@ public class GDModeUi : MonoBehaviour
         WeedOutCount = 0;
         SurplusCountText.text = SurplusCount.ToString();
         WeedOutCountText.text = WeedOutCount.ToString();
+        MiniMap.SetActive(true);
 
         TimeManager.DelayCallBack(7f, delegate
         {

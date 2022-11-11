@@ -89,7 +89,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		{
 			// disable, if navigation system is missing
 			if (HUDNavigationSystem.Instance == null) {
-				Debug.LogError ("HUDNavigationSystem not found in scene!");
+				//Debug.LogError ("HUDNavigationSystem not found in scene!");
 				this.enabled = false;
 				return;
 			}
