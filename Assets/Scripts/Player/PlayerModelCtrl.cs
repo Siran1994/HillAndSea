@@ -37,8 +37,6 @@ public class PlayerModelCtrl : MonoBehaviour
         });
         #endregion
     }
-
-
     public void AttackEvent()//玩家开始攻击
     {
         PlaySound(atk);
@@ -112,17 +110,32 @@ public class PlayerModelCtrl : MonoBehaviour
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
                     CurrentEgg = colliders[0].transform.GetComponent<Egg>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
-                    if (CurrentEgg.hp <= 0)
-                        return;
-                    CurrentEgg.hp -= damage;
-                    CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    CurrentEgg.HatchEffect.SetActive(true);
-                    CurrentEgg.tweenAnimation.DOPlay();
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
-                    if (CurrentEgg.hp <= 0)
-                        CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
+                    #region 吃鸡模式
+                    if (GameManager.Instance.isGodWarMode)
+                    {
+                        CurrentEgg.animator.Play("EggDie");
+                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);                      
+                        TimeManager.DelayCallBack(0.5f, delegate
+                         {
+                             DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                             Destroy(colliders[0].gameObject,0.5f);
+                         });
+                    }
+                    else
+                    {
+                        var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+                        if (CurrentEgg.hp <= 0)
+                            return;
+                        CurrentEgg.hp -= damage;
+                        CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
+                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                        CurrentEgg.HatchEffect.SetActive(true);
+                        CurrentEgg.tweenAnimation.DOPlay();
+                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.white, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                        if (CurrentEgg.hp <= 0)
+                            CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
+                    }                   
+                    #endregion
                 }
                 else if (colliders[0].transform.CompareTag("Hand"))
                 {

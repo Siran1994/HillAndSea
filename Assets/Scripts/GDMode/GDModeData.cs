@@ -101,12 +101,12 @@ public class GDModeData : ScriptableObject
         m_Hp = 20000f;
         m_MaxHp = 20000f;
         SkillDamageRate = 1.3f;
-        walkSpeed = 25f;
+        walkSpeed = 20f;
         runSpeed = 30f;
-        MonsterRunSpeed = 50f;
+        MonsterRunSpeed = 30f;
         EnemyVolumeCount = 4;
-        EnemyLordCircle = 300;
-        EnemySafeArea = 100;
+        EnemyLordCircle = 150;
+        EnemySafeArea = 50;
         EnemyAtkDis = 300;
         CameDis = 25;
         ShoulderOffset = 14f;

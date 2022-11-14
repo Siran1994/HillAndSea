@@ -318,11 +318,52 @@ public class PlayerTable : ScriptableObject
 
     public bool IsCanBig(int lv)
     {     
+
+
         if (lv >= 60 && lv % 10 == 0)
             return true;
         else
         {
-            if (lv == 10)
+#if UNITY_EDITOR
+            if (lv >= 10 && lv <= 19)
+            {
+                if (stateType == StateType.Ó×ÊÞ)
+                    return true;
+                else
+                    return false;
+            }
+            else if (lv >= 20 && lv <= 29)
+            {
+                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ)
+                    return true;
+                else
+                    return false;
+            }
+            else if (lv >= 30 && lv <= 39)
+            {
+                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ)
+                    return true;
+                else
+                    return false;
+            }
+            else if (lv >= 40 && lv <= 49)
+            {
+                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ)
+                    return true;
+                else
+                    return false;
+            }
+            else if (lv >= 50 && lv <= 59)
+            {
+                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ || stateType == StateType.ÉñÊÞ)
+                    return true;
+                else
+                    return false;
+            }
+            else
+                return false;
+#elif UNITY_ANDROID
+       if (lv == 10)
             {
                 if (stateType == StateType.Ó×ÊÞ)
                     return true;
@@ -359,6 +400,7 @@ public class PlayerTable : ScriptableObject
             }
             else
                 return false;
+#endif
         }
     }
 
