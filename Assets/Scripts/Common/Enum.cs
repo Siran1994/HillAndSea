@@ -1,4 +1,3 @@
-
 public enum EnemyAtkType
 {
     DoNo,
@@ -153,4 +152,9 @@ public enum DropType
     µ°,
     ¼¼ÄÜ,
     Buff,
+}
+
+public enum AiType
+{
+
 }
