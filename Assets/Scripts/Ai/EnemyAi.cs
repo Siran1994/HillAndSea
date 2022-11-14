@@ -216,16 +216,18 @@ public class EnemyAi : BaseAi
 
     float currentWSpeed = 0;
     float currentRSpeed = 0;
+    float disDis = 40f;
     void Update()
     {
-        UpdateStateInfo();      
+        UpdateStateInfo();
         if (isChaseAi == false && isDying == false)
         {
             if (currentEnemyInfo.enemyType == EnemyType.¾Þöï || currentEnemyInfo.enemyType == EnemyType.¾ÅÎ²)
                 return;
             if (Time.frameCount % 20 == 0)
             {
-                if (Vector3.Distance(player.transform.position, transform.position) >= 40 && GameManager.Instance.isGodWarMode == false)
+                disDis = GameManager.Instance.isGodWarMode ? 100f : 50f;
+                if (Vector3.Distance(player.transform.position, transform.position) >= disDis)
                     ShowAi(false);
                 else
                     ShowAi(true);
