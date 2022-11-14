@@ -156,5 +156,8 @@ public enum DropType
 
 public enum AiType
 {
-
+    Ñ²Âß,
+    ×¤ÊØ,
+    ÆÕÍ¨,
+    ÌÓ±Ü
 }

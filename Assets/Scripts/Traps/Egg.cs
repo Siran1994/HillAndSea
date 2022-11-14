@@ -11,9 +11,11 @@ public class Egg : MonoBehaviour
     public string Eggname;
     [HideInInspector]
     public float hp, maxhp;
+    public Animator animator;
     private void Start()
     {
         TryGetComponent(out rigidbody);
+        TryGetComponent(out animator);
         rigidbody.useGravity = true;
         headHPPanel.InitData(Eggname);
         maxhp = PlayerTable.Instance.atkValue * 4;
