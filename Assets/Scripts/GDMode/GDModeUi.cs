@@ -4,6 +4,8 @@ using UnityEngine.UI;
 using DG.Tweening;
 public class GDModeUi : MonoBehaviour
 {
+    public static GDModeUi Instance;
+
     public Button ExitModeBtn;//退出GD模式
     public GameObject MiniMap;
 
@@ -39,6 +41,11 @@ public class GDModeUi : MonoBehaviour
     public int atkLv = 0;
     public int hpLv = 0;
     public int defLv = 0;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
     private void Start()
     {
         ExitModeBtn.onClick.AddListener(delegate
@@ -159,7 +166,7 @@ public class GDModeUi : MonoBehaviour
         MonsterB.text = "<color=white>" + beKiller + "</color>";
 
         KillInfoBar.localPosition = new Vector3(-1000, 40, 0);
-        KillInfoBar.DOLocalMoveY(100f, 1.5f)
+        KillInfoBar.DOLocalMoveY(140f, 2f)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {
@@ -175,10 +182,10 @@ public class GDModeUi : MonoBehaviour
         KillBar.localScale = Vector3.zero;
         MonsterAIcon.sprite = killer;
         MonsterBIcon.sprite = beKiller;
-        KillBar.DOScale(Vector3.one * 1.3f, 0.5f).OnComplete(delegate
+        KillBar.DOScale(Vector3.one * 1.3f, 0.3f).OnComplete(delegate
         {
-            KillBar.DOScale(Vector3.zero, 0.8f)
-            .SetDelay(1f)
+            KillBar.DOScale(Vector3.zero, 0.5f)
+            .SetDelay(1.5f)
             .OnComplete(delegate
             {
                 KillBar.gameObject.SetActive(false);
@@ -188,7 +195,16 @@ public class GDModeUi : MonoBehaviour
 
     public void ShowTips(string tips)//提示信息
     {
-        Tips.text = tips;        
+        Tips.text = tips;
+        TipBar.gameObject.SetActive(true);
+        TipBar.localPosition = new Vector3(0, 130, 0);
+        TipBar.DOLocalMoveY(300f, 2f)
+            .SetEase(Ease.Linear)
+            .OnComplete(delegate
+            {
+                Tips.text = string.Empty;                
+                TipBar.gameObject.SetActive(false);
+            });
     }
 
     public void ShowPropUp(int index)//提示信息

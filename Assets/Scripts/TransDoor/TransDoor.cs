@@ -14,7 +14,8 @@ public class TransDoor : MonoBehaviour
             SceneCtrl.Instance.Player.SetPositionAndRotation(TargetTrans.position + Vector3.up * 2f, Quaternion.identity);
             TimeManager.DelayCallBack(1f, delegate
             {
-                PlayerCtrl.Instance.transform.localPosition = Vector3.zero;                             
+                PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                GDModeUi.Instance.ShowTips("10s可再次使用传送门!");
                 TimeManager.DelayCallBack(10, delegate { boxCollider.enabled = true; });
             });
         }
