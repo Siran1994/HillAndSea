@@ -58,6 +58,7 @@ public class Drop : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            boxCollider.enabled = false;
             GameObject go = null;
             if (gameObject.name != "Hp(Clone)")
                 go = Instantiate(DropManager.Instance.DropEffect);
@@ -112,6 +113,7 @@ public class Drop : MonoBehaviour
                         switch (gameObject.name)
                         {
                             case "Hp(Clone)":
+                                Messenger.Broadcast("ShowPropUp", 1);
                                 MusicManager.Instance.PlaySound(30);
                                 PlayerCtrl.Instance.HUDRoot.NewText("<color=#53c45b>ÑªÁ¿+" + GDModeData.Instance.addHp + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 6f, 4f, bl_Guidance.Recover, 1);
                                 if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
@@ -123,11 +125,13 @@ public class Drop : MonoBehaviour
                                 }                                                              
                                 break;
                             case "Def(Clone)":
+                                Messenger.Broadcast("ShowPropUp", 2);
                                 MusicManager.Instance.PlaySound(31);
                                 PlayerCtrl.Instance.HUDRoot.NewText("<color=#f1b83e>·ÀÓù+" + GDModeData.Instance.addDef + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 4f, 4f, bl_Guidance.Recover, 1);
                                 GDModeData.Instance.Def += GDModeData.Instance.addDef;                              
                                 break;
                             case "Atk(Clone)":
+                                Messenger.Broadcast("ShowPropUp", 0);
                                 MusicManager.Instance.PlaySound(31);
                                 PlayerCtrl.Instance.HUDRoot.NewText("<color=#f1783e>¹¥»÷+" + GDModeData.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 2f, 4f, bl_Guidance.Recover, 1);
                                 GDModeData.Instance.Atk += GDModeData.Instance.addAtk;                               

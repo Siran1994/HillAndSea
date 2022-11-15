@@ -113,8 +113,8 @@ public class GDModeData : ScriptableObject
         ArmOffset = 8f;
         AutoDropTime = 60f;
         BuffTime = 30;
-        addHp = 8000f;
+        addHp = 800f;
         addDef = 500f;
-        addAtk = 900f;
+        addAtk = 600f;
     } 
 }

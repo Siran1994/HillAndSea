@@ -56,7 +56,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息           
         Messenger.AddListener("Eating", delegate { PlayerEat(); });
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) => { UpdateGDModeData(isGDMode); });//进入吃鸡模式
+        
     }
 
     void UpDatePlayerInfo()//初始化玩家信息
@@ -94,22 +94,7 @@ public class GamePanel : MonoBehaviour
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;                      
     }
-
-    void UpdateGDModeData(bool isGDMode)
-    {
-        if (isGDMode)
-        {
-            GDModeData.Instance.InitData();                  
-            hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-            PlayerCtrl.Instance.isGod = false;
-        }
-        else
-        {          
-            hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-            hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);           
-            PlayerCtrl.Instance.isGod = false;
-        }        
-    }
+   
     private void UpdatePlayerHp()//更新玩家血量
     {
         if (GameManager.Instance.isGodWarMode)

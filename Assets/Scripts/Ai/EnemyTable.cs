@@ -49,5 +49,7 @@ public struct EnemyInfo
     public float atkDis;
     public int coin;
     [ShowAssetPreview(32, 32)]
+    public Sprite headIcon;
+    [ShowAssetPreview(32, 32)]
     public GameObject prefab;
 }

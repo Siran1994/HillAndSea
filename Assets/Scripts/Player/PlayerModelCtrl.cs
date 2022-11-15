@@ -157,7 +157,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     chaseTarget = colliders[0].gameObject;
                     isFocusEnemy = true;
                     var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                    var damage = GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f);
+                    var damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     if (isFirst)
@@ -178,9 +178,8 @@ public class PlayerModelCtrl : MonoBehaviour
                             if (CurrentEnemy.enemyType == EnemyType.ÐÌÌì)
                                 CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                             else
-                            {
-                                GameManager.Instance.ShowMissonTips("»÷°ÜÁË<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");
-                                Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
+                            {                                
+                                Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo);
                                 TimeManager.DelayCallBack(1.5f, delegate
                                 {
                                     if (CurrentEnemy.dissolve)

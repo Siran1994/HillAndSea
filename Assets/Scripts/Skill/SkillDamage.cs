@@ -109,9 +109,8 @@ public class SkillDamage : MonoBehaviour
                                 CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                             }
                             else
-                            {
-                                GameManager.Instance.ShowMissonTips("击败了<color=blue>" + CurrentEnemy.currentEnemyInfo.aiName + "</color>!");
-                                Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo.aiName);
+                            {                                
+                                Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo);
                                 TimeManager.DelayCallBack(1.5f, delegate
                                 {
                                     if (CurrentEnemy.dissolve)
@@ -144,7 +143,7 @@ public class SkillDamage : MonoBehaviour
 
     void CheckEgg(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea+ addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -154,18 +153,37 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Prop"))
                 {
                     var CurrentEgg = colliders[i].transform.GetComponent<Egg>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
-                    if (CurrentEgg.hp <= 0)
+                    #region 吃鸡模式
+                    if (GameManager.Instance.isGodWarMode)
+                    {
+                        CurrentEgg.animator.Play("EggDie");
+                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                        TimeManager.DelayCallBack(0.5f, delegate
+                        {
+                            DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                            colliders[0].gameObject.SetActive(false);
+                            Destroy(colliders[0].gameObject, 5f);
+                            return;
+                        });
+                    }
+                    else
+                    {
+                        var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
+                        if (CurrentEgg.hp <= 0)
+                            return;
+                        CurrentEgg.hp -= damage;
+                        CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
+                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                        CurrentEgg.HatchEffect.SetActive(true);
+                        CurrentEgg.tweenAnimation.DOPlay();
+                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                        if (CurrentEgg.hp <= 0)
+                            CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
                         return;
-                    CurrentEgg.hp -= damage;
-                    CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    CurrentEgg.HatchEffect.SetActive(true);
-                    CurrentEgg.tweenAnimation.DOPlay();
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
-                    if (CurrentEgg.hp <= 0)
-                        CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
-                    return;
+                    }
+                    if (GameManager.Instance.isGodWarMode)
+                        return;
+                    #endregion                   
                 }
             }
         }
