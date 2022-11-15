@@ -78,7 +78,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "2.\u795E\u9B54\u6218\u573A\u4E2D\uFF0C\u73A9\u5BB6<color=red>\u4E0D\u518D\u7EE7\u627F\u5927\u4E16\u754C\u7684\u6E38\u620F\u5C5E\u6027\u548C\u6280\u80FD</color>\uFF0C\u73A9\u5BB6\u73B0\u5728\u53EF\u4EE5<color=red>\u51FB\u788E\u5F02\u517D\u86CB</color>\u6216\u8005<color=red>\u6DD8\u6C70\u65E7\u65F6\u795E\u9B54\u6218\u573A\u7684\u5F02\u517D</color>\u83B7\u5F97\u63D0\u5347\u5C5E\u6027\u7684\u5F3A\u5316BUFF\u548C\u6218\u573A\u4E2D\u7279\u6709\u7684\u6280\u80FD\r"
+  m_Text: "2.\u62FE\u53D6<color=red>\u5F3A\u5316BUFF</color>\u53EF\u4EE5\u589E\u5F3A\u73A9\u5BB6\u5C5E\u6027,\u62FE\u53D6\u7684\u6280\u80FD\u62E5\u6709<color=red>3</color>\u6B21\u4F7F\u7528\u673A\u4F1A"
 --- !u!1 &88755945575719677
 GameObject:
   m_ObjectHideFlags: 0
@@ -467,7 +467,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "1.\u795E\u9B54\u6218\u573A\u4E2D\uFF0C\u73A9\u5BB6<color=red>\u4E0D\u518D\u7EE7\u627F\u5927\u4E16\u754C\u7684\u6E38\u620F\u5C5E\u6027\u548C\u6280\u80FD</color>\uFF0C\u73A9\u5BB6\u73B0\u5728\u53EF\u4EE5<color=red>\u51FB\u788E\u5F02\u517D\u86CB</color>\u6216\u8005<color=red>\u6DD8\u6C70\u65E7\u65F6\u795E\u9B54\u6218\u573A\u7684\u5F02\u517D</color>\u83B7\u5F97\u63D0\u5347\u5C5E\u6027\u7684\u5F3A\u5316BUFF\u548C\u6218\u573A\u4E2D\u7279\u6709\u7684\u6280\u80FD\r"
+  m_Text: "1.\u795E\u9B54\u6218\u573A\u4E2D\uFF0C\u73A9\u5BB6\u4E0E<color=red>\u5F02\u517D\u5C5E\u6027\u76F8\u540C</color>\uFF0C\u5F53<color=red>\u51FB\u788E\u5F02\u517D\u86CB</color>\u6216\u8005<color=red>\u6DD8\u6C70\u65E7\u65F6\u795E\u9B54\u6218\u573A\u7684\u5F02\u517D</color>\u4F1A\u968F\u673A\u6389\u843D<color=red>\u5F3A\u5316BUFF</color>\u548C<color=red>\u5F02\u517D\u6280\u80FD</color>\r"
 --- !u!1 &1740578679077138866
 GameObject:
   m_ObjectHideFlags: 0
@@ -479,6 +479,7 @@ GameObject:
   - component: {fileID: 1740578679077138877}
   - component: {fileID: 1740578679077138879}
   - component: {fileID: 1740578679077138876}
+  - component: {fileID: 3461404239352951916}
   m_Layer: 5
   m_Name: GDModeUserGuide
   m_TagString: Untagged
@@ -548,6 +549,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3461404239352951916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1740578679077138866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea84cf0e0d38bc243be9f6ba703e10db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1740578679307477265
 GameObject:
   m_ObjectHideFlags: 0
@@ -583,7 +596,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -50, y: -50}
+  m_AnchoredPosition: {x: -595, y: -75}
   m_SizeDelta: {x: 120, y: 120}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &1740578679307477277
@@ -667,7 +680,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1740578679307477266}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3461404239352951916}
+        m_TargetAssemblyTypeName: UiAni, Assembly-CSharp
+        m_MethodName: CloseUserGuide
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1740578679730687273
 GameObject:
   m_ObjectHideFlags: 0
@@ -882,13 +907,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3ae5b48ec892608429544846fef69c15, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2af0e4f4aa83f32408a487de105d3c6b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1061,7 +1086,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6477677695775075743}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6429298436160956825}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1740578679865050084}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5311692027930802834
 GameObject:
   m_ObjectHideFlags: 0
@@ -1197,13 +1246,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2af0e4f4aa83f32408a487de105d3c6b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3ae5b48ec892608429544846fef69c15, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1256,7 +1305,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4979783297823458582}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1740578679865050084}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 6429298436160956825}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6429298436160956825
 GameObject:
   m_ObjectHideFlags: 0
@@ -1455,7 +1528,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8938714352546536792}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 88755945575719677}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 6429298436160956825}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6705482995876397738
 GameObject:
   m_ObjectHideFlags: 0
@@ -1591,13 +1688,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2af0e4f4aa83f32408a487de105d3c6b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3ae5b48ec892608429544846fef69c15, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1650,7 +1747,31 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4808161683811882362}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6429298436160956825}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 88755945575719677}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8561556124353164605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1849,4 +1970,4 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "1.\u795E\u9B54\u6218\u573A\u4E2D\uFF0C\u73A9\u5BB6<color=red>\u4E0D\u518D\u7EE7\u627F\u5927\u4E16\u754C\u7684\u6E38\u620F\u5C5E\u6027\u548C\u6280\u80FD</color>\uFF0C\u73A9\u5BB6\u73B0\u5728\u53EF\u4EE5<color=red>\u51FB\u788E\u5F02\u517D\u86CB</color>\u6216\u8005<color=red>\u6DD8\u6C70\u65E7\u65F6\u795E\u9B54\u6218\u573A\u7684\u5F02\u517D</color>\u83B7\u5F97\u63D0\u5347\u5C5E\u6027\u7684\u5F3A\u5316BUFF\u548C\u6218\u573A\u4E2D\u7279\u6709\u7684\u6280\u80FD\r"
+  m_Text: "3.\u5F53\u73A9\u5BB6\u6DD8\u6C70\u4E00\u5B9A\u6570\u91CF\u7684<color=red>\u5F02\u517D\u6B8B\u9B42</color>\uFF0C\u5C06\u4F1A\u5524\u9192\u795E\u9B54\u6218\u573A\u4E2D<color=red>\u6700\u7EC8BOSS</color>"

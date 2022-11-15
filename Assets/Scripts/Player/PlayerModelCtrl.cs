@@ -114,9 +114,10 @@ public class PlayerModelCtrl : MonoBehaviour
                     if (GameManager.Instance.isGodWarMode)
                     {
                         CurrentEgg.animator.Play("EggDie");
-                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);                      
+                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                        CurrentEgg.HatchEffect.SetActive(true);
                         TimeManager.DelayCallBack(0.5f, delegate
-                         {
+                         {                             
                              DropManager.Instance.DropItemOut(colliders[0].transform.position);//µÙ¬‰œµÕ≥ 
                              Destroy(colliders[0].gameObject,0.5f);
                          });

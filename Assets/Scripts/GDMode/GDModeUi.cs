@@ -33,6 +33,8 @@ public class GDModeUi : MonoBehaviour
     public Text WeedOutCountText;//淘汰怪物数量   
     [Header("计时器")]
     public Text Timer;
+    //新手引导界面
+    public GameObject UserGuidePanel;
 
     Coroutine inits;
     public int SurplusCount = 40;//剩余数
@@ -134,6 +136,15 @@ public class GDModeUi : MonoBehaviour
             }
         });
         LevelMgr.Instance.settingPanel.IsEnterGDMode();
+        TimeManager.DelayCallBack(4f, delegate
+        {
+            if (PlayerPrefs.GetInt("ShowGDGuide", 0) == 0)
+            {
+                PlayerCtrl.Instance.isGod = true;
+                Instantiate(UserGuidePanel, transform);
+                PlayerPrefs.SetInt("ShowGDGuide", 1);
+            }
+        });
     }
     
     IEnumerator UpdateInfo()//Ai击杀

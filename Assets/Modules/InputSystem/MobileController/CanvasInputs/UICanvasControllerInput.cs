@@ -148,8 +148,7 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         EatBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(4);
-            EatBtn.gameObject.SetActive(false);
+            MusicManager.Instance.PlaySound(4);            
             PlayerCtrl.Instance.Eat();
         });
         TimeManager.DelayCallBack(0.05f, delegate

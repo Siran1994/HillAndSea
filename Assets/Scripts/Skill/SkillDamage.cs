@@ -158,8 +158,9 @@ public class SkillDamage : MonoBehaviour
                     {
                         CurrentEgg.animator.Play("EggDie");
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                        CurrentEgg.HatchEffect.SetActive(true);
                         TimeManager.DelayCallBack(0.5f, delegate
-                        {
+                        {                            
                             DropManager.Instance.DropItemOut(colliders[0].transform.position);//µÙ¬‰œµÕ≥ 
                             colliders[0].gameObject.SetActive(false);
                             Destroy(colliders[0].gameObject, 5f);
