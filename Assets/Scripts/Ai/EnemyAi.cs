@@ -168,11 +168,11 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.hp = 50000;
                 currentEnemyInfo.maxHp = 50000;
                 currentEnemyInfo.atkValue = 1200;                
-                currentEnemyInfo.walkSpeed = 40;
-                currentEnemyInfo.runSpeed = 60;
-                currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
-                currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
-                currentEnemyInfo.atkDis = 500;
+                currentEnemyInfo.walkSpeed = 30;
+                currentEnemyInfo.runSpeed = 40;
+                currentEnemyInfo.territorialLimits = 300;
+                currentEnemyInfo.safeDistance = 150;
+                currentEnemyInfo.atkDis = 300;
             }
         }
         #endregion
@@ -226,7 +226,7 @@ public class EnemyAi : BaseAi
                 return;
             if (Time.frameCount % 20 == 0)
             {
-                disDis = GameManager.Instance.isGodWarMode ? 100f : 50f;
+                disDis = GameManager.Instance.isGodWarMode ? 300f : 50f;
                 if (Vector3.Distance(player.transform.position, transform.position) >= disDis)
                     ShowAi(false);
                 else
