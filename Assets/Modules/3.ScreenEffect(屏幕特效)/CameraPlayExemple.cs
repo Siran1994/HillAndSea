@@ -326,7 +326,7 @@ public class CameraPlayExemple : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.UpArrow))
             {
-                CameraPlay.WidescreenH_ON(Color.black, 1);
+                CameraPlay.WidescreenH_ON(Color.black, 1,Camera.main);
                
             }
             if (Input.GetKeyDown(KeyCode.DownArrow))

@@ -14,9 +14,9 @@ public partial class CameraPlay : MonoBehaviour
     /// <summary>
     /// Active Wide Screen FX. Add Wide Screen effect to the current camera.
     /// </summary>
-    public static void WidescreenH_ON()
+    public static void WidescreenH_ON(Camera camera)
     {
-        if (CurrentCamera == null) CurrentCamera = Camera.main;
+        if (CurrentCamera == null) CurrentCamera = camera;
         if (CamWidescreenH != null) return;
         if (WidescreenH_Switch) return;
         CamWidescreenH = CurrentCamera.gameObject.AddComponent<CameraPlay_WidescreenH>() as CameraPlay_WidescreenH;
@@ -28,9 +28,9 @@ public partial class CameraPlay : MonoBehaviour
     /// Active Wide Screen FX. Add Wide Screen effect to the current camera.
     /// </summary>
     /// <param name="time">Set the time effect in second.</param>
-    public static void WidescreenH_ON(float time)
+    public static void WidescreenH_ON(float time, Camera camera)
     {
-        if (CurrentCamera == null) CurrentCamera = Camera.main;
+        if (CurrentCamera == null) CurrentCamera = camera;
         if (CamWidescreenH != null) return;
         if (WidescreenH_Switch) return;
         CamWidescreenH = CurrentCamera.gameObject.AddComponent<CameraPlay_WidescreenH>() as CameraPlay_WidescreenH;
@@ -43,9 +43,9 @@ public partial class CameraPlay : MonoBehaviour
     /// </summary>
     /// <param name="col"></param>
     /// <param name="time">Set the time effect in second.</param>
-    public static void WidescreenH_ON(Color col, float time)
+    public static void WidescreenH_ON(Color col, float time, Camera camera)
     {
-        if (CurrentCamera == null) CurrentCamera = Camera.main;
+         CurrentCamera = camera;
         if (CamWidescreenH != null) return;
         if (WidescreenH_Switch) return;
         CamWidescreenH = CurrentCamera.gameObject.AddComponent<CameraPlay_WidescreenH>() as CameraPlay_WidescreenH;
@@ -58,9 +58,9 @@ public partial class CameraPlay : MonoBehaviour
     /// Active Wide Screen FX. Add Wide Screen effect to the current camera.
     /// </summary>
     /// <param name="col">Set the color of the wide screen</param>
-    public static void WidescreenH_ON(Color col)
+    public static void WidescreenH_ON(Color col, Camera camera)
     {
-        if (CurrentCamera == null) CurrentCamera = Camera.main;
+        if (CurrentCamera == null) CurrentCamera = camera;
         if (CamWidescreenH != null) return;
         if (WidescreenH_Switch) return;
         CamWidescreenH = CurrentCamera.gameObject.AddComponent<CameraPlay_WidescreenH>() as CameraPlay_WidescreenH;

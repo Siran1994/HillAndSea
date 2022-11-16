@@ -7,6 +7,9 @@ public class GDEnemyBorn : MonoBehaviour
     public GameObject BossAppear;
 
     public GameObject[] NorEnemys;
+
+    public CanvasGroup[] canvasGroups;
+    public Camera camera;
     private void Start()
     {
         Init();
@@ -37,10 +40,20 @@ public class GDEnemyBorn : MonoBehaviour
         });
         Messenger.AddListener("BossBorn", delegate {          
             BossAppear.SetActive(true);
+            CameraPlay.WidescreenH_ON(Color.black, 1, camera);
+            for (int i = 0; i < canvasGroups.Length; i++)
+            {
+                canvasGroups[i].alpha = 0;
+            }
             TimeManager.DelayCallBack(7, delegate 
             {
+                CameraPlay.WidescreenH_OFF();
                 BossAppear.SetActive(false);
                 BossBorn.SetActive(true);
+                for (int i = 0; i < canvasGroups.Length; i++)
+                {
+                    canvasGroups[i].alpha = 1;
+                }
                 for (int i = 0; i < NorEnemys.Length; i++)
                 {
                     NorEnemys[i].SetActive(false);

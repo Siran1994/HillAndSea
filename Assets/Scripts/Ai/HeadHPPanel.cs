@@ -33,10 +33,10 @@ public class HeadHPPanel : MonoBehaviour
     private void HideHeadPanel()
     {
         gameObject.SetActive(false);
-    }      
-   
+    }
+
     void Update()
     {
-        transform.rotation=Camera.main.transform.rotation;       
+        transform.rotation = Camera.main.transform.rotation;
     }
 }

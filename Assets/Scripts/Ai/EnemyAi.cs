@@ -168,10 +168,10 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.hp = 50000;
                 currentEnemyInfo.maxHp = 50000;
                 currentEnemyInfo.atkValue = 1200;                
-                currentEnemyInfo.walkSpeed = 30;
-                currentEnemyInfo.runSpeed = 40;
+                currentEnemyInfo.walkSpeed = 40;
+                currentEnemyInfo.runSpeed = 60;
                 currentEnemyInfo.territorialLimits = 300;
-                currentEnemyInfo.safeDistance = 300;
+                currentEnemyInfo.safeDistance = 150;
                 currentEnemyInfo.atkDis = 300;
             }
         }
