@@ -54,7 +54,7 @@ public class WaterImpact : MonoBehaviour
 
             float damage = 0;
             if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                damage = JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                damage = 1;
             else
                 damage = (JuKun.Instance.bossAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
             PlayerCtrl.Instance.UpdatePlayerHp(damage);

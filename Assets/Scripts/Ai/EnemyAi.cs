@@ -565,7 +565,7 @@ public class EnemyAi : BaseAi
             else
             {
                 if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                    damage = 1;
                 else
                     damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
             }

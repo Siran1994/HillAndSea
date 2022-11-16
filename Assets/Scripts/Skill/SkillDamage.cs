@@ -233,7 +233,7 @@ public class SkillDamage : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     float damage = 0;
                     if (GDModeData.Instance.b_Atk < PlayerTable.Instance.def)
-                        damage = GDModeData.Instance.b_Atk * Random.Range(0.85f, 1.15f) * rate;
+                        damage = 1;
                     else
                         damage = (GDModeData.Instance.b_Atk - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f) * rate;
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
