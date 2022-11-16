@@ -4,9 +4,13 @@ public class GDEnemyBorn : MonoBehaviour
 {
     public GameObject[] EnemyBornList;
     public GameObject BossBorn;
+    public GameObject BossAppear;
 
+    public GameObject[] NorEnemys;
     private void Start()
     {
+        Init();
+
         TimeManager.DelayCallBack(4f, delegate { EnemyBorn(); });
         Messenger.AddListener("BornNext", delegate
         {
@@ -31,7 +35,32 @@ public class GDEnemyBorn : MonoBehaviour
                 }
             }
         });
-        Messenger.AddListener("BossBorn", delegate { BossBorn.SetActive(true); });
+        Messenger.AddListener("BossBorn", delegate {          
+            BossAppear.SetActive(true);
+            TimeManager.DelayCallBack(7, delegate 
+            {
+                BossAppear.SetActive(false);
+                BossBorn.SetActive(true);
+                for (int i = 0; i < NorEnemys.Length; i++)
+                {
+                    NorEnemys[i].SetActive(false);
+                }
+                for (int i = 0; i < EnemyBornList.Length; i++)
+                {
+                    EnemyBornList[i].SetActive(false);
+                }
+            });
+        });
+    }
+
+    private void Init()
+    {
+        BossBorn.SetActive(false);
+        BossAppear.SetActive(false);
+        for (int i = 0; i < NorEnemys.Length; i++)
+        {
+            NorEnemys[i].SetActive(true);
+        }
     }
 
     void EnemyBorn()
@@ -50,6 +79,14 @@ public class GDEnemyBorn : MonoBehaviour
             {
                 EnemyBornList[i].SetActive(false);
             }
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Messenger.Broadcast("BossBorn");
         }
     }
 }

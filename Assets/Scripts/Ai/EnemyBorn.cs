@@ -33,7 +33,7 @@ public class EnemyBorn : MonoBehaviour
                     chaseAi.SetFreeChaseAi();
                 }
             }
-        });
+        });       
     }
     public void InitEnemy()
     {

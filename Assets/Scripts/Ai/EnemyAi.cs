@@ -171,7 +171,7 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.walkSpeed = 30;
                 currentEnemyInfo.runSpeed = 40;
                 currentEnemyInfo.territorialLimits = 300;
-                currentEnemyInfo.safeDistance = 150;
+                currentEnemyInfo.safeDistance = 300;
                 currentEnemyInfo.atkDis = 300;
             }
         }
