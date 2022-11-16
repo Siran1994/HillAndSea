@@ -7,8 +7,9 @@ public class DropBorn : MonoBehaviour
 {
     public float skillRate = 0.3f;
     public float HpBuffRate = 0.5f;
-    public float DefBuffRate = 0.3f;
+    public float DefBuffRate = 0.1f;
     public float AtkBuffRate = 0.2f;
+    public float HeartBuffRate = 0.2f;
     BoxCollider boxCollider;
     private void Start()
     {
@@ -33,10 +34,12 @@ public class DropBorn : MonoBehaviour
             float buffRate = Random.Range(0, 100) * 0.01f;
             if (buffRate >= 0 && buffRate <= 0.5f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[0], pos);
-            else if (buffRate > 0.5 && buffRate <= 0.7f)
+            else if (buffRate > 0.5 && buffRate <= 0.6f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[1], pos);
-            else
+            else if (buffRate > 0.6 && buffRate <= 0.8f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[2], pos);
+            else
+                CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[3], pos);
         }            
         yield return new WaitForSeconds(0.1f);
     }

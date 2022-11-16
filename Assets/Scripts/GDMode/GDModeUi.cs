@@ -19,12 +19,12 @@ public class GDModeUi : MonoBehaviour
     public Text DefUpLv;
     [Header("»÷É±ÐÅÏ¢")]
     public Transform KillInfoBar;
-    public Text MonsterA;
-    public Text MonsterB;
+   public GameObject KillInfoPre;
     [Header("Íæ¼Ò»÷É±")]
     public Transform KillBar;
     public Image MonsterAIcon;
     public Image MonsterBIcon;
+    public Image[] images;
     [Header("ÌáÊ¾¿ò")]
     public Transform TipBar;
     public Text Tips;
@@ -161,46 +161,37 @@ public class GDModeUi : MonoBehaviour
         SurplusCountText.text = SurplusCount.ToString();
         var TmpAiInfo1 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(21, 41));
         var TmpAiInfo2 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(21, 41));
-        ShowKillInfo(TmpAiInfo1.aiName, TmpAiInfo2.aiName);       
-
-        ShowKillInfo(TmpAiInfo1.aiName, TmpAiInfo2.aiName);     
-
+        ShowKillInfo(TmpAiInfo1.aiName, TmpAiInfo2.aiName);  
         if (WeedOutCount >= 10 || WeedOutCount + SurplusCount <= 10)
             StopCoroutine(inits);
         else
             StartCoroutine(UpdateInfo());
     }
     public void ShowKillInfo(string killer, string beKiller)//»÷É±ÎÄ×Ö
-    {
-        KillInfoBar.transform.gameObject.SetActive(true);
-        MonsterA.text = "<color=white>" + killer + "</color>";
-        MonsterB.text = "<color=white>" + beKiller + "</color>";
-
-        KillInfoBar.localPosition = new Vector3(-1000, 40, 0);
-        KillInfoBar.DOLocalMoveY(140f, 2f)
-            .SetEase(Ease.Linear)
-            .OnComplete(delegate
-            {
-                MonsterA.text = string.Empty;
-                MonsterB.text = string.Empty;
-                KillInfoBar.transform.gameObject.SetActive(false);
-            });
+    {       
+        var go = Instantiate(KillInfoPre, KillInfoBar);
+        var info = go.GetComponent<KillInfo>();
+        info.texts[1].text = killer;
+        info.texts[2].text = beKiller;
+        TimeManager.DelayCallBack(4, delegate { info.Disapear(); });       
     }
 
     public void ShowKillIcon(Sprite killer, Sprite beKiller)//»÷É±Í·Ïñ
     {
+        for (int i = 0; i < images.Length; i++)
+        {
+            images[i].DOFade(1, 0);           
+        }
         KillBar.gameObject.SetActive(true);
-        KillBar.localScale = Vector3.zero;
+        KillBar.localScale = Vector3.one * 1.3f;
         MonsterAIcon.sprite = killer;
         MonsterBIcon.sprite = beKiller;
-        KillBar.DOScale(Vector3.one * 1.3f, 0.3f).OnComplete(delegate
-        {
-            KillBar.DOScale(Vector3.zero, 0.5f)
-            .SetDelay(1.5f)
-            .OnComplete(delegate
+        TimeManager.DelayCallBack(2, delegate {
+            for (int i = 0; i < images.Length; i++)
             {
-                KillBar.gameObject.SetActive(false);
-            });
+                images[i].DOFade(0, 1f)
+                .OnComplete(delegate { KillBar.gameObject.SetActive(false); });
+            }          
         });
     }
 

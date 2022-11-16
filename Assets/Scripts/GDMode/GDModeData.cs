@@ -81,6 +81,9 @@ public class GDModeData : ScriptableObject
     [Header("buff持续时间")]
     public float BuffTime;
 
+    [Header("血量上限加成")]
+    public float addMaxHp;
+
     [Header("血量加成")]
     public float addHp;
 
@@ -113,8 +116,9 @@ public class GDModeData : ScriptableObject
         ArmOffset = 8f;
         AutoDropTime = 60f;
         BuffTime = 30;
-        addHp = 2000f;
+        addHp = 8000f;
         addDef = 500f;
         addAtk = 600f;
+        addMaxHp = 1000f;
     } 
 }

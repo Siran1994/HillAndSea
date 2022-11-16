@@ -112,10 +112,9 @@ public class Drop : MonoBehaviour
                     {                       
                         switch (gameObject.name)
                         {
-                            case "Hp(Clone)":
-                                Messenger.Broadcast("ShowPropUp", 1);
+                            case "Hp(Clone)":                              
                                 MusicManager.Instance.PlaySound(30);
-                                PlayerCtrl.Instance.HUDRoot.NewText("<color=#53c45b>血量+" + GDModeData.Instance.addHp + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 6f, 4f, bl_Guidance.Recover, 1);
+                                PlayerCtrl.Instance.HUDRoot.NewText("<color=#53c45b>血量+" + GDModeData.Instance.addHp + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 0f, 4f, bl_Guidance.Recover, 1);
                                 if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
                                 {
                                     GDModeData.Instance.Hp += GDModeData.Instance.addHp;
@@ -135,7 +134,20 @@ public class Drop : MonoBehaviour
                                 MusicManager.Instance.PlaySound(31);
                                 PlayerCtrl.Instance.HUDRoot.NewText("<color=#f1783e>攻击+" + GDModeData.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 2f, 4f, bl_Guidance.Recover, 1);
                                 GDModeData.Instance.Atk += GDModeData.Instance.addAtk;                               
-                                break;                            
+                                break;
+                            case "Heart(Clone)":
+                                Messenger.Broadcast("ShowPropUp", 1);
+                                MusicManager.Instance.PlaySound(31);
+                                PlayerCtrl.Instance.HUDRoot.NewText("<color=green>血量上限+" + GDModeData.Instance.addMaxHp + "</color>", PlayerCtrl.Instance.transform, Color.white, 10, 20f, 6f, 4f, bl_Guidance.Recover, 1);
+                                GDModeData.Instance.MaxHp += GDModeData.Instance.addMaxHp;
+                                if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
+                                {
+                                    GDModeData.Instance.Hp += GDModeData.Instance.addMaxHp;
+                                    if (GDModeData.Instance.Hp > GDModeData.Instance.MaxHp)
+                                        GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
+                                    Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+                                }
+                                break;
                         }
                         Destroy(gameObject);
                     });
