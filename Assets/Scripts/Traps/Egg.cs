@@ -30,7 +30,8 @@ public class Egg : MonoBehaviour
             CameraPlay.EarthQuakeShake(0.8f, 15, 1.2f);
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
-            SmokeEffect.SetActive(true);
+            if (SmokeEffect)
+                SmokeEffect.SetActive(true);
         }
     }
 }

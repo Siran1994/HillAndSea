@@ -39,7 +39,8 @@ public class GDEnemyBorn : MonoBehaviour
             }
         });
         Messenger.AddListener("BossBorn", delegate {          
-            BossAppear.SetActive(true);
+            BossAppear.SetActive(true);//刑天出场
+            MusicManager.Instance.audioSource[0].volume = 0;
             CameraPlay.WidescreenH_ON(Color.black, 1, camera);
             for (int i = 0; i < canvasGroups.Length; i++)
             {
@@ -48,7 +49,7 @@ public class GDEnemyBorn : MonoBehaviour
             TimeManager.DelayCallBack(7, delegate 
             {
                 CameraPlay.WidescreenH_OFF();
-                BossAppear.SetActive(false);
+                BossAppear.SetActive(false);//刑天退场
                 BossBorn.SetActive(true);
                 for (int i = 0; i < canvasGroups.Length; i++)
                 {
@@ -62,6 +63,7 @@ public class GDEnemyBorn : MonoBehaviour
                 {
                     EnemyBornList[i].SetActive(false);
                 }
+                MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
             });
         });
     }

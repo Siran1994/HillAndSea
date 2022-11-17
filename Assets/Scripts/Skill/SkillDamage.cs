@@ -8,6 +8,15 @@ public class SkillDamage : MonoBehaviour
     public float delayTime = 0.5f;
     int addArea = 0;
     public bool isPlayer = true;
+
+    private void Start()
+    {
+        Messenger.AddListener("isPlayer",(bool isPlayerSetFree)=>
+        {
+            isPlayer = isPlayerSetFree;
+        });
+    }
+
     private void OnEnable()
     {
         if (isDes)
@@ -233,7 +242,7 @@ public class SkillDamage : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     float damage = 0;
                     if (GDModeData.Instance.b_Atk < PlayerTable.Instance.def)
-                        damage = 1;
+                        damage = 2000 * Random.Range(0.85f, 1.15f) * rate;
                     else
                         damage = (GDModeData.Instance.b_Atk - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f) * rate;
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);

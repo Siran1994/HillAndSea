@@ -13,10 +13,10 @@ public class DropManager : MonoBehaviour
     [Header("普通模式是否开启掉落系统")]
     public bool isEnableNorMode = true;
 
-    public float HpBuffRate = 0.5f;
-    public float DefBuffRate = 0.1f;
-    public float AtkBuffRate = 0.2f;
-    public float HeartBuffRate = 0.2f;
+    public float HpBuffRate = 0.35f;
+    public float DefBuffRate = 0.15f;
+    public float AtkBuffRate = 0.25f;
+    public float HeartBuffRate = 0.25f;
 
     private void Awake()
     {
@@ -92,11 +92,11 @@ public class DropManager : MonoBehaviour
                         break;
                     case DropType.Buff://Buff掉落   
                         float buffRate = Random.Range(0, 100) * 0.01f;
-                        if (buffRate >= 0 && buffRate <= 0.5f)
+                        if (buffRate > 0 && buffRate <= 0.35f)
                             CreateItem(DropType.Buff, BuffItemPrefab[0], pos);
-                        else if (buffRate > 0.5 && buffRate <= 0.6f)
+                        else if (buffRate > 0.35 && buffRate <= 0.6f)
                             CreateItem(DropType.Buff, BuffItemPrefab[1], pos);
-                        else if (buffRate > 0.6 && buffRate <= 0.8f)
+                        else if (buffRate > 0.6f && buffRate <= 0.85f)
                             CreateItem(DropType.Buff, BuffItemPrefab[2], pos);
                         else
                             CreateItem(DropType.Buff, BuffItemPrefab[3], pos);
@@ -114,7 +114,7 @@ public class DropManager : MonoBehaviour
                         Quaternion.identity);       
         go.GetComponent<Drop>().dropType = dropType;
         if (dropType == DropType.技能)
-            go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(18, skillTable.skillInfos.Length)];
+            go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(23, skillTable.skillInfos.Length)];
         go.transform.localScale = Vector3.zero;
         #region 吃鸡模式
         if (GameManager.Instance.isGodWarMode)

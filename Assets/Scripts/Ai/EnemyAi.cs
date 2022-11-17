@@ -43,6 +43,8 @@ public class EnemyAi : BaseAi
     public GameObject OutDoor;
     Vector3 tmpScale = Vector3.zero;
     EnemyAtkType TmpatkType = EnemyAtkType.DoNo;
+
+    public GameObject skillPre;
     private void Awake()
     {        
         if (dissolve != null)
@@ -93,6 +95,10 @@ public class EnemyAi : BaseAi
             }
         });
         isHavedChaseAi = false;
+        if (GameManager.Instance.isGodWarMode)
+        {
+            Skill();
+        }       
     }   
 
     public bool isChaseAi = false;
@@ -176,7 +182,6 @@ public class EnemyAi : BaseAi
             }
         }
         #endregion
-
         headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
         transform.localScale *= scale;
@@ -472,6 +477,15 @@ public class EnemyAi : BaseAi
             return true;
         return false;
     }
+    GameObject SkillGo;
+    Skill skill;
+    void Skill()
+    {
+        if (SkillGo == null && skillPre)
+            SkillGo = Instantiate(skillPre, transform);
+        if (skill == null)
+            skill = SkillGo.GetComponent<Skill>();
+    }
 
     public void Attack()
     {
@@ -544,9 +558,14 @@ public class EnemyAi : BaseAi
     }
     #endregion
 
-    #region 帧事件
+    #region 帧事件   
     public void AttackEvent()
     {
+        if (Random.Range(0, 100) <= 30 && skill != null)
+        {
+            Messenger.Broadcast("isPlayer", false);
+            skill.SetFree();
+        }
         SetFreeSkill(1);
         PlaySound(atk);
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
@@ -601,7 +620,6 @@ public class EnemyAi : BaseAi
             anim.SetBool("isDizzy", true);
         else
             anim.SetBool("isDizzy", false);
-
     }
     #endregion
 

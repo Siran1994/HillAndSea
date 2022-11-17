@@ -178,15 +178,16 @@ public class GDModeUi : MonoBehaviour
 
     public void ShowKillIcon(Sprite killer, Sprite beKiller)//»÷É±Í·Ïñ
     {
-        for (int i = 0; i < images.Length; i++)
-        {
-            images[i].DOFade(1, 0);           
-        }
         KillBar.gameObject.SetActive(true);
+        for (int i = 0; i < images.Length-1; i++)
+        {
+            images[i].DOFade(1, 0.1f);           
+        }
+        images[4].DOFade(1, 0).SetDelay(0.5f);
         KillBar.localScale = Vector3.one * 1.3f;
         MonsterAIcon.sprite = killer;
         MonsterBIcon.sprite = beKiller;
-        TimeManager.DelayCallBack(2, delegate {
+        TimeManager.DelayCallBack(2.5f, delegate {
             for (int i = 0; i < images.Length; i++)
             {
                 images[i].DOFade(0, 1f)

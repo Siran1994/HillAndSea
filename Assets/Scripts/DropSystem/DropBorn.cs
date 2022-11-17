@@ -6,10 +6,10 @@ using Random = UnityEngine.Random;
 public class DropBorn : MonoBehaviour
 {
     public float skillRate = 0.3f;
-    public float HpBuffRate = 0.5f;
-    public float DefBuffRate = 0.1f;
-    public float AtkBuffRate = 0.2f;
-    public float HeartBuffRate = 0.2f;
+    public float HpBuffRate = 0.35f;
+    public float DefBuffRate = 0.15f;
+    public float AtkBuffRate = 0.25f;
+    public float HeartBuffRate = 0.25f;
     BoxCollider boxCollider;
     private void Start()
     {
@@ -32,11 +32,11 @@ public class DropBorn : MonoBehaviour
         else
         {
             float buffRate = Random.Range(0, 100) * 0.01f;
-            if (buffRate >= 0 && buffRate <= 0.5f)
+            if (buffRate > 0 && buffRate <= 0.35f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[0], pos);
-            else if (buffRate > 0.5 && buffRate <= 0.6f)
+            else if (buffRate > 0.35 && buffRate <= 0.6f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[1], pos);
-            else if (buffRate > 0.6 && buffRate <= 0.8f)
+            else if (buffRate > 0.6 && buffRate <= 0.85f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[2], pos);
             else
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[3], pos);
@@ -54,7 +54,7 @@ public class DropBorn : MonoBehaviour
         if (dropType == DropType.¼¼ÄÜ)
             go.GetComponent<Drop>().CurrentSkillInfo = 
                 DropManager.Instance.skillTable
-                .skillInfos[Random.Range(18, 
+                .skillInfos[Random.Range(23, 
                 DropManager.Instance.skillTable.skillInfos.Length)];
         go.transform.localScale = Vector3.zero;
         go.transform.SetParent(transform);

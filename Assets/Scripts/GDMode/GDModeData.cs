@@ -76,10 +76,7 @@ public class GDModeData : ScriptableObject
     public float ArmOffset;
 
     [Header("道具刷新时间")]
-    public float AutoDropTime;
-
-    [Header("buff持续时间")]
-    public float BuffTime;
+    public float AutoDropTime;  
 
     [Header("血量上限加成")]
     public float addMaxHp;
@@ -100,7 +97,7 @@ public class GDModeData : ScriptableObject
         Def = 0;
         MaxHp = 20000f;
         m_Atk = 2300f;
-        b_Atk = 1000f;
+        b_Atk = 1300f;
         m_Hp = 20000f;
         m_MaxHp = 20000f;
         SkillDamageRate = 1.3f;
@@ -114,11 +111,10 @@ public class GDModeData : ScriptableObject
         CameDis = 25;
         ShoulderOffset = 14f;
         ArmOffset = 8f;
-        AutoDropTime = 60f;
-        BuffTime = 30;
-        addHp = 8000f;
-        addDef = 500f;
-        addAtk = 600f;
+        AutoDropTime = 60f;       
+        addHp = 6000f;
+        addDef = 200f;
+        addAtk = 300f;
         addMaxHp = 1000f;
     } 
 }
