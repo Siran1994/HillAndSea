@@ -216,6 +216,8 @@ public class UiManager : MonoBehaviour
                 PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
             else if (PlayerModel.name == "当康(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
+            else if (PlayerModel.name == "刑天(Clone)")
+                PlayerModel.transform.DOScale(Vector3.one*.8f, 0.5f);
             else
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
         }
@@ -231,6 +233,8 @@ public class UiManager : MonoBehaviour
                 PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
             else if (PlayerModel.name == "当康(Clone)")
                 PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
+            else if (PlayerModel.name == "刑天(Clone)")
+                PlayerModel.transform.DOScale(Vector3.one * .8f, 0.5f);
             else
                 PlayerModel.transform.localScale = Vector3.one * 4f;
         }       
