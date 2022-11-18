@@ -10,6 +10,8 @@ public class GDEnemyBorn : MonoBehaviour
 
     public CanvasGroup[] canvasGroups;
     public Camera camera;
+    public Transform FinalPos;
+
     private void Start()
     {
         Init();
@@ -36,6 +38,12 @@ public class GDEnemyBorn : MonoBehaviour
                     }
                     EnemyBornList[i].SetActive(false);
                 }
+                if (BossBorn.transform.childCount > 0)
+                {
+                    BossBorn.SetActive(false);
+                    BossBorn.GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
+                    Destroy(BossBorn.transform.GetChild(0).gameObject);
+                }
             }
         });
         Messenger.AddListener("BossBorn", delegate {          
@@ -46,10 +54,11 @@ public class GDEnemyBorn : MonoBehaviour
             {
                 canvasGroups[i].alpha = 0;
             }
-            TimeManager.DelayCallBack(7, delegate 
+            TimeManager.DelayCallBack(8, delegate 
             {
                 CameraPlay.WidescreenH_OFF();
                 BossAppear.SetActive(false);//ÐÌÌìÍË³¡
+                MusicManager.Instance.PlayMusic(7, 0);
                 BossBorn.SetActive(true);
                 for (int i = 0; i < canvasGroups.Length; i++)
                 {
@@ -65,6 +74,14 @@ public class GDEnemyBorn : MonoBehaviour
                 }
                 MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
             });
+            TimeManager.DelayCallBack(6, delegate
+             {
+                 SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
+                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                 CameraCtrl.Instance.Follow.CameraDistance = 35f;
+                 CameraCtrl.Instance.Follow.ShoulderOffset.y = 8f;
+                 CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 15f;
+             });
         });
     }
 
@@ -94,7 +111,7 @@ public class GDEnemyBorn : MonoBehaviour
             {
                 EnemyBornList[i].SetActive(false);
             }
-        }
+        }        
     }
 
     private void Update()

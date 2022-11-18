@@ -75,8 +75,12 @@ public class GDModeUi : MonoBehaviour
             if (SurplusCount <= 1)
             {
                 SurplusCount = 1;
-                Messenger.Broadcast("BossBorn");
-                bossComing = true;
+                ShowTips("恭喜你在神魔战场中幸存下来!");
+                TimeManager.DelayCallBack(2, delegate
+                 {
+                     Messenger.Broadcast("BossBorn");
+                     bossComing = true;
+                 });              
             }
             SurplusCountText.text = SurplusCount.ToString();
             WeedOutCountText.text = WeedOutCount.ToString();

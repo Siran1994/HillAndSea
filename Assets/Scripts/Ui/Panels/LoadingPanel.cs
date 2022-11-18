@@ -81,14 +81,14 @@ public class LoadingPanel : MonoBehaviour
     int index = 1;
     public void ShowLoadingPanel(string desc, int loadType = 2)
     {
+        MusicManager.Instance.PlaySound(34);
         MusicManager.Instance.audioSource[0].volume = 0;
         gameObject.SetActive(true);
         if (loadType == 2)
         {
             NorLoad.SetActive(false);
             GdLoad.SetActive(true);
-            BgImg.sprite = Bgs[1];
-
+            BgImg.sprite = Bgs[1];            
             HeadPortraitImgs.SortRandom();
             for (int i = 0; i < HeadPortraitImgs.Length; i++)
             {
@@ -97,11 +97,15 @@ public class LoadingPanel : MonoBehaviour
                 else
                     HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
             }
-          
-            DOTween.To(() => index, x => index = x, 31, 1f)
+           
+            DOTween.To(() => index, x => index = x, 31, 1.5f)
+                .OnStart(delegate 
+                {
+                    MusicManager.Instance.PlaySound(35);
+                })
                 .OnUpdate(delegate
                 {
-                    Count.text = index + "/" + 40;
+                    Count.text = index + "/" + 40;                   
                 });
             StartCoroutine(InitHeadPortrait());
         }
@@ -115,20 +119,23 @@ public class LoadingPanel : MonoBehaviour
             if (i == 0)
             {
                 HeadPortraitImgs[i].transform.parent.Find("ready").gameObject.SetActive(false);
+                HeadPortraitImgs[i].transform.parent.Find("OutBg").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().DOFillAmount(1, 1f);
             }               
             else
             {
                 HeadPortraitImgs[i].transform.parent.Find("ready").gameObject.SetActive(false);
+                HeadPortraitImgs[i].transform.parent.Find("OutBg").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().DOFillAmount(1, 1f);
             }          
             ConnectAni(i);           
             Count.text = index + i + "/" + 40;
-            yield return new WaitForSeconds(Random.Range(0.3f,0.5f));
+            yield return new WaitForSeconds(Random.Range(0.5f,0.8f));
         }
-        gameObject.SetActive(false);        
+        gameObject.SetActive(false);
+       // TimeManager.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume; });
         Init();
     }    
 
@@ -138,10 +145,10 @@ public class LoadingPanel : MonoBehaviour
         {
             HeadPortraitImgs[i].sprite = null;
             HeadPortraitImgs[i].transform.parent.Find("ready").gameObject.SetActive(true);
+            HeadPortraitImgs[i].transform.parent.Find("OutBg").gameObject.SetActive(false);
             HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(false);
             HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().fillAmount = 0;
-        }
-        MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
+        }       
     }
     void ConnectAni(int index)
     {

@@ -116,6 +116,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         CurrentEgg.animator.Play("EggDie");
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
+                        CurrentEgg.tweenAnimation.DOPlay();
                         TimeManager.DelayCallBack(0.5f, delegate
                          {                             
                              DropManager.Instance.DropItemOut(colliders[0].transform.position);//µÙ¬‰œµÕ≥ 
@@ -338,6 +339,9 @@ public class PlayerModelCtrl : MonoBehaviour
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.GameOver();
+                                    CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
+                                    CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
+                                    CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
                                 });
                             });
                             break;

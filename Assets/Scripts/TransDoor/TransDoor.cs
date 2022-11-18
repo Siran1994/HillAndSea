@@ -4,6 +4,7 @@ public class TransDoor : MonoBehaviour
 {
     public TransDoorManager doorManager;
     public GameObject TransEffect;
+    public GameObject FinishEffect;
     BoxCollider boxCollider;   
     private void OnTriggerEnter(Collider other)
     {
@@ -13,15 +14,21 @@ public class TransDoor : MonoBehaviour
             boxCollider = TargetTrans.GetComponentInChildren<BoxCollider>();
             boxCollider.enabled = false;
             TransEffect.SetActive(true);
+            MusicManager.Instance.PlaySound(33);
             TimeManager.DelayCallBack(1.5f, delegate
              {
                  SceneCtrl.Instance.Player.SetPositionAndRotation(TargetTrans.position + Vector3.up * 2f, Quaternion.identity);
                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                 TimeManager.DelayCallBack(.5f, delegate
+                  {
+                      TargetTrans.GetComponentInChildren<TransDoor>().FinishEffect.SetActive(true);
+                  });                
                  GDModeUi.Instance.ShowTips("<color=red>10s</color>可再次使用传送门!");
                  TimeManager.DelayCallBack(10, delegate 
                  {
                      boxCollider.enabled = true;
                      TransEffect.SetActive(false);
+                     TargetTrans.GetComponentInChildren<TransDoor>().FinishEffect.SetActive(false);
                  });
              });            
         }

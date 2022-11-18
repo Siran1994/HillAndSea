@@ -478,13 +478,13 @@ public class EnemyAi : BaseAi
         return false;
     }
     GameObject SkillGo;
-    Skill skill;
+    Skill EnemySkill;
     void Skill()
     {
         if (SkillGo == null && skillPre)
             SkillGo = Instantiate(skillPre, transform);
-        if (skill == null)
-            skill = SkillGo.GetComponent<Skill>();
+        if (EnemySkill == null && SkillGo != null)
+            EnemySkill = SkillGo.GetComponent<Skill>();
     }
 
     public void Attack()
@@ -564,7 +564,7 @@ public class EnemyAi : BaseAi
         if (Random.Range(0, 100) <= 30 && skill != null)
         {
             Messenger.Broadcast("isPlayer", false);
-            skill.SetFree();
+            EnemySkill.SetFree();
         }
         SetFreeSkill(1);
         PlaySound(atk);
@@ -608,14 +608,22 @@ public class EnemyAi : BaseAi
             navMeshAgent.isStopped = false;
         SetEnemyState(AIState.Chase);
     }
+    bool inHurt = false;
     public void PlayRunSound()
     {       
     }
 
-    public void HurtAnimEvent() { }
+    public void HurtAnimEvent()
+    {
+        inHurt = true;        
+    }
 
     public void HurtAnimOverEvent()
     {
+        if (enemyType == EnemyType.ÐÌÌì)
+            TimeManager.DelayCallBack(10, delegate { inHurt = false; });
+        else
+            TimeManager.DelayCallBack(3, delegate { inHurt = false; });
         if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
             anim.SetBool("isDizzy", true);
         else
@@ -641,11 +649,8 @@ public class EnemyAi : BaseAi
 
     public void UpdateEnemyHp(float damage)
     {
-        if (CheckClipName("Hurt"))
-        {
-            anim.Play("Hurt");            
-        }
-            
+        if (CheckClipName("Hurt")&&inHurt==false)
+            anim.Play("Hurt");
         currentEnemyInfo.hp -= damage;        
         headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
@@ -696,7 +701,7 @@ public class EnemyAi : BaseAi
     }
     private void PlayHurtAnim()
     {
-        if (canShowHurt)
+        if (canShowHurt && inHurt == false)
         {
             PlaySound(hurt);
             anim.Play("Hurt");

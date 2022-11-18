@@ -159,7 +159,7 @@ public class SkillDamage : MonoBehaviour
                 return;
             for (int i = 0; i < colliders.Length; i++)
             {
-                if (colliders[i].transform.CompareTag("Prop"))
+                if (colliders[i].transform.CompareTag("Prop") && isPlayer)
                 {
                     var CurrentEgg = colliders[i].transform.GetComponent<Egg>();
                     #region 吃鸡模式
@@ -168,6 +168,7 @@ public class SkillDamage : MonoBehaviour
                         CurrentEgg.animator.Play("EggDie");
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
+                        CurrentEgg.tweenAnimation.DOPlay();
                         TimeManager.DelayCallBack(0.5f, delegate
                         {                            
                             DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
