@@ -106,7 +106,7 @@ public class GDModeData : ScriptableObject
         MonsterRunSpeed = 30f;
         EnemyVolumeCount = 4;
         EnemyLordCircle = 250;
-        EnemySafeArea = 100;
+        EnemySafeArea = 220;
         EnemyAtkDis = 300;
         CameDis = 25;
         ShoulderOffset = 14f;

@@ -171,8 +171,8 @@ public class EnemyAi : BaseAi
             {
                 currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
                 currentEnemyInfo.lv = 60;
-                currentEnemyInfo.hp = 50000;
-                currentEnemyInfo.maxHp = 50000;
+                currentEnemyInfo.hp = 100000;
+                currentEnemyInfo.maxHp = 100000;
                 currentEnemyInfo.atkValue = 1200;                
                 currentEnemyInfo.walkSpeed = 40;
                 currentEnemyInfo.runSpeed = 60;
@@ -584,7 +584,7 @@ public class EnemyAi : BaseAi
             else
             {
                 if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = 1;
+                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
                 else
                     damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
             }

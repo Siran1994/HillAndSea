@@ -34,7 +34,7 @@ public class FoxSkill : MonoBehaviour
                           Quaternion.identity);
             float damage = 0;
             if (FoxAtk < PlayerTable.Instance.def)
-                damage = 1;
+                damage = FoxAtk * Random.Range(0.85f, 1.15f); 
             else
                 damage = (FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
             PlayerCtrl.Instance.UpdatePlayerHp(damage);

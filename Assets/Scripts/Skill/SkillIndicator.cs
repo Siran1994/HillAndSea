@@ -82,7 +82,7 @@ public class SkillIndicator : MonoBehaviour
             {
                 float damage = 0;
                 if (targetAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = 1;
+                    damage = targetAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
                 else
                     damage = (targetAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1.5f * Random.Range(0.85f, 1.15f);
                 PlayerCtrl.Instance.UpdatePlayerHp(damage);

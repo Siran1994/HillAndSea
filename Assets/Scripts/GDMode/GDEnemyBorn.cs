@@ -78,9 +78,9 @@ public class GDEnemyBorn : MonoBehaviour
              {
                  SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                 CameraCtrl.Instance.Follow.CameraDistance = 35f;
-                 CameraCtrl.Instance.Follow.ShoulderOffset.y = 8f;
-                 CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 15f;
+                 CameraCtrl.Instance.Follow.CameraDistance = 40f;
+                 CameraCtrl.Instance.Follow.ShoulderOffset.y = 12f;
+                 CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 12f;
              });
         });
     }
@@ -95,6 +95,13 @@ public class GDEnemyBorn : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        for (int i = 0; i < NorEnemys.Length; i++)
+        {
+            NorEnemys[i].SetActive(true);
+        }
+    }
     void EnemyBorn()
     {
         var index = Random.Range(0, EnemyBornList.Length);

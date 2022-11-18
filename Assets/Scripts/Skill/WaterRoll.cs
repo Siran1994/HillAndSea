@@ -60,7 +60,7 @@ public class WaterRoll : MonoBehaviour
 
             float damage = 0;
             if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                damage = 1;
+                damage = JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
             else
                 damage = (JuKun.Instance.bossAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
             PlayerCtrl.Instance.UpdatePlayerHp(damage);

@@ -15,6 +15,8 @@ public class GameManager : MonoBehaviour
     } 
     //胜利界面
     public GameObject WinPanel;
+    public GameObject RewardPanel;
+    public Button RewardBtn;
     public Button ResumeBtn;
     public Button TurnBtn;
     public Text Desc;
@@ -172,7 +174,11 @@ public class GameManager : MonoBehaviour
             }
             else
                 Revive();
-        });      
+        });
+        RewardBtn.onClick.AddListener(delegate
+        {
+            PlayerPrefs.SetInt("SkyHitIsUnLock", 1);
+        });
     }
     // 看视频复活
     public void Revive()
@@ -332,6 +338,10 @@ public class GameManager : MonoBehaviour
     {
         MusicManager.Instance.PlayMusic(2, 0);
         WinPanel.SetActive(true);
+        if (PlayerPrefs.GetInt("SkyHitIsUnLock", 0) == 0)
+            RewardPanel.SetActive(true);
+        else
+            RewardPanel.SetActive(false);
     }
 
     private void OnDestroy()

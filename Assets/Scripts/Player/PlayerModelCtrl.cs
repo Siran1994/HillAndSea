@@ -335,7 +335,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             TimeManager.DelayCallBack(1f, delegate
                             {
                                 GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§±øÐÌÌì</color>!");
-                                PlayerPrefs.SetInt("SkyHitIsDead", 1);
+                                PlayerPrefs.SetInt("SkyHitIsDead", 1);                                
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.GameOver();

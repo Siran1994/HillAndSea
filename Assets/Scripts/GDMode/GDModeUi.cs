@@ -121,6 +121,9 @@ public class GDModeUi : MonoBehaviour
         hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
         hpText.text = "<color=#ffffff><size=36>" + (int)GDModeData.Instance.Hp + "</size></color>" +
                "<color=#83b218>/" + GDModeData.Instance.MaxHp + "</color>";
+        atkLv = 0;
+        hpLv = 0;
+        defLv = 0;
         AtkUpLv.text = atkLv.ToString();
         HpUpLv.text = hpLv.ToString();
         DefUpLv.text = defLv.ToString();

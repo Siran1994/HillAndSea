@@ -209,7 +209,13 @@ public class RoleSelectPanel : MonoBehaviour
             roleItems[0].RoleDesc.text = monsterPool.Monsters[0].describe;
             roleItems[0].index = 0;
         }
-        int[] indexs = GetRandomSequence2(monsterPool.Monsters.Length, 2);
+        int[] indexs;
+
+        if (PlayerPrefs.GetInt("SkyHitIsUnLock", 0) == 0 && monsterPool == PlayerTable.Instance.Z_Pool)
+            indexs = GetRandomSequence2(monsterPool.Monsters.Length - 1, 2);
+        else
+            indexs = GetRandomSequence2(monsterPool.Monsters.Length, 2);
+
         for (int i = 0; i < indexs.Length; i++)
         {
             switch (monsterPool.Monsters[indexs[i]].monsterType)
