@@ -97,6 +97,8 @@ public class GDEnemyBorn : MonoBehaviour
 
     private void OnEnable()
     {
+        BossBorn.SetActive(false);
+        BossAppear.SetActive(false);
         for (int i = 0; i < NorEnemys.Length; i++)
         {
             NorEnemys[i].SetActive(true);
