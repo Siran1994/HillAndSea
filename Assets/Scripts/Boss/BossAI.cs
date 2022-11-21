@@ -409,6 +409,7 @@ public class BossAI : BaseAi
                 isDying = false;
                 atkTime = 0;
                 AICollider.enabled = true;
+                AITrigger.enabled = true;
                 currentEnemyInfo.hp = currentEnemyInfo.maxHp;
                 headHPPanel.ShowEnemyInfo(-1f);
                 transform.localScale = scale;

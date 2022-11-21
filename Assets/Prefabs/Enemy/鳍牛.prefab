@@ -124,7 +124,6 @@ MonoBehaviour:
     maxHp: 0
     hpReceiveRate: 0
     atkValue: 0
-    def: 0
     walkSpeed: 0
     runSpeed: 0
     exp: 0
@@ -133,11 +132,12 @@ MonoBehaviour:
     safeDistance: 0
     atkDis: 0
     coin: 0
+    headIcon: {fileID: 0}
     prefab: {fileID: 0}
   isDying: 0
   isBorn: 0
-  AICollider: {fileID: 1430560456204514993}
-  AITrigger: {fileID: 1430560456204514992}
+  AICollider: {fileID: 1430560456204514992}
+  AITrigger: {fileID: 1430560456204514993}
   AIState: 0
   hpPanel: {fileID: 869800341579710738}
   dieTime: 0
@@ -145,6 +145,7 @@ MonoBehaviour:
   player: {fileID: 0}
   OutLineNode: {fileID: 6283398126364511981}
   OutDoor: {fileID: 0}
+  skillPre: {fileID: 0}
   isChaseAi: 0
   "\u95EA\u7535": {fileID: 0}
   "\u72D0\u706B": {fileID: 0}
@@ -179,7 +180,7 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 587250092691285333}
   m_Material: {fileID: 0}
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 2.2291574, y: 2.8931632, z: 5.2662926}
@@ -192,7 +193,7 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 587250092691285333}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 1.9529827, y: 2.8931632, z: 4.732911}

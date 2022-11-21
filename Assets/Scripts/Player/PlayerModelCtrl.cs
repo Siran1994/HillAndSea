@@ -233,204 +233,199 @@ public class PlayerModelCtrl : MonoBehaviour
             }
         }
     }
-    GameObject EatObj;
+    public GameObject EatObj;
     void Eat(bool isSetFreeSkill)//ÍÌÊÉ
     {
-        if (isSetFreeSkill)
-            skill.SetFree();
-        else
+        if (EatObj != null)
         {
-            if (EatObj != null)
-            {              
-                Messenger.Broadcast("Eating");//¿ªÊ¼ÍÌÊÉ
-                Messenger.Broadcast("EndToEat");//½áÊøÍÌÊÉ
-                if (EatObj.transform.CompareTag("Prop"))
+            Messenger.Broadcast("Eating");//¿ªÊ¼ÍÌÊÉ
+            Messenger.Broadcast("EndToEat");//½áÊøÍÌÊÉ
+            if (EatObj.transform.CompareTag("Prop"))
+            {
+                GameManager.Instance.EggPopPanelAct();
+                EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                 {
-                    GameManager.Instance.EggPopPanelAct();
+                    ADManager._instance.onEvent("eatEgg");
+                    Destroy(EatObj);                  
+                });
+                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                TimeManager.DelayCallBack(1f, delegate
+                {
+                    isIn = false;
+                    isCanEat = false;
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                    Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
+                });
+                DropManager.Instance.EggDropOut(EatObj.transform.position);//µ°µôÂäÏµÍ³                    
+            }
+            if (EatObj.transform.CompareTag("Enemy"))
+            {
+                var CurrentEnemy = EatObj.transform.GetComponent<EnemyAi>();
+                CurrentEnemy.AITrigger.enabled = false;
+                Dissolve dissolve = null;
+                if (EatObj.transform.TryGetComponent(out dissolve))
+                {
                     EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
-                        ADManager._instance.onEvent("eatEgg");
-                        Destroy(EatObj);                        
+                        EatObj.SetActive(false);
                     });
-                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                    TimeManager.DelayCallBack(1f, delegate
+                    dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                     delegate
+                     {
+                         Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
+                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                         isIn = false;
+                         isCanEat = false;
+                     });
+                }
+                else
+                {
+                    EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                    {                      
+                        isIn = false;
+                        isCanEat = false;
+                        EatObj.SetActive(false);
+                    });
+                    Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);                    
+                }
+                switch (CurrentEnemy.enemyType)
+                {
+                    case EnemyType.¾Þöï:
+                        DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, 23f, EatObj.transform.position.z));
+                        TimeManager.DelayCallBack(1f, delegate
+                        {
+                            ADManager._instance.onEvent("defeatFourthBoss");
+                            GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
+                            PlayerPrefs.SetInt("KunIsDead", 1);
+                        });
+                        break;
+                    case EnemyType.¾ÅÎ²:
+                        DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
+                        TimeManager.DelayCallBack(1f, delegate
+                        {
+                            GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");
+                            PlayerPrefs.SetInt("FoxIsDead", 1);
+                            if (PlayerPrefs.GetInt("FireSwordEnable", 0) == 0)
+                            {
+                                TimeManager.DelayCallBack(8f, delegate
+                                {
+                                    PlayerPrefs.SetInt("FireSwordEnable", 1);
+                                    GameManager.Instance._Popup.ShowPopup("ÉñÄ§Õ½³¡", "´óÂ½¾ªÏÖÐùÔ¯´ó½£,Çë»ðËÙÇ°ÍùÒ»Ì½¾¿¾¹", delegate
+                                    {
+                                    }, false, false);
+                                });
+                            }
+                        });
+                        break;
+                    case EnemyType.ÐÌÌì:
+                        DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
+                        TimeManager.DelayCallBack(1f, delegate
+                        {
+                            GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§±øÐÌÌì</color>!");
+                            PlayerPrefs.SetInt("SkyHitIsDead", 1);
+                            TimeManager.DelayCallBack(1f, delegate
+                            {
+                                GameManager.Instance.GameOver();
+                                CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
+                                CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
+                                CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
+                            });
+                        });
+                        break;
+                }
+                TimeManager.DelayCallBack(2f, delegate
+                {
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                    Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                });
+
+                PlayerCtrl.Instance.CoinEffect.transform.parent = null;
+                PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
+                PlayerCtrl.Instance.CoinEffect.SetActive(true);
+                PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
+                    .SetDelay(0.5f)
+                    .OnComplete(delegate
+                    {
+                        PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
+                        PlayerCtrl.Instance.CoinEffect.SetActive(false);
+                        PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
+                        TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
+
+                        var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
+                        PlayerTable.Instance.coin += TmpCoin;
+                        GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>¿ÅÑýµ¤");
+                        Messenger.Broadcast("UpdateCoin");
+                    });
+            }
+            if (EatObj.transform.CompareTag("Boss"))
+            {
+                var CurrentEnemy = EatObj.transform.GetComponent<BossAI>();
+                CurrentEnemy.AITrigger.enabled = false;
+                EatObj.transform.DOScale(Vector3.zero, 0.4f);
+                EatObj.transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                    delegate
                     {
                         isIn = false;
                         isCanEat = false;
-                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                        Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
-                    });
-                    DropManager.Instance.EggDropOut(EatObj.transform.position);//µ°µôÂäÏµÍ³                    
-                }
-                if (EatObj.transform.CompareTag("Enemy"))
-                {
-                    var CurrentEnemy = EatObj.transform.GetComponent<EnemyAi>();
-                    Dissolve dissolve = null;
-                    if (EatObj.transform.TryGetComponent(out dissolve))
-                    {
-                        EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                        EatObj.SetActive(false);
+                        DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
+                        TimeManager.DelayCallBack(2f, delegate
                         {
-                            EatObj.SetActive(false);
-                        });
-                        dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
-                         delegate
-                         {
-                             Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                             PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                             isIn = false;
-                             isCanEat = false;
-                         });
-                    }
-                    else
-                    {
-                        EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
-                        {
-                            EatObj.SetActive(false);
-                            isIn = false;
-                            isCanEat = false;
-                        });
-                        Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                        PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                    }
-
-                    switch (CurrentEnemy.enemyType)
-                    {
-                        case EnemyType.¾Þöï:
-                            DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, 23f, EatObj.transform.position.z));
-                            TimeManager.DelayCallBack(1f, delegate
+                            PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                            switch (CurrentEnemy.enemyType)
                             {
-                                ADManager._instance.onEvent("defeatFourthBoss");
-                                GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
-                                PlayerPrefs.SetInt("KunIsDead", 1);                              
-                            });
-                            break;
-                        case EnemyType.¾ÅÎ²:
-                            DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
-                            TimeManager.DelayCallBack(1f, delegate
-                            {                              
-                                GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");
-                                PlayerPrefs.SetInt("FoxIsDead", 1);
-                                if (PlayerPrefs.GetInt("FireSwordEnable", 0) == 0)
-                                {
-                                    TimeManager.DelayCallBack(8f, delegate
+                                case EnemyType.¾ÞÐ«:
+                                    TimeManager.DelayCallBack(1f, delegate
                                     {
-                                        PlayerPrefs.SetInt("FireSwordEnable", 1);
-                                        GameManager.Instance._Popup.ShowPopup("ÉñÄ§Õ½³¡", "´óÂ½¾ªÏÖÐùÔ¯´ó½£,Çë»ðËÙÇ°ÍùÒ»Ì½¾¿¾¹", delegate
-                                        {
-
-                                        }, false, false);
+                                        ADManager._instance.onEvent("defeatFirstBoss");
+                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
+                                        PlayerPrefs.SetInt("ScoIsDead", 1);
                                     });
-                                }
-                            });
-                            break;
-                        case EnemyType.ÐÌÌì:
-                            DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
-                            TimeManager.DelayCallBack(1f, delegate
-                            {
-                                GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§±øÐÌÌì</color>!");
-                                PlayerPrefs.SetInt("SkyHitIsDead", 1);                                
-                                TimeManager.DelayCallBack(1f, delegate
-                                {
-                                    GameManager.Instance.GameOver();
-                                    CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
-                                    CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
-                                    CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
-                                });
-                            });
-                            break;
-                    }
-                    TimeManager.DelayCallBack(2f, delegate
-                    {
-                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                        Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                                    break;
+                                case EnemyType.ÑªÔ³:
+                                    TimeManager.DelayCallBack(1f, delegate
+                                    {
+                                        ADManager._instance.onEvent("defeatSecondBoss");
+                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
+                                        PlayerPrefs.SetInt("ApeIsDead", 1);
+                                    });
+                                    break;
+                                case EnemyType.»ðÁú:
+                                    TimeManager.DelayCallBack(1f, delegate
+                                    {
+                                        ADManager._instance.onEvent("defeatThirdBoss");
+                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
+                                        PlayerPrefs.SetInt("DarIsDead", 1);
+                                    });
+                                    break;
+                            }
+                        });                        
                     });
-
-                    PlayerCtrl.Instance.CoinEffect.transform.parent = null;
-                    PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
-                    PlayerCtrl.Instance.CoinEffect.SetActive(true);
-                    PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
-                        .SetDelay(0.5f)
-                        .OnComplete(delegate
-                        {
-                            PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
-                            PlayerCtrl.Instance.CoinEffect.SetActive(false);
-                            PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
-                            TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
-
-                            var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
-                            PlayerTable.Instance.coin += TmpCoin;
-                            GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>¿ÅÑýµ¤");
-                            Messenger.Broadcast("UpdateCoin");
-                        });                  
-                }
-                if (EatObj.transform.CompareTag("Boss"))
+                TimeManager.DelayCallBack(1f, delegate
                 {
-                    var CurrentEnemy = EatObj.transform.GetComponent<BossAI>();
-                    EatObj.transform.DOScale(Vector3.zero, 0.4f);
-                    EatObj.transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
-                        delegate
-                       {
-                           isIn = false;
-                           isCanEat = false;
-                           EatObj.SetActive(false);
-                           DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
-                           TimeManager.DelayCallBack(2f, delegate
-                           {
-                               PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
-                               switch (CurrentEnemy.enemyType)
-                               {
-                                   case EnemyType.¾ÞÐ«:
-                                       TimeManager.DelayCallBack(1f, delegate
-                                       {
-                                           ADManager._instance.onEvent("defeatFirstBoss");
-                                           GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
-                                           PlayerPrefs.SetInt("ScoIsDead", 1);
-                                       });
-                                       break;
-                                   case EnemyType.ÑªÔ³:
-                                       TimeManager.DelayCallBack(1f, delegate
-                                       {
-                                           ADManager._instance.onEvent("defeatSecondBoss");
-                                           GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
-                                           PlayerPrefs.SetInt("ApeIsDead", 1);
-                                       });
-                                       break;
-                                   case EnemyType.»ðÁú:
-                                       TimeManager.DelayCallBack(1f, delegate
-                                       {
-                                           ADManager._instance.onEvent("defeatThirdBoss");
-                                           GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
-                                           PlayerPrefs.SetInt("DarIsDead", 1);
-                                       });
-                                       break;
-                               }
-                           });
-                       });
-                    TimeManager.DelayCallBack(1f, delegate
+                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                    Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                });
+                PlayerCtrl.Instance.CoinEffect.transform.parent = null;
+                PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
+                PlayerCtrl.Instance.CoinEffect.SetActive(true);
+                PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
+                    .SetDelay(0.5f)
+                    .OnComplete(delegate
                     {
-                        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                        Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
+                        PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
+                        PlayerCtrl.Instance.CoinEffect.SetActive(false);
+                        PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
+                        TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
+
+                        var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
+                        PlayerTable.Instance.coin += TmpCoin;
+                        GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>¿ÅÑýµ¤");
+                        Messenger.Broadcast("UpdateCoin");
                     });
-
-                    PlayerCtrl.Instance.CoinEffect.transform.parent = null;
-                    PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
-                    PlayerCtrl.Instance.CoinEffect.SetActive(true);
-                    PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
-                        .SetDelay(0.5f)
-                        .OnComplete(delegate
-                        {
-                            PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
-                            PlayerCtrl.Instance.CoinEffect.SetActive(false);
-                            PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
-                            TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
-
-                            var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
-                            PlayerTable.Instance.coin += TmpCoin;
-                            GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=yellow>" + TmpCoin + "</color>¿ÅÑýµ¤");
-                            Messenger.Broadcast("UpdateCoin");
-                        });                                                          
-                }
             }
+            TimeManager.DelayCallBack(1f, delegate { EatObj = null; });           
         }
     }
    

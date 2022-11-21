@@ -17,8 +17,7 @@ public class GameManager : MonoBehaviour
     public GameObject WinPanel;
     public GameObject RewardPanel;
     public Button RewardBtn;
-    public Button ResumeBtn;
-    public Button TurnBtn;
+    public Button ResumeBtn;   
     public Text Desc;
     //失败界面
     public GameObject LosePanel;
@@ -51,24 +50,7 @@ public class GameManager : MonoBehaviour
         itemPanel.gameObject.SetActive(false);
         selectPanel.gameObject.SetActive(false);
         SkillselectPanel.SetActive(true);
-    }
-    public void Turn()
-    {
-        ADManager._instance.onEvent("clickReborn");
-        PlayerPrefs.SetInt("isFirstGame", 1);
-        PlayerPrefs.SetInt("isHaveRole", 0);
-        LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
-        {
-            PlayerPrefs.SetInt("ScoIsDead", 0);
-            PlayerPrefs.SetInt("ApeIsDead", 0);
-            PlayerPrefs.SetInt("DarIsDead", 0);
-            PlayerPrefs.SetInt("KunIsDead", 0);
-            PlayerPrefs.SetInt("FoxIsDead", 0);
-            PlayerPrefs.SetInt("FireSwordEnable", 0);
-            PlayerPrefs.SetInt("GameOver", 1);
-            LevelMgr.Instance.LoadNextLv(1);
-        });       
-    }  
+    }   
 
     private void Start()
     {
@@ -109,10 +91,8 @@ public class GameManager : MonoBehaviour
                          default:
                              break;
                      }
-
                  });
              }
-
          });
 
         TimeManager.DelayCallBack(1.5f, delegate
@@ -127,29 +107,9 @@ public class GameManager : MonoBehaviour
         
         ResumeBtn.onClick.AddListener(delegate   //继续游戏
         {
-            PlayerPrefs.SetInt("GameOver", 2);
             WinPanel.SetActive(false);
-             ADManager._instance.onEvent("clickContinue");
-           // Messenger.Broadcast("ShowTurn");
-        });
-
-        TurnBtn.onClick.AddListener(delegate     //轮回转世
-        {
-             ADManager._instance.onEvent("clickReborn");
-            PlayerPrefs.SetInt("isFirstGame", 1);
-            PlayerPrefs.SetInt("isHaveRole", 0);
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
-            {
-                PlayerPrefs.SetInt("ScoIsDead", 0);
-                PlayerPrefs.SetInt("ApeIsDead", 0);
-                PlayerPrefs.SetInt("DarIsDead", 0);
-                PlayerPrefs.SetInt("KunIsDead", 0);
-                PlayerPrefs.SetInt("FoxIsDead", 0);
-                LevelMgr.Instance.LoadNextLv(1);
-                PlayerPrefs.SetInt("GameOver", 1);
-            });           
-        });
-        
+            ADManager._instance.onEvent("clickContinue");
+        });        
         ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");

@@ -21,8 +21,7 @@ public class UiManager : MonoBehaviour
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
-    public Transform ModelNode;    
-    
+    public Transform ModelNode;   
 
     private void Init()
     {
@@ -39,7 +38,6 @@ public class UiManager : MonoBehaviour
     }
     private void Start()
     {
-
         HatchProgress.fillAmount = 0;
         tips.text = "当前孵化进度:0%";      
 

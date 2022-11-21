@@ -10,8 +10,7 @@ public class BtnGroups : MonoBehaviour
     public Button SetBtn;//设置按钮
     public Button ChallengeBtn;//Boss挑战
     public GameObject ChallengeTip;
-    public Button SkillSelectBtn;//技能选择
-    public Button TurnBtn;//轮回转世
+    public Button SkillSelectBtn;//技能选择  
     public Button HatchBtn;//孵蛋
     public Button BookBtn;//图鉴
 
@@ -31,15 +30,11 @@ public class BtnGroups : MonoBehaviour
         #endregion
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("BigUpSuccess", delegate { UICanvasControllerInput.Instance.SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
-        Messenger.AddListener("ShowTurn", delegate { TurnBtn.gameObject.SetActive(true); });
+       
         if (PlayerTable.Instance.lv >= 10)
             SkillSelectBtn.gameObject.SetActive(true);
         else
-            SkillSelectBtn.gameObject.SetActive(false);
-        if (PlayerPrefs.GetInt("GameOver", 0) == 2)
-            TurnBtn.gameObject.SetActive(true);
-        else
-            TurnBtn.gameObject.SetActive(false);
+            SkillSelectBtn.gameObject.SetActive(false);        
     }
     void Start()
     {
@@ -62,15 +57,7 @@ public class BtnGroups : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             GameManager.Instance.SkillselectPanel.SetActive(true);
             PlayerCtrl.Instance.isGod = true;
-        });
-        TurnBtn.onClick.AddListener(delegate
-        {
-            MusicManager.Instance.PlaySound(12);
-            GameManager.Instance._Popup.ShowPopup("轮回转世", "轮回转世,重新开启新的进化路线!", delegate
-            {
-                GameManager.Instance.Turn();
-            });
-        });
+        });        
         ExpUpBtn.onClick.AddListener(delegate
         {
             if (ADManager._instance.isNotTapTap)

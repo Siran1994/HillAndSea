@@ -176,9 +176,9 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.atkValue = 1200;                
                 currentEnemyInfo.walkSpeed = 40;
                 currentEnemyInfo.runSpeed = 60;
-                currentEnemyInfo.territorialLimits = 300;
-                currentEnemyInfo.safeDistance = 150;
-                currentEnemyInfo.atkDis = 300;
+                currentEnemyInfo.territorialLimits = 400;
+                currentEnemyInfo.safeDistance = 300;
+                currentEnemyInfo.atkDis = 500;
             }
         }
         #endregion
@@ -504,6 +504,11 @@ public class EnemyAi : BaseAi
             {
                 var atkString = "Atk_" + Random.Range(1, 6);
                 anim.Play(atkString);
+                if (GetDistanceWithTarget(DisUnit.M, attackTarget) > 30)
+                {
+                    SetEnemyState(AIState.Chase);
+                }
+                Debug.Log("æ‡¿ÎÕÊº“" + GetDistanceWithTarget(DisUnit.M, attackTarget));
             }
             else
             {
@@ -746,6 +751,7 @@ public class EnemyAi : BaseAi
                 isDying = false;
                 isAttack = false;
                 AICollider.enabled = true;
+                AITrigger.enabled = true;
                 currentEnemyInfo.hp = currentEnemyInfo.maxHp;
                 headHPPanel.ShowEnemyInfo(-1f);
                 transform.localScale = Vector3.one * scale;

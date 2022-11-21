@@ -12,19 +12,17 @@ public class AnimationEventEffects : MonoBehaviour
         public float DestroyAfter = 10;
         public bool UseLocalPosition = true;
     }
-    
-    void Start() {
-    }
+       
             
     void InstantiateEffect(int EffectNumber)
     {
-        if(Effects == null || Effects.Length <= EffectNumber)
+        if (Effects == null || Effects.Length <= EffectNumber)
         {
             Debug.LogError("Incorrect effect number or effect is null");
         }
 
-        var instance = Instantiate(Effects[EffectNumber].Effect, Effects[EffectNumber].StartPositionRotation.position, Effects[EffectNumber].StartPositionRotation.rotation);    
-      
+        var instance = Instantiate(Effects[EffectNumber].Effect, Effects[EffectNumber].StartPositionRotation.position, Effects[EffectNumber].StartPositionRotation.rotation);
+
         instance.transform.localScale = transform.localScale * 4.5f;
         if (Effects[EffectNumber].UseLocalPosition)
         {
