@@ -52,7 +52,6 @@ public class GameManager : MonoBehaviour
         selectPanel.gameObject.SetActive(false);
         SkillselectPanel.SetActive(true);
     }
-
     public void Turn()
     {
         ADManager._instance.onEvent("clickReborn");
@@ -249,7 +248,6 @@ public class GameManager : MonoBehaviour
             });
         });
     }
-
     // ´ò¿ªºÃÆÀµ¯´°´°¿Ú
     private void OpenHaoping()
     {
@@ -269,7 +267,6 @@ public class GameManager : MonoBehaviour
             Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f));
         });
     }
-
     public void DeadPunishment(int lv)//ËÀÍö³Í·£
     {
         PlayerTable.Instance.exp = 0;

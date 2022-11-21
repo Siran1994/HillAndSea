@@ -20,6 +20,8 @@ public class Egg : MonoBehaviour
         headHPPanel.InitData(Eggname);
         maxhp = PlayerTable.Instance.atkValue * 4;
         hp = maxhp;
+        if (SceneCtrl.Instance.BigScene.activeInHierarchy == false && animator == null)
+            Destroy(gameObject);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -31,7 +33,7 @@ public class Egg : MonoBehaviour
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
             if (SmokeEffect)
-                SmokeEffect.SetActive(true);
+                SmokeEffect.SetActive(true);           
         }
     }
 }

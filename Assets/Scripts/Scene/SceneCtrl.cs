@@ -315,11 +315,14 @@ public class SceneCtrl : MonoBehaviour
     #region 特殊事件系统
     public void LvEvent(int lv)
     {
-        ShowLandTip(lv);
-        ShowBossComing(lv);
-        ShowEggComing(lv);
-        // ShowChaseAiComing(lv);
-        ShowBossChallgePanel(lv);
+        if (BigScene.activeInHierarchy)
+        {
+            ShowLandTip(lv);
+            ShowBossComing(lv);
+            ShowEggComing(lv);
+            // ShowChaseAiComing(lv);
+            ShowBossChallgePanel(lv);
+        }       
     }
     public void ShowBossComing(int lv)
     {

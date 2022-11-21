@@ -235,27 +235,24 @@ public class PlayerModelCtrl : MonoBehaviour
             }
         }
     }
-   
+    GameObject EatObj;
     void Eat(bool isSetFreeSkill)//吞噬
     {
         if (isSetFreeSkill)
             skill.SetFree();
         else
         {
-            Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie") | 1 << LayerMask.NameToLayer("EggDie"));
-            if (colliders.Length > 0)
-            {
-                if (!colliders[0].gameObject.activeInHierarchy)
-                    return;
+            if (EatObj != null)
+            {              
                 Messenger.Broadcast("Eating");//开始吞噬
                 Messenger.Broadcast("EndToEat");//结束吞噬
-                if (colliders[0].transform.CompareTag("Prop"))
+                if (EatObj.transform.CompareTag("Prop"))
                 {
                     GameManager.Instance.EggPopPanelAct();
-                    colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                    EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
                         ADManager._instance.onEvent("eatEgg");
-                        Destroy(colliders[0].gameObject);                        
+                        Destroy(EatObj);                        
                     });
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                     TimeManager.DelayCallBack(1f, delegate
@@ -265,17 +262,17 @@ public class PlayerModelCtrl : MonoBehaviour
                         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                         Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
                     });
-                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position);//蛋掉落系统                    
+                    DropManager.Instance.EggDropOut(EatObj.transform.position);//蛋掉落系统                    
                 }
-                if (colliders[0].transform.CompareTag("Enemy"))
+                if (EatObj.transform.CompareTag("Enemy"))
                 {
-                    var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+                    var CurrentEnemy = EatObj.transform.GetComponent<EnemyAi>();
                     Dissolve dissolve = null;
-                    if (colliders[0].transform.TryGetComponent(out dissolve))
+                    if (EatObj.transform.TryGetComponent(out dissolve))
                     {
-                        colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                        EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                         {
-                            colliders[0].gameObject.SetActive(false);
+                            EatObj.SetActive(false);
                         });
                         dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                          delegate
@@ -288,9 +285,9 @@ public class PlayerModelCtrl : MonoBehaviour
                     }
                     else
                     {
-                        colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                        EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                         {
-                            colliders[0].gameObject.SetActive(false);
+                            EatObj.SetActive(false);
                             isIn = false;
                             isCanEat = false;
                         });
@@ -301,7 +298,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     switch (CurrentEnemy.enemyType)
                     {
                         case EnemyType.巨鲲:
-                            DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, 23f, colliders[0].transform.position.z));
+                            DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, 23f, EatObj.transform.position.z));
                             TimeManager.DelayCallBack(1f, delegate
                             {
                                 ADManager._instance.onEvent("defeatFourthBoss");
@@ -310,28 +307,23 @@ public class PlayerModelCtrl : MonoBehaviour
                             });
                             break;
                         case EnemyType.九尾:
-                            DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
+                            DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
                             TimeManager.DelayCallBack(1f, delegate
                             {                              
                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
                                 PlayerPrefs.SetInt("FoxIsDead", 1);                                
-                                TimeManager.DelayCallBack(4f, delegate 
+                                TimeManager.DelayCallBack(8f, delegate 
                                 {
                                     PlayerPrefs.SetInt("FireSwordEnable", 1);
-                                    GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
-                                    TimeManager.DelayCallBack(5f, delegate
+                                    GameManager.Instance._Popup.ShowPopup("神魔战场", "大陆惊现轩辕大剑,请火速前往一探究竟", delegate
                                     {
-                                        GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
-                                        TimeManager.DelayCallBack(5f, delegate
-                                        {
-                                            GameManager.Instance.ShowMissonTips("大陆惊现<color=#ffff00>轩辕大剑</color>,请火速前往一探究竟!");
-                                        });
-                                    });                                    
+                                       
+                                    },false,false);
                                 });
                             });
                             break;
                         case EnemyType.刑天:
-                            DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
+                            DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
                             TimeManager.DelayCallBack(1f, delegate
                             {
                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔兵刑天</color>!");
@@ -370,17 +362,17 @@ public class PlayerModelCtrl : MonoBehaviour
                             Messenger.Broadcast("UpdateCoin");
                         });                  
                 }
-                if (colliders[0].transform.CompareTag("Boss"))
+                if (EatObj.transform.CompareTag("Boss"))
                 {
-                    var CurrentEnemy = colliders[0].transform.GetComponent<BossAI>();
-                    colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f);
-                    colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                    var CurrentEnemy = EatObj.transform.GetComponent<BossAI>();
+                    EatObj.transform.DOScale(Vector3.zero, 0.4f);
+                    EatObj.transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                         delegate
                        {
                            isIn = false;
                            isCanEat = false;
-                           colliders[0].gameObject.SetActive(false);
-                           DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
+                           EatObj.SetActive(false);
+                           DropManager.Instance.EggDropOut(new Vector3(EatObj.transform.position.x, EatObj.transform.position.y, EatObj.transform.position.z));
                            TimeManager.DelayCallBack(2f, delegate
                            {
                                PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
@@ -517,6 +509,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     tmpEnemyAi.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
+                EatObj = other.gameObject;
             }
             if (other.gameObject.CompareTag("Boss"))
             {                
@@ -526,12 +519,14 @@ public class PlayerModelCtrl : MonoBehaviour
                     tmpBossAI.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
+                EatObj = other.gameObject;
             }
         }
         if (other.gameObject.layer == LayerMask.NameToLayer("EggDie"))
         {          
             isCanEat = true;
             Messenger.Broadcast("CanEat", true);
+            EatObj = other.gameObject;
         }
         if (other.gameObject.layer == LayerMask.NameToLayer("Item"))
         {
@@ -555,6 +550,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     tmpEnemyAi.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
+                EatObj = other.gameObject;               
             }
             if (other.gameObject.CompareTag("Boss") && isIn == false)
             {
@@ -566,6 +562,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     tmpBossAI.OutLineNode.AddComponent<Outline>();
                 PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
+                EatObj = other.gameObject;
             }           
         }
         if (other.gameObject.layer == LayerMask.NameToLayer("EggDie"))
@@ -575,6 +572,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 isIn = true;
                 isCanEat = true;
                 Messenger.Broadcast("CanEat", true);
+                EatObj = other.gameObject;
             }             
         }
     }
@@ -585,7 +583,8 @@ public class PlayerModelCtrl : MonoBehaviour
             isIn = false;           
             PlayerCtrl.Instance.outlineEffect.enabled = false;
             isCanEat = false;
-            Messenger.Broadcast("CanEat", false);           
+            Messenger.Broadcast("CanEat", false);
+            EatObj = null;
         }
         if (other.gameObject.layer == LayerMask.NameToLayer("Item"))
         {

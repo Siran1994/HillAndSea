@@ -11,7 +11,7 @@ public class GDEnemyBorn : MonoBehaviour
     public CanvasGroup[] canvasGroups;
     public Camera camera;
     public Transform FinalPos;
-
+    int currentIndex = 0;
     private void Start()
     {
         Init();
@@ -19,7 +19,7 @@ public class GDEnemyBorn : MonoBehaviour
         TimeManager.DelayCallBack(4f, delegate { EnemyBorn(); });
         Messenger.AddListener("BornNext", delegate
         {
-            if (GDModeUi.bossComing==false)
+            if (GDModeUi.bossComing == false && EnemyBornList[currentIndex].transform.childCount == 0)
                 EnemyBorn();
         });
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
@@ -106,10 +106,10 @@ public class GDEnemyBorn : MonoBehaviour
     }
     void EnemyBorn()
     {
-        var index = Random.Range(0, EnemyBornList.Length);
+        currentIndex = Random.Range(0, EnemyBornList.Length);
         for (int i = 0; i < EnemyBornList.Length; i++)
         {
-            if (i == index)
+            if (i == currentIndex)
             {
                 EnemyBornList[i].SetActive(true);
                 EnemyBornList[i].GetComponent<EnemyBorn>().enemyBorn[0].count = 0;

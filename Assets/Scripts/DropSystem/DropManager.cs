@@ -14,8 +14,8 @@ public class DropManager : MonoBehaviour
     public bool isEnableNorMode = true;
 
     public float HpBuffRate = 0.35f;
-    public float DefBuffRate = 0.15f;
-    public float AtkBuffRate = 0.25f;
+    public float DefBuffRate = 0.2f;
+    public float AtkBuffRate = 0.2f;
     public float HeartBuffRate = 0.25f;
 
     private void Awake()
@@ -31,8 +31,6 @@ public class DropManager : MonoBehaviour
 
     public GameObject DropEffect;
     public GameObject HpEffect;
-
-
 
     #region µ°µôÂä
     public void EggDropOut(Vector3 pos)
@@ -94,9 +92,9 @@ public class DropManager : MonoBehaviour
                         float buffRate = Random.Range(0, 100) * 0.01f;
                         if (buffRate > 0 && buffRate <= 0.35f)
                             CreateItem(DropType.Buff, BuffItemPrefab[0], pos);
-                        else if (buffRate > 0.35 && buffRate <= 0.6f)
+                        else if (buffRate > 0.35 && buffRate <= 0.55f)
                             CreateItem(DropType.Buff, BuffItemPrefab[1], pos);
-                        else if (buffRate > 0.6f && buffRate <= 0.85f)
+                        else if (buffRate > 0.55f && buffRate <= 0.75f)
                             CreateItem(DropType.Buff, BuffItemPrefab[2], pos);
                         else
                             CreateItem(DropType.Buff, BuffItemPrefab[3], pos);

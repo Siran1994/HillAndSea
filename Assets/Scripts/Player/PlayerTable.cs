@@ -205,12 +205,12 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//´´½¨½ÇÉ«Ç°³õÊ¼»¯Íæ¼ÒÊı¾İ
         {
-            lv = 1;
+            lv = 50;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
-            hp = 0;
-            atkValue = 0;
+            hp = 50000;
+            atkValue = 50000;
             def = 0;          
             runSpeed = 0;          
         }              
@@ -244,7 +244,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.×¦ÍÜ;
                     tmpData = Y_Pool.Monsters[0];
-                    originalScale = tmpData.originalScale;
+                    originalScale = 4;
                 }                    
                 break;
             case StateType.ÃÍÊŞ:
@@ -257,7 +257,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.¼¦ÉßÊŞ;
                     tmpData = M_Pool.Monsters[0];
-                    originalScale = tmpData.originalScale;
+                    originalScale = 1;
                 }                    
                 break;
             case StateType.»ÄÊŞ:
@@ -270,7 +270,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.Òí»¢;
                     tmpData = H_Pool.Monsters[0];
-                    originalScale = tmpData.originalScale;
+                    originalScale = 1.3f;
                 }                    
                 break;
             case StateType.»ÃÊŞ:
@@ -283,7 +283,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.ó¦Ğ·;
                     tmpData = A_Pool.Monsters[0];
-                    originalScale = tmpData.originalScale;
+                    originalScale = 1.5f;
                 }                    
                 break;
             case StateType.ÉñÊŞ:
@@ -296,7 +296,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.÷¢Å£;
                     tmpData = S_Pool.Monsters[0];
-                    originalScale = tmpData.originalScale;
+                    originalScale = 1.5f;
                 }                    
                 break;
             case StateType.ÕæÁé:
@@ -309,7 +309,7 @@ public class PlayerTable : ScriptableObject
                 {
                     monsterId = MonsterId.»ìãç;
                     tmpData = S_Pool.Monsters[0];
-                    originalScale = tmpData.originalScale;
+                    originalScale = 1.5f;
                 }                    
                 break;
         }       
@@ -317,9 +317,7 @@ public class PlayerTable : ScriptableObject
     }
 
     public bool IsCanBig(int lv)
-    {     
-
-
+    {  
         if (lv >= 60 && lv % 10 == 0)
             return true;
         else
