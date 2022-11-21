@@ -130,7 +130,7 @@ public class GameManager : MonoBehaviour
             PlayerPrefs.SetInt("GameOver", 2);
             WinPanel.SetActive(false);
              ADManager._instance.onEvent("clickContinue");
-            Messenger.Broadcast("ShowTurn");
+           // Messenger.Broadcast("ShowTurn");
         });
 
         TurnBtn.onClick.AddListener(delegate     //ÂÖ»Ø×ªÊÀ

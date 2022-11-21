@@ -203,10 +203,8 @@ public class PlayerModelCtrl : MonoBehaviour
                             if (DropManager.Instance.isEnableNorMode)
                                 DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
                             CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                        }
-                            
+                        }                            
                         #endregion
-
                     }
                     TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
                 }
@@ -311,15 +309,18 @@ public class PlayerModelCtrl : MonoBehaviour
                             TimeManager.DelayCallBack(1f, delegate
                             {                              
                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
-                                PlayerPrefs.SetInt("FoxIsDead", 1);                                
-                                TimeManager.DelayCallBack(8f, delegate 
+                                PlayerPrefs.SetInt("FoxIsDead", 1);
+                                if (PlayerPrefs.GetInt("FireSwordEnable", 0) == 0)
                                 {
-                                    PlayerPrefs.SetInt("FireSwordEnable", 1);
-                                    GameManager.Instance._Popup.ShowPopup("神魔战场", "大陆惊现轩辕大剑,请火速前往一探究竟", delegate
+                                    TimeManager.DelayCallBack(8f, delegate
                                     {
-                                       
-                                    },false,false);
-                                });
+                                        PlayerPrefs.SetInt("FireSwordEnable", 1);
+                                        GameManager.Instance._Popup.ShowPopup("神魔战场", "大陆惊现轩辕大剑,请火速前往一探究竟", delegate
+                                        {
+
+                                        }, false, false);
+                                    });
+                                }
                             });
                             break;
                         case EnemyType.刑天:
