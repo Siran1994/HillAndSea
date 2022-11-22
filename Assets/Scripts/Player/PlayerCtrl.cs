@@ -124,6 +124,8 @@ public class PlayerCtrl : MonoBehaviour
             else
             {              
                 PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
+                if (PlayerModel.transform.localScale.x < 0.32f || PlayerModel.transform.localScale.x > 4f)
+                    PlayerModel.transform.localScale = Vector3.one * 1.5f;
                 RunSpeed = PlayerTable.Instance.runSpeed;
                 transform.localScale = Vector3.one;
             }

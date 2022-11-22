@@ -51,6 +51,8 @@ public class Skill : MonoBehaviour
                     SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
 
                 SkillInstance.transform.localScale = Vector3.one * 4f;
+                if (SkillName == "»ð·ïÁÇÔ­")
+                    SkillInstance.transform.localScale = Vector3.one;
             }
         }
         else
@@ -81,7 +83,9 @@ public class Skill : MonoBehaviour
                 }
                 else
                     SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
-               // SkillInstance.transform.localScale = Vector3.one;
+                // SkillInstance.transform.localScale = Vector3.one;
+                if (SkillName == "»ð·ïÁÇÔ­")
+                    SkillInstance.transform.localScale = Vector3.one*0.5f;
             }
         }        
         #endregion
