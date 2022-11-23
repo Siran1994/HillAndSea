@@ -97,9 +97,11 @@ public class EnemyAi : BaseAi
         isHavedChaseAi = false;
         if (GameManager.Instance.isGodWarMode)
         {
-            Skill();
+            Skill();                    
         }       
     }   
+
+    
 
     public bool isChaseAi = false;
     static bool isHavedChaseAi = false;
@@ -171,9 +173,9 @@ public class EnemyAi : BaseAi
             {
                 currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
                 currentEnemyInfo.lv = 60;
-                currentEnemyInfo.hp = 100000;
-                currentEnemyInfo.maxHp = 100000;
-                currentEnemyInfo.atkValue = 1200;                
+                currentEnemyInfo.hp = 130000;
+                currentEnemyInfo.maxHp = 130000;
+                currentEnemyInfo.atkValue = 1300;                
                 currentEnemyInfo.walkSpeed = 40;
                 currentEnemyInfo.runSpeed = 60;
                 currentEnemyInfo.territorialLimits = 400;
@@ -207,7 +209,7 @@ public class EnemyAi : BaseAi
 
     private void OnEnable()
     {
-        SetEnemyState(AIState.Idle);
+        SetEnemyState(AIState.Idle);        
     }
     public void ShowAi(bool isShow)
     {
@@ -231,7 +233,7 @@ public class EnemyAi : BaseAi
                 return;
             if (Time.frameCount % 20 == 0)
             {
-                disDis = GameManager.Instance.isGodWarMode ? 300f : 50f;
+                disDis = GameManager.Instance.isGodWarMode ? 400f : 50f;
                 if (Vector3.Distance(player.transform.position, transform.position) >= disDis)
                     ShowAi(false);
                 else
@@ -484,7 +486,7 @@ public class EnemyAi : BaseAi
         if (SkillGo == null && skillPre)
             SkillGo = Instantiate(skillPre, transform);
         if (EnemySkill == null && SkillGo != null)
-            EnemySkill = SkillGo.GetComponent<Skill>();
+            EnemySkill = SkillGo.GetComponent<Skill>();        
     }
 
     public void Attack()
@@ -565,12 +567,9 @@ public class EnemyAi : BaseAi
 
     #region Ö¡ÊÂ¼þ   
     public void AttackEvent()
-    {
-        if (Random.Range(0, 100) <= 30 && skill != null)
-        {
-            Messenger.Broadcast("isPlayer", false);
+    {   
+        if (Random.Range(0, 100) <= 30 && EnemySkill != null)
             EnemySkill.SetFree();
-        }
         SetFreeSkill(1);
         PlaySound(atk);
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)

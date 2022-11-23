@@ -271,7 +271,7 @@ public class GamePanel : MonoBehaviour
             ClassInfoObj.SetActive(true);
 
         ClassInfoObj.transform.DOScale(Vector3.one * 1.4f, 0.8f).SetEase(Ease.Linear);
-        ClassInfoObj.transform.DOMove(new Vector3(500f, 600f, 0), 0.8f);
+        ClassInfoObj.transform.DOLocalMoveX(-300, 0.8f);
         classname.text = name;
         classInfo.text = classinfo;        
         classdesc.text = desc;

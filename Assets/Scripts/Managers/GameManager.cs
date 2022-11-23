@@ -148,7 +148,7 @@ public class GameManager : MonoBehaviour
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
             if (isGodWarMode)
-                GDModeData.Instance.InitData();
+                GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
             else
                 PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
            

@@ -14,16 +14,21 @@ public class Egg : MonoBehaviour
     public Animator animator;
     private void Start()
     {
-        TryGetComponent(out rigidbody);
-        TryGetComponent(out animator);
+        TryGetComponent(out rigidbody);       
         rigidbody.useGravity = true;
-        headHPPanel.InitData(Eggname);
-        maxhp = PlayerTable.Instance.atkValue * 4;
-        hp = maxhp;
+        if (headHPPanel)
+        {
+            headHPPanel.InitData(Eggname);
+            maxhp = PlayerTable.Instance.atkValue * 4;
+            hp = maxhp;
+        }              
+    }
+
+    private void OnEnable()
+    {
         if (SceneCtrl.Instance.BigScene.activeInHierarchy == false && animator == null)
             Destroy(gameObject);
     }
-
     private void OnTriggerEnter(Collider other)
     {       
         if (other.name == "Terrain")

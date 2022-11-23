@@ -92,7 +92,7 @@ public class GDModeData : ScriptableObject
 
     public void InitData()
     {
-        Atk = 2800;
+        Atk = 2500;
         Hp = 20000f;
         Def = 0;
         MaxHp = 20000f;
@@ -103,18 +103,18 @@ public class GDModeData : ScriptableObject
         SkillDamageRate = 1.3f;
         walkSpeed = 20f;
         runSpeed = 30f;
-        MonsterRunSpeed = 30f;
+        MonsterRunSpeed = 35f;
         EnemyVolumeCount = 4;
-        EnemyLordCircle = 250;
-        EnemySafeArea = 220;
+        EnemyLordCircle = 300;
+        EnemySafeArea = 200;
         EnemyAtkDis = 300;
         CameDis = 25;
         ShoulderOffset = 14f;
         ArmOffset = 8f;
         AutoDropTime = 60f;       
         addHp = 6000f;
-        addDef = 200f;
-        addAtk = 300f;
+        addDef = 150f;
+        addAtk = 200f;
         addMaxHp = 1000f;
     } 
 }

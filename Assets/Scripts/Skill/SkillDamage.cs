@@ -165,15 +165,15 @@ public class SkillDamage : MonoBehaviour
                     #region 吃鸡模式
                     if (GameManager.Instance.isGodWarMode)
                     {
+                        CurrentEgg.gameObject.layer = 0;
                         CurrentEgg.animator.Play("EggDie");
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.tweenAnimation.DOPlay();
+                        DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
                         TimeManager.DelayCallBack(0.5f, delegate
-                        {                            
-                            DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
-                            colliders[0].gameObject.SetActive(false);
-                            Destroy(colliders[0].gameObject, 5f);
+                        {   
+                            colliders[0].gameObject.SetActive(false);                           
                             return;
                         });
                     }

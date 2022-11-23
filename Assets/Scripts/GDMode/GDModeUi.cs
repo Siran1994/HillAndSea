@@ -39,7 +39,7 @@ public class GDModeUi : MonoBehaviour
     Coroutine inits;
     public int SurplusCount = 40;//剩余数
     public int WeedOutCount = 0;//淘汰数
-    public static bool bossComing = false;
+    public bool bossComing = false;
     public int atkLv = 0;
     public int hpLv = 0;
     public int defLv = 0;
@@ -57,7 +57,7 @@ public class GDModeUi : MonoBehaviour
             {
                 Messenger.Broadcast("EnterGDMode", false);
                 GameManager.Instance.isGodWarMode = false;
-                LevelMgr.Instance.settingPanel.IsEnterGDMode();
+              //  LevelMgr.Instance.settingPanel.IsEnterGDMode();
                 MiniMap.SetActive(false);
                 gameObject.SetActive(false);
                 SceneCtrl.Instance.ReturnBigScene();
@@ -76,7 +76,7 @@ public class GDModeUi : MonoBehaviour
             {
                 SurplusCount = 1;
                 ShowTips("恭喜你在神魔战场中幸存下来!");
-                TimeManager.DelayCallBack(2, delegate
+                TimeManager.DelayCallBack(3, delegate
                  {
                      Messenger.Broadcast("BossBorn");
                      bossComing = true;
@@ -142,7 +142,7 @@ public class GDModeUi : MonoBehaviour
                     StopCoroutine(inits);
             }
         });
-        LevelMgr.Instance.settingPanel.IsEnterGDMode();
+        //LevelMgr.Instance.settingPanel.IsEnterGDMode();
         TimeManager.DelayCallBack(4f, delegate
         {
             if (PlayerPrefs.GetInt("ShowGDGuide", 0) == 0)
@@ -156,7 +156,7 @@ public class GDModeUi : MonoBehaviour
     
     IEnumerator UpdateInfo()//Ai击杀
     {
-        yield return new WaitForSeconds(Random.Range(6, 8));
+        yield return new WaitForSeconds(Random.Range(7, 10));
 
         SurplusCount -= 1;
         if (SurplusCount <= 1)
@@ -234,10 +234,5 @@ public class GDModeUi : MonoBehaviour
                 DefUpLv.text = defLv.ToString();
                 break;
         }
-    }
-
-    public void ShowWeedAndSurplusInfo()
-    {
-
-    }
+    }  
 }

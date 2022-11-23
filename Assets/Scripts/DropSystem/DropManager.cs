@@ -90,11 +90,11 @@ public class DropManager : MonoBehaviour
                         break;
                     case DropType.Buff://BuffµôÂä   
                         float buffRate = Random.Range(0, 100) * 0.01f;
-                        if (buffRate > 0 && buffRate <= 0.35f)
+                        if (buffRate > 0 && buffRate <= 0.36f)
                             CreateItem(DropType.Buff, BuffItemPrefab[0], pos);
-                        else if (buffRate > 0.35 && buffRate <= 0.55f)
+                        else if (buffRate > 0.36 && buffRate <= 0.58f)
                             CreateItem(DropType.Buff, BuffItemPrefab[1], pos);
-                        else if (buffRate > 0.55f && buffRate <= 0.75f)
+                        else if (buffRate > 0.58f && buffRate <= 0.8f)
                             CreateItem(DropType.Buff, BuffItemPrefab[2], pos);
                         else
                             CreateItem(DropType.Buff, BuffItemPrefab[3], pos);

@@ -7,7 +7,7 @@ public class Skill : MonoBehaviour
     [ShowAssetPreview(64, 64)]
     public Sprite SkillImg;//技能
     public float SkillCD;
-    public bool isFollow = false;
+    public bool isFollow = false;  
 
     private void Start()
     {        
@@ -52,7 +52,11 @@ public class Skill : MonoBehaviour
 
                 SkillInstance.transform.localScale = Vector3.one * 4f;
                 if (SkillName == "火凤燎原")
+                {
+                    SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 5 + new Vector3(0, 1f, 0);
                     SkillInstance.transform.localScale = Vector3.one;
+                }
+                    
             }
         }
         else
@@ -85,7 +89,7 @@ public class Skill : MonoBehaviour
                     SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
                 // SkillInstance.transform.localScale = Vector3.one;
                 if (SkillName == "火凤燎原")
-                    SkillInstance.transform.localScale = Vector3.one*0.5f;
+                    SkillInstance.transform.localScale = Vector3.one * 0.5f;
             }
         }        
         #endregion

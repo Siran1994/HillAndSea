@@ -32,11 +32,11 @@ public class DropBorn : MonoBehaviour
         else
         {
             float buffRate = Random.Range(0, 100) * 0.01f;
-            if (buffRate > 0 && buffRate <= 0.35f)
+            if (buffRate > 0 && buffRate <= 0.36f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[0], pos);
-            else if (buffRate > 0.35 && buffRate <= 0.55f)
+            else if (buffRate > 0.36 && buffRate <= 0.58f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[1], pos);
-            else if (buffRate > 0.55 && buffRate <= 0.75f)
+            else if (buffRate > 0.58 && buffRate <= 0.8f)
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[2], pos);
             else
                 CreateItem(DropType.Buff, DropManager.Instance.BuffItemPrefab[3], pos);
