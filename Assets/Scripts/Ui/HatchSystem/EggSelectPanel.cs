@@ -24,7 +24,7 @@ public class EggSelectPanel : MonoBehaviour
     public Button AdGetBtn;//广告获得
     public Button CoinGetBtn;//金币获得
     public Button ConfirmBtn;//确认选择
-    public int CurrentIndex;
+    public int CurrentIndex;//目标蛋ID
     private void Start()
     {
         SetEggInfo(0);
@@ -49,6 +49,9 @@ public class EggSelectPanel : MonoBehaviour
                 AddEggCount(CurrentIndex);
                 PlayerTable.Instance.coin -= EggTable.Instance.eggInfos[CurrentIndex].eggPrice;
                 Messenger.Broadcast("UpdateCoin");
+                AdGetBtn.gameObject.SetActive(false);
+                CoinGetBtn.gameObject.SetActive(false);
+                ConfirmBtn.gameObject.SetActive(true);
             }
             else
             {

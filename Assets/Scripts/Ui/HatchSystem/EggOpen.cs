@@ -12,8 +12,8 @@ public class EggOpen : MonoBehaviour
 	public GameObject[] DesFxObjs;
 	public GameObject[] DesIconObjs;
 	private GameObject Lootbox;
-    public Sprite[] EggOver;
-    public Sprite[] EggBroken;
+    public Texture[] EggOver;
+    public Texture[] EggBroken;
 
     public Material[] EggMates;
     public Button Open;
@@ -53,15 +53,16 @@ public class EggOpen : MonoBehaviour
 	IEnumerator PlayFx()//播放特效
     {
         isOpened = true;
-        yield return new WaitForSeconds(0.2f);        
-        Instantiate(EffectPrefabs[0], transform.position, transform.rotation);
+        yield return new WaitForSeconds(0.2f);
+
+        CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggSelectPanel.CurrentIndex].qualityType);       
         CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);       
         yield return new WaitForSeconds(0.2f);
         Destroy(Lootbox);
         Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
         CardAni(delegate 
         {
-
+            Messenger.Broadcast("ShowClipsReward");
         });
     }
 
@@ -72,13 +73,32 @@ public class EggOpen : MonoBehaviour
 		foreach(GameObject DesIconObj in DesIconObjs)
 			Destroy(DesIconObj.gameObject);		
 		yield return new WaitForSeconds(0.1f);
-		Lootbox = Instantiate (IconPrefabs [1], this.transform.position, this.transform.rotation);
+		Lootbox = Instantiate (IconPrefabs [1], transform.position, transform.rotation);
 	}	
 
 	public void SetupVfx ()
-    {
-		Lootbox = Instantiate (IconPrefabs [0], this.transform.position, this.transform.rotation);
-	}
+    {		
+        switch (HatchSystem.Instance.EggSelectPanel.CurrentIndex)
+        {
+            case 0:             
+                EggMates[0].mainTexture = EggOver[0];
+                EggMates[1].mainTexture = EggBroken[0];
+                break;
+            case 1:               
+                EggMates[0].mainTexture = EggOver[1];
+                EggMates[1].mainTexture = EggBroken[1];
+                break;
+            case 2:              
+                EggMates[0].mainTexture = EggOver[2];
+                EggMates[1].mainTexture = EggBroken[2];
+                break;
+            case 3:              
+                EggMates[0].mainTexture = EggOver[3];
+                EggMates[1].mainTexture = EggBroken[3];
+                break;
+        }
+        Lootbox = Instantiate(IconPrefabs[0], transform.position, transform.rotation);
+    }
 	
 
 	public void ResetVfx ()
@@ -95,4 +115,23 @@ public class EggOpen : MonoBehaviour
 			Destroy(DesIconObj.gameObject);
 		StartCoroutine(PlayIcon());
 	}
+
+    void CheckType(QualityType qualityType)
+    {
+        switch (qualityType)
+        {
+            case QualityType.普通:
+                Destroy(Instantiate(EffectPrefabs[0], transform.position, transform.rotation), 5);
+                break;
+            case QualityType.稀有:
+                Destroy(Instantiate(EffectPrefabs[1], transform.position, transform.rotation), 5);
+                break;
+            case QualityType.神话:
+                Destroy(Instantiate(EffectPrefabs[2], transform.position, transform.rotation), 5);
+                break;
+            case QualityType.史诗:
+                Destroy(Instantiate(EffectPrefabs[3], transform.position, transform.rotation), 5);
+                break;           
+        }
+    }
 }

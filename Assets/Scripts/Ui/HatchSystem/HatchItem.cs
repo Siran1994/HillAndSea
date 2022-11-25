@@ -53,6 +53,11 @@ public class HatchItem : MonoBehaviour
         });
         ConfirmBtn.onClick.AddListener(delegate
         {
+            if (ConfirmInfo.text.Equals("孵化"))
+            {
+                EggSelectBtn.enabled = true;
+                HatchSystem.Instance.EggHatchPanel.gameObject.SetActive(true);
+            }
             if (ConfirmInfo.text.Equals("放置"))
             {
                 PlayerPrefs.SetInt("CurrentBtnIndex", btnIndex);
@@ -63,12 +68,7 @@ public class HatchItem : MonoBehaviour
                 StateInfo.SetActive(false);
                 AdIcon.gameObject.SetActive(false);
                 ConfirmInfo.text = "孵化";
-            }
-            if (ConfirmInfo.text.Equals("孵化"))
-            {
-                EggSelectBtn.enabled = true;
-                HatchSystem.Instance.EggHatchPanel.gameObject.SetActive(true);
-            }           
+            }                      
         });
     }  
 }
