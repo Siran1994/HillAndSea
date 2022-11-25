@@ -22,8 +22,8 @@ public class TransDoor : MonoBehaviour
                  TimeManager.DelayCallBack(.5f, delegate
                   {
                       TargetTrans.GetComponentInChildren<TransDoor>().FinishEffect.SetActive(true);
-                  });                
-                 GDModeUi.Instance.ShowTips("<color=red>10s</color>可再次使用传送门!");
+                  });
+                 GameManager.Instance.ShowMissonTips("<color=red>10s</color>可再次使用传送门!");
                  TimeManager.DelayCallBack(10, delegate 
                  {
                      boxCollider.enabled = true;

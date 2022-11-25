@@ -24,10 +24,7 @@ public class GDModeUi : MonoBehaviour
     public Transform KillBar;
     public Image MonsterAIcon;
     public Image MonsterBIcon;
-    public Image[] images;
-    [Header("提示框")]
-    public Transform TipBar;
-    public Text Tips;
+    public Image[] images;   
     [Header("淘汰和剩余")]
     public Text SurplusCountText;//剩余怪物数量
     public Text WeedOutCountText;//淘汰怪物数量   
@@ -75,7 +72,7 @@ public class GDModeUi : MonoBehaviour
             if (SurplusCount <= 1)
             {
                 SurplusCount = 1;
-                ShowTips("恭喜你在神魔战场中幸存下来!");
+                GameManager.Instance.ShowMissonTips("恭喜你在神魔战场中幸存下来!");
                 TimeManager.DelayCallBack(3, delegate
                  {
                      Messenger.Broadcast("BossBorn");
@@ -202,21 +199,6 @@ public class GDModeUi : MonoBehaviour
             }          
         });
     }
-
-    public void ShowTips(string tips)//提示信息
-    {
-        Tips.text = tips;
-        TipBar.gameObject.SetActive(true);
-        TipBar.localPosition = new Vector3(0, 130, 0);
-        TipBar.DOLocalMoveY(300f, 2f)
-            .SetEase(Ease.Linear)
-            .OnComplete(delegate
-            {
-                Tips.text = string.Empty;                
-                TipBar.gameObject.SetActive(false);
-            });
-    }
-
     public void ShowPropUp(int index)//提示信息
     {
         switch (index)

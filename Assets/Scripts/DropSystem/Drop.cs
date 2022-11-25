@@ -77,16 +77,20 @@ public class Drop : MonoBehaviour
                         switch (gameObject.name)
                         {
                             case "ÈÛÑÒµ°(Clone)":
-                                Debug.Log(gameObject.name);
+                                EggTable.Instance.RY_Count += 1;
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=red>ÈÛÑÒµ°</color>!");
                                 break;
                             case "ÐþÚ¤µ°(Clone)":
-                                Debug.Log(gameObject.name);
+                                EggTable.Instance.XM_Count += 1;
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=red>ÐþÚ¤µ°</color>!",1);
                                 break;
                             case "÷ë¼×µ°(Clone)":
-                                Debug.Log(gameObject.name);
+                                EggTable.Instance.LJ_Count += 1;
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=red>ÁÛ¼×µ°</color>!",2);
                                 break;
                             case "»ðÁúµ°(Clone)":
-                                Debug.Log(gameObject.name);
+                                EggTable.Instance.HL_Count += 1;
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=red>»ðÁúµ°</color>!",3);
                                 break;
                         }
                         Destroy(gameObject);

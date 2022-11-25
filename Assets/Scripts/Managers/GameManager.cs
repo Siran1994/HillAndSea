@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,7 +31,7 @@ public class GameManager : MonoBehaviour
     //角色选择界面
     public RoleSelectPanel selectPanel;
     //孵蛋界面
-    public HatchPanel hatchPanel;
+    public HatchSystem hatchPanel;
     //技能选择界面
     public GameObject SkillselectPanel;
     //拾取物界面
@@ -168,24 +169,26 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.isGod = false;
             });
         });
-    }  
+    }
 
     #region 提示模块
-    [Header("[吐司提示]")]
-    public Text tipsText;
-    public void ShowMissonTips(string tipsMessage)
+    [Header("提示框")]
+    public Transform Parent;  
+    public void ShowMissonTips(string tips, float delay = 0)//提示信息
     {
-        tipsText.transform.parent.gameObject.SetActive(true);
-        tipsText.text = tipsMessage;
-        tipsText.transform.parent.SetAsLastSibling();
-        CancelInvoke("HideMissonTips");
-        Invoke("HideMissonTips", 3);
-    }
-
-    private void HideMissonTips()
-    {
-        tipsText.transform.parent.gameObject.SetActive(false);
-    }
+        var go = Instantiate(EffectTable.Instance.GetEffect(15), Parent);
+        go.GetComponentInChildren<Text>().text = tips;
+        go.transform.localPosition = new Vector3(0, 130, 0);
+        go.transform.DOLocalMoveY(250f, 1f)
+            .SetDelay(delay)
+            .SetEase(Ease.InOutQuad)
+            .OnComplete(delegate
+            {
+                go.GetComponent<Image>().DOFade(0, 0.5f);
+                go.GetComponentInChildren<Text>().DOFade(0, 0.5f)
+                .OnComplete(delegate { Destroy(go); });                
+            });
+    }   
     #endregion
 
     #region 内存回收
