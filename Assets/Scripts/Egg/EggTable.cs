@@ -74,6 +74,7 @@ public struct ClipInfo
     public MonsterId monsterId;
     [ShowAssetPreview(32, 32)]
     public Sprite clipIcon;//怪物碎片图标
+    public QualityType qualityType;//碎片品质
     public int clipPrice;//碎片价值
     public string clipName;//碎片名称
     public int MaxCount;

@@ -48,27 +48,30 @@ public class HatchItem : MonoBehaviour
         EggSelectBtn.onClick.AddListener(delegate
         {           
             PlayerPrefs.SetInt("CurrentBtnIndex", btnIndex);
-            HatchSystem.Instance.EggSelectPanel.gameObject.SetActive(true);
-           
+            HatchSystem.Instance.EggSelectPanel.gameObject.SetActive(true);            
         });
         ConfirmBtn.onClick.AddListener(delegate
-        {
-            if (ConfirmInfo.text.Equals("孵化"))
+        {          
+            switch (ConfirmInfo.text)
             {
-                EggSelectBtn.enabled = true;
-                HatchSystem.Instance.EggHatchPanel.gameObject.SetActive(true);
-            }
-            if (ConfirmInfo.text.Equals("放置"))
-            {
-                PlayerPrefs.SetInt("CurrentBtnIndex", btnIndex);
-                HatchSystem.Instance.EggSelectPanel.gameObject.SetActive(true);
-            }
-            if (ConfirmInfo.text.Equals("快速孵化"))
-            {
-                StateInfo.SetActive(false);
-                AdIcon.gameObject.SetActive(false);
-                ConfirmInfo.text = "孵化";
-            }                      
+                case "放置":
+                    PlayerPrefs.SetInt("CurrentBtnIndex", btnIndex);
+                    HatchSystem.Instance.EggSelectPanel.gameObject.SetActive(true);                   
+                    break;
+                case "快速孵化":
+                    StateInfo.SetActive(false);
+                    AdIcon.gameObject.SetActive(false);
+                    ConfirmInfo.text = "孵化";
+                    break;
+                case "孵化":
+                    EggSelectBtn.enabled = true;
+                    HatchSystem.Instance.EggHatchPanel.gameObject.SetActive(true);
+                    Messenger.Broadcast("EggOpen");
+                    ConfirmInfo.text = "放置";
+                    EggIcon.sprite = null;
+                    EggIcon.gameObject.SetActive(false);
+                    break;
+            }                              
         });
-    }  
+    }   
 }

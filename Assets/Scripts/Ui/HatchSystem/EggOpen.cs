@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using DG.Tweening;
 using System;
 
@@ -16,19 +15,19 @@ public class EggOpen : MonoBehaviour
     public Texture[] EggBroken;
 
     public Material[] EggMates;
-    public Button Open;
     public Transform Card;
     public SpriteRenderer spriteRenderer;
 
     void CardAni(Action callback)
     {
-        Card.localPosition = new Vector3(0, 1.36f, 0);
+        spriteRenderer.DOFade(1, 0);
+        Card.localPosition = new Vector3(0, 1.45f, 0);
         Card.localRotation = Quaternion.identity;
         Card.gameObject.SetActive(true);
 
-        Card.DOLocalMoveY(2.6f,0.5f);
+        Card.DOLocalMoveY(3.5f, 0.5f);
         Card.DOLocalRotate(new Vector3(0, 0, 60), 0.5f);
-        spriteRenderer.DOFade(0.3f, 0.5f);
+        spriteRenderer.DOFade(0.5f, 0.5f);
         Card.DOScale(Vector3.one * 0.3f, 0.5f).OnComplete(delegate
         {
             Card.gameObject.SetActive(false);
@@ -36,37 +35,38 @@ public class EggOpen : MonoBehaviour
         });
     }
 
-	void Start ()
-    {			
-		SetupVfx ();
-		isOpened = false;
-
-        Open.onClick.AddListener(delegate 
-        {
-            if (!isOpened)
-            {
-                StartCoroutine(PlayFx());
-            }
-        });
+    void Start()
+    {
+        Messenger.AddListener("ResetEgg", delegate { ResetVfx(); });
     }
-	
-	IEnumerator PlayFx()//播放特效
+
+    IEnumerator PlayFx()//播放特效
     {
         isOpened = true;
         yield return new WaitForSeconds(0.2f);
+        StartCoroutine(PlayDrawCardAni(false));       
+        yield return new WaitForSeconds(1.5f);
+        StartCoroutine(PlayDrawCardAni(false));
+        yield return new WaitForSeconds(1.5f);
+        StartCoroutine(PlayDrawCardAni(false));
+        yield return new WaitForSeconds(1.5f);
+        StartCoroutine(PlayDrawCardAni(true));
+    }
 
-        CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggSelectPanel.CurrentIndex].qualityType);       
-        CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);       
-        yield return new WaitForSeconds(0.2f);
+    IEnumerator PlayDrawCardAni(bool isOver)
+    {
+        CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggSelectPanel.CurrentIndex].qualityType);
+        CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);
+        yield return new WaitForSeconds(0.3f);
         Destroy(Lootbox);
         Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
-        CardAni(delegate 
+        CardAni(delegate
         {
-            Messenger.Broadcast("ShowClipsReward");
+            Messenger.Broadcast("ShowClipsReward", HatchSystem.Instance.EggSelectPanel.CurrentIndex, isOver);
         });
     }
 
-	IEnumerator PlayIcon()
+    IEnumerator PlayIcon()
     {
 		DesIconObjs = GameObject.FindGameObjectsWithTag("Icon");
 
@@ -99,9 +99,16 @@ public class EggOpen : MonoBehaviour
         }
         Lootbox = Instantiate(IconPrefabs[0], transform.position, transform.rotation);
     }
-	
 
-	public void ResetVfx ()
+    private void OnEnable()
+    {       
+        SetupVfx();
+        isOpened = false;
+        if (isOpened == false)
+            StartCoroutine(PlayFx());
+    }
+
+    public void ResetVfx ()
     {
 		DesFxObjs = GameObject.FindGameObjectsWithTag("Effects");
 	
@@ -113,7 +120,7 @@ public class EggOpen : MonoBehaviour
 	
 		foreach(GameObject DesIconObj in DesIconObjs)
 			Destroy(DesIconObj.gameObject);
-		StartCoroutine(PlayIcon());
+		//StartCoroutine(PlayIcon());
 	}
 
     void CheckType(QualityType qualityType)
@@ -121,16 +128,16 @@ public class EggOpen : MonoBehaviour
         switch (qualityType)
         {
             case QualityType.普通:
-                Destroy(Instantiate(EffectPrefabs[0], transform.position, transform.rotation), 5);
+                Destroy(Instantiate(EffectPrefabs[0], transform.position, transform.rotation), 2);
                 break;
             case QualityType.稀有:
-                Destroy(Instantiate(EffectPrefabs[1], transform.position, transform.rotation), 5);
+                Destroy(Instantiate(EffectPrefabs[1], transform.position, transform.rotation), 2);
                 break;
             case QualityType.神话:
-                Destroy(Instantiate(EffectPrefabs[2], transform.position, transform.rotation), 5);
+                Destroy(Instantiate(EffectPrefabs[2], transform.position, transform.rotation), 2);
                 break;
             case QualityType.史诗:
-                Destroy(Instantiate(EffectPrefabs[3], transform.position, transform.rotation), 5);
+                Destroy(Instantiate(EffectPrefabs[3], transform.position, transform.rotation), 2);
                 break;           
         }
     }
