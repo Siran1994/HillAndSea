@@ -78,9 +78,12 @@ public struct ClipInfo
     public int clipPrice;//ËéÆ¬¼ÛÖµ
     public string clipName;//ËéÆ¬Ãû³Æ
     public int MaxCount;
-    public int clipCount
+    public int GetClipCount(string _clipname)
     {
-        get { return PlayerPrefs.GetInt(clipName, 0); }
-        set { PlayerPrefs.SetInt(clipName, value); PlayerPrefs.Save(); }
+        return PlayerPrefs.GetInt(_clipname, 0);
+    }
+    public void SetClipCount(string _clipname, int num = 0)
+    {
+        PlayerPrefs.SetInt(clipName, PlayerPrefs.GetInt(_clipname, 0) + num); PlayerPrefs.Save();
     }
 }

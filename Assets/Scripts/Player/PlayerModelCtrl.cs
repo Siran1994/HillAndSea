@@ -237,7 +237,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public GameObject EatObj;
     void Eat(bool isSetFreeSkill)//吞噬
     {
-        if (EatObj != null)
+        if (EatObj != null && isSetFreeSkill == false)
         {
             Messenger.Broadcast("Eating");//开始吞噬
             Messenger.Broadcast("EndToEat");//结束吞噬
@@ -269,6 +269,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
                         EatObj.SetActive(false);
+                        ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
                     });
                     dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                      delegate
@@ -286,6 +287,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         isIn = false;
                         isCanEat = false;
                         EatObj.SetActive(false);
+                        ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
                     });
                     Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);                    
@@ -339,31 +341,16 @@ public class PlayerModelCtrl : MonoBehaviour
                 {
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                     Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
-                });
-
-                PlayerCtrl.Instance.CoinEffect.transform.parent = null;
-                PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
-                PlayerCtrl.Instance.CoinEffect.SetActive(true);
-                PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
-                    .SetDelay(0.5f)
-                    .OnComplete(delegate
-                    {
-                        PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
-                        PlayerCtrl.Instance.CoinEffect.SetActive(false);
-                        PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
-                        TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
-
-                        var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
-                        PlayerTable.Instance.coin += TmpCoin;
-                        GameManager.Instance.ShowMissonTips("恭喜获得<color=yellow>" + TmpCoin + "</color>颗妖丹");
-                        Messenger.Broadcast("UpdateCoin");
-                    });
+                });              
             }
             if (EatObj.transform.CompareTag("Boss"))
             {
                 var CurrentEnemy = EatObj.transform.GetComponent<BossAI>();
                 CurrentEnemy.AITrigger.enabled = false;
-                EatObj.transform.DOScale(Vector3.zero, 0.4f);
+                EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                {
+                    ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                });
                 EatObj.transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                     delegate
                     {
@@ -407,29 +394,31 @@ public class PlayerModelCtrl : MonoBehaviour
                 {
                     PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                     Messenger.Broadcast("UpdatePlayerExp", CurrentEnemy.currentEnemyInfo.exp);
-                });
-                PlayerCtrl.Instance.CoinEffect.transform.parent = null;
-                PlayerCtrl.Instance.CoinEffect.transform.position = CurrentEnemy.transform.position + Vector3.up * 2f;
-                PlayerCtrl.Instance.CoinEffect.SetActive(true);
-                PlayerCtrl.Instance.CoinEffect.transform.DOMove(this.transform.position + Vector3.up * 2f, 0.5f)
-                    .SetDelay(0.5f)
-                    .OnComplete(delegate
-                    {
-                        PlayerCtrl.Instance.CoinEffect.transform.parent = transform.parent.parent;
-                        PlayerCtrl.Instance.CoinEffect.SetActive(false);
-                        PlayerCtrl.Instance.CoinDisappearEffect.SetActive(true);
-                        TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.CoinDisappearEffect.SetActive(false); });
-
-                        var TmpCoin = (int)(CurrentEnemy.currentEnemyInfo.coin * Random.Range(0.8f, 1.2f));
-                        PlayerTable.Instance.coin += TmpCoin;
-                        GameManager.Instance.ShowMissonTips("恭喜获得<color=yellow>" + TmpCoin + "</color>颗妖丹");
-                        Messenger.Broadcast("UpdateCoin");
-                    });
+                });                
             }
             TimeManager.DelayCallBack(1f, delegate { EatObj = null; });           
         }
     }
-   
+
+    #region 展示金币特效
+    void ShowCoinEffect(Vector3 currentPos, Vector3 targetPos, EnemyInfo enemyInfo)
+    {
+        var CoinEffect = Instantiate(EffectTable.Instance.GetEffect(16));
+        CoinEffect.transform.position = currentPos + Vector3.up;
+        Messenger.AddListener("PlayDisAppear", delegate
+        {
+            Destroy(CoinEffect);
+            var DisEffect = Instantiate(EffectTable.Instance.GetEffect(17));
+            DisEffect.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position + Vector3.up * 2f;
+
+            var TmpCoin = (int)(enemyInfo.coin * Random.Range(0.8f, 1.2f));
+            PlayerTable.Instance.coin += TmpCoin;
+            GameManager.Instance.ShowMissonTips("恭喜获得<color=yellow>" + TmpCoin + "</color>颗妖丹");
+            Messenger.Broadcast("UpdateCoin");
+        });
+    }
+    #endregion
+
     #region 减速
     public void SpeedChangeAni(float interval)//减速
     {

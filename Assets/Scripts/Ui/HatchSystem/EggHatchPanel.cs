@@ -46,6 +46,13 @@ public class EggHatchPanel : MonoBehaviour
         RoleClipList.gameObject.SetActive(false);
         CloseBtn.gameObject.SetActive(false);
     }
+    void InitData()
+    {      
+        clipIcon.sprite = null;
+        clipName.text = string.Empty;
+        collectProgress.fillAmount = 0;
+        collectProgressTxt.text = string.Empty;
+    }
 
     private void OnEnable()
     {
@@ -55,24 +62,31 @@ public class EggHatchPanel : MonoBehaviour
     List<Sprite> TmpClipList = new List<Sprite>(4);
     int TotalCoin = 0;
     void ShowReward(int eggIndex, bool isOver)
-    {      
+    {
+        InitData();
+
         RoleInfo.gameObject.SetActive(true);
         int index = Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length);
         clipIcon.sprite = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipIcon;
         TmpClipList.Add(clipIcon.sprite);
-        clipName.text = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipName;
+
+        var _clipName = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipName;
+        clipName.text = _clipName;
         ShowQuality(EggTable.Instance.eggInfos[eggIndex].clipInfos[index].qualityType);
-        EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipCount += 1;
-        collectProgress.fillAmount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipCount /
-            EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
-        collectProgressTxt.text = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipCount + "/" +
-            EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
+        EggTable.Instance.eggInfos[eggIndex].clipInfos[index].SetClipCount(_clipName, 1);
+
+        var currentCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].GetClipCount(_clipName);
+        var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
+        collectProgress.fillAmount = currentCount / maxCount;
+        collectProgressTxt.text = currentCount + "/" + maxCount;
+
         TimeManager.DelayCallBack(0.8f, delegate {RoleInfo.gameObject.SetActive(false);});
 
-        if (EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipCount > EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount)
+        if (currentCount > maxCount)
         {
-            TotalCoin += (EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipCount - EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount) *
-                  EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+            TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+
+            EggTable.Instance.eggInfos[eggIndex].clipInfos[index].SetClipCount(_clipName, -(currentCount - maxCount));
         }
         if (isOver)
         {

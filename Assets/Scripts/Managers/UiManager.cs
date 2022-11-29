@@ -9,8 +9,7 @@ public class UiManager : MonoBehaviour
 
     public GameObject StartPanel; //开始界面
     public Button StartBtn;
-    public RotaryTablePanel DrawPanel; //抽奖界面
-    public GameObject SelectPanel; //选蛋界面
+    public RotaryTablePanel DrawPanel; //抽奖界面  
 
     public GameObject LuckyGetPanel; //中蛋界面
     public Image LuckyGetEggImg;
@@ -26,8 +25,7 @@ public class UiManager : MonoBehaviour
     private void Init()
     {
         StartPanel.SetActive(true);      
-        DrawPanel.gameObject.SetActive(false);
-        SelectPanel.SetActive(false);
+        DrawPanel.gameObject.SetActive(false);      
         LuckyGetPanel.SetActive(false);
         HatchPanel.SetActive(false);        
     }
@@ -48,12 +46,7 @@ public class UiManager : MonoBehaviour
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0) //没有存档记录
-            {
-                if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
-                    DrawPanel.gameObject.SetActive(true);
-                else
-                    SelectPanel.SetActive(true);
-            }
+                DrawPanel.gameObject.SetActive(true);
             else
             {
                 StartGameBtn.gameObject.SetActive(true);
@@ -65,7 +58,6 @@ public class UiManager : MonoBehaviour
         {
             Init();
         }
-
         SettingBtn.onClick.AddListener(delegate {
             ADManager._instance.showInsertDelay(0.8f, 4);
             MusicManager.Instance.PlaySound(12);
@@ -89,13 +81,8 @@ public class UiManager : MonoBehaviour
             MusicManager.Instance.PlaySound(0);
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0) //没有存档记录
             {
-                if (PlayerPrefs.GetInt("isFirstGame", 0) == 0)
-                {
-                    ADManager._instance.onEvent("enterSelectionInterface");
-                    DrawPanel.gameObject.SetActive(true);
-                }
-                else
-                    SelectPanel.SetActive(true);
+                ADManager._instance.onEvent("enterSelectionInterface");
+                DrawPanel.gameObject.SetActive(true);
             }
             else
             {
@@ -112,8 +99,7 @@ public class UiManager : MonoBehaviour
             MusicManager.Instance.PlaySound(12);           
             StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
-            DrawPanel.gameObject.SetActive(false);
-            SelectPanel.SetActive(false);
+            DrawPanel.gameObject.SetActive(false);           
             HatchPanel.SetActive(true);
             MusicManager.Instance.PlayMusic(5, 0);
             HatchEgg();

@@ -85,7 +85,10 @@ public class UICanvasControllerInput : MonoBehaviour
             if (GameManager.Instance.isGodWarMode)
                 PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.GdSpeed;
             else
-                PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.NorSpeed;
+            {
+                var targetSpeed = PlayerCtrl.Instance.RunSpeed * 1.5f;
+                PlayerCtrl.Instance.RunSpeed = targetSpeed;
+            }              
 
             PlayerCtrl.Instance._animator.speed = 1.5f;
             SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd)

@@ -23,9 +23,6 @@ public class PlayerCtrl : MonoBehaviour
     public GameObject PlayerModel;
     public GameObject HealthLoopEffect;
     public GameObject ExperienceEffect;
-    public GameObject CoinEffect;
-    public GameObject CoinDisappearEffect;
-
     //重力
     public float Gravity = -15.0f;
     public bool Grounded = true;
@@ -88,7 +85,7 @@ public class PlayerCtrl : MonoBehaviour
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
 
-        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();       
+        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
         if (IsPlayScaleAni)
         {
             Shader shader = Shader.Find("Custom/InnerGloss");
@@ -96,22 +93,33 @@ public class PlayerCtrl : MonoBehaviour
             var oldShader = PlayerMaterial.shader;
             PlayerMaterial.shader = shader;
             float v = 5;
-            DOTween.To(() => v, x => v = x, 0, 2.5f)               
+            DOTween.To(() => v, x => v = x, 0, 2.5f)
                 .OnUpdate(delegate
                 {
                     PlayerMaterial.SetFloat("_FresnelBright", v);
                 })
                 .OnComplete(delegate
                 {
-                    PlayerMaterial.shader= oldShader;
+                    PlayerMaterial.shader = oldShader;
                 });
             PlayerModel.transform.localScale = Vector3.zero * 0.3f;
-            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
+            PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });
+            if (PlayerModel.transform.localScale.x < 0.32f || PlayerModel.transform.localScale.x > 4f)
+                PlayerModel.transform.localScale = Vector3.one * 1.5f;
+            transform.localScale = Vector3.one;
         }
         else
+        {
             PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
-        _animator = PlayerModel.GetComponent<Animator>();      
-        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;        
+            if (PlayerModel.transform.localScale.x < 0.32f || PlayerModel.transform.localScale.x > 4f)
+                PlayerModel.transform.localScale = Vector3.one * 1.5f;
+            transform.localScale = Vector3.one;
+        }
+           
+        _animator = PlayerModel.GetComponent<Animator>();     
+        
+        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;    
+        
         #region 吃鸡模式
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
@@ -122,14 +130,13 @@ public class PlayerCtrl : MonoBehaviour
                 transform.localScale = Vector3.one * PlayerTable.Instance.gdModeScale * 0.45f;
             }               
             else
-            {              
+            {
                 PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
                 if (PlayerModel.transform.localScale.x < 0.32f || PlayerModel.transform.localScale.x > 4f)
                     PlayerModel.transform.localScale = Vector3.one * 1.5f;
                 RunSpeed = PlayerTable.Instance.runSpeed;
                 transform.localScale = Vector3.one;
-            }
-                
+            }                
         });
         #endregion
         CameraCtrl.Instance.CameraAdjust();           

@@ -34,16 +34,14 @@ public class EggOpen : MonoBehaviour
             callback();
         });
     }
-
     void Start()
     {
         Messenger.AddListener("ResetEgg", delegate { ResetVfx(); });
     }
-
     IEnumerator PlayFx()//播放特效
     {
         isOpened = true;
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.3f);
         StartCoroutine(PlayDrawCardAni(false));       
         yield return new WaitForSeconds(1.5f);
         StartCoroutine(PlayDrawCardAni(false));
@@ -57,7 +55,7 @@ public class EggOpen : MonoBehaviour
     {
         CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggSelectPanel.CurrentIndex].qualityType);
         CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(0.5f);
         Destroy(Lootbox);
         Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
         CardAni(delegate
@@ -97,7 +95,7 @@ public class EggOpen : MonoBehaviour
                 EggMates[1].mainTexture = EggBroken[3];
                 break;
         }
-        Lootbox = Instantiate(IconPrefabs[0], transform.position, transform.rotation);
+        Lootbox = Instantiate(IconPrefabs[0], transform.position+new Vector3(0,0,0.06f), transform.rotation);
     }
 
     private void OnEnable()
