@@ -53,8 +53,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
-        Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息           
-        Messenger.AddListener("Eating", delegate { PlayerEat(); });
+        Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息      
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
         Messenger.AddListener("BossBorn", delegate
          {
@@ -284,10 +283,11 @@ public class GamePanel : MonoBehaviour
         });        
     }
 
-    void PlayerEat()//吞噬进度条动画
+    public void PlayerEatAni()//吞噬进度条动画
     {
         EatProgressObj.SetActive(true);
         EatProgress.fillAmount = 0;
+        UICanvasControllerInput.Instance.EatBtn.gameObject.SetActive(false);//关闭吞噬按钮
         EatProgress.DOFillAmount(1, OtherSetting.Instance.EatSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate

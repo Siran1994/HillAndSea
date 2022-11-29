@@ -57,8 +57,7 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         #endregion
         Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
-        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
-        Messenger.AddListener("EndToEat", delegate { EatBtn.gameObject.SetActive(false); });         
+        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });         
         Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
         Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
         {

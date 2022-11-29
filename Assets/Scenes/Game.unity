@@ -6781,13 +6781,13 @@ MonoBehaviour:
   HeartBuffRate: 0.25
   eggDropList:
   - eggType: 0
-    rate: 1
+    rate: 0
   - eggType: 1
-    rate: 1
+    rate: 0
   - eggType: 2
-    rate: 1
+    rate: 0
   - eggType: 3
-    rate: 1
+    rate: 0
   dropItmeList:
   - dropType: 1
     rate: 0.2
@@ -21034,6 +21034,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isGodWarMode: 0
   isGetDropSkill: 0
+  gamePanel: {fileID: 1136288014}
   WinPanel: {fileID: 641103876}
   RewardPanel: {fileID: 1650221317}
   RewardBtn: {fileID: 629098648}
@@ -24099,6 +24100,10 @@ PrefabInstance:
     - target: {fileID: 4495334272120293851, guid: 4c5c6ae8d8f7c7c47bc88344a196179e, type: 3}
       propertyPath: m_Name
       value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495334273059750510, guid: 4c5c6ae8d8f7c7c47bc88344a196179e, type: 3}
+      propertyPath: m_Text
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c5c6ae8d8f7c7c47bc88344a196179e, type: 3}

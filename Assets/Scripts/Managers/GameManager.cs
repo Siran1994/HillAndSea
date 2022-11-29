@@ -13,7 +13,9 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;            
-    } 
+    }
+    //主界面
+    public GamePanel gamePanel;
     //胜利界面
     public GameObject WinPanel;
     public GameObject RewardPanel;

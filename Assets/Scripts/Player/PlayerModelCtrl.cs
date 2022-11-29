@@ -239,15 +239,16 @@ public class PlayerModelCtrl : MonoBehaviour
     {
         if (EatObj != null && isSetFreeSkill == false)
         {
-            Messenger.Broadcast("Eating");//ø™ ºÕÃ …
-            Messenger.Broadcast("EndToEat");//Ω· ¯ÕÃ …
+            GameManager.Instance.gamePanel.PlayerEatAni();//≤•∑≈ÕÃ …∂Øª≠           
             if (EatObj.transform.CompareTag("Prop"))
             {
                 GameManager.Instance.EggPopPanelAct();
                 EatObj.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                 {
-                    ADManager._instance.onEvent("eatEgg");
-                    Destroy(EatObj);                  
+                    Destroy(EatObj);
+                    isIn = false;
+                    isCanEat = false;
+                     ADManager._instance.onEvent("eatEgg");                                        
                 });
                 PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                 TimeManager.DelayCallBack(1f, delegate
@@ -405,17 +406,21 @@ public class PlayerModelCtrl : MonoBehaviour
     {
         var CoinEffect = Instantiate(EffectTable.Instance.GetEffect(16));
         CoinEffect.transform.position = currentPos + Vector3.up;
-        Messenger.AddListener("PlayDisAppear", delegate
-        {
-            Destroy(CoinEffect);
-            var DisEffect = Instantiate(EffectTable.Instance.GetEffect(17));
-            DisEffect.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position + Vector3.up * 2f;
+        TimeManager.DelayCallBack(0.5f, delegate
+         {
+             CoinEffect.AddComponent<FlyToPlayer>();
+             Messenger.AddListener("PlayDisAppear", delegate
+             {
+                 Destroy(CoinEffect);
+                 var DisEffect = Instantiate(EffectTable.Instance.GetEffect(17));
+                 DisEffect.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position + Vector3.up * 2f;
 
-            var TmpCoin = (int)(enemyInfo.coin * Random.Range(0.8f, 1.2f));
-            PlayerTable.Instance.coin += TmpCoin;
-            GameManager.Instance.ShowMissonTips("πßœ≤ªÒµ√<color=yellow>" + TmpCoin + "</color>ø≈—˝µ§");
-            Messenger.Broadcast("UpdateCoin");
-        });
+                 var TmpCoin = (int)(enemyInfo.coin * Random.Range(0.8f, 1.2f));
+                 PlayerTable.Instance.coin += TmpCoin;
+                 GameManager.Instance.ShowMissonTips("πßœ≤ªÒµ√<color=yellow>" + TmpCoin + "</color>ø≈—˝µ§");
+                 Messenger.Broadcast("UpdateCoin");
+             });
+         });       
     }
     #endregion
 
@@ -485,40 +490,40 @@ public class PlayerModelCtrl : MonoBehaviour
     BossAI tmpBossAI = null;
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == LayerMask.NameToLayer("EnemyDie"))
+        switch (other.gameObject.layer)
         {
-            if (other.gameObject.CompareTag("Enemy"))
-            {               
+            case 8://LayerMask.NameToLayer("EnemyDie")
+                if (other.gameObject.CompareTag("Enemy"))
+                {
+                    isCanEat = true;
+                    tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
+                    if (tmpEnemyAi.OutLineNode.GetComponent<Outline>() == null)
+                        tmpEnemyAi.OutLineNode.AddComponent<Outline>();
+                    PlayerCtrl.Instance.outlineEffect.enabled = true;
+                    Messenger.Broadcast("CanEat", true);
+                    EatObj = other.gameObject;
+                }
+                if (other.gameObject.CompareTag("Boss"))
+                {
+                    isCanEat = true;
+                    tmpBossAI = other.gameObject.GetComponent<BossAI>();
+                    if (tmpBossAI.OutLineNode.GetComponent<Outline>() == null)
+                        tmpBossAI.OutLineNode.AddComponent<Outline>();
+                    PlayerCtrl.Instance.outlineEffect.enabled = true;
+                    Messenger.Broadcast("CanEat", true);
+                    EatObj = other.gameObject;
+                }
+                break;
+            case 12://LayerMask.NameToLayer("EggDie")
                 isCanEat = true;
-                tmpEnemyAi = other.gameObject.GetComponent<EnemyAi>();
-                if (tmpEnemyAi.OutLineNode.GetComponent<Outline>() == null)
-                    tmpEnemyAi.OutLineNode.AddComponent<Outline>();
-                PlayerCtrl.Instance.outlineEffect.enabled = true;
                 Messenger.Broadcast("CanEat", true);
                 EatObj = other.gameObject;
-            }
-            if (other.gameObject.CompareTag("Boss"))
-            {                
-                isCanEat = true;
-                tmpBossAI = other.gameObject.GetComponent<BossAI>();
-                if (tmpBossAI.OutLineNode.GetComponent<Outline>() == null)
-                    tmpBossAI.OutLineNode.AddComponent<Outline>();
-                PlayerCtrl.Instance.outlineEffect.enabled = true;
-                Messenger.Broadcast("CanEat", true);
-                EatObj = other.gameObject;
-            }
-        }
-        if (other.gameObject.layer == LayerMask.NameToLayer("EggDie"))
-        {          
-            isCanEat = true;
-            Messenger.Broadcast("CanEat", true);
-            EatObj = other.gameObject;
-        }
-        if (other.gameObject.layer == LayerMask.NameToLayer("Item"))
-        {
-            TmpItem = other.gameObject.GetComponent<Item>();
-            Messenger.Broadcast("ShowItemInfo", true, TmpItem);
-        }
+                break;
+            case 13://LayerMask.NameToLayer("Item")
+                TmpItem = other.gameObject.GetComponent<Item>();
+                Messenger.Broadcast("ShowItemInfo", true, TmpItem);
+                break;
+        }        
     }
 
     Item TmpItem;
