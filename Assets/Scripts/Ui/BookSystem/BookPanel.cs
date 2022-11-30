@@ -163,7 +163,7 @@ public class BookPanel : MonoBehaviour
     {
         SetType(monsterPool.Monsters[index].monsterType);
         SetStar(monsterPool.stateType);
-        SetModel(monsterPool.Monsters[index].prefab, monsterPool.Monsters[index].gdModeScale);
+        SetModel(monsterPool.Monsters[index].prefab);
         RoleName.text = monsterPool.Monsters[index].name;
         RoleHp.text = monsterPool.Monsters[index].hp.ToString();
         RoleAtk.text = monsterPool.Monsters[index].atkValue.ToString();
@@ -260,7 +260,7 @@ public class BookPanel : MonoBehaviour
         }
     }
 
-    void SetModel(GameObject go,float scale)
+    void SetModel(GameObject go)
     {
         if (LastGo != null)
         {
@@ -273,124 +273,124 @@ public class BookPanel : MonoBehaviour
         switch (LastGo.name)
         {
             case "×¦ÍÜ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 17.5f;
                 break;
             case "êÈÂ¹":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 4.23f;
                 break;
             case "ä¾Ïó":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 4f;
                 break;
             case "¼Ä¾ÓÐ·":
                 LastGo.transform.localScale = Vector3.one * 12f;
                 break;
             case "ÅÌð­":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.5f;
                 break;
             case "¼¦ÉßÊÞ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.5f;
                 break;
             case "Öí¸Õ÷à":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3f;
                 break;
             case "°×ùw":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.5f;
                 break;
             case "µ±¿µ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 9.5f;
                 break;
             case "¾Ù¸¸":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.8f;
                 break;
             case "½Æ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.6f;
                 break;
             case "×’":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.6f;
                 break;
             case "Òí»¢":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3f;
                 break;
             case "÷è÷ë":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.5f;
                 break;
             case "À÷¹î":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.8f;
                 break;
             case "Òì³æ¡¤¿ÖÒÏ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.3f;
                 break;
             case "»«Ñ‘":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.6f;
                 break;
             case "¾«ÎÀ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.77f;
                 break;
             case "¾ÞÐ«":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.3f;
                 break;
             case "É½Ð·":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.2f;
                 break;
             case "°×Ô³":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.55f;
                 break;
             case "ºÏè×":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.1f;
                 break;
             case "Òì³æ¡¤ºÀò¼":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.3f;
                 break;
             case "Å­ÐÜ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2f;
                 break;
             case "¹Æµñ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.5f;
                 break;
             case "÷¢Å£":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.4f;
                 break;
             case "ÖìÑá":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.7f;
                 break;
             case "Ñ×Áú":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.55f;
                 break;
             case "ïJÐ·":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.8f;
                 break;
             case "½ðÎÚ":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 4.8f;
                 break;
             case "°×»¢":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.4f;
                 break;
             case "ÐþÎä":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.2f;
                 break;
             case "»ìãç":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.6f;
                 break;
             case "ÖòÁú":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 3.1f;
                 break;
             case "ÖìÈ¸":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.8f;
                 break;
             case "ÇàÁú":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.5f;
                 break;
             case "¾Þöï":
                 LastGo.transform.localScale = Vector3.one * 12f;
                 break;
             case "¾ÅÎ²ºü":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 0.58f;
                 break;
             case "ÏàÁø":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 1.5f;
                 break;
             case "ÐÌÌì":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 0.45f;
                 break;
         }
        
