@@ -61,7 +61,7 @@ public class EggHatchPanel : MonoBehaviour
     }
 
     List<Sprite> TmpClipList = new List<Sprite>(4);
-    int TotalCoin = 0;
+    float TotalCoin = 0;
     void ShowReward(int eggIndex, bool isOver)
     {
         InitData();
@@ -74,9 +74,9 @@ public class EggHatchPanel : MonoBehaviour
         var _clipName = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipName;
         clipName.text = _clipName;
         ShowQuality(EggTable.Instance.eggInfos[eggIndex].clipInfos[index].qualityType);
-        EggTable.Instance.eggInfos[eggIndex].clipInfos[index].SetClipCount(_clipName, 1);
+        EggTable.Instance.SetClipCount(_clipName, 1);
 
-        var currentCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].GetClipCount(_clipName);
+        var currentCount = EggTable.Instance.GetClipCount(_clipName);
         var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
         collectProgress.fillAmount = currentCount / maxCount;
         collectProgressTxt.text = currentCount + "/" + maxCount;
@@ -87,7 +87,7 @@ public class EggHatchPanel : MonoBehaviour
         {
             TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
 
-            EggTable.Instance.eggInfos[eggIndex].clipInfos[index].SetClipCount(_clipName, -(currentCount - maxCount));
+            EggTable.Instance.SetClipCount(_clipName, -(currentCount - maxCount));
         }
         if (isOver)
         {
@@ -99,7 +99,7 @@ public class EggHatchPanel : MonoBehaviour
                     if (TotalCoin > 0)
                     {
                         Tips.gameObject.SetActive(true);
-                        PlayerTable.Instance.coin += TotalCoin;
+                        PlayerTable.Instance.coin += (int)TotalCoin;
                         Messenger.Broadcast("UpdateCoin");
                         tip.text = "已将多余妖兽碎片炼化\n" + "获得<color=#ffb761>" + TotalCoin + "</color>妖丹";
                         TotalCoin = 0;

@@ -70,6 +70,8 @@ public class PlayerCtrl : MonoBehaviour
             Mc.skill = go.GetComponent<Skill>();
             Messenger.Broadcast("EnableSkill", true, Mc.skill.SkillName, Mc.skill.SkillImg);
         });
+
+        Messenger.AddListener("ChangeModel", delegate { InitInfo(); });
     }
     public void InitInfo(bool IsPlayScaleAni = false)
     {        

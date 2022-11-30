@@ -227,6 +227,7 @@ public class PlayerTable : ScriptableObject
         cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
         cameraOffset = GetMonsterData(stateType, monsterId).cameraOffset;
         skillCD = skillCd;
+        EggTable.Instance.SetClipCount(tmpPool.Monsters[index].name, EggTable.Instance.GetClipMaxCountByName(tmpPool.Monsters[index].name));
     }   
 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)

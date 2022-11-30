@@ -49,6 +49,29 @@ public class EggTable : ScriptableObject
         get { return PlayerPrefs.GetInt("HL_Count", 0); }
         set { PlayerPrefs.SetInt("HL_Count", value); PlayerPrefs.Save(); }
     }
+    public float GetClipCount(string _clipname)
+    {
+        return PlayerPrefs.GetFloat(_clipname, 0);
+    }
+    public void SetClipCount(string _clipname, float num = 0)
+    {
+        PlayerPrefs.SetFloat(_clipname, PlayerPrefs.GetFloat(_clipname, 0) + num); PlayerPrefs.Save();
+    }
+    public float GetClipMaxCountByName(string _clipname)
+    {
+        for (int i = 0; i < eggInfos.Length; i++)
+        {
+            for (int j = 0; j < eggInfos[i].clipInfos.Length; j++)
+            {
+                Debug.Log(_clipname);
+                if (_clipname == eggInfos[i].clipInfos[j].clipName)
+                {
+                    return eggInfos[i].clipInfos[j].MaxCount;
+                }
+            }
+        }
+        return 0;
+    }
 }
 [Serializable]
 public struct EggInfo
@@ -77,13 +100,5 @@ public struct ClipInfo
     public QualityType qualityType;//碎片品质
     public int clipPrice;//碎片价值
     public string clipName;//碎片名称
-    public int MaxCount;
-    public int GetClipCount(string _clipname)
-    {
-        return PlayerPrefs.GetInt(_clipname, 0);
-    }
-    public void SetClipCount(string _clipname, int num = 0)
-    {
-        PlayerPrefs.SetInt(clipName, PlayerPrefs.GetInt(_clipname, 0) + num); PlayerPrefs.Save();
-    }
+    public float MaxCount;    
 }

@@ -35,20 +35,18 @@ public class BookPanel : MonoBehaviour
     [Header("角色展示")]
     public Transform ModelNode;
 
-
-
     [Header("获取和出战")]
     public Button FightBtn;
     public Button AdGetBtn;
     public Image progress;
     public Text progressTxt;
 
-
     public Button CloseBtn;    
 
     List<GameObject> clipList = new List<GameObject>();
     MonsterPool TmpmonsterPool;
     GameObject LastGo;
+    string currentClipName;
     void Start()
     {
         CloseBtn.onClick.AddListener(delegate
@@ -60,17 +58,23 @@ public class BookPanel : MonoBehaviour
         FightBtn.onClick.AddListener(delegate
         {
 
+            Messenger.Broadcast("ChangeModel");
         });
 
         AdGetBtn.onClick.AddListener(delegate
         {
-
+            if (currentClipName != null)
+            {
+                EggTable.Instance.SetClipCount(currentClipName, 1);
+                UpdateClipCount();
+            }
         });
 
         for (int i = 0; i < ClipBtns.Length; i++)
         {
             ClipBtns[i].onValueChanged.AddListener(OnChoose);
         }
+
         ShowClipList(0);
 
         Messenger.AddListener("CurrentClip", (string clipName) =>
@@ -82,6 +86,8 @@ public class BookPanel : MonoBehaviour
                      SetRoleInfo(TmpmonsterPool, i);
                  }
              }
+             currentClipName = clipName;
+             Debug.Log("最大数量是" + EggTable.Instance.GetClipMaxCountByName(clipName));
          });
     }
     void OnChoose(bool isOn)
@@ -98,6 +104,7 @@ public class BookPanel : MonoBehaviour
 
     private void OnEnable()
     {
+        ShowClipList(0);
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }  
@@ -164,7 +171,9 @@ public class BookPanel : MonoBehaviour
         SetType(monsterPool.Monsters[index].monsterType);
         SetStar(monsterPool.stateType);
         SetModel(monsterPool.Monsters[index].prefab);
-        RoleName.text = monsterPool.Monsters[index].name;
+        var clipName = monsterPool.Monsters[index].name;
+        RoleName.text = clipName;
+        currentClipName = clipName;
         RoleHp.text = monsterPool.Monsters[index].hp.ToString();
         RoleAtk.text = monsterPool.Monsters[index].atkValue.ToString();
         RoleDef.text = monsterPool.Monsters[index].def.ToString();
@@ -178,9 +187,28 @@ public class BookPanel : MonoBehaviour
         }
         else
             Skill.SetActive(false);
+
+        UpdateClipCount();
     }
 
-    
+    private void UpdateClipCount()
+    {
+        var clipCount = EggTable.Instance.GetClipCount(currentClipName);
+        var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
+        if (clipCount >= MaxCount)
+        {
+            FightBtn.gameObject.SetActive(true);
+            AdGetBtn.gameObject.SetActive(false);
+        }
+        else
+        {
+            FightBtn.gameObject.SetActive(false);
+            AdGetBtn.gameObject.SetActive(true);
+
+            progress.fillAmount = clipCount / MaxCount;
+            progressTxt.text = clipCount + "/" + MaxCount;
+        }
+    }
 
     void SetType(QualityType qualityType)
     {
@@ -394,7 +422,6 @@ public class BookPanel : MonoBehaviour
             case "刑天":
                 LastGo.transform.localScale = Vector3.one * 0.4f;
                 break;
-        }
-       
-    }
+        }       
+    }    
 }
