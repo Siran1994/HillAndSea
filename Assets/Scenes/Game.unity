@@ -6335,8 +6335,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -180}
-  m_SizeDelta: {x: 223.6448, y: 398.9571}
+  m_AnchoredPosition: {x: 30, y: -180}
+  m_SizeDelta: {x: 225, y: 400}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &226740316
 MonoBehaviour:
@@ -20032,7 +20032,6 @@ GameObject:
   m_Component:
   - component: {fileID: 777446740}
   - component: {fileID: 777446742}
-  - component: {fileID: 777446741}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -20054,14 +20053,6 @@ Transform:
   m_Father: {fileID: 300966795}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!81 &777446741
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 777446739}
-  m_Enabled: 1
 --- !u!20 &777446742
 Camera:
   m_ObjectHideFlags: 0
@@ -20098,8 +20089,8 @@ Camera:
   m_TargetTexture: {fileID: 8400000, guid: 0c076303b2d68554aaeca87eb72524c5, type: 2}
   m_TargetDisplay: 0
   m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
+  m_HDR: 0
+  m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
   m_OcclusionCulling: 1
@@ -46237,7 +46228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:

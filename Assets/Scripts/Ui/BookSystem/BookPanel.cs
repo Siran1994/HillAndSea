@@ -274,11 +274,12 @@ public class BookPanel : MonoBehaviour
         {
             case "×¦ÍÜ":
                 LastGo.transform.localScale = Vector3.one * 17.5f;
+                LastGo.transform.localPosition = new Vector3(0.78f, -4f, 0);
                 break;
-            case "êÈÂ¹":
+            case "ÏÉÑò":
                 LastGo.transform.localScale = Vector3.one * 4.23f;
                 break;
-            case "ä¾Ïó":
+            case "¾Þ¼×³æ":
                 LastGo.transform.localScale = Vector3.one * 4f;
                 break;
             case "¼Ä¾ÓÐ·":
@@ -317,10 +318,10 @@ public class BookPanel : MonoBehaviour
             case "À÷¹î":
                 LastGo.transform.localScale = Vector3.one * 2.8f;
                 break;
-            case "Òì³æ¡¤¿ÖÒÏ":
+            case "¿ÖÒÏ":
                 LastGo.transform.localScale = Vector3.one * 2.3f;
                 break;
-            case "»«Ñ‘":
+            case "»«Ñ‘ ":
                 LastGo.transform.localScale = Vector3.one * 1.6f;
                 break;
             case "¾«ÎÀ":
@@ -329,7 +330,7 @@ public class BookPanel : MonoBehaviour
             case "¾ÞÐ«":
                 LastGo.transform.localScale = Vector3.one * 1.3f;
                 break;
-            case "É½Ð·":
+            case "ó¦Ð·":
                 LastGo.transform.localScale = Vector3.one * 2.2f;
                 break;
             case "°×Ô³":
@@ -338,7 +339,7 @@ public class BookPanel : MonoBehaviour
             case "ºÏè×":
                 LastGo.transform.localScale = Vector3.one * 2.1f;
                 break;
-            case "Òì³æ¡¤ºÀò¼":
+            case "ºÀò¼":
                 LastGo.transform.localScale = Vector3.one * 3.3f;
                 break;
             case "Å­ÐÜ":
@@ -353,7 +354,7 @@ public class BookPanel : MonoBehaviour
             case "ÖìÑá":
                 LastGo.transform.localScale = Vector3.one * 1.7f;
                 break;
-            case "Ñ×Áú":
+            case "»ðÁú":
                 LastGo.transform.localScale = Vector3.one * 1.55f;
                 break;
             case "ïJÐ·":
@@ -381,7 +382,8 @@ public class BookPanel : MonoBehaviour
                 LastGo.transform.localScale = Vector3.one * 2.5f;
                 break;
             case "¾Þöï":
-                LastGo.transform.localScale = Vector3.one * 12f;
+                LastGo.transform.localScale = Vector3.one * 2.4f;
+                LastGo.transform.localPosition = new Vector3(0, -1.5f, 0);
                 break;
             case "¾ÅÎ²ºü":
                 LastGo.transform.localScale = Vector3.one * 0.58f;
@@ -390,7 +392,7 @@ public class BookPanel : MonoBehaviour
                 LastGo.transform.localScale = Vector3.one * 1.5f;
                 break;
             case "ÐÌÌì":
-                LastGo.transform.localScale = Vector3.one * 0.45f;
+                LastGo.transform.localScale = Vector3.one * 0.4f;
                 break;
         }
        
