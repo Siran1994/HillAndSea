@@ -46,12 +46,14 @@ public class HatchItem : MonoBehaviour
         });
 
         EggSelectBtn.onClick.AddListener(delegate
-        {           
+        {
+            MusicManager.Instance.PlaySound(12);
             PlayerPrefs.SetInt("CurrentBtnIndex", btnIndex);
             HatchSystem.Instance.EggSelectPanel.gameObject.SetActive(true);            
         });
         ConfirmBtn.onClick.AddListener(delegate
-        {          
+        {
+            MusicManager.Instance.PlaySound(12);
             switch (ConfirmInfo.text)
             {
                 case "∑≈÷√":

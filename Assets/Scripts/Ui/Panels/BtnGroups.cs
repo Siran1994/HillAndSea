@@ -99,6 +99,7 @@ public class BtnGroups : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             PlayerCtrl.Instance.isGod = true;
+            GameManager.Instance.bookPanel.gameObject.SetActive(true);
         });
     }
     private void Update()

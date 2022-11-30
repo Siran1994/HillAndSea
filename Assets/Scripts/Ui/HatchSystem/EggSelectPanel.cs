@@ -36,6 +36,7 @@ public class EggSelectPanel : MonoBehaviour
 
         AdGetBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
             AddEggCount(CurrentIndex);
             AdGetBtn.gameObject.SetActive(false);
             CoinGetBtn.gameObject.SetActive(false);
@@ -44,6 +45,7 @@ public class EggSelectPanel : MonoBehaviour
         });
         CoinGetBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
             if (PlayerTable.Instance.coin >= EggTable.Instance.eggInfos[CurrentIndex].eggPrice)
             {
                 AddEggCount(CurrentIndex);
@@ -65,7 +67,7 @@ public class EggSelectPanel : MonoBehaviour
             }                
         });
         ConfirmBtn.onClick.AddListener(delegate
-        {
+        {           
             ClosePanel();
             if (!EggCount.text.Equals("持有数量: 0"))
                 Messenger.Broadcast("CurrentEgg", CurrentIndex);
@@ -89,6 +91,7 @@ public class EggSelectPanel : MonoBehaviour
 
     void OnChoose(bool isOn)
     {
+        MusicManager.Instance.PlaySound(12);
         for (var i = 0; i < Eggs.Length; i++)
         {
             if (Eggs[i].isOn)
@@ -144,6 +147,7 @@ public class EggSelectPanel : MonoBehaviour
 
     public void ClosePanel()
     {
+        MusicManager.Instance.PlaySound(12);
         SelectBg.DOLocalMoveX(Screen.width, 0.5f).OnComplete(delegate
         {
             gameObject.SetActive(false);           

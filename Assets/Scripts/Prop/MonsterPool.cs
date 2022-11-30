@@ -29,6 +29,8 @@ public class MonsterData
     public float cameraDis;//相机距离
     public float cameraOffset;//相机偏移值
     [ShowAssetPreview(32, 32)]
+    public Sprite clipIcon;//怪物碎片图标
+    [ShowAssetPreview(32, 32)]
     public Sprite headPortrait;//怪物头像
     [ShowAssetPreview(32, 32)]
     public Sprite BigIcon;//怪物大头

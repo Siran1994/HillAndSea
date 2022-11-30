@@ -33,6 +33,7 @@ public class EggHatchPanel : MonoBehaviour
         Init();
         CloseBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
             Messenger.Broadcast("ResetEgg");
         });

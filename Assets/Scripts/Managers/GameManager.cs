@@ -34,6 +34,8 @@ public class GameManager : MonoBehaviour
     public RoleSelectPanel selectPanel;
     //孵蛋界面
     public HatchSystem hatchPanel;
+    //图鉴界面
+    public BookPanel bookPanel;
     //技能选择界面
     public GameObject SkillselectPanel;
     //拾取物界面
