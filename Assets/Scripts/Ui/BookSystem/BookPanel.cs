@@ -47,6 +47,9 @@ public class BookPanel : MonoBehaviour
     MonsterPool TmpmonsterPool;
     GameObject LastGo;
     string currentClipName;
+    int currentIndex;
+    float lastHp, lastAtk, lastDef, lastHpRes;
+    float nextHp, nextAtk, nextDef, nextHpRes;
     void Start()
     {
         CloseBtn.onClick.AddListener(delegate
@@ -57,8 +60,30 @@ public class BookPanel : MonoBehaviour
 
         FightBtn.onClick.AddListener(delegate
         {
+            transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
+            {
+                gameObject.SetActive(false);              
 
-            Messenger.Broadcast("ChangeModel");
+                Messenger.Broadcast("ChangeModel", currentIndex);
+                nextHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
+                nextAtk = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue;
+                nextDef = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def;
+                nextHpRes = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hpReceiveRate;
+                var str3 = "目标怪物血量" + nextHp + "\n" +
+                         "目标怪物攻击" + nextAtk + "\n" +
+                         "目标怪物防御" + nextDef + "\n" +
+                         "目标怪物恢复" + nextHpRes + "\n";
+                Debug.Log(str3);
+
+                SetRoleProp();
+
+                var str = "出战后血量" + PlayerTable.Instance.hp + "\n" +
+                          "出战后攻击" + PlayerTable.Instance.atkValue + "\n" +
+                          "出战后防御" + PlayerTable.Instance.def + "\n" +
+                          "出战后恢复" + PlayerTable.Instance.hpReceiveRate + "\n";
+                Debug.Log(str);
+            });
+            PlayerCtrl.Instance.isGod = false;           
         });
 
         AdGetBtn.onClick.AddListener(delegate
@@ -86,8 +111,7 @@ public class BookPanel : MonoBehaviour
                      SetRoleInfo(TmpmonsterPool, i);
                  }
              }
-             currentClipName = clipName;
-             Debug.Log("最大数量是" + EggTable.Instance.GetClipMaxCountByName(clipName));
+             currentClipName = clipName;             
          });
     }
     void OnChoose(bool isOn)
@@ -104,10 +128,42 @@ public class BookPanel : MonoBehaviour
 
     private void OnEnable()
     {
+        var str1 = "当前血量" + PlayerTable.Instance.hp + "\n" +
+                    "当前攻击" + PlayerTable.Instance.atkValue + "\n" +
+                    "当前防御" + PlayerTable.Instance.def + "\n" +
+                    "当前恢复" + PlayerTable.Instance.hpReceiveRate + "\n";
+        Debug.Log(str1);
+
+
+        
+        lastHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
+        lastAtk = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue;
+        lastDef = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def;
+        lastHpRes = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hpReceiveRate;
+
+        var str2 = "当前怪物血量" + lastHp + "\n" +
+                     "当前怪物攻击" + lastAtk + "\n" +
+                     "当前怪物防御" + lastDef + "\n" +
+                     "当前怪物恢复" + lastHpRes + "\n";
+        Debug.Log(str2);
+
         ShowClipList(0);
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }  
+    }
+
+    void SetRoleProp()
+    {
+        PlayerTable.Instance.hp -= nextHp;
+        PlayerTable.Instance.atkValue -= nextAtk;
+        PlayerTable.Instance.def -= nextDef;
+        PlayerTable.Instance.hpReceiveRate -= nextHpRes;
+
+        PlayerTable.Instance.hp += nextHp - lastHp;
+        PlayerTable.Instance.atkValue += nextAtk - lastAtk;
+        PlayerTable.Instance.def += nextDef - lastDef;
+        PlayerTable.Instance.hpReceiveRate += nextHpRes - lastHpRes;
+    }
 
     void ShowClipList(int index)
     {
@@ -150,6 +206,7 @@ public class BookPanel : MonoBehaviour
                 clipList.Remove(clipList[i]);
             }           
         }
+        ClipView.content.localPosition = new Vector3(ClipView.content.localPosition.x, 0, 0);
         for (int i = 0; i < monsterPool.Monsters.Length; i++)
         {
             var go = Instantiate(clipGo, ClipView.content);            
@@ -162,12 +219,15 @@ public class BookPanel : MonoBehaviour
             ClipView.content.sizeDelta = new Vector2(0, monsterPool.Monsters.Length * 200);
             clipList.Add(go);           
         }
+       
         clipList[0].GetComponent<Clip>().clipBtn.isOn = true;
         SetRoleInfo(monsterPool);
     }
 
     void SetRoleInfo(MonsterPool monsterPool, int index = 0)
     {
+        currentIndex = index;
+        PlayerTable.Instance.stateType = monsterPool.stateType;
         SetType(monsterPool.Monsters[index].monsterType);
         SetStar(monsterPool.stateType);
         SetModel(monsterPool.Monsters[index].prefab);
@@ -349,7 +409,7 @@ public class BookPanel : MonoBehaviour
             case "恐蚁":
                 LastGo.transform.localScale = Vector3.one * 2.3f;
                 break;
-            case "猾褢 ":
+            case "猾褢":
                 LastGo.transform.localScale = Vector3.one * 1.6f;
                 break;
             case "精卫":

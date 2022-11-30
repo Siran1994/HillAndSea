@@ -55,6 +55,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息      
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
+        Messenger.AddListener("ChangeModel", (int index) => { ChangeModel(index); });
         Messenger.AddListener("BossBorn", delegate
          {
              TimeManager.DelayCallBack(5, delegate
@@ -235,28 +236,7 @@ public class GamePanel : MonoBehaviour
                  {
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
                      {
-                         Destroy(PlayerCtrl.Instance.PlayerModel);                         
-                         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);                       
-
-                         PlayerCtrl.Instance.InitInfo(true);                       
-
-                         PlayerCtrl.Instance.canMove = true;
-
-                         Messenger.Broadcast("BigUpSuccess");
-
-                         UpDatePlayerInfo();
-
-                         ShowClassInfo(
-                             PlayerTable.Instance.monsterName,
-                             PlayerTable.Instance.classInfo,
-                             PlayerTable.Instance.describe);
-
-                         TimeManager.DelayCallBack(1f, delegate
-                         {
-                             if (PlayerTable.Instance.classInfo == "猛兽")
-                                 Messenger.Broadcast("ShowSkillTip");
-                         });
-
+                         ChangeModel(index);
                      });
                  });
                  Destroy(effct, 2f);
@@ -264,6 +244,32 @@ public class GamePanel : MonoBehaviour
              });
         }
     }
+
+    void ChangeModel(int index)
+    {
+        Destroy(PlayerCtrl.Instance.PlayerModel);
+        PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);
+
+        PlayerCtrl.Instance.InitInfo(true);
+
+        PlayerCtrl.Instance.canMove = true;
+
+        Messenger.Broadcast("BigUpSuccess");
+
+        UpDatePlayerInfo();
+
+        ShowClassInfo(
+            PlayerTable.Instance.monsterName,
+            PlayerTable.Instance.classInfo,
+            PlayerTable.Instance.describe);
+
+        TimeManager.DelayCallBack(1f, delegate
+        {
+            if (PlayerTable.Instance.classInfo == "猛兽")
+                Messenger.Broadcast("ShowSkillTip");
+        });
+    }
+
     void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
     {
         if (!ClassInfoObj.activeInHierarchy)

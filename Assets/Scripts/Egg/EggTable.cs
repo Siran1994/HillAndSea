@@ -62,8 +62,7 @@ public class EggTable : ScriptableObject
         for (int i = 0; i < eggInfos.Length; i++)
         {
             for (int j = 0; j < eggInfos[i].clipInfos.Length; j++)
-            {
-                Debug.Log(_clipname);
+            {                
                 if (_clipname == eggInfos[i].clipInfos[j].clipName)
                 {
                     return eggInfos[i].clipInfos[j].MaxCount;
