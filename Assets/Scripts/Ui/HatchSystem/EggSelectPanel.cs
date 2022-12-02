@@ -127,9 +127,18 @@ public class EggSelectPanel : MonoBehaviour
         }
 
         for (int i = 0; i < EggTable.Instance.eggInfos[index].clipInfos.Length; i++)
-        {            
-            ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
-            ClipList[i].gameObject.SetActive(true);
+        {
+            if (index == 3 && i == 0)//ÌÞ³ýÐÌÌì
+            {
+                ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
+                ClipList[i].gameObject.SetActive(false);
+            }
+            else
+            {
+                ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
+                ClipList[i].gameObject.SetActive(true);
+            }
+           
         }
         if (ClipList.Length > EggTable.Instance.eggInfos[index].clipInfos.Length)
         {

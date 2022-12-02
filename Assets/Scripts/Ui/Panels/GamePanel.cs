@@ -26,6 +26,7 @@ public class GamePanel : MonoBehaviour
     public Text classname;
     public Text classInfo;
     public Text classdesc;
+    public GameObject[] Stars;
 
     [Header("½ø½×¹ý³Ì")]
     public GameObject ClassProgressObj;
@@ -280,6 +281,7 @@ public class GamePanel : MonoBehaviour
         classname.text = name;
         classInfo.text = classinfo;        
         classdesc.text = desc;
+        SetStar(PlayerTable.Instance.stateType, Stars);
         TimeManager.DelayCallBack(5f, delegate 
         {
             ClassInfoObj.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
@@ -300,5 +302,63 @@ public class GamePanel : MonoBehaviour
             {
                 EatProgressObj.SetActive(false);
             });
-    }   
+    }
+    public void SetStar(StateType stateType, GameObject[] starList)
+    {
+        switch (stateType)
+        {
+            case StateType.Ó×ÊÞ:
+                ShowStar(starList, 1);
+                break;
+            case StateType.ÃÍÊÞ:
+                ShowStar(starList, 2);
+                break;
+            case StateType.»ÄÊÞ:
+                ShowStar(starList, 3);
+                break;
+            case StateType.»ÃÊÞ:
+                ShowStar(starList, 4);
+                break;
+            case StateType.ÉñÊÞ:
+                ShowStar(starList, 5);
+                break;
+            case StateType.ÕæÁé:
+                ShowStar(starList, 6);
+                break;
+        }
+    }
+
+    public void ShowStar(GameObject[] starList, int count)
+    {
+        for (int i = 0; i < starList.Length; i++)
+        {
+            starList[i].SetActive(false);
+        }
+        switch (count)
+        {
+            case 1:
+                starList[0].SetActive(true);
+                break;
+            case 2:
+                for (int i = 0; i < starList.Length - 4; i++)
+                    starList[i].SetActive(true);
+                break;
+            case 3:
+                for (int i = 0; i < starList.Length - 3; i++)
+                    starList[i].SetActive(true);
+                break;
+            case 4:
+                for (int i = 0; i < starList.Length - 2; i++)
+                    starList[i].SetActive(true);
+                break;
+            case 5:
+                for (int i = 0; i < starList.Length - 1; i++)
+                    starList[i].SetActive(true);
+                break;
+            case 6:
+                for (int i = 0; i < starList.Length; i++)
+                    starList[i].SetActive(true);
+                break;
+        }
+    }
 }

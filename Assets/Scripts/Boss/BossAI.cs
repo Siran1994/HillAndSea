@@ -498,7 +498,9 @@ public class BossAI : BaseAi
     }
     public float AtkRadius = 3f;
     private  void AttackEvent()
-    {       
+    {
+        if (PlayerCtrl.Instance.isGod)
+            return;
         PlaySound(atk);
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
         if (enemyType == EnemyType.ѪԳ)

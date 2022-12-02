@@ -62,7 +62,8 @@ public class BookPanel : MonoBehaviour
         {
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
             {
-                gameObject.SetActive(false);              
+                gameObject.SetActive(false);
+                PlayerTable.Instance.stateType = TmpmonsterPool.stateType;
 
                 Messenger.Broadcast("ChangeModel", currentIndex);
                 nextHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
@@ -133,8 +134,6 @@ public class BookPanel : MonoBehaviour
                     "µ±«∞∑¿”˘" + PlayerTable.Instance.def + "\n" +
                     "µ±«∞ª÷∏¥" + PlayerTable.Instance.hpReceiveRate + "\n";
         Debug.Log(str1);
-
-
         
         lastHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
         lastAtk = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue;
@@ -227,9 +226,9 @@ public class BookPanel : MonoBehaviour
     void SetRoleInfo(MonsterPool monsterPool, int index = 0)
     {
         currentIndex = index;
-        PlayerTable.Instance.stateType = monsterPool.stateType;
+       
         SetType(monsterPool.Monsters[index].monsterType);
-        SetStar(monsterPool.stateType);
+        GameManager.Instance.gamePanel.SetStar(monsterPool.stateType, starList);
         SetModel(monsterPool.Monsters[index].prefab);
         var clipName = monsterPool.Monsters[index].name;
         RoleName.text = clipName;
@@ -253,8 +252,11 @@ public class BookPanel : MonoBehaviour
 
     private void UpdateClipCount()
     {
+
         var clipCount = EggTable.Instance.GetClipCount(currentClipName);
+        
         var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
+
         if (clipCount >= MaxCount)
         {
             FightBtn.gameObject.SetActive(true);
@@ -287,66 +289,7 @@ public class BookPanel : MonoBehaviour
                 RoleQuality.sprite = qualitys[2];
                 break;
         }
-    }
-
-    void SetStar(StateType stateType)
-    {
-        switch (stateType)
-        {
-            case StateType.”◊ ﬁ:
-                ShowStar(1);
-                break;
-            case StateType.√Õ ﬁ:
-                ShowStar(2);
-                break;
-            case StateType.ªƒ ﬁ:
-                ShowStar(3);
-                break;
-            case StateType.ª√ ﬁ:
-                ShowStar(4);
-                break;
-            case StateType.…Ò ﬁ:
-                ShowStar(5);
-                break;
-            case StateType.’Ê¡È:
-                ShowStar(6);
-                break;           
-        }
-    }
-
-    void ShowStar(int count)
-    {
-        for (int i = 0; i < starList.Length; i++)
-        {
-            starList[i].SetActive(false);
-        }
-        switch (count)
-        {
-            case 1:
-                starList[0].SetActive(true);
-                break;
-            case 2:
-                for (int i = 0; i < starList.Length - 4; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 3:
-                for (int i = 0; i < starList.Length - 3; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 4:
-                for (int i = 0; i < starList.Length - 2; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 5:
-                for (int i = 0; i < starList.Length - 1; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 6:
-                for (int i = 0; i < starList.Length; i++)
-                    starList[i].SetActive(true);
-                break;            
-        }
-    }
+    }   
 
     void SetModel(GameObject go)
     {

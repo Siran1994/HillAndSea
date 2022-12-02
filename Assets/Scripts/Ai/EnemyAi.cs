@@ -567,7 +567,9 @@ public class EnemyAi : BaseAi
 
     #region Ö¡ÊÂ¼þ   
     public void AttackEvent()
-    {   
+    {
+        if (PlayerCtrl.Instance.isGod)
+            return;
         if (Random.Range(0, 100) <= 30 && EnemySkill != null)
             EnemySkill.SetFree();
         SetFreeSkill(1);
