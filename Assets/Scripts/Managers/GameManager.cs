@@ -81,8 +81,8 @@ public class GameManager : MonoBehaviour
                      switch (tmpItem.ItemType)
                      {
                          case ItemType.血龙果:
-                             Debug.Log("玩家加血!!!");
-                             PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)(PlayerTable.Instance.maxHp / 10), PlayerCtrl.Instance.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                             Debug.Log("玩家加血!!!");                             
+                             HUDText.Instance.Add("+ " + (int)(PlayerTable.Instance.maxHp / 10), PlayerCtrl.Instance.transform.position, Color.green, AniType.Recover);
                              if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
                              {
                                  PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp / 10);                                

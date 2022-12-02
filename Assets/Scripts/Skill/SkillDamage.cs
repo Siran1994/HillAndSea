@@ -73,7 +73,7 @@ public class SkillDamage : MonoBehaviour
                         return;
                     tmpBossAI.UpdateEnemyHp(damage);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, tmpBossAI.transform, Color.yellow, 4, 20f, -1f, 4f, bl_Guidance.Damage);
+                    HUDText.Instance.Add("- " + (int)damage, tmpBossAI.transform.position, Color.white, AniType.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -106,7 +106,7 @@ public class SkillDamage : MonoBehaviour
                         return;
                     CurrentEnemy.UpdateEnemyHp(damage);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEnemy.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    HUDText.Instance.Add("- " + (int)damage, CurrentEnemy.transform.position, Color.white, AniType.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
@@ -187,7 +187,7 @@ public class SkillDamage : MonoBehaviour
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.tweenAnimation.DOPlay();
-                        PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentEgg.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                        HUDText.Instance.Add("- " + (int)damage, CurrentEgg.transform.position, Color.white, AniType.Damage);
                         if (CurrentEgg.hp <= 0)
                             CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
                         return;
@@ -217,7 +217,7 @@ public class SkillDamage : MonoBehaviour
                     CurrentTrap.hp -= damage;
                     CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    PlayerCtrl.Instance.HUDRoot.NewText("- " + (int)damage, CurrentTrap.transform, Color.yellow, 100, 20f, -1f, 4f, bl_Guidance.Damage);
+                    HUDText.Instance.Add("- " + (int)damage, CurrentTrap.transform.position, Color.white, AniType.Damage);
                     if (CurrentTrap.hp <= 0)
                         CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                     return;

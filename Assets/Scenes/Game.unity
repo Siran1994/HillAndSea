@@ -26713,6 +26713,7 @@ GameObject:
   - component: {fileID: 1046231180}
   - component: {fileID: 1046231179}
   - component: {fileID: 1046231178}
+  - component: {fileID: 1046231182}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -26786,8 +26787,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
-  m_Children:
-  - {fileID: 1237058429}
+  m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -26796,6 +26796,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1046231182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046231177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdf9aec643040d8408709df1b94b2ecb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ParnetCanvas: {fileID: 1046231180}
+  TextPrefabs:
+  - {fileID: 8973408425814016278, guid: c39d9cddd81783f4684a6a88017b2b95, type: 3}
+  - {fileID: 100000, guid: 3d7532fe3fedbe8498992c36342644d2, type: 3}
+  FadeTime: 0.6
 --- !u!1001 &1047432754
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29584,27 +29601,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3653283584196644869, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
   m_PrefabInstance: {fileID: 6155743585434618059}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1226304189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237032797}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9dd29e2c9a04b984191b35f72f00907a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CanvasParent: {fileID: 1046231181}
-  TextPrefabs:
-  - {fileID: 100000, guid: 9da2f097e8448ec4d9ec8d75b2b20e68, type: 3}
-  - {fileID: 100000, guid: 45797ce39280f9845982c1446d3ce665, type: 3}
-  FadeSpeed: 60
-  FloatingSpeed: 4
-  HideDistance: 70
-  MaxViewAngle: 180
-  DestroyTextOnDeath: 1
 --- !u!1 &1229665013
 GameObject:
   m_ObjectHideFlags: 0
@@ -30091,37 +30087,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1233564772}
   m_CullTransparentMesh: 1
---- !u!1 &1237032797
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1237058429}
-  - component: {fileID: 1226304189}
-  m_Layer: 0
-  m_Name: HUDText
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1237058429
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237032797}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1200, y: -540, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 1046231181}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1237316801
 GameObject:
   m_ObjectHideFlags: 0
@@ -32044,7 +32009,7 @@ MonoBehaviour:
   SpeedChangeRate: 10
   ModelNode: {fileID: 2091507557}
   meshRenderer: {fileID: 0}
-  HUDRoot: {fileID: 1226304189}
+  HUDRoot: {fileID: 0}
   PlayerModel: {fileID: 0}
   HealthLoopEffect: {fileID: 382740655}
   ExperienceEffect: {fileID: 1027838841}

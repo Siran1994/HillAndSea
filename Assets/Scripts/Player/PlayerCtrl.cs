@@ -17,8 +17,7 @@ public class PlayerCtrl : MonoBehaviour
     public float SpeedChangeRate = 10.0f;
     [Header("模型挂点")]
     public Transform ModelNode;
-    public SkinnedMeshRenderer meshRenderer;
-    public bl_HUDText HUDRoot;
+    public SkinnedMeshRenderer meshRenderer;  
     [HideInInspector]
     public GameObject PlayerModel;
     public GameObject HealthLoopEffect;
@@ -164,8 +163,8 @@ public class PlayerCtrl : MonoBehaviour
                 {
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-                }
-                HUDRoot.NewText("+ " + (int)(PlayerTable.Instance.hpReceiveRate * 0.3f), this.transform, Color.green, 40, 20f, 0.5f, 0f, bl_Guidance.Recover);
+                }               
+                HUDText.Instance.Add("+ " + (int)(PlayerTable.Instance.hpReceiveRate * 0.3f), transform.position, Color.green, AniType.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }
@@ -326,7 +325,7 @@ public class PlayerCtrl : MonoBehaviour
             else
                 PlayerTable.Instance.hp -= damage;
 
-            HUDRoot.NewText("- " + (int)damage, transform, Color.green, 40, 20f, -1f, 4f, bl_Guidance.Damage);
+            HUDText.Instance.Add("<color=green>- " + (int)damage+"</color>", transform.position, Color.white, AniType.Damage);
             if (GameManager.Instance.isGodWarMode)
             {
                 if (GDModeData.Instance.Hp <= 0)

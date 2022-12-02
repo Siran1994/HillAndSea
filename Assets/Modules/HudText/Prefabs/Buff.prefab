@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 22400000}
   - component: {fileID: 22200000}
   - component: {fileID: 11400002}
-  - component: {fileID: 11400004}
-  - component: {fileID: 11100000}
+  - component: {fileID: 7144390812786945427}
+  - component: {fileID: 2202029683303562119}
   m_Layer: 5
-  m_Name: Damage
+  m_Name: Buff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29,7 +29,7 @@ RectTransform:
   m_GameObject: {fileID: 100000}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -60,7 +60,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -68,20 +68,20 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: 31fd383601c13b54e82d9f623812efd7, type: 2}
-    m_FontSize: 0
-    m_FontStyle: 0
+    m_Font: {fileID: 12800000, guid: 0c5f6d10a55c6cf429ddf6c72b3e6b4a, type: 3}
+    m_FontSize: 200
+    m_FontStyle: 1
     m_BestFit: 0
-    m_MinSize: 0
-    m_MaxSize: 69
+    m_MinSize: 2
+    m_MaxSize: 200
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 9999999
---- !u!114 &11400004
+  m_Text: "\u8840\u91CF+5000"
+--- !u!114 &7144390812786945427
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -90,36 +90,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 100000}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48afd97d481fc544b94e08bd6aa2742a, type: 3}
+  m_Script: {fileID: 11500000, guid: c247b7d96893a7a429a4029868cde07b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LayoutRoot: {fileID: 0}
-  m_Text: {fileID: 11400002}
-  Rect: {fileID: 22400000}
-  m_Color: {r: 0, g: 0, b: 0, a: 0}
-  movement: 0
-  Xcountervail: 0
-  Ycountervail: 0
-  m_Size: 0
-  m_Speed: 0
-  m_text: 
-  m_Transform: {fileID: 0}
-  Yquickness: 0
-  YquicknessScaleFactor: 0
---- !u!111 &11100000
-Animation:
+  _label: {fileID: 11400002}
+  aniType: 0
+--- !u!114 &2202029683303562119
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100000}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 23737645576e65541b4520000f387565, type: 2}
-  m_Animations:
-  - {fileID: 7400000, guid: 23737645576e65541b4520000f387565, type: 2}
-  - {fileID: 7400000, guid: 81a4bce7e1346a948af97d4d581bfe9f, type: 2}
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.7490196}
+  m_EffectDistance: {x: 5, y: -5}
+  m_UseGraphicAlpha: 1

@@ -571,7 +571,10 @@ public class EnemyAi : BaseAi
         if (PlayerCtrl.Instance.isGod)
             return;
         if (Random.Range(0, 100) <= 30 && EnemySkill != null)
+        {
             EnemySkill.SetFree();
+            return;
+        }           
         SetFreeSkill(1);
         PlaySound(atk);
         if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
