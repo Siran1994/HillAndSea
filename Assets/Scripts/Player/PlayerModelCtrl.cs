@@ -190,11 +190,9 @@ public class PlayerModelCtrl : MonoBehaviour
                                     {
                                         if (CurrentEnemy.dissolve)
                                         {
-                                            CurrentEnemy.dissolve.DoFade(
-                                           delegate { },
-                                           delegate { Destroy(CurrentEnemy.gameObject); });
+                                            CurrentEnemy.dissolve.DoFade(delegate {},
+                                            delegate { Destroy(CurrentEnemy.gameObject); });
                                             TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
-
                                         }
                                         else
                                             Destroy(CurrentEnemy.gameObject, 1);

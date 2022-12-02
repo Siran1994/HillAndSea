@@ -67,7 +67,7 @@ public class EggHatchPanel : MonoBehaviour
         InitData();
 
         RoleInfo.gameObject.SetActive(true);
-        int index = Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length);
+        int index = eggIndex == 3 ? Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length) : Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length);
         clipIcon.sprite = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipIcon;
         TmpClipList.Add(clipIcon.sprite);
 
