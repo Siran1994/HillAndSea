@@ -130,13 +130,13 @@ public class EggOpen : MonoBehaviour
                 break;
             case QualityType.稀有:
                 Destroy(Instantiate(EffectPrefabs[1], transform.position, transform.rotation), 2);
-                break;
-            case QualityType.神话:
+                break;          
+            case QualityType.史诗:
                 Destroy(Instantiate(EffectPrefabs[2], transform.position, transform.rotation), 2);
                 break;
-            case QualityType.史诗:
+            case QualityType.神话:
                 Destroy(Instantiate(EffectPrefabs[3], transform.position, transform.rotation), 2);
-                break;           
+                break;
         }
     }
 }

@@ -8,6 +8,7 @@ public class BagItem : MonoBehaviour
     public Image itemIcon;
     public Text itemCount;
     public QualityType qualityType;
+    public float NeedCount;
     void Start()
     {
         itemBtn.onValueChanged.AddListener(delegate

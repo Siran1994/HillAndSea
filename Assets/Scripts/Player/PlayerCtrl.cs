@@ -164,7 +164,7 @@ public class PlayerCtrl : MonoBehaviour
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDText.Instance.Add("<color=green>+ " + (int)(PlayerTable.Instance.hpReceiveRate * 0.3f) + "</color>", transform.position, Color.white, AniType.Recover);
+                HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.hpReceiveRate * 0.3f) + "</color>", transform.position, Color.white, AniType.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }
@@ -252,6 +252,7 @@ public class PlayerCtrl : MonoBehaviour
 
     //攻击
     bool isAtkCD = true;
+    int index = 1;
     public void Attack()
     {
         if (SkillComplete)
@@ -260,17 +261,18 @@ public class PlayerCtrl : MonoBehaviour
             ADManager._instance.onEvent("firstAttack");
             if (isAtkCD && isDie == false)
             {
-                isAtkCD = false;
-                if (PlayerTable.Instance.monsterId == MonsterId.玄武)
-                    _animator.Play("Atk_2");
+                isAtkCD = false;                
+                var atkString = "Atk_" + index;              
+                if (CheckClipName(atkString))
+                {
+                    _animator.Play(atkString);
+                    index += 1;
+                }                   
                 else
                 {
-                    var atkString = "Atk_" + UnityEngine.Random.Range(1, 3);
-                    if (CheckClipName(atkString))
-                        _animator.Play(atkString);
-                    else
-                        _animator.Play("Atk_1");
-                }
+                    _animator.Play("Atk_1");
+                    index -= 1;
+                }               
                 Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
             }
             isAutoRecive = false;

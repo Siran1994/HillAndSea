@@ -126,13 +126,13 @@ public class EggHatchPanel : MonoBehaviour
                 break;
             case QualityType.稀有:
                 Quality.sprite = sprites[1];
+                break;           
+            case QualityType.史诗:
+                Quality.sprite = sprites[2];
                 break;
             case QualityType.神话:
                 Quality.sprite = sprites[3];
                 break;
-            case QualityType.史诗:
-                Quality.sprite = sprites[2];
-                break;            
         }
     }
 

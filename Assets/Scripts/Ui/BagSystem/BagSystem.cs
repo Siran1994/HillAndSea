@@ -23,6 +23,7 @@ public class BagSystem : MonoBehaviour
     public string[] getTaps;   
 
     [Header("物品属性")]
+    public GameObject ItmeInfo;
     public Image ItmeIcon;
     public Text ItemName;
     public Text MainTag;
@@ -30,9 +31,9 @@ public class BagSystem : MonoBehaviour
     public Text ItemGetTags;
     public Button ItemUseBtn;
 
-    public List<GameObject> eggList = new List<GameObject>();
-    public List<GameObject> clipList = new List<GameObject>();
-    public List<GameObject> otherList = new List<GameObject>();
+    List<GameObject> eggList = new List<GameObject>();
+    List<GameObject> clipList = new List<GameObject>();    
+    List<GameObject> otherList = new List<GameObject>();
 
     public Button CloseBtn;
     void Start()
@@ -43,22 +44,30 @@ public class BagSystem : MonoBehaviour
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
             PlayerCtrl.Instance.isGod = false;
         });
-
         for (int i = 0; i < ClassifyBtns.Length; i++)
         {
             ClassifyBtns[i].onValueChanged.AddListener(OnChoose);
         }
-
         ItemUseBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
+            if (ItemDesc.text == "异兽蛋")
+            {
+                GameManager.Instance.hatchPanel.gameObject.SetActive(true);
+                gameObject.SetActive(false);
+            }
+            else
+            {
+                GameManager.Instance.bookPanel.gameObject.SetActive(true);
+                gameObject.SetActive(false);
+            }
         });
-
         Messenger.AddListener("CurrentItem", (string itemName,Sprite itemIcon) =>
         {
             ItemName.text = itemName;
             ItmeIcon.sprite = itemIcon;
         });
+        ClassifyBtns[0].isOn = true;
     }
 
     void OnChoose(bool isOn)
@@ -87,6 +96,7 @@ public class BagSystem : MonoBehaviour
     private void OnEnable()
     {
         ShowAllEggs();
+        ClassifyBtns[0].isOn = true;
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
@@ -116,6 +126,7 @@ public class BagSystem : MonoBehaviour
                 otherList.Remove(otherList[i]);
             }
         }
+        ClassifyBtns[0].isOn = true;
     }
 
     void ShowAllEggs()//展示所有异兽蛋
@@ -151,11 +162,11 @@ public class BagSystem : MonoBehaviour
                 ItmeIcon.sprite = eggList[0].GetComponent<BagItem>().itemIcon.sprite;
             }
         }
-
-       
-        eggList = eggList.OrderBy(x => x.GetComponent<BagItem>().qualityType).ToList();
-      
-
+        if (eggList.Count <= 0)
+            ItmeInfo.SetActive(false);
+        else
+            ItmeInfo.SetActive(true);
+        ItemUseBtn.gameObject.SetActive(true);
         MainTag.text = mainTags[0];
         ItemDesc.text = "异兽蛋";
         ItemGetTags.text = getTaps[0] + getTaps[4];
@@ -180,9 +191,10 @@ public class BagSystem : MonoBehaviour
                     {
                         var go = Instantiate(ItemGo, BagView.content);
                         go.name = EggTable.Instance.eggInfos[i].clipInfos[j].clipName;
-                      //  go.SetActive(true);
+                        go.SetActive(true);
                         var item = go.GetComponent<BagItem>();
                         item.itemIcon.sprite = EggTable.Instance.eggInfos[i].clipInfos[j].clipIcon;
+                        item.NeedCount = EggTable.Instance.eggInfos[i].clipInfos[j].MaxCount;
                         item.qualityType = EggTable.Instance.eggInfos[i].clipInfos[j].qualityType;
                         item.itemBtn.group = BagView.content.GetComponent<ToggleGroup>();
                         item.itemCount.text = EggTable.Instance.GetClipCount(EggTable.Instance.eggInfos[i].clipInfos[j].clipName).ToString();
@@ -197,16 +209,20 @@ public class BagSystem : MonoBehaviour
                 ItmeIcon.sprite = clipList[0].GetComponent<BagItem>().itemIcon.sprite;
             }
         }
-
-        clipList = clipList.OrderBy(x => x.GetComponent<BagItem>().qualityType).ToList();
+        //碎片排序 按需求数量 按品质降序
+        clipList = clipList.OrderByDescending(x=>x.GetComponent<BagItem>().NeedCount).
+            OrderByDescending(x => x.GetComponent<BagItem>().qualityType).ToList();
 
         for (int i = 0; i < clipList.Count; i++)
         {
-            clipList[i].SetActive(true);
-
-            
+            clipList[i].transform.SetSiblingIndex(i);//自动排列
         }
 
+        if (clipList.Count <= 0)
+            ItmeInfo.SetActive(false);
+        else
+            ItmeInfo.SetActive(true);
+        ItemUseBtn.gameObject.SetActive(true);
         MainTag.text = mainTags[1];
         ItemDesc.text = "异兽碎片";
         ItemGetTags.text = getTaps[0] + getTaps[2]+ getTaps[4];
@@ -214,7 +230,14 @@ public class BagSystem : MonoBehaviour
 
     void ShowOthers()//展示其他物品
     {
+        
         BagView.content = GetContent(2);
+
+        if (otherList.Count <= 0)
+            ItmeInfo.SetActive(false);
+        else
+            ItmeInfo.SetActive(true);
+        ItemUseBtn.gameObject.SetActive(false);
         MainTag.text = mainTags[2];
         ItemDesc.text = "任务道具用品";
         ItemGetTags.text = getTaps[0] + getTaps[1] + getTaps[4];

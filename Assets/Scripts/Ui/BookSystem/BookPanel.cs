@@ -283,12 +283,12 @@ public class BookPanel : MonoBehaviour
                 break;
             case QualityType.稀有:
                 RoleQuality.sprite = qualitys[1];
+                break;           
+            case QualityType.史诗:
+                RoleQuality.sprite = qualitys[2];
                 break;
             case QualityType.神话:
                 RoleQuality.sprite = qualitys[3];
-                break;
-            case QualityType.史诗:
-                RoleQuality.sprite = qualitys[2];
                 break;
         }
     }   

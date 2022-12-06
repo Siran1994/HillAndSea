@@ -225,6 +225,12 @@ public class RoleSelectPanel : MonoBehaviour
                     roleItems[i + 1].NameBg.sprite = roleCard.NameBgs[1];
                     roleItems[i + 1].DescBg.sprite = roleCard.DescBgs[1];
                     roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[1];
+                    break;               
+                case QualityType.史诗:
+                    roleItems[i + 1].ItmeBg.sprite = roleCard.ItemBgs[2];
+                    roleItems[i + 1].NameBg.sprite = roleCard.NameBgs[2];
+                    roleItems[i + 1].DescBg.sprite = roleCard.DescBgs[2];
+                    roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[2];
                     break;
                 case QualityType.神话:
                     roleItems[i + 1].ItmeBg.sprite = roleCard.ItemBgs[3];
@@ -232,12 +238,6 @@ public class RoleSelectPanel : MonoBehaviour
                     roleItems[i + 1].DescBg.sprite = roleCard.DescBgs[3];
                     roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[3];
                     break;
-                case QualityType.史诗:
-                    roleItems[i + 1].ItmeBg.sprite = roleCard.ItemBgs[2];
-                    roleItems[i + 1].NameBg.sprite = roleCard.NameBgs[2];
-                    roleItems[i + 1].DescBg.sprite = roleCard.DescBgs[2];
-                    roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[2];
-                    break;               
             }
             roleItems[i + 1].RoleName.text = monsterPool.Monsters[indexs[i]].name;
             roleItems[i + 1].RoleIcon.sprite = monsterPool.Monsters[indexs[i]].BigIcon;
