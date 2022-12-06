@@ -169,31 +169,31 @@ public class EggSelectPanel : MonoBehaviour
         {
             case 0://»€—“µ∞
                 if (isOnlyShow == false)
-                    EggTable.Instance.RY_Count += count;
-                if (EggTable.Instance.RY_Count <= 0)
-                    EggTable.Instance.RY_Count = 0;
-                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.RY_Count;
+                    EggTable.Instance.SetEggCount("»€—“µ∞", 1);
+                if (EggTable.Instance.GetEggCount("»€—“µ∞") <= 0)
+                    EggTable.Instance.SetEggCount("»€—“µ∞", 0);
+                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.GetEggCount("»€—“µ∞");
                 break;
             case 1://–˛⁄§µ∞
                 if (isOnlyShow == false)
-                    EggTable.Instance.XM_Count += count;
-                if (EggTable.Instance.XM_Count <= 0)
-                    EggTable.Instance.XM_Count = 0;
-                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.XM_Count;
+                    EggTable.Instance.SetEggCount("–˛⁄§µ∞", 1);
+                if (EggTable.Instance.GetEggCount("–˛⁄§µ∞") <= 0)
+                    EggTable.Instance.SetEggCount("–˛⁄§µ∞", 0);
+                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.GetEggCount("–˛⁄§µ∞");
                 break;
             case 2://¡€º◊µ∞
                 if (isOnlyShow == false)
-                    EggTable.Instance.LJ_Count += count;
-                if (EggTable.Instance.LJ_Count <= 0)
-                    EggTable.Instance.LJ_Count = 0;
-                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.LJ_Count;
+                    EggTable.Instance.SetEggCount("¡€º◊µ∞", 1);
+                if (EggTable.Instance.GetEggCount("¡€º◊µ∞") <= 0)
+                    EggTable.Instance.SetEggCount("¡€º◊µ∞", 0);
+                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.GetEggCount("¡€º◊µ∞");
                 break;
             case 3://ª¡˙µ∞
                 if (isOnlyShow == false)
-                    EggTable.Instance.HL_Count += count;
-                if (EggTable.Instance.HL_Count <= 0)
-                    EggTable.Instance.HL_Count = 0;
-                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.HL_Count;
+                    EggTable.Instance.SetEggCount("ª¡˙µ∞", 1);
+                if (EggTable.Instance.GetEggCount("ª¡˙µ∞") <= 0)
+                    EggTable.Instance.SetEggCount("ª¡˙µ∞", 0);
+                EggCount.text = "≥÷”– ˝¡ø: " + EggTable.Instance.GetEggCount("ª¡˙µ∞");
                 break;
         }
     }

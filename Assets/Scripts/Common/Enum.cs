@@ -136,8 +136,8 @@ public enum QualityType
 {
     普通,
     稀有,
-    神话,
-    史诗
+    史诗,
+    神话
 }
 
 public enum EggType

@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
     public HatchSystem hatchPanel;
     //图鉴界面
     public BookPanel bookPanel;
+    //背包界面
+    public BagSystem bagPanel;
     //技能选择界面
     public GameObject SkillselectPanel;
     //拾取物界面

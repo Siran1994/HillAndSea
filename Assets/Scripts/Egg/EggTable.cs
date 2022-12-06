@@ -27,27 +27,15 @@ public class EggTable : ScriptableObject
     public EggInfo GetEggInfo(EggType eggType)
     {
         return eggInfos[(int)eggType];
-    }
+    }   
 
-    public int RY_Count
+    public int GetEggCount(string _eggname)
     {
-        get { return PlayerPrefs.GetInt("RY_Count", 0); }
-        set { PlayerPrefs.SetInt("RY_Count", value); PlayerPrefs.Save(); }
+        return PlayerPrefs.GetInt(_eggname, 0);
     }
-    public int XM_Count
+    public void SetEggCount(string _eggname, int num = 0)
     {
-        get { return PlayerPrefs.GetInt("XM_Count", 0); }
-        set { PlayerPrefs.SetInt("XM_Count", value); PlayerPrefs.Save(); }
-    }
-    public int LJ_Count
-    {
-        get { return PlayerPrefs.GetInt("LJ_Count", 0); }
-        set { PlayerPrefs.SetInt("LJ_Count", value); PlayerPrefs.Save(); }
-    }
-    public int HL_Count
-    {
-        get { return PlayerPrefs.GetInt("HL_Count", 0); }
-        set { PlayerPrefs.SetInt("HL_Count", value); PlayerPrefs.Save(); }
+        PlayerPrefs.SetInt(_eggname, PlayerPrefs.GetInt(_eggname, 0) + num); PlayerPrefs.Save();
     }
     public float GetClipCount(string _clipname)
     {

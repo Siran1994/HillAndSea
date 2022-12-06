@@ -13,6 +13,7 @@ public class BtnGroups : MonoBehaviour
     public Button SkillSelectBtn;//技能选择  
     public Button HatchBtn;//孵蛋
     public Button BookBtn;//图鉴
+    public Button BagBtn;//背包
 
     public GameObject GDModeUi;
 
@@ -100,6 +101,13 @@ public class BtnGroups : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             PlayerCtrl.Instance.isGod = true;
             GameManager.Instance.bookPanel.gameObject.SetActive(true);
+        });
+        //背包
+        BagBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            PlayerCtrl.Instance.isGod = true;
+            GameManager.Instance.bagPanel.gameObject.SetActive(true);
         });
     }
     private void Update()

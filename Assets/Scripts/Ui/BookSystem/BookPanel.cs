@@ -54,6 +54,7 @@ public class BookPanel : MonoBehaviour
     {
         CloseBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
             PlayerCtrl.Instance.isGod = false;
         });
@@ -193,6 +194,7 @@ public class BookPanel : MonoBehaviour
                 TmpmonsterPool = PlayerTable.Instance.Z_Pool;
                 break;
         }
+        ClipBtns[index].isOn = true;
     }
 
     void ShowClips(MonsterPool monsterPool)
