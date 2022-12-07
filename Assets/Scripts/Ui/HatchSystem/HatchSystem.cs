@@ -7,7 +7,7 @@ public class HatchSystem : MonoBehaviour
     public static HatchSystem Instance;
     public EggSelectPanel EggSelectPanel;
     public EggHatchPanel EggHatchPanel;
-  
+    public Sprite[] BtnSprs;
     private void Awake()
     {
         Instance = this;

@@ -102,13 +102,10 @@ public class EggHatchPanel : MonoBehaviour
                         PlayerTable.Instance.coin += (int)TotalCoin;
                         Messenger.Broadcast("UpdateCoin");
                         tip.text = "已将多余妖兽碎片炼化\n" + "获得<color=#ffb761>" + TotalCoin + "</color>妖丹";
-                        TotalCoin = 0;
+                        TotalCoin = 0;                        
                     }
-                });
-                TimeManager.DelayCallBack(2.5f, delegate
-                {
-                    CloseBtn.gameObject.SetActive(true);                   
-                });
+                    CloseBtn.gameObject.SetActive(true);
+                });                
                 TimeManager.DelayCallBack(4f, delegate
                 {                  
                     Tips.gameObject.SetActive(false);

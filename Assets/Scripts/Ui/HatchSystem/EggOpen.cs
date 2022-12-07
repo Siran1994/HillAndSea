@@ -61,6 +61,8 @@ public class EggOpen : MonoBehaviour
         CardAni(delegate
         {
             Messenger.Broadcast("ShowClipsReward", HatchSystem.Instance.EggSelectPanel.CurrentIndex, isOver);
+            if (isOver)
+                Destroy(Lootbox);
         });
     }
 

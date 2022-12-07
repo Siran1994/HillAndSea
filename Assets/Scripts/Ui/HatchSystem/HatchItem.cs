@@ -14,6 +14,7 @@ public class HatchItem : MonoBehaviour
     public int btnIndex;   
     private void Start()
     {
+        ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
         Messenger.AddListener("CurrentEgg", (int index) =>
         {          
             if (PlayerPrefs.GetInt("CurrentBtnIndex") == btnIndex)
@@ -39,7 +40,7 @@ public class HatchItem : MonoBehaviour
                         StateInfo.SetActive(false);
                         AdIcon.gameObject.SetActive(false);
                         ConfirmInfo.text = "孵化";
-                       
+                        ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
                     });
                 Info.text = "距离孵化时间还剩" + (int)t;
             }           
@@ -58,20 +59,23 @@ public class HatchItem : MonoBehaviour
             {
                 case "放置":
                     PlayerPrefs.SetInt("CurrentBtnIndex", btnIndex);
-                    HatchSystem.Instance.EggSelectPanel.gameObject.SetActive(true);                   
+                    HatchSystem.Instance.EggSelectPanel.gameObject.SetActive(true);
+                    ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
                     break;
                 case "快速孵化":
+                    ConfirmInfo.text = "孵化";
                     StateInfo.SetActive(false);
                     AdIcon.gameObject.SetActive(false);
-                    ConfirmInfo.text = "孵化";
+                    ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
                     break;
                 case "孵化":
+                    ConfirmInfo.text = "放置";
                     EggSelectBtn.enabled = true;
                     HatchSystem.Instance.EggHatchPanel.gameObject.SetActive(true);
-                    Messenger.Broadcast("EggOpen");
-                    ConfirmInfo.text = "放置";
+                    Messenger.Broadcast("EggOpen");                   
                     EggIcon.sprite = null;
                     EggIcon.gameObject.SetActive(false);
+                    ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
                     break;
             }                              
         });
