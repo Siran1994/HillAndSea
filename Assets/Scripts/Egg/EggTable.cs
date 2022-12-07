@@ -72,7 +72,7 @@ public struct EggInfo
     [ShowAssetPreview(64, 64)]
     public Sprite EggIcon;//蛋头像
     [ShowAssetPreview(64, 64)]
-    public Sprite EggSmallIcon;//蛋小头像
+    public Sprite EggSmallIcon;//蛋小头像   
     [ShowAssetPreview(64, 64)]
     public GameObject prefab;//模型
     public ClipInfo[] clipInfos;    

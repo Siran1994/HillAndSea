@@ -11,7 +11,8 @@ public class HatchItem : MonoBehaviour
     public GameObject AdIcon;
     public GameObject StateInfo;
     public Text Info;
-    public int btnIndex;   
+    public int btnIndex;
+    Tweener tween;
     private void Start()
     {
         ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
@@ -28,21 +29,20 @@ public class HatchItem : MonoBehaviour
                 StateInfo.SetActive(true);
 
                 float t = EggTable.Instance.eggInfos[index].hatchTime;
-                DOTween.To(() => t, x => t = x, 0, t)
-                    .SetEase(Ease.Linear)
-                    .OnUpdate(delegate
-                    {
-                        Info.text = "距离孵化时间还剩" + (int)t + "秒";
-                    })
-                    .OnComplete(delegate
-                    {
-                        Info.text = "距离孵化时间还剩0秒";
-                        StateInfo.SetActive(false);
-                        AdIcon.gameObject.SetActive(false);
-                        ConfirmInfo.text = "孵化";
-                        ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
-                    });
-                Info.text = "距离孵化时间还剩" + (int)t;
+                tween = DOTween.To(() => t, x => t = x, 0, t)
+                        .SetEase(Ease.Linear)
+                        .OnUpdate(delegate
+                        {
+                            Info.text = "距离孵化时间还剩<color=red>" + (int)t + "</color>秒";
+                        })
+                        .OnComplete(delegate
+                        {
+                            Info.text = "距离孵化时间还剩0秒";
+                            StateInfo.SetActive(false);
+                            AdIcon.gameObject.SetActive(false);
+                            ConfirmInfo.text = "孵化";
+                            ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
+                        });
             }           
         });
 
@@ -67,6 +67,7 @@ public class HatchItem : MonoBehaviour
                     StateInfo.SetActive(false);
                     AdIcon.gameObject.SetActive(false);
                     ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
+                    tween.Rewind();
                     break;
                 case "孵化":
                     ConfirmInfo.text = "放置";

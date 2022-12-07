@@ -150,7 +150,9 @@ public class BagSystem : MonoBehaviour
                     var item = go.GetComponent<BagItem>();
                     item.itemIcon.sprite = EggTable.Instance.eggInfos[i].EggSmallIcon;
                     item.qualityType = EggTable.Instance.eggInfos[i].qualityType;
+                    item.NewIcon.gameObject.SetActive(true);
                     item.itemBtn.group = BagView.content.GetComponent<ToggleGroup>();
+                   
                     item.itemCount.text = EggTable.Instance.GetEggCount(EggTable.Instance.eggInfos[i].name).ToString();
                     eggList.Add(go);
                 }
@@ -196,6 +198,8 @@ public class BagSystem : MonoBehaviour
                         item.itemIcon.sprite = EggTable.Instance.eggInfos[i].clipInfos[j].clipIcon;
                         item.NeedCount = EggTable.Instance.eggInfos[i].clipInfos[j].MaxCount;
                         item.qualityType = EggTable.Instance.eggInfos[i].clipInfos[j].qualityType;
+                        item.clipIcon.gameObject.SetActive(true);
+                        item.NewIcon.gameObject.SetActive(true);
                         item.itemBtn.group = BagView.content.GetComponent<ToggleGroup>();
                         item.itemCount.text = EggTable.Instance.GetClipCount(EggTable.Instance.eggInfos[i].clipInfos[j].clipName).ToString();
                         clipList.Add(go);
@@ -229,8 +233,7 @@ public class BagSystem : MonoBehaviour
     }
 
     void ShowOthers()//展示其他物品
-    {
-        
+    {        
         BagView.content = GetContent(2);
 
         if (otherList.Count <= 0)
