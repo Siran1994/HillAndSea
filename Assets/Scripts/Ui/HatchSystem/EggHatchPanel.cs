@@ -36,6 +36,8 @@ public class EggHatchPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
             Messenger.Broadcast("ResetEgg");
+            TempList.Clear();
+            Debug.Log(TempList.Count);
         });
     }
 
@@ -62,6 +64,7 @@ public class EggHatchPanel : MonoBehaviour
 
     List<Sprite> TmpClipList = new List<Sprite>(4);
     float TotalCoin = 0;
+    List<int> TempList = new List<int>();
     void ShowReward(int eggIndex, bool isOver)
     {
         InitData();
@@ -75,7 +78,10 @@ public class EggHatchPanel : MonoBehaviour
         var _clipName = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipName;
         clipName.text = _clipName;
         ShowQuality(EggTable.Instance.eggInfos[eggIndex].clipInfos[index].qualityType);
-        EggTable.Instance.SetClipCount(_clipName, 1);
+        int getCount = Random.Range(1, 4);
+        EggTable.Instance.SetClipCount(_clipName, getCount);
+        TempList.Add(getCount);
+
 
         var currentCount = EggTable.Instance.GetClipCount(_clipName);
         var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
@@ -141,7 +147,7 @@ public class EggHatchPanel : MonoBehaviour
         for (int i = 0; i < clips.Length; i++)
         {
             clips[i].sprite = TmpClipList[i];
-            clipCounts[i].text = "1";
+            clipCounts[i].text = TempList[i].ToString();
         }
         TmpClipList.Clear();       
     }
