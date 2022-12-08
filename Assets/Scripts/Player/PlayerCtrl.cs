@@ -23,7 +23,7 @@ public class PlayerCtrl : MonoBehaviour
     public GameObject HealthLoopEffect;
     public GameObject ExperienceEffect;
     //÷ÿ¡¶
-    public float Gravity = -15.0f;
+    public float Gravity = -3.5f;
     public bool Grounded = true;
     public float GroundedOffset = -0.14f;
     public float GroundedRadius = 0.28f;
@@ -101,17 +101,13 @@ public class PlayerCtrl : MonoBehaviour
                 {
                     PlayerMaterial.shader = oldShader;
                 });
-            PlayerModel.transform.localScale = Vector3.zero * 0.3f;
-            PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });
-            if (PlayerModel.transform.localScale.x < 0.32f || PlayerModel.transform.localScale.x > 4f)
-                PlayerModel.transform.localScale = Vector3.one * 1.5f;
+            PlayerModel.transform.localScale = Vector3.zero;
+            PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
             transform.localScale = Vector3.one;
         }
         else
         {
-            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
-            if (PlayerModel.transform.localScale.x < 0.32f || PlayerModel.transform.localScale.x > 4f)
-                PlayerModel.transform.localScale = Vector3.one * 1.5f;
+            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;           ;
             transform.localScale = Vector3.one;
         }
            
@@ -130,9 +126,7 @@ public class PlayerCtrl : MonoBehaviour
             }               
             else
             {
-                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
-                if (PlayerModel.transform.localScale.x < 0.32f || PlayerModel.transform.localScale.x > 5.5f)
-                    PlayerModel.transform.localScale = Vector3.one * 1.5f;
+                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;                
                 RunSpeed = PlayerTable.Instance.runSpeed;
                 transform.localScale = Vector3.one;
             }                
@@ -180,19 +174,21 @@ public class PlayerCtrl : MonoBehaviour
     private void JumpAndGravity()
     {
         if (Grounded && !isDie)
-        {            
-            _fallTimeoutDelta = FallTimeout;            
+        {
+            _fallTimeoutDelta = FallTimeout;
             if (_verticalVelocity < 0.0f)
-                _verticalVelocity = -2f;
+                _verticalVelocity = -2;
         }
         else
-        {           
-            _jumpTimeoutDelta = JumpTimeout;           
+        {
+            _jumpTimeoutDelta = JumpTimeout;
             if (_fallTimeoutDelta >= 0.0f)
                 _fallTimeoutDelta -= Time.deltaTime;
         }
         if (_verticalVelocity < _terminalVelocity)
+        {
             _verticalVelocity += Gravity * Time.deltaTime;
+        }       
     }
    
     //“∆∂Ø
