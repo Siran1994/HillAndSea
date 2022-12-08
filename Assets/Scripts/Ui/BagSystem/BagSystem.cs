@@ -54,11 +54,14 @@ public class BagSystem : MonoBehaviour
             if (ItemDesc.text == "“Ï ﬁµ∞")
             {
                 GameManager.Instance.hatchPanel.gameObject.SetActive(true);
+                GameManager.Instance.hatchPanel.EggSelectPanel.gameObject.SetActive(true);
+                GameManager.Instance.hatchPanel.EggSelectPanel.FindEggByName(ItemName.text);
                 gameObject.SetActive(false);
             }
             else
             {
                 GameManager.Instance.bookPanel.gameObject.SetActive(true);
+                GameManager.Instance.bookPanel.FindCilpByName(ItemName.text);
                 gameObject.SetActive(false);
             }
         });
@@ -67,6 +70,8 @@ public class BagSystem : MonoBehaviour
             ItemName.text = itemName;
             ItmeIcon.sprite = itemIcon;
         });
+
+        ShowAllEggs();
         ClassifyBtns[0].isOn = true;
     }
 
@@ -94,9 +99,7 @@ public class BagSystem : MonoBehaviour
     }
 
     private void OnEnable()
-    {
-        ShowAllEggs();
-        ClassifyBtns[0].isOn = true;
+    {      
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
@@ -167,7 +170,12 @@ public class BagSystem : MonoBehaviour
         if (eggList.Count <= 0)
             ItmeInfo.SetActive(false);
         else
+        {
+            //µ∞≈≈–Ú,∞¥∆∑÷ …˝–Ú
+            eggList = eggList.OrderByDescending(x => x.GetComponent<BagItem>().qualityType).ToList();
             ItmeInfo.SetActive(true);
+        }
+           
         ItemUseBtn.gameObject.SetActive(true);
         MainTag.text = mainTags[0];
         ItemDesc.text = "“Ï ﬁµ∞";

@@ -86,7 +86,29 @@ public class EggSelectPanel : MonoBehaviour
                 CoinGetBtn.gameObject.SetActive(false);
                 ConfirmBtn.gameObject.SetActive(true);
             }
-        });
+        });      
+    }
+
+    public void FindEggByName(string name)
+    {
+        switch (name)
+        {
+            case "熔岩蛋":
+                SetEggInfo(0);
+                break;
+            case "玄冥蛋":
+                Eggs[1].isOn = true;
+                SetEggInfo(1);
+                break;
+            case "鳞甲蛋":
+                Eggs[2].isOn = true;
+                SetEggInfo(2);
+                break;
+            case "火龙蛋":
+                Eggs[3].isOn = true;
+                SetEggInfo(3);
+                break;
+        }
     }
 
     void OnChoose(bool isOn)
@@ -102,7 +124,7 @@ public class EggSelectPanel : MonoBehaviour
         }
     }
 
-    void SetEggInfo(int index)
+    void SetEggInfo(int index)//展示当前蛋宝箱的信息
     {
         EggIcon.sprite = EggTable.Instance.eggInfos[index].EggIcon;
         EggSmallIcon.sprite = EggTable.Instance.eggInfos[index].EggSmallIcon;
@@ -131,11 +153,13 @@ public class EggSelectPanel : MonoBehaviour
             if (index == 3 && i == 0)//剔除刑天
             {
                 ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
+                ClipList[i].gameObject.name = EggTable.Instance.eggInfos[index].clipInfos[i].clipName;
                 ClipList[i].gameObject.SetActive(false);
             }
             else
             {
                 ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
+                ClipList[i].gameObject.name = EggTable.Instance.eggInfos[index].clipInfos[i].clipName;
                 ClipList[i].gameObject.SetActive(true);
             }
            
@@ -163,7 +187,7 @@ public class EggSelectPanel : MonoBehaviour
         });
     }
 
-    public void AddEggCount(int index, int count = 1, bool isOnlyShow = false)
+    public void AddEggCount(int index, int count = 1, bool isOnlyShow = false)//更新蛋的数量
     {
         switch (index)
         {

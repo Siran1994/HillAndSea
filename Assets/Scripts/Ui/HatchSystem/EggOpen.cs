@@ -18,7 +18,7 @@ public class EggOpen : MonoBehaviour
     public Transform Card;
     public SpriteRenderer spriteRenderer;
 
-    void CardAni(Action callback)
+    void CardAni(Action callback)//抽卡动画
     {
         spriteRenderer.DOFade(1, 0);
         Card.localPosition = new Vector3(0, 1.45f, 0);
@@ -76,7 +76,7 @@ public class EggOpen : MonoBehaviour
 		Lootbox = Instantiate (IconPrefabs [1], transform.position, transform.rotation);
 	}	
 
-	public void SetupVfx ()
+	public void SetupVfx ()//设置品质特效
     {		
         switch (HatchSystem.Instance.EggSelectPanel.CurrentIndex)
         {
@@ -108,7 +108,7 @@ public class EggOpen : MonoBehaviour
             StartCoroutine(PlayFx());
     }
 
-    public void ResetVfx ()
+    public void ResetVfx ()//特效重置
     {
 		DesFxObjs = GameObject.FindGameObjectsWithTag("Effects");
 	

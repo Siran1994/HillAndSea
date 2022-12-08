@@ -12,6 +12,7 @@ public class EggHatchPanel : MonoBehaviour
     public Image Quality;
     public Image collectProgress;
     public Text collectProgressTxt;
+    public Text GetCountTxt;
     public Sprite[] sprites;
 
     [Header("角色碎片列表")]
@@ -36,8 +37,7 @@ public class EggHatchPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
             Messenger.Broadcast("ResetEgg");
-            TempList.Clear();
-            Debug.Log(TempList.Count);
+            TempList.Clear();            
         });
     }
 
@@ -65,7 +65,7 @@ public class EggHatchPanel : MonoBehaviour
     List<Sprite> TmpClipList = new List<Sprite>(4);
     float TotalCoin = 0;
     List<int> TempList = new List<int>();
-    void ShowReward(int eggIndex, bool isOver)
+    void ShowReward(int eggIndex, bool isOver)//碎片抽取展示
     {
         InitData();
 
@@ -79,10 +79,9 @@ public class EggHatchPanel : MonoBehaviour
         clipName.text = _clipName;
         ShowQuality(EggTable.Instance.eggInfos[eggIndex].clipInfos[index].qualityType);
         int getCount = Random.Range(1, 4);
+        GetCountTxt.text = "x" + getCount;
         EggTable.Instance.SetClipCount(_clipName, getCount);
         TempList.Add(getCount);
-
-
         var currentCount = EggTable.Instance.GetClipCount(_clipName);
         var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
         collectProgress.fillAmount = currentCount / maxCount;
@@ -121,7 +120,7 @@ public class EggHatchPanel : MonoBehaviour
         }
     }
 
-    void ShowQuality(QualityType qualityType)
+    void ShowQuality(QualityType qualityType)//碎片品质展示
     {
         switch (qualityType)
         {
@@ -140,7 +139,7 @@ public class EggHatchPanel : MonoBehaviour
         }
     }
 
-    void ShowClipList()
+    void ShowClipList()//展示获得的碎片列表
     {
         RoleClipList.gameObject.SetActive(true);
 

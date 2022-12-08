@@ -100,9 +100,7 @@ public class BookPanel : MonoBehaviour
         for (int i = 0; i < ClipBtns.Length; i++)
         {
             ClipBtns[i].onValueChanged.AddListener(OnChoose);
-        }
-
-        ShowClipList(0);
+        }              
 
         Messenger.AddListener("CurrentClip", (string clipName) =>
          {
@@ -115,7 +113,100 @@ public class BookPanel : MonoBehaviour
              }
              currentClipName = clipName;             
          });
+
+        ShowClipList(0);
+        gameObject.SetActive(false);
     }
+
+    public void FindCilpByName(string name)
+    {
+        for (int i = 0; i < PlayerTable.Instance.Y_Pool.Monsters.Length; i++)
+        {
+            if (PlayerTable.Instance.Y_Pool.Monsters[i].name.Equals(name))
+            {
+                ClipBtns[0].isOn = true;
+                clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
+                SetRoleInfo(PlayerTable.Instance.Y_Pool, i);
+                if (i > 5)
+                    ClipView.content.localPosition = new Vector3(-90, 1000, 0);
+                else
+                    ClipView.content.localPosition = new Vector3(-90, 0, 0);
+                return;
+            }
+        }
+        for (int i = 0; i < PlayerTable.Instance.M_Pool.Monsters.Length; i++)
+        {
+            if (PlayerTable.Instance.M_Pool.Monsters[i].name.Equals(name))
+            {
+                ClipBtns[1].isOn = true;
+                clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
+                SetRoleInfo(PlayerTable.Instance.M_Pool, i);
+                if (i > 5)
+                    ClipView.content.localPosition = new Vector3(-90, 1000, 0);
+                else
+                    ClipView.content.localPosition = new Vector3(-90, 0, 0);
+                return;
+            }
+        }
+        for (int i = 0; i < PlayerTable.Instance.H_Pool.Monsters.Length; i++)
+        {
+            if (PlayerTable.Instance.H_Pool.Monsters[i].name.Equals(name))
+            {
+                ClipBtns[2].isOn = true;
+                clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
+                SetRoleInfo(PlayerTable.Instance.H_Pool, i);
+                if (i > 5)
+                    ClipView.content.localPosition = new Vector3(-90, 1000, 0);
+                else
+                    ClipView.content.localPosition = new Vector3(-90, 0, 0);
+                return;
+            }
+        }
+        for (int i = 0; i < PlayerTable.Instance.A_Pool.Monsters.Length; i++)
+        {
+            if (PlayerTable.Instance.A_Pool.Monsters[i].name.Equals(name))
+            {
+                ClipBtns[3].isOn = true;
+                clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
+                SetRoleInfo(PlayerTable.Instance.A_Pool, i);
+                if (i > 5)
+                    ClipView.content.localPosition = new Vector3(-90, 1000, 0);
+                else
+                    ClipView.content.localPosition = new Vector3(-90, 0, 0);
+                return;
+            }
+        }
+        for (int i = 0; i < PlayerTable.Instance.S_Pool.Monsters.Length; i++)
+        {
+            if (PlayerTable.Instance.S_Pool.Monsters[i].name.Equals(name))
+            {
+                ClipBtns[4].isOn = true;
+                clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
+                SetRoleInfo(PlayerTable.Instance.S_Pool, i);
+                if (i > 5)
+                    ClipView.content.localPosition = new Vector3(-90, 1000, 0);
+                else
+                    ClipView.content.localPosition = new Vector3(-90, 0, 0);
+                return;
+            }
+        }
+        for (int i = 0; i < PlayerTable.Instance.Z_Pool.Monsters.Length; i++)
+        {
+            if (PlayerTable.Instance.Z_Pool.Monsters[i].name.Equals(name))
+            {
+                ClipBtns[5].isOn = true;
+                clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
+                SetRoleInfo(PlayerTable.Instance.Z_Pool, i);
+                if (i > 5)
+                    ClipView.content.localPosition = new Vector3(-90, 1000, 0);
+                else
+                    ClipView.content.localPosition = new Vector3(-90, 0, 0);
+                return;
+            }
+        }        
+    }
+
+
     void OnChoose(bool isOn)
     {
         MusicManager.Instance.PlaySound(12);
@@ -146,13 +237,12 @@ public class BookPanel : MonoBehaviour
                      "当前怪物防御" + lastDef + "\n" +
                      "当前怪物恢复" + lastHpRes + "\n";
         Debug.Log(str2);
-
-        ShowClipList(0);
+        
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
 
-    void SetRoleProp()
+    void SetRoleProp()//出战后设置玩家属性
     {
         PlayerTable.Instance.hp -= nextHp;
         PlayerTable.Instance.atkValue -= nextAtk;
@@ -165,7 +255,7 @@ public class BookPanel : MonoBehaviour
         PlayerTable.Instance.hpReceiveRate += nextHpRes - lastHpRes;
     }
 
-    void ShowClipList(int index)
+    void ShowClipList(int index)//展示异兽碎片列表
     {
         switch (index)
         {
@@ -197,7 +287,7 @@ public class BookPanel : MonoBehaviour
         ClipBtns[index].isOn = true;
     }
 
-    void ShowClips(MonsterPool monsterPool)
+    void ShowClips(MonsterPool monsterPool)//展示当前位阶异兽碎片列表
     {
         if (clipList.Count > 0)
         { 
@@ -225,7 +315,7 @@ public class BookPanel : MonoBehaviour
         SetRoleInfo(monsterPool);
     }
 
-    void SetRoleInfo(MonsterPool monsterPool, int index = 0)
+    void SetRoleInfo(MonsterPool monsterPool, int index = 0)//展示当前碎片信息
     {
         currentIndex = index;
        
@@ -252,7 +342,7 @@ public class BookPanel : MonoBehaviour
         UpdateClipCount();
     }
 
-    private void UpdateClipCount()
+    private void UpdateClipCount()//更新碎片数量
     {
 
         var clipCount = EggTable.Instance.GetClipCount(currentClipName);
@@ -293,7 +383,7 @@ public class BookPanel : MonoBehaviour
         }
     }   
 
-    void SetModel(GameObject go)
+    void SetModel(GameObject go)//模型展示
     {
         if (LastGo != null)
         {
