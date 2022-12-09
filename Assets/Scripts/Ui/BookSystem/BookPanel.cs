@@ -38,6 +38,8 @@ public class BookPanel : MonoBehaviour
     [Header("获取和出战")]
     public Button FightBtn;
     public Button AdGetBtn;
+    public GameObject AdIcon;
+    public Text AdGetBtnTxt;
     public Image progress;
     public Text progressTxt;
 
@@ -47,7 +49,7 @@ public class BookPanel : MonoBehaviour
     MonsterPool TmpmonsterPool;
     GameObject LastGo;
     string currentClipName;
-    int currentIndex;
+    int currentIndex;   
     float lastHp, lastAtk, lastDef, lastHpRes;
     float nextHp, nextAtk, nextDef, nextHpRes;
     void Start()
@@ -58,9 +60,31 @@ public class BookPanel : MonoBehaviour
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
             PlayerCtrl.Instance.isGod = false;
         });
+        AdGetBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);           
+            if (currentClipName != null)
+            {
+                if (AdGetBtnTxt.text == "解锁")
+                {
+                    PlayerPrefs.SetInt(currentClipName + "UnLocked", 1);
+                    var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
+                    EggTable.Instance.SetClipCount(currentClipName, -MaxCount);//扣除碎片
 
+                    FightBtn.gameObject.SetActive(true);
+                    AdGetBtn.gameObject.SetActive(false);
+                    //播放异兽解锁弹窗
+                }
+                else
+                {
+                    EggTable.Instance.SetClipCount(currentClipName, 1);
+                    UpdateClipCount();
+                }               
+            }
+        });        
         FightBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
             {
                 gameObject.SetActive(false);
@@ -87,16 +111,6 @@ public class BookPanel : MonoBehaviour
             });
             PlayerCtrl.Instance.isGod = false;           
         });
-
-        AdGetBtn.onClick.AddListener(delegate
-        {
-            if (currentClipName != null)
-            {
-                EggTable.Instance.SetClipCount(currentClipName, 1);
-                UpdateClipCount();
-            }
-        });
-
         for (int i = 0; i < ClipBtns.Length; i++)
         {
             ClipBtns[i].onValueChanged.AddListener(OnChoose);
@@ -114,8 +128,7 @@ public class BookPanel : MonoBehaviour
              currentClipName = clipName;             
          });
 
-        ShowClipList(0);
-        gameObject.SetActive(false);
+        ShowClipList(0);        
     }
 
     public void FindCilpByName(string name)
@@ -214,7 +227,7 @@ public class BookPanel : MonoBehaviour
         {
             if (ClipBtns[i].isOn)
             {
-                ShowClipList(i);                
+                ShowClipList(i);               
             }
         }
     }
@@ -237,7 +250,7 @@ public class BookPanel : MonoBehaviour
                      "当前怪物防御" + lastDef + "\n" +
                      "当前怪物恢复" + lastHpRes + "\n";
         Debug.Log(str2);
-        
+       
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
@@ -344,23 +357,32 @@ public class BookPanel : MonoBehaviour
 
     private void UpdateClipCount()//更新碎片数量
     {
-
         var clipCount = EggTable.Instance.GetClipCount(currentClipName);
         
         var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
 
-        if (clipCount >= MaxCount)
+        if (PlayerPrefs.GetInt(currentClipName + "UnLocked", 0) == 0)
         {
-            FightBtn.gameObject.SetActive(true);
-            AdGetBtn.gameObject.SetActive(false);
+            if (clipCount >= MaxCount)
+            {
+                AdIcon.gameObject.SetActive(false);
+                AdGetBtnTxt.text = "解锁";
+            }
+            else
+            {
+                AdIcon.gameObject.SetActive(true);
+                AdGetBtnTxt.text = "免费获取";
+            }
+            FightBtn.gameObject.SetActive(false);
+            AdGetBtn.gameObject.SetActive(true);
+            progress.fillAmount = clipCount / MaxCount;
+            progressTxt.text = clipCount + "/" + MaxCount;
+
         }
         else
         {
-            FightBtn.gameObject.SetActive(false);
-            AdGetBtn.gameObject.SetActive(true);
-
-            progress.fillAmount = clipCount / MaxCount;
-            progressTxt.text = clipCount + "/" + MaxCount;
+            FightBtn.gameObject.SetActive(true);
+            AdGetBtn.gameObject.SetActive(false);
         }
     }
 

@@ -7,7 +7,7 @@ public class PropSelectPanel : MonoBehaviour
     public Button DefaultBtn;
     public Button SelectBtn1;
     public Button SelectBtn2;
-    public Button RefashBtn;
+    public Button AdSelectBtn2;
 
     public RoleItem[] propItems;
 
@@ -19,8 +19,7 @@ public class PropSelectPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(28);
             addProp(propCardTable.NorCardPool, propItems[0].index);
-            ShowSelectUi(0);
-                     
+            ShowSelectUi(0);                     
         });
         SelectBtn1.onClick.AddListener(delegate
         {
@@ -34,10 +33,10 @@ public class PropSelectPanel : MonoBehaviour
             }
             else
             {
-                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
+                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate
                 {
-                    AttributeSelect(1);                        
-                });                
+                    AttributeSelect(1);
+                });
             }
         });
         SelectBtn2.onClick.AddListener(delegate
@@ -58,20 +57,9 @@ public class PropSelectPanel : MonoBehaviour
                 });                
             }           
         });
-
-        RefashBtn.onClick.AddListener(delegate
+        AdSelectBtn2.onClick.AddListener(delegate
         {
-            if (ADManager._instance.isNotTapTap)
-            {
-                GameManager.Instance._Popup.ShowPopup("刷新属性", "是否观看视频刷新属性选择列表?", delegate
-                {
-                    WatchVideoToRefresh();
-                });
-            }
-            else
-            {
-                WatchVideoToRefresh();
-            }             
+            AttributeSelect(2);
         });
     }
 
@@ -195,14 +183,5 @@ public class PropSelectPanel : MonoBehaviour
                 addProp(propCardTable.BestCardPool, propItems[index].index);
             ShowSelectUi(index);
         });
-    }
-
-    // 看视频，刷新属性选择界面, 编辑器界面也有调用
-    public void WatchVideoToRefresh()
-    {        
-        ADManager._instance.showVideo(() =>
-        {            
-            DisPlayPropInfo();           
-        });
-    }    
+    }     
 }

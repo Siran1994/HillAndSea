@@ -49,8 +49,9 @@ public class GameManager : MonoBehaviour
 
     private void Init()
     {
-        ADManager._instance.onEvent("enterGameInterface");            
-       
+        ADManager._instance.onEvent("enterGameInterface");
+
+        bookPanel.gameObject.SetActive(false);
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);       
         BossFightPanel.gameObject.SetActive(false);

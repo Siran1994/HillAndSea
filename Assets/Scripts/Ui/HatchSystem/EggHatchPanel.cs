@@ -82,19 +82,29 @@ public class EggHatchPanel : MonoBehaviour
         GetCountTxt.text = "x" + getCount;
         EggTable.Instance.SetClipCount(_clipName, getCount);
         TempList.Add(getCount);
-        var currentCount = EggTable.Instance.GetClipCount(_clipName);
-        var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
-        collectProgress.fillAmount = currentCount / maxCount;
-        collectProgressTxt.text = currentCount + "/" + maxCount;
 
-        TimeManager.DelayCallBack(0.8f, delegate {RoleInfo.gameObject.SetActive(false);});
-
-        if (currentCount > maxCount)
+        if (PlayerPrefs.GetInt(_clipName + "UnLocked", 0) == 0)
         {
-            TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+            var currentCount = EggTable.Instance.GetClipCount(_clipName);
+            var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
+            collectProgress.fillAmount = currentCount / maxCount;
+            collectProgressTxt.text = currentCount + "/" + maxCount;
 
-            EggTable.Instance.SetClipCount(_clipName, -(currentCount - maxCount));
+            if (currentCount > maxCount)
+            {
+                TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+
+                EggTable.Instance.SetClipCount(_clipName, -(currentCount - maxCount));
+            }
         }
+        else
+        {
+            collectProgress.fillAmount = 1;
+            collectProgressTxt.text = "当前异兽已解锁!";
+            TotalCoin += getCount * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+        }            
+
+        TimeManager.DelayCallBack(0.8f, delegate { RoleInfo.gameObject.SetActive(false); });
         if (isOver)
         {
             TimeManager.DelayCallBack(1.5f, delegate

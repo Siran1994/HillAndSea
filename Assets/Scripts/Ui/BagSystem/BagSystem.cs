@@ -31,6 +31,7 @@ public class BagSystem : MonoBehaviour
     public Text ItemGetTags;
     public Button ItemUseBtn;
 
+    int selectIndex = 0;
     List<GameObject> eggList = new List<GameObject>();
     List<GameObject> clipList = new List<GameObject>();    
     List<GameObject> otherList = new List<GameObject>();
@@ -94,12 +95,25 @@ public class BagSystem : MonoBehaviour
                         ShowOthers();
                         break;                    
                 }
+                selectIndex = i;
             }
         }
     }
 
     private void OnEnable()
-    {      
+    {
+        switch (selectIndex)
+        {
+            case 0:
+                ShowAllEggs();
+                break;
+            case 1:
+                ShowAllClips();
+                break;
+            case 2:
+                ShowOthers();
+                break;
+        }
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
