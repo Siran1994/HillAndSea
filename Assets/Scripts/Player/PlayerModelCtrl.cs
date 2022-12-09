@@ -1,6 +1,7 @@
 using UnityEngine;
 using cakeslice;
 using DG.Tweening;
+using System.Collections.Generic;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
@@ -266,7 +267,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
                             Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
                         });
-                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position);//µ°µôÂäÏµÍ³   
+                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//µ°µôÂäÏµÍ³   
                         break;
                     case "Enemy":
                         var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
@@ -302,7 +303,8 @@ public class PlayerModelCtrl : MonoBehaviour
                         switch (CurrentEnemy.enemyType)
                         {
                             case EnemyType.¾Þöï:
-                                DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, 23f, colliders[0].transform.position.z));
+                                DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, 23f, colliders[0].transform.position.z),
+                                    OtherSetting.Instance.IkunrateList);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     ADManager._instance.onEvent("defeatFourthBoss");
@@ -311,7 +313,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 });
                                 break;
                             case EnemyType.¾ÅÎ²:
-                                DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
+                                DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.FoxrateList);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");
@@ -329,7 +331,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 });
                                 break;
                             case EnemyType.ÐÌÌì:
-                                DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
+                                DropManager.Instance.EggDropOut(colliders[0].transform.position,OtherSetting.Instance.SkyHitrateList);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§±øÐÌÌì</color>!");
@@ -357,14 +359,14 @@ public class PlayerModelCtrl : MonoBehaviour
                             {
                                 isIn = false;
                                 isCanEat = false;
-                                colliders[0].gameObject.SetActive(false);
-                                DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, colliders[0].transform.position.y, colliders[0].transform.position.z));
+                                colliders[0].gameObject.SetActive(false);                                
                                 TimeManager.DelayCallBack(2f, delegate
                                 {
                                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                                     switch (CurrentBoss.enemyType)
                                     {
                                         case EnemyType.¾ÞÐ«:
+                                            DropManager.Instance.EggDropOut(colliders[0].transform.position,OtherSetting.Instance.ScorpionrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatFirstBoss");
@@ -373,6 +375,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                             });
                                             break;
                                         case EnemyType.ÑªÔ³:
+                                            DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.MonkeyrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatSecondBoss");
@@ -381,6 +384,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                             });
                                             break;
                                         case EnemyType.»ðÁú:
+                                            DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.DragonrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatThirdBoss");

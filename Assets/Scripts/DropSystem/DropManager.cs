@@ -33,18 +33,18 @@ public class DropManager : MonoBehaviour
     public GameObject HpEffect;
 
     #region 蛋掉落
-    public void EggDropOut(Vector3 pos)
+    public void EggDropOut(Vector3 pos, List<float> rateList)
     {
         if (isEnableDropSystem)
-            StartCoroutine(DropOut(pos));
+            StartCoroutine(DropOut(pos, rateList));
     }
-    IEnumerator DropOut(Vector3 pos)
+    IEnumerator DropOut(Vector3 pos, List<float> rateList)
     {
         for (int i = 0; i < eggDropList.Count; i++)
         {
             float tmpRate = Random.Range(0, 100) * 0.01f;
             Debug.Log("当前概率是: " + tmpRate);
-            if (tmpRate <= eggDropList[i].rate)
+            if (tmpRate <= rateList[i])
                 CreateEgg(eggDropList[i].eggType, pos);
             yield return new WaitForSeconds(0.1f);
         }

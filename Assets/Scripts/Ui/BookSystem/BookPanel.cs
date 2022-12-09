@@ -17,6 +17,7 @@ public class BookPanel : MonoBehaviour
     [Header("角色信息")]
     public Text RoleName;
     public Image RoleQuality;
+    public Image RoleMask;
     public Sprite[] qualitys;
     public GameObject[] starList;
 
@@ -73,6 +74,8 @@ public class BookPanel : MonoBehaviour
 
                     FightBtn.gameObject.SetActive(true);
                     AdGetBtn.gameObject.SetActive(false);
+
+                    RoleMask.gameObject.SetActive(false);
                     //播放异兽解锁弹窗
                 }
                 else
@@ -250,7 +253,8 @@ public class BookPanel : MonoBehaviour
                      "当前怪物防御" + lastDef + "\n" +
                      "当前怪物恢复" + lastHpRes + "\n";
         Debug.Log(str2);
-       
+
+        CheckPlayerState();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
@@ -370,6 +374,8 @@ public class BookPanel : MonoBehaviour
             }
             else
             {
+                RoleMask.gameObject.SetActive(true);
+                RoleMask.sprite = null;//阴影遮罩
                 AdIcon.gameObject.SetActive(true);
                 AdGetBtnTxt.text = "免费获取";
             }
@@ -381,6 +387,7 @@ public class BookPanel : MonoBehaviour
         }
         else
         {
+            RoleMask.gameObject.SetActive(false);
             FightBtn.gameObject.SetActive(true);
             AdGetBtn.gameObject.SetActive(false);
         }
@@ -403,8 +410,68 @@ public class BookPanel : MonoBehaviour
                 RoleQuality.sprite = qualitys[3];
                 break;
         }
-    }   
+    }
 
+    void CheckPlayerState()
+    {
+        switch (PlayerTable.Instance.stateType)
+        {
+            case StateType.幼兽:
+                for (int i = 0; i < ClipBtns.Length; i++)
+                {
+                    if (i < 2)
+                        ClipBtns[i].gameObject.SetActive(true);
+                    else
+                        ClipBtns[i].gameObject.SetActive(false);
+                }
+                break;
+            case StateType.猛兽:
+                for (int i = 0; i < ClipBtns.Length; i++)
+                {
+                    if (i < 3)
+                        ClipBtns[i].gameObject.SetActive(true);
+                    else
+                        ClipBtns[i].gameObject.SetActive(false);
+                }
+                break;
+            case StateType.荒兽:
+                for (int i = 0; i < ClipBtns.Length; i++)
+                {
+                    if (i < 4)
+                        ClipBtns[i].gameObject.SetActive(true);
+                    else
+                        ClipBtns[i].gameObject.SetActive(false);
+                }
+                break;
+            case StateType.幻兽:
+                for (int i = 0; i < ClipBtns.Length; i++)
+                {
+                    if (i < 5)
+                        ClipBtns[i].gameObject.SetActive(true);
+                    else
+                        ClipBtns[i].gameObject.SetActive(false);
+                }
+                break;
+            case StateType.神兽:
+                for (int i = 0; i < ClipBtns.Length; i++)
+                {
+                    if (i < 6)
+                        ClipBtns[i].gameObject.SetActive(true);
+                    else
+                        ClipBtns[i].gameObject.SetActive(false);
+                }
+                break;
+            case StateType.真灵:
+                for (int i = 0; i < ClipBtns.Length; i++)
+                {
+                    if (i < 7)
+                        ClipBtns[i].gameObject.SetActive(true);
+                    else
+                        ClipBtns[i].gameObject.SetActive(false);
+                }
+                break;            
+        }
+    }
     void SetModel(GameObject go)//模型展示
     {
         if (LastGo != null)

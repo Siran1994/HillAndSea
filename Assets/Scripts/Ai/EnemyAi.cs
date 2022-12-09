@@ -56,16 +56,9 @@ public class EnemyAi : BaseAi
         headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
         if (enemyType == EnemyType.æﬁˆÔ)
-        {
             OutDoor = GameObject.Find("SeaScene/BigSceneDoor").gameObject;
-        }
         if (enemyType == EnemyType.æ≈Œ≤)
-        {
-            if (GameManager.Instance.isGodWarMode)
-                OutDoor = GameObject.Find("GAndDScene/BigSceneDoor").gameObject;
-            else
-                OutDoor = GameObject.Find("FoxScene/BigSceneDoor").gameObject;
-        }
+            OutDoor = GameObject.Find("FoxScene/BigSceneDoor").gameObject;
         if (OutDoor)
             OutDoor.SetActive(false);
 
@@ -774,8 +767,8 @@ public class EnemyAi : BaseAi
             TimeManager.DelayCallBack(3, delegate
             {
                 OutDoor.SetActive(true);
-                if (enemyType != EnemyType.æ≈Œ≤)
-                    OutDoor.transform.localPosition = new Vector3(transform.localPosition.x, 0.2f, transform.localPosition.z);
+               // if (enemyType != EnemyType.æ≈Œ≤)
+                  //  OutDoor.transform.localPosition = new Vector3(transform.localPosition.x, 0.2f, transform.localPosition.z);
             });
         }
         if (isChaseAi)

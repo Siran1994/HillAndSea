@@ -6,7 +6,9 @@ public class RoleSelectPanel : MonoBehaviour
 {
     public Button DefaultBtn;
     public Button SelectBtn1;
+    public Button AdSelectBtn1;
     public Button SelectBtn2;
+    public Button AdSelectBtn2;
     public Button RefashBtn;
     public Button CloseBtn;
 
@@ -72,6 +74,16 @@ public class RoleSelectPanel : MonoBehaviour
                 });                
             }                    
         });
+
+        AdSelectBtn1.onClick.AddListener(delegate
+        {
+            RoleEvolve(1);
+        });
+        AdSelectBtn2.onClick.AddListener(delegate
+        {
+            RoleEvolve(2);
+        });
+
         RefashBtn.onClick.AddListener(delegate
         {
             isCanReFrash = true;

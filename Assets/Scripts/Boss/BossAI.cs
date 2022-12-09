@@ -396,8 +396,8 @@ public class BossAI : BaseAi
         TimeManager.DelayCallBack(3, delegate
          {
              OutDoor.SetActive(true);
-             if (currentEnemyInfo.enemyType != EnemyType.¾ÞÐ«)
-                 OutDoor.transform.localPosition = transform.localPosition;
+            // if (currentEnemyInfo.enemyType != EnemyType.¾ÞÐ«)
+                // OutDoor.transform.localPosition = transform.localPosition;
          });
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
