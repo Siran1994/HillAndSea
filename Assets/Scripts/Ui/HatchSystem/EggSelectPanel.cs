@@ -21,6 +21,9 @@ public class EggSelectPanel : MonoBehaviour
     [Header("碎片列表")]
     public Image[] ClipList;
 
+    [Header("碎片介绍")]
+    public ClipInfoPanel clipInfoPanel;
+
     public Button AdGetBtn;//广告获得
     public Button CoinGetBtn;//金币获得
     public Button ConfirmBtn;//确认选择
@@ -148,7 +151,7 @@ public class EggSelectPanel : MonoBehaviour
             ConfirmBtn.gameObject.SetActive(true);
         }
 
-        for (int i = 0; i < EggTable.Instance.eggInfos[index].clipInfos.Length; i++)
+        for (int i = 0; i < EggTable.Instance.eggInfos[index].clipInfos.Length; i++)//展示当前宝箱的所有碎片
         {
             if (index == 3 && i == 0)//剔除刑天
             {
@@ -157,10 +160,12 @@ public class EggSelectPanel : MonoBehaviour
                 ClipList[i].gameObject.SetActive(false);
             }
             else
-            {
+            { 
                 ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
                 ClipList[i].gameObject.name = EggTable.Instance.eggInfos[index].clipInfos[i].clipName;
                 ClipList[i].gameObject.SetActive(true);
+
+                SetClipInfo(ClipList[i].gameObject, EggTable.Instance.eggInfos[index].clipInfos[i]);
             }
            
         }
@@ -171,6 +176,16 @@ public class EggSelectPanel : MonoBehaviour
                 ClipList[i].gameObject.SetActive(false);
             }
         }
+    }
+
+    void SetClipInfo(GameObject go,ClipInfo clipInfo)
+    {
+        var currentClip = go.GetComponent<clip>();
+        currentClip.qualityType = clipInfo.qualityType;
+        currentClip.ItemIcon = clipInfo.clipIcon;
+        currentClip.ItemName = clipInfo.clipName + "·" + clipInfo.stateInfo;
+        currentClip.ItemType = "异兽碎片";
+        currentClip.ItemDesc = clipInfo.clipDesc;
     }
 
     private void OnEnable()

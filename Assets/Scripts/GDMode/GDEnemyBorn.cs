@@ -5,8 +5,7 @@ public class GDEnemyBorn : MonoBehaviour
     public GameObject[] EnemyBornList;
     public GameObject[] NorEnemys;
     public GameObject BossBorn;
-    public GameObject BossCG;
-    public CanvasGroup[] canvasGroups;
+    public GameObject BossCG;   
     public Camera camera;
     public Transform FinalPos;
     int currentIndex = 0;
@@ -52,20 +51,14 @@ public class GDEnemyBorn : MonoBehaviour
             BossCG.SetActive(true);//刑天出场
             MusicManager.Instance.audioSource[0].volume = 0;
             CameraPlay.WidescreenH_ON(Color.black, 1, camera);
-            for (int i = 0; i < canvasGroups.Length; i++)
-            {
-                canvasGroups[i].alpha = 0;
-            }
+            GameManager.Instance.SetCanvasAlpha(0);
             TimeManager.DelayCallBack(8, delegate 
             {
                 CameraPlay.WidescreenH_OFF();
                 BossCG.SetActive(false);//刑天退场
                 MusicManager.Instance.PlayMusic(7, 0);
                 BossBorn.SetActive(true);
-                for (int i = 0; i < canvasGroups.Length; i++)
-                {
-                    canvasGroups[i].alpha = 1;
-                }
+                GameManager.Instance.SetCanvasAlpha(1);
                 for (int i = 0; i < NorEnemys.Length; i++)
                 {
                     NorEnemys[i].SetActive(false);

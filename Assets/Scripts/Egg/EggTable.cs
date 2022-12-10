@@ -87,5 +87,7 @@ public struct ClipInfo
     public QualityType qualityType;//碎片品质
     public int clipPrice;//碎片价值
     public string clipName;//碎片名称
-    public float MaxCount;    
+    public string clipDesc;//碎片描述
+    public string stateInfo;//碎片位阶
+    public float MaxCount;//解锁数量    
 }

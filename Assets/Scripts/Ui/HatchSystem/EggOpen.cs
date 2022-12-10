@@ -53,14 +53,14 @@ public class EggOpen : MonoBehaviour
 
     IEnumerator PlayDrawCardAni(bool isOver)
     {
-        CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggSelectPanel.CurrentIndex].qualityType);
+        CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggIndex].qualityType);
         CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);
         yield return new WaitForSeconds(0.5f);
         Destroy(Lootbox);
         Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
         CardAni(delegate
         {
-            Messenger.Broadcast("ShowClipsReward", HatchSystem.Instance.EggSelectPanel.CurrentIndex, isOver);
+            Messenger.Broadcast("ShowClipsReward", HatchSystem.Instance.EggIndex, isOver);
             if (isOver)
                 Destroy(Lootbox);
         });
@@ -78,7 +78,7 @@ public class EggOpen : MonoBehaviour
 
 	public void SetupVfx ()//设置品质特效
     {		
-        switch (HatchSystem.Instance.EggSelectPanel.CurrentIndex)
+        switch (HatchSystem.Instance.EggIndex)
         {
             case 0:             
                 EggMates[0].mainTexture = EggOver[0];

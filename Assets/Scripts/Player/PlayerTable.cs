@@ -210,7 +210,7 @@ public class PlayerTable : ScriptableObject
             exp = 0;
             maxExp = 80;
             hp = 0;
-            atkValue = 0;
+            atkValue = 50000;
             def = 0;          
             runSpeed = 0;          
         }              
@@ -230,6 +230,7 @@ public class PlayerTable : ScriptableObject
         PlayerPrefs.SetInt(tmpPool.Monsters[index].name + "UnLocked", 1);        
     }   
 
+   // public 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
         MonsterData tmpData = null;       

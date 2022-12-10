@@ -27,22 +27,31 @@ public class RewardUnLock : MonoBehaviour
     void IsToUnlock()
     {
         PlayerPrefs.SetInt(ItemName, 1);
+        ToUnLock();
     }
 
     public void ToUnLock()
     {
         Items.enabled = true;
         AdToUnLock.gameObject.SetActive(false);
-
     }
 
-
-    void Update()
+    private void OnEnable()
     {
         if (PlayerPrefs.GetInt(ItemName, 0) != 0)
         {
             Items.enabled = true;
             AdToUnLock.gameObject.SetActive(false);
         }
-    }    
+        if (ItemName == "HatchBtn_1" && PlayerTable.Instance.lv >= 20)
+        {
+            Items.enabled = true;
+            AdToUnLock.gameObject.SetActive(false);
+        }
+        if (ItemName == "HatchBtn_2" && PlayerTable.Instance.lv >= 40)
+        {
+            Items.enabled = true;
+            AdToUnLock.gameObject.SetActive(false);
+        }
+    }     
 }

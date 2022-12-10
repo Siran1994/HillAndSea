@@ -26,7 +26,7 @@ public class EggHatchPanel : MonoBehaviour
 
     void Start()
     {
-        Messenger.AddListener("ShowClipsReward", (int eggIndex,bool isOver) => 
+        Messenger.AddListener("ShowClipsReward", (int eggIndex, bool isOver) =>
         {
             ShowReward(eggIndex, isOver);
         });

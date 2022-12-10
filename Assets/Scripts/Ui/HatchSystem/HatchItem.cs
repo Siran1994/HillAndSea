@@ -12,16 +12,18 @@ public class HatchItem : MonoBehaviour
     public GameObject StateInfo;
     public Text Info;
     public int btnIndex;
+    public GameObject AdUnLock;   
     Tweener tween;
     private void Start()
     {
         ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
         Messenger.AddListener("CurrentEgg", (int index) =>
-        {          
+        {           
             if (PlayerPrefs.GetInt("CurrentBtnIndex") == btnIndex)
             {
                 EggIcon.sprite = EggTable.Instance.eggInfos[index].EggIcon;
                 EggIcon.gameObject.SetActive(true);
+                EggIcon.gameObject.name = EggTable.Instance.eggInfos[index].name;
 
                 EggSelectBtn.enabled = false;
                 ConfirmInfo.text = "øÏÀŸ∑ıªØ";
@@ -72,13 +74,55 @@ public class HatchItem : MonoBehaviour
                 case "∑ıªØ":
                     ConfirmInfo.text = "∑≈÷√";
                     EggSelectBtn.enabled = true;
-                    HatchSystem.Instance.EggHatchPanel.gameObject.SetActive(true);
-                    Messenger.Broadcast("EggOpen");                   
+                    HatchSystem.Instance.EggIndex = GetCurrentEggIndex();                   
+                    HatchSystem.Instance.EggHatchPanel.gameObject.SetActive(true);                     
                     EggIcon.sprite = null;
                     EggIcon.gameObject.SetActive(false);
                     ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
                     break;
             }                              
         });
-    }   
+    }
+
+    int GetCurrentEggIndex()
+    {
+        int tmpIndex = 0;
+        switch (EggIcon.gameObject.name)
+        {
+            case "»€—“µ∞":
+                tmpIndex = 0;
+                    break;
+            case "–˛⁄§µ∞":
+                tmpIndex = 1;
+                break;
+            case "¡€º◊µ∞":
+                tmpIndex = 2;
+                break;
+            case "ª¡˙µ∞":
+                tmpIndex = 3;
+                break;
+        }
+        return tmpIndex;
+    }
+    private void OnEnable()
+    {
+        if (AdUnLock)
+        {
+            switch (btnIndex)
+            {
+                case 1:
+                    if (PlayerTable.Instance.lv >= 20 || PlayerPrefs.GetInt("HatchBtn_1", 0) != 0)
+                        AdUnLock.gameObject.SetActive(false);
+                    else
+                        AdUnLock.gameObject.SetActive(true);
+                    break;
+                case 2:
+                    if (PlayerTable.Instance.lv >= 40 || PlayerPrefs.GetInt("HatchBtn_2", 0) != 0)
+                        AdUnLock.gameObject.SetActive(false);
+                    else
+                        AdUnLock.gameObject.SetActive(true);
+                    break;
+            }            
+        }
+    }
 }

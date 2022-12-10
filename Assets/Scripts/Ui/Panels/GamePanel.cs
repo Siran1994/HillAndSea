@@ -7,6 +7,7 @@ public class GamePanel : MonoBehaviour
     public Image HeadProtrait;
     public Image hurtProgress;
     public Image hpProgress;
+    public Text hpText;
     public Image expProgress;
     public Text nameText;
     public Text classText;
@@ -98,6 +99,7 @@ public class GamePanel : MonoBehaviour
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = "µÈ¼¶ " + PlayerTable.Instance.lv;        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+        hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;                      
     }
@@ -107,12 +109,14 @@ public class GamePanel : MonoBehaviour
         if (GameManager.Instance.isGodWarMode)
         {            
             hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
+            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
             if (hurtProgress.fillAmount != hpProgress.fillAmount)
                 hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         }
         else
         {
             hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
             if (hurtProgress.fillAmount != hpProgress.fillAmount)
                 hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         }              
@@ -130,8 +134,8 @@ public class GamePanel : MonoBehaviour
             count += 1;           
             PlayerTable.Instance.LvUp(tmpLv, true);
             PlayerTable.Instance.exp = exp;
-            expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-
+            //expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+            expProgress.DOFillAmount(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
@@ -161,12 +165,14 @@ public class GamePanel : MonoBehaviour
         else
         {
             PlayerTable.Instance.exp += exp;
-            expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+           // expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+            expProgress.DOFillAmount(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
             if (PlayerTable.Instance.exp >= PlayerTable.Instance.maxExp)
             {
                 var extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
                 PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
                 expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+               // expProgress.DOFillAmount(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
                 if (expProgress.fillAmount >= 1)//Éý¼¶
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2),
@@ -177,6 +183,7 @@ public class GamePanel : MonoBehaviour
                         LvUpPanel.LvUp(0);
                         MusicManager.Instance.PlaySound(3);
                         expProgress.fillAmount = extraExp / PlayerTable.Instance.maxExp;
+                       // expProgress.DOFillAmount(extraExp / PlayerTable.Instance.maxExp, 0.5f);
                         PlayerTable.Instance.exp = extraExp;
                         Destroy(effct, 2f);
                     });

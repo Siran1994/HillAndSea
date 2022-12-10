@@ -43,7 +43,9 @@ public class GameManager : MonoBehaviour
     //拾取物界面
     public ItemPanel itemPanel;   
    //按钮组
-    public BtnGroups btnGroups;  
+    public BtnGroups btnGroups;
+    //所有的画布
+    public CanvasGroup[] canvasGroups;
     // 二级弹窗公用界面
     public Popup _Popup;   
 
@@ -195,7 +197,15 @@ public class GameManager : MonoBehaviour
                 go.GetComponentInChildren<Text>().DOFade(0, 0.5f)
                 .OnComplete(delegate { Destroy(go); });                
             });
-    }   
+    }
+    #endregion
+
+    #region 画布处理
+    public void SetCanvasAlpha(int alpha)
+    {
+        for (int i = 0; i < canvasGroups.Length; i++)
+            canvasGroups[i].alpha = alpha;
+    }
     #endregion
 
     #region 内存回收

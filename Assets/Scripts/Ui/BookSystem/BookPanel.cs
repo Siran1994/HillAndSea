@@ -34,6 +34,7 @@ public class BookPanel : MonoBehaviour
     public Text SkillDesc;
 
     [Header("角色展示")]
+    public GameObject RoleModel;
     public Transform ModelNode;
 
     [Header("获取和出战")]
@@ -44,13 +45,16 @@ public class BookPanel : MonoBehaviour
     public Image progress;
     public Text progressTxt;
 
+    [Header("角色解锁面板")]
+    public RoleUnLockPanel roleUnLockPanel;
     public Button CloseBtn;    
 
     List<GameObject> clipList = new List<GameObject>();
     MonsterPool TmpmonsterPool;
     GameObject LastGo;
     string currentClipName;
-    int currentIndex;   
+    int currentIndex;
+    Sprite currentMask;
     float lastHp, lastAtk, lastDef, lastHpRes;
     float nextHp, nextAtk, nextDef, nextHpRes;
     void Start()
@@ -76,7 +80,10 @@ public class BookPanel : MonoBehaviour
                     AdGetBtn.gameObject.SetActive(false);
 
                     RoleMask.gameObject.SetActive(false);
+                    RoleModel.gameObject.SetActive(true);
                     //播放异兽解锁弹窗
+                    roleUnLockPanel.gameObject.SetActive(true);
+                    roleUnLockPanel.ShowInfo(TmpmonsterPool, currentClipName);
                 }
                 else
                 {
@@ -342,6 +349,7 @@ public class BookPanel : MonoBehaviour
         var clipName = monsterPool.Monsters[index].name;
         RoleName.text = clipName;
         currentClipName = clipName;
+        currentMask = monsterPool.Monsters[index].Mask;
         RoleHp.text = monsterPool.Monsters[index].hp.ToString();
         RoleAtk.text = monsterPool.Monsters[index].atkValue.ToString();
         RoleDef.text = monsterPool.Monsters[index].def.ToString();
@@ -375,7 +383,9 @@ public class BookPanel : MonoBehaviour
             else
             {
                 RoleMask.gameObject.SetActive(true);
-                RoleMask.sprite = null;//阴影遮罩
+                RoleMask.sprite = currentMask;//阴影遮罩
+                RoleModel.gameObject.SetActive(false);
+                RoleMask.SetNativeSize();
                 AdIcon.gameObject.SetActive(true);
                 AdGetBtnTxt.text = "免费获取";
             }
@@ -388,6 +398,7 @@ public class BookPanel : MonoBehaviour
         else
         {
             RoleMask.gameObject.SetActive(false);
+            RoleModel.gameObject.SetActive(true);
             FightBtn.gameObject.SetActive(true);
             AdGetBtn.gameObject.SetActive(false);
         }

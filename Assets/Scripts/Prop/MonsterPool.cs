@@ -35,6 +35,8 @@ public class MonsterData
     [ShowAssetPreview(32, 32)]
     public Sprite BigIcon;//怪物大头
     [ShowAssetPreview(32, 32)]
+    public Sprite Mask;//怪物遮罩
+    [ShowAssetPreview(32, 32)]
     public GameObject prefab;//模型   
     public GameObject skill;//技能   
     public string skillDesc;//技能介绍
