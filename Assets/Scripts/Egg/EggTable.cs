@@ -27,8 +27,7 @@ public class EggTable : ScriptableObject
     public EggInfo GetEggInfo(EggType eggType)
     {
         return eggInfos[(int)eggType];
-    }   
-
+    }
     public int GetEggCount(string _eggname)
     {
         return PlayerPrefs.GetInt(_eggname, 0);
@@ -59,6 +58,18 @@ public class EggTable : ScriptableObject
         }
         return 0;
     }
+
+    public string GetEggDescByName(string EggName)
+    {
+        for (int i = 0; i < eggInfos.Length; i++)
+        {
+            if (EggName == eggInfos[i].name)
+            {
+                return eggInfos[i].describe;
+            }
+        }
+        return "";
+    }
 }
 [Serializable]
 public struct EggInfo
@@ -79,15 +90,13 @@ public struct EggInfo
 }
 
 [Serializable]
-public struct ClipInfo
+public class ClipInfo
 {
     public MonsterId monsterId;
     [ShowAssetPreview(32, 32)]
     public Sprite clipIcon;//¹ÖÎïËéÆ¬Í¼±ê
     public QualityType qualityType;//ËéÆ¬Æ·ÖÊ
     public int clipPrice;//ËéÆ¬¼ÛÖµ
-    public string clipName;//ËéÆ¬Ãû³Æ
-    public string clipDesc;//ËéÆ¬ÃèÊö
-    public string stateInfo;//ËéÆ¬Î»½×
-    public float MaxCount;//½âËøÊýÁ¿    
+    public string clipName;//ËéÆ¬Ãû³Æ    
+    public float MaxCount;//½âËøÊýÁ¿     
 }

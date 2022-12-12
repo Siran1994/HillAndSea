@@ -183,9 +183,9 @@ public class EggSelectPanel : MonoBehaviour
         var currentClip = go.GetComponent<clip>();
         currentClip.qualityType = clipInfo.qualityType;
         currentClip.ItemIcon = clipInfo.clipIcon;
-        currentClip.ItemName = clipInfo.clipName + "°§" + clipInfo.stateInfo;
+        currentClip.ItemName = clipInfo.clipName + "ÀÈ∆¨";
         currentClip.ItemType = "“Ï ﬁÀÈ∆¨";
-        currentClip.ItemDesc = clipInfo.clipDesc;
+        currentClip.ItemDesc = "ºØ∆Î" + EggTable.Instance.GetClipMaxCountByName(clipInfo.clipName) + "∏ˆÀÈ∆¨ø…Ω‚À¯∏√“Ï ﬁ"; 
     }
 
     private void OnEnable()
