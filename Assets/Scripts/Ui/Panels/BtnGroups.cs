@@ -40,26 +40,26 @@ public class BtnGroups : MonoBehaviour
     void Start()
     {
         Init();
-        SetBtn.onClick.AddListener(delegate 
+        SetBtn.onClick.AddListener(delegate //设置按钮
         {
             MusicManager.Instance.PlaySound(12);
             PlayerCtrl.Instance.isGod = true;
             LevelMgr.Instance.settingPanel.gameObject.SetActive(true);
         });
-        ChallengeBtn.onClick.AddListener(delegate
+        ChallengeBtn.onClick.AddListener(delegate//Boss挑战
         {
             MusicManager.Instance.PlaySound(12);
             ChallengeTip.SetActive(false);
             GameManager.Instance.BossFightPanel.BtnEffect.SetActive(false);
             PlayerCtrl.Instance.isGod = true;
         });
-        SkillSelectBtn.onClick.AddListener(delegate
+        SkillSelectBtn.onClick.AddListener(delegate//技能选择
         {
             MusicManager.Instance.PlaySound(12);
             GameManager.Instance.SkillselectPanel.SetActive(true);
             PlayerCtrl.Instance.isGod = true;
         });        
-        ExpUpBtn.onClick.AddListener(delegate
+        ExpUpBtn.onClick.AddListener(delegate//经验提升
         {
             if (ADManager._instance.isNotTapTap)
             {
@@ -72,9 +72,8 @@ public class BtnGroups : MonoBehaviour
             {
                 ExpDoubleVideo();
             }
-        });
-        // 天降神蛋按钮
-        EggCallBtn.onClick.AddListener(delegate
+        });       
+        EggCallBtn.onClick.AddListener(delegate // 天降神蛋按钮
         {
             if (ADManager._instance.isNotTapTap)
             {
@@ -87,23 +86,20 @@ public class BtnGroups : MonoBehaviour
             {
                 EggFallVideo();
             }
-        });
-        //孵蛋
-        HatchBtn.onClick.AddListener(delegate
+        });        
+        HatchBtn.onClick.AddListener(delegate //孵蛋
         {
             MusicManager.Instance.PlaySound(12);           
             PlayerCtrl.Instance.isGod = true;
             GameManager.Instance.hatchPanel.gameObject.SetActive(true);
-        });
-        //图鉴
-        BookBtn.onClick.AddListener(delegate
+        });      
+        BookBtn.onClick.AddListener(delegate  //图鉴
         {
             MusicManager.Instance.PlaySound(12);
             PlayerCtrl.Instance.isGod = true;
             GameManager.Instance.bookPanel.gameObject.SetActive(true);
-        });
-        //背包
-        BagBtn.onClick.AddListener(delegate
+        });        
+        BagBtn.onClick.AddListener(delegate //背包
         {
             MusicManager.Instance.PlaySound(12);
             PlayerCtrl.Instance.isGod = true;

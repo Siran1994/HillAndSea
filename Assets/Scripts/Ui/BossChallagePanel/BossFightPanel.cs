@@ -13,13 +13,14 @@ public class BossFightPanel : MonoBehaviour
     public Button ReturnBtn;
     public Button EnterBtn;
 
+    public GameObject BossFightBtn;
     public GameObject BtnEffect;
     private void Start()
     {
         Bg.DOFade(0, 0.2f);
         ReturnBtn.onClick.AddListener(delegate
         {
-             ADManager._instance.onEvent("firstClickLater");
+            ADManager._instance.onEvent("firstClickLater");
             Bg.DOFade(0, 0.1f);
             gameObject.transform.DOScale(Vector3.zero, 0.5f)
             .OnComplete(delegate
