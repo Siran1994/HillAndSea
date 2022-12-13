@@ -215,6 +215,7 @@ public class GameManager : MonoBehaviour
         if (Time.frameCount % interval == 0)
         {
             GC.Collect();
+            Resources.UnloadUnusedAssets();
         }      
     }
     #endregion 
