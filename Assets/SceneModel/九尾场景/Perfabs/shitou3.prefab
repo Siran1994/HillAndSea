@@ -173,7 +173,8 @@ GameObject:
   - component: {fileID: 6307018627532208675}
   - component: {fileID: 6929020658577520006}
   - component: {fileID: 5173550591632982348}
-  - component: {fileID: 5768461843520118221}
+  - component: {fileID: 7332701647719508179}
+  - component: {fileID: 5571070039008523109}
   m_Layer: 0
   m_Name: shitou3
   m_TagString: Untagged
@@ -246,30 +247,33 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!205 &5768461843520118221
-LODGroup:
+--- !u!208 &7332701647719508179
+NavMeshObstacle:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6686957771652620441}
-  serializedVersion: 2
-  m_LocalReferencePoint: {x: -0.015574098, y: 3.0298264, z: -0.009366035}
-  m_Size: 6.074866
-  m_FadeMode: 0
-  m_AnimateCrossFading: 0
-  m_LastLODIsBillboard: 0
-  m_LODs:
-  - screenRelativeHeight: 0.7877849
-    fadeTransitionWidth: 0
-    renderers:
-    - renderer: {fileID: 5173550591632982348}
-  - screenRelativeHeight: 0.51058865
-    fadeTransitionWidth: 0
-    renderers:
-    - renderer: {fileID: 4832697277099657087}
-  - screenRelativeHeight: 0.044607583
-    fadeTransitionWidth: 0
-    renderers:
-    - renderer: {fileID: 5402812132594786380}
   m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.845, y: 3.0370002, z: 2.0970001}
+  m_MoveThreshold: 0.1
+  m_Carve: 0
+  m_CarveOnlyStationary: 1
+  m_Center: {x: -0.016, y: 3.0300002, z: -0.009000001}
+  m_TimeToStationary: 0.5
+--- !u!64 &5571070039008523109
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6686957771652620441}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8012727212572429440, guid: 05af81f826befb94099c77941491e8dc, type: 3}

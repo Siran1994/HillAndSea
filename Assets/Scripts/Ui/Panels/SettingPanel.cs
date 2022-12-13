@@ -28,8 +28,9 @@ public class SettingPanel : MonoBehaviour
         });
         TranslateBtn.onClick.AddListener(delegate 
         {
+            MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
-            SceneCtrl.Instance.ReturnBigScene();
+            SceneCtrl.Instance.EnterBossRoom(BossSceneId.大世界);
         });       
         HomeBtn.onClick.AddListener(delegate
         {

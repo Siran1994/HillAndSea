@@ -92,7 +92,8 @@ GameObject:
   - component: {fileID: 3507321037699648488}
   - component: {fileID: 505347037246030925}
   - component: {fileID: 2371054193877741703}
-  - component: {fileID: 131382281324878856}
+  - component: {fileID: 9125451999814122044}
+  - component: {fileID: 5188665494921712819}
   m_Layer: 0
   m_Name: shitou7
   m_TagString: Untagged
@@ -165,33 +166,36 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!205 &131382281324878856
-LODGroup:
+--- !u!64 &9125451999814122044
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4316508146931061074}
-  serializedVersion: 2
-  m_LocalReferencePoint: {x: 0.0042488575, y: 2.813438, z: -0.000002861023}
-  m_Size: 8.638453
-  m_FadeMode: 0
-  m_AnimateCrossFading: 0
-  m_LastLODIsBillboard: 0
-  m_LODs:
-  - screenRelativeHeight: 0.7757883
-    fadeTransitionWidth: 0
-    renderers:
-    - renderer: {fileID: 2371054193877741703}
-  - screenRelativeHeight: 0.46324596
-    fadeTransitionWidth: 0
-    renderers:
-    - renderer: {fileID: 2112486189938866584}
-  - screenRelativeHeight: 0.027727379
-    fadeTransitionWidth: 0
-    renderers:
-    - renderer: {fileID: 5370514762417982430}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
   m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8895654487827263406, guid: 125ea0d04fa7be846a59906b30d222c5, type: 3}
+--- !u!208 &5188665494921712819
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4316508146931061074}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 4.3190002, y: 2.799, z: 2.163}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0.004, y: 2.8130002, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &4343952263885875290
 GameObject:
   m_ObjectHideFlags: 0

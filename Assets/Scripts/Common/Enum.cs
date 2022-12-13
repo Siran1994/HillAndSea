@@ -153,11 +153,16 @@ public enum DropType
     技能,
     Buff,
 }
-
-public enum AiType
+public enum BossSceneId
 {
-    巡逻,
-    驻守,
-    普通,
-    逃避
+    大世界,
+    巨蝎,
+    白猿,
+    火龙,
+    巨鲲,
+    九尾狐,
+    刑天,
+    天宫,
+    人参果树精
 }
+

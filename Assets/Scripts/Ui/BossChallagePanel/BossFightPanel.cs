@@ -45,10 +45,10 @@ public class BossFightPanel : MonoBehaviour
                 BossImg.sprite = BossIcons[0];              
                 EnterBtn.onClick.AddListener(delegate
                 {
-                     ADManager._instance.onEvent("firstClickBossChallenge");
+                    ADManager._instance.onEvent("firstClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    Messenger.Broadcast("EnterBossScene", 0);
+                    SceneCtrl.Instance.EnterBossRoom(BossSceneId.¾ÞÐ«);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -59,7 +59,7 @@ public class BossFightPanel : MonoBehaviour
                      ADManager._instance.onEvent("secondClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    Messenger.Broadcast("EnterBossScene", 1);
+                    SceneCtrl.Instance.EnterBossRoom(BossSceneId.°×Ô³);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -70,7 +70,7 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("thirdClickBossChallenge");                   
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    Messenger.Broadcast("EnterBossScene", 2);
+                    SceneCtrl.Instance.EnterBossRoom(BossSceneId.»ðÁú);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -81,18 +81,17 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("fourthClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    Messenger.Broadcast("EnterBossScene", 3);
+                    SceneCtrl.Instance.EnterBossRoom(BossSceneId.¾Þöï);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
             case 4:
                 BossImg.sprite = BossIcons[4];
                 EnterBtn.onClick.AddListener(delegate
-                {
-                    //ADManager._instance.onEvent("fourthClickBossChallenge");
+                {                    
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    Messenger.Broadcast("EnterBossScene", 4);
+                    SceneCtrl.Instance.EnterBossRoom(BossSceneId.¾ÅÎ²ºü);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
