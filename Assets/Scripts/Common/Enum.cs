@@ -57,6 +57,8 @@ public enum EnemyType
     朱雀, //43
     青龙, //45  
     相柳, //48
+    人参果树精,//60
+    小树精,//60
 }
 public enum EffectType
 {

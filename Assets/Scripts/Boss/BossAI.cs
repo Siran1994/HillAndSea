@@ -43,10 +43,8 @@ public class BossAI : BaseAi
 
     public BoxCollider AICollider;
     public BoxCollider AITrigger;
-    public Dissolve dissolve;
-    public GameObject player;
-    public Transform hpPanel;
-    HeadHPPanel headHPPanel;
+   
+    public GameObject player;   
     private Vector3 colliderPos;
 
     public bool isDying = false;
@@ -60,14 +58,11 @@ public class BossAI : BaseAi
 
     public GameObject OutDoor;
     Vector3 scale;
-    private void Awake()
+    new  void Awake()
     {
-        dissolve.GetMeterials();
-        TryGetComponent(out navMeshAgent);
-        TryGetComponent(out anim);
-        TryGetComponent(out navMeshAgent);
-        colliderPos = AICollider.center;
-        headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
+        base.Awake();       
+      
+        colliderPos = AICollider.center;       
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
         OutDoor.SetActive(false);
         InitData();       
@@ -75,7 +70,7 @@ public class BossAI : BaseAi
     private void InitData()
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
-        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
+        hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;
         atkTime = 0;       
         effectPosObj = transform.GetChild(2).gameObject;
@@ -350,7 +345,7 @@ public class BossAI : BaseAi
     public void UpdateEnemyHp(float damage)
     {
         currentEnemyInfo.hp -= damage;
-        headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp);
+        hpPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp);
 
         if (isDying)
         {
@@ -411,7 +406,7 @@ public class BossAI : BaseAi
                 AICollider.enabled = true;
                 AITrigger.enabled = true;
                 currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-                headHPPanel.ShowEnemyInfo(-1f);
+                hpPanel.ShowEnemyInfo(-1f);
                 transform.localScale = scale;
                 isFocusPlayer = true;
                 isFirst = true;

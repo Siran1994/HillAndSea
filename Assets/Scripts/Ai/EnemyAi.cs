@@ -3,57 +3,41 @@ using UnityEngine;
 public class EnemyAi : BaseAi
 {
     public EnemyType enemyType;
-    private Vector3 point;
-    private Vector3 startPoint;//起始点
-
+    public AIState AIState;
+    public EnemyAtkType TmpatkType;
     public EnemyInfo currentEnemyInfo;
+    public BoxCollider AICollider;
+    public BoxCollider AITrigger;
+   
+    public GameObject player;
+    public GameObject OutDoor;
+    public GameObject skillPre;
+    public Transform OutLineNode;
 
-    private bool isWalking = false;   
-  
+    private GameObject attackTarget;
+    private Vector3 point;
+    private Vector3 startPoint;//起始点   
+    private Vector3 flyVec;
+    private Vector3 colliderPos;
+    public bool isDying = false;
+    public bool isBorn = false;
+    private bool isWalking = false;  
     private bool isEscapeBack = false;
     private bool canShowHurt = true;
     private bool isCanTrun = false;
     private bool isChaseOver = false;
     private bool isHurtting = false;
-    public bool isDying = false;
-    public bool isBorn = false;
-
-    public BoxCollider AICollider;
-    public BoxCollider AITrigger; 
-
-    [HideInInspector]  
-    public AIState AIState;
-    private GameObject attackTarget;
-
-    private Vector3 flyVec;   
-    
-    private Vector3 colliderPos;  
-
-    public Transform hpPanel;
-    HeadHPPanel headHPPanel;
-
     public float dieTime;
     private float boundSizeY;
-    private float scale;  
-    public Dissolve dissolve;
-
-    public GameObject player;
-    public Transform OutLineNode;
-    SkinnedMeshRenderer[] meshRenderers; 
-    public GameObject OutDoor;
+    private float scale;
     Vector3 tmpScale = Vector3.zero;
-    EnemyAtkType TmpatkType = EnemyAtkType.DoNo;
-
-    public GameObject skillPre;
-    private void Awake()
-    {        
-        if (dissolve != null)
-            dissolve.GetMeterials();
-        TryGetComponent(out navMeshAgent);
-        TryGetComponent(out anim);
-        TryGetComponent(out navMeshAgent);            
+    SkinnedMeshRenderer[] meshRenderers;
+    new void Awake()
+    {
+        base.Awake();
+                 
         colliderPos = AICollider.center;
-        headHPPanel = hpPanel.GetComponent<HeadHPPanel>();
+        
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
         if (enemyType == EnemyType.巨鲲)
             OutDoor = GameObject.Find("SeaScene/BigSceneDoor").gameObject;
@@ -70,58 +54,23 @@ public class EnemyAi : BaseAi
         meshRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
         Messenger.AddListener("BossComing", delegate
         {
-            if (isChaseAi == false)
+            TimeManager.DelayCallBack(0.5f, delegate
             {
-                TimeManager.DelayCallBack(0.5f, delegate
+                SetEnemyState(AIState.Escape);
+                currentEnemyInfo.walkSpeed += 6;
+                currentEnemyInfo.runSpeed += 6;
+                anim.speed *= 2;
+                TimeManager.DelayCallBack(20, delegate
                 {
-                    SetEnemyState(AIState.Escape);
-                    currentEnemyInfo.walkSpeed += 6;
-                    currentEnemyInfo.runSpeed += 6;
-                    anim.speed *= 2;
-                    TimeManager.DelayCallBack(20, delegate
-                    {
-                        currentEnemyInfo.walkSpeed = currentWSpeed;
-                        currentEnemyInfo.runSpeed = currentRSpeed;
-                        anim.speed = 1;
-                    });
+                    currentEnemyInfo.walkSpeed = currentWSpeed;
+                    currentEnemyInfo.runSpeed = currentRSpeed;
+                    anim.speed = 1;
                 });
-            }
+            });
         });
-        isHavedChaseAi = false;
         if (GameManager.Instance.isGodWarMode)
-        {
-            Skill();                    
-        }       
-    }   
-
-    
-
-    public bool isChaseAi = false;
-    static bool isHavedChaseAi = false;
-    public void SetFreeChaseAi()//释放追击Ai
-    {
-        if (isHavedChaseAi == false)
-        {
-            isChaseAi = true;
-            isHavedChaseAi = true;
-            currentEnemyInfo.aiName = "异兽猎手·" + currentEnemyInfo.aiName;
-            var lv = PlayerTable.Instance.lv;
-            currentEnemyInfo.lv = lv + 3;
-            headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
-            currentEnemyInfo.maxHp = PlayerTable.Instance.atkValue * 30f;
-            currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-            currentEnemyInfo.atkValue = PlayerTable.Instance.hp / 10;
-            currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
-            currentEnemyInfo.territorialLimits = 600;
-            currentEnemyInfo.resetTime = 99999;
-            currentEnemyInfo.walkSpeed = 3f;
-            currentEnemyInfo.runSpeed = 4.5f;
-            SetEnemyState(AIState.Chase);
-            ShowAi(true);
-            PlayerPrefs.SetInt("HaveCHaseAi", 1);
-        }
+            Skill();
     }
-
     float[] scales = { 1f, 1.5f, 1.75f };
     public void InitData(Vector3 pos)
     {
@@ -177,7 +126,7 @@ public class EnemyAi : BaseAi
             }
         }
         #endregion
-        headHPPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
+        hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
         transform.localScale *= scale;
 
@@ -208,7 +157,7 @@ public class EnemyAi : BaseAi
     {
         for (int i = 0; i < meshRenderers.Length; i++)
             meshRenderers[i].enabled = isShow;
-        headHPPanel.gameObject.SetActive(isShow);
+        hpPanel.gameObject.SetActive(isShow);
         anim.enabled = isShow;
         if (navMeshAgent.isOnNavMesh)
             navMeshAgent.isStopped = !isShow;
@@ -220,9 +169,9 @@ public class EnemyAi : BaseAi
     void Update()
     {
         UpdateStateInfo();
-        if (isChaseAi == false && isDying == false)
+        if (isDying == false)
         {
-            if (currentEnemyInfo.enemyType == EnemyType.巨鲲 || currentEnemyInfo.enemyType == EnemyType.九尾)
+            if (currentEnemyInfo.enemyType == EnemyType.巨鲲 || currentEnemyInfo.enemyType == EnemyType.九尾|| currentEnemyInfo.enemyType == EnemyType.人参果树精)
                 return;
             if (Time.frameCount % 20 == 0)
             {
@@ -495,31 +444,35 @@ public class EnemyAi : BaseAi
                 if (navMeshAgent.isOnNavMesh)
                     navMeshAgent.isStopped = true;
             }
-            if (enemyType == EnemyType.刑天)
-            {
-                var atkString = "Atk_" + Random.Range(1, 6);
-                anim.Play(atkString);
-                if (GetDistanceWithTarget(DisUnit.M, attackTarget) > 30)
-                {
-                    SetEnemyState(AIState.Chase);
-                }
-                Debug.Log("距离玩家" + GetDistanceWithTarget(DisUnit.M, attackTarget));
-            }
-            else
-            {
-                if (CheckClipName("Atk_2"))
-                {
-                    var atkString = "Atk_" + Random.Range(1, 3);
+            string atkString = "Atk_1";
+            switch (enemyType)
+            {               
+                case EnemyType.刑天:
+                    atkString = "Atk_" + Random.Range(1, 6);
                     anim.Play(atkString);
-                }
-                else
-                    anim.Play("Atk_1");
-            }
+                    if (GetDistanceWithTarget(DisUnit.M, attackTarget) > 30)
+                        SetEnemyState(AIState.Chase);
+                    break;
+                case EnemyType.九尾:                   
+                case EnemyType.人参果树精:
+                    atkString = "Atk_" + Random.Range(1, 4);
+                    anim.Play(atkString);
+                    break;                
+                default:
+                    if (CheckClipName("Atk_2"))
+                    {
+                        atkString = "Atk_" + Random.Range(1, 3);
+                        anim.Play(atkString);
+                    }
+                    else
+                        anim.Play("Atk_1");
+                    break;
+            }           
         }       
     }
 
-    #region 九尾专属
-    [HideInInspector]
+    #region 九尾和树精Boss专属
+  //  [HideInInspector]
     public GameObject 闪电, 狐火, 地衍火;
 
     public void SetFreeSkill(int index)
@@ -543,12 +496,29 @@ public class EnemyAi : BaseAi
                     break;
             }
             isFocusPlayer = false;
-        }       
+        }
+        if (enemyType == EnemyType.人参果树精)
+        {
+            switch (index)
+            {
+                case 1:
+                    if (Random.Range(0, 10) < 1)
+                        return;
+                    闪电.SetActive(true);
+                    闪电.transform.parent = null;
+                    闪电.transform.position = PlayerCtrl.Instance.transform.position;
+                    break;
+                case 2:
+                    狐火.SetActive(true);
+                    break;               
+            }
+            isFocusPlayer = false;
+        }
     }
     private bool isFocusPlayer = false;
     private void LateUpdate()
     {
-        if (isFocusPlayer && enemyType == EnemyType.九尾)
+        if (isFocusPlayer && (enemyType == EnemyType.九尾|| enemyType == EnemyType.人参果树精))
             FocusPlayer();
     }
     private void FocusPlayer()
@@ -589,8 +559,7 @@ public class EnemyAi : BaseAi
                     damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
                 else
                     damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
-            }
-            
+            }            
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }
@@ -620,7 +589,7 @@ public class EnemyAi : BaseAi
         inHurt = true;        
     }
 
-    public void HurtAnimOverEvent()
+    public void HurtAnimOverEvent()//设置敌人受击类型
     {
         if (enemyType == EnemyType.刑天)
             TimeManager.DelayCallBack(10, delegate { inHurt = false; });
@@ -653,8 +622,8 @@ public class EnemyAi : BaseAi
     {
         if (CheckClipName("Hurt")&&inHurt==false)
             anim.Play("Hurt");
-        currentEnemyInfo.hp -= damage;        
-        headHPPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
+        currentEnemyInfo.hp -= damage;
+        hpPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
         {
             isDying = false;
@@ -680,24 +649,20 @@ public class EnemyAi : BaseAi
             SetFreeSkill(3);
         }
 
-        if (enemyType == EnemyType.巨鲲 || enemyType == EnemyType.九尾 || GameManager.Instance.isGodWarMode)
+        if (enemyType == EnemyType.巨鲲 || enemyType == EnemyType.九尾 || GameManager.Instance.isGodWarMode || enemyType == EnemyType.人参果树精)
             return;
 
-        if (isChaseAi == false)
+        if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
         {
-            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
+            currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
+            SetEnemyState(AIState.Chase);
+        }
+        if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 4)
+        {
+            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk)
             {
-                currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
-                SetEnemyState(AIState.Chase);
-            }
-
-            if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 4)
-            {
-                if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk)
-                {
-                    currentEnemyInfo.enemyAtkType = EnemyAtkType.PassiveAtk;
-                    SetEnemyState(AIState.Escape);
-                }
+                currentEnemyInfo.enemyAtkType = EnemyAtkType.PassiveAtk;
+                SetEnemyState(AIState.Escape);
             }
         }
     }
@@ -750,7 +715,7 @@ public class EnemyAi : BaseAi
                 AICollider.enabled = true;
                 AITrigger.enabled = true;
                 currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-                headHPPanel.ShowEnemyInfo(-1f);
+                hpPanel.ShowEnemyInfo(-1f);
                 transform.localScale = Vector3.one * scale;
                 currentEnemyInfo.enemyAtkType = TmpatkType;
                 navMeshAgent.enabled = true;
@@ -766,13 +731,9 @@ public class EnemyAi : BaseAi
         {
             TimeManager.DelayCallBack(3, delegate
             {
-                OutDoor.SetActive(true);
-               // if (enemyType != EnemyType.九尾)
-                  //  OutDoor.transform.localPosition = new Vector3(transform.localPosition.x, 0.2f, transform.localPosition.z);
+                OutDoor.SetActive(true);              
             });
-        }
-        if (isChaseAi)
-            isHavedChaseAi = false;
+        }       
     }
     IEnumerator ChaseOver()
     {       

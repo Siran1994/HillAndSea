@@ -13,7 +13,6 @@ public class Skill : MonoBehaviour
     {        
         SkillInstance.SetActive(false);       
     }
-
     public void SetFree()
     {
         SkillInstance.SetActive(true);

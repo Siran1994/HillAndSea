@@ -41,9 +41,19 @@ public class BaseAi : MonoBehaviour
     public NavMeshAgent navMeshAgent;
     [HideInInspector]
     public Animator anim;
-
+    public HeadHPPanel hpPanel;
+    public Dissolve dissolve;
+    [HideInInspector]
     public AudioSource audioSource;
     public AudioClip atk, hurt, die, skill,bellow;
+
+    public void Awake()
+    {
+        if (dissolve != null)
+            dissolve.GetMeterials();
+        TryGetComponent(out navMeshAgent);
+        TryGetComponent(out anim);
+    }
 
     public bool CheckTargetIsForword(Vector3 target, bool isLookAt)//前方目标物检测
     {

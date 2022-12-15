@@ -13,6 +13,9 @@ GameObject:
   - component: {fileID: 665244792144737711}
   - component: {fileID: 6511063024560417214}
   - component: {fileID: 9043159802783067372}
+  - component: {fileID: 4370460915605802626}
+  - component: {fileID: 2708814206996811511}
+  - component: {fileID: 272914744913240584}
   m_Layer: 0
   m_Name: 24_2d002
   m_TagString: Untagged
@@ -29,7 +32,7 @@ Transform:
   m_GameObject: {fileID: 1313803064206464122}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -91,11 +94,11 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1313803064206464122}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 6.6132917, y: 6.613293, z: 6.2815385}
-  m_Center: {x: 0.0000011920929, y: 0, z: 0}
+  m_Center: {x: 0.0000011920929, y: 0, z: 1.5}
 --- !u!208 &9043159802783067372
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -112,3 +115,44 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!65 &4370460915605802626
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313803064206464122}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 6.6132917, y: 6.613293, z: 6.2815385}
+  m_Center: {x: 0.0000011920929, y: 0, z: 0}
+--- !u!114 &2708814206996811511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313803064206464122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f927ce9f3cebf54caa8b13d5c52e31b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  num: 0
+--- !u!114 &272914744913240584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1313803064206464122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6092e3ba61fcb7f4e829d8569cd87922, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OriginPos: {fileID: 0}
+  TargetPos: {fileID: 0}
+  needTime: 6

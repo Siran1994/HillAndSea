@@ -355,6 +355,8 @@ MonoBehaviour:
   isAttack: 0
   navMeshAgent: {fileID: 0}
   anim: {fileID: 0}
+  hpPanel: {fileID: 2688786887399719362}
+  dissolve: {fileID: 4383971686691207282}
   audioSource: {fileID: 0}
   atk: {fileID: 8300000, guid: bd9b4055d2bcb684b80e85b34d37b798, type: 3}
   hurt: {fileID: 8300000, guid: a581c1c45b92d00499c62327606fb554, type: 3}
@@ -384,9 +386,7 @@ MonoBehaviour:
   smokePoint: {fileID: 1077444238}
   AICollider: {fileID: 1431970331821792252}
   AITrigger: {fileID: 8093046865759729908}
-  dissolve: {fileID: 4383971686691207282}
   player: {fileID: 0}
-  hpPanel: {fileID: 8041246215365382639}
   isDying: 0
   isBorn: 0
   currentEnemyInfo:
@@ -399,7 +399,6 @@ MonoBehaviour:
     maxHp: 0
     hpReceiveRate: 0
     atkValue: 0
-    def: 0
     walkSpeed: 0
     runSpeed: 0
     exp: 0
@@ -407,8 +406,9 @@ MonoBehaviour:
     territorialLimits: 0
     safeDistance: 0
     atkDis: 0
+    coin: 0
+    headIcon: {fileID: 0}
     prefab: {fileID: 0}
-    headPortrait: {fileID: 0}
   effectPosObj: {fileID: 0}
   OutLineNode: {fileID: 904980594393707581}
   AtkPos: {fileID: 1170281361788842953}
@@ -2228,6 +2228,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
+--- !u!114 &2688786887399719362 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6124959622511538756, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
+  m_PrefabInstance: {fileID: 8093046865879724934}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c5b78a4f7e93744c8e270b7ee9a0f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &8041246215365382639 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}

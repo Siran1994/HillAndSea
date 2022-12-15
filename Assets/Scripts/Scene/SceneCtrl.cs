@@ -163,6 +163,7 @@ public class SceneCtrl : MonoBehaviour
                 break;
             case BossSceneId.天宫:
                 BossSceneSet(SkyScene, SkyStartPos, 5, false, 7);
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
                 break;
             case BossSceneId.人参果树精:
                 BossSceneSet(TreeBossScene, TreeBossStartPos, 5, false, 7);
@@ -312,8 +313,7 @@ public class SceneCtrl : MonoBehaviour
         {
             ShowLandTip(lv);
             ShowBossComing(lv);
-            ShowEggComing(lv);
-            // ShowChaseAiComing(lv);
+            ShowEggComing(lv);            
             ShowBossChallgePanel(lv);
         }       
     }
@@ -332,14 +332,7 @@ public class SceneCtrl : MonoBehaviour
             Messenger.Broadcast("EggComingEvent");
             ADManager._instance.onEvent("eggEventTrigger");
         }
-    }
-    public void ShowChaseAiComing(int lv)
-    {
-        if (lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74|| lv == 84|| lv == 94)
-        {
-            Messenger.Broadcast("ChaseAiComingEvent");
-        }
-    }
+    }   
     public void ShowBossChallgePanel(int lv)
     {
         switch (lv)

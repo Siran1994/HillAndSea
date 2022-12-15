@@ -568,6 +568,8 @@ MonoBehaviour:
   isAttack: 0
   navMeshAgent: {fileID: 0}
   anim: {fileID: 0}
+  hpPanel: {fileID: 8476200616697986264}
+  dissolve: {fileID: 0}
   audioSource: {fileID: 0}
   atk: {fileID: 8300000, guid: 4029ec5858be47947bd9398f070b6d1f, type: 3}
   hurt: {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
@@ -575,6 +577,8 @@ MonoBehaviour:
   skill: {fileID: 0}
   bellow: {fileID: 0}
   enemyType: 40
+  AIState: 0
+  TmpatkType: 0
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -595,19 +599,15 @@ MonoBehaviour:
     coin: 0
     headIcon: {fileID: 0}
     prefab: {fileID: 0}
-  isDying: 0
-  isBorn: 0
   AICollider: {fileID: 2351364844518925319}
   AITrigger: {fileID: 2351364844518925318}
-  AIState: 0
-  hpPanel: {fileID: 4569394630495595765}
-  dieTime: 0
-  dissolve: {fileID: 0}
   player: {fileID: 0}
-  OutLineNode: {fileID: 3700348964660525197}
   OutDoor: {fileID: 0}
   skillPre: {fileID: 5443762566759699809, guid: 0ced0ce137e9e7143939d9186eeb7bf5, type: 3}
-  isChaseAi: 0
+  OutLineNode: {fileID: 3700348964660525197}
+  isDying: 0
+  isBorn: 0
+  dieTime: 0
   "\u95EA\u7535": {fileID: 0}
   "\u72D0\u706B": {fileID: 0}
   "\u5730\u884D\u706B": {fileID: 0}
@@ -2049,3 +2049,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
   m_PrefabInstance: {fileID: 2351364843871915676}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8476200616697986264 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6124959622511538756, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
+  m_PrefabInstance: {fileID: 2351364843871915676}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c5b78a4f7e93744c8e270b7ee9a0f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

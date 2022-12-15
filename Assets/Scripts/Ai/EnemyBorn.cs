@@ -18,23 +18,7 @@ public class EnemyBorn : MonoBehaviour
     public float radius;
     public List<EnemyCount> enemyBorn=new List<EnemyCount>();
   
-    private Coroutine inits;
-
-    public bool isPlayerIn = false;
-    EnemyAi chaseAi;
-    private void Start()
-    {
-        Messenger.AddListener("ChaseAiComingEvent", delegate 
-        {
-            if (isPlayerIn)
-            {
-                if (transform.GetChild(0).TryGetComponent(out chaseAi))
-                {
-                    chaseAi.SetFreeChaseAi();
-                }
-            }
-        });       
-    }
+    private Coroutine inits;    
     public void InitEnemy()
     {
         inits = StartCoroutine(InitEnemys());
@@ -73,8 +57,7 @@ public class EnemyBorn : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             if (transform.childCount <= 0)
-                InitEnemy();
-            isPlayerIn = true;
+                InitEnemy();           
             RecycleOrSetFreeEnemy(true);
         }            
     }
@@ -83,8 +66,7 @@ public class EnemyBorn : MonoBehaviour
         if (other.CompareTag("Player"))
         {            
             if(inits!=null)
-                StopCoroutine(inits);        
-            isPlayerIn = false;
+                StopCoroutine(inits);           
         }
     }
 
@@ -106,7 +88,6 @@ public class EnemyBorn : MonoBehaviour
                 transform.GetChild(i).gameObject.SetActive(isSetFree);
         }
     }
-
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(1, 0, 0,0.2f);
