@@ -443,8 +443,9 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             CoinEffect.AddComponent<FlyToPlayer>();
             TimeManager.DelayCallBack(1, delegate
-            {                
-                var TmpCoin = (int)(enemyInfo.coin * Random.Range(0.8f, 1.2f));
+            {
+                //金币公式
+                var TmpCoin = enemyInfo.lv * 5 + 195;
                 PlayerTable.Instance.coin += TmpCoin;
                 GameManager.Instance.ShowMissonTips("恭喜获得<color=yellow>" + TmpCoin + "</color>颗妖丹");
                 Messenger.Broadcast("UpdateCoin");

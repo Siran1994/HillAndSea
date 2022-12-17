@@ -1199,28 +1199,58 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76131a07b17d23e42b98cc7cbc1adb2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  audioSource: {fileID: 0}
+  navMeshAgent: {fileID: 0}
+  anim: {fileID: 0}
+  dissolve: {fileID: 1521346978681319}
+  hpPanel: {fileID: 5177552198538753348}
+  currentEnemyInfo:
+    enemyType: 0
+    enemyAtkType: 0
+    aiName: 
+    lv: 0
+    hp: 0
+    maxHp: 0
+    atkValue: 0
+    exp: 0
+    territorialLimits: 0
+    safeDistance: 0
+    atkDis: 0
+    coin: 0
+    headIcon: {fileID: 0}
+    prefab: {fileID: 0}
+  AIState: 0
+  TmpatkType: 0
+  colliderPos: {x: 0, y: 0, z: 0}
+  OutDoor: {fileID: 0}
+  isFocusPlayer: 0
+  enemyType: 0
+  walkSpeed: 6
+  runSpeed: 10
+  resetTime: 120
+  OutLineNode: {fileID: 2905491603246988000}
+  AICollider: {fileID: 3727081633180846368}
+  AITrigger: {fileID: 4411681643890776662}
   atkTime: 1.5
   canFly: 0
   isAttack: 0
-  navMeshAgent: {fileID: 0}
-  anim: {fileID: 0}
-  hpPanel: {fileID: 5177552198538753348}
-  dissolve: {fileID: 1521346978681319}
-  audioSource: {fileID: 0}
+  isDying: 0
+  isBorn: 0
   atk: {fileID: 8300000, guid: 034d80274175e0146b95fb8d1ad37d7d, type: 3}
   hurt: {fileID: 8300000, guid: 153555ab42a70f745b4c0bda1f66b47f, type: 3}
   die: {fileID: 8300000, guid: 4f1e2bf0097b82a49ba8704d817f1e3b, type: 3}
   skill: {fileID: 8300000, guid: 5057d912f8f81d843a731c2bea93efd8, type: 3}
   bellow: {fileID: 8300000, guid: 96e46aed073680548b0f44136aaf9057, type: 3}
-  enemyType: 0
-  bossState: 0
+  effectPosObj: {fileID: 0}
+  AtkPos: {fileID: 8492956048262983097}
+  shotPoint: {fileID: 896271707}
+  hurtPoint: {fileID: 6893485154672168905}
+  atkCount: 0
+  skillCount: 0
+  isSkillTime: 0
   skillIndicator: {fileID: 0}
   fightTime: 0
-  atkCount: 0
-  isSkillTime: 0
-  hurtPoint: {fileID: 6893485154672168905}
-  shotPoint: {fileID: 896271707}
-  skillCount: 0
   body:
   - {fileID: 7329587292377969604}
   - {fileID: 7329587292850289241}
@@ -1234,35 +1264,6 @@ MonoBehaviour:
   ang: 0
   headEffect: {fileID: 1252285271}
   smokePoint: {fileID: 0}
-  AICollider: {fileID: 3727081633180846368}
-  AITrigger: {fileID: 4411681643890776662}
-  player: {fileID: 0}
-  isDying: 0
-  isBorn: 0
-  currentEnemyInfo:
-    enemyType: 0
-    enemyAtkType: 0
-    aiName: 
-    describe: 
-    lv: 0
-    hp: 0
-    maxHp: 0
-    hpReceiveRate: 0
-    atkValue: 0
-    walkSpeed: 0
-    runSpeed: 0
-    exp: 0
-    resetTime: 0
-    territorialLimits: 0
-    safeDistance: 0
-    atkDis: 0
-    coin: 0
-    headIcon: {fileID: 0}
-    prefab: {fileID: 0}
-  effectPosObj: {fileID: 0}
-  OutLineNode: {fileID: 2905491603246988000}
-  AtkPos: {fileID: 8492956048262983097}
-  OutDoor: {fileID: 0}
   AtkRadius: 3
 --- !u!195 &4411681643890776661
 NavMeshAgent:

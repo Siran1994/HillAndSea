@@ -33,21 +33,15 @@ public struct EnemyInfo
 {
     public EnemyType enemyType;
     public EnemyAtkType enemyAtkType;
-    public string aiName;
-    public string describe;
+    public string aiName;  
     public int lv;
     public float hp;
-    public float maxHp;
-    public int hpReceiveRate;
+    public float maxHp;   
     public float atkValue;   
-    public float walkSpeed;
-    public float runSpeed;
-    public float exp;
-    public int resetTime;
+    public float exp;   
     public int territorialLimits;
     public int safeDistance;
-    public float atkDis;
-    public int coin;
+    public float atkDis;   
     [ShowAssetPreview(32, 32)]
     public Sprite headIcon;
     [ShowAssetPreview(32, 32)]

@@ -29,10 +29,13 @@ public class BaseAi : MonoBehaviour
     public bool isFocusPlayer = false;
     [Header("怪物类型")]
     public EnemyType enemyType;
+    public float walkSpeed = 6;
+    public float runSpeed = 10;
+    public int resetTime = 60;
     [Header("描边")]
     public Transform OutLineNode;
     public BoxCollider AICollider;
-    public BoxCollider AITrigger;   
+    public BoxCollider AITrigger;    
     [Header("攻击CD")]
     public float atkTime = 1f;
     public bool canFly = false;//飞行生物

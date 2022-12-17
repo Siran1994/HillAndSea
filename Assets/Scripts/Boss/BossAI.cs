@@ -100,7 +100,7 @@ public class BossAI : BaseAi
                 anim.SetBool("isWalk", true);
                 isSkillTime = true;
                 randomMoveTime = Random.Range(3f, 5f);
-                navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                navMeshAgent.speed = runSpeed;
                 recordTime = fightTime;
                 navMeshAgent.destination = GetRandomMovePoint(player.transform.position, 5);
                 ResuemNaviGation();
@@ -108,7 +108,7 @@ public class BossAI : BaseAi
             case AIState.TakeOff:
                 isSkillTime = true;
                 StopNaviGation();
-                navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                navMeshAgent.speed = runSpeed;
                 anim.SetBool("takeOff", true);
                 break;
             case AIState.Skill:
@@ -137,7 +137,7 @@ public class BossAI : BaseAi
                 Attack();
                 break;
             case AIState.Land:
-                navMeshAgent.speed = currentEnemyInfo.walkSpeed;
+                navMeshAgent.speed = walkSpeed;
                 navMeshAgent.destination = player.transform.position;                
                 ResuemNaviGation();
                 break;
@@ -365,7 +365,7 @@ public class BossAI : BaseAi
         {
             OutDoor.SetActive(true);
         });
-        TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
+        TimeManager.DelayCallBack(resetTime, delegate
         {
             if (gameObject.activeInHierarchy)
             {                

@@ -42,13 +42,13 @@ public class EnemyAi : BaseAi
             TimeManager.DelayCallBack(0.5f, delegate
             {
                 SetEnemyState(AIState.Escape);
-                currentEnemyInfo.walkSpeed += 6;
-                currentEnemyInfo.runSpeed += 6;
+                walkSpeed += 6;
+                runSpeed += 6;
                 anim.speed *= 2;
                 TimeManager.DelayCallBack(20, delegate
                 {
-                    currentEnemyInfo.walkSpeed = currentWSpeed;
-                    currentEnemyInfo.runSpeed = currentRSpeed;
+                    walkSpeed = currentWSpeed;
+                    runSpeed = currentRSpeed;
                     anim.speed = 1;
                 });
             });
@@ -91,8 +91,8 @@ public class EnemyAi : BaseAi
             currentEnemyInfo.hp = GDModeData.Instance.m_Hp;
             currentEnemyInfo.maxHp = GDModeData.Instance.m_MaxHp;
             currentEnemyInfo.atkValue = GDModeData.Instance.m_Atk;            
-            currentEnemyInfo.walkSpeed = GDModeData.Instance.walkSpeed;
-            currentEnemyInfo.runSpeed = GDModeData.Instance.MonsterRunSpeed;
+            walkSpeed = GDModeData.Instance.walkSpeed;
+            runSpeed = GDModeData.Instance.MonsterRunSpeed;
             currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
             currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
             currentEnemyInfo.atkDis = GDModeData.Instance.EnemyAtkDis;
@@ -103,8 +103,8 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.hp = 130000;
                 currentEnemyInfo.maxHp = 130000;
                 currentEnemyInfo.atkValue = 1300;                
-                currentEnemyInfo.walkSpeed = 40;
-                currentEnemyInfo.runSpeed = 60;
+                walkSpeed = 40;
+                runSpeed = 60;
                 currentEnemyInfo.territorialLimits = 400;
                 currentEnemyInfo.safeDistance = 300;
                 currentEnemyInfo.atkDis = 500;
@@ -129,8 +129,8 @@ public class EnemyAi : BaseAi
         navMeshAgent.enabled = true;       
         boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
         SetEnemyState(AIState.Idle);
-        currentWSpeed = currentEnemyInfo.walkSpeed;
-        currentRSpeed = currentEnemyInfo.runSpeed;       
+        currentWSpeed = walkSpeed;
+        currentRSpeed = runSpeed;       
         TmpatkType = currentEnemyInfo.enemyAtkType;
     }
 
@@ -193,7 +193,7 @@ public class EnemyAi : BaseAi
                     SetEnemyState(AIState.Idle);
                 if (navMeshAgent.isOnNavMesh)
                     navMeshAgent.destination = point;
-                navMeshAgent.speed = currentEnemyInfo.walkSpeed;
+                navMeshAgent.speed = walkSpeed;
                 navMeshAgent.stoppingDistance = 0;
                 break;
             case AIState.ReadyToChase:
@@ -204,7 +204,7 @@ public class EnemyAi : BaseAi
                 break;
             case AIState.Chase:
                 isCanTrun = false;
-                navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                navMeshAgent.speed = runSpeed;
                 navMeshAgent.stoppingDistance = currentEnemyInfo.atkDis / 100;
                 if (navMeshAgent.isOnNavMesh)
                     navMeshAgent.isStopped = false;               
@@ -224,7 +224,7 @@ public class EnemyAi : BaseAi
             case AIState.Escape:
                 if (navMeshAgent.enabled && gameObject.activeInHierarchy)
                 {
-                    navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                    navMeshAgent.speed = runSpeed;
                     float randomNum = Random.Range(10f, 20f);
                     point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);                  
                     if (navMeshAgent.isOnNavMesh)
@@ -234,7 +234,7 @@ public class EnemyAi : BaseAi
                     else
                     {
                         anim.Play("Walk_1");
-                        anim.speed = currentEnemyInfo.runSpeed / 1.5f;
+                        anim.speed = runSpeed / 1.5f;
                     }
                 }                
                 break;
@@ -248,7 +248,7 @@ public class EnemyAi : BaseAi
                 Die();
                 break;
             case AIState.Trudge:
-                navMeshAgent.speed = currentEnemyInfo.runSpeed;
+                navMeshAgent.speed = runSpeed;
                 float randomNum1 = Random.Range(20f, 30f);
                 point = new Vector3(randomNum1 + transform.position.x, transform.position.y, transform.position.z + randomNum1);
                 navMeshAgent.destination = point;
@@ -257,7 +257,7 @@ public class EnemyAi : BaseAi
                 else
                 {
                     anim.Play("Walk_1");
-                    anim.speed = currentEnemyInfo.runSpeed / 1.5f;
+                    anim.speed = runSpeed / 1.5f;
                 }
                 break;
         }
@@ -700,7 +700,7 @@ public class EnemyAi : BaseAi
        
         CancelInvoke("AutoReceive");
         
-        TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
+        TimeManager.DelayCallBack(resetTime, delegate
         {
             if (this)
             {              
@@ -782,10 +782,9 @@ public class EnemyAi : BaseAi
         }
     }
 
-    void AutoReceive()
-    {       
-        UpdateEnemyHp(-currentEnemyInfo.hpReceiveRate);
-        //PlayerCtrl.Instance.HUDRoot.NewText("+ " + (int)currentEnemyInfo.hpReceiveRate, this.transform, Color.red, 4, 20f, -0.5f, 0f, bl_Guidance.Recover);
+    void AutoReceive()//×Ô¶¯»Ö¸´
+    {
+        UpdateEnemyHp(-currentEnemyInfo.maxHp / 10);       
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");
