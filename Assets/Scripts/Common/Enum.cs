@@ -1,3 +1,29 @@
+public enum AIState
+{
+    Idle,//站立   
+    Patrol,//巡逻
+    ReadyToChase,//准备追击
+    Chase,//追击
+    ChaseOver,//追击结束
+    Attack,//攻击
+    Escape,//逃离
+    ReadyToEscape,//准备逃离    
+    EscapeOver,
+    Hurt,//受伤
+    Die,//死亡
+    Dizzy,//眩晕
+    FlyIdle,
+    TakeOff,//下降
+    Land,//着陆
+    Move,//移动
+    Skill,//技能
+    Trudge,//暴走
+}
+public enum DisUnit
+{
+    CM,
+    M
+}
 public enum EnemyAtkType
 {
     DoNo,

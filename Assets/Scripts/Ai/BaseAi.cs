@@ -1,58 +1,54 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
-
-public enum AIState
-{
-    Idle,//站立   
-    Patrol,//巡逻
-    ReadyToChase,//准备追击
-    Chase,//追击
-    ChaseOver,//追击结束
-    Attack,//攻击
-    Escape,//逃离
-    ReadyToEscape,//准备逃离    
-    EscapeOver,
-    Hurt,//受伤
-    Die,//死亡
-
-    Dizzy,
-    FlyIdle,
-    TakeOff,
-    Land,
-    Move,
-    Skill,
-
-    Trudge,//暴走
-}
-public enum DisUnit
-{
-    CM,
-    M
-}
-
 public class BaseAi : MonoBehaviour
-{ 
-    public float atkTime = 1f;
-    public bool canFly = false;//飞行生物
-    public bool isAttack = false;      
-   
+{
+    [HideInInspector]
+    public GameObject player;
+    [HideInInspector]
+    public AudioSource audioSource;
     [HideInInspector]
     public NavMeshAgent navMeshAgent;
     [HideInInspector]
     public Animator anim;
-    public HeadHPPanel hpPanel;
+    [HideInInspector]
     public Dissolve dissolve;
     [HideInInspector]
-    public AudioSource audioSource;
+    public HeadHPPanel hpPanel;
+    [HideInInspector]
+    public EnemyInfo currentEnemyInfo;
+    [HideInInspector]
+    public AIState AIState;
+    [HideInInspector]
+    public EnemyAtkType TmpatkType;
+    [HideInInspector]
+    public Vector3 colliderPos;
+    [HideInInspector]
+    public GameObject OutDoor;
+    [HideInInspector]
+    public bool isFocusPlayer = false;
+    [Header("怪物类型")]
+    public EnemyType enemyType;
+    [Header("描边")]
+    public Transform OutLineNode;
+    public BoxCollider AICollider;
+    public BoxCollider AITrigger;   
+    [Header("攻击CD")]
+    public float atkTime = 1f;
+    public bool canFly = false;//飞行生物
+    public bool isAttack = false;
+    public bool isDying = false;
+    public bool isBorn = false;  
     public AudioClip atk, hurt, die, skill,bellow;
 
     public void Awake()
     {
-        if (dissolve != null)
+        if (TryGetComponent(out dissolve))
             dissolve.GetMeterials();
+        hpPanel = GetComponentInChildren<HeadHPPanel>();
         TryGetComponent(out navMeshAgent);
         TryGetComponent(out anim);
+        player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
 
     public bool CheckTargetIsForword(Vector3 target, bool isLookAt)//前方目标物检测
@@ -91,9 +87,13 @@ public class BaseAi : MonoBehaviour
             return dis * 100;
         else
             return dis;
-    }    
+    }
+    public void FocusPlayer()
+    {
+        Quaternion landRotation = Quaternion.LookRotation(PlayerCtrl.Instance.transform.position - transform.position, Vector3.up);
+        transform.rotation = Quaternion.Slerp(transform.rotation, landRotation, Time.deltaTime * 2f);
+    }
 
-   
     /// <summary>
     /// 遍历是否存在某一动画
     /// </summary>

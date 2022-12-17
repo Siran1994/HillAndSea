@@ -2780,22 +2780,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b4e81d22af17149aadb5a1e2dd0f2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  atkTime: 1
-  canFly: 0
-  isAttack: 0
+  player: {fileID: 0}
+  audioSource: {fileID: 0}
   navMeshAgent: {fileID: 0}
   anim: {fileID: 0}
-  hpPanel: {fileID: 225315050271523139}
   dissolve: {fileID: 6548560803738690866}
-  audioSource: {fileID: 0}
-  atk: {fileID: 8300000, guid: 4408f53841341704fbf25681c08472f3, type: 3}
-  hurt: {fileID: 8300000, guid: 15b074bb784532745a477f0ba3f00c21, type: 3}
-  die: {fileID: 8300000, guid: 460224ef004278d4eb58de85aad1162d, type: 3}
-  skill: {fileID: 0}
-  bellow: {fileID: 0}
-  enemyType: 4
-  AIState: 0
-  TmpatkType: 0
+  hpPanel: {fileID: 225315050271523139}
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -2816,15 +2806,26 @@ MonoBehaviour:
     coin: 0
     headIcon: {fileID: 0}
     prefab: {fileID: 0}
+  AIState: 0
+  TmpatkType: 0
+  colliderPos: {x: 0, y: 0, z: 0}
+  OutDoor: {fileID: 0}
+  isFocusPlayer: 0
+  enemyType: 4
+  OutLineNode: {fileID: 4250369389043735517}
   AICollider: {fileID: 6548560803738690868}
   AITrigger: {fileID: 6548560803738690867}
-  player: {fileID: 0}
-  OutDoor: {fileID: 0}
-  skillPre: {fileID: 0}
-  OutLineNode: {fileID: 4250369389043735517}
+  atkTime: 1
+  canFly: 0
+  isAttack: 0
   isDying: 0
   isBorn: 0
-  dieTime: 0
+  atk: {fileID: 8300000, guid: 4408f53841341704fbf25681c08472f3, type: 3}
+  hurt: {fileID: 8300000, guid: 15b074bb784532745a477f0ba3f00c21, type: 3}
+  die: {fileID: 8300000, guid: 460224ef004278d4eb58de85aad1162d, type: 3}
+  skill: {fileID: 0}
+  bellow: {fileID: 0}
+  skillPre: {fileID: 0}
   "\u95EA\u7535": {fileID: 8447184576310357787}
   "\u72D0\u706B": {fileID: 6497909351219109503}
   "\u5730\u884D\u706B": {fileID: 584814930868538061}
@@ -4458,6 +4459,14 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -6.1
       objectReference: {fileID: 0}
+    - target: {fileID: 1252640859787373640, guid: 93f0d64d19cac154289d16f0a2a2b942, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1252640859787373640, guid: 93f0d64d19cac154289d16f0a2a2b942, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1371269451211227887, guid: 93f0d64d19cac154289d16f0a2a2b942, type: 3}
       propertyPath: m_LocalScale.x
       value: 60
@@ -4907,6 +4916,14 @@ PrefabInstance:
     - target: {fileID: 4853872348923050344, guid: 156e7549f85189345b14da726b9775ea, type: 3}
       propertyPath: m_LocalPosition.z
       value: -6.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6660572025463739439, guid: 156e7549f85189345b14da726b9775ea, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6660572025463739439, guid: 156e7549f85189345b14da726b9775ea, type: 3}
+      propertyPath: m_ReceiveShadows
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6776482038014147208, guid: 156e7549f85189345b14da726b9775ea, type: 3}
       propertyPath: m_LocalScale.x

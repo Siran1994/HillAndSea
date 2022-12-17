@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class BossAI : BaseAi
 {
-    public EnemyType enemyType;
-    public AIState bossState;
-
+    public GameObject effectPosObj = null;//特效位置节点
+    public Transform AtkPos;
+    public GameObject shotPoint;
+    public Transform hurtPoint;
+    public float atkCount;//连续攻击次数
+    public int skillCount = 0;
+    public bool isSkillTime = false;//
     private AIState lastState;
-    private bool isFirst=true;
-    private bool isFocusPlayer;
+    private bool isFirst = true;   
     public SkillIndicator skillIndicator;
     [HideInInspector]
     public float fightTime;//开始战斗时间
@@ -16,22 +19,12 @@ public class BossAI : BaseAi
     private float lastAtkTime;
     private float randomMoveTime;
     private float recordTime;
-    private float startDizzyTime=-20;//开始眩晕时间
-   
+    private float startDizzyTime = -20;//开始眩晕时间
     private int normalAtkCount;
-    public float atkCount;//连续攻击次数
-
-    public bool isSkillTime=false;//
-    public Transform hurtPoint;
-
-    private int bossStep=1;
-    private GameObject throwProp;
-    public GameObject shotPoint;
-    private int theNum = -1;
-    private Transform chaseTarget;
-    private bool isWalk=false;
-    public int skillCount=0;
-
+    private int bossStep = 1;
+    private GameObject throwProp;    
+    private int theNum = -1;   
+    private bool isWalk = false;
     public Transform[] body;
     [HideInInspector]
     public float ang = 0;
@@ -39,33 +32,15 @@ public class BossAI : BaseAi
     private float skillMoveSpeed;
     public Transform headEffect;
     public Transform smokePoint;
-    private bool isBellow;
-
-    public BoxCollider AICollider;
-    public BoxCollider AITrigger;
-   
-    public GameObject player;   
-    private Vector3 colliderPos;
-
-    public bool isDying = false;
-    public bool isBorn = false;
-
-    public EnemyInfo currentEnemyInfo;
-    public GameObject effectPosObj = null;//特效位置节点
-    public Transform OutLineNode;
-
-    public Transform AtkPos;
-
-    public GameObject OutDoor;
+    private bool isBellow;    
     Vector3 scale;
-    new  void Awake()
+    new void Awake()
     {
-        base.Awake();       
-      
-        colliderPos = AICollider.center;       
-        player = GameObject.FindGameObjectWithTag("Player").gameObject;
-        OutDoor.SetActive(false);
-        InitData();       
+        base.Awake();
+        colliderPos = AICollider.center;
+        if (OutDoor)
+            OutDoor.SetActive(false);
+        InitData();
     }
     private void InitData()
     {
@@ -76,7 +51,7 @@ public class BossAI : BaseAi
         effectPosObj = transform.GetChild(2).gameObject;
         SetBossState(AIState.Idle);
         StartCoroutine("Timer");        
-        chaseTarget = player.transform;
+       
         if (!skillIndicator) skillIndicator = Instantiate(EffectTable.Instance.GetEffect(1)).GetComponent<SkillIndicator>();
         scale = transform.localScale;
     }
@@ -105,8 +80,8 @@ public class BossAI : BaseAi
     public void SetBossState(AIState state)
     {       
        // if (bossState == AIState.Die) return;
-        lastState = bossState;
-        bossState = state;
+        lastState = AIState;
+        AIState = state;
         switch (state)
         {
             case AIState.Idle:
@@ -137,8 +112,7 @@ public class BossAI : BaseAi
                 anim.SetBool("takeOff", true);
                 break;
             case AIState.Skill:
-                ResuemNaviGation();
-                chaseTarget = player.transform;
+                ResuemNaviGation();               
                 if (skillCount == 3)
                 {
                     if (canFly) SetBossState(AIState.Land);
@@ -191,7 +165,7 @@ public class BossAI : BaseAi
     }
     public void UpdateStateInfo()
     {        
-        switch (bossState)
+        switch (AIState)
         {
             case AIState.Idle:
                 if (GetDistanceWithTarget(DisUnit.M, player, true) < 20 && isFirst)
@@ -266,15 +240,14 @@ public class BossAI : BaseAi
                 //    fireBall.transform.localScale = new Vector3(fireBall.transform.localScale.x+.2f,fireBall.transform.localScale.y+.2f,fireBall.transform.localScale.z+.2f);
                 //}
                 break;
-            case AIState.Chase:
-                chaseTarget = player.transform;
+            case AIState.Chase:               
                 skillIndicator.nearObj = player;
                 float dis = 0;
-                Vector3 dir = new Vector3(-chaseTarget.position.x + transform.position.x, 0, -chaseTarget.position.z + transform.position.z);
-                float dot = Vector3.Dot(chaseTarget.forward, dir.normalized);
+                Vector3 dir = new Vector3(-player.transform.position.x + transform.position.x, 0, -player.transform.position.z + transform.position.z);
+                float dot = Vector3.Dot(player.transform.forward, dir.normalized);
                 if (dot > 0.98 || dot < -0.98f) dis = PlayerCtrl.Instance.meshRenderer.sharedMesh.bounds.size.y * 100 / 2;
                 else dis = PlayerCtrl.Instance.meshRenderer.sharedMesh.bounds.size.x * 100 / 2;
-                if (GetDistanceWithTarget(DisUnit.CM, chaseTarget.gameObject, true) < currentEnemyInfo.atkDis + dis && CheckTargetIsForword(chaseTarget.position, false))
+                if (GetDistanceWithTarget(DisUnit.CM, player.gameObject, true) < currentEnemyInfo.atkDis + dis && CheckTargetIsForword(player.transform.position, false))
                 {
                     if (fightTime - atkTime > 2)
                     {
@@ -286,7 +259,7 @@ public class BossAI : BaseAi
                 else
                     anim.SetBool("isWalk", true);
                 if (navMeshAgent.isOnNavMesh)
-                    navMeshAgent.destination = chaseTarget.position;
+                    navMeshAgent.destination = player.transform.position;
                 break;
             case AIState.Die:
                 if (navMeshAgent.baseOffset > 0) navMeshAgent.baseOffset -= 0.1f;
@@ -389,11 +362,9 @@ public class BossAI : BaseAi
         StopNaviGation();
         isFocusPlayer = false;
         TimeManager.DelayCallBack(3, delegate
-         {
-             OutDoor.SetActive(true);
-            // if (currentEnemyInfo.enemyType != EnemyType.巨蝎)
-                // OutDoor.transform.localPosition = transform.localPosition;
-         });
+        {
+            OutDoor.SetActive(true);
+        });
         TimeManager.DelayCallBack(currentEnemyInfo.resetTime, delegate
         {
             if (gameObject.activeInHierarchy)
@@ -431,12 +402,7 @@ public class BossAI : BaseAi
     {
         if (navMeshAgent.isOnNavMesh)
             navMeshAgent.isStopped = false;
-    }
-    private void FocusPlayer()
-    {
-        Quaternion landRotation = Quaternion.LookRotation(chaseTarget.transform.position - transform.position, Vector3.up);
-        transform.rotation = Quaternion.Slerp(transform.rotation, landRotation, Time.deltaTime * 2f);
-    }
+    }   
     private string GetAtkClip()
     {       
         if (!CheckClipName("Atk_2")) return "Atk_1";
@@ -579,7 +545,7 @@ public class BossAI : BaseAi
             //技能CD
          //   Debug.Log(fightTime - startDizzyTime);
 
-            if (bossState == AIState.Dizzy && fightTime - startDizzyTime > 1.5f)
+            if (AIState == AIState.Dizzy && fightTime - startDizzyTime > 1.5f)
             {
                 anim.SetBool("isDizzy", false);
                 SetBossState(AIState.Idle);

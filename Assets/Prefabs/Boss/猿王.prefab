@@ -350,45 +350,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76131a07b17d23e42b98cc7cbc1adb2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  atkTime: 1.5
-  canFly: 0
-  isAttack: 0
+  player: {fileID: 0}
+  audioSource: {fileID: 0}
   navMeshAgent: {fileID: 0}
   anim: {fileID: 0}
-  hpPanel: {fileID: 2688786887399719362}
   dissolve: {fileID: 4383971686691207282}
-  audioSource: {fileID: 0}
-  atk: {fileID: 8300000, guid: bd9b4055d2bcb684b80e85b34d37b798, type: 3}
-  hurt: {fileID: 8300000, guid: a581c1c45b92d00499c62327606fb554, type: 3}
-  die: {fileID: 0}
-  skill: {fileID: 8300000, guid: eb08af742181a2c438f8ae8db409dc55, type: 3}
-  bellow: {fileID: 8300000, guid: 4935de4e5eeecfe43b6f70b4c1973dbe, type: 3}
-  enemyType: 1
-  bossState: 0
-  skillIndicator: {fileID: 0}
-  fightTime: 0
-  atkCount: 0
-  isSkillTime: 0
-  hurtPoint: {fileID: 8093046864608741401}
-  shotPoint: {fileID: 1083423088}
-  skillCount: 0
-  body:
-  - {fileID: 8093046865047550716}
-  - {fileID: 8093046864684298525}
-  - {fileID: 8093046865588542581}
-  - {fileID: 8093046866168646267}
-  - {fileID: 8093046865183434685}
-  - {fileID: 8093046864630286675}
-  - {fileID: 8093046864529891435}
-  - {fileID: 8093046866123755928}
-  ang: 0
-  headEffect: {fileID: 714452064}
-  smokePoint: {fileID: 1077444238}
-  AICollider: {fileID: 1431970331821792252}
-  AITrigger: {fileID: 8093046865759729908}
-  player: {fileID: 0}
-  isDying: 0
-  isBorn: 0
+  hpPanel: {fileID: 2688786887399719362}
   currentEnemyInfo:
     enemyType: 0
     enemyAtkType: 0
@@ -409,10 +376,46 @@ MonoBehaviour:
     coin: 0
     headIcon: {fileID: 0}
     prefab: {fileID: 0}
-  effectPosObj: {fileID: 0}
+  AIState: 0
+  TmpatkType: 0
+  colliderPos: {x: 0, y: 0, z: 0}
+  isFocusPlayer: 0
+  enemyType: 1
   OutLineNode: {fileID: 904980594393707581}
-  AtkPos: {fileID: 1170281361788842953}
   OutDoor: {fileID: 0}
+  AICollider: {fileID: 1431970331821792252}
+  AITrigger: {fileID: 8093046865759729908}
+  atkTime: 1.5
+  canFly: 0
+  isAttack: 0
+  isDying: 0
+  isBorn: 0
+  atk: {fileID: 8300000, guid: bd9b4055d2bcb684b80e85b34d37b798, type: 3}
+  hurt: {fileID: 8300000, guid: a581c1c45b92d00499c62327606fb554, type: 3}
+  die: {fileID: 8300000, guid: a581c1c45b92d00499c62327606fb554, type: 3}
+  skill: {fileID: 8300000, guid: eb08af742181a2c438f8ae8db409dc55, type: 3}
+  bellow: {fileID: 8300000, guid: 4935de4e5eeecfe43b6f70b4c1973dbe, type: 3}
+  effectPosObj: {fileID: 0}
+  AtkPos: {fileID: 1170281361788842953}
+  shotPoint: {fileID: 1083423088}
+  hurtPoint: {fileID: 8093046864608741401}
+  atkCount: 0
+  skillCount: 0
+  isSkillTime: 0
+  skillIndicator: {fileID: 0}
+  fightTime: 0
+  body:
+  - {fileID: 8093046865047550716}
+  - {fileID: 8093046864684298525}
+  - {fileID: 8093046865588542581}
+  - {fileID: 8093046866168646267}
+  - {fileID: 8093046865183434685}
+  - {fileID: 8093046864630286675}
+  - {fileID: 8093046864529891435}
+  - {fileID: 8093046866123755928}
+  ang: 0
+  headEffect: {fileID: 714452064}
+  smokePoint: {fileID: 1077444238}
   AtkRadius: 3
 --- !u!195 &8093046865759729907
 NavMeshAgent:

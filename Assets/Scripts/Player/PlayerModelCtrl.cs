@@ -205,7 +205,15 @@ public class PlayerModelCtrl : MonoBehaviour
                             {
                                 if (DropManager.Instance.isEnableNorMode)
                                     DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
-                                CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                                if (CurrentEnemy.enemyType == EnemyType.小树精)
+                                {
+                                    CurrentEnemy.AICollider.enabled = false;
+                                    CurrentEnemy.AITrigger.enabled = false;
+                                    CurrentEnemy.hpPanel.gameObject.SetActive(false);
+                                }
+                                else
+                                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+
                             }
                             #endregion
                         }
@@ -269,17 +277,31 @@ public class PlayerModelCtrl : MonoBehaviour
                         });
                         DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统   
                         break;
-                    case "Enemy":
+                    case "Enemy":                        
                         var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                        Dissolve dissolve = null;
-                        if (colliders[0].transform.TryGetComponent(out dissolve))
+                        switch (CurrentEnemy.enemyType)//击败天宫四神兽
+                        {                           
+                            case EnemyType.白虎:
+                                Messenger.Broadcast("FourinagesDie", 0);
+                                break;
+                            case EnemyType.玄武:
+                                Messenger.Broadcast("FourinagesDie", 1);
+                                break;
+                            case EnemyType.朱雀:
+                                Messenger.Broadcast("FourinagesDie", 2);
+                                break;
+                            case EnemyType.青龙:
+                                Messenger.Broadcast("FourinagesDie", 3);
+                                break;
+                        }
+                        if (CurrentEnemy.dissolve)
                         {
                             colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                             {
                                 colliders[0].gameObject.SetActive(false);
                                 ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
                             });
-                            dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                            CurrentEnemy.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                              delegate
                              {
                                  Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
@@ -290,7 +312,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         }
                         else
                         {
-                            colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                            colliders[0].transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                             {
                                 isIn = false;
                                 isCanEat = false;
@@ -337,11 +359,22 @@ public class PlayerModelCtrl : MonoBehaviour
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔兵刑天</color>!");
                                     PlayerPrefs.SetInt("SkyHitIsDead", 1);
                                     TimeManager.DelayCallBack(1f, delegate
-                                    {
-                                        GameManager.Instance.GameOver();
+                                    {                                      
                                         CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
                                         CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
                                         CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
+                                    });
+                                });
+                                break;
+                            case EnemyType.人参果树精:
+                                DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.TreeBossrateList);
+                                TimeManager.DelayCallBack(1f, delegate
+                                {
+                                    GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>万年人参果树精</color>!");
+                                    PlayerPrefs.SetInt("TreeBossIsDead", 1);
+                                    TimeManager.DelayCallBack(1f, delegate
+                                    {
+                                        GameManager.Instance.GameOver();                                       
                                     });
                                 });
                                 break;
@@ -350,23 +383,23 @@ public class PlayerModelCtrl : MonoBehaviour
                     case "Boss":
                         var CurrentBoss = colliders[0].transform.GetComponent<BossAI>();
                         CurrentBoss.AITrigger.enabled = false;
-                        colliders[0].transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                        CurrentBoss.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                         {
                             ShowCoinEffect(CurrentBoss.transform.position, transform.position, CurrentBoss.currentEnemyInfo);
                         });
-                        colliders[0].transform.GetComponent<Dissolve>().DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                        CurrentBoss.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                             delegate
                             {
                                 isIn = false;
                                 isCanEat = false;
-                                colliders[0].gameObject.SetActive(false);                                
+                                CurrentBoss.gameObject.SetActive(false);                                
                                 TimeManager.DelayCallBack(2f, delegate
                                 {
                                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                                     switch (CurrentBoss.enemyType)
                                     {
                                         case EnemyType.巨蝎:
-                                            DropManager.Instance.EggDropOut(colliders[0].transform.position,OtherSetting.Instance.ScorpionrateList);
+                                            DropManager.Instance.EggDropOut(CurrentBoss.transform.position,OtherSetting.Instance.ScorpionrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatFirstBoss");
@@ -375,7 +408,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                             });
                                             break;
                                         case EnemyType.血猿:
-                                            DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.MonkeyrateList);
+                                            DropManager.Instance.EggDropOut(CurrentBoss.transform.position, OtherSetting.Instance.MonkeyrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatSecondBoss");
@@ -384,7 +417,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                             });
                                             break;
                                         case EnemyType.火龙:
-                                            DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.DragonrateList);
+                                            DropManager.Instance.EggDropOut(CurrentBoss.transform.position, OtherSetting.Instance.DragonrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatThirdBoss");

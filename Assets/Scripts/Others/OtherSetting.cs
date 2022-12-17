@@ -62,5 +62,7 @@ public class OtherSetting : ScriptableObject
     public List<float> FoxrateList = new List<float>();
     [Header("ĞÌÌìµôÂä¸ÅÂÊ")]
     public List<float> SkyHitrateList = new List<float>();
+    [Header("Ê÷¾«µôÂä¸ÅÂÊ")]
+    public List<float> TreeBossrateList = new List<float>();
 
 }

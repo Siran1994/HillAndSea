@@ -140,7 +140,14 @@ public class SkillDamage : MonoBehaviour
                         {                          
                             if (DropManager.Instance.isEnableNorMode)
                                 DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
-                            CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                            if (CurrentEnemy.enemyType == EnemyType.小树精)
+                            {
+                                CurrentEnemy.AICollider.enabled = false;
+                                CurrentEnemy.AITrigger.enabled = false;
+                                CurrentEnemy.hpPanel.gameObject.SetActive(false);
+                            }
+                            else
+                                CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                         }
                         #endregion
                     }

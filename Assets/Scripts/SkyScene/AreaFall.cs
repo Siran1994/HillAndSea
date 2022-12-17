@@ -30,8 +30,7 @@ public class AreaFall : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {           
-            Debug.Log("当前所属区域" + transform.name);
+        { 
             AreaName = transform.name;            
         }
     }   

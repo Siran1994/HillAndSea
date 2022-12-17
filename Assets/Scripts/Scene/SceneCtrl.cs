@@ -134,39 +134,53 @@ public class SceneCtrl : MonoBehaviour
             case BossSceneId.大世界:
                 BossSceneSet(BigScene, GetBornPoint(PlayerTable.Instance.lv), 1, true, 1);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.巨蝎:
                 BossSceneSet(DesertScene, DesertStartPos, 1, false, 3);
                 ADManager._instance.onEvent("enterFirstBossRoom");
+                CameraCtrl.Instance._cinemachineTargetYaw = 90;
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.白猿:
                 BossSceneSet(ForestScene, ForestStartPos, 1, false, 3);
                 ADManager._instance.onEvent("enterSecondBossRoom");
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.火龙:
                 BossSceneSet(VolcanoScene, VolcanoStartPos, 0, false, 3);
                 ADManager._instance.onEvent("enterThirdBossRoom");
+                CameraCtrl.Instance._cinemachineTargetYaw = 90;
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.巨鲲:
                 BossSceneSet(SeaScene, SeaStartPos, 2, false, 3);
-                ADManager._instance.onEvent("enterFourthBossRoom");               
+                ADManager._instance.onEvent("enterFourthBossRoom");
+                CameraCtrl.Instance._cinemachineTargetYaw = 90;
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.九尾狐:
                 BossSceneSet(FoxScene, FoxStartPos, 3);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
+                CameraCtrl.Instance._cinemachineTargetYaw = 90;
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.刑天:
                 BossSceneSet(GAndDScene, GandDStartPos, 4, false, 6);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
                 GameManager.Instance.isGodWarMode = true;
                 Messenger.Broadcast("EnterGDMode", true);               
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.天宫:
                 BossSceneSet(SkyScene, SkyStartPos, 5, false, 7);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
+                RenderSettings.fog = false;
                 break;
             case BossSceneId.人参果树精:
                 BossSceneSet(TreeBossScene, TreeBossStartPos, 5, false, 7);
+                CameraCtrl.Instance._cinemachineTargetYaw = 180;
+                RenderSettings.fog = true;
                 break;
         }       
     }
@@ -177,7 +191,8 @@ public class SceneCtrl : MonoBehaviour
         targetScene.SetActive(true);
         Player.position = startPos.position;
         SunNode.localPosition = Vector3.zero;
-        SunNode.localRotation = startPos.localRotation;
+        SunNode.localRotation = startPos.localRotation;       
+        CameraCtrl.Instance._cinemachineTargetYaw = Player.eulerAngles.y - 360;       
         skybox.material = skyboxMate[skyBoxId];
         characterController.enabled = true;
         PlayerCtrl.Instance.isGod = false;

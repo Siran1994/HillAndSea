@@ -205,12 +205,12 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 50;
+            lv = 1;
             hpReceiveRate = 0;
             exp = 0;
             maxExp = 80;
             hp = 0;
-            atkValue = 50000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }              
@@ -229,8 +229,6 @@ public class PlayerTable : ScriptableObject
         skillCD = skillCd;
         PlayerPrefs.SetInt(tmpPool.Monsters[index].name + "UnLocked", 1);        
     }   
-
-   // public 
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
         MonsterData tmpData = null;       

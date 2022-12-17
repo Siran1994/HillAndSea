@@ -58,14 +58,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息      
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
-        Messenger.AddListener("ChangeModel", (int index) => { ChangeModel(index); });
-        Messenger.AddListener("BossBorn", delegate
-         {
-             TimeManager.DelayCallBack(5, delegate
-              {
-                  ShowClassInfo("刑天", "真灵", "刑天与帝至此争神，帝断其首，葬之常羊之山。乃以乳为目，以脐为口，操干戚以舞");
-              });            
-         });
+        Messenger.AddListener("ChangeModel", (int index) => { ChangeModel(index); });//模型更换       
     }
 
     void UpDatePlayerInfo()//初始化玩家信息
@@ -98,7 +91,7 @@ public class GamePanel : MonoBehaviour
             classText.text = PlayerTable.Instance.classInfo;
 
         nameText.text = PlayerTable.Instance.monsterName;
-        lvText.text = "等级 " + PlayerTable.Instance.lv;        
+        lvText.text = "Lv " + PlayerTable.Instance.lv;        
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
@@ -285,7 +278,7 @@ public class GamePanel : MonoBehaviour
         });
     }
 
-    void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
+    public void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
     {
         if (!ClassInfoObj.activeInHierarchy)
             ClassInfoObj.SetActive(true);

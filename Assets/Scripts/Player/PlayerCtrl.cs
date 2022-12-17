@@ -113,8 +113,9 @@ public class PlayerCtrl : MonoBehaviour
            
         _animator = PlayerModel.GetComponent<Animator>();     
         
-        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;    
-        
+        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
+        transform.rotation= SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).rotation;
+        CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
         #region ³Ô¼¦Ä£Ê½
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
@@ -163,7 +164,7 @@ public class PlayerCtrl : MonoBehaviour
             }                       
         }
         else
-            HealthLoopEffect.SetActive(false);
+            HealthLoopEffect.SetActive(false);        
     }   
 
     private void GroundedCheck()

@@ -2,32 +2,19 @@ using System.Collections;
 using UnityEngine;
 public class EnemyAi : BaseAi
 {
-    public EnemyType enemyType;
-    public AIState AIState;
-    public EnemyAtkType TmpatkType;
-    public EnemyInfo currentEnemyInfo;
-    public BoxCollider AICollider;
-    public BoxCollider AITrigger;
-   
-    public GameObject player;
-    public GameObject OutDoor;
-    public GameObject skillPre;
-    public Transform OutLineNode;
-
-    private GameObject attackTarget;
+    [HideInInspector]
+    [Header("怪物技能")]
+    public GameObject skillPre;     
     private Vector3 point;
     private Vector3 startPoint;//起始点   
-    private Vector3 flyVec;
-    private Vector3 colliderPos;
-    public bool isDying = false;
-    public bool isBorn = false;
+    private Vector3 flyVec; 
     private bool isWalking = false;  
     private bool isEscapeBack = false;
     private bool canShowHurt = true;
     private bool isCanTrun = false;
     private bool isChaseOver = false;
     private bool isHurtting = false;
-    public float dieTime;
+    private float dieTime;
     private float boundSizeY;
     private float scale;
     Vector3 tmpScale = Vector3.zero;
@@ -35,18 +22,16 @@ public class EnemyAi : BaseAi
     new void Awake()
     {
         base.Awake();
-                 
         colliderPos = AICollider.center;
-        
-        player = GameObject.FindGameObjectWithTag("Player").gameObject;
+        AITrigger.enabled = false;
         if (enemyType == EnemyType.巨鲲)
             OutDoor = GameObject.Find("SeaScene/BigSceneDoor").gameObject;
         if (enemyType == EnemyType.九尾)
             OutDoor = GameObject.Find("FoxScene/BigSceneDoor").gameObject;
+        if (enemyType == EnemyType.人参果树精)
+            OutDoor = GameObject.Find("TreeBossScene/BigSceneDoor").gameObject;
         if (OutDoor)
             OutDoor.SetActive(false);
-
-        AITrigger.enabled = false;
     }
 
     private void Start()
@@ -183,7 +168,6 @@ public class EnemyAi : BaseAi
             }
         }
     }
-
     public void SetEnemyState(AIState state)
     {
         if (currentEnemyInfo.hp <= 0 && state != AIState.Die) return;
@@ -306,11 +290,11 @@ public class EnemyAi : BaseAi
                     SetEnemyState(AIState.Idle);                  
                 }
                 if (canFly && navMeshAgent.baseOffset < 10) navMeshAgent.baseOffset += .05f;
-                attackTarget = player;
-                float dis = GetDistanceWithTarget(DisUnit.M, attackTarget, true);
+               
+                float dis = GetDistanceWithTarget(DisUnit.M, player, true);
                 if (dis <= currentEnemyInfo.safeDistance)
                 {
-                    if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(attackTarget.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//主动攻击
+                    if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(player.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//主动攻击
                         SetEnemyState(AIState.ReadyToChase);
                     else if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)//逃跑
                         SetEnemyState(AIState.ReadyToEscape);                    
@@ -324,9 +308,8 @@ public class EnemyAi : BaseAi
                     transform.localRotation = Quaternion.Lerp(transform.localRotation, rotate, 0.1f);                   
                 }
                 break;
-            case AIState.Chase:
-                attackTarget = player;
-                if (GetDistanceWithTarget(DisUnit.CM, attackTarget) <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, true)*/)
+            case AIState.Chase:                
+                if (GetDistanceWithTarget(DisUnit.CM, player) <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, true)*/)
                 {                    
                     SetEnemyState(AIState.Attack);
                     return;
@@ -343,7 +326,7 @@ public class EnemyAi : BaseAi
                     return;
                 }
                 if (navMeshAgent.isOnNavMesh)
-                    navMeshAgent.destination = attackTarget.transform.position;
+                    navMeshAgent.destination = player.transform.position;
                 if (!canFly)
                 {
                     if (CheckClipName("Run_1"))
@@ -353,12 +336,12 @@ public class EnemyAi : BaseAi
                 }
                 else
                 {
-                    if (navMeshAgent.baseOffset > 1.3f && Mathf.Abs(transform.position.y - attackTarget.transform.position.y) > 0.5f) navMeshAgent.baseOffset -= 0.05f;
+                    if (navMeshAgent.baseOffset > 1.3f && Mathf.Abs(transform.position.y - player.transform.position.y) > 0.5f) navMeshAgent.baseOffset -= 0.05f;
                     anim.Play("Fly_01");
                 }
                 break;
             case AIState.Escape:
-                if (GetDistanceWithTarget(DisUnit.M, attackTarget) >= currentEnemyInfo.safeDistance * 1.5 && !isHurtting)
+                if (GetDistanceWithTarget(DisUnit.M, player) >= currentEnemyInfo.safeDistance * 1.5 && !isHurtting)
                 {
                     anim.speed = 1;                   
                     SetEnemyState(AIState.EscapeOver);
@@ -450,7 +433,7 @@ public class EnemyAi : BaseAi
                 case EnemyType.刑天:
                     atkString = "Atk_" + Random.Range(1, 6);
                     anim.Play(atkString);
-                    if (GetDistanceWithTarget(DisUnit.M, attackTarget) > 30)
+                    if (GetDistanceWithTarget(DisUnit.M, player) > 30)
                         SetEnemyState(AIState.Chase);
                     break;
                 case EnemyType.九尾:                   
@@ -472,9 +455,8 @@ public class EnemyAi : BaseAi
     }
 
     #region 九尾和树精Boss专属
-  //  [HideInInspector]
+    [HideInInspector]
     public GameObject 闪电, 狐火, 地衍火;
-
     public void SetFreeSkill(int index)
     {
         if (enemyType == EnemyType.九尾)
@@ -496,39 +478,56 @@ public class EnemyAi : BaseAi
                     break;
             }
             isFocusPlayer = false;
-        }
-        if (enemyType == EnemyType.人参果树精)
-        {
-            switch (index)
-            {
-                case 1:
-                    if (Random.Range(0, 10) < 1)
-                        return;
-                    闪电.SetActive(true);
-                    闪电.transform.parent = null;
-                    闪电.transform.position = PlayerCtrl.Instance.transform.position;
-                    break;
-                case 2:
-                    狐火.SetActive(true);
-                    break;               
-            }
-            isFocusPlayer = false;
-        }
+        }        
     }
-    private bool isFocusPlayer = false;
+   
     private void LateUpdate()
     {
         if (isFocusPlayer && (enemyType == EnemyType.九尾|| enemyType == EnemyType.人参果树精))
             FocusPlayer();
     }
-    private void FocusPlayer()
-    {
-        Quaternion landRotation = Quaternion.LookRotation(PlayerCtrl.Instance.transform.position - transform.position, Vector3.up);
-        transform.rotation = Quaternion.Slerp(transform.rotation, landRotation, Time.deltaTime * 2f);
-    }
+
     #endregion
 
     #region 帧事件   
+    public void SkillEvent(int index)
+    {
+        switch (enemyType)
+        {   
+            case EnemyType.人参果树精:
+                switch (index)
+                {
+                    case 0://地刺攻击
+                        if (Random.Range(0, 10) < 1)
+                            return;
+                        闪电.SetActive(true);
+                        闪电.transform.parent = null;
+                        闪电.transform.position = PlayerCtrl.Instance.transform.position;
+                        break;
+                    case 1://召唤小人参
+                        狐火.SetActive(true);
+                        TimeManager.DelayCallBack(3f,delegate { 狐火.SetActive(false); });
+                        break;
+                }
+                isFocusPlayer = false;
+                break;
+            case EnemyType.小树精://自爆                  
+                dissolve.DoFade(
+                    delegate 
+                    {
+                        CallOfSmallTree.Count -= 1;
+                        if (CallOfSmallTree.Count <= 0)
+                            CallOfSmallTree.Count = 0;
+                        Debug.Log("当前树精数量" + CallOfSmallTree.Count);
+                    },
+                    delegate
+                    {                       
+                        闪电.SetActive(true);
+                        Destroy(gameObject, 1f);
+                    });                           
+                break;           
+        }             
+    }
     public void AttackEvent()
     {
         if (PlayerCtrl.Instance.isGod)
@@ -540,7 +539,7 @@ public class EnemyAi : BaseAi
         }           
         SetFreeSkill(1);
         PlaySound(atk);
-        if (GetDistanceWithTarget(DisUnit.CM, attackTarget) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
+        if (GetDistanceWithTarget(DisUnit.CM, player) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
         {            
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                    PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
@@ -583,12 +582,10 @@ public class EnemyAi : BaseAi
     public void PlayRunSound()
     {       
     }
-
     public void HurtAnimEvent()
     {
         inHurt = true;        
     }
-
     public void HurtAnimOverEvent()//设置敌人受击类型
     {
         if (enemyType == EnemyType.刑天)
@@ -617,7 +614,6 @@ public class EnemyAi : BaseAi
         Vector3 point = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
         return point;
     }
-
     public void UpdateEnemyHp(float damage)
     {
         if (CheckClipName("Hurt")&&inHurt==false)

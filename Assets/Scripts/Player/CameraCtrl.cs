@@ -18,7 +18,7 @@ public class CameraCtrl : MonoBehaviour
     [Header("下移角度 ")]
     public float BottomClamp = -30.0f;
     [Header("额外的角度来覆盖相机。 有用微调相机位置时锁定")]
-    public float CameraAngleOverride = 0.0f;
+    public float CameraAngleOverride = 0;
     [Header("用于锁定相机在所有轴上的位置")]
     public bool LockCameraPosition = false;
 
@@ -30,18 +30,17 @@ public class CameraCtrl : MonoBehaviour
     public CinemachineVirtualCamera VirtualCamera;
     public CinemachineComposer Arm;
     public Cinemachine3rdPersonFollow Follow;
-
-    private float _cinemachineTargetYaw;
+    [HideInInspector]
+    public float _cinemachineTargetYaw;
     private float _cinemachineTargetPitch;
     private const float _threshold = 0.01f;
 
 
     private void Awake()
     {
-        Instance = this;
-      
+        Instance = this;      
         Follow = VirtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
-        Arm = VirtualCamera.GetCinemachineComponent<CinemachineComposer>();
+        Arm = VirtualCamera.GetCinemachineComponent<CinemachineComposer>();       
     }
 
     private void Start()
@@ -64,7 +63,7 @@ public class CameraCtrl : MonoBehaviour
             else
                 CameraAdjust();
         });
-        #endregion
+        #endregion       
     }
 
     public void CameraAdjust()
@@ -83,8 +82,7 @@ public class CameraCtrl : MonoBehaviour
     private void CameraRotation()
     {
         _cinemachineTargetYaw = ClampAngle(_cinemachineTargetYaw, float.MinValue, float.MaxValue);
-        _cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
-
+        _cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);        
         CinemachineCameraTarget.transform.rotation = Quaternion.Euler(_cinemachineTargetPitch + CameraAngleOverride, _cinemachineTargetYaw, 0.0f);
     }
 

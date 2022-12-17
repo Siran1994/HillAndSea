@@ -76,6 +76,10 @@ public class GDModeUi : MonoBehaviour
                 TimeManager.DelayCallBack(3, delegate
                  {
                      Messenger.Broadcast("BossBorn");
+                     TimeManager.DelayCallBack(5, delegate
+                     {
+                         GameManager.Instance.gamePanel.ShowClassInfo("刑天", "真灵", "刑天与帝至此争神，帝断其首，葬之常羊之山。乃以乳为目，以脐为口，操干戚以舞");
+                     });
                      bossComing = true;
                  });              
             }
