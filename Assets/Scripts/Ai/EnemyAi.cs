@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 public class EnemyAi : BaseAi
 {
-    [HideInInspector]
+    //[HideInInspector]
     [Header("怪物技能")]
     public GameObject skillPre;     
     private Vector3 point;
@@ -53,10 +53,10 @@ public class EnemyAi : BaseAi
                 });
             });
         });
-        if (GameManager.Instance.isGodWarMode)
-            Skill();
+        //if (GameManager.Instance.isGodWarMode)
+        Skill();
     }
-    float[] scales = { 1f, 1.5f, 1.75f };
+    float[] scales = { 1f, 1.25f, 1.5f };
     public void InitData(Vector3 pos)
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
@@ -67,19 +67,19 @@ public class EnemyAi : BaseAi
         {
             case 1f:                
                 break;
-            case 1.5f:
+            case 1.25f:
                 currentEnemyInfo.lv += 1;
                 currentEnemyInfo.hp *= 1.1f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
                 currentEnemyInfo.atkValue *= 1.1f;
                 currentEnemyInfo.exp *= 1.1f;
                 break;
-            case 1.75f:
-                currentEnemyInfo.lv += 3;
-                currentEnemyInfo.hp *= 1.3f;
+            case 1.5f:
+                currentEnemyInfo.lv += 2;
+                currentEnemyInfo.hp *= 1.2f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
-                currentEnemyInfo.atkValue *= 1.3f;
-                currentEnemyInfo.exp *= 1.3f;
+                currentEnemyInfo.atkValue *= 1.2f;
+                currentEnemyInfo.exp *= 1.2f;
                 break;
         }
         #region 吃鸡模式

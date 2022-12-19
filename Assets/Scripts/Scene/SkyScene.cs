@@ -3,7 +3,8 @@ public class SkyScene : MonoBehaviour
 {
     public GameObject[] Fourinages;
     public GameObject TreeBossSceneDoor;
-   
+
+    int Count = 0;
     void Start()
     {
         for (int i = 0; i < Fourinages.Length; i++)
@@ -11,13 +12,33 @@ public class SkyScene : MonoBehaviour
         TreeBossSceneDoor.SetActive(false);
         Messenger.AddListener("FourinagesDie", (int index) =>
         {
+            Count += 1;
+            switch (index)
+            {
+                case 0:
+                    GameManager.Instance.ShowMissonTips("完成白虎之试炼(" + Count + "/4)");
+                    break;
+                case 1:
+                    GameManager.Instance.ShowMissonTips("完成玄武之试炼(" + Count + "/4)");
+                    break;
+                case 2:
+                    GameManager.Instance.ShowMissonTips("完成朱雀之试炼(" + Count + "/4)");
+                    break;
+                case 3:
+                    GameManager.Instance.ShowMissonTips("完成青龙之试炼(" + Count + "/4)");
+                    break;
+            }
             Fourinages[index].SetActive(true);
             for (int i = 0; i < Fourinages.Length; i++)
             {
-                if (Fourinages[i].activeInHierarchy==false)
+                if (Fourinages[i].activeInHierarchy == false)
                     TreeBossSceneDoor.SetActive(false);
                 else
+                {
                     TreeBossSceneDoor.SetActive(true);
+                    GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!");
+                }
+                   
             }
         });
     }    
