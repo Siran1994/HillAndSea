@@ -43,11 +43,11 @@ public class EggOpen : MonoBehaviour
         isOpened = true;
         yield return new WaitForSeconds(0.3f);
         StartCoroutine(PlayDrawCardAni(false));       
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2f);
         StartCoroutine(PlayDrawCardAni(false));
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2f);
         StartCoroutine(PlayDrawCardAni(false));
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(2f);
         StartCoroutine(PlayDrawCardAni(true));
     }
 
@@ -59,7 +59,7 @@ public class EggOpen : MonoBehaviour
         Destroy(Lootbox);
         Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
         CardAni(delegate
-        {
+        {           
             Messenger.Broadcast("ShowClipsReward", HatchSystem.Instance.EggIndex, isOver);
             if (isOver)
                 Destroy(Lootbox);

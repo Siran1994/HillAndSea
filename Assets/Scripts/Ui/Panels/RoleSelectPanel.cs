@@ -17,12 +17,15 @@ public class RoleSelectPanel : MonoBehaviour
     public RoleCard roleCard;
 
     public GameObject AdIcon;
-    public Text RefashBtnText;   
+    public Text RefashBtnText;
 
     bool isCanReFrash = true;
-
+    [HideInInspector]
+    public Animator animator;
     private void Start()
     {
+        animator.enabled = true;
+
         CloseBtn.gameObject.SetActive(false);
 
         if (PlayerTable.Instance.lv >= 60)
@@ -143,10 +146,9 @@ public class RoleSelectPanel : MonoBehaviour
                 break;
         }
     }
-
-
     private void OnEnable()
     {
+        animator.enabled = true;
         PlayerCtrl.Instance.isGod = true;
         MusicManager.Instance.PlaySound(29);        
         if (ADManager._instance.isNotTapTap)
@@ -182,6 +184,7 @@ public class RoleSelectPanel : MonoBehaviour
     }
     public void ShowSelectUi(int index)
     {
+        animator.enabled = false;
         for (int i = 0; i < roleItems.Length; i++)
         {
             if (index == i)

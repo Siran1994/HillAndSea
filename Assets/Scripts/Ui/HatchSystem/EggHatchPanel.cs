@@ -23,11 +23,12 @@ public class EggHatchPanel : MonoBehaviour
     [Header("Tips")]
     public Transform Tips;
     public Text tip;
-
+    [HideInInspector]
+    public Animator animator;
     void Start()
     {
         Messenger.AddListener("ShowClipsReward", (int eggIndex, bool isOver) =>
-        {
+        {           
             ShowReward(eggIndex, isOver);
         });
 
@@ -69,8 +70,9 @@ public class EggHatchPanel : MonoBehaviour
     {
         InitData();
 
-        RoleInfo.gameObject.SetActive(true);
-        //暂时不能抽取刑天
+        RoleInfo.gameObject.SetActive(true);       
+        animator.Play("GetClip");
+        //暂时不能抽取刑天       
         int index = eggIndex == 3 ? Random.Range(1, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length) : Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length);
         clipIcon.sprite = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipIcon;
         TmpClipList.Add(clipIcon.sprite);
@@ -104,7 +106,7 @@ public class EggHatchPanel : MonoBehaviour
             TotalCoin += getCount * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
         }            
 
-        TimeManager.DelayCallBack(0.8f, delegate { RoleInfo.gameObject.SetActive(false); });
+        TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false);});
         if (isOver)
         {
             TimeManager.DelayCallBack(1.5f, delegate
@@ -151,8 +153,8 @@ public class EggHatchPanel : MonoBehaviour
 
     void ShowClipList()//展示获得的碎片列表
     {
-        RoleClipList.gameObject.SetActive(true);
-
+        RoleClipList.gameObject.SetActive(true);      
+        animator.Play("GetAllClip");
         for (int i = 0; i < clips.Length; i++)
         {
             clips[i].sprite = TmpClipList[i];

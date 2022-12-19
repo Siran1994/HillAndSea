@@ -589,7 +589,7 @@ Transform:
   m_GameObject: {fileID: 5566065507261535125}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_Children:
   - {fileID: 5370194945472150553}
   - {fileID: 4901961386630787696}
@@ -629,51 +629,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b4e81d22af17149aadb5a1e2dd0f2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  audioSource: {fileID: 0}
+  navMeshAgent: {fileID: 0}
+  anim: {fileID: 0}
+  dissolve: {fileID: 4755742688797388504}
+  hpPanel: {fileID: 1513192519701917666}
+  currentEnemyInfo:
+    enemyType: 0
+    enemyAtkType: 0
+    aiName: 
+    lv: 0
+    hp: 0
+    maxHp: 0
+    atkValue: 0
+    exp: 0
+    territorialLimits: 0
+    safeDistance: 0
+    atkDis: 0
+    headIcon: {fileID: 0}
+    prefab: {fileID: 0}
+  AIState: 0
+  TmpatkType: 0
+  colliderPos: {x: 0, y: 0, z: 0}
+  OutDoor: {fileID: 0}
+  isFocusPlayer: 0
+  enemyType: 43
+  walkSpeed: 6
+  runSpeed: 10
+  resetTime: 60
+  OutLineNode: {fileID: 4901961386630787696}
+  AICollider: {fileID: 4755742688797388510}
+  AITrigger: {fileID: 4755742688797388511}
   atkTime: 1
   canFly: 0
   isAttack: 0
-  navMeshAgent: {fileID: 0}
-  anim: {fileID: 0}
-  hpPanel: {fileID: 1513192519701917666}
-  dissolve: {fileID: 4755742688797388504}
-  audioSource: {fileID: 0}
+  isDying: 0
+  isBorn: 0
   atk: {fileID: 8300000, guid: b37d2a0b767731d4e96cf4b0461fc1ee, type: 3}
   hurt: {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
   die: {fileID: 8300000, guid: 7f4b8050220e6c64a8a518ec2ce1549b, type: 3}
   skill: {fileID: 0}
   bellow: {fileID: 0}
-  enemyType: 43
-  AIState: 0
-  TmpatkType: 0
-  currentEnemyInfo:
-    enemyType: 0
-    enemyAtkType: 0
-    aiName: 
-    describe: 
-    lv: 0
-    hp: 0
-    maxHp: 0
-    hpReceiveRate: 0
-    atkValue: 0
-    walkSpeed: 0
-    runSpeed: 0
-    exp: 0
-    resetTime: 0
-    territorialLimits: 0
-    safeDistance: 0
-    atkDis: 0
-    coin: 0
-    headIcon: {fileID: 0}
-    prefab: {fileID: 0}
-  AICollider: {fileID: 4755742688797388510}
-  AITrigger: {fileID: 4755742688797388511}
-  player: {fileID: 0}
-  OutDoor: {fileID: 0}
   skillPre: {fileID: 3223309757699420964, guid: 0c6a533012cb75a428e8cace229c19b8, type: 3}
-  OutLineNode: {fileID: 4901961386630787696}
-  isDying: 0
-  isBorn: 0
-  dieTime: 0
   "\u95EA\u7535": {fileID: 0}
   "\u72D0\u706B": {fileID: 0}
   "\u5730\u884D\u706B": {fileID: 0}
