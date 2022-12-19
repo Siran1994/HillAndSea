@@ -56,7 +56,7 @@ public class EnemyAi : BaseAi
         //if (GameManager.Instance.isGodWarMode)
         Skill();
     }
-    float[] scales = { 1f, 1.25f, 1.5f };
+    float[] scales = { 1f, 1.1f, 1.2f };
     public void InitData(Vector3 pos)
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
@@ -67,14 +67,14 @@ public class EnemyAi : BaseAi
         {
             case 1f:                
                 break;
-            case 1.25f:
+            case 1.1f:
                 currentEnemyInfo.lv += 1;
                 currentEnemyInfo.hp *= 1.1f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
                 currentEnemyInfo.atkValue *= 1.1f;
                 currentEnemyInfo.exp *= 1.1f;
                 break;
-            case 1.5f:
+            case 1.2f:
                 currentEnemyInfo.lv += 2;
                 currentEnemyInfo.hp *= 1.2f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;

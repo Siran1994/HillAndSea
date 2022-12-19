@@ -13,6 +13,7 @@ public class SkyScene : MonoBehaviour
         Messenger.AddListener("FourinagesDie", (int index) =>
         {
             Count += 1;
+            Debug.Log("当前解锁数量是: "+ Count);          
             switch (index)
             {
                 case 0:
@@ -34,11 +35,14 @@ public class SkyScene : MonoBehaviour
                 if (Fourinages[i].activeInHierarchy == false)
                     TreeBossSceneDoor.SetActive(false);
                 else
-                {
                     TreeBossSceneDoor.SetActive(true);
-                    GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!");
-                }
-                   
+
+            }
+
+            if (Count >= 4)
+            {
+                Count = 4;
+                GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!",3);
             }
         });
     }    
