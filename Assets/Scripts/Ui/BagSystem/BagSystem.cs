@@ -78,7 +78,8 @@ public class BagSystem : MonoBehaviour
                     ItemGetTags.text = getTaps[0] + getTaps[4];
                     break;
                 case 1:
-                    ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
+                    // ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
+                    ItemDesc.text = "搜集指定数量即可在图鉴界面解锁'" + itemName + "'";
                     ItemGetTags.text = getTaps[0] + getTaps[2] + getTaps[4];
                     break;
                 case 2:
@@ -226,7 +227,8 @@ public class BagSystem : MonoBehaviour
             clipList[0].GetComponent<BagItem>().itemBtn.isOn = true;
             ItemName.text = clipList[0].gameObject.name;
             ItmeIcon.sprite = clipList[0].GetComponent<BagItem>().itemIcon.sprite;
-            ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
+            ItemDesc.text = "搜集指定数量即可在图鉴界面解锁'" + ItemName.text + "'";
+           // ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
             ItemGetTags.text = getTaps[0] + getTaps[2] + getTaps[4];
         }
         else
@@ -257,7 +259,8 @@ public class BagSystem : MonoBehaviour
                 clipList[0].GetComponent<BagItem>().itemBtn.isOn = true;
                 ItemName.text = clipList[0].gameObject.name;
                 ItmeIcon.sprite = clipList[0].GetComponent<BagItem>().itemIcon.sprite;
-                ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
+                ItemDesc.text = "搜集指定数量即可在图鉴界面解锁'" + ItemName.text + "'";
+                //ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
                 ItemGetTags.text = getTaps[0] + getTaps[2] + getTaps[4];
             }
         }

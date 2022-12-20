@@ -126,12 +126,28 @@ public class EnemyAi : BaseAi
         }
         else
             startPoint = transform.position;
-        navMeshAgent.enabled = true;       
-        boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
-        SetEnemyState(AIState.Idle);
-        currentWSpeed = walkSpeed;
-        currentRSpeed = runSpeed;       
-        TmpatkType = currentEnemyInfo.enemyAtkType;
+        //延迟激活
+        if (currentEnemyInfo.enemyType == EnemyType.朱雀 || currentEnemyInfo.enemyType == EnemyType.玄武 || currentEnemyInfo.enemyType == EnemyType.青龙 || currentEnemyInfo.enemyType == EnemyType.白虎)
+        {
+            TimeManager.DelayCallBack(3, delegate
+             {
+                 navMeshAgent.enabled = true;
+                 boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
+                 SetEnemyState(AIState.Idle);
+                 currentWSpeed = walkSpeed;
+                 currentRSpeed = runSpeed;
+                 TmpatkType = currentEnemyInfo.enemyAtkType;
+             });
+        }
+        else
+        {
+            navMeshAgent.enabled = true;
+            boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
+            SetEnemyState(AIState.Idle);
+            currentWSpeed = walkSpeed;
+            currentRSpeed = runSpeed;
+            TmpatkType = currentEnemyInfo.enemyAtkType;
+        }        
     }
 
     private void OnEnable()
@@ -520,8 +536,7 @@ public class EnemyAi : BaseAi
                     {
                         CallOfSmallTree.Count -= 1;
                         if (CallOfSmallTree.Count <= 0)
-                            CallOfSmallTree.Count = 0;
-                        Debug.Log("当前树精数量" + CallOfSmallTree.Count);
+                            CallOfSmallTree.Count = 0;                       
                     },
                     delegate
                     {                       

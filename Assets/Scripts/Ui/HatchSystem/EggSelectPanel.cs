@@ -185,7 +185,8 @@ public class EggSelectPanel : MonoBehaviour
         currentClip.ItemIcon = clipInfo.clipIcon;
         currentClip.ItemName = clipInfo.clipName + "碎片";
         currentClip.ItemType = "异兽碎片";
-        currentClip.ItemDesc = "集齐" + EggTable.Instance.GetClipMaxCountByName(clipInfo.clipName) + "个碎片可解锁该异兽"; 
+        currentClip.ItemDesc = "搜集指定数量即可在图鉴界面解锁'" + clipInfo.clipName + "'";
+        //currentClip.ItemDesc = "集齐" + EggTable.Instance.GetClipMaxCountByName(clipInfo.clipName) + "个碎片可解锁该异兽"; 
     }
 
     private void OnEnable()
