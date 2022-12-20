@@ -36,9 +36,7 @@ public class SkyScene : MonoBehaviour
                     TreeBossSceneDoor.SetActive(false);
                 else
                     TreeBossSceneDoor.SetActive(true);
-
             }
-
             if (Count >= 4)
             {
                 Count = 4;

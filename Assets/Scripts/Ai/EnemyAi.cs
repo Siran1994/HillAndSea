@@ -508,6 +508,9 @@ public class EnemyAi : BaseAi
                         ºü»ð.SetActive(true);
                         TimeManager.DelayCallBack(3f,delegate { ºü»ð.SetActive(false); });
                         break;
+                    case 2://ËÀÍö×Ô±¬
+                        µØÑÜ»ð.SetActive(true);                      
+                        break;
                 }
                 isFocusPlayer = false;
                 break;
