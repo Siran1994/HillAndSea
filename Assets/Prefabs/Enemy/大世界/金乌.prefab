@@ -508,6 +508,7 @@ GameObject:
   - component: {fileID: 2351364844518925312}
   - component: {fileID: 2351364844518925319}
   - component: {fileID: 2351364844518925318}
+  - component: {fileID: 3568968887443392125}
   m_Layer: 7
   m_Name: "\u91D1\u4E4C"
   m_TagString: Enemy
@@ -657,6 +658,37 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1.4628524, y: 3.709088, z: 2.5561378}
   m_Center: {x: -0.015327057, y: 1.8745445, z: 0.34371406}
+--- !u!114 &3568968887443392125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197784501814647118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f131dd35d296fca4e90efc4ed717e48b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Target: {fileID: 0}
+  OffSet: {x: 0, y: 0, z: 0}
+  iconData: {fileID: 11400000, guid: 44a9a005006fac54c8333e0f70f69f37, type: 2}
+  ShowCircleArea: 0
+  CircleAreaRadius: 20
+  CircleAreaColor: {r: 1, g: 1, b: 1, a: 0.9}
+  isInteractable: 1
+  interacableAction: 0
+  InfoItem: "\u91D1\u4E4C"
+  keepTextAlwaysFacingUp: 0
+  OffScreen: 1
+  opacityBasedDistance: 0
+  maxDistance: 250
+  iconFaceDirection: 1
+  DestroyWithObject: 1
+  BorderOffScreen: 0.01
+  RenderDelay: 0.3
+  m_Effect: 2
+  CustomIconPrefab: {fileID: 0}
 --- !u!1 &3251742918945502831
 GameObject:
   m_ObjectHideFlags: 0

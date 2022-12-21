@@ -2721,6 +2721,7 @@ GameObject:
   - component: {fileID: 6548560803738690868}
   - component: {fileID: 6548560803738690867}
   - component: {fileID: 6548560803738690866}
+  - component: {fileID: 1904258861803048198}
   m_Layer: 7
   m_Name: "\u4E5D\u5C3E\u72D0"
   m_TagString: Enemy
@@ -2886,6 +2887,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a40633e2d5238d448cb64b36b2cded4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1904258861803048198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6548560803738690831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f131dd35d296fca4e90efc4ed717e48b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Target: {fileID: 0}
+  OffSet: {x: 0, y: 0, z: 0}
+  iconData: {fileID: 11400000, guid: 063447d02b7fbd0458e149a345016244, type: 2}
+  ShowCircleArea: 0
+  CircleAreaRadius: 20
+  CircleAreaColor: {r: 1, g: 1, b: 1, a: 0.9}
+  isInteractable: 1
+  interacableAction: 0
+  InfoItem: "\u6D82\u5C71\u4E5D\u5C3E"
+  keepTextAlwaysFacingUp: 0
+  OffScreen: 1
+  opacityBasedDistance: 0
+  maxDistance: 250
+  iconFaceDirection: 1
+  DestroyWithObject: 1
+  BorderOffScreen: 0.01
+  RenderDelay: 0.3
+  m_Effect: 2
+  CustomIconPrefab: {fileID: 0}
 --- !u!1 &6611862744763769354
 GameObject:
   m_ObjectHideFlags: 0

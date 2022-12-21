@@ -2226,6 +2226,7 @@ GameObject:
   - component: {fileID: 2186521335116392374}
   - component: {fileID: 1115267705203190161}
   - component: {fileID: 7207082517368785943}
+  - component: {fileID: -4939318743189290856}
   m_Layer: 7
   m_Name: "\u55B7\u706B\u9F99"
   m_TagString: Boss
@@ -2302,7 +2303,6 @@ MonoBehaviour:
     territorialLimits: 0
     safeDistance: 0
     atkDis: 0
-    coin: 0
     headIcon: {fileID: 0}
     prefab: {fileID: 0}
   AIState: 0
@@ -2405,6 +2405,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a40633e2d5238d448cb64b36b2cded4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-4939318743189290856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8564675542122857474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f131dd35d296fca4e90efc4ed717e48b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Target: {fileID: 0}
+  OffSet: {x: 0, y: 0, z: 0}
+  iconData: {fileID: 11400000, guid: 063447d02b7fbd0458e149a345016244, type: 2}
+  ShowCircleArea: 0
+  CircleAreaRadius: 20
+  CircleAreaColor: {r: 1, g: 1, b: 1, a: 0.9}
+  isInteractable: 1
+  interacableAction: 0
+  InfoItem: "\u70BC\u72F1\u9B54\u9F99"
+  keepTextAlwaysFacingUp: 0
+  OffScreen: 1
+  opacityBasedDistance: 0
+  maxDistance: 250
+  iconFaceDirection: 1
+  DestroyWithObject: 1
+  BorderOffScreen: 0.01
+  RenderDelay: 0.3
+  m_Effect: 2
+  CustomIconPrefab: {fileID: 0}
 --- !u!1 &8644923914148446983
 GameObject:
   m_ObjectHideFlags: 0

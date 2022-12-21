@@ -6,8 +6,7 @@ public class GDModeUi : MonoBehaviour
 {
     public static GDModeUi Instance;
 
-    public Button ExitModeBtn;//退出GD模式
-    public GameObject MiniMap;
+    public Button ExitModeBtn;//退出GD模式  
 
     [Header("玩家属性")]
     public Image HeadProtrait;
@@ -54,8 +53,7 @@ public class GDModeUi : MonoBehaviour
             {
                 Messenger.Broadcast("EnterGDMode", false);
                 GameManager.Instance.isGodWarMode = false;
-                //LevelMgr.Instance.settingPanel.IsEnterGDMode();进入神魔战场是否降低帧率
-                MiniMap.SetActive(false);
+                //LevelMgr.Instance.settingPanel.IsEnterGDMode();进入神魔战场是否降低帧率              
                 gameObject.SetActive(false);
                 SceneCtrl.Instance.EnterBossRoom(BossSceneId.大世界);
                 if (inits != null)
@@ -115,8 +113,7 @@ public class GDModeUi : MonoBehaviour
         SurplusCount = 40;
         WeedOutCount = 0;
         SurplusCountText.text = SurplusCount.ToString();
-        WeedOutCountText.text = WeedOutCount.ToString();
-        MiniMap.SetActive(true);
+        WeedOutCountText.text = WeedOutCount.ToString();      
         bossComing = false;
         HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
         hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
