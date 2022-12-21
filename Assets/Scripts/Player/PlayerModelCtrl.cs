@@ -447,7 +447,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 //金币公式
                 var TmpCoin = enemyInfo.lv * 5 + 195;
                 PlayerTable.Instance.coin += TmpCoin;
-                GameManager.Instance.ShowMissonTips("恭喜获得<color=yellow>" + TmpCoin + "</color>颗妖丹");
+                GameManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + TmpCoin + "个!");
                 Messenger.Broadcast("UpdateCoin");
                 TimeManager.DelayCallBack(1.5f, delegate
                 {

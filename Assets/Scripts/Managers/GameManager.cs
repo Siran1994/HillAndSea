@@ -186,7 +186,7 @@ public class GameManager : MonoBehaviour
     public void ShowMissonTips(string tips, float delay = 0)//提示信息
     {
         var go = Instantiate(EffectTable.Instance.GetEffect(15), Parent);
-        go.GetComponentInChildren<Text>().text = tips;
+        go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
         go.transform.localPosition = new Vector3(0, 130, 0);
         go.transform.DOLocalMoveY(250f, 1f)
             .SetDelay(delay)
