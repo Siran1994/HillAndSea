@@ -193,7 +193,8 @@ public enum EggType
     ÈÛÑÒµ°,
     ĞşÚ¤µ°,
     ÁÛ¼×µ°,
-    »ğÁúµ°,      
+    »ğÁúµ°,  
+    Òş²Øµ°,
 }
 public enum DropType
 {
