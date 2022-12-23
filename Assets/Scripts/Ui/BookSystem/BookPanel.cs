@@ -618,6 +618,30 @@ public class BookPanel : MonoBehaviour
                 LastGo.transform.localScale = Vector3.one * 0.45f;
                 LastGo.transform.localPosition = new Vector3(0, -5f, 0);
                 break;
+            case "°ÁØÌ":
+                LastGo.transform.localScale = Vector3.one * 1.5f;
+                LastGo.transform.localPosition = new Vector3(0, -3f, 0);
+                break;
+            case "¿üÄ¾ÀÇ":
+                LastGo.transform.localScale = Vector3.one * 1.5f;
+                LastGo.transform.localPosition = new Vector3(0, -4f, 0);
+                break;
+            case "üƒÉñ":
+                LastGo.transform.localScale = Vector3.one * 1.8f;
+                LastGo.transform.localPosition = new Vector3(.53f, -4f, 0);
+                break;
+            case "ÇîÆæ":
+                LastGo.transform.localScale = Vector3.one * 1.8f;
+                LastGo.transform.localPosition = new Vector3(0, -4f, 0);
+                break;
+            case "ÄêÊÞ":
+                LastGo.transform.localScale = Vector3.one * 1.5f;
+                LastGo.transform.localPosition = new Vector3(0, -4f, 0);
+                break;
+            case "²»»¯¹Ç":
+                LastGo.transform.localScale = Vector3.one;
+                LastGo.transform.localPosition = new Vector3(0, -5f, 0);
+                break;
         }       
     }    
 }
