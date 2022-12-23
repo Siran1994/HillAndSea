@@ -57,7 +57,7 @@ public class MultPlay : MonoBehaviour
                     if (isDes)
                         return;
                     SkillCounts[2].SetActive(true);
-                    TimeManager.DelayCallBack(3f, delegate
+                    TimeManager.DelayCallBack(6f, delegate
                     {
                         if (isDes)
                             return;
