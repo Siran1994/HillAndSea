@@ -12,12 +12,7 @@ namespace MagicalFX
 		void Start ()
 		{
 			this.transform.localScale *= Random.Range (ScaleMin, ScaleMax);
-		}
-	
-		// Update is called once per frame
-		void Update ()
-		{
-	
-		}
+		}	
+		
 	}
 }

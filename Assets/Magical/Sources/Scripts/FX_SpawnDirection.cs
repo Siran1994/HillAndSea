@@ -37,7 +37,7 @@ namespace MagicalFX
 		void Update ()
 		{
 			if(counter >= Number-1)
-				//Destroy(this.gameObject);
+			//	Destroy(this.gameObject);
 			
 			if (TimeSpawn > 0.0f) {
 				if (Time.time > timeTemp + TimeSpawn) {
