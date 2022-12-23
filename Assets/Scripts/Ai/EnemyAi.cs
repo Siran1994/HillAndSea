@@ -562,20 +562,20 @@ public class EnemyAi : BaseAi
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                    PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
                    Quaternion.identity);
-            float damage = 0;
+            int damage = 0;
             if (GameManager.Instance.isGodWarMode)
             {
                 if (currentEnemyInfo.atkValue < GDModeData.Instance.Def)
-                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                    damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
                 else
-                    damage = (currentEnemyInfo.atkValue - GDModeData.Instance.Def) * Random.Range(0.85f, 1.15f);
+                    damage = (int)((currentEnemyInfo.atkValue - GDModeData.Instance.Def) * Random.Range(0.85f, 1.15f));
             }
             else
             {
                 if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                    damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
                 else
-                    damage = (currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
+                    damage = (int)((currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f));
             }            
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }

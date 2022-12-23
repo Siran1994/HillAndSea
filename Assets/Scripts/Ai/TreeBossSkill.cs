@@ -8,7 +8,7 @@ public class TreeBossSkill : MonoBehaviour
     public MeshRenderer meshRenderer;
     public BoxCollider boxCollider;
 
-    public float FoxAtk = 5000f;
+    public int FoxAtk = 5000;
 
     private void Start()
     {
@@ -30,11 +30,11 @@ public class TreeBossSkill : MonoBehaviour
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                           new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                           Quaternion.identity);
-            float damage = 0;
+            int damage = 0;
             if (FoxAtk < PlayerTable.Instance.def)
-                damage = FoxAtk * Random.Range(0.85f, 1.15f);
+                damage = (int)(FoxAtk * Random.Range(0.85f, 1.15f));
             else
-                damage = (FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+                damage = (int)((FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

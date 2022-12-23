@@ -21,7 +21,7 @@ public class AreaFall : MonoBehaviour
                  GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                          new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                          Quaternion.identity);
-                 float damage = PlayerTable.Instance.maxHp / 3;
+                 int damage = PlayerTable.Instance.maxHp / 3;
 
                  PlayerCtrl.Instance.UpdatePlayerHp(damage);
              }

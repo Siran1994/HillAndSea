@@ -4,8 +4,7 @@ using System.Collections;
 namespace MagicalFX
 {
 	public class FX_HitSpawner : MonoBehaviour
-	{
-		//public GameObject FXSpawn;
+	{		
         public GameObject FXSpawn1;	
 		public float LifeTime = 0;
         public float Force = 300;
@@ -34,12 +33,10 @@ namespace MagicalFX
 				Quaternion rotate = this.transform.rotation;
 			
 				GameObject fx = Instantiate (FXSpawn1, this.transform.position, rotate);
-                GetComponent<SkillDamage>().SkillDamageCheck(1);
-               // GameObject fx1 = Instantiate(FXSpawn1, this.transform.position, rotate);
+                GetComponent<SkillDamage>().SkillDamageCheck(1);             
                 if (LifeTime > 0)
                 {
-                    Destroy(fx, LifeTime);
-                    //Destroy(fx1, LifeTime);
+                    Destroy(fx, LifeTime);                   
                     gameObject.SetActive(false);
                 }					
 			}			

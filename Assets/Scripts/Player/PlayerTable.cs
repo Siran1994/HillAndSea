@@ -39,41 +39,36 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetInt("coin", 0); }
         set { PlayerPrefs.SetInt("coin", value); PlayerPrefs.Save(); }
-    }
-    public float hpReceiveRate
+    }   
+    public int exp
     {
-        get { return PlayerPrefs.GetFloat("hpReceiveRate", 0); }
-        set { PlayerPrefs.SetFloat("hpReceiveRate", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("exp", 0); }
+        set { PlayerPrefs.SetInt("exp", value); PlayerPrefs.Save(); }
     }
-    public float exp
+    public int maxExp
     {
-        get { return PlayerPrefs.GetFloat("exp", 0); }
-        set { PlayerPrefs.SetFloat("exp", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("maxExp", 80); }
+        set { PlayerPrefs.SetInt("maxExp", value); PlayerPrefs.Save(); }
     }
-    public float maxExp
+    public int hp
     {
-        get { return PlayerPrefs.GetFloat("maxExp", 80); }
-        set { PlayerPrefs.SetFloat("maxExp", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("hp", 0); }
+        set { PlayerPrefs.SetInt("hp", value); PlayerPrefs.Save(); }
     }
-    public float hp
+    public int maxHp
     {
-        get { return PlayerPrefs.GetFloat("hp", 0); }
-        set { PlayerPrefs.SetFloat("hp", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("maxHp", 0); }
+        set { PlayerPrefs.SetInt("maxHp", value); PlayerPrefs.Save(); }
     }
-    public float maxHp
+    public int atkValue
     {
-        get { return PlayerPrefs.GetFloat("maxHp", 0); }
-        set { PlayerPrefs.SetFloat("maxHp", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("atkValue", 0); }
+        set { PlayerPrefs.SetInt("atkValue", value); PlayerPrefs.Save(); }
     }
-    public float atkValue
+    public int def
     {
-        get { return PlayerPrefs.GetFloat("atkValue", 0); }
-        set { PlayerPrefs.SetFloat("atkValue", value); PlayerPrefs.Save(); }
-    }
-    public float def
-    {
-        get { return PlayerPrefs.GetFloat("def", 0); }
-        set { PlayerPrefs.SetFloat("def", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("def", 0); }
+        set { PlayerPrefs.SetInt("def", value); PlayerPrefs.Save(); }
     }   
 
     public float skillDamage
@@ -205,21 +200,20 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 50;
-            hpReceiveRate = 0;
+            lv = 1;         
             exp = 0;
             maxExp = 80;
+            maxHp = 0;
             hp = 0;
-            atkValue = 50000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }              
         monsterId = tmpPool.Monsters[index].monsterId;
-        hpReceiveRate += GetMonsterData(stateType, monsterId).hpReceiveRate;
         hp += GetMonsterData(stateType, monsterId).hp;
-        maxHp = hp;
+        maxHp += GetMonsterData(stateType, monsterId).hp;
         atkValue += GetMonsterData(stateType, monsterId).atkValue;
-        def += GetMonsterData(stateType, monsterId).def;      
+        def += GetMonsterData(stateType, monsterId).def;
         runSpeed = GetMonsterData(stateType, monsterId).runSpeed;
         originalScale = GetMonsterData(stateType, monsterId).originalScale;
         gdModeScale = GetMonsterData(stateType, monsterId).gdModeScale;
@@ -411,207 +405,206 @@ public class PlayerTable : ScriptableObject
             PlayerPrefs.SetInt("ApeIsDead", 0);
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
-            PlayerPrefs.SetInt("FoxIsDead", 0);          
-            SetProps(600, 350f, 130, 60, 30000, isSetExp);
+            PlayerPrefs.SetInt("FoxIsDead", 0);
+            SetProps(600, 130, 60, 30000, isSetExp);
             return;
         }
         switch (lv)
         {
             case 2:
-                SetProps(55, 6.25f, 5, 3, 100, isSetExp);
+                SetProps(55, 5, 3, 100, isSetExp);
                 ADManager._instance.onEvent("level2");
                 break;
             case 3:
-                SetProps(55, 7.5f, 5, 3, 130, isSetExp);
+                SetProps(55, 5, 3, 130, isSetExp);
                 break;
             case 4:
-                SetProps(55, 10f, 5, 3, 152, isSetExp);
+                SetProps(55, 5, 3, 152, isSetExp);
                 break;
             case 5:
-                SetProps(55, 10, 5, 3, 178, isSetExp);
+                SetProps(55, 5, 3, 178, isSetExp);
                 ADManager._instance.onEvent("level5");
                 break;
             case 6:
-                SetProps(55, 10, 5, 3, 205, isSetExp);
+                SetProps(55, 5, 3, 205, isSetExp);
                 break;
             case 7:
-                SetProps(55, 11.25f, 5, 3, 235, isSetExp);
+                SetProps(55, 5, 3, 235, isSetExp);
                 break;
             case 8:
-                SetProps(55, 10, 5, 3, 255, isSetExp);
+                SetProps(55, 5, 3, 255, isSetExp);
                 break;
             case 9:
-                SetProps(55, 12.5f, 5, 3, 320, isSetExp);
+                SetProps(55, 5, 3, 320, isSetExp);
                 break;
             case 10:
-                SetProps(55, 27.5f, 5, 3, 550, isSetExp);
+                SetProps(55, 5, 3, 550, isSetExp);
                 ADManager._instance.onEvent("level10");
                 break;
             case 11:
-                SetProps(120, 32.5f, 12, 6, 640, isSetExp);
+                SetProps(120, 12, 6, 640, isSetExp);
                 break;
             case 12:
-                SetProps(120, 31.25f, 12, 6, 640, isSetExp);
+                SetProps(120, 12, 6, 640, isSetExp);
                 break;
             case 13:
-                SetProps(120, 30f, 12, 6, 840, isSetExp);
+                SetProps(120, 12, 6, 840, isSetExp);
                 break;
             case 14:
-                SetProps(120, 26.25f, 12, 6, 960, isSetExp);
+                SetProps(120, 12, 6, 960, isSetExp);
                 break;
             case 15:
-                SetProps(120, 31.25f, 12, 6, 1060, isSetExp);
+                SetProps(120, 12, 6, 1060, isSetExp);
                 ADManager._instance.onEvent("level15");
                 break;
             case 16:
-                SetProps(120, 31.25f, 12, 6, 1146, isSetExp);
+                SetProps(120, 12, 6, 1146, isSetExp);
                 break;
             case 17:
-                SetProps(120, 31.25f, 12, 6, 1233, isSetExp);
+                SetProps(120, 12, 6, 1233, isSetExp);
                 break;
             case 18:
-                SetProps(120, 28.75f, 12, 6, 1321, isSetExp);
+                SetProps(120, 12, 6, 1321, isSetExp);
                 break;
             case 19:
-                SetProps(120, 31.25f, 15, 6, 1440, isSetExp);
+                SetProps(120, 15, 6, 1440, isSetExp);
                 break;
             case 20:
-                SetProps(120, 52.5f, 15, 6, 1700, isSetExp);
+                SetProps(120, 15, 6, 1700, isSetExp);
                 ADManager._instance.onEvent("level20");
                 break;
             case 21:
-                SetProps(200, 60, 25, 15, 1860, isSetExp);
+                SetProps(200, 25, 15, 1860, isSetExp);
                 break;
             case 22:
-                SetProps(200, 67.5f, 25, 15, 2090, isSetExp);
+                SetProps(200, 25, 15, 2090, isSetExp);
                 break;
             case 23:
-                SetProps(200, 57.5f, 25, 15, 2320, isSetExp);
+                SetProps(200, 25, 15, 2320, isSetExp);
                 break;
             case 24:
-                SetProps(200, 66.25f, 25, 15, 2440, isSetExp);
+                SetProps(200, 25, 15, 2440, isSetExp);
                 break;
             case 25:
-                SetProps(200, 60, 25, 15, 2575, isSetExp);
+                SetProps(200, 25, 15, 2575, isSetExp);
                 ADManager._instance.onEvent("level25");
                 break;
             case 26:
-                SetProps(200, 58.75f, 25, 15, 2740, isSetExp);
+                SetProps(200, 25, 15, 2740, isSetExp);
                 break;
             case 27:
-                SetProps(200, 61.25f, 25, 15, 2926, isSetExp);
+                SetProps(200, 25, 15, 2926, isSetExp);
                 break;
             case 28:
-                SetProps(200, 58.75f, 25, 15, 3090, isSetExp);
+                SetProps(200, 25, 15, 3090, isSetExp);
                 break;
             case 29:
-                SetProps(200, 66.25f, 25, 15, 3220, isSetExp);
+                SetProps(200, 25, 15, 3220, isSetExp);
                 break;
             case 30:
-                SetProps(200, 127.5f, 25, 15, 3494, isSetExp);
+                SetProps(200, 25, 15, 3494, isSetExp);
                 ADManager._instance.onEvent("level30");
                 break;
             case 31:
-                SetProps(350, 133.5f, 55, 35, 3726, isSetExp);
+                SetProps(350, 55, 35, 3726, isSetExp);
                 break;
             case 32:
-                SetProps(350, 132.5f, 55, 35, 4040, isSetExp);
+                SetProps(350, 55, 35, 4040, isSetExp);
                 break;
             case 33:
-                SetProps(350, 130f, 55, 35, 4313, isSetExp);
+                SetProps(350, 55, 35, 4313, isSetExp);
                 break;
             case 34:
-                SetProps(350, 135, 55, 35, 4586, isSetExp);
+                SetProps(350, 55, 35, 4586, isSetExp);
                 break;
             case 35:
-                SetProps(350, 142.5f, 55, 35, 4860, isSetExp);
+                SetProps(350, 55, 35, 4860, isSetExp);
                 ADManager._instance.onEvent("level35");
                 break;
             case 36:
-                SetProps(350, 141.25f, 55, 35, 5132, isSetExp);
+                SetProps(350, 55, 35, 5132, isSetExp);
                 break;
             case 37:
-                SetProps(350, 145, 55, 35, 5405, isSetExp);
+                SetProps(350, 55, 35, 5405, isSetExp);
                 break;
             case 38:
-                SetProps(350, 146.25f, 55, 35, 5678, isSetExp);
+                SetProps(350, 55, 35, 5678, isSetExp);
                 break;
             case 39:
-                SetProps(350, 171.25f, 55, 35, 5951, isSetExp);
+                SetProps(350, 55, 35, 5951, isSetExp);
                 break;
             case 40:
-                SetProps(350, 301.25f, 55, 35, 6440, isSetExp);
+                SetProps(350, 55, 35, 6440, isSetExp);
                 ADManager._instance.onEvent("level40");
                 break;
             case 41:
-                SetProps(600, 296.25f, 130, 60, 7440, isSetExp);
+                SetProps(600, 130, 60, 7440, isSetExp);
                 break;
             case 42:
-                SetProps(600, 293.25f, 130, 60, 7800, isSetExp);
+                SetProps(600, 130, 60, 7800, isSetExp);
                 break;
             case 43:
-                SetProps(600, 292.5f, 130, 60, 8160, isSetExp);
+                SetProps(600, 130, 60, 8160, isSetExp);
                 break;
             case 44:
-                SetProps(600, 288.75f, 130, 60, 8520, isSetExp);
+                SetProps(600, 130, 60, 8520, isSetExp);
                 break;
             case 45:
-                SetProps(600, 302.5f, 130, 60, 8880, isSetExp);
+                SetProps(600, 130, 60, 8880, isSetExp);
                 ADManager._instance.onEvent("level45");
                 break;
             case 46:
-                SetProps(600, 319.25f, 130, 60, 9240, isSetExp);
+                SetProps(600, 130, 60, 9240, isSetExp);
                 break;
             case 47:
-                SetProps(600, 330.25f, 130, 60, 9600, isSetExp);
+                SetProps(600, 130, 60, 9600, isSetExp);
                 break;
             case 48:
-                SetProps(600, 311.25f, 130, 60, 10320, isSetExp);
+                SetProps(600, 130, 60, 10320, isSetExp);
                 break;
             case 49:
-                SetProps(600, 333.5f, 130, 60, 11520, isSetExp);
+                SetProps(600, 130, 60, 11520, isSetExp);
                 break;
             case 50:
-                SetProps(900, 366.25f, 250, 95, 12550, isSetExp);
+                SetProps(900, 250, 95, 12550, isSetExp);
                 ADManager._instance.onEvent("level50");
                 break;
             case 51:
-                SetProps(900, 369.25f, 250, 95, 13550, isSetExp);
+                SetProps(900, 250, 95, 13550, isSetExp);
                 break;
             case 52:
-                SetProps(900, 370.25f, 250, 95, 14590, isSetExp);
+                SetProps(900, 250, 95, 14590, isSetExp);
                 break;
             case 53:
-                SetProps(900, 388.5f, 250, 95, 15890, isSetExp);
+                SetProps(900, 250, 95, 15890, isSetExp);
                 break;
             case 54:
-                SetProps(900, 370.75f, 250, 95, 16780, isSetExp);
+                SetProps(900, 250, 95, 16780, isSetExp);
                 break;
             case 55:
-                SetProps(900, 360.5f, 250, 95, 17990, isSetExp);              
+                SetProps(900, 250, 95, 17990, isSetExp);
                 break;
             case 56:
-                SetProps(900, 380.25f, 250, 95, 18880, isSetExp);
+                SetProps(900, 250, 95, 18880, isSetExp);
                 break;
             case 57:
-                SetProps(900, 375.25f, 250, 95, 19970, isSetExp);
+                SetProps(900, 250, 95, 19970, isSetExp);
                 break;
             case 58:
-                SetProps(900, 365.25f, 250, 95, 20860, isSetExp);
+                SetProps(900, 250, 95, 20860, isSetExp);
                 break;
             case 59:
-                SetProps(900, 390.5f, 250, 95, 21520, isSetExp);
+                SetProps(900, 250, 95, 21520, isSetExp);
                 break;
         }
     }
 
-    void SetProps(float _hp, float _hpReceiveRate, float _atk, float _def, float _maxExp, bool isSetExp = false)
+    void SetProps(int _hp, int _atk, int _def, int _maxExp, bool isSetExp = false)
     {
         if (isSetExp == false)
         {
             maxHp += _hp;
-            hp = maxHp;
-            hpReceiveRate += _hpReceiveRate;
+            hp = maxHp;         
             atkValue += _atk;
             def += _def;          
         }

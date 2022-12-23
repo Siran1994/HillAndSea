@@ -18,10 +18,9 @@ public class MonsterData
     public QualityType monsterType;//怪物等级
     public string name;   //名字   
     public string describe;//描述    
-    public float hp;//初始血量
-    public float hpReceiveRate;//恢复速度
-    public float atkValue;//攻击力
-    public float def;//防御   
+    public int hp;//初始血量 
+    public int atkValue;//攻击力
+    public int def;//防御   
     public float runSpeed;//奔跑速度  
     public float originalScale = 1f;//初始比例大小 
     public float gdModeScale = 4f;//吃鸡模式比例大小

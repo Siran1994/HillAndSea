@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Lightting : MonoBehaviour
 {
-    public float FoxAtk = 5000f;
+    public int FoxAtk = 5000;
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -12,11 +12,11 @@ public class Lightting : MonoBehaviour
                             Quaternion.identity);
 
 
-            float damage = 0;
+            int damage = 0;
             if (FoxAtk < PlayerTable.Instance.def)
-                damage = FoxAtk * Random.Range(0.85f, 1.15f);
+                damage = (int)(FoxAtk * Random.Range(0.85f, 1.15f));
             else
-                damage = (FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f);
+                damage = (int)((FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

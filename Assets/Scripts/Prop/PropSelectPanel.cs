@@ -113,12 +113,12 @@ public class PropSelectPanel : MonoBehaviour
     public void addProp(CardInfo[] cardInfos,int index)
     {       
         PlayerTable.Instance.atkValue +=
-            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * cardInfos[index].addAtk;
+            (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * cardInfos[index].addAtk);
         PlayerTable.Instance.def +=
-            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def * cardInfos[index].addDef;
+            (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def * cardInfos[index].addDef);
         PlayerTable.Instance.maxHp +=
-            PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * cardInfos[index].addHpMax;
-        Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
+            (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * cardInfos[index].addHpMax);
+      
 
         PlayerTable.Instance.originalScale += cardInfos[index].addVolume;
         PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
@@ -131,7 +131,9 @@ public class PropSelectPanel : MonoBehaviour
 
         PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
         if (PropData.reduceSkillCD >= 0.8f)
-            PropData.reduceSkillCD = 0.8f;        
+            PropData.reduceSkillCD = 0.8f;
+        PlayerPrefs.SetInt("TarPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
+        Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
     }
     public void ShowSelectUi(int index)
     {

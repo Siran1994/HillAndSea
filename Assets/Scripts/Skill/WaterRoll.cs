@@ -57,12 +57,11 @@ public class WaterRoll : MonoBehaviour
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                             new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                             Quaternion.identity);
-
-            float damage = 0;
+            int damage = 0;
             if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                damage = JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f);
+                damage = (int)(JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
             else
-                damage = (JuKun.Instance.bossAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f);
+                damage = (int)((JuKun.Instance.bossAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

@@ -72,8 +72,7 @@ public class PlayerCtrl : MonoBehaviour
     }
     public void InitInfo(bool IsPlayScaleAni = false)
     {        
-        RunSpeed = PlayerTable.Instance.runSpeed;
-        PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+        RunSpeed = PlayerTable.Instance.runSpeed;     
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);       
         if (PlayerModel.name == "巨鲲(Clone)") //狮鹫(Clone)
             PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
@@ -153,13 +152,13 @@ public class PlayerCtrl : MonoBehaviour
             if (interval >= 3)
             {
                 interval = 0;
-                PlayerTable.Instance.hp += PlayerTable.Instance.hpReceiveRate * 0.3f;
+                PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.15f);
                 if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
                 {
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.hpReceiveRate * 0.3f) + "</color>", transform.position, Color.white, AniType.Recover);
+                HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.15f) + "</color>", transform.position, Color.white, AniType.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }
@@ -311,7 +310,7 @@ public class PlayerCtrl : MonoBehaviour
         isAtkCD = true;
     }
 
-    public void UpdatePlayerHp(float damage)
+    public void UpdatePlayerHp(int damage)
     {
         if (isGod == false)
         {

@@ -55,8 +55,7 @@ public class BookPanel : MonoBehaviour
     string currentClipName;
     int currentIndex;
     Sprite currentMask;
-    float lastHp, lastAtk, lastDef, lastHpRes;
-    float nextHp, nextAtk, nextDef, nextHpRes;
+    int currentHp, currentAtk, currentDef;
     void Start()
     {
         CloseBtn.onClick.AddListener(delegate
@@ -98,26 +97,18 @@ public class BookPanel : MonoBehaviour
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
             {
                 gameObject.SetActive(false);
+                PlayerPrefs.SetInt("OriPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));             
+                currentHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
+                currentAtk = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue;
+                currentDef = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def;
+                PlayerTable.Instance.hp -= currentHp;
+                PlayerTable.Instance.atkValue -= currentAtk;
+                PlayerTable.Instance.def -= currentDef;
+                PlayerTable.Instance.maxHp -= currentHp;
+
                 PlayerTable.Instance.stateType = TmpmonsterPool.stateType;
 
-                Messenger.Broadcast("ChangeModel", currentIndex);
-                nextHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
-                nextAtk = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue;
-                nextDef = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def;
-                nextHpRes = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hpReceiveRate;
-                var str3 = "目标怪物血量" + nextHp + "\n" +
-                         "目标怪物攻击" + nextAtk + "\n" +
-                         "目标怪物防御" + nextDef + "\n" +
-                         "目标怪物恢复" + nextHpRes + "\n";
-                Debug.Log(str3);
-
-                SetRoleProp();
-
-                var str = "出战后血量" + PlayerTable.Instance.hp + "\n" +
-                          "出战后攻击" + PlayerTable.Instance.atkValue + "\n" +
-                          "出战后防御" + PlayerTable.Instance.def + "\n" +
-                          "出战后恢复" + PlayerTable.Instance.hpReceiveRate + "\n";
-                Debug.Log(str);
+                Messenger.Broadcast("ChangeModel", currentIndex);//角色出战 
             });
             PlayerCtrl.Instance.isGod = false;           
         });
@@ -244,40 +235,10 @@ public class BookPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        var str1 = "当前血量" + PlayerTable.Instance.hp + "\n" +
-                    "当前攻击" + PlayerTable.Instance.atkValue + "\n" +
-                    "当前防御" + PlayerTable.Instance.def + "\n" +
-                    "当前恢复" + PlayerTable.Instance.hpReceiveRate + "\n";
-        Debug.Log(str1);
-        
-        lastHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
-        lastAtk = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue;
-        lastDef = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def;
-        lastHpRes = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hpReceiveRate;
-
-        var str2 = "当前怪物血量" + lastHp + "\n" +
-                     "当前怪物攻击" + lastAtk + "\n" +
-                     "当前怪物防御" + lastDef + "\n" +
-                     "当前怪物恢复" + lastHpRes + "\n";
-        Debug.Log(str2);
-
         CheckPlayerState();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }
-
-    void SetRoleProp()//出战后设置玩家属性
-    {
-        PlayerTable.Instance.hp -= nextHp;
-        PlayerTable.Instance.atkValue -= nextAtk;
-        PlayerTable.Instance.def -= nextDef;
-        PlayerTable.Instance.hpReceiveRate -= nextHpRes;
-
-        PlayerTable.Instance.hp += nextHp - lastHp;
-        PlayerTable.Instance.atkValue += nextAtk - lastAtk;
-        PlayerTable.Instance.def += nextDef - lastDef;
-        PlayerTable.Instance.hpReceiveRate += nextHpRes - lastHpRes;
-    }
+    }   
 
     void ShowClipList(int index)//展示异兽碎片列表
     {

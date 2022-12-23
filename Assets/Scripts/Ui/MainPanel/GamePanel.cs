@@ -14,6 +14,7 @@ public class GamePanel : MonoBehaviour
     public Text classText;
     public Text lvText;
     public Text powerText;
+    public PowerUpTips powerUpTips;
 
     [Header("怪物属性")]
     public GameObject MonsterInfoObj;
@@ -55,7 +56,7 @@ public class GamePanel : MonoBehaviour
         UpDatePlayerInfo();
         Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});//播放受击动画
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
-        Messenger.AddListener("UpdatePlayerExp", (float exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
+        Messenger.AddListener("UpdatePlayerExp", (int exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息      
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
@@ -92,13 +93,17 @@ public class GamePanel : MonoBehaviour
             classText.text = PlayerTable.Instance.classInfo;
 
         nameText.text = PlayerTable.Instance.monsterName;
-        lvText.text = PlayerTable.Instance.lv.ToString();
+        lvText.text = PlayerTable.Instance.lv.ToString();       
         hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-        hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
+        hpText.text = (int)PlayerTable.Instance.hp + "/" + (int)PlayerTable.Instance.maxHp;
         hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
         expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-        expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
+        expText.text = "经验: " + (int)PlayerTable.Instance.exp + "/" + (int)PlayerTable.Instance.maxExp + " ("
             + (int)(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
+
+        powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);       
+        if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))
+            powerUpTips.ShowPowerChange(PlayerPrefs.GetInt("OriPower", 0), PlayerPrefs.GetInt("TarPower", 0));
     }
    
     private void UpdatePlayerHp()//更新玩家血量
@@ -122,7 +127,7 @@ public class GamePanel : MonoBehaviour
     public static float rate = 1f;
     int tmpLv = 0;
     int count = 0;
-    void CheckExp(float exp)
+    void CheckExp(int exp)
     {
         if (exp > PlayerTable.Instance.maxExp)
         {
@@ -132,7 +137,7 @@ public class GamePanel : MonoBehaviour
             PlayerTable.Instance.LvUp(tmpLv, true);
             PlayerTable.Instance.exp = exp;           
             expProgress.DOFillAmount(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
-            expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
+            expText.text = "经验: " + (int)PlayerTable.Instance.exp + "/" + (int)PlayerTable.Instance.maxExp + " ("
             + (int)(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
@@ -151,7 +156,7 @@ public class GamePanel : MonoBehaviour
         }       
     }
    
-    private void UpdatePlayerExp(float exp)//更新经验值
+    private void UpdatePlayerExp(int exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
         GameManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
@@ -253,32 +258,32 @@ public class GamePanel : MonoBehaviour
              });
         }
     }
+ 
 
     void ChangeModel(int index)
     {
         Destroy(PlayerCtrl.Instance.PlayerModel);
+
         PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);
 
         PlayerCtrl.Instance.InitInfo(true);
 
         PlayerCtrl.Instance.canMove = true;
 
-        Messenger.Broadcast("BigUpSuccess");
+        Messenger.Broadcast("BigUpSuccess");       
 
-        UpDatePlayerInfo();
+        PlayerPrefs.SetInt("TarPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
 
-        ShowClassInfo(
-            PlayerTable.Instance.monsterName,
-            PlayerTable.Instance.classInfo,
-            PlayerTable.Instance.describe);
+        UpDatePlayerInfo();//更新异兽信息
+
+        ShowClassInfo(PlayerTable.Instance.monsterName, PlayerTable.Instance.classInfo, PlayerTable.Instance.describe);//展示异兽介绍
 
         TimeManager.DelayCallBack(1f, delegate
         {
             if (PlayerTable.Instance.classInfo == "猛兽")
                 Messenger.Broadcast("ShowSkillTip");
-        });
+        });       
     }
-
     public void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
     {
         if (!ClassInfoObj.activeInHierarchy)

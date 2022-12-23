@@ -254,8 +254,7 @@ public class GameManager : MonoBehaviour
 
         if (lv >= 1 && lv <= 10)
         {
-            PlayerTable.Instance.lv = 1;
-            PlayerTable.Instance.hpReceiveRate = 50;          
+            PlayerTable.Instance.lv = 1;                  
             PlayerTable.Instance.maxExp = 80;
             PlayerTable.Instance.maxHp = 400;
             PlayerTable.Instance.atkValue = 35;
@@ -263,8 +262,7 @@ public class GameManager : MonoBehaviour
         }
         else if (lv >= 11 && lv <= 20)
         {          
-            PlayerTable.Instance.lv = 11;
-            PlayerTable.Instance.hpReceiveRate = 240;          
+            PlayerTable.Instance.lv = 11;           
             PlayerTable.Instance.maxExp = 640;
             PlayerTable.Instance.maxHp = 2400;
             PlayerTable.Instance.atkValue = 190;
@@ -272,8 +270,7 @@ public class GameManager : MonoBehaviour
         }
         else if (lv >= 21 && lv <= 30)
         {           
-            PlayerTable.Instance.lv = 21;
-            PlayerTable.Instance.hpReceiveRate = 590;           
+            PlayerTable.Instance.lv = 21;          
             PlayerTable.Instance.maxExp = 1710;
             PlayerTable.Instance.maxHp = 5900;
             PlayerTable.Instance.atkValue = 619;
@@ -281,8 +278,7 @@ public class GameManager : MonoBehaviour
         }
         else if (lv >= 31 && lv <= 40)
         {            
-            PlayerTable.Instance.lv = 31;
-            PlayerTable.Instance.hpReceiveRate = 1500;           
+            PlayerTable.Instance.lv = 31;            
             PlayerTable.Instance.maxExp = 3450;
             PlayerTable.Instance.maxHp = 15000;
             PlayerTable.Instance.atkValue = 1500;
@@ -290,8 +286,7 @@ public class GameManager : MonoBehaviour
         }
         else if (lv >= 41 && lv <= 50)
         {            
-            PlayerTable.Instance.lv = 41;
-            PlayerTable.Instance.hpReceiveRate = 3550;           
+            PlayerTable.Instance.lv = 41;                
             PlayerTable.Instance.maxExp = 6200;
             PlayerTable.Instance.maxHp = 35500;
             PlayerTable.Instance.atkValue = 3700;
@@ -303,8 +298,7 @@ public class GameManager : MonoBehaviour
                 PlayerTable.Instance.lv = 51;
             else
                 PlayerTable.Instance.lv -= 10;
-
-            PlayerTable.Instance.hpReceiveRate = 5800;            
+              
             PlayerTable.Instance.maxExp = 18100;
             PlayerTable.Instance.hp = 58000;
             PlayerTable.Instance.atkValue = 6100;
