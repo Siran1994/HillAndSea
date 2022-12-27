@@ -47,7 +47,6 @@ public class HatchItem : MonoBehaviour
                         });
             }           
         });
-
         EggSelectBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -81,6 +80,12 @@ public class HatchItem : MonoBehaviour
                     ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
                     break;
             }                              
+        });
+        //新手引导部分
+        TimeManager.DelayCallBack(0.8f, delegate
+        {
+            if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0 && btnIndex == 0)
+                Messenger.Broadcast("EnterUserGuide", ConfirmBtn, false);
         });
     }
 

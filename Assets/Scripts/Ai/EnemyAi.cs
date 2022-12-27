@@ -72,14 +72,14 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.hp *= 1.1f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
                 currentEnemyInfo.atkValue *= 1.1f;
-                currentEnemyInfo.exp *= 1.1f;
+               // currentEnemyInfo.exp *= 1.1f;
                 break;
             case 1.2f:
                 currentEnemyInfo.lv += 2;
                 currentEnemyInfo.hp *= 1.2f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
                 currentEnemyInfo.atkValue *= 1.2f;
-                currentEnemyInfo.exp *= 1.2f;
+               // currentEnemyInfo.exp *= 1.2f;
                 break;
         }
         #region ³Ô¼¦Ä£Ê½

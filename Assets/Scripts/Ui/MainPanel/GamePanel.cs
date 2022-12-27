@@ -5,7 +5,7 @@ public class GamePanel : MonoBehaviour
 {
     [Header("玩家属性")]
     public Image HeadProtrait;
-    public Image hurtProgress;
+ //   public Image hurtProgress;
     public Image hpProgress;
     public Text hpText;
     public Image expProgress;
@@ -94,13 +94,14 @@ public class GamePanel : MonoBehaviour
 
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = PlayerTable.Instance.lv.ToString();       
-        hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+        //血量
+        hpProgress.fillAmount = (float)PlayerTable.Instance.hp / (float)PlayerTable.Instance.maxHp;
         hpText.text = (int)PlayerTable.Instance.hp + "/" + (int)PlayerTable.Instance.maxHp;
-        hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
-        expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-        expText.text = "经验: " + (int)PlayerTable.Instance.exp + "/" + (int)PlayerTable.Instance.maxExp + " ("
-            + (int)(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
-
+        //经验值  
+        expProgress.fillAmount = (float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp;
+        expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
+            + (int)(((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp) * 100) + "%)";
+        //战力
         powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);       
         if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))
             powerUpTips.ShowPowerChange(PlayerPrefs.GetInt("OriPower", 0), PlayerPrefs.GetInt("TarPower", 0));
@@ -111,16 +112,12 @@ public class GamePanel : MonoBehaviour
         if (GameManager.Instance.isGodWarMode)
         {            
             hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
-            if (hurtProgress.fillAmount != hpProgress.fillAmount)
-                hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
         }
         else
         {
-            hpProgress.fillAmount = PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
-            if (hurtProgress.fillAmount != hpProgress.fillAmount)
-                hurtProgress.DOFillAmount(hpProgress.fillAmount, 1f).SetEase(Ease.OutCubic);
+            hpProgress.fillAmount = (float)PlayerTable.Instance.hp / (float)PlayerTable.Instance.maxHp;
+            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
         }              
     }
   
@@ -136,9 +133,9 @@ public class GamePanel : MonoBehaviour
             count += 1;           
             PlayerTable.Instance.LvUp(tmpLv, true);
             PlayerTable.Instance.exp = exp;           
-            expProgress.DOFillAmount(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
+            expProgress.DOFillAmount((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp, 0.5f);
             expText.text = "经验: " + (int)PlayerTable.Instance.exp + "/" + (int)PlayerTable.Instance.maxExp + " ("
-            + (int)(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
+            + (int)(((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp) * 100) + "%)";
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
@@ -168,16 +165,16 @@ public class GamePanel : MonoBehaviour
         else
         {
             PlayerTable.Instance.exp += exp;          
-            expProgress.DOFillAmount(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
+            expProgress.DOFillAmount((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp, 0.5f);
             expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-             + (int)(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
+              + (int)(((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp) * 100) + "%)";
             if (PlayerTable.Instance.exp >= PlayerTable.Instance.maxExp)
             {
                 var extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
                 PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
-                expProgress.fillAmount = PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
+                expProgress.fillAmount = (float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp;
                 expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-                + (int)(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";                
+                + (int)(((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp) * 100) + "%)";
                 if (expProgress.fillAmount >= 1)//升级
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2),
@@ -187,9 +184,9 @@ public class GamePanel : MonoBehaviour
                     {
                         LvUpPanel.LvUp(0);
                         MusicManager.Instance.PlaySound(3);
-                        expProgress.fillAmount = extraExp / PlayerTable.Instance.maxExp;
+                        expProgress.fillAmount = (float)extraExp / (float)PlayerTable.Instance.maxExp;
                         expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-                         + (int)(PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";                       
+                         + (int)(((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp) * 100) + "%)";
                         PlayerTable.Instance.exp = extraExp;
                         Destroy(effct, 2f);
                     });

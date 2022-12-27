@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
     public BookPanel bookPanel;
     //背包界面
     public BagSystem bagPanel;
+    //副本通关奖励界面
+    public BossRewardPanel bossRewardPanel;
     //技能选择界面
     public GameObject SkillselectPanel;
     //拾取物界面
@@ -59,6 +61,7 @@ public class GameManager : MonoBehaviour
         BossFightPanel.gameObject.SetActive(false);
         itemPanel.gameObject.SetActive(false);
         selectPanel.gameObject.SetActive(false);
+        bossRewardPanel.gameObject.SetActive(false);
         SkillselectPanel.SetActive(true);
     }   
 
@@ -245,7 +248,7 @@ public class GameManager : MonoBehaviour
         TimeManager.DelayCallBack(1f, delegate
         {
             PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-            Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f));
+            Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f)));
         });
     }
     public void DeadPunishment(int lv)//死亡惩罚

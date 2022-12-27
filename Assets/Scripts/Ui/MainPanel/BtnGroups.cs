@@ -31,11 +31,27 @@ public class BtnGroups : MonoBehaviour
         #endregion
         Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
         Messenger.AddListener("BigUpSuccess", delegate { UICanvasControllerInput.Instance.SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
+        Messenger.AddListener("EnableHatchSystem", delegate
+         {
+             HatchBtn.gameObject.SetActive(true);
+             PlayerPrefs.SetInt("EnableHatchSystem", 1);
+             //新手引导部分
+             TimeManager.DelayCallBack(0.5f, delegate
+             {
+                 if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+                     Messenger.Broadcast("EnterUserGuide", HatchBtn, false);
+             });            
+         });
        
         if (PlayerTable.Instance.lv >= 10)
             SkillSelectBtn.gameObject.SetActive(true);
         else
-            SkillSelectBtn.gameObject.SetActive(false);        
+            SkillSelectBtn.gameObject.SetActive(false);
+
+        if (PlayerPrefs.GetInt("EnableHatchSystem", 0) == 0)
+            HatchBtn.gameObject.SetActive(false);
+        else
+            HatchBtn.gameObject.SetActive(true);
     }
     void Start()
     {

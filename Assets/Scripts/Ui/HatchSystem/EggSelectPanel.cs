@@ -89,7 +89,14 @@ public class EggSelectPanel : MonoBehaviour
                 CoinGetBtn.gameObject.SetActive(false);
                 ConfirmBtn.gameObject.SetActive(true);
             }
-        });      
+        });
+
+        //新手引导部分
+        TimeManager.DelayCallBack(0.8f, delegate
+        {
+            if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+                Messenger.Broadcast("EnterUserGuide", ConfirmBtn, false);
+        });
     }
 
     public void FindEggByName(string name)

@@ -273,7 +273,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             isIn = false;
                             isCanEat = false;
                             PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                            Messenger.Broadcast("UpdatePlayerExp", PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f));
+                            Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f)));
                         });
                         DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统   
                         break;
@@ -325,8 +325,9 @@ public class PlayerModelCtrl : MonoBehaviour
                         switch (CurrentEnemy.enemyType)
                         {
                             case EnemyType.巨鲲:
-                                DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, 23f, colliders[0].transform.position.z),
-                                    OtherSetting.Instance.IkunrateList);
+                                // DropManager.Instance.EggDropOut(new Vector3(colliders[0].transform.position.x, 23f, colliders[0].transform.position.z),
+                                //OtherSetting.Instance.IkunrateList);
+                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     ADManager._instance.onEvent("defeatFourthBoss");
@@ -335,7 +336,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 });
                                 break;
                             case EnemyType.九尾:
-                                DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.FoxrateList);
+                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
@@ -353,7 +354,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 });
                                 break;
                             case EnemyType.刑天:
-                                DropManager.Instance.EggDropOut(colliders[0].transform.position,OtherSetting.Instance.SkyHitrateList);
+                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔兵刑天</color>!");
@@ -367,14 +368,14 @@ public class PlayerModelCtrl : MonoBehaviour
                                 });
                                 break;
                             case EnemyType.人参果树精:
-                                DropManager.Instance.EggDropOut(colliders[0].transform.position, OtherSetting.Instance.TreeBossrateList);
+                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>万年人参果树精</color>!");
                                     PlayerPrefs.SetInt("TreeBossIsDead", 1);
                                     TimeManager.DelayCallBack(1f, delegate
                                     {
-                                        GameManager.Instance.GameOver();                                       
+                                        //GameManager.Instance.GameOver();                                       
                                     });
                                 });
                                 break;
@@ -399,30 +400,33 @@ public class PlayerModelCtrl : MonoBehaviour
                                     switch (CurrentBoss.enemyType)
                                     {
                                         case EnemyType.巨蝎:
-                                            DropManager.Instance.EggDropOut(CurrentBoss.transform.position,OtherSetting.Instance.ScorpionrateList);
+                                            //DropManager.Instance.EggDropOut(CurrentBoss.transform.position,OtherSetting.Instance.ScorpionrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatFirstBoss");
                                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔鏖巨蝎</color>!");
                                                 PlayerPrefs.SetInt("ScoIsDead", 1);
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo);
                                             });
                                             break;
                                         case EnemyType.血猿:
-                                            DropManager.Instance.EggDropOut(CurrentBoss.transform.position, OtherSetting.Instance.MonkeyrateList);
+                                            //DropManager.Instance.EggDropOut(CurrentBoss.transform.position, OtherSetting.Instance.MonkeyrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatSecondBoss");
                                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>齐天巨猿</color>!");
                                                 PlayerPrefs.SetInt("ApeIsDead", 1);
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo);
                                             });
                                             break;
                                         case EnemyType.火龙:
-                                            DropManager.Instance.EggDropOut(CurrentBoss.transform.position, OtherSetting.Instance.DragonrateList);
+                                            //DropManager.Instance.EggDropOut(CurrentBoss.transform.position, OtherSetting.Instance.DragonrateList);
                                             TimeManager.DelayCallBack(1f, delegate
                                             {
                                                 ADManager._instance.onEvent("defeatThirdBoss");
                                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>炼狱魔龙</color>!");
                                                 PlayerPrefs.SetInt("DarIsDead", 1);
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo);
                                             });
                                             break;
                                     }

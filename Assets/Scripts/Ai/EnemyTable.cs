@@ -38,7 +38,7 @@ public struct EnemyInfo
     public float hp;
     public float maxHp;   
     public float atkValue;   
-    public float exp;   
+    public int exp;   
     public int territorialLimits;
     public int safeDistance;
     public float atkDis;   

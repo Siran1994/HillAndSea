@@ -275,7 +275,7 @@ public class SceneCtrl : MonoBehaviour
             if (PlayerPrefs.GetInt("JXHA", 0) == 0)
             {
                 JXHA.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>苣薢海岸</color>的怪物已刷新,击败将获得更多经验!");
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>苣薢海岸</color>的怪物已刷新,击败将获得更多经验!",3);
             }
         }
         if (lv >= 16 && lv < 21)
@@ -283,7 +283,7 @@ public class SceneCtrl : MonoBehaviour
             if (PlayerPrefs.GetInt("ZHD", 0) == 0)
             {
                 ZHD.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>征皇岛</color>的怪物已刷新,击败将获得更多经验!");
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>征皇岛</color>的怪物已刷新,击败将获得更多经验!",3);
             }
         }
         if (lv >= 21 && lv < 26)
@@ -291,7 +291,7 @@ public class SceneCtrl : MonoBehaviour
             if (PlayerPrefs.GetInt("HKPY", 0) == 0)
             {
                 HKPY.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>壶口平原</color>的怪物已刷新,击败将获得更多经验!");
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>壶口平原</color>的怪物已刷新,击败将获得更多经验!",3);
             }
         }
         if (lv >= 26 && lv < 31)
@@ -299,7 +299,7 @@ public class SceneCtrl : MonoBehaviour
             if (PlayerPrefs.GetInt("FYP", 0) == 0)
             {
                 FYP.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>枫叶坡</color>的怪物已刷新,击败将获得更多经验!");
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>枫叶坡</color>的怪物已刷新,击败将获得更多经验!",3);
             }
         }
         if (lv >= 31 && lv < 41)
@@ -307,7 +307,7 @@ public class SceneCtrl : MonoBehaviour
             if (PlayerPrefs.GetInt("PYG", 0) == 0)
             {
                 PYG.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>泙源港</color>的怪物已刷新,击败将获得更多经验!");
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>泙源港</color>的怪物已刷新,击败将获得更多经验!",3);
             }
         }
         if (lv >= 41)
@@ -315,7 +315,7 @@ public class SceneCtrl : MonoBehaviour
             if (PlayerPrefs.GetInt("WLY", 0) == 0)
             {
                 WLY.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>卧龙崖</color>的怪物已刷新,击败将获得更多经验!");
+                GameManager.Instance.ShowMissonTips("<color=#ffff00>卧龙崖</color>的怪物已刷新,击败将获得更多经验!",3);
             }
         }
     }
@@ -359,6 +359,12 @@ public class SceneCtrl : MonoBehaviour
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
+                    //新手引导部分
+                    TimeManager.DelayCallBack(0.8f, delegate
+                     {
+                         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+                             Messenger.Broadcast("EnterUserGuide", GameManager.Instance.BossFightPanel.EnterBtn, false);
+                     });                   
                 });
                 break;
             case 21:

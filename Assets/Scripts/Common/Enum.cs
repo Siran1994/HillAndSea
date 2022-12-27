@@ -215,3 +215,17 @@ public enum BossSceneId
     人参果树精
 }
 
+public enum TaskItemType
+{
+    金币,
+    经验丹,
+    妖丹,
+    攻击丹,
+    防御丹,
+    治愈丹,
+    金灵珠,
+    木灵珠,
+    水灵珠,
+    火灵珠,
+    土灵珠
+}
