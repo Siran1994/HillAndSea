@@ -30,7 +30,13 @@ public class HatchItem : MonoBehaviour
                 AdIcon.gameObject.SetActive(true);
                 StateInfo.SetActive(true);
 
-                float t = EggTable.Instance.eggInfos[index].hatchTime;
+                float t;
+                //新手引导部分
+                if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+                    t = 1;
+                else
+                    t = EggTable.Instance.eggInfos[index].hatchTime;
+
                 tween = DOTween.To(() => t, x => t = x, 0, t)
                         .SetEase(Ease.Linear)
                         .OnUpdate(delegate
@@ -105,6 +111,12 @@ public class HatchItem : MonoBehaviour
                 break;
             case "火龙蛋":
                 tmpIndex = 3;
+                break;
+            case "碧炎蛋":
+                tmpIndex = 4;
+                break;
+            case "结晶蛋":
+                tmpIndex = 5;
                 break;
         }
         return tmpIndex;

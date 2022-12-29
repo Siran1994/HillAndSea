@@ -9,7 +9,7 @@ public class BtnGroups : MonoBehaviour
     public Button OnLineBtn;//在线奖励
     public Button SetBtn;//设置按钮
     public Button ChallengeBtn;//Boss挑战
-    public GameObject ChallengeTip;
+  
     public Button SkillSelectBtn;//技能选择  
     public Button HatchBtn;//孵蛋
     public Button BookBtn;//图鉴
@@ -20,8 +20,7 @@ public class BtnGroups : MonoBehaviour
     float totalTime = 180;
 
     void Init()
-    {
-        ChallengeTip.SetActive(false);
+    {      
         #region 吃鸡模式
         Messenger.AddListener("EnterGDMode", (bool isGDMode) => 
         {           
@@ -29,12 +28,14 @@ public class BtnGroups : MonoBehaviour
             GDModeUi.SetActive(isGDMode);
         });
         #endregion
-        Messenger.AddListener("BossChallenge", delegate { ChallengeTip.SetActive(true); });
+       
         Messenger.AddListener("BigUpSuccess", delegate { UICanvasControllerInput.Instance.SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
-        Messenger.AddListener("EnableHatchSystem", delegate
+        //解锁孵化和背包系统
+        Messenger.AddListener("EnableHatchSystemAndBagSystem", delegate
          {
              HatchBtn.gameObject.SetActive(true);
-             PlayerPrefs.SetInt("EnableHatchSystem", 1);
+             BagBtn.gameObject.SetActive(true);
+             PlayerPrefs.SetInt("EnableHatchSystemAndBagSystem", 1);
              //新手引导部分
              TimeManager.DelayCallBack(0.5f, delegate
              {
@@ -42,16 +43,39 @@ public class BtnGroups : MonoBehaviour
                      Messenger.Broadcast("EnterUserGuide", HatchBtn, false);
              });            
          });
+        //解锁图鉴系统
+        Messenger.AddListener("EnableBookSystem",delegate 
+        {
+            BookBtn.gameObject.SetActive(true);
+            PlayerPrefs.SetInt("EnableBookSystem", 1);
+            //新手引导部分
+            TimeManager.DelayCallBack(0.5f, delegate
+            {
+                if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+                    Messenger.Broadcast("EnterUserGuide", BookBtn, false);
+            });
+        });
        
         if (PlayerTable.Instance.lv >= 10)
             SkillSelectBtn.gameObject.SetActive(true);
         else
             SkillSelectBtn.gameObject.SetActive(false);
 
-        if (PlayerPrefs.GetInt("EnableHatchSystem", 0) == 0)
+        if (PlayerPrefs.GetInt("EnableHatchSystemAndBagSystem", 0) == 0)
+        {
             HatchBtn.gameObject.SetActive(false);
+            BagBtn.gameObject.SetActive(false);
+        }
         else
+        {
             HatchBtn.gameObject.SetActive(true);
+            BagBtn.gameObject.SetActive(true);
+        }           
+
+        if (PlayerPrefs.GetInt("EnableBookSystem", 0) == 0)
+            BookBtn.gameObject.SetActive(false);
+        else
+            BookBtn.gameObject.SetActive(true);           
     }
     void Start()
     {
@@ -64,9 +88,7 @@ public class BtnGroups : MonoBehaviour
         });
         ChallengeBtn.onClick.AddListener(delegate//Boss挑战
         {
-            MusicManager.Instance.PlaySound(12);
-            ChallengeTip.SetActive(false);
-            GameManager.Instance.BossFightPanel.BtnEffect.SetActive(false);
+            MusicManager.Instance.PlaySound(12);           
             PlayerCtrl.Instance.isGod = true;
         });
         SkillSelectBtn.onClick.AddListener(delegate//技能选择

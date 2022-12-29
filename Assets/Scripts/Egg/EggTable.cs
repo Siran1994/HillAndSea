@@ -30,10 +30,7 @@ public class EggTable : ScriptableObject
     }
     public int GetEggCount(string _eggname)
     {
-        if (_eggname == "»€—“µ∞")
-            return PlayerPrefs.GetInt(_eggname, 1);
-        else
-            return PlayerPrefs.GetInt(_eggname, 0);
+        return PlayerPrefs.GetInt(_eggname, 0);
     }
     public void SetEggCount(string _eggname, int num = 0)
     {

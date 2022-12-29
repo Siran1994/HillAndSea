@@ -32,6 +32,7 @@ public class EggOpen : MonoBehaviour
         {
             Card.gameObject.SetActive(false);
             callback();
+            MusicManager.Instance.PlaySound(37);
         });
     }
     void Start()
@@ -53,17 +54,35 @@ public class EggOpen : MonoBehaviour
 
     IEnumerator PlayDrawCardAni(bool isOver)
     {
-        CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggIndex].qualityType);
-        CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);
-        yield return new WaitForSeconds(0.5f);
-        Destroy(Lootbox);
-        Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
-        CardAni(delegate
-        {           
-            Messenger.Broadcast("ShowClipsReward", HatchSystem.Instance.EggIndex, isOver);
-            if (isOver)
-                Destroy(Lootbox);
-        });
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+        {
+            CheckType(QualityType.神话);
+            CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);
+            yield return new WaitForSeconds(0.5f);
+            Destroy(Lootbox);
+            Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
+            CardAni(delegate
+            {
+                Messenger.Broadcast("ShowClipsReward", 2, isOver);
+                if (isOver)
+                    Destroy(Lootbox);
+            });
+        }
+        else
+        {
+            CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggIndex].qualityType);
+            CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);
+            yield return new WaitForSeconds(0.5f);
+            Destroy(Lootbox);
+            Lootbox = Instantiate(IconPrefabs[1], transform.position, transform.rotation);
+            CardAni(delegate
+            {
+                Messenger.Broadcast("ShowClipsReward", HatchSystem.Instance.EggIndex, isOver);
+                if (isOver)
+                    Destroy(Lootbox);
+            });
+        }           
     }
 
     IEnumerator PlayIcon()
@@ -77,31 +96,24 @@ public class EggOpen : MonoBehaviour
 	}	
 
 	public void SetupVfx ()//设置品质特效
-    {		
-        switch (HatchSystem.Instance.EggIndex)
+    {
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
-            case 0:             
-                EggMates[0].mainTexture = EggOver[0];
-                EggMates[1].mainTexture = EggBroken[0];
-                break;
-            case 1:               
-                EggMates[0].mainTexture = EggOver[1];
-                EggMates[1].mainTexture = EggBroken[1];
-                break;
-            case 2:              
-                EggMates[0].mainTexture = EggOver[2];
-                EggMates[1].mainTexture = EggBroken[2];
-                break;
-            case 3:              
-                EggMates[0].mainTexture = EggOver[3];
-                EggMates[1].mainTexture = EggBroken[3];
-                break;
+            EggMates[0].mainTexture = EggOver[3];
+            EggMates[1].mainTexture = EggBroken[3];
         }
+        else
+        {
+            EggMates[0].mainTexture = EggOver[HatchSystem.Instance.EggIndex];
+            EggMates[1].mainTexture = EggBroken[HatchSystem.Instance.EggIndex];           
+        }
+         
         Lootbox = Instantiate(IconPrefabs[0], transform.position+new Vector3(0,0,0.06f), transform.rotation);
     }
 
     private void OnEnable()
-    {       
+    {
         SetupVfx();
         isOpened = false;
         if (isOpened == false)
@@ -140,5 +152,6 @@ public class EggOpen : MonoBehaviour
                 Destroy(Instantiate(EffectPrefabs[3], transform.position, transform.rotation), 2);
                 break;
         }
+        MusicManager.Instance.PlaySound(36);
     }
 }

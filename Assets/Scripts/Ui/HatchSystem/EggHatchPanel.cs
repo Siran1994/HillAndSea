@@ -38,7 +38,15 @@ public class EggHatchPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
             Messenger.Broadcast("ResetEgg");
-            TempList.Clear();            
+            TempList.Clear();
+
+            //新手引导部分
+            if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+            {
+                GameManager.Instance.hatchPanel.gameObject.SetActive(false);
+                Messenger.Broadcast("EnableBookSystem");
+            }
+               
         });
     }
 
@@ -61,6 +69,11 @@ public class EggHatchPanel : MonoBehaviour
     private void OnEnable()
     {
         Init();
+        MusicManager.Instance.PlayMusic(9, 0);
+    }
+    private void OnDisable()
+    {
+        MusicManager.Instance.PlayMusic(1, 0);
     }
 
     List<Sprite> TmpClipList = new List<Sprite>(4);
@@ -72,64 +85,124 @@ public class EggHatchPanel : MonoBehaviour
 
         RoleInfo.gameObject.SetActive(true);       
         animator.Play("GetClip");
-        //暂时不能抽取刑天       
-        int index = eggIndex == 3 ? Random.Range(1, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length) : Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length);
-        clipIcon.sprite = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipIcon;
-        TmpClipList.Add(clipIcon.sprite);
-
-        var _clipName = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipName;
-        clipName.text = _clipName;
-        ShowQuality(EggTable.Instance.eggInfos[eggIndex].clipInfos[index].qualityType);
-        int getCount = Random.Range(1, 4);
-        GetCountTxt.text = "x" + getCount;
-        EggTable.Instance.SetClipCount(_clipName, getCount);
-        TempList.Add(getCount);
-
-        if (PlayerPrefs.GetInt(_clipName + "UnLocked", 0) == 0)
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
-            var currentCount = EggTable.Instance.GetClipCount(_clipName);
-            var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
-            collectProgress.fillAmount = currentCount / maxCount;
-            collectProgressTxt.text = currentCount + "/" + maxCount;
+            clipIcon.sprite = EggTable.Instance.eggInfos[2].clipInfos[3].clipIcon;
+            TmpClipList.Add(clipIcon.sprite);
+            clipName.text = "巨蝎";
+            ShowQuality(QualityType.神话);
+            int getCount = 2;
+            GetCountTxt.text = "x" + getCount;
+            EggTable.Instance.SetClipCount("巨蝎", getCount);
+            TempList.Add(getCount);
 
-            if (currentCount > maxCount)
+            if (PlayerPrefs.GetInt("巨蝎" + "UnLocked", 0) == 0)
             {
-                TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+                var currentCount = EggTable.Instance.GetClipCount("巨蝎");
+                var maxCount = EggTable.Instance.eggInfos[2].clipInfos[3].MaxCount;
+                collectProgress.fillAmount = currentCount / maxCount;
+                collectProgressTxt.text = currentCount + "/" + maxCount;
 
-                EggTable.Instance.SetClipCount(_clipName, -(currentCount - maxCount));
+                if (currentCount > maxCount)
+                {
+                    TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[2].clipInfos[3].clipPrice;
+
+                    EggTable.Instance.SetClipCount("巨蝎", -(currentCount - maxCount));
+                }
+            }
+            else
+            {
+                collectProgress.fillAmount = 1;
+                collectProgressTxt.text = "当前异兽已解锁!";
+                TotalCoin += getCount * EggTable.Instance.eggInfos[2].clipInfos[3].clipPrice;
+            }
+
+            TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
+            if (isOver)
+            {
+                TimeManager.DelayCallBack(1.5f, delegate
+                {
+                    ShowClipList();
+                    TimeManager.DelayCallBack(1, delegate
+                    {
+                        if (TotalCoin > 0)
+                        {
+                            Tips.gameObject.SetActive(true);
+                            PlayerTable.Instance.coin += (int)TotalCoin;
+                            Messenger.Broadcast("UpdateCoin");
+                            tip.text = "已将多余妖兽碎片炼化\n" + "获得<color=#ffb761>" + TotalCoin + "</color>妖丹";
+                            TotalCoin = 0;
+                        }
+                        CloseBtn.gameObject.SetActive(true);
+                    });
+                    TimeManager.DelayCallBack(4f, delegate
+                    {
+                        Tips.gameObject.SetActive(false);
+                    });
+                });
             }
         }
         else
-        {
-            collectProgress.fillAmount = 1;
-            collectProgressTxt.text = "当前异兽已解锁!";
-            TotalCoin += getCount * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
-        }            
+        {                
+            int index = Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length);
+            clipIcon.sprite = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipIcon;
+            TmpClipList.Add(clipIcon.sprite);
 
-        TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false);});
-        if (isOver)
-        {
-            TimeManager.DelayCallBack(1.5f, delegate
+            var _clipName = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipName;
+            clipName.text = _clipName;
+            ShowQuality(EggTable.Instance.eggInfos[eggIndex].clipInfos[index].qualityType);
+            int getCount = Random.Range(3, 6);//单次抽取数量3-6
+            GetCountTxt.text = "x" + getCount;
+            EggTable.Instance.SetClipCount(_clipName, getCount);
+            TempList.Add(getCount);
+
+            if (PlayerPrefs.GetInt(_clipName + "UnLocked", 0) == 0)
             {
-                ShowClipList();
-                TimeManager.DelayCallBack(1, delegate
+                var currentCount = EggTable.Instance.GetClipCount(_clipName);
+                var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
+                collectProgress.fillAmount = currentCount / maxCount;
+                collectProgressTxt.text = currentCount + "/" + maxCount;
+
+                if (currentCount > maxCount)
                 {
-                    if (TotalCoin > 0)
+                    TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+
+                    EggTable.Instance.SetClipCount(_clipName, -(currentCount - maxCount));
+                }
+            }
+            else
+            {
+                collectProgress.fillAmount = 1;
+                collectProgressTxt.text = "当前异兽已解锁!";
+                TotalCoin += getCount * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+            }
+
+            TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
+            if (isOver)
+            {
+                TimeManager.DelayCallBack(1.5f, delegate
+                {
+                    ShowClipList();
+                    TimeManager.DelayCallBack(1, delegate
                     {
-                        Tips.gameObject.SetActive(true);
-                        PlayerTable.Instance.coin += (int)TotalCoin;
-                        Messenger.Broadcast("UpdateCoin");
-                        tip.text = "已将多余妖兽碎片炼化\n" + "获得<color=#ffb761>" + TotalCoin + "</color>妖丹";
-                        TotalCoin = 0;                        
-                    }
-                    CloseBtn.gameObject.SetActive(true);
-                });                
-                TimeManager.DelayCallBack(4f, delegate
-                {                  
-                    Tips.gameObject.SetActive(false);
+                        if (TotalCoin > 0)
+                        {
+                            Tips.gameObject.SetActive(true);
+                            PlayerTable.Instance.coin += (int)TotalCoin;
+                            Messenger.Broadcast("UpdateCoin");
+                            tip.text = "已将多余妖兽碎片炼化\n" + "获得<color=#ffb761>" + TotalCoin + "</color>妖丹";
+                            TotalCoin = 0;
+                        }
+                        CloseBtn.gameObject.SetActive(true);
+                    });
+                    TimeManager.DelayCallBack(4f, delegate
+                    {
+                        Tips.gameObject.SetActive(false);
+                    });
                 });
-            });
-        }
+            }
+        }           
     }
 
     void ShowQuality(QualityType qualityType)//碎片品质展示
@@ -159,6 +232,7 @@ public class EggHatchPanel : MonoBehaviour
         {
             clips[i].sprite = TmpClipList[i];
             clipCounts[i].text = TempList[i].ToString();
+            MusicManager.Instance.PlaySound(38);
         }
         TmpClipList.Clear();       
     }

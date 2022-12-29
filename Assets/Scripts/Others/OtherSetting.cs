@@ -50,19 +50,4 @@ public class OtherSetting : ScriptableObject
     public string[] Tips;
     [Header("Éñµ°µôÂä¸ÅÂÊ")]
     public List<float> EggrateList=new List<float>();
-    [Header("¾ŞĞ·µôÂä¸ÅÂÊ")]
-    public List<float> ScorpionrateList = new List<float>();
-    [Header("¾ŞÔ³µôÂä¸ÅÂÊ")]
-    public List<float> MonkeyrateList = new List<float>();
-    [Header("»ğÁúµôÂä¸ÅÂÊ")]
-    public List<float>  DragonrateList = new List<float>();
-    [Header("¾ŞöïµôÂä¸ÅÂÊ")]
-    public List<float> IkunrateList = new List<float>();
-    [Header("¾ÅÎ²µôÂä¸ÅÂÊ")]
-    public List<float> FoxrateList = new List<float>();
-    [Header("ĞÌÌìµôÂä¸ÅÂÊ")]
-    public List<float> SkyHitrateList = new List<float>();
-    [Header("Ê÷¾«µôÂä¸ÅÂÊ")]
-    public List<float> TreeBossrateList = new List<float>();
-
 }

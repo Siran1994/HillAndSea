@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class BornPoint : MonoBehaviour
@@ -10,7 +9,7 @@ public class BornPoint : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             HudTip.SetActive(false);
-            PlayerPrefs.SetInt(PointName, 1);
+            PlayerPrefs.SetInt(PointName, 1);           
         }
     }
 }

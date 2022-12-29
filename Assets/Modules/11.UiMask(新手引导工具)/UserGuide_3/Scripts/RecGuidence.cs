@@ -26,7 +26,7 @@ public class RecGuidence : MonoBehaviour
 
     private float _currentOffsetY = 0f;
 
-    private float _shrinkTime = 0.1f;
+    private float _shrinkTime = 0.3f;
 
     public Canvas canvas;
     public GuidanceEventPenetrate _eventPenetrate;
@@ -40,12 +40,11 @@ public class RecGuidence : MonoBehaviour
     }
 
     private void OnEnable()
-    {
-       
+    {       
         if (_eventPenetrate!=null)
         {
-            _eventPenetrate.SetTargetImage(Target);
-        }       
+            _eventPenetrate.SetTargetImage(Target);           
+        }        
 
         Target.rectTransform.GetWorldCorners(_corners);
 

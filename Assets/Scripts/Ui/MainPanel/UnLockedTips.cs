@@ -1,18 +1,22 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UnLockedTips : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public Image bg;
+    public Image Icon;
+    public Text title;
+    public Text content;
 
-    // Update is called once per frame
-    void Update()
+
+    public void ShowUnLockedTips(string _title, string _content)
     {
-        
+        gameObject.SetActive(true);
+        title.text = _title;
+        content.text = _content;
+        TimeManager.DelayCallBack(1, delegate
+        {
+            gameObject.SetActive(false);
+        });
     }
 }

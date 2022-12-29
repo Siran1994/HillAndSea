@@ -194,7 +194,8 @@ public enum EggType
     ĞşÚ¤µ°,
     ÁÛ¼×µ°,
     »ğÁúµ°,  
-    Òş²Øµ°,
+    ±ÌÑ×µ°,
+    ½á¾§µ°
 }
 public enum DropType
 {
@@ -218,8 +219,7 @@ public enum BossSceneId
 public enum TaskItemType
 {
     ½ğ±Ò,
-    ¾­Ñéµ¤,
-    Ñıµ¤,
+    ¾­Ñéµ¤,  
     ¹¥»÷µ¤,
     ·ÀÓùµ¤,
     ÖÎÓúµ¤,

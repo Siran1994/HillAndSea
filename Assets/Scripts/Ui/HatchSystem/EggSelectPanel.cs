@@ -30,7 +30,11 @@ public class EggSelectPanel : MonoBehaviour
     public int CurrentIndex;//目标蛋ID
     private void Start()
     {
-        SetEggInfo(0);
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+            SetEggInfo(3);
+        else
+            SetEggInfo(0);
 
         for (int i = 0; i < Eggs.Length; i++)
         {
@@ -118,6 +122,14 @@ public class EggSelectPanel : MonoBehaviour
                 Eggs[3].isOn = true;
                 SetEggInfo(3);
                 break;
+            case "碧炎蛋":
+                Eggs[4].isOn = true;
+                SetEggInfo(4);
+                break;
+            case "结晶蛋":
+                Eggs[5].isOn = true;
+                SetEggInfo(5);
+                break;
         }
     }
 
@@ -138,7 +150,11 @@ public class EggSelectPanel : MonoBehaviour
     {
         EggIcon.sprite = EggTable.Instance.eggInfos[index].EggIcon;
         EggSmallIcon.sprite = EggTable.Instance.eggInfos[index].EggSmallIcon;
-        EggName.text = EggTable.Instance.eggInfos[index].name;
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+            EggName.text = "砂纹蛋";
+        else
+            EggName.text = EggTable.Instance.eggInfos[index].name;
         HatchTime.text = "消耗时间: " + EggTable.Instance.eggInfos[index].hatchTime + "秒";
         EggPrice.text = EggTable.Instance.eggInfos[index].eggPrice.ToString();
 
@@ -160,21 +176,11 @@ public class EggSelectPanel : MonoBehaviour
 
         for (int i = 0; i < EggTable.Instance.eggInfos[index].clipInfos.Length; i++)//展示当前宝箱的所有碎片
         {
-            if (index == 3 && i == 0)//剔除刑天
-            {
-                ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
-                ClipList[i].gameObject.name = EggTable.Instance.eggInfos[index].clipInfos[i].clipName;
-                ClipList[i].gameObject.SetActive(false);
-            }
-            else
-            { 
-                ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
-                ClipList[i].gameObject.name = EggTable.Instance.eggInfos[index].clipInfos[i].clipName;
-                ClipList[i].gameObject.SetActive(true);
+            ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
+            ClipList[i].gameObject.name = EggTable.Instance.eggInfos[index].clipInfos[i].clipName;
+            ClipList[i].gameObject.SetActive(true);
 
-                SetClipInfo(ClipList[i].gameObject, EggTable.Instance.eggInfos[index].clipInfos[i]);
-            }
-           
+            SetClipInfo(ClipList[i].gameObject, EggTable.Instance.eggInfos[index].clipInfos[i]);
         }
         if (ClipList.Length > EggTable.Instance.eggInfos[index].clipInfos.Length)
         {
@@ -241,6 +247,20 @@ public class EggSelectPanel : MonoBehaviour
                 if (EggTable.Instance.GetEggCount("火龙蛋") <= 0)
                     EggTable.Instance.SetEggCount("火龙蛋", 0);
                 EggCount.text = "持有数量: " + EggTable.Instance.GetEggCount("火龙蛋");
+                break;
+            case 4://碧炎蛋
+                if (isOnlyShow == false)
+                    EggTable.Instance.SetEggCount("碧炎蛋", 1);
+                if (EggTable.Instance.GetEggCount("碧炎蛋") <= 0)
+                    EggTable.Instance.SetEggCount("碧炎蛋", 0);
+                EggCount.text = "持有数量: " + EggTable.Instance.GetEggCount("碧炎蛋");
+                break;
+            case 5://结晶蛋
+                if (isOnlyShow == false)
+                    EggTable.Instance.SetEggCount("结晶蛋", 1);
+                if (EggTable.Instance.GetEggCount("结晶蛋") <= 0)
+                    EggTable.Instance.SetEggCount("结晶蛋", 0);
+                EggCount.text = "持有数量: " + EggTable.Instance.GetEggCount("结晶蛋");
                 break;
         }
     }

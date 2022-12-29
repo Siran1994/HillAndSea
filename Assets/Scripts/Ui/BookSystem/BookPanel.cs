@@ -2,7 +2,6 @@ using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
 public class BookPanel : MonoBehaviour
 {
     [Header("碎片列表")]
@@ -129,7 +128,18 @@ public class BookPanel : MonoBehaviour
              currentClipName = clipName;             
          });
 
-        ShowClipList(0);        
+        ShowClipList(0);
+
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+        {
+            FindCilpByName("巨蝎");
+            RoleMask.sprite= PlayerTable.Instance.H_Pool.Monsters[6].Mask;
+            TimeManager.DelayCallBack(0.5f, delegate
+             {
+                 Messenger.Broadcast("EnterUserGuide", AdGetBtn, true);
+             });            
+        }
     }
 
     public void FindCilpByName(string name)

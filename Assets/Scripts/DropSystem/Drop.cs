@@ -92,6 +92,14 @@ public class Drop : MonoBehaviour
                                 EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>»ðÁúµ°x1</color>!", 3);
                                 break;
+                            case "±ÌÑ×µ°(Clone)":
+                                EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!", 4);
+                                break;
+                            case "½á¾§µ°(Clone)":
+                                EggTable.Instance.SetEggCount("½á¾§µ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>½á¾§µ°x1</color>!", 5);
+                                break;
                         }
                         Destroy(gameObject);
                     });

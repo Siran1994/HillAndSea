@@ -4,8 +4,7 @@ using DG.Tweening;
 public class GamePanel : MonoBehaviour
 {
     [Header("玩家属性")]
-    public Image HeadProtrait;
- //   public Image hurtProgress;
+    public Image HeadProtrait; 
     public Image hpProgress;
     public Text hpText;
     public Image expProgress;
@@ -42,8 +41,13 @@ public class GamePanel : MonoBehaviour
 
     [Header("升级界面")]
     public PropSelectPanel LvUpPanel;
-    public Animation hitAnim;   
+    public Animation hitAnim;
 
+    [Header("解锁提示")]
+    public UnLockedTips UnLockedTips;
+
+    [Header("等级解锁提示")]
+    public LvTips lvTips;
     public void Awake()
     {
         MonsterInfoObj.SetActive(false);      

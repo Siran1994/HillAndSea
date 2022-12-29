@@ -178,7 +178,7 @@ public class SceneCtrl : MonoBehaviour
                 RenderSettings.fog = false;
                 break;
             case BossSceneId.人参果树精:
-                BossSceneSet(TreeBossScene, TreeBossStartPos, 5, false, 7);
+                BossSceneSet(TreeBossScene, TreeBossStartPos, 5, false, 8);
                 CameraCtrl.Instance._cinemachineTargetYaw = 180;
                 RenderSettings.fog = true;
                 break;
@@ -236,11 +236,11 @@ public class SceneCtrl : MonoBehaviour
             FoxSceneDoor.SetActive(false);
 
         //正式版记得修改
-        if (PlayerTable.Instance.lv >= 51 && PlayerPrefs.GetInt("FireSwordEnable", 0) == 1)
+        if (PlayerTable.Instance.lv >= 51)
             GandDSceneDoor.SetActive(true);
         else
             GandDSceneDoor.SetActive(true);
-        if (PlayerTable.Instance.lv >= 55 && PlayerPrefs.GetInt("SkyHitIsDead", 0) == 1)
+        if (PlayerTable.Instance.lv >= 55)
             SkySceneDoor.SetActive(true);
         else
             SkySceneDoor.SetActive(true);
@@ -325,11 +325,11 @@ public class SceneCtrl : MonoBehaviour
     public void LvEvent(int lv)
     {
         if (BigScene.activeInHierarchy)
-        {
-            ShowLandTip(lv);
+        {        
             ShowBossComing(lv);
             ShowEggComing(lv);            
             ShowBossChallgePanel(lv);
+            GameManager.Instance.gamePanel.lvTips.ShowLvTips(lv);
         }       
     }
     public void ShowBossComing(int lv)
@@ -353,14 +353,12 @@ public class SceneCtrl : MonoBehaviour
         switch (lv)
         {
             case 11:
-                DesertSceneDoor.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>魔鏖巨蝎</color>已出现,请前往传送门挑战!");
-                Messenger.Broadcast("BossChallenge");
+                DesertSceneDoor.SetActive(true);               
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
                     //新手引导部分
-                    TimeManager.DelayCallBack(0.8f, delegate
+                    TimeManager.DelayCallBack(1f, delegate
                      {
                          if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
                              Messenger.Broadcast("EnterUserGuide", GameManager.Instance.BossFightPanel.EnterBtn, false);
@@ -368,36 +366,28 @@ public class SceneCtrl : MonoBehaviour
                 });
                 break;
             case 21:
-                ForestSceneDoor.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>齐天巨猿</color>已出现,请前往传送门挑战!");
-                Messenger.Broadcast("BossChallenge");
+                ForestSceneDoor.SetActive(true);               
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
                 });
                 break;
             case 31:
-                VolcanoSceneDoor.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>炼狱魔龙</color>已出现,请前往传送门挑战!");
-                Messenger.Broadcast("BossChallenge");
+                VolcanoSceneDoor.SetActive(true);               
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
                 });
                 break;
             case 41:
-                SeaSceneDoor.SetActive(true); 
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>噬月巨鲲</color>已出现,请前往传送门挑战!");
-                Messenger.Broadcast("BossChallenge");
+                SeaSceneDoor.SetActive(true);                 
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(3);
                 });
                 break;
             case 51:
-                FoxSceneDoor.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>涂山九尾</color>已出现,请前往传送门挑战!");
-                Messenger.Broadcast("BossChallenge");
+                FoxSceneDoor.SetActive(true);               
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(4);

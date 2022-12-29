@@ -52,7 +52,7 @@ public class BossDoor : MonoBehaviour
                     break;
                 case BossSceneId.天宫:
                     title = "Boss挑战"; 
-                    desc = "是否进入四象天宫挑战四方位神兽?";
+                    desc = "是否进入失落天宫挑战四方位神兽?";
                     EnterBossScene(title, desc);
                     break;
                 case BossSceneId.人参果树精:

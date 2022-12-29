@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-
 public class BossFightPanel : MonoBehaviour
 {
     public Sprite[] BossIcons;
@@ -11,10 +10,7 @@ public class BossFightPanel : MonoBehaviour
     public Transform Node;
 
     public Button ReturnBtn;
-    public Button EnterBtn;
-
-    public GameObject BossFightBtn;
-    public GameObject BtnEffect;
+    public Button EnterBtn;   
     private void Start()
     {
         Bg.DOFade(0, 0.2f);
@@ -25,8 +21,7 @@ public class BossFightPanel : MonoBehaviour
             gameObject.transform.DOScale(Vector3.zero, 0.5f)
             .OnComplete(delegate
             {
-                gameObject.SetActive(true);
-                BtnEffect.SetActive(true);
+                gameObject.SetActive(true);                
             });
             MusicManager.Instance.PlaySound(16);
         });
