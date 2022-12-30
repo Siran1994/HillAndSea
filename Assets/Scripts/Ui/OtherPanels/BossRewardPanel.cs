@@ -45,11 +45,11 @@ public class BossRewardPanel : MonoBehaviour
                     EggTable.Instance.SetEggCount(Item3Name.text, 1);
                     break;
                 case EnemyType.ÐÌÌì:
-                    EggTable.Instance.SetClipCount("ÐÌÌì", 6);
+                    EggTable.Instance.SetClipCount("ÐÌÌì", 20);
                     EggTable.Instance.SetEggCount(Item2Name.text, 1);
                     break;
                 case EnemyType.ÈË²Î¹ûÊ÷¾«:
-                    EggTable.Instance.SetClipCount("²»»¯¹Ç", 6);
+                    EggTable.Instance.SetClipCount("²»»¯¹Ç",20);
                     EggTable.Instance.SetEggCount(Item2Name.text, 1);
                     break;               
             }
@@ -78,11 +78,11 @@ public class BossRewardPanel : MonoBehaviour
                     EggTable.Instance.SetEggCount(Item2Name.text, 1);                    
                     break;
                 case EnemyType.ÐÌÌì:
-                    EggTable.Instance.SetClipCount("ÐÌÌì", 3);
+                    EggTable.Instance.SetClipCount("ÐÌÌì", 10);
                     EggTable.Instance.SetEggCount(Item2Name.text, 1);
                     break;
                 case EnemyType.ÈË²Î¹ûÊ÷¾«:
-                    EggTable.Instance.SetClipCount("²»»¯¹Ç", 3);
+                    EggTable.Instance.SetClipCount("²»»¯¹Ç", 10);
                     EggTable.Instance.SetEggCount(Item2Name.text, 1);
                     break;
             }
@@ -145,8 +145,8 @@ public class BossRewardPanel : MonoBehaviour
                 Item2Name.text = "ÈÛÑÒµ°";
                 ExpTxt.text = "5000";
 
-                Item3.sprite = RewardItemIcon[4];
-                Item3Name.text = "±ÌÑ×µ°";
+                Item3.sprite = RewardItemIcon[1];
+                Item3Name.text = "ÐþÚ¤µ°";
                 AddCoinTxt.text = "10000";
                 break;
             case EnemyType.»ðÁú:
@@ -155,8 +155,8 @@ public class BossRewardPanel : MonoBehaviour
                 CoinTxt.text = "4000";
 
                 Item2.gameObject.SetActive(true);
-                Item2.sprite = RewardItemIcon[4];
-                Item2Name.text = "±ÌÑ×µ°";
+                Item2.sprite = RewardItemIcon[2];
+                Item2Name.text = "ÁÛ¼×µ°";
                 ExpTxt.text = "10000";
 
                 Item3.sprite = RewardItemIcon[3];
@@ -164,8 +164,8 @@ public class BossRewardPanel : MonoBehaviour
                 AddCoinTxt.text = "15000";
                 break;
             case EnemyType.¾Þöï:
-                Item1.sprite = RewardItemIcon[1];
-                Item1Name.text = "ÐþÚ¤µ°";
+                Item1.sprite = RewardItemIcon[3];
+                Item1Name.text = "»ðÁúµ°";
                 CoinTxt.text = "6000";
 
                 Item2.gameObject.SetActive(true);
@@ -173,8 +173,8 @@ public class BossRewardPanel : MonoBehaviour
                 Item2Name.text = "ÁÛ¼×µ°";
                 ExpTxt.text = "20000";
 
-                Item3.sprite = RewardItemIcon[5];
-                Item3Name.text = "½á¾§µ°";
+                Item3.sprite = RewardItemIcon[3];
+                Item3Name.text = "»ðÁúµ°";
                 AddCoinTxt.text = "20000";
                 break;
             case EnemyType.¾ÅÎ²:
@@ -187,36 +187,36 @@ public class BossRewardPanel : MonoBehaviour
                 Item2Name.text = "»ðÁúµ°";
                 ExpTxt.text = "40000";
 
-                Item3.sprite = RewardItemIcon[2];
-                Item3Name.text = "ÁÛ¼×µ°";
+                Item3.sprite = RewardItemIcon[4];
+                Item3Name.text = "±ÌÑ×µ°";
                 AddCoinTxt.text = "30000";
                 break;
             case EnemyType.ÐÌÌì:
                 Item1.sprite = RewardItemIcon[6];
-                Item1Name.text = "ÐÌÌìËéÆ¬x3";
+                Item1Name.text = "ÐÌÌìËéÆ¬x10";
                 CoinTxt.text = "10000";
 
                 Item2.gameObject.SetActive(true);
-                Item2.sprite = RewardItemIcon[3];
-                Item2Name.text = "»ðÁúµ°";
+                Item2.sprite = RewardItemIcon[4];
+                Item2Name.text = "±ÌÑ×µ°";
                 ExpTxt.text = "60000";
 
                 Item3.sprite = RewardItemIcon[6];
-                Item3Name.text = "ÐÌÌìËéÆ¬x3";
+                Item3Name.text = "ÐÌÌìËéÆ¬x10";
                 AddCoinTxt.text = "35000";
                 break;
             case EnemyType.ÈË²Î¹ûÊ÷¾«:
                 Item1.sprite = RewardItemIcon[7];
-                Item1Name.text = "²»»¯¹ÇËéÆ¬x3";
+                Item1Name.text = "²»»¯¹ÇËéÆ¬x10";
                 CoinTxt.text = "10000";
 
                 Item2.gameObject.SetActive(true);
-                Item2.sprite = RewardItemIcon[2];
-                Item2Name.text = "ÁÛ¼×µ°";
+                Item2.sprite = RewardItemIcon[5];
+                Item2Name.text = "½á¾§µ°";
                 ExpTxt.text = "60000";
 
                 Item3.sprite = RewardItemIcon[7];
-                Item3Name.text = "²»»¯¹ÇËéÆ¬x3";
+                Item3Name.text = "²»»¯¹ÇËéÆ¬x10";
                 AddCoinTxt.text = "45000";
                 break;           
         }

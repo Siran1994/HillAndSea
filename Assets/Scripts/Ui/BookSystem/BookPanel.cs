@@ -57,18 +57,20 @@ public class BookPanel : MonoBehaviour
     int currentHp, currentAtk, currentDef;
     void Start()
     {
+        //界面关闭
         CloseBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
             PlayerCtrl.Instance.isGod = false;
         });
+        //视频获取
         AdGetBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);           
             if (currentClipName != null)
             {
-                if (AdGetBtnTxt.text == "解锁")
+                if (AdGetBtnTxt.text == "解锁")//解锁
                 {
                     PlayerPrefs.SetInt(currentClipName + "UnLocked", 1);
                     var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
@@ -89,7 +91,8 @@ public class BookPanel : MonoBehaviour
                     UpdateClipCount();
                 }               
             }
-        });        
+        });   
+        //出战
         FightBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -142,7 +145,7 @@ public class BookPanel : MonoBehaviour
         }
     }
 
-    public void FindCilpByName(string name)
+    public void FindCilpByName(string name)//快速定位
     {
         for (int i = 0; i < PlayerTable.Instance.Y_Pool.Monsters.Length; i++)
         {
@@ -394,65 +397,69 @@ public class BookPanel : MonoBehaviour
         }
     }
 
-    void CheckPlayerState()
+    void CheckPlayerState()//等级解锁
     {
-        switch (PlayerTable.Instance.stateType)
+
+        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 10)
         {
-            case StateType.幼兽:
-                for (int i = 0; i < ClipBtns.Length; i++)
-                {
-                    if (i < 2)
-                        ClipBtns[i].gameObject.SetActive(true);
-                    else
-                        ClipBtns[i].gameObject.SetActive(false);
-                }
-                break;
-            case StateType.猛兽:
-                for (int i = 0; i < ClipBtns.Length; i++)
-                {
-                    if (i < 3)
-                        ClipBtns[i].gameObject.SetActive(true);
-                    else
-                        ClipBtns[i].gameObject.SetActive(false);
-                }
-                break;
-            case StateType.荒兽:
-                for (int i = 0; i < ClipBtns.Length; i++)
-                {
-                    if (i < 4)
-                        ClipBtns[i].gameObject.SetActive(true);
-                    else
-                        ClipBtns[i].gameObject.SetActive(false);
-                }
-                break;
-            case StateType.幻兽:
-                for (int i = 0; i < ClipBtns.Length; i++)
-                {
-                    if (i < 5)
-                        ClipBtns[i].gameObject.SetActive(true);
-                    else
-                        ClipBtns[i].gameObject.SetActive(false);
-                }
-                break;
-            case StateType.神兽:
-                for (int i = 0; i < ClipBtns.Length; i++)
-                {
-                    if (i < 6)
-                        ClipBtns[i].gameObject.SetActive(true);
-                    else
-                        ClipBtns[i].gameObject.SetActive(false);
-                }
-                break;
-            case StateType.真灵:
-                for (int i = 0; i < ClipBtns.Length; i++)
-                {
-                    if (i < 7)
-                        ClipBtns[i].gameObject.SetActive(true);
-                    else
-                        ClipBtns[i].gameObject.SetActive(false);
-                }
-                break;            
+            for (int i = 0; i < ClipBtns.Length; i++)
+            {
+                if (i < 2)
+                    ClipBtns[i].gameObject.SetActive(true);
+                else
+                    ClipBtns[i].gameObject.SetActive(false);
+            }
         }
+        else if (PlayerTable.Instance.lv >= 11 && PlayerTable.Instance.lv <= 20)
+        {
+            for (int i = 0; i < ClipBtns.Length; i++)
+            {
+                if (i < 3)
+                    ClipBtns[i].gameObject.SetActive(true);
+                else
+                    ClipBtns[i].gameObject.SetActive(false);
+            }
+        }
+        else if (PlayerTable.Instance.lv >= 21 && PlayerTable.Instance.lv <= 30)
+        {
+            for (int i = 0; i < ClipBtns.Length; i++)
+            {
+                if (i < 4)
+                    ClipBtns[i].gameObject.SetActive(true);
+                else
+                    ClipBtns[i].gameObject.SetActive(false);
+            }
+        }
+        else if (PlayerTable.Instance.lv >= 31 && PlayerTable.Instance.lv <= 40)
+        {
+            for (int i = 0; i < ClipBtns.Length; i++)
+            {
+                if (i < 5)
+                    ClipBtns[i].gameObject.SetActive(true);
+                else
+                    ClipBtns[i].gameObject.SetActive(false);
+            }
+        }
+        else if (PlayerTable.Instance.lv >= 41 && PlayerTable.Instance.lv <= 50)
+        {
+            for (int i = 0; i < ClipBtns.Length; i++)
+            {
+                if (i < 6)
+                    ClipBtns[i].gameObject.SetActive(true);
+                else
+                    ClipBtns[i].gameObject.SetActive(false);
+            }
+        }
+        else if (PlayerTable.Instance.lv >= 51)
+        {
+            for (int i = 0; i < ClipBtns.Length; i++)
+            {
+                if (i < 7)
+                    ClipBtns[i].gameObject.SetActive(true);
+                else
+                    ClipBtns[i].gameObject.SetActive(false);
+            }
+        }       
     }
     void SetModel(GameObject go)//模型展示
     {

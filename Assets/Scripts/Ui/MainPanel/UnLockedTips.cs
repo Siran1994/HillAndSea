@@ -14,7 +14,7 @@ public class UnLockedTips : MonoBehaviour
         gameObject.SetActive(true);
         title.text = _title;
         content.text = _content;
-        TimeManager.DelayCallBack(1, delegate
+        TimeManager.DelayCallBack(2, delegate
         {
             gameObject.SetActive(false);
         });

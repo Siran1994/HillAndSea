@@ -240,6 +240,7 @@ public class SceneCtrl : MonoBehaviour
             GandDSceneDoor.SetActive(true);
         else
             GandDSceneDoor.SetActive(true);
+
         if (PlayerTable.Instance.lv >= 55)
             SkySceneDoor.SetActive(true);
         else
@@ -267,58 +268,7 @@ public class SceneCtrl : MonoBehaviour
         if (lv > 40)
             return WLY;
         return WLY;
-    }
-    public void ShowLandTip(int lv)
-    {
-        if (lv >= 11 && lv < 16)
-        {
-            if (PlayerPrefs.GetInt("JXHA", 0) == 0)
-            {
-                JXHA.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>苣薢海岸</color>的怪物已刷新,击败将获得更多经验!",3);
-            }
-        }
-        if (lv >= 16 && lv < 21)
-        {
-            if (PlayerPrefs.GetInt("ZHD", 0) == 0)
-            {
-                ZHD.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>征皇岛</color>的怪物已刷新,击败将获得更多经验!",3);
-            }
-        }
-        if (lv >= 21 && lv < 26)
-        {
-            if (PlayerPrefs.GetInt("HKPY", 0) == 0)
-            {
-                HKPY.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>壶口平原</color>的怪物已刷新,击败将获得更多经验!",3);
-            }
-        }
-        if (lv >= 26 && lv < 31)
-        {
-            if (PlayerPrefs.GetInt("FYP", 0) == 0)
-            {
-                FYP.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>枫叶坡</color>的怪物已刷新,击败将获得更多经验!",3);
-            }
-        }
-        if (lv >= 31 && lv < 41)
-        {
-            if (PlayerPrefs.GetInt("PYG", 0) == 0)
-            {
-                PYG.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>泙源港</color>的怪物已刷新,击败将获得更多经验!",3);
-            }
-        }
-        if (lv >= 41)
-        {
-            if (PlayerPrefs.GetInt("WLY", 0) == 0)
-            {
-                WLY.GetComponent<BornPoint>().HudTip.SetActive(true);
-                GameManager.Instance.ShowMissonTips("<color=#ffff00>卧龙崖</color>的怪物已刷新,击败将获得更多经验!",3);
-            }
-        }
-    }
+    }   
     #endregion
 
     #region 特殊事件系统

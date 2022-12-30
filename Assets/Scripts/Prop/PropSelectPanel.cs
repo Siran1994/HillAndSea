@@ -94,9 +94,9 @@ public class PropSelectPanel : MonoBehaviour
         propItems[1].RoleIcon.sprite = propCardTable.RareCardPool[index2].cardIcon;
         propItems[1].RoleDesc.text = propCardTable.RareCardPool[index2].cardDesc;
         propItems[1].index = index2;
-        propItems[1].price = 400 + PlayerTable.Instance.lv * 20;       
+        propItems[1].price = 400 + PlayerTable.Instance.lv * 50;       
         if (PlayerTable.Instance.lv >= 60)
-            propItems[1].price = 1600;
+            propItems[1].price = 3400;
         propItems[1].CoinObj.GetComponentInChildren<Text>().text = propItems[1].price.ToString();
 
         int index3 = Random.Range(0, propCardTable.BestCardPool.Length);
@@ -104,9 +104,9 @@ public class PropSelectPanel : MonoBehaviour
         propItems[2].RoleIcon.sprite = propCardTable.BestCardPool[index3].cardIcon;
         propItems[2].RoleDesc.text = propCardTable.BestCardPool[index3].cardDesc;
         propItems[2].index = index3;
-        propItems[2].price = 600 + PlayerTable.Instance.lv * 40;
+        propItems[2].price = 600 + PlayerTable.Instance.lv * 100;
         if (PlayerTable.Instance.lv >= 60)
-            propItems[2].price = 3000;
+            propItems[2].price = 7200;
         propItems[2].CoinObj.GetComponentInChildren<Text>().text = propItems[2].price.ToString();
     }
 
