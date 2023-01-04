@@ -68,6 +68,14 @@ namespace Lovatto.MiniMap
             if (CircleAreaRect != null) { CircleAreaRect.gameObject.SetActive(false); }
         }
 
+        void FixedUpdate()
+        {
+            if (bl_MiniMap.ActiveMiniMap.isFullScreen)
+                OnInteract(false);
+            else
+                OnInteract(true);
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -288,5 +296,5 @@ namespace Lovatto.MiniMap
         }
 
         public override void SpawnedDelayed(float v) { delay = v; StartCoroutine(FadeIcon()); }
-    }
+    }   
 }

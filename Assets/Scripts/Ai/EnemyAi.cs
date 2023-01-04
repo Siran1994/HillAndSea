@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 public class EnemyAi : BaseAi
 {
-    //[HideInInspector]
+    [HideInInspector]
     [Header("怪物技能")]
     public GameObject skillPre;     
     private Vector3 point;
@@ -53,7 +53,7 @@ public class EnemyAi : BaseAi
                 });
             });
         });
-        //if (GameManager.Instance.isGodWarMode)
+       
         Skill();
     }
     float[] scales = { 1f, 1.1f, 1.2f };
@@ -72,14 +72,16 @@ public class EnemyAi : BaseAi
                 currentEnemyInfo.hp *= 1.1f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
                 currentEnemyInfo.atkValue *= 1.1f;
-               // currentEnemyInfo.exp *= 1.1f;
+                var exp1 = currentEnemyInfo.exp * 1.1f;
+                currentEnemyInfo.exp = (int)exp1;
                 break;
             case 1.2f:
                 currentEnemyInfo.lv += 2;
                 currentEnemyInfo.hp *= 1.2f;
                 currentEnemyInfo.maxHp = currentEnemyInfo.hp;
                 currentEnemyInfo.atkValue *= 1.2f;
-               // currentEnemyInfo.exp *= 1.2f;
+                var exp = currentEnemyInfo.exp * 1.2f;
+                currentEnemyInfo.exp = (int)exp;
                 break;
         }
         #region 吃鸡模式
@@ -111,6 +113,17 @@ public class EnemyAi : BaseAi
             }
         }
         #endregion
+        if (isLord)//精英怪物
+        {
+            currentEnemyInfo.aiName = "精英·" + currentEnemyInfo.aiName;
+            currentEnemyInfo.lv += 5;
+            currentEnemyInfo.hp *= 2f;
+            currentEnemyInfo.maxHp = currentEnemyInfo.hp;
+            currentEnemyInfo.atkValue *= 2f;
+            var exp = currentEnemyInfo.exp * 1.5f;
+            currentEnemyInfo.exp = (int)exp;
+            scale = 1.5f;
+        }
         hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
         transform.localScale *= scale;
@@ -653,9 +666,7 @@ public class EnemyAi : BaseAi
         if (damage > 0)
         {
             if (dissolve)
-            {
                 dissolve.HurtFade();
-            }             
         }
         if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 2)
         {

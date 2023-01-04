@@ -27,6 +27,8 @@ public class BaseAi : MonoBehaviour
     public GameObject OutDoor;
     [HideInInspector]
     public bool isFocusPlayer = false;
+    [HideInInspector]
+    public bool isLord = false;
     [Header("π÷ŒÔ¿‡–Õ")]
     public EnemyType enemyType;
     public float walkSpeed = 6;

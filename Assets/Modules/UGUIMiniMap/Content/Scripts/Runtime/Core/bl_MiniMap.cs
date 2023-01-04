@@ -55,8 +55,8 @@ public sealed class bl_MiniMap : MonoBehaviour
     //Default height to view from, if you need have a static height, just edit this.
     public float DefaultHeight = 30;
     public bool saveZoomInRuntime = false;
-    public float MaxZoom = 80;
-    public float MinZoom = 5;
+    public float MaxZoom = 320;
+    public float MinZoom = 50;
     public float LerpHeight = 8;
     public Sprite PlayerIconSprite;
     public MapShape mapShape = MapShape.Rectangle;
@@ -455,8 +455,7 @@ public sealed class bl_MiniMap : MonoBehaviour
             if (miniMapItems[i] == null) { miniMapItems.RemoveAt(i); continue; }
             miniMapItems[i].OnUpdateItem();
         }
-    }
-
+    }  
     /// <summary>
     /// 
     /// </summary>
