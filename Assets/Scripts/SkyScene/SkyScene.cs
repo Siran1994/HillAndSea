@@ -34,7 +34,7 @@ public class SkyScene : MonoBehaviour
                     break;
                 case 3:
                     GameManager.Instance.ShowMissonTips("完成青龙之试炼(" + Count + "/4)");
-                    TimeLines[4].SetActive(true);
+                    TimeLines[3].SetActive(true);
                     Camere.SetActive(true);
                     break;
             }

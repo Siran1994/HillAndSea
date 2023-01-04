@@ -9348,6 +9348,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 265460279}
   m_CullTransparentMesh: 1
+--- !u!1 &266431469 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 265440100352056298, guid: 1b808e4afc6a6d440a138dd39582042a, type: 3}
+  m_PrefabInstance: {fileID: 335796528}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &266659321
 GameObject:
   m_ObjectHideFlags: 0
@@ -11197,8 +11202,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 265440100352056298, guid: 1b808e4afc6a6d440a138dd39582042a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 959758082679619487, guid: 1b808e4afc6a6d440a138dd39582042a, type: 3}
+      propertyPath: Camera
+      value: 
+      objectReference: {fileID: 549504500}
+    - target: {fileID: 959758082679619487, guid: 1b808e4afc6a6d440a138dd39582042a, type: 3}
+      propertyPath: TimeLine
+      value: 
+      objectReference: {fileID: 266431469}
     - target: {fileID: 3450159570797330774, guid: 1b808e4afc6a6d440a138dd39582042a, type: 3}
       propertyPath: m_Name
       value: TreeBossScene
@@ -14148,6 +14161,10 @@ PrefabInstance:
       propertyPath: m_Target
       value: 
       objectReference: {fileID: 1292910986}
+    - target: {fileID: 4640574250604518246, guid: 1c5218659d0e82f40be6f1a454233b58, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 17.365398
+      objectReference: {fileID: 0}
     - target: {fileID: 4640574251082033819, guid: 1c5218659d0e82f40be6f1a454233b58, type: 3}
       propertyPath: m_SortingOrder
       value: 2
@@ -17842,6 +17859,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &549504500 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 265440099008219177, guid: 1b808e4afc6a6d440a138dd39582042a, type: 3}
+  m_PrefabInstance: {fileID: 335796528}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &551346039
 GameObject:
   m_ObjectHideFlags: 0
@@ -35126,6 +35148,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 145837769345407111, guid: 25f4296a265922040bf25537f2c2f6ff, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4642425095829405844, guid: 25f4296a265922040bf25537f2c2f6ff, type: 3}
       propertyPath: m_RootOrder
       value: 7
@@ -35175,6 +35201,10 @@ PrefabInstance:
       value: SkyScene
       objectReference: {fileID: 0}
     - target: {fileID: 4642425095829405845, guid: 25f4296a265922040bf25537f2c2f6ff, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8769221592798544714, guid: 25f4296a265922040bf25537f2c2f6ff, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
@@ -70961,7 +70991,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6527493211417903585, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6527493211417903586, guid: e0eaf425003755f46b41fad2e062874a, type: 3}
       propertyPath: m_RootOrder

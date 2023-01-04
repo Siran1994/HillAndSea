@@ -64,7 +64,8 @@ public class TrapsManager : MonoBehaviour
         GameObject obj = Instantiate(Eggs[Random.Range(0, Eggs.Length)],PlayerCtrl.Instance.transform.parent);
         obj.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + new Vector3(Random.Range(-RangX, RangX), RangY, Random.Range(-RangZ, RangZ));
         obj.transform.localScale = Vector3.zero;
-        obj.transform.DOScale(Vector3.one * 10, 2f);    
+        obj.transform.DOScale(Vector3.one * 10, 2f);
+        obj.transform.parent = PlayerCtrl.Instance.transform.parent.parent;
     }
     
 }

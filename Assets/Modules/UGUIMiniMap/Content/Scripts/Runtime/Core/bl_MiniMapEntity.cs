@@ -465,6 +465,14 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
         }
     }
 
+    private void OnDisable()
+    {
+        if (MiniMapOwner != null) MiniMapOwner.RemoveItem(this);
+        if (DestroyWithObject)
+        {
+            DestroyIcon(true);
+        }
+    }
     /// <summary>
     /// 
     /// </summary>
