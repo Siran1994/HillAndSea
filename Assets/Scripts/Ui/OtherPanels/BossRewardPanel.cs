@@ -96,20 +96,12 @@ public class BossRewardPanel : MonoBehaviour
         });
     }
 
-
     private void OnEnable()
     {
         PlayerCtrl.Instance.isGod = true;
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }
-
-    private void OnDisable()
-    {
-        //ÐÂÊÖÒýµ¼²¿·Ö
-        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
-            Messenger.Broadcast("EnableHatchSystemAndBagSystem");
-    }
+    }   
     void ClosePanel()
     {
         MusicManager.Instance.PlaySound(12);
@@ -117,112 +109,142 @@ public class BossRewardPanel : MonoBehaviour
         PlayerCtrl.Instance.isGod = false;
     }
 
-    public void ShowRewardPanel(EnemyInfo enemyInfo)
+    public void ShowRewardPanel(EnemyType enemyType)
     {
         gameObject.SetActive(true);
-        currentEnemyType = enemyInfo.enemyType;
-        switch (enemyInfo.enemyType)
+        currentEnemyType = enemyType;
+        switch (enemyType)
         {
             case EnemyType.¾ÞÐ«:
                 Item1.sprite = RewardItemIcon[3];
                 Item1Name.text = "É°ÎÆµ°";
                 CoinTxt.text = "1000";
+                NumFlyAni(0, 1000, CoinTxt);
 
                 Item2.gameObject.SetActive(false);
-                ExpTxt.text = "0";
+                ExpTxt.text = "1500";
+                NumFlyAni(0, 1500, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[0];
                 Item3Name.text = "ÈÛÑÒµ°";
                 AddCoinTxt.text = "6000";
+                NumFlyAni(0, 6000, AddCoinTxt);
                 break;
             case EnemyType.ÑªÔ³:
                 Item1.sprite = RewardItemIcon[0];
                 Item1Name.text = "ÈÛÑÒµ°";
                 CoinTxt.text = "2500";
+                NumFlyAni(0, 2500, CoinTxt);
 
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[0];
                 Item2Name.text = "ÈÛÑÒµ°";
                 ExpTxt.text = "5000";
+                NumFlyAni(0, 5000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[1];
                 Item3Name.text = "ÐþÚ¤µ°";
                 AddCoinTxt.text = "10000";
+                NumFlyAni(0, 10000, AddCoinTxt);
                 break;
             case EnemyType.»ðÁú:
                 Item1.sprite = RewardItemIcon[1];
                 Item1Name.text = "ÐþÚ¤µ°";
                 CoinTxt.text = "4000";
+                NumFlyAni(0, 4000, CoinTxt);
 
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[2];
                 Item2Name.text = "ÁÛ¼×µ°";
                 ExpTxt.text = "10000";
+                NumFlyAni(0, 10000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[3];
                 Item3Name.text = "»ðÁúµ°";
                 AddCoinTxt.text = "15000";
+                NumFlyAni(0, 15000, AddCoinTxt);
                 break;
             case EnemyType.¾Þöï:
                 Item1.sprite = RewardItemIcon[3];
                 Item1Name.text = "»ðÁúµ°";
                 CoinTxt.text = "6000";
+                NumFlyAni(0, 6000, CoinTxt);
 
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[2];
                 Item2Name.text = "ÁÛ¼×µ°";
                 ExpTxt.text = "20000";
+                NumFlyAni(0, 20000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[3];
                 Item3Name.text = "»ðÁúµ°";
                 AddCoinTxt.text = "20000";
+                NumFlyAni(0, 20000, AddCoinTxt);
                 break;
             case EnemyType.¾ÅÎ²:
                 Item1.sprite = RewardItemIcon[2];
                 Item1Name.text = "ÁÛ¼×µ°";
                 CoinTxt.text = "8000";
+                NumFlyAni(0, 8000, CoinTxt);
 
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[3];
                 Item2Name.text = "»ðÁúµ°";
                 ExpTxt.text = "40000";
+                NumFlyAni(0, 40000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[4];
                 Item3Name.text = "±ÌÑ×µ°";
                 AddCoinTxt.text = "30000";
+                NumFlyAni(0, 30000, AddCoinTxt);
                 break;
             case EnemyType.ÐÌÌì:
                 Item1.sprite = RewardItemIcon[6];
                 Item1Name.text = "ÐÌÌìËéÆ¬x10";
                 CoinTxt.text = "10000";
+                NumFlyAni(0, 10000, CoinTxt);
 
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[4];
                 Item2Name.text = "±ÌÑ×µ°";
                 ExpTxt.text = "60000";
+                NumFlyAni(0, 60000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[6];
                 Item3Name.text = "ÐÌÌìËéÆ¬x10";
                 AddCoinTxt.text = "35000";
+                NumFlyAni(0, 35000, AddCoinTxt);
                 break;
             case EnemyType.ÈË²Î¹ûÊ÷¾«:
                 Item1.sprite = RewardItemIcon[7];
                 Item1Name.text = "²»»¯¹ÇËéÆ¬x10";
                 CoinTxt.text = "10000";
+                NumFlyAni(0, 10000, CoinTxt);
 
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[5];
                 Item2Name.text = "½á¾§µ°";
                 ExpTxt.text = "60000";
+                NumFlyAni(0, 60000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[7];
                 Item3Name.text = "²»»¯¹ÇËéÆ¬x10";
                 AddCoinTxt.text = "45000";
+                NumFlyAni(0, 45000, AddCoinTxt);
                 break;           
         }
     }
 
-    
-
-
+    void NumFlyAni(int ori, int tar, Text text)
+    {
+        DOTween.To(() => ori, x => ori = x, tar, 1.5f)
+           .OnUpdate(delegate
+           {
+               text.text = ori.ToString();
+           })
+           .OnComplete(delegate
+           {
+               text.text = tar.ToString();              
+           });
+    }    
 }

@@ -1,37 +1,21 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GDEnemyBorn : MonoBehaviour
 {
-    public GameObject[] EnemyBornList;
+    public EnemyBorn enemyBorn;
     public GameObject[] NorEnemys;
     public GameObject BossBorn;
     public GameObject BossCG;   
     public Camera camera;
-    public Transform FinalPos;
-    int currentIndex = 0;
+    public Transform FinalPos;  
 
     void Init()
-    {
-        BossBorn.SetActive(false);
+    {     
         BossCG.SetActive(false);
-        for (int i = 0; i < NorEnemys.Length; i++)
-        {
-            if (NorEnemys[i].transform.childCount > 0)
-            {
-                NorEnemys[i].GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
-                Destroy(NorEnemys[i].transform.GetChild(0).gameObject);
-            }
-            NorEnemys[i].SetActive(false);
-        }
-        for (int i = 0; i < EnemyBornList.Length; i++)
-        {
-            if (EnemyBornList[i].transform.childCount > 0)
-            {
-                EnemyBornList[i].GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
-                Destroy(EnemyBornList[i].transform.GetChild(0).gameObject);
-            }
-            EnemyBornList[i].SetActive(false);
-        }
+        BossBorn.SetActive(false);
+        InitEnemy();
         if (BossBorn.transform.childCount > 0)
         {
             BossBorn.SetActive(false);
@@ -44,41 +28,36 @@ public class GDEnemyBorn : MonoBehaviour
     {        
         Messenger.AddListener("BornNext", delegate
         {
-            if (GDModeUi.Instance.bossComing == false && EnemyBornList[currentIndex].transform.childCount == 0 && GameManager.Instance.isGodWarMode)
+            if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
                 EnemyBorn();
         });        
-        Messenger.AddListener("BossBorn", delegate {
-            BossCG.SetActive(true);//ÐÌÌì³ö³¡
-            MusicManager.Instance.audioSource[0].volume = 0;
-            CameraPlay.WidescreenH_ON(Color.black, 1, camera);
-            GameManager.Instance.SetCanvasAlpha(0);
-            TimeManager.DelayCallBack(8, delegate 
-            {
-                CameraPlay.WidescreenH_OFF();
-                BossCG.SetActive(false);//ÐÌÌìÍË³¡
-                MusicManager.Instance.PlayMusic(7, 0);
-                BossBorn.SetActive(true);
-                GameManager.Instance.SetCanvasAlpha(1);
-                for (int i = 0; i < NorEnemys.Length; i++)
-                {
-                    NorEnemys[i].SetActive(false);
-                }
-                for (int i = 0; i < EnemyBornList.Length; i++)
-                {
-                    EnemyBornList[i].SetActive(false);
-                }
-                MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
-            });
-            TimeManager.DelayCallBack(6, delegate
-             {
-                 SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
-                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                 CameraCtrl.Instance.Follow.CameraDistance = 40f;
-                 CameraCtrl.Instance.Follow.ShoulderOffset.y = 12f;
-                 CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 12f;
-             });
+        Messenger.AddListener("BossBorn", delegate 
+        {
+            StartCoroutine(BossComing());
         });
-    }   
+    }
+
+    IEnumerator BossComing()
+    {       
+        MusicManager.Instance.audioSource[0].volume = 0;
+        CameraPlay.WidescreenH_ON(Color.black, 1, camera);
+        GameManager.Instance.SetCanvasAlpha(0);
+        BossCG.SetActive(true);//ÐÌÌì³ö³¡
+        yield return new WaitForSeconds(6);
+        SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
+        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+        CameraCtrl.Instance.Follow.CameraDistance = 40f;
+        CameraCtrl.Instance.Follow.ShoulderOffset.y = 12f;
+        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 12f;
+        InitEnemy();
+        yield return new WaitForSeconds(2);
+        CameraPlay.WidescreenH_OFF();
+        BossCG.SetActive(false);//ÐÌÌìÍË³¡
+        MusicManager.Instance.PlayMusic(7, 0);
+        BossBorn.SetActive(true);
+        GameManager.Instance.SetCanvasAlpha(1);
+        MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
+    }
 
     private void OnEnable()
     {
@@ -86,40 +65,83 @@ public class GDEnemyBorn : MonoBehaviour
 
         TimeManager.DelayCallBack(4f, delegate 
         {
-            if (GameManager.Instance.isGodWarMode)
-            {
+            if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
                 EnemyBorn();
-            }            
         });
-        TimeManager.DelayCallBack(120, delegate
+        TimeManager.DelayCallBack(40, delegate
         {
-            for (int i = 0; i < NorEnemys.Length - 1; i++)
+            if (GDModeUi.Instance.bossComing == false)
+                NorEnemys[0].SetActive(true);
+            TimeManager.DelayCallBack(40, delegate
             {
-                NorEnemys[i].SetActive(true);
-            }
-        });
-        TimeManager.DelayCallBack(210, delegate
-        {
-            NorEnemys[NorEnemys.Length-1].SetActive(true);
-        });
+                if (GDModeUi.Instance.bossComing == false)
+                    NorEnemys[1].SetActive(true);
+                TimeManager.DelayCallBack(40, delegate
+                {
+                    if (GDModeUi.Instance.bossComing == false)
+                        NorEnemys[2].SetActive(true);
+                    TimeManager.DelayCallBack(40, delegate
+                    {
+                        if (GDModeUi.Instance.bossComing == false)
+                            NorEnemys[3].SetActive(true);
+                        TimeManager.DelayCallBack(60, delegate
+                        {
+                            if (GDModeUi.Instance.bossComing == false)
+                            {
+                                NorEnemys[4].SetActive(true);
+                                NorEnemys[5].SetActive(true);
+                            } 
+                        });
+                    });
+                });
+            });
+        });        
     }
 
-   
+    void InitEnemy()
+    {
+        for (int i = 0; i < NorEnemys.Length; i++)
+        {
+            if (NorEnemys[i].transform.childCount > 0)
+            {
+                NorEnemys[i].GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
+                Destroy(NorEnemys[i].transform.GetChild(0).gameObject);
+            }
+            NorEnemys[i].SetActive(false);
+        }
+       
+        if (enemyBorn.transform.childCount > 0)
+        {
+            enemyBorn.enemyBorn[0].count = 0;
+            Destroy(enemyBorn.transform.GetChild(0).gameObject);
+        }
+        enemyBorn.gameObject.SetActive(false);        
+    }
+    EnemyType[] enemyTypes =
+         {
+            EnemyType.ÖìÑá,
+            EnemyType.»«Ñ‘,
+            EnemyType.»ìãç,
+            EnemyType.°ÁØÌ,
+            EnemyType.Å­ÐÜ,
+            EnemyType.ÏàÁø,
+            EnemyType.÷éÄ§,
+            EnemyType.¿üÄ¾ÀÇ,
+            EnemyType.ÇîÆæ            
+         };
     void EnemyBorn()
     {
-        currentIndex = Random.Range(0, EnemyBornList.Length);
-        for (int i = 0; i < EnemyBornList.Length; i++)
-        {            
-            if (i == currentIndex)
-            {
-                EnemyBornList[i].SetActive(true);
-                EnemyBornList[i].GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
-                EnemyBornList[i].GetComponent<SphereCollider>().enabled = false;
-                EnemyBornList[i].GetComponent<SphereCollider>().enabled = true;
-            }
-        }       
+        if (enemyBorn.transform.childCount > 0)
+            return;
+        else
+        {
+            enemyBorn.enemyBorn[0].enemyType = enemyTypes[Random.Range(0, enemyTypes.Length)];
+            enemyBorn.gameObject.SetActive(true);
+            enemyBorn.enemyBorn[0].count = 0;
+            enemyBorn.GetComponent<SphereCollider>().enabled = false;
+            enemyBorn.GetComponent<SphereCollider>().enabled = true;
+        }
     }
-
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Space))

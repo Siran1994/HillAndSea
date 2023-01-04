@@ -298,7 +298,7 @@ public class PlayerCtrl : MonoBehaviour
         canMove = false;        
         isAutoRecive = false;
         isGod = true;
-        TimeManager.DelayCallBack(3f, delegate
+        TimeManager.DelayCallBack(1.5f, delegate
         {
             MusicManager.Instance.PlaySound(2);
             GameManager.Instance.LosePanel.SetActive(true);

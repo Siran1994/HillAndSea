@@ -324,31 +324,28 @@ public class PlayerModelCtrl : MonoBehaviour
                         }
                         switch (CurrentEnemy.enemyType)
                         {
-                            case EnemyType.巨鲲:                               
-                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                            case EnemyType.巨鲲:
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     ADManager._instance.onEvent("defeatFourthBoss");
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>噬月巨鲲</color>!");
                                     PlayerPrefs.SetInt("KunIsDead", 1);
-                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                 });
                                 break;
-                            case EnemyType.九尾:
-                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                            case EnemyType.九尾:                               
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
                                     PlayerPrefs.SetInt("FoxIsDead", 1);
-                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                 });
                                 break;
-                            case EnemyType.刑天:
-                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                            case EnemyType.刑天:                               
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔兵刑天</color>!");                                   
-                                    TimeManager.DelayCallBack(1f, delegate
+                                    TimeManager.DelayCallBack(0.5f, delegate
                                     {                                      
                                         CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
                                         CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
@@ -356,17 +353,16 @@ public class PlayerModelCtrl : MonoBehaviour
 
                                         PlayerPrefs.SetInt("SkyHitIsDead", 1);
                                         PlayerPrefs.SetInt("SkyHitIsUnLock", 1);
-                                        GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                                        GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     });
                                 });
                                 break;
-                            case EnemyType.人参果树精:
-                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                            case EnemyType.人参果树精:                               
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>万年人参果树精</color>!");
                                     PlayerPrefs.SetInt("TreeBossIsDead", 1);
-                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo);
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                 });
                                 break;
                         }                       
@@ -384,7 +380,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 isIn = false;
                                 isCanEat = false;
                                 CurrentBoss.gameObject.SetActive(false);                                
-                                TimeManager.DelayCallBack(2f, delegate
+                                TimeManager.DelayCallBack(1f, delegate
                                 {
                                     PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
                                     switch (CurrentBoss.enemyType)
@@ -395,7 +391,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                                 ADManager._instance.onEvent("defeatFirstBoss");
                                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔鏖巨蝎</color>!");
                                                 PlayerPrefs.SetInt("ScoIsDead", 1);
-                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo);
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                             });
                                             break;
                                         case EnemyType.血猿:                                           
@@ -404,7 +400,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                                 ADManager._instance.onEvent("defeatSecondBoss");
                                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>齐天巨猿</color>!");
                                                 PlayerPrefs.SetInt("ApeIsDead", 1);
-                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo);
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                             });
                                             break;
                                         case EnemyType.火龙:                                           
@@ -413,7 +409,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                                 ADManager._instance.onEvent("defeatThirdBoss");
                                                 GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>炼狱魔龙</color>!");
                                                 PlayerPrefs.SetInt("DarIsDead", 1);
-                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo);
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                             });
                                             break;
                                     }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using DG.Tweening;
 
 public class EggHatchPanel : MonoBehaviour
 {
@@ -88,11 +89,11 @@ public class EggHatchPanel : MonoBehaviour
         //新手引导部分
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
-            clipIcon.sprite = EggTable.Instance.eggInfos[2].clipInfos[3].clipIcon;
+            clipIcon.sprite = EggTable.Instance.eggInfos[3].clipInfos[0].clipIcon;
             TmpClipList.Add(clipIcon.sprite);
             clipName.text = "巨蝎";
             ShowQuality(QualityType.神话);
-            int getCount = 2;
+            int getCount = 3;
             GetCountTxt.text = "x" + getCount;
             EggTable.Instance.SetClipCount("巨蝎", getCount);
             TempList.Add(getCount);
@@ -100,13 +101,14 @@ public class EggHatchPanel : MonoBehaviour
             if (PlayerPrefs.GetInt("巨蝎" + "UnLocked", 0) == 0)
             {
                 var currentCount = EggTable.Instance.GetClipCount("巨蝎");
-                var maxCount = EggTable.Instance.eggInfos[2].clipInfos[3].MaxCount;
-                collectProgress.fillAmount = currentCount / maxCount;
+                var maxCount = EggTable.Instance.eggInfos[3].clipInfos[0].MaxCount;
+                //collectProgress.fillAmount = currentCount / maxCount;
+                collectProgress.DOFillAmount(currentCount / maxCount, 1.5f);
                 collectProgressTxt.text = currentCount + "/" + maxCount;
 
                 if (currentCount > maxCount)
                 {
-                    TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[2].clipInfos[3].clipPrice;
+                    TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[3].clipInfos[0].clipPrice;
 
                     EggTable.Instance.SetClipCount("巨蝎", -(currentCount - maxCount));
                 }
@@ -115,7 +117,7 @@ public class EggHatchPanel : MonoBehaviour
             {
                 collectProgress.fillAmount = 1;
                 collectProgressTxt.text = "当前异兽已解锁!";
-                TotalCoin += getCount * EggTable.Instance.eggInfos[2].clipInfos[3].clipPrice;
+                TotalCoin += getCount * EggTable.Instance.eggInfos[3].clipInfos[0].clipPrice;
             }
 
             TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
@@ -161,7 +163,8 @@ public class EggHatchPanel : MonoBehaviour
             {
                 var currentCount = EggTable.Instance.GetClipCount(_clipName);
                 var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
-                collectProgress.fillAmount = currentCount / maxCount;
+                collectProgress.DOFillAmount(currentCount / maxCount, 1.5f);
+                //collectProgress.fillAmount = currentCount / maxCount;
                 collectProgressTxt.text = currentCount + "/" + maxCount;
 
                 if (currentCount > maxCount)
@@ -188,6 +191,7 @@ public class EggHatchPanel : MonoBehaviour
                     {
                         if (TotalCoin > 0)
                         {
+                            GameManager.Instance.bookPanel.RedPoint.SetActive(true);
                             Tips.gameObject.SetActive(true);
                             PlayerTable.Instance.coin += (int)TotalCoin;
                             Messenger.Broadcast("UpdateCoin");

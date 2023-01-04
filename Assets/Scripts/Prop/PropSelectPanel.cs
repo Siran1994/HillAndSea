@@ -71,6 +71,7 @@ public class PropSelectPanel : MonoBehaviour
     public void LvUp(int count)
     {
         gameObject.SetActive(true);
+
         if (count != 0)
             PlayerTable.Instance.lv = count;
         else
@@ -164,6 +165,9 @@ public class PropSelectPanel : MonoBehaviour
     private void OnDisable()
     {
         PlayerCtrl.Instance.isGod = false;
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0 && PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
+            Messenger.Broadcast("EnableHatchSystemAndBagSystem");
     }
     void ClosePanel()
     {

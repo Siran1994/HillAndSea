@@ -15,6 +15,9 @@ public class BtnGroups : MonoBehaviour
     public Button BookBtn;//图鉴
     public Button BagBtn;//背包
 
+    public Button GDBtn;//神魔战场
+    public Button SkyBtn;//失落天宫
+
     public GameObject GDModeUi;
 
     float totalTime = 180;
@@ -143,6 +146,32 @@ public class BtnGroups : MonoBehaviour
             PlayerCtrl.Instance.isGod = true;
             GameManager.Instance.bagPanel.gameObject.SetActive(true);
         });
+        //零时需求
+        GDBtn.onClick.AddListener(delegate//进入神魔战场
+        {
+            MusicManager.Instance.PlaySound(12);
+            PlayerCtrl.Instance.isGod = true;
+            Messenger.Broadcast("EnterGDScene");
+        });
+        SkyBtn.onClick.AddListener(delegate//进入失落天宫
+        {
+            MusicManager.Instance.PlaySound(12);
+            PlayerCtrl.Instance.isGod = true;
+            Messenger.Broadcast("EnterSkyScene");
+        });
+
+    }
+    //零时需求
+    private void OnEnable()
+    {
+        if (PlayerPrefs.GetInt("GDunLocked", 0) == 1)
+            GDBtn.gameObject.SetActive(true);
+        else
+            GDBtn.gameObject.SetActive(false);
+        if (PlayerPrefs.GetInt("SkyunLocked", 0) == 1)
+            SkyBtn.gameObject.SetActive(true);
+        else
+            SkyBtn.gameObject.SetActive(false);
     }
     private void Update()
     {

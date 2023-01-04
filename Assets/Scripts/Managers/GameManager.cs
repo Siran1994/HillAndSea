@@ -313,4 +313,13 @@ public class GameManager : MonoBehaviour
     {
         Messenger.ClearAllDelegate();
     }
+
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            bossRewardPanel.ShowRewardPanel(EnemyType.¾ÞÐ«);
+        }
+    }
 }

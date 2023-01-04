@@ -46,7 +46,8 @@ public class BookPanel : MonoBehaviour
 
     [Header("角色解锁面板")]
     public RoleUnLockPanel roleUnLockPanel;
-    public Button CloseBtn;    
+    public Button CloseBtn;
+    public GameObject RedPoint;
 
     List<GameObject> clipList = new List<GameObject>();
     MonsterPool TmpmonsterPool;
@@ -57,6 +58,7 @@ public class BookPanel : MonoBehaviour
     int currentHp, currentAtk, currentDef;
     void Start()
     {
+        RedPoint.SetActive(false);
         //界面关闭
         CloseBtn.onClick.AddListener(delegate
         {
@@ -91,6 +93,7 @@ public class BookPanel : MonoBehaviour
                     UpdateClipCount();
                 }               
             }
+            RedPoint.SetActive(false);
         });   
         //出战
         FightBtn.onClick.AddListener(delegate
@@ -111,6 +114,8 @@ public class BookPanel : MonoBehaviour
                 PlayerTable.Instance.stateType = TmpmonsterPool.stateType;
 
                 Messenger.Broadcast("ChangeModel", currentIndex);//角色出战 
+
+                RedPoint.SetActive(false);
             });
             PlayerCtrl.Instance.isGod = false;           
         });

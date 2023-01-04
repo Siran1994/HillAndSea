@@ -5,6 +5,26 @@ public class BossDoor : MonoBehaviour
     public Animator animator;
     public GameObject Effect;   
     public BossSceneId SceneId;
+    //临时需求
+    private void Start()
+    {
+        Messenger.AddListener("EnterGDScene", delegate
+        {
+            var title = "Boss挑战";
+            var desc = "是否进入神魔战场挑战魔兵刑天?";
+            EnterBossScene(title, desc, BossSceneId.刑天);
+            GameManager.Instance.btnGroups.GDBtn.gameObject.SetActive(false);
+            GameManager.Instance.btnGroups.SkyBtn.gameObject.SetActive(false);
+        });
+        Messenger.AddListener("EnterSkyScene", delegate
+        {
+            var title = "Boss挑战";
+            var desc = "是否进入失落天宫挑战四方位神兽?";
+            EnterBossScene(title, desc, BossSceneId.天宫);
+            GameManager.Instance.btnGroups.GDBtn.gameObject.SetActive(false);
+            GameManager.Instance.btnGroups.SkyBtn.gameObject.SetActive(false);
+        });
+    }
     private void OnTriggerEnter(Collider other)//传送门
     {       
         if (other.CompareTag("Player"))
@@ -63,6 +83,22 @@ public class BossDoor : MonoBehaviour
             }            
         }           
     }
+    //临时需求
+    void EnterBossScene(string title, string hint, BossSceneId bossSceneId, int isInBossRoom = 1)//弹窗询问是否进入目标场景
+    {
+        GameManager.Instance._Popup.ShowPopup(title, hint, delegate
+        {
+            PlayerPrefs.SetInt("InBossRoom", isInBossRoom);
+            ShowEffect();
+            PlayerCtrl.Instance.canMove = false;
+            TimeManager.DelayCallBack(2f, delegate
+            {
+                MusicManager.Instance.PlaySound(16);
+                SceneCtrl.Instance.EnterBossRoom(bossSceneId);
+            });
+        }, false, true);
+    }
+
     void EnterBossScene(string title, string hint, int isInBossRoom = 1)//弹窗询问是否进入目标场景
     {
         GameManager.Instance._Popup.ShowPopup(title, hint, delegate

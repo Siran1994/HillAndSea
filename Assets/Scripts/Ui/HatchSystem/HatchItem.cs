@@ -14,8 +14,10 @@ public class HatchItem : MonoBehaviour
     public int btnIndex;
     public GameObject AdUnLock;   
     Tweener tween;
+    public GameObject RedPoint;
     private void Start()
     {
+        RedPoint.gameObject.SetActive(false);
         ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
         Messenger.AddListener("CurrentEgg", (int index) =>
         {           
@@ -45,6 +47,7 @@ public class HatchItem : MonoBehaviour
                         })
                         .OnComplete(delegate
                         {
+                            RedPoint.gameObject.SetActive(true);
                             Info.text = "距离孵化时间还剩0秒";
                             StateInfo.SetActive(false);
                             AdIcon.gameObject.SetActive(false);
@@ -70,6 +73,7 @@ public class HatchItem : MonoBehaviour
                     ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
                     break;
                 case "快速孵化":
+                    RedPoint.gameObject.SetActive(true);
                     ConfirmInfo.text = "孵化";
                     StateInfo.SetActive(false);
                     AdIcon.gameObject.SetActive(false);
@@ -77,6 +81,7 @@ public class HatchItem : MonoBehaviour
                     tween.Rewind();
                     break;
                 case "孵化":
+                    RedPoint.gameObject.SetActive(false);
                     ConfirmInfo.text = "放置";
                     EggSelectBtn.enabled = true;
                     HatchSystem.Instance.EggIndex = GetCurrentEggIndex();                   

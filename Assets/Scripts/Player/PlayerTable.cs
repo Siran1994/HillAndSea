@@ -200,12 +200,12 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//´´½¨½ÇÉ«Ç°³õÊ¼»¯Íæ¼ÒÊý¾Ý
         {
-            lv = 20;         
+            lv = 1;         
             exp = 0;
             maxExp = 80;
             maxHp = 0;
             hp = 0;
-            atkValue = 50000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }              
@@ -311,89 +311,11 @@ public class PlayerTable : ScriptableObject
     }
 
     public bool IsCanBig(int lv)
-    {  
-        if (lv >= 60 && lv % 10 == 0)
+    {
+        if (lv % 10 == 0)
             return true;
         else
-        {
-#if UNITY_EDITOR
-            if (lv >= 10 && lv <= 19)
-            {
-                if (stateType == StateType.Ó×ÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv >= 20 && lv <= 29)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv >= 30 && lv <= 39)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv >= 40 && lv <= 49)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv >= 50 && lv <= 59)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ || stateType == StateType.ÉñÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else
-                return false;
-#elif UNITY_ANDROID
-       if (lv == 10)
-            {
-                if (stateType == StateType.Ó×ÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv == 20)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv == 30)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv == 40)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else if (lv == 50)
-            {
-                if (stateType == StateType.Ó×ÊÞ || stateType == StateType.ÃÍÊÞ || stateType == StateType.»ÄÊÞ || stateType == StateType.»ÃÊÞ || stateType == StateType.ÉñÊÞ)
-                    return true;
-                else
-                    return false;
-            }
-            else
-                return false;
-#endif
-        }
+            return false;
     }
 
     public void LvUp(int lv, bool isSetExp = false)
@@ -406,7 +328,7 @@ public class PlayerTable : ScriptableObject
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
             PlayerPrefs.SetInt("FoxIsDead", 0);
-            SetProps(600, 130, 60, 30000, isSetExp);
+            SetProps(600, 130, 60, 30000 + 1000 * (lv - 60), isSetExp);
             return;
         }
         switch (lv)

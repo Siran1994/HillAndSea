@@ -12,4 +12,10 @@ public class TreeBossScene : MonoBehaviour
         TreeBossComing.gameObject.SetActive(false);
         TreeBossDieing.gameObject.SetActive(false);
     }
+
+    private void OnEnable()
+    {
+        TreeBossComing.gameObject.SetActive(true);
+        TimeManager.DelayCallBack(2.6f, delegate { TreeBossComing.gameObject.SetActive(false); });
+    }
 }

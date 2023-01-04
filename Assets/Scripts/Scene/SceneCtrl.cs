@@ -239,12 +239,12 @@ public class SceneCtrl : MonoBehaviour
         if (PlayerTable.Instance.lv >= 51)
             GandDSceneDoor.SetActive(true);
         else
-            GandDSceneDoor.SetActive(true);
+            GandDSceneDoor.SetActive(false);
 
         if (PlayerTable.Instance.lv >= 55)
             SkySceneDoor.SetActive(true);
         else
-            SkySceneDoor.SetActive(true);
+            SkySceneDoor.SetActive(false);
     }  
 
     #region 地标提示系统
@@ -345,5 +345,5 @@ public class SceneCtrl : MonoBehaviour
                 break;
         }
     }
-    #endregion
+    #endregion   
 }

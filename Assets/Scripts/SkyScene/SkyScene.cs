@@ -3,7 +3,8 @@ public class SkyScene : MonoBehaviour
 {
     public GameObject[] Fourinages;
     public GameObject TreeBossSceneDoor;
-
+    public GameObject[] TimeLines;
+    public GameObject Camere;
     int Count = 0;
     void Start()
     {
@@ -18,30 +19,49 @@ public class SkyScene : MonoBehaviour
             {
                 case 0:
                     GameManager.Instance.ShowMissonTips("完成白虎之试炼(" + Count + "/4)");
+                    TimeLines[0].SetActive(true);
+                    Camere.SetActive(true);
                     break;
-                case 1:
+                case 1:                   
                     GameManager.Instance.ShowMissonTips("完成玄武之试炼(" + Count + "/4)");
+                    TimeLines[1].SetActive(true);
+                    Camere.SetActive(true);
                     break;
                 case 2:
                     GameManager.Instance.ShowMissonTips("完成朱雀之试炼(" + Count + "/4)");
+                    TimeLines[2].SetActive(true);
+                    Camere.SetActive(true);
                     break;
                 case 3:
                     GameManager.Instance.ShowMissonTips("完成青龙之试炼(" + Count + "/4)");
+                    TimeLines[4].SetActive(true);
+                    Camere.SetActive(true);
                     break;
             }
-            Fourinages[index].SetActive(true);
-            for (int i = 0; i < Fourinages.Length; i++)
-            {
-                if (Fourinages[i].activeInHierarchy == false)
-                    TreeBossSceneDoor.SetActive(false);
-                else
-                    TreeBossSceneDoor.SetActive(true);
-            }
-            if (Count >= 4)
-            {
-                Count = 4;
-                GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!",3);
-            }
+            TimeManager.DelayCallBack(3.1f, delegate
+             {
+                 Fourinages[index].SetActive(true);
+                 for (int i = 0; i < Fourinages.Length; i++)
+                 {
+                     if (Fourinages[i].activeInHierarchy == false)
+                         TreeBossSceneDoor.SetActive(false);
+                     else
+                         TreeBossSceneDoor.SetActive(true);
+                 }
+                 if (Count >= 4)
+                 {
+                     Count = 4;
+                     GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!", 3);
+                 }
+                 for (int i = 0; i < TimeLines.Length; i++)
+                 {
+                     TimeLines[i].SetActive(false);
+                 }
+                 Camere.SetActive(false);
+             });
+           
         });
     }    
+
+   
 }
