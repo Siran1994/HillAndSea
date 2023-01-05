@@ -11,6 +11,7 @@ public class SkyScene : MonoBehaviour
         for (int i = 0; i < Fourinages.Length; i++)
             Fourinages[i].SetActive(false);
         TreeBossSceneDoor.SetActive(false);
+
         Messenger.AddListener("FourinagesDie", (int index) =>
         {
             Count += 1;
@@ -38,7 +39,7 @@ public class SkyScene : MonoBehaviour
                     Camere.SetActive(true);
                     break;
             }
-            TimeManager.DelayCallBack(3.1f, delegate
+            TimeManager.DelayCallBack(4f, delegate
              {
                  Fourinages[index].SetActive(true);
                  for (int i = 0; i < Fourinages.Length; i++)
@@ -48,20 +49,31 @@ public class SkyScene : MonoBehaviour
                      else
                          TreeBossSceneDoor.SetActive(true);
                  }
-                 if (Count >= 4)
-                 {
-                     Count = 4;
-                     GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!", 3);
-                 }
                  for (int i = 0; i < TimeLines.Length; i++)
                  {
                      TimeLines[i].SetActive(false);
                  }
                  Camere.SetActive(false);
+                 if (Count >= 4)
+                 {
+                     Count = 4;
+                     GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!", 3);
+                     for (int i = 0; i < Fourinages.Length; i++)
+                     {
+                         Fourinages[i].SetActive(true);
+                     }
+                     TreeBossSceneDoor.SetActive(true);
+                 }
+                
              });
            
         });
-    }    
+    }
 
-   
+    private void OnEnable()
+    {
+        for (int i = 0; i < Fourinages.Length; i++)
+            Fourinages[i].SetActive(false);
+        TreeBossSceneDoor.SetActive(false);
+    }
 }

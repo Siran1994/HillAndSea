@@ -538,7 +538,13 @@ public class EnemyAi : BaseAi
                         TimeManager.DelayCallBack(3f,delegate { ºü»ð.SetActive(false); });
                         break;
                     case 2://ËÀÍö×Ô±¬
-                        µØÑÜ»ð.SetActive(true);                      
+                        µØÑÜ»ð.SetActive(true);
+                        AICollider.enabled = false;
+                        AITrigger.enabled = false;
+                        TimeManager.DelayCallBack(3, delegate
+                         {
+                             AITrigger.enabled = true;
+                         });
                         break;
                 }
                 isFocusPlayer = false;
