@@ -496,6 +496,7 @@ public sealed class bl_MiniMap : MonoBehaviour
     public void ToggleSize()
     {
         isFullScreen = !isFullScreen;
+        Messenger.Broadcast("SetMiniMap");
         if (isFullScreen) SetToFullscreenSize();
         else SetToMiniMapSize();
     }

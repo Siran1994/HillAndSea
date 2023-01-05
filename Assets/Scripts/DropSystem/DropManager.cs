@@ -33,6 +33,7 @@ public class DropManager : MonoBehaviour
     public GameObject HpEffect;
 
     #region µ∞µÙ¬‰
+    //∏≈¬ µÙ¬‰
     public void EggDropOut(Vector3 pos, List<float> rateList)
     {
         if (isEnableDropSystem)
@@ -49,7 +50,19 @@ public class DropManager : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
         }
     }
-
+    //πÃ∂®µÙ¬‰
+    public void EggDropOut(Vector3 pos, int EggIndex, float rate = 1)
+    {
+        if (isEnableDropSystem)
+            DropOut(pos, EggIndex, rate);
+    }
+    void DropOut(Vector3 pos, int EggIndex, float rate)
+    {
+        float tmpRate = Random.Range(0, 100) * 0.01f;
+        Debug.Log("µ±«∞∏≈¬  «: " + tmpRate);
+        if (tmpRate <= rate)
+            CreateEgg(eggDropList[EggIndex].eggType, pos);
+    }
     void CreateEgg(EggType eggType, Vector3 pos)
     {
         var go = Instantiate(
@@ -57,6 +70,27 @@ public class DropManager : MonoBehaviour
                         pos,
                         Quaternion.identity);
         go.transform.localScale = Vector3.zero;
+        switch (eggType)
+        {
+            case EggType.»€—“µ∞:
+                go.name = "»€—“µ∞";
+                break;
+            case EggType.–˛⁄§µ∞:
+                go.name = "–˛⁄§µ∞";
+                break;
+            case EggType.¡€º◊µ∞:
+                go.name = "¡€º◊µ∞";
+                break;
+            case EggType.ª¡˙µ∞:
+                go.name = "ª¡˙µ∞";
+                break;
+            case EggType.±Ã—◊µ∞:
+                go.name = "±Ã—◊µ∞";
+                break;
+            case EggType.Ω·æßµ∞:
+                go.name = "Ω·æßµ∞";
+                break;           
+        }
         #region ≥‘º¶ƒ£ Ω
         if (GameManager.Instance.isGodWarMode)
             go.transform.DOScale(Vector3.one * 40, 0.3f);
@@ -129,8 +163,7 @@ public class DropManager : MonoBehaviour
 [Serializable]
 public class EggDropItem
 {
-    public EggType eggType;
-    public float rate;//∏≈¬ 
+    public EggType eggType;   
 }
 
 [Serializable]

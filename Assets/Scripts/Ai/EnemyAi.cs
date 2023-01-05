@@ -57,7 +57,7 @@ public class EnemyAi : BaseAi
         Skill();
     }
     float[] scales = { 1f, 1.1f, 1.2f };
-    public void InitData(Vector3 pos)
+    public void InitData(Vector3 pos, LordEnemyInfo enemyInfo = null)
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
         scale = scales[Random.Range(0, scales.Length)];
@@ -115,14 +115,15 @@ public class EnemyAi : BaseAi
         #endregion
         if (isLord)//¾«Ó¢¹ÖÎï
         {
-            currentEnemyInfo.aiName = "¾«Ó¢¡¤" + currentEnemyInfo.aiName;
-            currentEnemyInfo.lv += 5;
-            currentEnemyInfo.hp *= 2f;
+            currentEnemyInfo.aiName = enemyInfo.name;
+            currentEnemyInfo.lv = enemyInfo.lv;
+            currentEnemyInfo.hp = enemyInfo.hp;
             currentEnemyInfo.maxHp = currentEnemyInfo.hp;
-            currentEnemyInfo.atkValue *= 2f;
+            currentEnemyInfo.atkValue = enemyInfo.atk;
             var exp = currentEnemyInfo.exp * 1.5f;
             currentEnemyInfo.exp = (int)exp;
             scale = 1.5f;
+            eggIndex = enemyInfo.EggIndex;
         }
         hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
@@ -719,6 +720,7 @@ public class EnemyAi : BaseAi
                 SetEnemyState(AIState.Chase);
         }
     }
+    int eggIndex;
     public virtual void Die()
     {
         isFocusPlayer = false;
@@ -734,7 +736,11 @@ public class EnemyAi : BaseAi
         StopAllCoroutines();            
        
         CancelInvoke("AutoReceive");
-        
+
+        //¾«Ó¢¹ÖµôÂä
+        if (isLord)
+            DropManager.Instance.EggDropOut(transform.position, eggIndex);
+
         TimeManager.DelayCallBack(resetTime, delegate
         {
             if (this)

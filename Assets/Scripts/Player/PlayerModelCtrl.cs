@@ -279,10 +279,6 @@ public class PlayerModelCtrl : MonoBehaviour
                         break;
                     case "Enemy":                        
                         var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                        //¾«Ó¢¹ÖµôÂä
-                        if (CurrentEnemy.isLord)
-                            DropManager.Instance.EggDropOut(CurrentEnemy.transform.position, OtherSetting.Instance.EggrateList);//µ°µôÂäÏµÍ³
-
                         switch (CurrentEnemy.enemyType)//»÷°ÜÌì¹¬ËÄÉñÊŞ
                         {                           
                             case EnemyType.°×»¢:

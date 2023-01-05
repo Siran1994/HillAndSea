@@ -68,14 +68,22 @@ namespace Lovatto.MiniMap
             if (CircleAreaRect != null) { CircleAreaRect.gameObject.SetActive(false); }
         }
 
-        void FixedUpdate()
+        void OnEnable()
+        {
+            Messenger.AddListener("SetMiniMap", CallBack);           
+        }
+        
+        void CallBack()
         {
             if (bl_MiniMap.ActiveMiniMap.isFullScreen)
-                OnInteract(false);
-            else
                 OnInteract(true);
+            else
+                OnInteract(false);
         }
-
+        void OnDisable()
+        {
+            Messenger.RemoveListener("SetMiniMap", CallBack);
+        }
         /// <summary>
         /// 
         /// </summary>

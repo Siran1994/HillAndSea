@@ -1,27 +1,31 @@
 using NaughtyAttributes;
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
 [Serializable]
-public class LordEnemyCount
+public class LordEnemyInfo
 {   
     public int maxCount;
     public int count;
+    public string name;
+    public int lv;
+    public int hp;
+    public int atk;
+    public int EggIndex;
 }
 public class LordEnemyBorn : MonoBehaviour
 {
     public float radius;
-    public LordEnemyCount enemyBorn;
+    public LordEnemyInfo enemyBorn;
     private Coroutine inits;
     public bool isLord = true;
 
     [ShowAssetPreview(32, 32)]
     public GameObject EnemyPrefab;
-    EnemyAi currentEnemyAi;
+    EnemyAi currentEnemyAi;    
     public void InitEnemy()
     {
         inits = StartCoroutine(InitEnemys());
@@ -72,7 +76,7 @@ public class LordEnemyBorn : MonoBehaviour
         currentEnemyAi = go.GetComponent<EnemyAi>();
         go.transform.SetParent(this.transform);
         currentEnemyAi.isLord = isLord;
-        currentEnemyAi.InitData(pos);
+        currentEnemyAi.InitData(pos, enemyBorn);
     }
 
     void RecycleOrSetFreeEnemy(bool isSetFree)

@@ -76,29 +76,29 @@ public class Drop : MonoBehaviour
                     {
                         switch (gameObject.name)
                         {
-                            case "ÈÛÑÒµ°(Clone)":
+                            case "ÈÛÑÒµ°":
                                 EggTable.Instance.SetEggCount("ÈÛÑÒµ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#ffffff>ÈÛÑÒµ°x1</color>!");
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,3> <color=#ffffff>ÈÛÑÒµ°x1</color>!");
                                 break;
-                            case "ÐþÚ¤µ°(Clone)":
+                            case "ÐþÚ¤µ°":
                                 EggTable.Instance.SetEggCount("ÐþÚ¤µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#3073cf>ÐþÚ¤µ°x1</color>!", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!", 1);
                                 break;
-                            case "ÁÛ¼×µ°(Clone)":
+                            case "ÁÛ¼×µ°":
                                 EggTable.Instance.SetEggCount("ÁÛ¼×µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#be30cf>ÁÛ¼×µ°x1</color>!", 2);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!", 2);
                                 break;
-                            case "»ðÁúµ°(Clone)":
+                            case "»ðÁúµ°":
                                 EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>»ðÁúµ°x1</color>!", 3);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!", 3);
                                 break;
-                            case "±ÌÑ×µ°(Clone)":
+                            case "±ÌÑ×µ°":
                                 EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!", 4);
                                 break;
-                            case "½á¾§µ°(Clone)":
+                            case "½á¾§µ°":
                                 EggTable.Instance.SetEggCount("½á¾§µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>½á¾§µ°x1</color>!", 5);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!", 5);
                                 break;
                         }
                         Destroy(gameObject);

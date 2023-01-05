@@ -49,5 +49,5 @@ public class OtherSetting : ScriptableObject
     [Header("提示语")]
     public string[] Tips;
     [Header("神蛋掉落概率")]
-    public List<float> EggrateList=new List<float>();
+    public List<float> EggrateList = new List<float>();
 }
