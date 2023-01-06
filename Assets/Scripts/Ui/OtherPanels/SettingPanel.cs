@@ -25,6 +25,7 @@ public class SettingPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             if (SceneManager.GetActiveScene().buildIndex != 1)
                 PlayerCtrl.Instance.isGod = false;
+            transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
         });
         TranslateBtn.onClick.AddListener(delegate 
         {
@@ -36,6 +37,7 @@ public class SettingPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             Home();
+            transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
         });
         SaveSettingBtn.onClick.AddListener(delegate
         {
