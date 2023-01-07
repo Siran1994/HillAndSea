@@ -17,7 +17,6 @@ public class TreeBossScene : MonoBehaviour
         TimeLine.SetActive(false);
         Camera.SetActive(false);
         StartCoroutine(Show());
-
     }
 
     IEnumerator Show()
@@ -28,7 +27,7 @@ public class TreeBossScene : MonoBehaviour
         TreeBossComing.SetActive(true);
         CameraPlay.WidescreenH_ON(Color.black, 1, camera);
         GameManager.Instance.SetCanvasAlpha(0);
-        GameManager.Instance.gamePanel.ShowClassInfo("万年人参果树精", "真灵", "刑天与帝至此争神，帝断其首，葬之常羊之山。乃以乳为目，以脐为口，操干戚以舞");
+        GameManager.Instance.gamePanel.ShowClassInfo("万年人参果树精", "真灵", "我是大树精我是大树精!");
         yield return new WaitForSeconds(5);
         CameraPlay.WidescreenH_OFF();
         TimeLine.SetActive(false);

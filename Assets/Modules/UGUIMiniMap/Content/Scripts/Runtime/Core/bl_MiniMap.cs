@@ -492,13 +492,18 @@ public sealed class bl_MiniMap : MonoBehaviour
 
     /// <summary>
     /// This called one time when press the toggle key
-    /// </summary>
+    /// </summary>  
     public void ToggleSize()
     {
         isFullScreen = !isFullScreen;
         Messenger.Broadcast("SetMiniMap");
         if (isFullScreen) SetToFullscreenSize();
         else SetToMiniMapSize();
+
+        if (isFullScreen)
+            m_Canvas.sortingOrder = 5;
+        else
+            m_Canvas.sortingOrder = 3;
     }
 
     /// <summary>

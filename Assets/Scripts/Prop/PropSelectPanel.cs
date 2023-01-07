@@ -79,6 +79,7 @@ public class PropSelectPanel : MonoBehaviour
 
         PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
         Messenger.Broadcast("UpDatePlayerInfo");
+        //进化条件检测触发
         if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
             Messenger.Broadcast("CanBigUp");
     }

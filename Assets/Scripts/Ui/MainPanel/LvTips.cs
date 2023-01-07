@@ -43,15 +43,14 @@ public class LvTips : MonoBehaviour
             content.text = "50级开放";
             Icon.sprite = sprites[4];
         }
-        if (lv >= 52 && lv < 57)
+        if (lv >= 52 && lv < 60)
         {
             title.text = "神魔战场";
             content.text = "55级开放";
             Icon.sprite = sprites[5];
             if (lv >= 55 && PlayerPrefs.GetInt("GDunLocked", 0) == 0)
             {
-                GameManager.Instance.gamePanel.UnLockedTips.ShowUnLockedTips("神魔战场", "副本解锁");
-                GameManager.Instance.btnGroups.GDBtn.gameObject.SetActive(true);
+                GameManager.Instance.gamePanel.UnLockedTips.ShowUnLockedTips("神魔战场", "副本解锁");               
                 PlayerPrefs.SetInt("GDunLocked", 1);
             }
 
@@ -63,8 +62,7 @@ public class LvTips : MonoBehaviour
             Icon.sprite = sprites[6];
             if (lv >= 60 && PlayerPrefs.GetInt("SkyunLocked", 0) == 0)
             {
-                GameManager.Instance.gamePanel.UnLockedTips.ShowUnLockedTips("失落天宫", "副本解锁");
-                GameManager.Instance.btnGroups.SkyBtn.gameObject.SetActive(true);
+                GameManager.Instance.gamePanel.UnLockedTips.ShowUnLockedTips("失落天宫", "副本解锁");               
                 PlayerPrefs.SetInt("SkyunLocked", 1);
             }
 

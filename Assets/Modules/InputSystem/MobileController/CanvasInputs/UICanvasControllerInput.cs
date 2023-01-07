@@ -28,7 +28,7 @@ public class UICanvasControllerInput : MonoBehaviour
     public GameObject RunEffect;
     string TmpSkillName;
     Sprite TmpSkillIcon;
-
+    Tweener tween;
     private void Awake()
     {
         Instance = this;
@@ -48,10 +48,7 @@ public class UICanvasControllerInput : MonoBehaviour
         Init();
         #region ³Ô¼¦Ä£Ê½
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        {
-            EvolveBtn.gameObject.SetActive(!isGDMode);
-            EvolveBtn.enabled = !isGDMode;
-            EatBtn.gameObject.SetActive(!isGDMode);
+        {                      
             SkillBtn.gameObject.SetActive(!isGDMode);
             UseText.gameObject.SetActive(isGDMode);
         });
@@ -67,13 +64,16 @@ public class UICanvasControllerInput : MonoBehaviour
                 TmpSkillIcon = skillImg;
                 UseCount = 3;
                 UseText.text = UseCount.ToString();
-                SkillBtn.gameObject.SetActive(true);              
+                SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = ((int)(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))).ToString();               
+                CDText.text = ((int)(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))).ToString();
             }
             else
+            {
+                tween.Rewind();
                 SkillBtn.gameObject.SetActive(false);
+            }                
         });        
         RunBtn.onClick.AddListener(delegate
         {
@@ -121,7 +121,7 @@ public class UICanvasControllerInput : MonoBehaviour
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
             float v = PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD);
-            DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
+            tween = DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
                 .SetEase(Ease.Linear)
                 .OnUpdate(delegate
                 {

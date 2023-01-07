@@ -124,9 +124,28 @@ public class RoleSelectPanel : MonoBehaviour
     StateType TmpStateType;
     void InitRoleItem()
     {
-        TmpStateType += 1;
-        if ((int)TmpStateType > 5)
+        //旧进化逻辑
+        //TmpStateType += 1;
+        //if ((int)TmpStateType > 5)
+        //    TmpStateType = StateType.真灵;
+
+        //新进化逻辑
+        if (PlayerTable.Instance.lv <= 10 && PlayerTable.Instance.lv >= 1)
+            TmpStateType = StateType.幼兽;
+        else if (PlayerTable.Instance.lv <= 20 && PlayerTable.Instance.lv >= 11)
+            TmpStateType = StateType.猛兽;
+        else if (PlayerTable.Instance.lv <= 30 && PlayerTable.Instance.lv >= 21)
+            TmpStateType = StateType.荒兽;
+        else if (PlayerTable.Instance.lv <= 40 && PlayerTable.Instance.lv >= 31)
+            TmpStateType = StateType.幻兽;
+        else if (PlayerTable.Instance.lv <= 50 && PlayerTable.Instance.lv >= 41)
             TmpStateType = StateType.神兽;
+        else if (PlayerTable.Instance.lv <= 60 && PlayerTable.Instance.lv >= 51)
+            TmpStateType = StateType.真灵;
+
+        //if ((int)TmpStateType > 5)//重复进化
+        //TmpStateType = StateType.神兽;    
+
         switch (TmpStateType)
         {
             case StateType.猛兽:

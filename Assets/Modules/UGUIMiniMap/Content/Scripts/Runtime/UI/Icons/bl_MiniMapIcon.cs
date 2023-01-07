@@ -70,9 +70,9 @@ namespace Lovatto.MiniMap
 
         void OnEnable()
         {
-            Messenger.AddListener("SetMiniMap", CallBack);           
+            Messenger.AddListener("SetMiniMap", CallBack);
         }
-        
+
         void CallBack()
         {
             if (bl_MiniMap.ActiveMiniMap.isFullScreen)

@@ -200,7 +200,7 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 1;         
+            lv = 60;         
             exp = 0;
             maxExp = 80;
             maxHp = 0;
@@ -312,7 +312,7 @@ public class PlayerTable : ScriptableObject
 
     public bool IsCanBig(int lv)
     {
-        if (lv % 10 == 0)
+        if (lv % 10 == 0 && stateType < StateType.真灵)
             return true;
         else
             return false;

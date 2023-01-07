@@ -6,8 +6,6 @@ using UnityEngine.UI;
 using Random = UnityEngine.Random;
 public class LoadingPanel : MonoBehaviour
 {
-    public static LoadingPanel Instance;
-
     public Image BgImg;
     public Sprite[] Bgs;
 
@@ -22,6 +20,7 @@ public class LoadingPanel : MonoBehaviour
     public Transform PlayerHeadIconList;
     public Sprite[] HeadPortrait;
     public Image[] HeadPortraitImgs;
+    
     private void OnEnable()
     {
         progress.fillAmount = 0;

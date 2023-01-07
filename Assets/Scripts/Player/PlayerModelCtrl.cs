@@ -6,36 +6,72 @@ using System.Collections.Generic;
 public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
-    public float AtkRadius = 2.5f;
-    public GameObject SkillGo;
+    public float AtkRadius = 2.5f;   
     public Skill skill;
+    string CurrentSkillName = string.Empty;
     int addArea = 0;
     private void Start()
     {
-        if (PlayerTable.Instance.skill)
-        {
-            if (SkillGo == null)
-                SkillGo = Instantiate(PlayerTable.Instance.skill, transform);
-            if (skill == null)
-                skill = SkillGo.GetComponent<Skill>();
-
-            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-            PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
-            PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
-        }
-        else
-            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+        //检测玩家技能
+        EnablePlayerSkill();
 
         #region 吃鸡模式
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
             if (isGDMode)
+            {
                 addArea = 30;
+                isIn = false;
+                PlayerCtrl.Instance.outlineEffect.enabled = false;
+                isCanEat = false;
+                Messenger.Broadcast("CanEat", false);
+                                   
+                Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);               
+            }
             else
+            {
                 addArea = 0;
+                if (CurrentSkillName != string.Empty)
+                {
+                    Destroy(transform.Find(CurrentSkillName).gameObject);
+                    CurrentSkillName = string.Empty;
+                }
+                EnablePlayerSkill();
+            }                
         });
+        //更换技能
+        Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
+        {           
+            if (CurrentSkillName != string.Empty)
+            {
+                Destroy(transform.Find(CurrentSkillName).gameObject);
+                CurrentSkillName = string.Empty;
+            }
+            var go = Instantiate(skillInstance, transform);            
+            skill = go.GetComponent<Skill>();
+            go.name = skill.SkillName;
+            CurrentSkillName = skill.SkillName;
+            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+        });
+
         #endregion
+    }
+
+    void EnablePlayerSkill()//检测玩家技能
+    {
+        if (PlayerTable.Instance.skill)//有技能
+        {
+            var go = Instantiate(PlayerTable.Instance.skill, transform);
+            skill = go.GetComponent<Skill>();
+            go.name = skill.SkillName;
+            CurrentSkillName = skill.SkillName;
+            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
+            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+            PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
+            PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
+        }
+        else//无技能
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
     }
 
     public void OnDrawGizmos()//攻击范围渲染

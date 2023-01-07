@@ -108,7 +108,7 @@ public class UiManager : MonoBehaviour
 
         StartGameBtn.onClick.AddListener(delegate
         {
-             ADManager._instance.onEvent("ClickStartGame");
+            ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate { LevelMgr.Instance.LoadNextLv(2); });            
         });        

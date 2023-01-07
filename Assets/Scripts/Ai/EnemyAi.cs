@@ -61,8 +61,8 @@ public class EnemyAi : BaseAi
     {
         currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
         scale = scales[Random.Range(0, scales.Length)];
-        if (enemyType == EnemyType.九尾)
-            scale = 1;       
+        if (enemyType == EnemyType.巨鲲 || enemyType == EnemyType.九尾 || enemyType == EnemyType.刑天 || enemyType == EnemyType.人参果树精)
+            scale = 1;
         switch (scale)
         {
             case 1f:                
@@ -114,8 +114,7 @@ public class EnemyAi : BaseAi
         }
         #endregion
         if (isLord)//精英怪物
-        {
-            currentEnemyInfo.aiName = enemyInfo.name;
+        {          
             currentEnemyInfo.lv = enemyInfo.lv;
             currentEnemyInfo.hp = enemyInfo.hp;
             currentEnemyInfo.maxHp = currentEnemyInfo.hp;

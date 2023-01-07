@@ -20,23 +20,19 @@ public class SkyScene : MonoBehaviour
             {
                 case 0:
                     GameManager.Instance.ShowMissonTips("完成白虎之试炼(" + Count + "/4)");
-                    TimeLines[0].SetActive(true);
-                    Camere.SetActive(true);
+                    ShowTimeLine(index);
                     break;
                 case 1:                   
                     GameManager.Instance.ShowMissonTips("完成玄武之试炼(" + Count + "/4)");
-                    TimeLines[1].SetActive(true);
-                    Camere.SetActive(true);
+                    ShowTimeLine(index);
                     break;
                 case 2:
                     GameManager.Instance.ShowMissonTips("完成朱雀之试炼(" + Count + "/4)");
-                    TimeLines[2].SetActive(true);
-                    Camere.SetActive(true);
+                    ShowTimeLine(index);
                     break;
                 case 3:
                     GameManager.Instance.ShowMissonTips("完成青龙之试炼(" + Count + "/4)");
-                    TimeLines[3].SetActive(true);
-                    Camere.SetActive(true);
+                    ShowTimeLine(index);
                     break;
             }
             TimeManager.DelayCallBack(4f, delegate
@@ -48,12 +44,7 @@ public class SkyScene : MonoBehaviour
                          TreeBossSceneDoor.SetActive(false);
                      else
                          TreeBossSceneDoor.SetActive(true);
-                 }
-                 for (int i = 0; i < TimeLines.Length; i++)
-                 {
-                     TimeLines[i].SetActive(false);
-                 }
-                 Camere.SetActive(false);
+                 }                 
                  if (Count >= 4)
                  {
                      Count = 4;
@@ -63,10 +54,8 @@ public class SkyScene : MonoBehaviour
                          Fourinages[i].SetActive(true);
                      }
                      TreeBossSceneDoor.SetActive(true);
-                 }
-                
-             });
-           
+                 }                
+             });           
         });
     }
 
@@ -75,5 +64,21 @@ public class SkyScene : MonoBehaviour
         for (int i = 0; i < Fourinages.Length; i++)
             Fourinages[i].SetActive(false);
         TreeBossSceneDoor.SetActive(false);
+    }
+
+    void ShowTimeLine(int index)
+    {
+        TimeLines[index].SetActive(true);
+        Camere.SetActive(true);
+        GameManager.Instance.SetCanvasAlpha(0);
+        TimeManager.DelayCallBack(3, delegate
+         {
+             for (int i = 0; i < TimeLines.Length; i++)
+             {
+                 TimeLines[i].SetActive(false);
+             }
+             Camere.SetActive(false);
+             GameManager.Instance.SetCanvasAlpha(1);
+         });
     }
 }

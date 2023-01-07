@@ -9,13 +9,13 @@ using Random = UnityEngine.Random;
 public class LordEnemyInfo
 {   
     public int maxCount;
-    public int count;
-    public string name;
+    public int count;  
     public int lv;
     public int hp;
     public int atk;
     public int EggIndex;
 }
+//¾«Ó¢¹ÖÉèÖÃ
 public class LordEnemyBorn : MonoBehaviour
 {
     public float radius;

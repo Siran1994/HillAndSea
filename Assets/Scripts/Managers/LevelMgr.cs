@@ -24,7 +24,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         LoadScene(1);
     }  
    
-    private  void LoadScene(int lv)
+    private void LoadScene(int lv)
     {        
         int nextScene = lv % (SceneManager.sceneCountInBuildSettings - 1);
         if (nextScene == 0)
@@ -34,7 +34,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         SceneManager.LoadSceneAsync(nextScene);
         SceneManager.sceneLoaded += CallBack;
     }
-    public  void CallBack(Scene scene, LoadSceneMode sceneType)
+    public void CallBack(Scene scene, LoadSceneMode sceneType)
     {
         switch (scene.buildIndex)
         {
@@ -45,6 +45,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 MusicManager.Instance.PlayMusic(1, 0);
                 break;
         }
+
         loadingPanel.gameObject.SetActive(false);
         LoadTime = string.Format("加载: {0} ms", sw.ElapsedMilliseconds);
         sw.Stop();
