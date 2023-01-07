@@ -501,7 +501,7 @@ public sealed class bl_MiniMap : MonoBehaviour
         else SetToMiniMapSize();
 
         if (isFullScreen)
-            m_Canvas.sortingOrder = 5;
+            m_Canvas.sortingOrder = 100;
         else
             m_Canvas.sortingOrder = 3;
     }
