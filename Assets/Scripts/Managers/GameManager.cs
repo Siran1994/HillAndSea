@@ -253,6 +253,7 @@ public class GameManager : MonoBehaviour
         {
             PlayerTable.Instance.lv = 1;                  
             PlayerTable.Instance.maxExp = 80;
+            PlayerTable.Instance.hp = 400;
             PlayerTable.Instance.maxHp = 400;
             PlayerTable.Instance.atkValue = 35;
             PlayerTable.Instance.def = 5;                    
@@ -261,6 +262,7 @@ public class GameManager : MonoBehaviour
         {          
             PlayerTable.Instance.lv = 11;           
             PlayerTable.Instance.maxExp = 640;
+            PlayerTable.Instance.hp = 2400;
             PlayerTable.Instance.maxHp = 2400;
             PlayerTable.Instance.atkValue = 190;
             PlayerTable.Instance.def = 55;                       
@@ -269,6 +271,7 @@ public class GameManager : MonoBehaviour
         {           
             PlayerTable.Instance.lv = 21;          
             PlayerTable.Instance.maxExp = 1710;
+            PlayerTable.Instance.hp = 5900;
             PlayerTable.Instance.maxHp = 5900;
             PlayerTable.Instance.atkValue = 619;
             PlayerTable.Instance.def = 164;                  
@@ -277,6 +280,7 @@ public class GameManager : MonoBehaviour
         {            
             PlayerTable.Instance.lv = 31;            
             PlayerTable.Instance.maxExp = 3450;
+            PlayerTable.Instance.hp = 15000;
             PlayerTable.Instance.maxHp = 15000;
             PlayerTable.Instance.atkValue = 1500;
             PlayerTable.Instance.def = 360;                   
@@ -285,6 +289,7 @@ public class GameManager : MonoBehaviour
         {            
             PlayerTable.Instance.lv = 41;                
             PlayerTable.Instance.maxExp = 6200;
+            PlayerTable.Instance.hp = 35500;
             PlayerTable.Instance.maxHp = 35500;
             PlayerTable.Instance.atkValue = 3700;
             PlayerTable.Instance.def = 900;                     
@@ -298,6 +303,7 @@ public class GameManager : MonoBehaviour
               
             PlayerTable.Instance.maxExp = 18100;
             PlayerTable.Instance.hp = 58000;
+            PlayerTable.Instance.maxHp = 58000;
             PlayerTable.Instance.atkValue = 6100;
             PlayerTable.Instance.def = 2300;                   
         }
