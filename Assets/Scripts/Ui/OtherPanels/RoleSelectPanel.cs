@@ -9,8 +9,7 @@ public class RoleSelectPanel : MonoBehaviour
     public Button AdSelectBtn1;
     public Button SelectBtn2;
     public Button AdSelectBtn2;
-    public Button RefashBtn;
-    public Button CloseBtn;
+    public Button RefashBtn;   
 
     public RoleItem[] roleItems;
 
@@ -24,13 +23,6 @@ public class RoleSelectPanel : MonoBehaviour
     public Animator animator;
     private void Start()
     {
-        animator.enabled = true;
-
-        CloseBtn.gameObject.SetActive(false);
-
-        if (PlayerTable.Instance.lv >= 60)
-            CloseBtn.gameObject.SetActive(true);
-
         DefaultBtn.onClick.AddListener(delegate
         {
             isCanReFrash = true;
@@ -107,76 +99,20 @@ public class RoleSelectPanel : MonoBehaviour
                 {
                     RefreshRole();
                 }
-            }
- 
-        });
-        
-        CloseBtn.onClick.AddListener(delegate 
-        {
-            transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });            
-            PlayerCtrl.Instance.canMove = true;
-            Messenger.Broadcast("CanBigUp");
-            if (PlayerTable.Instance.lv >= 60)
-                isCanReFrash = false;
-        });
+            } 
+        });       
     }
-
-    StateType TmpStateType;
-    void InitRoleItem()
-    {
-        //¾É½ø»¯Âß¼­
-        //TmpStateType += 1;
-        //if ((int)TmpStateType > 5)
-        //    TmpStateType = StateType.ÕæÁé;
-
-        //ÐÂ½ø»¯Âß¼­
-        if (PlayerTable.Instance.lv <= 10 && PlayerTable.Instance.lv >= 1)
-            TmpStateType = StateType.Ó×ÊÞ;
-        else if (PlayerTable.Instance.lv <= 20 && PlayerTable.Instance.lv >= 11)
-            TmpStateType = StateType.ÃÍÊÞ;
-        else if (PlayerTable.Instance.lv <= 30 && PlayerTable.Instance.lv >= 21)
-            TmpStateType = StateType.»ÄÊÞ;
-        else if (PlayerTable.Instance.lv <= 40 && PlayerTable.Instance.lv >= 31)
-            TmpStateType = StateType.»ÃÊÞ;
-        else if (PlayerTable.Instance.lv <= 50 && PlayerTable.Instance.lv >= 41)
-            TmpStateType = StateType.ÉñÊÞ;
-        else if (PlayerTable.Instance.lv <= 60 && PlayerTable.Instance.lv >= 51)
-            TmpStateType = StateType.ÕæÁé;
-
-        //if ((int)TmpStateType > 5)//ÖØ¸´½ø»¯
-        //TmpStateType = StateType.ÉñÊÞ;    
-
-        switch (TmpStateType)
-        {
-            case StateType.ÃÍÊÞ:
-                DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
-                break;
-            case StateType.»ÄÊÞ:
-                DisPlayRoleInfo(PlayerTable.Instance.H_Pool, true);
-                break;
-            case StateType.»ÃÊÞ:
-                DisPlayRoleInfo(PlayerTable.Instance.A_Pool, true);
-                break;
-            case StateType.ÉñÊÞ:
-                DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
-                break;
-            case StateType.ÕæÁé:
-                DisPlayRoleInfo(PlayerTable.Instance.Z_Pool, true);
-                break;
-        }
-    }
+    //public StateType TmpStateType;
     private void OnEnable()
     {
+        MusicManager.Instance.PlaySound(29);
         animator.enabled = true;
         PlayerCtrl.Instance.isGod = true;
-        MusicManager.Instance.PlaySound(29);        
+
         if (ADManager._instance.isNotTapTap)
-        {
             ADManager._instance.showInsertDelay(0.8f, 13);
-        }
-        if (PlayerTable.Instance.lv >= 60)
-            CloseBtn.gameObject.SetActive(true);
-        TmpStateType = PlayerTable.Instance.stateType;
+
+       // TmpStateType = PlayerTable.Instance.stateType;
 
         if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
         {
@@ -187,16 +123,45 @@ public class RoleSelectPanel : MonoBehaviour
         {
             AdIcon.SetActive(true);
             RefashBtnText.text = "Á¢¼´Ë¢ÐÂ";
-        }        
+        }
 
-        MusicManager.Instance.PlaySound(29);
-        if (PlayerTable.Instance.lv >= 60)
-            CloseBtn.gameObject.SetActive(true);
-
-        InitRoleItem();      
+        InitRoleItem();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
     }
+   
+    void InitRoleItem()
+    {
+        //ÐÂ½ø»¯Âß¼­       
+        if (PlayerTable.Instance.lv < 20 && PlayerTable.Instance.lv >= 10)
+        {
+            PlayerTable.Instance.stateType = StateType.ÃÍÊÞ;
+            DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
+        }
+        else if (PlayerTable.Instance.lv < 30 && PlayerTable.Instance.lv >= 20)
+        {
+            PlayerTable.Instance.stateType = StateType.»ÄÊÞ;
+            DisPlayRoleInfo(PlayerTable.Instance.H_Pool, true);
+        }
+
+        else if (PlayerTable.Instance.lv < 40 && PlayerTable.Instance.lv >= 30)
+        {
+            PlayerTable.Instance.stateType = StateType.»ÃÊÞ;
+            DisPlayRoleInfo(PlayerTable.Instance.A_Pool, true);
+        }
+
+        else if (PlayerTable.Instance.lv < 50 && PlayerTable.Instance.lv >= 40)
+        {
+            PlayerTable.Instance.stateType = StateType.ÉñÊÞ;
+            DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
+        }
+        else if (PlayerTable.Instance.lv < 60 && PlayerTable.Instance.lv >= 50)
+        {
+            PlayerTable.Instance.stateType = StateType.ÕæÁé;
+            DisPlayRoleInfo(PlayerTable.Instance.Z_Pool, true);
+        }            
+    }
+    
     private void OnDisable()
     {
         PlayerCtrl.Instance.isGod = false;
@@ -215,7 +180,7 @@ public class RoleSelectPanel : MonoBehaviour
             else
                 roleItems[i].SelectUi.gameObject.SetActive(false);
         }
-        PlayerTable.Instance.stateType = TmpStateType;
+       // PlayerTable.Instance.stateType = TmpStateType;
     }
     void ClosePanel()
     {
@@ -321,7 +286,7 @@ public class RoleSelectPanel : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
         {
-            switch (TmpStateType)
+            switch (PlayerTable.Instance.stateType)
             {
                 case StateType.ÃÍÊÞ:
                     DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
@@ -344,7 +309,7 @@ public class RoleSelectPanel : MonoBehaviour
         {            
             ADManager._instance.showVideo(() =>
             {
-                switch (TmpStateType)
+                switch (PlayerTable.Instance.stateType)
                 {
                     case StateType.ÃÍÊÞ:
                         DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
