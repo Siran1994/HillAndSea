@@ -64,12 +64,13 @@ public class PlayerCtrl : MonoBehaviour
     public void InitInfo(bool IsPlayScaleAni = false)
     {        
         RunSpeed = PlayerTable.Instance.runSpeed;     
-        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);       
-        if (PlayerModel.name == "¾Þöï(Clone)") //Ê¨ðÕ(Clone)
+        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
+        PlayerModel.name = PlayerTable.Instance.monsterName;
+        if (PlayerModel.name == "¾Þöï") 
             PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
-        else if (PlayerModel.name == "¼¦ÉßÊÞ(Clone)")
+        else if (PlayerModel.name == "¼¦ÉßÊÞ")
             PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
-        else if (PlayerModel.name == "ÖòÁú(Clone)")
+        else if (PlayerModel.name == "ÖòÁú")
             PlayerModel.transform.localPosition = new Vector3(0, 0.1f, 0f);
         else
             PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);

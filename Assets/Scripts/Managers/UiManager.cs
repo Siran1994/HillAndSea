@@ -154,20 +154,7 @@ public class UiManager : MonoBehaviour
             PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, Random.Range(0, PlayerTable.Instance.Y_Pool.Monsters.Length));
         }         
         var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        if (PlayerModel.name.Equals("¾Þöï(Clone)"))
-            PlayerModel.transform.localPosition = new Vector3(0, 4f, 0f);            
-        else if (PlayerModel.name.Equals("×¦ÍÜ(Clone)"))
-            PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
-        else if (PlayerModel.name.Equals("Öí¸Õ÷à(Clone)"))
-            PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
-        else if (PlayerModel.name.Equals("°×ùw(Clone)")|| PlayerModel.name.Equals("¾ÞÐ«(Clone)"))
-            PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
-        else if (PlayerModel.name == "¼Ä¾ÓÐ·(Clone)"|| PlayerModel.name == "µ±¿µ(Clone)")
-            PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
-        else if (PlayerModel.name.Equals("¾«ÎÀ(Clone)"))
-            PlayerModel.transform.localPosition = new Vector3(0, -4f, -2f);
-        else
-            PlayerModel.transform.localPosition = new Vector3(0, 0,-2f);
+        PlayerModel.name = PlayerTable.Instance.monsterName;
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
         if (IsPlayScaleAni)
         {
@@ -190,38 +177,11 @@ public class UiManager : MonoBehaviour
                     });
                 });
             PlayerModel.transform.localScale = Vector3.zero;
-            if (PlayerModel.name == "×¦ÍÜ(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
-            else if (PlayerModel.name == "¼Ä¾ÓÐ·(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
-            else if (PlayerModel.name == "¾ÅÎ²(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one, 0.5f);
-            else if (PlayerModel.name == "»ðÁú(Clone)" || PlayerModel.name == "°×Ô³(Clone)"|| PlayerModel.name == "¾ÞÐ«(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
-            else if (PlayerModel.name == "µ±¿µ(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
-            else if (PlayerModel.name == "ÐÌÌì(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one*.8f, 0.5f);
-            else
-                PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
+
+            SetModelSizeAndPos(PlayerModel);           
         }
         else
-        {
-            if (PlayerModel.name == "×¦ÍÜ(Clone)")
-                PlayerModel.transform.localScale = Vector3.one * 20f;
-            else if (PlayerModel.name == "¼Ä¾ÓÐ·(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
-            else if (PlayerModel.name == "¾ÅÎ²(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one, 0.5f);
-            else if (PlayerModel.name == "»ðÁú(Clone)" || PlayerModel.name == "°×Ô³(Clone)" || PlayerModel.name == "¾ÞÐ«(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
-            else if (PlayerModel.name == "µ±¿µ(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
-            else if (PlayerModel.name == "ÐÌÌì(Clone)")
-                PlayerModel.transform.DOScale(Vector3.one * .8f, 0.5f);
-            else
-                PlayerModel.transform.localScale = Vector3.one * 4f;
-        }       
+            SetModelSizeAndPos(PlayerModel);
     }
 
     public AudioSource audioSource;   
@@ -244,5 +204,104 @@ public class UiManager : MonoBehaviour
     private void OnDestroy()
     {
         Messenger.ClearAllDelegate();
+    }
+
+    private void SetModelSizeAndPos(GameObject PlayerModel)
+    {
+        switch (PlayerTable.Instance.monsterId)
+        {
+            case MonsterId.×¦ÍÜ:
+                PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
+                break;
+            case MonsterId.ÏÉÑò:
+                PlayerModel.transform.DOScale(Vector3.one * 5f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(2f, 0f, 0f);
+                break;
+            case MonsterId.Öí¸Õ÷à:
+                PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(1.06f, 0f, 0.67f);
+                break;               
+            case MonsterId.°×ùw:
+                PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(1.31f, 0f, 2f);
+                break;               
+            case MonsterId.ó¦Ð·:
+                PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(0f, -1f, 0);
+                break;
+            case MonsterId.÷è÷ë:
+                PlayerModel.transform.DOScale(Vector3.one * 5f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(2f, 0f, 0f);
+                break;
+            case MonsterId.¾Þ¼×³æ:
+            case MonsterId.¼¦ÉßÊÞ:
+            case MonsterId.¿ÖÒÏ:                
+            case MonsterId.ºÀò¼:               
+            case MonsterId.À÷¹î:                
+            case MonsterId.¹Æµñ:               
+            case MonsterId.ºÏè×:                             
+            case MonsterId.½ðÎÚ:
+                PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
+                break;
+            case MonsterId.¾Ù¸¸:
+            case MonsterId.Å­ÐÜ:
+            case MonsterId.»«Ñ‘:
+            case MonsterId.°×»¢:             
+            case MonsterId.ÐþÎä:               
+            case MonsterId.ÖòÁú:              
+            case MonsterId.ÇàÁú:               
+            case MonsterId.ÖìÈ¸:
+                PlayerModel.transform.DOScale(Vector3.one * 3f, 0.5f);
+                break;              
+            case MonsterId.¾ÞÐ«:               
+            case MonsterId.°×Ô³:               
+            case MonsterId.»ðÁú:
+                PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
+                break;
+            case MonsterId.¾Þöï:
+                PlayerModel.transform.DOScale(Vector3.one * 4, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(0, 4f, 0f);
+                break;
+            case MonsterId.¾«ÎÀ:
+                PlayerModel.transform.DOScale(Vector3.one * 4, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(0, -4f, -2f);
+                break;             
+            case MonsterId.¼Ä¾ÓÐ·:              
+            case MonsterId.µ±¿µ:
+                PlayerModel.transform.DOScale(Vector3.one * 10f, 0.5f);
+                PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
+                break;
+            case MonsterId.÷¢Å£:
+            case MonsterId.½Æ:
+            case MonsterId.ïJÐ·:
+            case MonsterId.Òí»¢:              
+            case MonsterId.×’:              
+            case MonsterId.ÅÌð­:              
+            case MonsterId.»ìãç:
+                PlayerModel.transform.DOScale(Vector3.one * 4, 0.5f);
+                break;
+            case MonsterId.¾ÅÎ²:
+                PlayerModel.transform.DOScale(Vector3.one, 0.5f);
+                break;                       
+            case MonsterId.ÏàÁø:
+                PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
+                break;                         
+            case MonsterId.ÐÌÌì:
+                PlayerModel.transform.DOScale(Vector3.one * .8f, 0.5f);
+                break;
+            case MonsterId.°ÁØÌ:
+            case MonsterId.ÖìÑá:
+            case MonsterId.¿üÄ¾ÀÇ:               
+            case MonsterId.üƒÉñ:                
+            case MonsterId.ÇîÆæ:              
+            case MonsterId.ÄêÊÞ:
+                PlayerModel.transform.DOScale(Vector3.one * 2.5f, 0.5f);
+                break;
+            case MonsterId.²»»¯¹Ç:
+                PlayerModel.transform.DOScale(Vector3.one * 1.5f, 0.5f);
+                break;           
+        }
     }
 }
