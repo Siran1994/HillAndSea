@@ -14,7 +14,7 @@ public class UserGuideManager : MonoBehaviour
     {
         Hand.gameObject.SetActive(false);
 
-        if (isEnableGuideSystem == false)
+        if (isEnableGuideSystem == false || PlayerTable.Instance.lv >= 50)
         {
             PlayerPrefs.SetInt("EnterUserGuide", 1);
             //-------------新手引导结束-----------

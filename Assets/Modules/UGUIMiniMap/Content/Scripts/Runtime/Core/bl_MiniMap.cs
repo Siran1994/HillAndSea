@@ -501,9 +501,15 @@ public sealed class bl_MiniMap : MonoBehaviour
         else SetToMiniMapSize();
 
         if (isFullScreen)
+        {
             m_Canvas.sortingOrder = 100;
+            PlayerCtrl.Instance.isGod = true;
+        }
         else
+        {
             m_Canvas.sortingOrder = 3;
+            PlayerCtrl.Instance.isGod = false;
+        }           
     }
 
     /// <summary>

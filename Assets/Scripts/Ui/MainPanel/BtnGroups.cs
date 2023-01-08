@@ -75,7 +75,13 @@ public class BtnGroups : MonoBehaviour
         if (PlayerPrefs.GetInt("EnableBookSystem", 0) == 0)
             BookBtn.gameObject.SetActive(false);
         else
-            BookBtn.gameObject.SetActive(true);           
+            BookBtn.gameObject.SetActive(true);
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 1)
+        {
+            HatchBtn.gameObject.SetActive(true);
+            BagBtn.gameObject.SetActive(true);
+            BookBtn.gameObject.SetActive(true);
+        }
     }
     void Start()
     {

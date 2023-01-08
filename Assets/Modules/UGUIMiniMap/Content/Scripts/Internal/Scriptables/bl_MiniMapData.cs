@@ -4,6 +4,7 @@ using Lovatto.MiniMap;
 public class bl_MiniMapData : ScriptableObject
 {
     public GameObject IconPrefab;
+    public GameObject LandPrefab;
     public bl_MiniMapInputBase inputHandler;
     public bl_MiniMapIconData emptyIconData;
     public GameObject ScreenShotPrefab;

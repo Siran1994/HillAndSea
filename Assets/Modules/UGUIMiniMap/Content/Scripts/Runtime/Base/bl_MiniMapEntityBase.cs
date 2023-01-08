@@ -5,14 +5,12 @@ using UnityEngine;
 
 public abstract class bl_MiniMapEntityBase : MonoBehaviour
 {
-
     [Serializable]
     public enum InteracableAction
     {
         OnHover,
         OnTouch,
     }
-
     /// <summary>
     /// 
     /// </summary>

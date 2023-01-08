@@ -10,7 +10,6 @@ using System;
 /// </summary>
 public class bl_MiniMapEntity : bl_MiniMapEntityBase
 {
-
     [Serializable]
     public enum IconFaceDirection
     {
@@ -18,12 +17,12 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
         AlwaysUp,
         TargetDirection
     }
-    #region Public members
+    #region Public members   
     [Header("TARGET")]
     [Tooltip("Transform to UI Icon will be follow")]
     public Transform Target = null;
     [Tooltip("Custom Position from target position")]
-    public Vector3 OffSet = Vector3.zero;
+    public Vector3 OffSet = Vector3.zero;    
 
     [Header("ICON")]
     public bl_MiniMapIconData iconData;
@@ -106,11 +105,20 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
     /// <summary>
     /// 
     /// </summary>
+    /// 
+    public Landmark landmark;
     void CreateIcon()
     {
         if (MiniMapOwner.hasError || !this.enabled) return;
         //Instantiate UI in canvas
-        GameObject g = bl_MiniMapData.Instance.IconPrefab;
+        GameObject g;
+        if (TryGetComponent(out landmark))
+        {          
+            g = bl_MiniMapData.Instance.LandPrefab;
+            g.GetComponent<SetLandName>().LandIcon.sprite = landmark.LandIcon;
+        }
+        else
+            g = bl_MiniMapData.Instance.IconPrefab;
         if (CustomIconPrefab != null) { g = CustomIconPrefab; }
         cacheItem = Instantiate(g) as GameObject;
         cacheItem.name = $"Icon ({gameObject.name})";
@@ -639,5 +647,5 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
             }
             return _minimap;
         }
-    }
+    }    
 }
