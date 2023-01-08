@@ -1350,7 +1350,6 @@ MonoBehaviour:
   AdIcon: {fileID: 991461999}
   RefashBtnText: {fileID: 2063731249}
   animator: {fileID: 38954298}
-  TmpStateType: 0
 --- !u!95 &38954298
 Animator:
   serializedVersion: 3
@@ -57609,7 +57608,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1608849395
 Transform:
   m_ObjectHideFlags: 0
@@ -68253,6 +68252,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 62341884}
     m_Modifications:
+    - target: {fileID: 608891234, guid: 0e3eb6c5b115a844f9f9f706d9d36bc4, type: 3}
+      propertyPath: EnemyParent
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1201519004, guid: 0e3eb6c5b115a844f9f9f706d9d36bc4, type: 3}
       propertyPath: m_LocalPosition.y
       value: 50.28
@@ -68263,7 +68266,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2522979390707472544, guid: 0e3eb6c5b115a844f9f9f706d9d36bc4, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2522979390707472547, guid: 0e3eb6c5b115a844f9f9f706d9d36bc4, type: 3}
       propertyPath: m_RootOrder

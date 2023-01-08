@@ -138,24 +138,22 @@ public class RoleSelectPanel : MonoBehaviour
             PlayerTable.Instance.stateType = StateType.√Õ ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
         }
-        else if (PlayerTable.Instance.lv < 30 && PlayerTable.Instance.lv >= 20)
+        if (PlayerTable.Instance.lv < 30 && PlayerTable.Instance.lv >= 20)
         {
             PlayerTable.Instance.stateType = StateType.ªƒ ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.H_Pool, true);
         }
-
-        else if (PlayerTable.Instance.lv < 40 && PlayerTable.Instance.lv >= 30)
+        if (PlayerTable.Instance.lv < 40 && PlayerTable.Instance.lv >= 30)
         {
             PlayerTable.Instance.stateType = StateType.ª√ ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.A_Pool, true);
         }
-
-        else if (PlayerTable.Instance.lv < 50 && PlayerTable.Instance.lv >= 40)
+        if (PlayerTable.Instance.lv < 50 && PlayerTable.Instance.lv >= 40)
         {
             PlayerTable.Instance.stateType = StateType.…Ò ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
         }
-        else if (PlayerTable.Instance.lv < 60 && PlayerTable.Instance.lv >= 50)
+        if (PlayerTable.Instance.lv < 60 && PlayerTable.Instance.lv >= 50)
         {
             PlayerTable.Instance.stateType = StateType.’Ê¡È;
             DisPlayRoleInfo(PlayerTable.Instance.Z_Pool, true);
@@ -179,8 +177,7 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
                 roleItems[i].SelectUi.gameObject.SetActive(false);
-        }
-       // PlayerTable.Instance.stateType = TmpStateType;
+        }      
     }
     void ClosePanel()
     {
@@ -208,12 +205,7 @@ public class RoleSelectPanel : MonoBehaviour
             roleItems[0].RoleDesc.text = monsterPool.Monsters[0].describe;
             roleItems[0].index = 0;
         }
-        int[] indexs;
-
-        if (PlayerPrefs.GetInt("SkyHitIsUnLock", 0) == 0 && monsterPool == PlayerTable.Instance.Z_Pool)
-            indexs = GetRandomSequence2(monsterPool.Monsters.Length - 1, 2);
-        else
-            indexs = GetRandomSequence2(monsterPool.Monsters.Length, 2);
+        int[] indexs = GetRandomSequence2(monsterPool.Monsters.Length, 2);            
 
         for (int i = 0; i < indexs.Length; i++)
         {
@@ -285,48 +277,12 @@ public class RoleSelectPanel : MonoBehaviour
     private void RefreshRole()
     {
         if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
-        {
-            switch (PlayerTable.Instance.stateType)
-            {
-                case StateType.√Õ ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
-                    break;
-                case StateType.ªƒ ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
-                    break;
-                case StateType.ª√ ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
-                    break;
-                case StateType.…Ò ﬁ:
-                    DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
-                    break;
-                case StateType.’Ê¡È:
-                    DisPlayRoleInfo(PlayerTable.Instance.Z_Pool);
-                    break;
-            }
-        }
+            PoolSet();
         else
         {            
             ADManager._instance.showVideo(() =>
             {
-                switch (PlayerTable.Instance.stateType)
-                {
-                    case StateType.√Õ ﬁ:
-                        DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
-                        break;
-                    case StateType.ªƒ ﬁ:
-                        DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
-                        break;
-                    case StateType.ª√ ﬁ:
-                        DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
-                        break;
-                    case StateType.…Ò ﬁ:
-                        DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
-                        break;
-                    case StateType.’Ê¡È:
-                        DisPlayRoleInfo(PlayerTable.Instance.Z_Pool);
-                        break;
-                }
+                PoolSet();
             });
         }
         PlayerPrefs.SetInt("FreeCount", (PlayerPrefs.GetInt("FreeCount", 2) - 1));
@@ -336,7 +292,28 @@ public class RoleSelectPanel : MonoBehaviour
         {
             AdIcon.SetActive(true);
             RefashBtnText.text = "¡¢º¥À¢–¬";
-        }       
+        }
+    }
+    public void PoolSet()
+    {
+        switch (PlayerTable.Instance.stateType)
+        {
+            case StateType.√Õ ﬁ:
+                DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                break;
+            case StateType.ªƒ ﬁ:
+                DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                break;
+            case StateType.ª√ ﬁ:
+                DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                break;
+            case StateType.…Ò ﬁ:
+                DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                break;
+            case StateType.’Ê¡È:
+                DisPlayRoleInfo(PlayerTable.Instance.Z_Pool);
+                break;
+        }
     }
 
     // ±‡º≠∆˜ΩÁ√Êµ˜”√£¨ø¥ ”∆µÀ¢–¬¡–±Ì

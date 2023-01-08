@@ -185,11 +185,14 @@ public class EnemyAi : BaseAi
         UpdateStateInfo();
         if (isDying == false)
         {
-            if (currentEnemyInfo.enemyType == EnemyType.巨鲲 || currentEnemyInfo.enemyType == EnemyType.九尾|| currentEnemyInfo.enemyType == EnemyType.人参果树精)
+            if (currentEnemyInfo.enemyType == EnemyType.巨鲲 ||
+                currentEnemyInfo.enemyType == EnemyType.九尾 ||
+                currentEnemyInfo.enemyType == EnemyType.人参果树精 ||
+                GameManager.Instance.isGodWarMode)
                 return;
             if (Time.frameCount % 20 == 0)
             {
-                disDis = GameManager.Instance.isGodWarMode ? 400f : 50f;
+                disDis = 50f;
                 if (Vector3.Distance(player.transform.position, transform.position) >= disDis)
                     ShowAi(false);
                 else

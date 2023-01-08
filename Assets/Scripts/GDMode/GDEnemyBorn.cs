@@ -9,61 +9,25 @@ public class GDEnemyBorn : MonoBehaviour
     public GameObject BossBorn;
     public GameObject BossCG;   
     public Camera camera;
-    public Transform FinalPos;  
-
-    void Init()
-    {     
-        BossCG.SetActive(false);
-        BossBorn.SetActive(false);
-        InitEnemy();
-        if (BossBorn.transform.childCount > 0)
-        {
-            BossBorn.SetActive(false);
-            BossBorn.GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
-            Destroy(BossBorn.transform.GetChild(0).gameObject);
-        }
-    }
-
+    public Transform FinalPos;    
     private void Start()
-    {        
+    {
         Messenger.AddListener("BornNext", delegate
         {
             if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
                 EnemyBorn();
-        });        
-        Messenger.AddListener("BossBorn", delegate 
+        });
+        Messenger.AddListener("BossBorn", delegate
         {
             StartCoroutine(BossComing());
         });
-    }
-
-    IEnumerator BossComing()
-    {       
-        MusicManager.Instance.audioSource[0].volume = 0;
-        CameraPlay.WidescreenH_ON(Color.black, 1, camera);
-        GameManager.Instance.SetCanvasAlpha(0);
-        BossCG.SetActive(true);//刑天出场
-        yield return new WaitForSeconds(6);
-        SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
-        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-        CameraCtrl.Instance.Follow.CameraDistance = 40f;
-        CameraCtrl.Instance.Follow.ShoulderOffset.y = 12f;
-        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 12f;
-        InitEnemy();
-        yield return new WaitForSeconds(2);
-        CameraPlay.WidescreenH_OFF();
-        BossCG.SetActive(false);//刑天退场
-        MusicManager.Instance.PlayMusic(7, 0);
-        BossBorn.SetActive(true);
-        GameManager.Instance.SetCanvasAlpha(1);
-        MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
     }
 
     private void OnEnable()
     {
         Init();
 
-        TimeManager.DelayCallBack(4f, delegate 
+        TimeManager.DelayCallBack(4f, delegate
         {
             if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
                 EnemyBorn();
@@ -90,13 +54,51 @@ public class GDEnemyBorn : MonoBehaviour
                             {
                                 NorEnemys[4].SetActive(true);
                                 NorEnemys[5].SetActive(true);
-                            } 
+                            }
                         });
                     });
                 });
             });
-        });        
+        });
     }
+    void Init()
+    {     
+        BossCG.SetActive(false);
+        BossBorn.SetActive(false);
+        InitEnemy();
+        if (BossBorn.transform.childCount > 0)
+        {
+            BossBorn.SetActive(false);
+            BossBorn.GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
+            Destroy(BossBorn.transform.GetChild(0).gameObject);
+        }
+    }
+
+    
+
+    IEnumerator BossComing()
+    {       
+        MusicManager.Instance.audioSource[0].volume = 0;
+        CameraPlay.WidescreenH_ON(Color.black, 1, camera);
+        GameManager.Instance.SetCanvasAlpha(0);
+        BossCG.SetActive(true);//刑天出场
+        yield return new WaitForSeconds(6);
+        SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
+        PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+        CameraCtrl.Instance.Follow.CameraDistance = 40f;
+        CameraCtrl.Instance.Follow.ShoulderOffset.y = 12f;
+        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 12f;
+        InitEnemy();
+        yield return new WaitForSeconds(2);
+        CameraPlay.WidescreenH_OFF();
+        BossCG.SetActive(false);//刑天退场
+        MusicManager.Instance.PlayMusic(7, 0);
+        BossBorn.SetActive(true);
+        GameManager.Instance.SetCanvasAlpha(1);
+        MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
+    }
+
+   
 
     void InitEnemy()
     {

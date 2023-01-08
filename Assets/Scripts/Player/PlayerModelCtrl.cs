@@ -229,12 +229,14 @@ public class PlayerModelCtrl : MonoBehaviour
                                         {
                                             CurrentEnemy.dissolve.DoFade(delegate {},
                                             delegate { Destroy(CurrentEnemy.gameObject); });
-                                            TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
+                                            
                                         }
                                         else
                                             Destroy(CurrentEnemy.gameObject, 1);
-                                    });
-                                    DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                                        
+                                        DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
+                                        TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
+                                    });                                  
                                 }
                             }
                             else
@@ -387,8 +389,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                         CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
                                         CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
 
-                                        PlayerPrefs.SetInt("SkyHitIsDead", 1);
-                                        PlayerPrefs.SetInt("SkyHitIsUnLock", 1);
+                                        PlayerPrefs.SetInt("SkyHitIsDead", 1);                                      
                                         GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     });
                                 });

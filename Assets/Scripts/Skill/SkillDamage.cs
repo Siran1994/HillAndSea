@@ -114,9 +114,7 @@ public class SkillDamage : MonoBehaviour
                         if (GameManager.Instance.isGodWarMode)
                         {
                             if (CurrentEnemy.enemyType == EnemyType.–ÃÃÏ)
-                            {
                                 CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                            }
                             else
                             {                                
                                 Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo);
@@ -127,12 +125,11 @@ public class SkillDamage : MonoBehaviour
                                         CurrentEnemy.dissolve.DoFade(
                                        delegate { },
                                        delegate { Destroy(CurrentEnemy.gameObject); });
-                                        TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
-
                                     }
                                     else
                                         Destroy(CurrentEnemy.gameObject, 1);
                                     DropManager.Instance.DropItemOut(colliders[0].transform.position);//µÙ¬‰œµÕ≥ 
+                                    TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
                                 });
                             }                            
                         }

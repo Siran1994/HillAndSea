@@ -87,25 +87,7 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
     private Vector2 targetSize = Vector2.one;
     private bl_MiniMapIconData iconDataInstance;
     private float targetOpacity;
-    #endregion
-
-    /// <summary>
-    /// Get all required component in start
-    /// </summary>
-    void Start()
-    {
-        if (MiniMapOwner != null)
-        {
-            CreateIcon();
-            MiniMapOwner.RegisterItem(this);
-        }
-        else { Debug.Log("You need a MiniMap in scene for use MiniMap Items."); }
-    }
-
-    /// <summary>
-    /// 
-    /// </summary>
-    /// 
+    #endregion    
     public Landmark landmark;
     void CreateIcon()
     {
@@ -461,6 +443,15 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
         isInteractable = iconSettings.Interactable;
     }
 
+    private void OnEnable()
+    {
+        if (MiniMapOwner != null)
+        {
+            CreateIcon();
+            MiniMapOwner.RegisterItem(this);
+        }
+        else { Debug.Log("You need a MiniMap in scene for use MiniMap Items."); }
+    }
     /// <summary>
     /// If you need destroy icon when this gameObject is destroy.
     /// </summary>
