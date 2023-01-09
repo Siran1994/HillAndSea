@@ -16,10 +16,15 @@ public class TreeBossScene : MonoBehaviour
         TreeBossDieing.SetActive(false);
         TimeLine.SetActive(false);
         Camera.SetActive(false);
-        StartCoroutine(Show());
+        StartCoroutine(BossComing());
+
+        Messenger.AddListener("BossDie", delegate
+         {
+             StartCoroutine(BossDie());
+         });
     }
 
-    IEnumerator Show()
+    IEnumerator BossComing()
     {
         yield return new WaitForSeconds(2);       
         TimeLine.SetActive(true);
@@ -27,12 +32,22 @@ public class TreeBossScene : MonoBehaviour
         TreeBossComing.SetActive(true);
         CameraPlay.WidescreenH_ON(Color.black, 1, camera);
         GameManager.Instance.SetCanvasAlpha(0);
-        GameManager.Instance.gamePanel.ShowClassInfo("万年人参果树精", "真灵", "我是大树精我是大树精!");
+        GameManager.Instance.gamePanel.ShowClassInfo("不死菩提树", "真灵", "有不死之国， 阿 姓，甘木是食!");
         yield return new WaitForSeconds(5);
         CameraPlay.WidescreenH_OFF();
         TimeLine.SetActive(false);
         Camera.SetActive(false);
         TreeBossComing.gameObject.SetActive(false);
         GameManager.Instance.SetCanvasAlpha(1);
+    }
+    IEnumerator BossDie()
+    {
+        TimeLine.SetActive(true);
+        Camera.SetActive(true);
+        TreeBossDieing.SetActive(true);
+        yield return new WaitForSeconds(5);
+        TimeLine.SetActive(false);
+        Camera.SetActive(false);
+        TreeBossDieing.gameObject.SetActive(false);
     }
 }

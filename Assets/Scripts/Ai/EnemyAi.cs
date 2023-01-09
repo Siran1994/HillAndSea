@@ -124,6 +124,11 @@ public class EnemyAi : BaseAi
             scale = 1.5f;
             eggIndex = enemyInfo.EggIndex;
         }
+        if (enemyType == EnemyType.°×»¢ || enemyType == EnemyType.ÖìÈ¸ || enemyType == EnemyType.ÐþÎä || enemyType == EnemyType.ÇàÁú)
+        {
+            currentEnemyInfo.hp = 100000;
+            currentEnemyInfo.maxHp = currentEnemyInfo.hp;
+        }
         hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
         transform.localScale *= scale;
@@ -541,13 +546,15 @@ public class EnemyAi : BaseAi
                         TimeManager.DelayCallBack(3f,delegate { ºü»ð.SetActive(false); });
                         break;
                     case 2://ËÀÍö×Ô±¬
-                        µØÑÜ»ð.SetActive(true);
-                        AICollider.enabled = false;
-                        AITrigger.enabled = false;
-                        TimeManager.DelayCallBack(3, delegate
-                         {
-                             AITrigger.enabled = true;
-                         });
+                        Messenger.Broadcast("BossDie");
+                        gameObject.SetActive(false);
+                        //µØÑÜ»ð.SetActive(true);
+                        //AICollider.enabled = false;
+                        //AITrigger.enabled = false;
+                        //TimeManager.DelayCallBack(3, delegate
+                        // {
+                        //     AITrigger.enabled = true;
+                        // });
                         break;
                 }
                 isFocusPlayer = false;
@@ -683,7 +690,12 @@ public class EnemyAi : BaseAi
             SetFreeSkill(3);
         }
 
-        if (enemyType == EnemyType.¾Þöï || enemyType == EnemyType.¾ÅÎ² || GameManager.Instance.isGodWarMode || enemyType == EnemyType.ÈË²Î¹ûÊ÷¾«)
+        if (enemyType == EnemyType.¾Þöï || 
+            enemyType == EnemyType.¾ÅÎ² || 
+            GameManager.Instance.isGodWarMode ||
+            enemyType == EnemyType.ÈË²Î¹ûÊ÷¾« ||
+            enemyType == EnemyType.Ð¡Ê÷¾« ||
+            isLord)
             return;
 
         if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
@@ -768,7 +780,7 @@ public class EnemyAi : BaseAi
         });
         if (OutDoor)
         {
-            TimeManager.DelayCallBack(3, delegate
+            TimeManager.DelayCallBack(6, delegate
             {
                 OutDoor.SetActive(true);              
             });

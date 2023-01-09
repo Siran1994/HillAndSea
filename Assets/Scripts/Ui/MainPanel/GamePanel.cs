@@ -283,8 +283,9 @@ public class GamePanel : MonoBehaviour
         {
             if (PlayerTable.Instance.classInfo == "猛兽")
                 Messenger.Broadcast("ShowSkillTip");
-        });       
+        });                
     }
+
     public void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
     {
         if (!ClassInfoObj.activeInHierarchy)

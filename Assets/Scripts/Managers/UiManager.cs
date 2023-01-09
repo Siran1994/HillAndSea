@@ -20,8 +20,9 @@ public class UiManager : MonoBehaviour
     public Text tips;
     public Image HatchProgress;
     public Button StartGameBtn;
-    public Transform ModelNode;   
-
+    public Transform ModelNode;
+    public GameObject UpdateBoard;//更新公告
+    public Button UpdateBoardCloseBtn;
     private void Init()
     {
         StartPanel.SetActive(true);      
@@ -111,7 +112,23 @@ public class UiManager : MonoBehaviour
             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate { LevelMgr.Instance.LoadNextLv(2); });            
-        });        
+        });
+
+        UpdateBoardCloseBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            PlayerPrefs.SetInt("IsShowUpdateBoard", 1);
+            UpdateBoard.transform.DOScale(Vector3.zero, 0.3f)
+            .OnComplete(delegate
+            {
+                DestroyImmediate(UpdateBoard);
+            });
+        });
+
+        if (PlayerPrefs.GetInt("IsShowUpdateBoard", 0) == 0)
+            UpdateBoard.SetActive(true);
+        else
+            UpdateBoard.SetActive(false);
     }
 
     DOTweenAnimation EggAni;

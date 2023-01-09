@@ -1,19 +1,17 @@
 using UnityEngine;
 using cakeslice;
 using DG.Tweening;
-using System.Collections.Generic;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
     public float AtkRadius = 2.5f;   
-    public Skill skill;
-    string CurrentSkillName = string.Empty;
+    
     int addArea = 0;
     private void Start()
     {
         //检测玩家技能
-        EnablePlayerSkill();
+        PlayerCtrl.Instance.EnablePlayerSkill();
 
         #region 吃鸡模式
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
@@ -31,48 +29,19 @@ public class PlayerModelCtrl : MonoBehaviour
             else
             {
                 addArea = 0;
-                if (CurrentSkillName != string.Empty)
+                if (PlayerCtrl.Instance.SkillGoList.Count > 0)
                 {
-                    Destroy(transform.Find(CurrentSkillName).gameObject);
-                    CurrentSkillName = string.Empty;
+                    for (int i = 0; i < PlayerCtrl.Instance.SkillGoList.Count; i++)
+                    {
+                        Destroy(PlayerCtrl.Instance.SkillGoList[i]);
+                        PlayerCtrl.Instance.SkillGoList.RemoveAt(i);
+                    }
                 }
-                EnablePlayerSkill();
+                PlayerCtrl.Instance.EnablePlayerSkill();
             }                
-        });
-        //更换技能
-        Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
-        {           
-            if (CurrentSkillName != string.Empty)
-            {
-                Destroy(transform.Find(CurrentSkillName).gameObject);
-                CurrentSkillName = string.Empty;
-            }
-            var go = Instantiate(skillInstance, transform);            
-            skill = go.GetComponent<Skill>();
-            go.name = skill.SkillName;
-            CurrentSkillName = skill.SkillName;
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-        });
-
+        });       
         #endregion
-    }
-
-    void EnablePlayerSkill()//检测玩家技能
-    {
-        if (PlayerTable.Instance.skill)//有技能
-        {
-            var go = Instantiate(PlayerTable.Instance.skill, transform);
-            skill = go.GetComponent<Skill>();
-            go.name = skill.SkillName;
-            CurrentSkillName = skill.SkillName;
-            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-            PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
-            PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
-        }
-        else//无技能
-            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
-    }
+    }   
 
     public void OnDrawGizmos()//攻击范围渲染
     {
@@ -83,7 +52,6 @@ public class PlayerModelCtrl : MonoBehaviour
     }
 
     #region 帧事件
-
     public void AttackEvent()//玩家开始攻击
     {
         PlaySound(atk);
@@ -130,7 +98,7 @@ public class PlayerModelCtrl : MonoBehaviour
     void Atk(bool isSetFreeSkill)//攻击
     {
         if (isSetFreeSkill)
-            skill.SetFree();
+            PlayerCtrl.Instance.skill.SetFree();
         else
         {
             Collider[] colliders;
@@ -249,6 +217,15 @@ public class PlayerModelCtrl : MonoBehaviour
                                     CurrentEnemy.AITrigger.enabled = false;
                                     CurrentEnemy.hpPanel.gameObject.SetActive(false);
                                 }
+                                else if (CurrentEnemy.enemyType == EnemyType.人参果树精)
+                                {
+                                    TimeManager.DelayCallBack(6f, delegate
+                                    {
+                                        GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>不死菩提树</color>!");
+                                        PlayerPrefs.SetInt("TreeBossIsDead", 1);
+                                        GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
+                                    });
+                                }
                                 else
                                     CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
 
@@ -286,7 +263,7 @@ public class PlayerModelCtrl : MonoBehaviour
     void Eat(bool isSetFreeSkill)//吞噬
     {
         if (isSetFreeSkill)
-            skill.SetFree();
+            PlayerCtrl.Instance.skill.SetFree();
         else
         {
             GameManager.Instance.gamePanel.PlayerEatAni();//播放吞噬动画   
@@ -393,15 +370,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                         GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     });
                                 });
-                                break;
-                            case EnemyType.人参果树精:                               
-                                TimeManager.DelayCallBack(1f, delegate
-                                {
-                                    GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>万年人参果树精</color>!");
-                                    PlayerPrefs.SetInt("TreeBossIsDead", 1);
-                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
-                                });
-                                break;
+                                break;                          
                         }                       
                         break;
                     case "Boss":

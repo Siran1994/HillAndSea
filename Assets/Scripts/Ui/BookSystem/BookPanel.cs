@@ -116,6 +116,11 @@ public class BookPanel : MonoBehaviour
                 Messenger.Broadcast("ChangeModel", currentIndex);//½ÇÉ«³öÕ½ 
 
                 RedPoint.SetActive(false);
+
+                if (PlayerTable.Instance.stateType != StateType.Ó×ÊÞ)
+                    GameManager.Instance.btnGroups.SkillSelectBtn.gameObject.SetActive(true);
+                else
+                    GameManager.Instance.btnGroups.SkillSelectBtn.gameObject.SetActive(false);
             });
             PlayerCtrl.Instance.isGod = false;           
         });

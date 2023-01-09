@@ -135,6 +135,7 @@ public class SceneCtrl : MonoBehaviour
                 BossSceneSet(BigScene, GetBornPoint(PlayerTable.Instance.lv), 1, true, 1);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
                 RenderSettings.fog = false;
+                GameManager.Instance.btnGroups.ReturnBigWorld();
                 break;
             case BossSceneId.¾ÞÐ«:
                 BossSceneSet(DesertScene, DesertStartPos, 1, false, 3);
@@ -184,7 +185,6 @@ public class SceneCtrl : MonoBehaviour
                 break;
         }       
     }
-
     void BossSceneSet(GameObject targetScene, Transform startPos, int skyBoxId, bool isBack = false, int BgMusicId = 1)
     {
         InitScene(isBack);
@@ -252,21 +252,21 @@ public class SceneCtrl : MonoBehaviour
     public Transform GetBornPoint(int lv)
     {
         if (lv > 0 && lv <= 10)
-            return XLY;
+            return XLY;   //0-10
         if (lv > 10 && lv <= 15)
-            return JXHA;
+            return JXHA;  //10-15
         if (lv > 15 && lv <= 20)
-            return ZHD;
+            return ZHD; //15-25
         if (lv > 20 && lv <= 25)
-            return HKPY;
-        if (lv > 25 && lv <= 30)
-            return FYP;
-        if (lv > 30 && lv <= 35)
-            return SSY;
+            return HKPY; //20-25
+        if (lv > 25 && lv <= 35)
+            return FYP; //25-35       
         if (lv > 35 && lv <= 40)
-            return PYG;
-        if (lv > 40)
-            return WLY;
+            return SSY; //35-40
+        if (lv > 40 && lv <= 50)
+            return PYG; //45-55
+        if (lv > 50 && lv <= 60)
+            return WLY; //50-60
         return WLY;
     }   
     #endregion

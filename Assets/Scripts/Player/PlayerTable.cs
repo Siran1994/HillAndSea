@@ -205,7 +205,7 @@ public class PlayerTable : ScriptableObject
             maxExp = 80;
             maxHp = 0;
             hp = 0;
-            atkValue = 50000;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }              
@@ -312,7 +312,7 @@ public class PlayerTable : ScriptableObject
 
     public bool IsCanBig(int lv)
     {
-        if (lv % 10 == 0 && stateType < StateType.ÕæÁé)
+        if (lv % 10 == 0 && stateType < StateType.ÕæÁé && lv < 60)
             return true;
         else
             return false;

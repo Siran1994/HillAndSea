@@ -62,7 +62,7 @@ public class LordAndBossPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             BossIcon.sprite = bossIcons[1];
             BossIcon.SetNativeSize();
-            BossName.text = "万年人参果树精";
+            BossName.text = "不死菩提树";
             SkyHit.SetActive(false);
             TreeBoss.SetActive(true);
             currentSelectIndex = 1;
@@ -83,7 +83,6 @@ public class LordAndBossPanel : MonoBehaviour
             switch (currentSelectIndex)
             {
                 case 0://进入刑天副本
-
                     Messenger.Broadcast("EnterGDScene");
                     break;
                 case 1://进入天宫副本

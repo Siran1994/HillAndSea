@@ -2,6 +2,7 @@ using cakeslice;
 using StarterAssets;
 using UnityEngine;
 using DG.Tweening;
+using System.Collections.Generic;
 
 public class PlayerCtrl : MonoBehaviour
 {
@@ -52,14 +53,15 @@ public class PlayerCtrl : MonoBehaviour
     void Awake()
     {
         Instance = this;       
-    }
+    }   
     void Start()
     {
         _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         TryGetComponent(out _controller);
         TryGetComponent(out _input);
        
-        InitInfo();//根据玩家的选择          
+        InitInfo();//根据玩家的选择  
+        ChangeSkill();
     }
     public void InitInfo(bool IsPlayScaleAni = false)
     {        
@@ -346,4 +348,46 @@ public class PlayerCtrl : MonoBehaviour
         }
         return false;
     }
+
+    #region 技能相关
+    [HideInInspector]
+    public Skill skill;
+    [HideInInspector]
+    public List<GameObject> SkillGoList = new List<GameObject>();
+    public void EnablePlayerSkill()//检测玩家技能
+    {
+        if (PlayerTable.Instance.skill)//有技能
+        {
+            var go = Instantiate(PlayerTable.Instance.skill, PlayerModel.transform);
+            skill = go.GetComponent<Skill>();
+            go.name = skill.SkillName;
+            SkillGoList.Add(go);
+            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
+            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+            PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
+            PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
+        }
+        else//无技能
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+    }
+    public void ChangeSkill()//更换技能
+    {
+        Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
+        {
+            if (SkillGoList.Count > 0)
+            {
+                for (int i = 0; i < SkillGoList.Count; i++)
+                {
+                    Destroy(SkillGoList[i]);
+                    SkillGoList.RemoveAt(i);
+                }
+            }
+            var go = Instantiate(skillInstance, PlayerModel.transform);
+            skill = go.GetComponent<Skill>();
+            go.name = skill.SkillName;
+            SkillGoList.Add(go);
+            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+        });
+    }
+    #endregion
 }

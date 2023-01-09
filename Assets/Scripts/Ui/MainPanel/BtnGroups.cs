@@ -15,6 +15,9 @@ public class BtnGroups : MonoBehaviour
     public Button BookBtn;//图鉴
     public Button BagBtn;//背包  
 
+    public Button GDSceneBtn;//神魔战场
+    public Button SkySceneBtn;//天宫  
+
     public GameObject GDModeUi;
 
     float totalTime = 180;
@@ -55,8 +58,9 @@ public class BtnGroups : MonoBehaviour
                     Messenger.Broadcast("EnterUserGuide", BookBtn, false);
             });
         });
-       
-        if (PlayerTable.Instance.lv >= 10)
+
+        //技能检测
+        if (PlayerTable.Instance.lv >= 10 && PlayerTable.Instance.stateType != StateType.幼兽)
             SkillSelectBtn.gameObject.SetActive(true);
         else
             SkillSelectBtn.gameObject.SetActive(false);
@@ -82,7 +86,24 @@ public class BtnGroups : MonoBehaviour
             BagBtn.gameObject.SetActive(true);
             BookBtn.gameObject.SetActive(true);
         }
+
+        ReturnBigWorld();
+
+
     }
+    //临时需求
+    public void ReturnBigWorld()
+    {
+        if (PlayerTable.Instance.lv >= 55)
+            GDSceneBtn.gameObject.SetActive(true);
+        else
+            GDSceneBtn.gameObject.SetActive(false);
+        if (PlayerTable.Instance.lv >= 60)
+            SkySceneBtn.gameObject.SetActive(true);
+        else
+            SkySceneBtn.gameObject.SetActive(false);
+    }
+
     void Start()
     {
         Init();
@@ -148,8 +169,17 @@ public class BtnGroups : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             PlayerCtrl.Instance.isGod = true;
             GameManager.Instance.bagPanel.gameObject.SetActive(true);
-        });        
-
+        });
+        GDSceneBtn.onClick.AddListener(delegate//神魔战场
+        {
+            MusicManager.Instance.PlaySound(12);
+            Messenger.Broadcast("EnterGDScene");
+        });
+        SkySceneBtn.onClick.AddListener(delegate//天宫
+        {
+            MusicManager.Instance.PlaySound(12);
+            Messenger.Broadcast("EnterSkyScene");
+        });
     }   
     private void Update()
     {

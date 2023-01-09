@@ -9,13 +9,16 @@ public class BossDoor : MonoBehaviour
     {
         Messenger.AddListener("EnterGDScene", delegate
         {           
-            EnterBossScene(BossSceneId.刑天);           
+            EnterBossScene(BossSceneId.刑天);  
+            
         });
         Messenger.AddListener("EnterSkyScene", delegate
         {            
-            EnterBossScene(BossSceneId.天宫);            
+            EnterBossScene(BossSceneId.天宫);
+            GameManager.Instance.btnGroups.GDSceneBtn.gameObject.SetActive(false);
+            GameManager.Instance.btnGroups.SkySceneBtn.gameObject.SetActive(false);
         });
-    }
+    }    
     private void OnTriggerEnter(Collider other)//传送门
     {       
         if (other.CompareTag("Player"))
@@ -29,7 +32,8 @@ public class BossDoor : MonoBehaviour
                 case BossSceneId.大世界:
                     title = "返回山海大陆";
                     desc = "是否要返回山海大陆?";
-                    EnterBossScene(title, desc, 0);                    
+                    EnterBossScene(title, desc, 0);
+                    GameManager.Instance.btnGroups.ReturnBigWorld();
                     break;
                 case BossSceneId.巨蝎:
                     title = "Boss挑战"; 
@@ -68,7 +72,7 @@ public class BossDoor : MonoBehaviour
                     break;
                 case BossSceneId.人参果树精:
                     title = "Boss挑战";
-                    desc = "是否进入云顶天宫挑战万年人参果树精?";
+                    desc = "是否进入云顶天宫挑战不死菩提树?";
                     EnterBossScene(title, desc);
                     break;
             }            
