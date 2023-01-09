@@ -68,6 +68,12 @@ public class UICanvasControllerInput : MonoBehaviour
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
                 CDText.text = ((int)(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))).ToString();
+                if (PlayerPrefs.GetInt("FirstUse", 0) == 0)
+                {
+                    PlayerPrefs.SetInt("FirstUse", 1);
+                    SKillCD.gameObject.SetActive(false);
+                    CDText.gameObject.SetActive(false);
+                }
             }
             else
             {

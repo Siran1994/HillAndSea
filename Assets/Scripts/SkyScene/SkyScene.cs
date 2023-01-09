@@ -35,27 +35,20 @@ public class SkyScene : MonoBehaviour
                     ShowTimeLine(index);
                     break;
             }
-            TimeManager.DelayCallBack(4f, delegate
-             {
-                 Fourinages[index].SetActive(true);
-                 for (int i = 0; i < Fourinages.Length; i++)
-                 {
-                     if (Fourinages[i].activeInHierarchy == false)
-                         TreeBossSceneDoor.SetActive(false);
-                     else
-                         TreeBossSceneDoor.SetActive(true);
-                 }                 
-                 if (Count >= 4)
-                 {
-                     Count = 4;
-                     GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!", 3);
-                     for (int i = 0; i < Fourinages.Length; i++)
-                     {
-                         Fourinages[i].SetActive(true);
-                     }
-                     TreeBossSceneDoor.SetActive(true);
-                 }                
-             });           
+
+            if (Count >= 4)
+            {
+                Count = 4;
+                TimeManager.DelayCallBack(4f, delegate
+                {
+                    GameManager.Instance.ShowMissonTips("完成全部试炼,即将解锁云顶天宫!", 3);
+                });                
+                for (int i = 0; i < Fourinages.Length; i++)
+                {
+                    Fourinages[i].SetActive(true);
+                }
+                TreeBossSceneDoor.SetActive(true);
+            }                      
         });
     }
 
@@ -79,6 +72,7 @@ public class SkyScene : MonoBehaviour
              }
              Camere.SetActive(false);
              GameManager.Instance.SetCanvasAlpha(1);
+             Fourinages[index].SetActive(true);
          });
     }
 }

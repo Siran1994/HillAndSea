@@ -3,6 +3,7 @@ using StarterAssets;
 using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class PlayerCtrl : MonoBehaviour
 {
@@ -367,8 +368,11 @@ public class PlayerCtrl : MonoBehaviour
             PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
             PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
         }
-        else//无技能
-            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+        else
+        {
+            if (SceneManager.GetActiveScene().buildIndex != 1)
+                Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+        }            
     }
     public void ChangeSkill()//更换技能
     {
