@@ -245,16 +245,16 @@ public class PlayerModelCtrl : MonoBehaviour
                                 switch (CurrentEnemy.enemyType)//击败天宫四神兽
                                 {
                                     case EnemyType.白虎:
-                                        Messenger.Broadcast("FourinagesDie", 0);                                        
+                                        SkyScene.Instance.FourinagesDie(0);
                                         break;
                                     case EnemyType.玄武:
-                                        Messenger.Broadcast("FourinagesDie", 1);
+                                        SkyScene.Instance.FourinagesDie(1);
                                         break;
                                     case EnemyType.朱雀:
-                                        Messenger.Broadcast("FourinagesDie", 2);
+                                        SkyScene.Instance.FourinagesDie(2);
                                         break;
                                     case EnemyType.青龙:
-                                        Messenger.Broadcast("FourinagesDie", 3);
+                                        SkyScene.Instance.FourinagesDie(3);
                                         break;
                                     case EnemyType.小树精:
                                         CurrentEnemy.AICollider.enabled = false;
@@ -457,7 +457,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
 
     #region 展示金币特效
-    void ShowCoinEffect(Vector3 currentPos, Vector3 targetPos, EnemyInfo enemyInfo)
+    public static void ShowCoinEffect(Vector3 currentPos, Vector3 targetPos, EnemyInfo enemyInfo)
     {
         if (enemyInfo.enemyType == EnemyType.巨蝎 ||
             enemyInfo.enemyType == EnemyType.血猿 ||

@@ -689,15 +689,17 @@ public class EnemyAi : BaseAi
             isFocusPlayer = true;
             SetFreeSkill(3);
         }
-
         if (enemyType == EnemyType.¾Þöï || 
-            enemyType == EnemyType.¾ÅÎ² || 
-            GameManager.Instance.isGodWarMode ||
+            enemyType == EnemyType.¾ÅÎ² ||
+            enemyType == EnemyType.ÇàÁú ||
+            enemyType == EnemyType.°×»¢ ||
+            enemyType == EnemyType.ÖìÈ¸ ||
+            enemyType == EnemyType.ÐþÎä ||
             enemyType == EnemyType.ÈË²Î¹ûÊ÷¾« ||
             enemyType == EnemyType.Ð¡Ê÷¾« ||
+             GameManager.Instance.isGodWarMode||
             isLord)
             return;
-
         if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
         {
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;

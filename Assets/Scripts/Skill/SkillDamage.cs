@@ -1,3 +1,5 @@
+using cakeslice;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 public class SkillDamage : MonoBehaviour
@@ -16,7 +18,6 @@ public class SkillDamage : MonoBehaviour
             isPlayer = isPlayerSetFree;
         });
     }
-
     private void OnEnable()
     {
         if (isDes)
@@ -134,17 +135,65 @@ public class SkillDamage : MonoBehaviour
                             }                            
                         }
                         else
-                        {                          
-                            if (DropManager.Instance.isEnableNorMode)
-                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
-                            if (CurrentEnemy.enemyType == EnemyType.小树精)
+                        {
+                            if (CurrentEnemy.enemyType == EnemyType.白虎 || CurrentEnemy.enemyType == EnemyType.玄武 || CurrentEnemy.enemyType == EnemyType.朱雀 || CurrentEnemy.enemyType == EnemyType.青龙)
                             {
-                                CurrentEnemy.AICollider.enabled = false;
-                                CurrentEnemy.AITrigger.enabled = false;
-                                CurrentEnemy.hpPanel.gameObject.SetActive(false);
+                                if (CurrentEnemy.dissolve)
+                                {
+                                    colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                                    {
+                                        colliders[0].gameObject.SetActive(false);
+                                        PlayerModelCtrl.ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                    });
+                                    CurrentEnemy.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                                     delegate
+                                     {
+                                         Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
+                                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);                                        
+                                     });
+                                }
+                                else
+                                {
+                                    colliders[0].transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                                    {                                       
+                                        colliders[0].gameObject.SetActive(false);
+                                        PlayerModelCtrl.ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                    });
+                                    Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
+                                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                }
                             }
-                            else
-                                CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                            switch (CurrentEnemy.enemyType)//击败天宫四神兽
+                            {
+                                case EnemyType.白虎:
+                                    SkyScene.Instance.FourinagesDie(0);
+                                    break;
+                                case EnemyType.玄武:
+                                    SkyScene.Instance.FourinagesDie(1);
+                                    break;
+                                case EnemyType.朱雀:
+                                    SkyScene.Instance.FourinagesDie(2);
+                                    break;
+                                case EnemyType.青龙:
+                                    SkyScene.Instance.FourinagesDie(3);
+                                    break;
+                                case EnemyType.小树精:
+                                    CurrentEnemy.AICollider.enabled = false;
+                                    CurrentEnemy.AITrigger.enabled = false;
+                                    CurrentEnemy.hpPanel.gameObject.SetActive(false);
+                                    break;
+                                case EnemyType.人参果树精:
+                                    TimeManager.DelayCallBack(6f, delegate
+                                    {
+                                        GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>不死菩提树</color>!");
+                                        PlayerPrefs.SetInt("TreeBossIsDead", 1);
+                                        GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
+                                    });
+                                    break;
+                                default:
+                                    CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                                    break;
+                            }
                         }
                         #endregion
                     }

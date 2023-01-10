@@ -86,10 +86,7 @@ public class BtnGroups : MonoBehaviour
             BagBtn.gameObject.SetActive(true);
             BookBtn.gameObject.SetActive(true);
         }
-
         ReturnBigWorld();
-
-
     }
     //¡Ÿ ±–Ë«Û
     public void ReturnBigWorld()
