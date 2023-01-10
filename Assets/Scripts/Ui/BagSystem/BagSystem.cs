@@ -119,6 +119,10 @@ public class BagSystem : MonoBehaviour
 
     private void OnEnable()
     {
+        if (ADManager._instance.isNotTapTap)
+        {
+            ADManager._instance.showInsertDelay(0.6f, 21);
+        }
         switch (selectIndex)
         {
             case 0:

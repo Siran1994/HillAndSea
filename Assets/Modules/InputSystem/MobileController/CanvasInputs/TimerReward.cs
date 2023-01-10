@@ -104,7 +104,7 @@ public class TimerReward : MonoBehaviour
     {
         MusicManager.Instance.PlaySound(12);
         PlayerCtrl.Instance.isGod = true;
-        ADManager._instance.showVideo(() =>
+        VideoManager.getInstance().showVideo(() =>
         {
             PlayerCtrl.Instance.isGod = false;
             PlayerTable.Instance.exp += RewardExp * 2;

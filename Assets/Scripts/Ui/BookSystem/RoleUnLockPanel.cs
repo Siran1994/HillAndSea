@@ -55,6 +55,10 @@ public class RoleUnLockPanel : MonoBehaviour
         UnLockImg.DOFade(0, 0);
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
+        if (ADManager._instance.isNotTapTap)
+        {
+            ADManager._instance.showInsertDelay(0.6f, 21);
+        }
     }
 
 

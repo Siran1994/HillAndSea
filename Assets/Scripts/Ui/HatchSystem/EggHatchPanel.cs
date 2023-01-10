@@ -230,7 +230,8 @@ public class EggHatchPanel : MonoBehaviour
 
     void ShowClipList()//展示获得的碎片列表
     {
-        RoleClipList.gameObject.SetActive(true);      
+        RoleClipList.gameObject.SetActive(true);
+        ADManager._instance.showInsertDelay(1f, 22);
         animator.Play("GetAllClip");
         for (int i = 0; i < clips.Length; i++)
         {

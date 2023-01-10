@@ -17,10 +17,14 @@ public class RewardUnLock : MonoBehaviour
     {
         AdToUnLock.onClick.AddListener(delegate
         {
-           // SDKManager.Instance.ShowAd(ShowAdType.Reward, 1, "���������");
+            // SDKManager.Instance.ShowAd(ShowAdType.Reward, 1, "���������");
             // PlayerPrefs.SetInt(ItemName, 1);
             //Invoke("IsToUnlock", 0.5f);
-            IsToUnlock();
+            VideoManager.getInstance().showVideo(() =>
+            {
+                IsToUnlock();
+            });
+            
         });
     }
 

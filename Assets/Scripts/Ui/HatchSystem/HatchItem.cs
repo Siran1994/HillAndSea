@@ -73,12 +73,15 @@ public class HatchItem : MonoBehaviour
                     ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
                     break;
                 case "快速孵化":
-                    RedPoint.gameObject.SetActive(true);
-                    ConfirmInfo.text = "孵化";
-                    StateInfo.SetActive(false);
-                    AdIcon.gameObject.SetActive(false);
-                    ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
-                    tween.Rewind();
+                    VideoManager.getInstance().showVideo(() =>
+                    {
+                        RedPoint.gameObject.SetActive(true);
+                        ConfirmInfo.text = "孵化";
+                        StateInfo.SetActive(false);
+                        AdIcon.gameObject.SetActive(false);
+                        ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
+                        tween.Rewind();
+                    });
                     break;
                 case "孵化":
                     RedPoint.gameObject.SetActive(false);

@@ -44,10 +44,14 @@ public class EggSelectPanel : MonoBehaviour
         AdGetBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            AddEggCount(CurrentIndex, 1);
-            AdGetBtn.gameObject.SetActive(false);
-            CoinGetBtn.gameObject.SetActive(false);
-            ConfirmBtn.gameObject.SetActive(true);
+            VideoManager.getInstance().showVideo(() =>
+            {
+                AddEggCount(CurrentIndex, 1);
+                AdGetBtn.gameObject.SetActive(false);
+                CoinGetBtn.gameObject.SetActive(false);
+                ConfirmBtn.gameObject.SetActive(true);
+            });
+            
 
         });
         CoinGetBtn.onClick.AddListener(delegate

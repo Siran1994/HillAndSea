@@ -60,7 +60,7 @@ public class UiManager : MonoBehaviour
             Init();
         }
         SettingBtn.onClick.AddListener(delegate {
-            ADManager._instance.showInsertDelay(0.8f, 4);
+            //ADManager._instance.showInsertDelay(0.8f, 4);
             MusicManager.Instance.PlaySound(12);
             LevelMgr.Instance.settingPanel.gameObject.SetActive(true);
         });
@@ -71,7 +71,7 @@ public class UiManager : MonoBehaviour
 
             if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1)
             {
-                ADManager._instance.showInsertDelay(0.8f, 1);
+                //ADManager._instance.showInsertDelay(0.8f, 1);
             }
             else
             {

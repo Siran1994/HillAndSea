@@ -56,6 +56,9 @@ public class BookPanel : MonoBehaviour
     int currentIndex;
     Sprite currentMask;
     int currentHp, currentAtk, currentDef;
+
+    // 第一次教学的时候不弹插屏
+    private static bool firstTime = true;
     void Start()
     {
         RedPoint.SetActive(false);
@@ -69,7 +72,7 @@ public class BookPanel : MonoBehaviour
         //视频获取
         AdGetBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(12);           
+            MusicManager.Instance.PlaySound(12);
             if (currentClipName != null)
             {
                 if (AdGetBtnTxt.text == "解锁")//解锁
@@ -89,11 +92,15 @@ public class BookPanel : MonoBehaviour
                 }
                 else
                 {
-                    EggTable.Instance.SetClipCount(currentClipName, 1);
-                    UpdateClipCount();
-                }               
+                    VideoManager.getInstance().showVideo(() =>
+                    {
+                        EggTable.Instance.SetClipCount(currentClipName, 1);
+                        UpdateClipCount();
+                    });
+                }
             }
             RedPoint.SetActive(false);
+           
         });   
         //出战
         FightBtn.onClick.AddListener(delegate
@@ -261,6 +268,18 @@ public class BookPanel : MonoBehaviour
         CheckPlayerState();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
+
+        if (firstTime)
+        {
+            firstTime = false;
+        }
+        else
+        {
+            if (ADManager._instance.isNotTapTap)
+            {
+                ADManager._instance.showInsertDelay(0.6f, 21);
+            }
+        }
     }   
 
     void ShowClipList(int index)//展示异兽碎片列表

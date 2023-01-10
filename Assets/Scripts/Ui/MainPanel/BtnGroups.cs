@@ -192,7 +192,7 @@ public class BtnGroups : MonoBehaviour
     public void ExpDoubleVideo()
     {
         PlayerCtrl.Instance.isGod = true;
-        ADManager._instance.showVideo(() =>
+        VideoManager.getInstance().showVideo(() =>
         {
             ExpUpBtn.enabled = false;
             PlayerCtrl.Instance.isGod = false;
@@ -211,7 +211,7 @@ public class BtnGroups : MonoBehaviour
     private void EggFallVideo()
     {
         PlayerCtrl.Instance.isGod = true;
-        ADManager._instance.showVideo(() =>
+        VideoManager.getInstance().showVideo(() =>
         {
             PlayerCtrl.Instance.isGod = false;
             EggCallBtn.enabled = false;

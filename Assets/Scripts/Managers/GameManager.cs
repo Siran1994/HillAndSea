@@ -150,7 +150,7 @@ public class GameManager : MonoBehaviour
     public void Revive()
     {
         PlayerCtrl.Instance.isGod = true;
-        ADManager._instance.showVideo(() =>
+        VideoManager.getInstance().showVideo(() =>
         {
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);

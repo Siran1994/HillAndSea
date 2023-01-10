@@ -182,7 +182,7 @@ public class PropSelectPanel : MonoBehaviour
     // 视频回调奖励，获得增强属性
     private void AttributeSelect(int index)
     {
-        ADManager._instance.showVideo(() =>
+        VideoManager.getInstance().showVideo(() =>
         {            
             if (index == 1)
                 addProp(propCardTable.RareCardPool, propItems[index].index);

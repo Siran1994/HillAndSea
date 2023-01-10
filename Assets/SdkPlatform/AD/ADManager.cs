@@ -181,10 +181,10 @@ public class ADManager : MonoBehaviour
     void logo()
     {
         logoimg.SetActive(false);
-        if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1 && PlayerTable.Instance.lv > 5)
-        {
-            showInsertDelay(0.5f, 0);
-        }
+        //if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1 && PlayerTable.Instance.lv > 5)
+        //{
+        //    showInsertDelay(0.5f, 0);
+        //}
     }
     // Update is called once per frame
     void Update()
