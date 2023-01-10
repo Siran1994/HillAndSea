@@ -45,9 +45,13 @@ public class TreeBossScene : MonoBehaviour
         TimeLine.SetActive(true);
         Camera.SetActive(true);
         TreeBossDieing.SetActive(true);
+        CameraPlay.WidescreenH_ON(Color.black, 1, camera);
+        GameManager.Instance.SetCanvasAlpha(0);
         yield return new WaitForSeconds(5);
+        CameraPlay.WidescreenH_OFF();
         TimeLine.SetActive(false);
         Camera.SetActive(false);
         TreeBossDieing.gameObject.SetActive(false);
+        GameManager.Instance.SetCanvasAlpha(1);
     }
 }

@@ -171,6 +171,7 @@ public class BtnGroups : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             Messenger.Broadcast("EnterGDScene");
+
         });
         SkySceneBtn.onClick.AddListener(delegate//Ìì¹¬
         {

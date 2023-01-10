@@ -89,7 +89,7 @@ public class BookPanel : MonoBehaviour
                 }
                 else
                 {
-                    EggTable.Instance.SetClipCount(currentClipName, 1);
+                    EggTable.Instance.SetClipCount(currentClipName, 5);
                     UpdateClipCount();
                 }               
             }
