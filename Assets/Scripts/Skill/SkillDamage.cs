@@ -111,7 +111,8 @@ public class SkillDamage : MonoBehaviour
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
-                        #region 吃鸡模式
+                        #region 吃鸡模式1`
+
                         if (GameManager.Instance.isGodWarMode)
                         {
                             if (CurrentEnemy.enemyType == EnemyType.刑天)

@@ -70,10 +70,13 @@ public class EggSelectPanel : MonoBehaviour
             {
                 GameManager.Instance._Popup.ShowPopup("金币不足", "当前金币不足,是否看视频获得?",delegate 
                 {
-                    AddEggCount(CurrentIndex, 1);
-                    AdGetBtn.gameObject.SetActive(false);
-                    CoinGetBtn.gameObject.SetActive(false);
-                    ConfirmBtn.gameObject.SetActive(true);
+                    VideoManager.getInstance().showVideo(() =>
+                    {
+                        AddEggCount(CurrentIndex, 1);
+                        AdGetBtn.gameObject.SetActive(false);
+                        CoinGetBtn.gameObject.SetActive(false);
+                        ConfirmBtn.gameObject.SetActive(true);
+                    });                   
                 }); 
             }                
         });
