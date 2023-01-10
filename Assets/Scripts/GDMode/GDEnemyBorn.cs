@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class GDEnemyBorn : MonoBehaviour
@@ -73,9 +72,6 @@ public class GDEnemyBorn : MonoBehaviour
             Destroy(BossBorn.transform.GetChild(0).gameObject);
         }
     }
-
-    
-
     IEnumerator BossComing()
     {       
         MusicManager.Instance.audioSource[0].volume = 0;
@@ -97,9 +93,6 @@ public class GDEnemyBorn : MonoBehaviour
         GameManager.Instance.SetCanvasAlpha(1);
         MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
     }
-
-   
-
     void InitEnemy()
     {
         for (int i = 0; i < NorEnemys.Length; i++)
@@ -110,8 +103,7 @@ public class GDEnemyBorn : MonoBehaviour
                 Destroy(NorEnemys[i].transform.GetChild(0).gameObject);
             }
             NorEnemys[i].SetActive(false);
-        }
-       
+        }       
         if (enemyBorn.transform.childCount > 0)
         {
             enemyBorn.enemyBorn[0].count = 0;

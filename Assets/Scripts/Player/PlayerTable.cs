@@ -200,12 +200,12 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 60;         
+            lv = 1;         
             exp = 0;
             maxExp = 80;
-            maxHp = 1000000;
-            hp = 1000000;
-            atkValue = 1000000;
+            maxHp = 0;
+            hp = 0;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }              
