@@ -94,8 +94,8 @@ public class BookPanel : MonoBehaviour
                 {
                     VideoManager.getInstance().showVideo(() =>
                     {
-                        EggTable.Instance.SetClipCount(currentClipName, 1);
-                        UpdateClipCount();
+                        EggTable.Instance.SetClipCount(currentClipName, 5);
+                    UpdateClipCount();
                     });
                 }
             }

@@ -5,7 +5,7 @@ public class SkyScene : MonoBehaviour
     public GameObject[] Fourinages;
     public GameObject TreeBossSceneDoor;
     public GameObject[] TimeLines;
-    public GameObject Camere;
+    public GameObject CamereGo;  
     int Count = 0;
     private void Awake()
     {
@@ -58,17 +58,17 @@ public class SkyScene : MonoBehaviour
     }
 
     void ShowTimeLine(int index)
-    {
-        TimeLines[index].SetActive(true);
-        Camere.SetActive(true);
-        GameManager.Instance.SetCanvasAlpha(0);
+    {       
+        CamereGo.SetActive(true);      
+        TimeLines[index].SetActive(true);        
+        GameManager.Instance.SetCanvasAlpha(0);       
         TimeManager.DelayCallBack(3, delegate
          {
              for (int i = 0; i < TimeLines.Length; i++)
              {
-                 TimeLines[i].SetActive(false);
-             }
-             Camere.SetActive(false);
+                 TimeLines[i].SetActive(false);                
+             }            
+             CamereGo.SetActive(false);
              GameManager.Instance.SetCanvasAlpha(1);
              Fourinages[index].SetActive(true);
          });

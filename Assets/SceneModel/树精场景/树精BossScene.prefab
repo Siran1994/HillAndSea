@@ -41,7 +41,7 @@ GameObject:
   - component: {fileID: 265440098569669556}
   - component: {fileID: 265440098569669547}
   m_Layer: 0
-  m_Name: BOSSchuchang
+  m_Name: "\u51FA\u573A"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -94,7 +94,6 @@ GameObject:
   m_Component:
   - component: {fileID: 265440099008219176}
   - component: {fileID: 265440099008219182}
-  - component: {fileID: 265440099008219183}
   - component: {fileID: 265440099008219181}
   m_Layer: 0
   m_Name: Camera
@@ -145,7 +144,7 @@ Camera:
   field of view: 60
   orthographic: 0
   orthographic size: 5
-  m_Depth: 0
+  m_Depth: 10
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -160,14 +159,6 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!81 &265440099008219183
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 265440099008219177}
-  m_Enabled: 1
 --- !u!95 &265440099008219181
 Animator:
   serializedVersion: 3
@@ -198,7 +189,7 @@ GameObject:
   - component: {fileID: 265440099507331079}
   - component: {fileID: 265440099507331078}
   m_Layer: 0
-  m_Name: BOSSsiwang
+  m_Name: "\u6B7B\u4EA1"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -270,8 +261,8 @@ GameObject:
   m_Component:
   - component: {fileID: 265440100352056297}
   m_Layer: 0
-  m_Name: Timeline
-  m_TagString: EditorOnly
+  m_Name: "\u6811\u7CBE"
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5158,7 +5149,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &298839701941753662
 Transform:
   m_ObjectHideFlags: 0
@@ -5387,6 +5378,7 @@ MonoBehaviour:
   RenderDelay: 0.3
   m_Effect: 2
   CustomIconPrefab: {fileID: 0}
+  landmark: {fileID: 0}
 --- !u!114 &4894146112423824517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10701,7 +10693,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3450159570797330775
 Transform:
   m_ObjectHideFlags: 0
@@ -10737,6 +10729,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TimeLine: {fileID: 265440100352056298}
   Camera: {fileID: 265440099008219177}
+  camera: {fileID: 265440099008219182}
   TreeBossComing: {fileID: 265440098569669557}
   TreeBossDieing: {fileID: 265440099507331072}
 --- !u!1 &3450159571549908436

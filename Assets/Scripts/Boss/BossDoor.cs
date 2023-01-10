@@ -81,6 +81,10 @@ public class BossDoor : MonoBehaviour
     //临时需求
     void EnterBossScene(BossSceneId bossSceneId, int isInBossRoom = 1)//弹窗询问是否进入目标场景
     {
+        var go = Instantiate(EffectTable.Instance.GetEffect(18));
+        go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
+        Destroy(go, 3f);
+
         PlayerPrefs.SetInt("InBossRoom", isInBossRoom);
         ShowEffect();
         PlayerCtrl.Instance.canMove = false;
