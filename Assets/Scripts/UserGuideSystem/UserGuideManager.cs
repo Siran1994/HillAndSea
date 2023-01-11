@@ -10,34 +10,34 @@ public class UserGuideManager : MonoBehaviour
     public Image Hand;
     Button currBtn;
     bool isFinish = false;
-    private void Start()
+    private void Awake()
     {
-        Hand.gameObject.SetActive(false);
-
         if (PlayerTable.Instance.lv >= 50)
         {
             PlayerPrefs.SetInt("EnterUserGuide", 1);
             //-------------新手引导结束-----------
         }
-        else
-        {
-            Messenger.AddListener("EnterUserGuide", (Button btn, bool isFinishGuide) =>
-            {
-                TimeManager.DelayCallBack(0.8f, delegate
-                {
-                    Hand.gameObject.SetActive(true);
-                    Hand.transform.SetParent(btn.transform);
-                    Hand.transform.localPosition = new Vector3(0, -60f, 0);
-                    Hand.transform.SetParent(recGuidence.transform);
-                });
+    }
+    private void Start()
+    {
+        Hand.gameObject.SetActive(false);
 
-                currBtn = btn;
-                isFinish = isFinishGuide;
-                recGuidence.Target = btn.GetComponent<Image>();
-                GuidePanel.SetActive(true);
-                btn.onClick.AddListener(CallBack);                
+        Messenger.AddListener("EnterUserGuide", (Button btn, bool isFinishGuide) =>
+        {
+            TimeManager.DelayCallBack(0.8f, delegate
+            {
+                Hand.gameObject.SetActive(true);
+                Hand.transform.SetParent(btn.transform);
+                Hand.transform.localPosition = new Vector3(0, -60f, 0);
+                Hand.transform.SetParent(recGuidence.transform);
             });
-        }
+
+            currBtn = btn;
+            isFinish = isFinishGuide;
+            recGuidence.Target = btn.GetComponent<Image>();
+            GuidePanel.SetActive(true);
+            btn.onClick.AddListener(CallBack);
+        });
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 1)
         {
             DestroyImmediate(gameObject);

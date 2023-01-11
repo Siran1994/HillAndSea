@@ -8,7 +8,7 @@ public class Dissolve : MonoBehaviour
     private List<Material> materials = new List<Material>();
     private MaterialModify.RenderingMode oriMode;
     private EnemyAi enemyAi;
-
+    public bool isCutout = false;
     private void Start()
     {
         enemyAi = gameObject.GetComponent<EnemyAi>();
@@ -16,8 +16,8 @@ public class Dissolve : MonoBehaviour
     public void GetMeterials()
     {
         Material[] materals;
-        SkinnedMeshRenderer[] meshRendererer = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
-        if (transform.name == "ÇàÁú(Clone)" || transform.name == "÷è÷ë(Clone)" || transform.name == "¹Æµñ(Clone)" || transform.name == "µ±¿µ(Clone)" || transform.name == "ÅÌð­(Clone)" || transform.name == "¾«ÎÀ(Clone)" || transform.name == "ÏàÁø(Clone)")
+        SkinnedMeshRenderer[] meshRendererer = transform.GetComponentsInChildren<SkinnedMeshRenderer>();            
+        if (isCutout)
             oriMode = MaterialModify.RenderingMode.Cutout;
         else
             oriMode = MaterialModify.RenderingMode.Opaque;

@@ -48,7 +48,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public void OnDrawGizmos()//¹¥»÷·¶Î§äÖÈ¾
     {
         if (PlayerTable.Instance.lv >= 60)
-            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f) + addArea);
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.01f) + addArea);
         else
             Gizmos.DrawWireSphere(AtkPos.position, AtkRadius + addArea);
     }

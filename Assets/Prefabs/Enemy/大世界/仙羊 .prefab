@@ -1130,6 +1130,7 @@ GameObject:
   - component: {fileID: 8711247856769061444}
   - component: {fileID: 8711247856769061445}
   - component: {fileID: 8711247856769061442}
+  - component: {fileID: 6313268447441283420}
   - component: {fileID: 7726944154185907542}
   m_Layer: 7
   m_Name: "\u4ED9\u7F8A "
@@ -1210,6 +1211,7 @@ MonoBehaviour:
   colliderPos: {x: 0, y: 0, z: 0}
   OutDoor: {fileID: 0}
   isFocusPlayer: 0
+  isLord: 0
   enemyType: 15
   walkSpeed: 3
   runSpeed: 5
@@ -1279,6 +1281,19 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1.208251, y: 1.9561069, z: 2.3918343}
   m_Center: {x: -0.017187595, y: 0.9597758, z: 0.14196968}
+--- !u!114 &6313268447441283420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8711247856769061446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a40633e2d5238d448cb64b36b2cded4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isCutout: 1
 --- !u!114 &7726944154185907542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1310,6 +1325,7 @@ MonoBehaviour:
   RenderDelay: 0.3
   m_Effect: 2
   CustomIconPrefab: {fileID: 0}
+  landmark: {fileID: 0}
 --- !u!1 &9102607468647335759
 GameObject:
   m_ObjectHideFlags: 0
