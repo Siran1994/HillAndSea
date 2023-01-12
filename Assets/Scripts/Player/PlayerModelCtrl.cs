@@ -475,7 +475,7 @@ public class PlayerModelCtrl : MonoBehaviour
             TimeManager.DelayCallBack(1, delegate
             {
                 //金币公式
-                var TmpCoin = enemyInfo.lv * 5 + 135;
+                var TmpCoin = enemyInfo.lv * 5 + 120;
                 PlayerTable.Instance.coin += TmpCoin;
                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + TmpCoin + "个!");
                 Messenger.Broadcast("UpdateCoin");
