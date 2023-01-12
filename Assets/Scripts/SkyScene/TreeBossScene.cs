@@ -9,6 +9,7 @@ public class TreeBossScene : MonoBehaviour
     public Camera camera;
     public GameObject TreeBossComing;
     public GameObject TreeBossDieing;
+    public GameObject BossBorn;
 
     private void Start()
     {
@@ -17,7 +18,7 @@ public class TreeBossScene : MonoBehaviour
         TimeLine.SetActive(false);
         Camera.SetActive(false);
         StartCoroutine(BossComing());
-
+        BossBorn.gameObject.SetActive(false);
         Messenger.AddListener("BossDie", delegate
          {
              StartCoroutine(BossDie());
@@ -32,13 +33,14 @@ public class TreeBossScene : MonoBehaviour
         TreeBossComing.SetActive(true);
         CameraPlay.WidescreenH_ON(Color.black, 1, camera);
         GameManager.Instance.SetCanvasAlpha(0);
-        GameManager.Instance.gamePanel.ShowClassInfo("不死菩提树", "真灵", "有不死之国， 阿 姓，甘木是食!");
+        GameManager.Instance.gamePanel.ShowClassInfo("不死菩提树", "真灵", "大食王国，在西海中。有一方石，石上多树，干赤叶青，枝上总生小儿，长六七寸，见人皆笑，动其手足，头著树枝。使摘一枝，小儿便死!");
         yield return new WaitForSeconds(5);
         CameraPlay.WidescreenH_OFF();
         TimeLine.SetActive(false);
         Camera.SetActive(false);
         TreeBossComing.gameObject.SetActive(false);
         GameManager.Instance.SetCanvasAlpha(1);
+        BossBorn.gameObject.SetActive(true);
     }
     IEnumerator BossDie()
     {

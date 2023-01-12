@@ -31,7 +31,7 @@ public class BossDoor : MonoBehaviour
             {
                 case BossSceneId.大世界:
                     title = "返回山海大陆";
-                    desc = "是否要返回山海大陆?";
+                    desc = "是否要返回山海大陆?";                   
                     EnterBossScene(title, desc, 0);
                     GameManager.Instance.btnGroups.ReturnBigWorld();
                     break;
@@ -81,10 +81,6 @@ public class BossDoor : MonoBehaviour
     //临时需求
     void EnterBossScene(BossSceneId bossSceneId, int isInBossRoom = 1)//弹窗询问是否进入目标场景
     {
-        var go = Instantiate(EffectTable.Instance.GetEffect(18));
-        go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
-        Destroy(go, 3f);
-
         PlayerPrefs.SetInt("InBossRoom", isInBossRoom);
         ShowEffect();
         PlayerCtrl.Instance.canMove = false;
@@ -105,6 +101,12 @@ public class BossDoor : MonoBehaviour
             TimeManager.DelayCallBack(2f, delegate
             {
                 MusicManager.Instance.PlaySound(16);
+                if (GameManager.Instance.isGodWarMode)
+                {
+                    Messenger.Broadcast("EnterGDMode", false);
+                    GameManager.Instance.isGodWarMode = false;
+                    GDModeUi.Instance.gameObject.SetActive(false);
+                }
                 SceneCtrl.Instance.EnterBossRoom(SceneId);
             });
         }, false, true);

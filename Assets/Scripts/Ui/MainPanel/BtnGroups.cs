@@ -168,15 +168,30 @@ public class BtnGroups : MonoBehaviour
             GameManager.Instance.bagPanel.gameObject.SetActive(true);
         });
         GDSceneBtn.onClick.AddListener(delegate//神魔战场
-        {
+        {           
             MusicManager.Instance.PlaySound(12);
+            GDSceneBtn.enabled = false;
             Messenger.Broadcast("EnterGDScene");
-
+            TimeManager.DelayCallBack(1,delegate
+            {
+                var go = Instantiate(EffectTable.Instance.GetEffect(18));
+                go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
+                Destroy(go, 3f);
+                GDSceneBtn.enabled = true;
+            });
         });
         SkySceneBtn.onClick.AddListener(delegate//天宫
         {
             MusicManager.Instance.PlaySound(12);
+            SkySceneBtn.enabled = false;
             Messenger.Broadcast("EnterSkyScene");
+            TimeManager.DelayCallBack(1, delegate
+            {
+                var go = Instantiate(EffectTable.Instance.GetEffect(18));
+                go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
+                Destroy(go, 3f);
+                SkySceneBtn.enabled = true;
+            });
         });
     }   
     private void Update()

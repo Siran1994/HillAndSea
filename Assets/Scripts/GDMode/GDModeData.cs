@@ -92,7 +92,7 @@ public class GDModeData : ScriptableObject
 
     public void InitData()
     {
-        Atk = 2500;
+        Atk = 3000;
         Hp = 20000f;
         Def = 0;
         MaxHp = 20000f;

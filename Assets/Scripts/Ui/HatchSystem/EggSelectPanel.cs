@@ -159,7 +159,11 @@ public class EggSelectPanel : MonoBehaviour
         EggSmallIcon.sprite = EggTable.Instance.eggInfos[index].EggSmallIcon;
         //新手引导部分
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+        {
             EggName.text = "砂纹蛋";
+            if (EggTable.Instance.GetEggCount("火龙蛋") <= 0)
+                EggTable.Instance.SetEggCount("火龙蛋", 1);
+        }           
         else
             EggName.text = EggTable.Instance.eggInfos[index].name;
         HatchTime.text = "消耗时间: " + EggTable.Instance.eggInfos[index].hatchTime + "秒";
@@ -180,7 +184,6 @@ public class EggSelectPanel : MonoBehaviour
             CoinGetBtn.gameObject.SetActive(false);
             ConfirmBtn.gameObject.SetActive(true);
         }
-
         for (int i = 0; i < EggTable.Instance.eggInfos[index].clipInfos.Length; i++)//展示当前宝箱的所有碎片
         {
             ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;

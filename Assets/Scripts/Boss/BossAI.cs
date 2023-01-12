@@ -110,6 +110,11 @@ public class BossAI : BaseAi
                 StopNaviGation();
                 navMeshAgent.speed = runSpeed;
                 anim.SetBool("takeOff", true);
+                if (enemyType == EnemyType.»ðÁú)
+                {
+                    AICollider.enabled = false;
+                    AITrigger.enabled = false;
+                }
                 break;
             case AIState.Skill:
                 ResuemNaviGation();               
@@ -140,6 +145,11 @@ public class BossAI : BaseAi
                 navMeshAgent.speed = walkSpeed;
                 navMeshAgent.destination = player.transform.position;                
                 ResuemNaviGation();
+                if (enemyType == EnemyType.»ðÁú)
+                {
+                    AICollider.enabled = true;
+                    AITrigger.enabled = true;
+                }
                 break;
             case AIState.Chase:
                 if (isSkillTime) { anim.Play("Walk_1"); isSkillTime = false; }

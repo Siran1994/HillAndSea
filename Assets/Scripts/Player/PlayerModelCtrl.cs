@@ -105,7 +105,7 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             Collider[] colliders;
             if (PlayerTable.Instance.lv >= 60)
-                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.05f) + addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+                colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.01f) + addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             else
                 colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
             if (colliders.Length > 0)
@@ -475,7 +475,7 @@ public class PlayerModelCtrl : MonoBehaviour
             TimeManager.DelayCallBack(1, delegate
             {
                 //金币公式
-                var TmpCoin = enemyInfo.lv * 5 + 195;
+                var TmpCoin = enemyInfo.lv * 5 + 135;
                 PlayerTable.Instance.coin += TmpCoin;
                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + TmpCoin + "个!");
                 Messenger.Broadcast("UpdateCoin");

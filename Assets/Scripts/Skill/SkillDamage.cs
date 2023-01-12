@@ -59,7 +59,7 @@ public class SkillDamage : MonoBehaviour
     }
     void CheckBoss(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -86,7 +86,7 @@ public class SkillDamage : MonoBehaviour
 
     void CheckEnemy(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Enemy"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -111,7 +111,7 @@ public class SkillDamage : MonoBehaviour
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
-                        #region 吃鸡模式1`
+                        #region 吃鸡模式
 
                         if (GameManager.Instance.isGodWarMode)
                         {
@@ -206,7 +206,7 @@ public class SkillDamage : MonoBehaviour
 
     void CheckEgg(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea+ addArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -255,7 +255,7 @@ public class SkillDamage : MonoBehaviour
     }
     void CheckHand(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy") | 1 << LayerMask.NameToLayer("Egg"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -282,7 +282,7 @@ public class SkillDamage : MonoBehaviour
 
     void CheckPlayer(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Player") | 1 << LayerMask.NameToLayer("Player"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Player"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)

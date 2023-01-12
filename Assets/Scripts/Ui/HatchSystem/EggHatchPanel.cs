@@ -46,11 +46,9 @@ public class EggHatchPanel : MonoBehaviour
             {
                 GameManager.Instance.hatchPanel.gameObject.SetActive(false);
                 Messenger.Broadcast("EnableBookSystem");
-            }
-               
+            }               
         });
     }
-
 
     void Init()
     {

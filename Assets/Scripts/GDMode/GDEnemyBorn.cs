@@ -3,14 +3,18 @@ using UnityEngine;
 
 public class GDEnemyBorn : MonoBehaviour
 {
+    //普通怪刷新
     public EnemyBorn enemyBorn;
+    //固定怪刷新
     public GameObject[] NorEnemys;
+    //Boss刷新
     public GameObject BossBorn;
     public GameObject BossCG;   
     public Camera camera;
     public Transform FinalPos;    
     private void Start()
     {
+        Init();
         Messenger.AddListener("BornNext", delegate
         {
             if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)

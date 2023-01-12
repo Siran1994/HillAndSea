@@ -328,7 +328,7 @@ public class PlayerTable : ScriptableObject
             PlayerPrefs.SetInt("DarIsDead", 0);
             PlayerPrefs.SetInt("KunIsDead", 0);
             PlayerPrefs.SetInt("FoxIsDead", 0);
-            SetProps(600, 130, 60, 30000 + 1000 * (lv - 60), isSetExp);
+            SetProps(600, 130, 60, 30000 + 5000 * (lv - 60), isSetExp);
             return;
         }
         switch (lv)

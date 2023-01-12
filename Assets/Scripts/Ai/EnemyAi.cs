@@ -29,9 +29,7 @@ public class EnemyAi : BaseAi
         if (enemyType == EnemyType.九尾)
             OutDoor = GameObject.Find("FoxScene/BigSceneDoor").gameObject;
         if (enemyType == EnemyType.人参果树精)
-            OutDoor = GameObject.Find("TreeBossScene/BigSceneDoor").gameObject;
-        if (enemyType == EnemyType.刑天)
-            OutDoor = GameObject.Find("GDScene/BigSceneDoor").gameObject;
+            OutDoor = GameObject.Find("TreeBossScene/BigSceneDoor").gameObject;       
         if (OutDoor)
             OutDoor.SetActive(false);
     }
@@ -782,13 +780,17 @@ public class EnemyAi : BaseAi
                 SetEnemyState(AIState.Idle);
             }
         });
-        if (OutDoor)
+        if (OutDoor|| SceneCtrl.Instance.GDSceneToBigSceneDoor)
         {
-            TimeManager.DelayCallBack(6, delegate
+            TimeManager.DelayCallBack(10, delegate
             {
-                OutDoor.SetActive(true);
+                if (OutDoor)
+                    OutDoor.SetActive(true);
                 if (enemyType == EnemyType.刑天)
-                    OutDoor.transform.localPosition = transform.localPosition + new Vector3(10, 0, 10);
+                {
+                    SceneCtrl.Instance.GDSceneToBigSceneDoor.SetActive(true);
+                    SceneCtrl.Instance.GDSceneToBigSceneDoor.transform.position = transform.position + new Vector3(10, 0, 10);
+                }                    
             });
         }
     }

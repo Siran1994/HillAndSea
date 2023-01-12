@@ -102,11 +102,16 @@ public class SettingPanel : MonoBehaviour
         Hight.value = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
         View.value = PlayerPrefs.GetFloat("View", 100);
         if (SceneManager.GetActiveScene().buildIndex != 1)
+        {
             HomeBtn.gameObject.SetActive(true);
+            TranslateBtn.gameObject.SetActive(true);
+        }
         else
+        {
             HomeBtn.gameObject.SetActive(false);
+            TranslateBtn.gameObject.SetActive(false);
+        }           
     }
-
 
     private void OnEnable()
     {

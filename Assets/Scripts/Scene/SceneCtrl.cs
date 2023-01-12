@@ -40,6 +40,8 @@ public class SceneCtrl : MonoBehaviour
     public Transform SkyStartPos;
     public Transform TreeBossStartPos;
 
+    public GameObject GDSceneToBigSceneDoor;
+
     [Header("³¡¾°Ìì¿ÕºÐ")]
     public Skybox skybox;
     public Material[] skyboxMate;
@@ -280,6 +282,7 @@ public class SceneCtrl : MonoBehaviour
             ShowEggComing(lv);            
             ShowBossChallgePanel(lv);
             GameManager.Instance.gamePanel.lvTips.ShowLvTips(lv);
+            GameManager.Instance.btnGroups.ReturnBigWorld();
         }       
     }
     public void ShowBossComing(int lv)

@@ -16,9 +16,24 @@ public class EnemyCount
 public class EnemyBorn : MonoBehaviour
 {
     public float radius;
-    public List<EnemyCount> enemyBorn=new List<EnemyCount>();
-  
-    private Coroutine inits;    
+    public List<EnemyCount> enemyBorn = new List<EnemyCount>();
+
+    private Coroutine inits;
+
+    private void OnDisable()
+    {
+        if (enemyBorn.Count > 0)
+        {
+            for (int i = 0; i < enemyBorn.Count; i++)
+            {
+                enemyBorn[i].count = 0;
+            }
+        }
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            Destroy(transform.GetChild(i).gameObject);
+        }
+    }
     public void InitEnemy()
     {
         inits = StartCoroutine(InitEnemys());

@@ -12,7 +12,7 @@ public class UserGuideManager : MonoBehaviour
     bool isFinish = false;
     private void Awake()
     {
-        if (PlayerTable.Instance.lv >= 50)
+        if (PlayerTable.Instance.lv >= 50 || PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
         {
             PlayerPrefs.SetInt("EnterUserGuide", 1);
             //-------------新手引导结束-----------
@@ -37,6 +37,9 @@ public class UserGuideManager : MonoBehaviour
             recGuidence.Target = btn.GetComponent<Image>();
             GuidePanel.SetActive(true);
             btn.onClick.AddListener(CallBack);
+
+            if (GameManager.Instance._Popup.gameObject.activeInHierarchy)
+                GameManager.Instance._Popup.gameObject.SetActive(false);
         });
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 1)
         {
