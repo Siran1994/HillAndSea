@@ -60,8 +60,7 @@ public class PlayerModelCtrl : MonoBehaviour
         Atk(PlayerCtrl.Instance.SetFreeSkill);
         if (isCanEat)
             Eat(PlayerCtrl.Instance.SetFreeSkill);           
-    }  
-    
+    }      
     public void AttackOverEvent()//Íæ¼Ò¹¥»÷½áÊø
     {
         if (CurrentEgg)

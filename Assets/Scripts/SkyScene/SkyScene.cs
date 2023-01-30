@@ -46,15 +46,12 @@ public class SkyScene : MonoBehaviour
         }
         if (Count >= 4)
         {
-            Count = 4;
-            TimeManager.DelayCallBack(3f, delegate
-             {
-                 SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
-                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-             });
+            Count = 4;           
             TimeManager.DelayCallBack(4f, delegate
             {
-                GameManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!", 1);               
+                GameManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!", 1);
+                SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
+                PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
             });
 
             for (int i = 0; i < Fourinages.Length; i++)

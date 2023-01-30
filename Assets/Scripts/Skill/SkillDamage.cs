@@ -43,7 +43,7 @@ public class SkillDamage : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, SkillArea + addArea);
     }
 
-    public void SkillDamageCheck(float rate)
+    public void SkillDamageCheck(float rate)//…À∫¶ºÏ≤‚
     {
         if (isDes)
             return;

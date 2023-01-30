@@ -88,10 +88,10 @@ public class GameManager : MonoBehaviour
                      {
                          case ItemType.血龙果:
                              Debug.Log("玩家加血!!!");
-                             HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp / 10) + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover);
+                             HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover);
                              if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
                              {
-                                 PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp / 10);                                
+                                 PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.1f);
                                  if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
                                      PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                                  Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息

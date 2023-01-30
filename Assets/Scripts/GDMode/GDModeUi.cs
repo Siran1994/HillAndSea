@@ -54,7 +54,7 @@ public class GDModeUi : MonoBehaviour
             {
                 Messenger.Broadcast("EnterGDMode", false);
                 GameManager.Instance.isGodWarMode = false;
-                //LevelMgr.Instance.settingPanel.IsEnterGDMode();进入神魔战场是否降低帧率              
+                //LevelMgr.Instance.settingPanel.IsEnterGDMode();//进入神魔战场是否降低帧率              
                 gameObject.SetActive(false);
                 SceneCtrl.Instance.EnterBossRoom(BossSceneId.大世界);
                 if (inits != null)

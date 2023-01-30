@@ -4,7 +4,7 @@ public class MultPlay : MonoBehaviour
 {
     public GameObject[] SkillCounts;
    
-    public float interval = 0.3f;
+    public float interval = 0.3f;   
 
     private void OnEnable()
     {

@@ -1,9 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using System;
 
-public class VideoManager : MonoBehaviour
+public class VideoManager
 {
     private static VideoManager _instance;
 

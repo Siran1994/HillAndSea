@@ -25,7 +25,7 @@ public class UICanvasControllerInput : MonoBehaviour
     public Text CDText;
     public Text UseText;
     int UseCount = 3;
-    public GameObject RunEffect;
+   
     string TmpSkillName;
     Sprite TmpSkillIcon;
     Tweener tween;
@@ -85,7 +85,7 @@ public class UICanvasControllerInput : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             RunBtn.enabled = false;
-            RunEffect.SetActive(true);
+            PlayerCtrl.Instance.RunEffect.SetActive(true);
 
             if (GameManager.Instance.isGodWarMode)
                 PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.GdSpeed;
@@ -101,7 +101,7 @@ public class UICanvasControllerInput : MonoBehaviour
             .OnComplete(delegate
             {
                 RunBtn.enabled = true;
-                RunEffect.SetActive(false);
+                PlayerCtrl.Instance.RunEffect.SetActive(false);
                 if (GameManager.Instance.isGodWarMode)
                     PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
                 else

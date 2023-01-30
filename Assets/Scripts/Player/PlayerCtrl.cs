@@ -7,9 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayerCtrl : MonoBehaviour
 {
-    public static PlayerCtrl Instance;
-
-    [Header("Player")]
+    public static PlayerCtrl Instance;  
     [Header("奔跑")]
     public float RunSpeed;
     [Header("旋转速度")]
@@ -17,13 +15,23 @@ public class PlayerCtrl : MonoBehaviour
     public float RotationSmoothTime = 0.12f;
     [Header("加减速")]
     public float SpeedChangeRate = 10.0f;
-    [Header("模型挂点")]
+    [HideInInspector]
     public Transform ModelNode;
-    public SkinnedMeshRenderer meshRenderer;  
+    [HideInInspector]
+    public SkinnedMeshRenderer meshRenderer;
+    [HideInInspector]
+    public Animator _animator;
     [HideInInspector]
     public GameObject PlayerModel;
     public GameObject HealthLoopEffect;
     public GameObject ExperienceEffect;
+    public GameObject RunEffect;
+    [HideInInspector]
+    public GameObject _mainCamera;
+    [HideInInspector]
+    public OutlineEffect outlineEffect;
+    private CharacterController _controller;
+    private StarterAssetsInputs _input;
     //重力
     public float Gravity = -3.5f;
     public bool Grounded = true;
@@ -41,23 +49,16 @@ public class PlayerCtrl : MonoBehaviour
     private float _rotationVelocity;
     private float _verticalVelocity;
     private float _terminalVelocity = 53.0f;
-
-    public Animator _animator;
-    private CharacterController _controller;
-    private StarterAssetsInputs _input;
-    private GameObject _mainCamera;
-
     public bool canMove = true;
     public bool isDie = false;
     public bool isGod = false;
-    public OutlineEffect outlineEffect;
+   
     void Awake()
     {
         Instance = this;       
     }   
     void Start()
-    {
-        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+    {      
         TryGetComponent(out _controller);
         TryGetComponent(out _input);
        
@@ -318,7 +319,7 @@ public class PlayerCtrl : MonoBehaviour
             else
                 PlayerTable.Instance.hp -= damage;
 
-            HUDText.Instance.Add("<color=green>- " + (int)damage+"</color>", transform.position, Color.white, AniType.Damage);
+            HUDText.Instance.Add("<color=green>- " + damage+"</color>", transform.position, Color.white, AniType.Damage);
             if (GameManager.Instance.isGodWarMode)
             {
                 if (GDModeData.Instance.Hp <= 0)

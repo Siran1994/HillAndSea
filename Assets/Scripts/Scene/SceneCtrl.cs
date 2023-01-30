@@ -164,20 +164,20 @@ public class SceneCtrl : MonoBehaviour
                 break;
             case BossSceneId.九尾狐:
                 BossSceneSet(FoxScene, FoxStartPos, 3);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
                 RenderSettings.fog = false;
                 break;
             case BossSceneId.刑天:
                 BossSceneSet(GAndDScene, GandDStartPos, 4, false, 6);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
                 GameManager.Instance.isGodWarMode = true;
                 Messenger.Broadcast("EnterGDMode", true);               
                 RenderSettings.fog = false;
                 break;
             case BossSceneId.天宫:
                 BossSceneSet(SkyScene, SkyStartPos, 5, false, 7);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
                 RenderSettings.fog = false;
                 break;
             case BossSceneId.人参果树精:
@@ -270,10 +270,18 @@ public class SceneCtrl : MonoBehaviour
         if (lv > 50 && lv <= 60)
             return WLY; //50-60
         return WLY;
-    }   
+    }
     #endregion
 
     #region 特殊事件系统
+
+    //private void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.A))
+    //    {
+    //        Messenger.Broadcast("BossComingEvent");
+    //    }
+    //}
     public void LvEvent(int lv)
     {
         if (BigScene.activeInHierarchy)

@@ -1,18 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class TaskTips : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public Image taskIcon;
+    public Text taskName;
     void Start()
     {
         
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    }    
 }
