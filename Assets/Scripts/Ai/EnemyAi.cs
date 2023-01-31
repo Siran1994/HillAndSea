@@ -9,8 +9,7 @@ public class EnemyAi : BaseAi
     private Vector3 startPoint;//ÆðÊ¼µã   
     private Vector3 flyVec; 
     private bool isWalking = false;  
-    private bool isEscapeBack = false;
-    private bool canShowHurt = true;
+    private bool isEscapeBack = false;  
     private bool isCanTrun = false;
     private bool isChaseOver = false;
     private bool isHurtting = false;
@@ -455,8 +454,7 @@ public class EnemyAi : BaseAi
     {
         if (!isAttack && PlayerCtrl.Instance.isDie == false)
         {
-            StartCoroutine(AttackTime());
-            canShowHurt = false;
+            StartCoroutine(AttackTime());         
             isAttack = true;
             if (!canFly)
             {
@@ -610,8 +608,7 @@ public class EnemyAi : BaseAi
         }
     }
     public void AttackOverEvent()
-    {
-        canShowHurt = true;       
+    {           
         if (!canFly)
         {
             if (CheckClipName("Idle_02"))
@@ -624,11 +621,11 @@ public class EnemyAi : BaseAi
         if (navMeshAgent.isOnNavMesh)
             navMeshAgent.isStopped = false;
         SetEnemyState(AIState.Chase);
-    }
-    bool inHurt = false;
+    }   
     public void PlayRunSound()
     {       
     }
+    bool inHurt = false;
     public void HurtAnimEvent()
     {
         inHurt = true;        
@@ -639,10 +636,8 @@ public class EnemyAi : BaseAi
             TimeManager.DelayCallBack(10, delegate { inHurt = false; });
         else
             TimeManager.DelayCallBack(3, delegate { inHurt = false; });
-        if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 3)
-            anim.SetBool("isDizzy", true);
-        else
-            anim.SetBool("isDizzy", false);
+
+        SetEnemyState(AIState.Attack);        
     }
     #endregion
 
@@ -663,8 +658,8 @@ public class EnemyAi : BaseAi
     }
     public void UpdateEnemyHp(float damage)
     {
-        if (CheckClipName("Hurt")&&inHurt==false)
-            anim.Play("Hurt");
+        if (inHurt == false)
+            SetEnemyState(AIState.Hurt);
         currentEnemyInfo.hp -= damage;
         hpPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
@@ -716,25 +711,9 @@ public class EnemyAi : BaseAi
     }
     private void PlayHurtAnim()
     {
-        if (canShowHurt && inHurt == false)
-        {
+        if (hurt)
             PlaySound(hurt);
-            anim.Play("Hurt");
-            var randNum = Random.Range(-1, 1);
-            if (randNum >= 0 && AIState == AIState.Attack)
-            {
-                anim.Play("Hurt");
-            }
-            else if (AIState != AIState.Hurt)
-                anim.Play("Hurt");
-        }
-        else
-        {
-            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
-                SetEnemyState(AIState.Escape);
-            else
-                SetEnemyState(AIState.Chase);
-        }
+        anim.Play("Hurt");        
     }
     int eggIndex;
     public virtual void Die()

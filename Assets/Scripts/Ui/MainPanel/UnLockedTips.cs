@@ -9,11 +9,12 @@ public class UnLockedTips : MonoBehaviour
     public Image Icon;
     public Text title;
     public Text content;
-
-    public void ShowUnLockedTips(string _title, string _content)
+    public Sprite[] Icons;
+    public void ShowUnLockedTips(string _title, string _content, int index = 0)
     {
         title.text = _title;
         content.text = _content;
+        Icon.sprite = Icons[index];
         Init();
         StartCoroutine(ShowUnLockTip());      
     }

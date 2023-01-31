@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
     public BagSystem bagPanel;
     //副本通关奖励界面
     public BossRewardPanel bossRewardPanel;
+    //任务界面
+    public TaskPanel taskPanel;
     //技能选择界面
     public GameObject SkillselectPanel;
     //拾取物界面
