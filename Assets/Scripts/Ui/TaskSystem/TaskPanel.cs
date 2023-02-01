@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,7 +19,10 @@ public class TaskPanel : MonoBehaviour
     public Text TaskName;//任务名称
     public Text TaskDesc;//任务描叙
 
-    public Transform TaskView;//任务列表
+    [Header("任务视图")]
+    public ScrollRect TaskView;//任务列表
+
+    [Header("任务模版")]
     public GameObject TaskPrefab;
 
     void Start()
@@ -33,7 +37,7 @@ public class TaskPanel : MonoBehaviour
                 taskIngArrow.localRotation = Quaternion.Euler(0, 0, 0);
                 taskEdBtn.transform.localPosition = new Vector3(150, -190f, 0);
                 TaskView.gameObject.SetActive(true);
-                TaskView.transform.localPosition = new Vector3(150, 218.5f, 0);
+                TaskView.transform.localPosition = new Vector3(150, 218.5f, 0);                
             }
             else
             {
@@ -41,6 +45,7 @@ public class TaskPanel : MonoBehaviour
                 taskEdBtn.transform.localPosition = new Vector3(150, 218.5f, 0);
                 TaskView.gameObject.SetActive(false);
             }
+            ShowTasks(0);
             taskEdArrow.localRotation = Quaternion.Euler(0, 0, 180);
             TraceBtn.gameObject.SetActive(true);
         });
@@ -53,14 +58,14 @@ public class TaskPanel : MonoBehaviour
             {
                 taskEdArrow.localRotation = Quaternion.Euler(0, 0, 0);
                 TaskView.gameObject.SetActive(true);
-                TaskView.transform.localPosition = new Vector3(150, 128.5f, 0);
+                TaskView.transform.localPosition = new Vector3(150, 128.5f, 0);                
             }
             else
             {
                 taskEdArrow.localRotation = Quaternion.Euler(0, 0, 180);
                 TaskView.gameObject.SetActive(false);
             }
-
+            ShowTasks(1);
             taskIngArrow.localRotation = Quaternion.Euler(0, 0, 180);
             taskEdBtn.transform.localPosition = new Vector3(150, 218.5f, 0);
 
@@ -75,6 +80,7 @@ public class TaskPanel : MonoBehaviour
         TraceBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
+            TaskSystem.Instance.ShowTask(TaskSystem.Instance.CurrentTaskId);            
         });
     }
     private void OnEnable()
@@ -83,6 +89,17 @@ public class TaskPanel : MonoBehaviour
         MusicManager.Instance.PlaySound(29);
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
+
+        //默认展示
+        if (TaskSystem.Instance.taskIngInfos.Count > 0)
+        {
+            isTaskIng = true;
+            taskIngArrow.localRotation = Quaternion.Euler(0, 0, 0);
+            taskEdBtn.transform.localPosition = new Vector3(150, -190f, 0);
+            TaskView.gameObject.SetActive(true);
+            TaskView.transform.localPosition = new Vector3(150, 218.5f, 0);
+            ShowTasks(0);
+        }        
     }   
 
     void ClosePanel()
@@ -91,10 +108,46 @@ public class TaskPanel : MonoBehaviour
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate 
         { gameObject.SetActive(false); });        
     }
-
     public void ShowTaskInfo(string _taskName,string _taskDesc)
     {
         TaskName.text = _taskName;
         TaskDesc.text = _taskDesc;
+    }
+
+    List<TaskInfo> TmpList = new List<TaskInfo>();
+    List<GameObject> taskList = new List<GameObject>();
+    void ShowTasks(int type = 0)
+    {
+        if (taskList.Count > 0)
+        {
+            for (int i = taskList.Count - 1; i >= 0; i--)
+            {
+                Destroy(taskList[i]);
+                taskList.Remove(taskList[i]);
+            }
+        }        
+        if (type == 0)
+            TmpList = TaskSystem.Instance.taskIngInfos;
+        else
+            TmpList = TaskSystem.Instance.taskEdInfos;
+
+        for (int i = 0; i < TmpList.Count; i++)
+        {
+            var go = Instantiate(TaskPrefab, TaskView.content);
+            go.name = TmpList[i].taskId.ToString();
+            go.SetActive(true);
+            var task = go.GetComponent<Task>();
+            task.taskName.text = TmpList[i].taskName;
+            task.taskBtn.group = TaskView.content.GetComponent<ToggleGroup>();
+            go.transform.localPosition = new Vector3(141, -i * 95, 0);
+            TaskView.content.sizeDelta = new Vector2(0, TmpList.Count * 100);
+            taskList.Add(go);
+        }
+        if (taskList.Count > 0)
+        {
+            taskList[0].GetComponent<Task>().taskBtn.isOn = true;
+            var info = TaskSystem.Instance.taskTable.GetTaskInfo(TmpList[0].taskId);
+            ShowTaskInfo(info.taskName, info.taskDesc);
+        }            
     }
 }

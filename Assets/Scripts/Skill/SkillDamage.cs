@@ -186,6 +186,7 @@ public class SkillDamage : MonoBehaviour
                                 case EnemyType.人参果树精:
                                     TimeManager.DelayCallBack(6f, delegate
                                     {
+                                        ADManager._instance.onEvent("TreeBossDie");
                                         GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>不死菩提树</color>!");
                                         PlayerPrefs.SetInt("TreeBossIsDead", 1);
                                         GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);

@@ -29,6 +29,7 @@ public class BtnGroups : MonoBehaviour
         {           
             gameObject.SetActive(!isGDMode);
             GDModeUi.SetActive(isGDMode);
+            TaskSystem.Instance.taskTips.gameObject.SetActive(!isGDMode);
         });
         #endregion
        

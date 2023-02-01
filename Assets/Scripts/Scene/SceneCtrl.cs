@@ -167,6 +167,7 @@ public class SceneCtrl : MonoBehaviour
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
                 RenderSettings.fog = false;
+                ADManager._instance.onEvent("EnterFoxScene");
                 break;
             case BossSceneId.刑天:
                 BossSceneSet(GAndDScene, GandDStartPos, 4, false, 6);
@@ -174,16 +175,19 @@ public class SceneCtrl : MonoBehaviour
                 GameManager.Instance.isGodWarMode = true;
                 Messenger.Broadcast("EnterGDMode", true);               
                 RenderSettings.fog = false;
+                ADManager._instance.onEvent("EnterGDScene");
                 break;
             case BossSceneId.天宫:
                 BossSceneSet(SkyScene, SkyStartPos, 5, false, 7);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
                 RenderSettings.fog = false;
+                ADManager._instance.onEvent("EnterSkyScene");
                 break;
             case BossSceneId.人参果树精:
                 BossSceneSet(TreeBossScene, TreeBossStartPos, 5, false, 8);
                 CameraCtrl.Instance._cinemachineTargetYaw = 180;
                 RenderSettings.fog = true;
+                ADManager._instance.onEvent("EnterTreeBossScene");
                 break;
         }       
     }

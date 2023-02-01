@@ -108,15 +108,16 @@ public class GameManager : MonoBehaviour
              }
          });
 
-        TimeManager.DelayCallBack(1.5f, delegate
-         {
-             if (PlayerPrefs.GetInt("ShowGuide", 0) == 0)
-             {
-                 PlayerCtrl.Instance.isGod = true;
-                 Instantiate(UserGuidePanel, transform);               
-                 PlayerPrefs.SetInt("ShowGuide", 1);
-             }
-         });
+        //新手教程
+        //TimeManager.DelayCallBack(1.5f, delegate
+        // {
+        //     if (PlayerPrefs.GetInt("ShowGuide", 0) == 0)
+        //     {
+        //         PlayerCtrl.Instance.isGod = true;
+        //         Instantiate(UserGuidePanel, transform);               
+        //         PlayerPrefs.SetInt("ShowGuide", 1);
+        //     }
+        // });
         
         ResumeBtn.onClick.AddListener(delegate   //继续游戏
         {

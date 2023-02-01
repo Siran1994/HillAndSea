@@ -59,6 +59,7 @@ public class SkyScene : MonoBehaviour
                 Fourinages[i].SetActive(true);
             }
             TreeBossSceneDoor.SetActive(true);
+            ADManager._instance.onEvent("TreeBossDoor");
         }
     }
 

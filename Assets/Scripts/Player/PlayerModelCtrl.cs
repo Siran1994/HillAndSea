@@ -263,6 +263,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                     case EnemyType.人参果树精:
                                         TimeManager.DelayCallBack(6f, delegate
                                         {
+                                            ADManager._instance.onEvent("TreeBossDie");
                                             GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>不死菩提树</color>!");
                                             PlayerPrefs.SetInt("TreeBossIsDead", 1);
                                             GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
@@ -314,8 +315,7 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders.Length > 0)
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
-                    return;
-
+                    return;               
                 switch (colliders[0].transform.tag)
                 {
                     case "Prop":
@@ -379,6 +379,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             case EnemyType.九尾:                               
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
+                                    ADManager._instance.onEvent("FoxDie");
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>涂山九尾</color>!");
                                     PlayerPrefs.SetInt("FoxIsDead", 1);
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
@@ -387,6 +388,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             case EnemyType.刑天:                               
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
+                                    ADManager._instance.onEvent("SkyHitDie");
                                     GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>魔兵刑天</color>!");                                   
                                     TimeManager.DelayCallBack(0.5f, delegate
                                     {                                      

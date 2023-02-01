@@ -12,15 +12,10 @@ public class TaskTips : MonoBehaviour
         {
             GameManager.Instance.taskPanel.gameObject.SetActive(true);
             PlayerCtrl.Instance.isGod = true;
-        });
-
-        Messenger.AddListener("CurrentTask", (string TaskName, string TaskDesc) =>
-         {
-             ShowTask(TaskName, TaskDesc);
-         });
+        });       
     }
 
-    void ShowTask(string _taskName, string _taskDesc)
+    public void SetTaskInfo(string _taskName, string _taskDesc)
     {
         taskName.text = _taskName;
         taskDesc.text = _taskDesc;

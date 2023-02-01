@@ -734,7 +734,27 @@ public class EnemyAi : BaseAi
 
         //¾«Ó¢¹ÖµôÂä
         if (isLord)
+        {
             DropManager.Instance.EggDropOut(transform.position, eggIndex);
+            switch (currentEnemyInfo.enemyType)
+            {              
+                case EnemyType.°×ùw:
+                    ADManager._instance.onEvent("LordDie_BY");
+                    break;               
+                case EnemyType.µ±¿µ:
+                    ADManager._instance.onEvent("LordDie_DK");
+                    break;                
+                case EnemyType.À÷¹î:
+                    ADManager._instance.onEvent("LordDie_LG");
+                    break;                
+                case EnemyType.¹Æµñ:
+                    ADManager._instance.onEvent("LordDie_GD");
+                    break;               
+                case EnemyType.Å­ÐÜ:
+                    ADManager._instance.onEvent("LordDie_NX");
+                    break;               
+            }
+        }           
 
         TimeManager.DelayCallBack(resetTime, delegate
         {

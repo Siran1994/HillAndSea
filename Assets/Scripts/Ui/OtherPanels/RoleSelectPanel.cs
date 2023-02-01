@@ -137,26 +137,31 @@ public class RoleSelectPanel : MonoBehaviour
         {
             PlayerTable.Instance.stateType = StateType.√Õ ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
+            ADManager._instance.onEvent("M_BigUp");
         }
         if (PlayerTable.Instance.lv < 30 && PlayerTable.Instance.lv >= 20)
         {
             PlayerTable.Instance.stateType = StateType.ªƒ ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.H_Pool, true);
+            ADManager._instance.onEvent("H_BigUp");
         }
         if (PlayerTable.Instance.lv < 40 && PlayerTable.Instance.lv >= 30)
         {
             PlayerTable.Instance.stateType = StateType.ª√ ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.A_Pool, true);
+            ADManager._instance.onEvent("A_BigUp");
         }
         if (PlayerTable.Instance.lv < 50 && PlayerTable.Instance.lv >= 40)
         {
             PlayerTable.Instance.stateType = StateType.…Ò ﬁ;
             DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
+            ADManager._instance.onEvent("S_BigUp");
         }
         if (PlayerTable.Instance.lv < 60 && PlayerTable.Instance.lv >= 50)
         {
             PlayerTable.Instance.stateType = StateType.’Ê¡È;
             DisPlayRoleInfo(PlayerTable.Instance.Z_Pool, true);
+            ADManager._instance.onEvent("Z_BigUp");
         }            
     }
     

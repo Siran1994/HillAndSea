@@ -200,12 +200,12 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 1;         
+            lv = 60;         
             exp = 0;
             maxExp = 80;
             maxHp = 0;
-            hp = 0;
-            atkValue = 0;
+            hp = 50000;
+            atkValue = 50000;
             def = 0;          
             runSpeed = 0;          
         }              
@@ -505,6 +505,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 55:
                 SetProps(800, 250, 95, 17990, isSetExp);
+                ADManager._instance.onEvent("level55");
                 break;
             case 56:
                 SetProps(800, 250, 95, 18880, isSetExp);
@@ -517,6 +518,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 59:
                 SetProps(800, 250, 95, 21520, isSetExp);
+                ADManager._instance.onEvent("level60");
                 break;
         }
     }

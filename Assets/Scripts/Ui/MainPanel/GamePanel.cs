@@ -316,6 +316,7 @@ public class GamePanel : MonoBehaviour
             .OnComplete(delegate
             {
                 EatProgressObj.SetActive(false);
+                TaskSystem.Instance.CheckTask(1001,0);                
             });
     }
     public void SetStar(StateType stateType, GameObject[] starList)

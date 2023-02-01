@@ -3,15 +3,16 @@ using UnityEngine.UI;
 
 public class Task : MonoBehaviour
 {
-    public Toggle clipBtn;
+    public Toggle taskBtn;
     public Text taskName;
     void Start()
     {
-        clipBtn.onValueChanged.AddListener(delegate
+        taskBtn.onValueChanged.AddListener(delegate
         {
-            if (clipBtn.isOn)
-            {
-                Messenger.Broadcast("TaskId", int.Parse(gameObject.name));
+            if (taskBtn.isOn)
+            {                
+                var info = TaskSystem.Instance.taskTable.GetTaskInfo(int.Parse(gameObject.name));
+                TaskSystem.Instance.taskPanel.ShowTaskInfo(info.taskName, info.taskDesc);
             }
         });
     }
