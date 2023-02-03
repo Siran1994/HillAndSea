@@ -216,14 +216,12 @@ public class PlayerModelCtrl : MonoBehaviour
                                     {
                                         colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                                         {
-                                            colliders[0].gameObject.SetActive(false);
-                                            ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                            colliders[0].gameObject.SetActive(false);                                            
                                         });
                                         CurrentEnemy.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                                          delegate
                                          {
-                                             Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                                             PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                             Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());                                           
                                              isIn = false;
                                              isCanEat = false;
                                          });
@@ -234,12 +232,11 @@ public class PlayerModelCtrl : MonoBehaviour
                                         {
                                             isIn = false;
                                             isCanEat = false;
-                                            colliders[0].gameObject.SetActive(false);
-                                            ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                            colliders[0].gameObject.SetActive(false);                                            
                                         });
-                                        Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                                        PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                        Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());                                       
                                     }
+                                    ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
                                 }
                                 switch (CurrentEnemy.enemyType)//击败天宫四神兽
                                 {
@@ -324,13 +321,11 @@ public class PlayerModelCtrl : MonoBehaviour
                         {
                             ADManager._instance.onEvent("eatEgg");
                             Destroy(colliders[0].gameObject);
-                        });
-                        PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                        });                       
                         TimeManager.DelayCallBack(1f, delegate
                         {
                             isIn = false;
-                            isCanEat = false;
-                            PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+                            isCanEat = false;                           
                             Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f)));
                         });
                         DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统   
@@ -341,14 +336,12 @@ public class PlayerModelCtrl : MonoBehaviour
                         {
                             colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                             {
-                                colliders[0].gameObject.SetActive(false);
-                                ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                colliders[0].gameObject.SetActive(false);                               
                             });
                             CurrentEnemy.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                              delegate
                              {
-                                 Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                                 PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                 Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());                                
                                  isIn = false;
                                  isCanEat = false;
                              });
@@ -359,12 +352,11 @@ public class PlayerModelCtrl : MonoBehaviour
                             {
                                 isIn = false;
                                 isCanEat = false;
-                                colliders[0].gameObject.SetActive(false);
-                                ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                colliders[0].gameObject.SetActive(false);                               
                             });
-                            Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                            PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                            Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());                           
                         }
+                        ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
                         switch (CurrentEnemy.enemyType)
                         {
                             case EnemyType.巨鲲:
@@ -406,10 +398,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     case "Boss":
                         var CurrentBoss = colliders[0].transform.GetComponent<BossAI>();
                         CurrentBoss.AITrigger.enabled = false;
-                        CurrentBoss.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
-                        {
-                            ShowCoinEffect(CurrentBoss.transform.position, transform.position, CurrentBoss.currentEnemyInfo);
-                        });
+                        CurrentBoss.transform.DOScale(Vector3.zero, 0.4f);
                         CurrentBoss.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                             delegate
                             {
@@ -417,8 +406,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 isCanEat = false;
                                 CurrentBoss.gameObject.SetActive(false);                                
                                 TimeManager.DelayCallBack(1f, delegate
-                                {
-                                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                {                                    
                                     switch (CurrentBoss.enemyType)
                                     {
                                         case EnemyType.巨蝎:                                            
@@ -470,23 +458,13 @@ public class PlayerModelCtrl : MonoBehaviour
             return;
         var CoinEffect = Instantiate(EffectTable.Instance.GetEffect(16));
         CoinEffect.transform.position = currentPos + Vector3.up;
-        TimeManager.DelayCallBack(0.5f, delegate
-        {
-            CoinEffect.AddComponent<FlyToPlayer>();
-            TimeManager.DelayCallBack(1, delegate
-            {
-                //金币公式
-                var TmpCoin = enemyInfo.lv * 5 + 120;
-                PlayerTable.Instance.coin += TmpCoin;
-                GameManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + TmpCoin + "个!");
-                Messenger.Broadcast("UpdateCoin");
-                TimeManager.DelayCallBack(1.5f, delegate
-                {
-                    PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-                    Messenger.Broadcast("UpdatePlayerExp", enemyInfo.exp);
-                });
-            });
-        });
+        CoinEffect.AddComponent<FlyToPlayer>();
+        //金币公式  
+        int TmpCoin = enemyInfo.lv * 5 + 120;
+        //获取金币
+        Messenger.Broadcast("UpdateCoin", TmpCoin);
+        //获得经验           
+        Messenger.Broadcast("UpdatePlayerExp", enemyInfo.exp);
     }
     #endregion
 

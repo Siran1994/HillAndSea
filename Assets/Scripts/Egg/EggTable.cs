@@ -36,15 +36,15 @@ public class EggTable : ScriptableObject
     {
         PlayerPrefs.SetInt(_eggname, PlayerPrefs.GetInt(_eggname, 0) + num); PlayerPrefs.Save();
     }
-    public float GetClipCount(string _clipname)
+    public int GetClipCount(string _clipname)
     {
-        return PlayerPrefs.GetFloat(_clipname, 0);
+        return PlayerPrefs.GetInt(_clipname, 0);
     }
-    public void SetClipCount(string _clipname, float num = 0)
+    public void SetClipCount(string _clipname, int num = 0)
     {
-        PlayerPrefs.SetFloat(_clipname, PlayerPrefs.GetFloat(_clipname, 0) + num); PlayerPrefs.Save();
+        PlayerPrefs.SetInt(_clipname, PlayerPrefs.GetInt(_clipname, 0) + num); PlayerPrefs.Save();
     }
-    public float GetClipMaxCountByName(string _clipname)
+    public int GetClipMaxCountByName(string _clipname)
     {
         for (int i = 0; i < eggInfos.Length; i++)
         {
@@ -98,5 +98,5 @@ public class ClipInfo
     public QualityType qualityType;//碎片品质
     public int clipPrice;//碎片价值
     public string clipName;//碎片名称    
-    public float MaxCount;//解锁数量     
+    public int MaxCount;//解锁数量     
 }

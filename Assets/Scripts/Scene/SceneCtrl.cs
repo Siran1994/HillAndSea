@@ -182,6 +182,8 @@ public class SceneCtrl : MonoBehaviour
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
                 RenderSettings.fog = false;
                 ADManager._instance.onEvent("EnterSkyScene");
+                //传送到天宫任务
+                TaskSystem.Instance.CheckTask(1020, 19);
                 break;
             case BossSceneId.人参果树精:
                 BossSceneSet(TreeBossScene, TreeBossStartPos, 5, false, 8);

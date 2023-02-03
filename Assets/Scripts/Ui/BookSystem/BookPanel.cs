@@ -95,7 +95,7 @@ public class BookPanel : MonoBehaviour
                     VideoManager.getInstance().showVideo(() =>
                     {
                         EggTable.Instance.SetClipCount(currentClipName, 5);
-                    UpdateClipCount();
+                        UpdateClipCount();
                     });
                 }
             }
@@ -120,7 +120,11 @@ public class BookPanel : MonoBehaviour
 
                 PlayerTable.Instance.stateType = TmpmonsterPool.stateType;
 
-                Messenger.Broadcast("ChangeModel", currentIndex);//角色出战 
+                //孵巨蝎任务
+                if (PlayerTable.Instance.stateType == StateType.荒兽 && currentIndex == 6)
+                    TaskSystem.Instance.CheckTask(1005, 4);
+
+                Messenger.Broadcast("ChangeModel", currentIndex);//角色出战               
 
                 RedPoint.SetActive(false);
 
@@ -129,7 +133,7 @@ public class BookPanel : MonoBehaviour
                 else
                     GameManager.Instance.btnGroups.SkillSelectBtn.gameObject.SetActive(false);
             });
-            PlayerCtrl.Instance.isGod = false;           
+            PlayerCtrl.Instance.isGod = false;            
         });
         for (int i = 0; i < ClipBtns.Length; i++)
         {

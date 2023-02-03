@@ -13,6 +13,7 @@ public class Task : MonoBehaviour
             {                
                 var info = TaskSystem.Instance.taskTable.GetTaskInfo(int.Parse(gameObject.name));
                 TaskSystem.Instance.taskPanel.ShowTaskInfo(info.taskName, info.taskDesc);
+                TaskSystem.Instance.taskPanel.ShowRewardList(info.taskRewards);
             }
         });
     }

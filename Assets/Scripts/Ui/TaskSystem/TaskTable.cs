@@ -37,6 +37,14 @@ public struct TaskInfo
     public string taskDesc;
     public int finishRequest;
     public TaskPosType targetPos;
-    public TaskItemType[] taskItemTypes;
+    public TaskReward[] taskRewards;
+}
+[Serializable]
+public struct TaskReward
+{ 
+    [Header("奖励类型")]
+    public TaskItemType taskItemType;
+    [Header("奖励数量")]
+    public int count;
 }
 

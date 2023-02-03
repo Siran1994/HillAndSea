@@ -59,9 +59,8 @@ public class EggSelectPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             if (PlayerTable.Instance.coin >= EggTable.Instance.eggInfos[CurrentIndex].eggPrice)
             {
-                AddEggCount(CurrentIndex, 1);
-                PlayerTable.Instance.coin -= EggTable.Instance.eggInfos[CurrentIndex].eggPrice;
-                Messenger.Broadcast("UpdateCoin");
+                AddEggCount(CurrentIndex, 1);               
+                Messenger.Broadcast("UpdateCoin", -EggTable.Instance.eggInfos[CurrentIndex].eggPrice);
                 AdGetBtn.gameObject.SetActive(false);
                 CoinGetBtn.gameObject.SetActive(false);
                 ConfirmBtn.gameObject.SetActive(true);

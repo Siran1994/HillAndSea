@@ -36,8 +36,7 @@ public class RoleSelectPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(28);
             if (PlayerTable.Instance.coin >= roleItems[1].price)
             {
-                PlayerTable.Instance.coin -= roleItems[1].price;
-                Messenger.Broadcast("UpdateCoin");                
+                Messenger.Broadcast("UpdateCoin", -roleItems[1].price);
                 Messenger.Broadcast("StartBigUp", roleItems[1].index);
                 ShowSelectUi(1);
             }
@@ -55,9 +54,8 @@ public class RoleSelectPanel : MonoBehaviour
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
             if (PlayerTable.Instance.coin >= roleItems[2].price)
-            {
-                PlayerTable.Instance.coin -= roleItems[2].price;
-                Messenger.Broadcast("UpdateCoin");                
+            {               
+                Messenger.Broadcast("UpdateCoin", -roleItems[2].price);                
                 Messenger.Broadcast("StartBigUp", roleItems[2].index);
                 ShowSelectUi(2);
             }

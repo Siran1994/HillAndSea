@@ -141,28 +141,25 @@ public class SkillDamage : MonoBehaviour
                             {
                                 if (CurrentEnemy.dissolve)
                                 {
-                                    colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                                    colliders[0].transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                                     {
-                                        colliders[0].gameObject.SetActive(false);
-                                        PlayerModelCtrl.ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                        colliders[0].gameObject.SetActive(false);                                        
                                     });
                                     CurrentEnemy.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                                      delegate
                                      {
-                                         Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                                         PlayerCtrl.Instance.ExperienceEffect.SetActive(false);                                        
+                                         Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());                                                                          
                                      });
                                 }
                                 else
                                 {
                                     colliders[0].transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                                     {                                       
-                                        colliders[0].gameObject.SetActive(false);
-                                        PlayerModelCtrl.ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                                        colliders[0].gameObject.SetActive(false);                                        
                                     });
-                                    Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
-                                    PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+                                    Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());                                   
                                 }
+                                PlayerModelCtrl.ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
                             }
                             switch (CurrentEnemy.enemyType)//»÷°ÜÌì¹¬ËÄÉñÊÞ
                             {

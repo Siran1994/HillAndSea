@@ -277,8 +277,7 @@ public class EnemyAi : BaseAi
             case AIState.EscapeOver:
                 StartCoroutine(EscapeOver());
                 break;
-            case AIState.Hurt:
-                PlayHurtAnim();
+            case AIState.Hurt:              
                 break;
             case AIState.Die:
                 Die();
@@ -635,9 +634,7 @@ public class EnemyAi : BaseAi
         if (enemyType == EnemyType.ÐÌÌì)
             TimeManager.DelayCallBack(10, delegate { inHurt = false; });
         else
-            TimeManager.DelayCallBack(3, delegate { inHurt = false; });
-
-        SetEnemyState(AIState.Attack);        
+            TimeManager.DelayCallBack(3, delegate { inHurt = false; });             
     }
     #endregion
 
@@ -657,9 +654,12 @@ public class EnemyAi : BaseAi
         return point;
     }
     public void UpdateEnemyHp(float damage)
-    {
+    {         
+        if (hurt)
+            PlaySound(hurt);
         if (inHurt == false)
-            SetEnemyState(AIState.Hurt);
+            anim.Play("Hurt");
+
         currentEnemyInfo.hp -= damage;
         hpPanel.ShowEnemyInfo(damage / currentEnemyInfo.maxHp); 
         if (isDying)
@@ -708,13 +708,7 @@ public class EnemyAi : BaseAi
                 SetEnemyState(AIState.Escape);
             }
         }
-    }
-    private void PlayHurtAnim()
-    {
-        if (hurt)
-            PlaySound(hurt);
-        anim.Play("Hurt");        
-    }
+    } 
     int eggIndex;
     public virtual void Die()
     {

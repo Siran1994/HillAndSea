@@ -82,23 +82,22 @@ public class Drop : MonoBehaviour
                                 break;
                             case "ÐþÚ¤µ°":
                                 EggTable.Instance.SetEggCount("ÐþÚ¤µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!");
                                 break;
                             case "ÁÛ¼×µ°":
                                 EggTable.Instance.SetEggCount("ÁÛ¼×µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!", 2);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!");
                                 break;
                             case "»ðÁúµ°":
                                 EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!", 3);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!");
                                 break;
                             case "±ÌÑ×µ°":
                                 EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!", 4);
-                                break;
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");                               break;
                             case "½á¾§µ°":
                                 EggTable.Instance.SetEggCount("½á¾§µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!", 5);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!");
                                 break;
                         }
                         Destroy(gameObject);

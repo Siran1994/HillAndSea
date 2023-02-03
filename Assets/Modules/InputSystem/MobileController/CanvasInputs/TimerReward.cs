@@ -94,9 +94,7 @@ public class TimerReward : MonoBehaviour
     
     public void NormalReward()
     {
-        MusicManager.Instance.PlaySound(12);
-        PlayerTable.Instance.exp += RewardExp;
-        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+        MusicManager.Instance.PlaySound(12);          
         Messenger.Broadcast("UpdatePlayerExp", RewardExp);
     }
 
@@ -106,9 +104,7 @@ public class TimerReward : MonoBehaviour
         PlayerCtrl.Instance.isGod = true;
         VideoManager.getInstance().showVideo(() =>
         {
-            PlayerCtrl.Instance.isGod = false;
-            PlayerTable.Instance.exp += RewardExp * 2;
-            PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+            PlayerCtrl.Instance.isGod = false;                 
             Messenger.Broadcast("UpdatePlayerExp", RewardExp * 2);
         });
     }

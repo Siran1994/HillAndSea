@@ -13,7 +13,7 @@ public class GamePanel : MonoBehaviour
     public Text classText;
     public Text lvText;
     public Text powerText;
-    public PowerUpTips powerUpTips;
+    public PowerUpTips powerUpTips; 
 
     [Header("怪物属性")]
     public GameObject MonsterInfoObj;
@@ -61,6 +61,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});//播放受击动画
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (int exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
+        Messenger.AddListener("UpdateCoin", (int _coin) => { UpdatePlayerCoin(_coin); });//更新玩家金币
         Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息      
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
@@ -156,10 +157,22 @@ public class GamePanel : MonoBehaviour
             CheckExp(exp);
         }       
     }
-   
+
+    private void UpdatePlayerCoin(int _coin)//更新玩家金币
+    {
+        PlayerTable.Instance.coin += _coin;
+        Coin[] Coins = FindObjectsOfType<Coin>();
+        for (int i = 0; i < Coins.Length; i++)
+            Coins[i].CoinText.text = PlayerTable.Instance.coin.ToString();
+        if (_coin > 0)
+            GameManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + _coin + "个!");
+    }
+
     private void UpdatePlayerExp(int exp)//更新经验值
     {
         MusicManager.Instance.PlaySound(6);
+        PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+        TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
         GameManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
         tmpLv = PlayerTable.Instance.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);       
@@ -283,7 +296,32 @@ public class GamePanel : MonoBehaviour
         {
             if (PlayerTable.Instance.classInfo == "猛兽")
                 Messenger.Broadcast("ShowSkillTip");
-        });                
+        });
+
+        //进阶任务检测
+        switch (PlayerTable.Instance.stateType)
+        {            
+            case StateType.猛兽:
+                //进阶任务
+                TaskSystem.Instance.CheckTask(1003, 2);
+                break;
+            case StateType.荒兽:
+                //进阶任务
+                TaskSystem.Instance.CheckTask(1007, 6);
+                break;
+            case StateType.幻兽:
+                //进阶任务
+                TaskSystem.Instance.CheckTask(1010, 9);
+                break;
+            case StateType.神兽:
+                //进阶任务
+                TaskSystem.Instance.CheckTask(1013, 12);
+                break;
+            case StateType.真灵:
+                //进阶任务
+                TaskSystem.Instance.CheckTask(1016, 15);
+                break;            
+        }
     }
 
     public void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
@@ -316,6 +354,7 @@ public class GamePanel : MonoBehaviour
             .OnComplete(delegate
             {
                 EatProgressObj.SetActive(false);
+                //吞噬任务
                 TaskSystem.Instance.CheckTask(1001,0);                
             });
     }

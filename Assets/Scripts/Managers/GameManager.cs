@@ -1,5 +1,7 @@
 using DG.Tweening;
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 public class GameManager : MonoBehaviour
@@ -182,21 +184,26 @@ public class GameManager : MonoBehaviour
 
     #region 提示模块
     [Header("提示框")]
-    public Transform Parent;  
-    public void ShowMissonTips(string tips, float delay = 0)//提示信息
+    public Transform Parent;
+    float i = -1.5f;
+    public void ShowMissonTips(string tips)//提示信息
     {
-        var go = Instantiate(EffectTable.Instance.GetEffect(15), Parent);
-        go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
-        go.transform.localPosition = new Vector3(0, 130, 0);
-        go.transform.DOLocalMoveY(250f, 1f)
-            .SetDelay(delay)
-            .SetEase(Ease.InOutQuad)
-            .OnComplete(delegate
-            {
-                go.GetComponent<Image>().DOFade(0, 0.5f);
-                go.GetComponentInChildren<Text>().DOFade(0, 0.5f)
-                .OnComplete(delegate { Destroy(go); });                
-            });
+        i += 1.5f;
+        TimeManager.DelayCallBack(i, delegate
+         {
+             var go = Instantiate(EffectTable.Instance.GetEffect(15), Parent);
+             go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
+             go.transform.localPosition = new Vector3(0, 130, 0);
+             go.transform.DOLocalMoveY(250f, 1f)                 
+                  .SetEase(Ease.InOutQuad)
+                  .OnComplete(delegate
+                  {
+                      go.GetComponent<Image>().DOFade(0, 0.5f);
+                      go.GetComponentInChildren<Text>().DOFade(0, 0.5f)
+                      .OnComplete(delegate { Destroy(go); i = 0f; });
+                  });
+         });
+       
     }
     #endregion
 
@@ -240,11 +247,9 @@ public class GameManager : MonoBehaviour
 
     public void ClickHaoping()
     {
-        ADManager._instance.haoping();
-        PlayerCtrl.Instance.ExperienceEffect.SetActive(false);
+        ADManager._instance.haoping();       
         TimeManager.DelayCallBack(1f, delegate
-        {
-            PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
+        {           
             Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f)));
         });
     }

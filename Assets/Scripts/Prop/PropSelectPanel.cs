@@ -25,9 +25,8 @@ public class PropSelectPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(28);
             if (PlayerTable.Instance.coin >= propItems[1].price)
-            {
-                PlayerTable.Instance.coin -= propItems[1].price;
-                Messenger.Broadcast("UpdateCoin");                
+            {                
+                Messenger.Broadcast("UpdateCoin", -propItems[1].price);                
                 addProp(propCardTable.RareCardPool, propItems[1].index);
                 ShowSelectUi(1);
             }
@@ -43,9 +42,8 @@ public class PropSelectPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(28);
             if (PlayerTable.Instance.coin >= propItems[2].price)
-            {
-                PlayerTable.Instance.coin -= propItems[2].price;
-                Messenger.Broadcast("UpdateCoin");                
+            {               
+                Messenger.Broadcast("UpdateCoin", -propItems[2].price);                
                 addProp(propCardTable.BestCardPool, propItems[2].index);
                 ShowSelectUi(2);
             }

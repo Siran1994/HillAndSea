@@ -25,6 +25,11 @@ public class TaskPanel : MonoBehaviour
     [Header("任务模版")]
     public GameObject TaskPrefab;
 
+    [Header("奖励列表")]
+    public GameObject RewardObj;
+    [Header("奖励模版")]
+    public GameObject RewardItem;
+
     void Start()
     {
         //进行中任务列表
@@ -47,7 +52,8 @@ public class TaskPanel : MonoBehaviour
             }
             ShowTasks(0);
             taskEdArrow.localRotation = Quaternion.Euler(0, 0, 180);
-            TraceBtn.gameObject.SetActive(true);
+            if (TaskSystem.Instance.CurrentTaskId != 1023)
+                TraceBtn.gameObject.SetActive(true);
         });
         //已完成任务列表
         taskEdBtn.onClick.AddListener(delegate
@@ -80,7 +86,8 @@ public class TaskPanel : MonoBehaviour
         TraceBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            TaskSystem.Instance.ShowTask(TaskSystem.Instance.CurrentTaskId);            
+            TaskSystem.Instance.ShowTask(TaskSystem.Instance.CurrentTaskId);
+            ClosePanel();
         });
     }
     private void OnEnable()
@@ -100,8 +107,7 @@ public class TaskPanel : MonoBehaviour
             TaskView.transform.localPosition = new Vector3(150, 218.5f, 0);
             ShowTasks(0);
         }        
-    }   
-
+    } 
     void ClosePanel()
     {
         PlayerCtrl.Instance.isGod = false;
@@ -111,12 +117,12 @@ public class TaskPanel : MonoBehaviour
     public void ShowTaskInfo(string _taskName,string _taskDesc)
     {
         TaskName.text = _taskName;
-        TaskDesc.text = _taskDesc;
+        TaskDesc.text = _taskDesc;       
     }
 
     List<TaskInfo> TmpList = new List<TaskInfo>();
     List<GameObject> taskList = new List<GameObject>();
-    void ShowTasks(int type = 0)
+    void ShowTasks(int type = 0)//任务列表展示
     {
         if (taskList.Count > 0)
         {
@@ -126,11 +132,11 @@ public class TaskPanel : MonoBehaviour
                 taskList.Remove(taskList[i]);
             }
         }        
-        if (type == 0)
-            TmpList = TaskSystem.Instance.taskIngInfos;
+        if (type == 0) 
+            TmpList = TaskSystem.Instance.taskIngInfos;//进行中任务列表
         else
-            TmpList = TaskSystem.Instance.taskEdInfos;
-
+            TmpList = TaskSystem.Instance.taskEdInfos;//已完成任务列表
+       
         for (int i = 0; i < TmpList.Count; i++)
         {
             var go = Instantiate(TaskPrefab, TaskView.content);
@@ -141,13 +147,46 @@ public class TaskPanel : MonoBehaviour
             task.taskBtn.group = TaskView.content.GetComponent<ToggleGroup>();
             go.transform.localPosition = new Vector3(141, -i * 95, 0);
             TaskView.content.sizeDelta = new Vector2(0, TmpList.Count * 100);
-            taskList.Add(go);
+            taskList.Add(go);            
         }
         if (taskList.Count > 0)
         {
             taskList[0].GetComponent<Task>().taskBtn.isOn = true;
             var info = TaskSystem.Instance.taskTable.GetTaskInfo(TmpList[0].taskId);
             ShowTaskInfo(info.taskName, info.taskDesc);
+            ShowRewardList(info.taskRewards);
+            if (info.taskId == 1023)
+            {
+                RewardObj.SetActive(false);
+                TraceBtn.gameObject.SetActive(false);
+            }
+            else
+            {
+                RewardObj.SetActive(true);
+                TraceBtn.gameObject.SetActive(true);
+            }
         }            
+    }
+    List<GameObject> tasRewardItemkList = new List<GameObject>();
+    public void ShowRewardList(TaskReward[] taskRewards)
+    {
+        if (tasRewardItemkList.Count > 0)
+        {
+            for (int i = tasRewardItemkList.Count - 1; i >= 0; i--)
+            {
+                Destroy(tasRewardItemkList[i]);
+                taskList.Remove(tasRewardItemkList[i]);
+            }
+        }
+        for (int i = 0; i < taskRewards.Length; i++)
+        {
+            var taskItemInfo = TaskSystem.Instance.itemTable.GetTaskItmeInfo(taskRewards[i].taskItemType);
+            var go = Instantiate(RewardItem, RewardObj.transform);
+            go.SetActive(true);
+            var item = go.GetComponent<RewardItem>();
+            item.Icon.sprite = taskItemInfo.ItemIcon;
+            item.Count.text = taskRewards[i].count.ToString();
+            tasRewardItemkList.Add(go);
+        }
     }
 }

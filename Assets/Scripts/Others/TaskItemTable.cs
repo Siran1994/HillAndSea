@@ -5,21 +5,7 @@ using UnityEngine;
 [Serializable]
 public class TaskItemTable : ScriptableObject
 {
-    private static TaskItemTable instance;
-    public static TaskItemTable Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                TaskItemTable TaskItemTable = (TaskItemTable)Resources.Load("TaskItemTable");
-                instance = TaskItemTable;
-            }
-            return instance;
-        }
-    }
-
-    [Header("任务道具")]
+    [Header("道具消耗品")]
     [SerializeField]
     public TaskItemInfo[] taskItemInfos;
 
@@ -41,6 +27,18 @@ public class TaskItemTable : ScriptableObject
             }
         }
         return "";
+    }
+
+    public TaskItemInfo GetTaskItmeInfo(TaskItemType _taskItemType)
+    {
+        for (int i = 0; i < taskItemInfos.Length; i++)
+        {
+            if (taskItemInfos[i].taskItemType== _taskItemType)
+            {
+                return taskItemInfos[i];
+            }
+        }
+        return taskItemInfos[0];
     }
 }
 

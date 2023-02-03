@@ -49,9 +49,11 @@ public class SkyScene : MonoBehaviour
             Count = 4;           
             TimeManager.DelayCallBack(4f, delegate
             {
-                GameManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!", 1);
+                GameManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!");
                 SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                //打败四神兽任务
+                TaskSystem.Instance.CheckTask(1021, 20);
             });
 
             for (int i = 0; i < Fourinages.Length; i++)

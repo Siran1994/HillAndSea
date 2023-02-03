@@ -76,7 +76,7 @@ public class EggHatchPanel : MonoBehaviour
     }
 
     List<Sprite> TmpClipList = new List<Sprite>(4);
-    float TotalCoin = 0;
+    int TotalCoin = 0;
     List<int> TempList = new List<int>();
     void ShowReward(int eggIndex, bool isOver)//碎片抽取展示
     {
@@ -128,9 +128,8 @@ public class EggHatchPanel : MonoBehaviour
                     {
                         if (TotalCoin > 0)
                         {
-                            Tips.gameObject.SetActive(true);
-                            PlayerTable.Instance.coin += (int)TotalCoin;
-                            Messenger.Broadcast("UpdateCoin");
+                            Tips.gameObject.SetActive(true);                           
+                            Messenger.Broadcast("UpdateCoin", TotalCoin);
                             tip.text = "已将多余妖兽碎片炼化\n" + "获得<color=#ffb761>" + TotalCoin + "</color>妖丹";
                             TotalCoin = 0;
                         }
@@ -190,9 +189,8 @@ public class EggHatchPanel : MonoBehaviour
                         if (TotalCoin > 0)
                         {
                             GameManager.Instance.bookPanel.RedPoint.SetActive(true);
-                            Tips.gameObject.SetActive(true);
-                            PlayerTable.Instance.coin += (int)TotalCoin;
-                            Messenger.Broadcast("UpdateCoin");
+                            Tips.gameObject.SetActive(true);                           
+                            Messenger.Broadcast("UpdateCoin",TotalCoin);
                             tip.text = "已将多余妖兽碎片炼化\n" + "获得<color=#ffb761>" + TotalCoin + "</color>妖丹";
                             TotalCoin = 0;
                         }

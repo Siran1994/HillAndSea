@@ -4,7 +4,10 @@ using UnityEngine;
 public class TaskSystem : MonoBehaviour
 {
     public static TaskSystem Instance;
+    [Header("任务信息表")]
     public TaskTable taskTable;//任务列表
+    [Header("道具消耗品表")]
+    public TaskItemTable itemTable;
     public TaskPanel taskPanel;//任务信息展示界面
     public TaskTips taskTips;//主界面信息栏
 
@@ -35,9 +38,19 @@ public class TaskSystem : MonoBehaviour
     {
         if (CurrentTaskId == TaskId && taskTable.GetTaskInfo(TaskId).finishRequest == Key)
         {
-            //任务完成,更新任务
+            //任务完成,设置状态
             taskTable.SetTaskState(TaskId);
-            UpdateTask();
+            Messenger.Broadcast("ShowHudTip", taskTable.GetTaskInfo(TaskId).targetPos, false);
+            //完成提示
+            GameManager.Instance
+                .gamePanel.UnLockedTips
+                .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1,delegate 
+                {
+                    // 发放奖励 
+                    PayReward(TaskId);
+                    //更新任务
+                    UpdateTask();
+                });            
         }
     }
     //任务更新
@@ -65,60 +78,100 @@ public class TaskSystem : MonoBehaviour
                 taskIngInfos.Add(taskTable.taskInfos[i]);
                 CurrentTaskId = taskTable.taskInfos[i].taskId;
                 taskTips.SetTaskInfo(taskTable.taskInfos[i].taskName, taskTable.taskInfos[i].taskDesc);
-
-
+                //显示指引
+                Messenger.Broadcast("ShowHudTip", taskTable.taskInfos[i].targetPos,true);
+                LvTaskCheck(CurrentTaskId, PlayerTable.Instance.lv);
                 return;
             }
             else
             {
                 taskEdInfos.Add(taskTable.taskInfos[i]);
             }
-        }
+        }       
     }
-    //目标地点指引
-    public void TargetPosGuide(TaskPosType taskPosType)
+    //等级目标任务检测
+    public void LvTaskCheck(int TaskId, int lv)
     {
-        switch (taskPosType)
+        switch (TaskId)
         {
-            case TaskPosType.None:
+            case 1002: //10
+                if (lv >= 10)
+                {
+                    CheckTask(TaskId, 1);
+                }
                 break;
-            case TaskPosType.星落崖:
+            case 1006://20
+                if (lv >= 20)
+                {
+                    CheckTask(TaskId, 5);
+                }
                 break;
-            case TaskPosType.巨蝎传送门:
+            case 1009://30
+                if (lv >= 30)
+                {
+                    CheckTask(TaskId, 8);
+                }
                 break;
-            case TaskPosType.苣澥海岸:
+            case 1012://40
+                if (lv >= 40)
+                {
+                    CheckTask(TaskId, 11);
+                }
                 break;
-            case TaskPosType.白猿传送门:
+            case 1015://50
+                if (lv >= 50)
+                {
+                    CheckTask(TaskId, 14);
+                }
                 break;
-            case TaskPosType.壶口平原:
+            case 1018://60
+                if (lv >= 60)
+                {
+                    CheckTask(TaskId, 17);
+                }
                 break;
-            case TaskPosType.炎龙传送门:
-                break;
-            case TaskPosType.泙源港:
-                break;
-            case TaskPosType.巨鲲传送门:
-                break;
-            case TaskPosType.汜水原:
-                break;
-            case TaskPosType.九尾狐传送门:
-                break;
-            case TaskPosType.卧龙崖:
-                break;
-            case TaskPosType.刑天传送门:
-                break;
-            case TaskPosType.失落天宫传送门:
-                break;
-            case TaskPosType.四神兽领地:
-                break;
-            case TaskPosType.不死菩提树传送门:
-                break;           
         }
     }
 
     //奖励发放
-    public void PayReward(TaskItemType[] taskItemTypes)
+    public void PayReward(int _taskId)
     {
-
+        //当前任务信息
+        var info = taskTable.GetTaskInfo(_taskId);
+        //当前任务奖励列表
+        if (info.taskRewards.Length > 0)
+        {
+            for (int i = 0; i < info.taskRewards.Length; i++)
+            {
+                switch (info.taskRewards[i].taskItemType)
+                {
+                    case TaskItemType.金币:                                          
+                        Messenger.Broadcast("UpdateCoin", info.taskRewards[i].count);
+                        break;
+                    case TaskItemType.经验丹:
+                        Messenger.Broadcast("UpdatePlayerExp", info.taskRewards[i].count);
+                        break;
+                    case TaskItemType.攻击丹:
+                        break;
+                    case TaskItemType.防御丹:
+                        break;
+                    case TaskItemType.治愈丹:
+                        break;
+                    case TaskItemType.金灵珠:
+                        break;
+                    case TaskItemType.木灵珠:
+                        break;
+                    case TaskItemType.水灵珠:
+                        break;
+                    case TaskItemType.火灵珠:
+                        break;
+                    case TaskItemType.土灵珠:
+                        break;
+                    case TaskItemType.None:
+                        break;                  
+                }
+            }
+        }        
     }
 
 }
