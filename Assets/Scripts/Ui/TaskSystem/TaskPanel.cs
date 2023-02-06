@@ -52,8 +52,7 @@ public class TaskPanel : MonoBehaviour
             }
             ShowTasks(0);
             taskEdArrow.localRotation = Quaternion.Euler(0, 0, 180);
-            if (TaskSystem.Instance.CurrentTaskId != 1023)
-                TraceBtn.gameObject.SetActive(true);
+            NoTask();
         });
         //已完成任务列表
         taskEdBtn.onClick.AddListener(delegate
@@ -86,7 +85,9 @@ public class TaskPanel : MonoBehaviour
         TraceBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            TaskSystem.Instance.ShowTask(TaskSystem.Instance.CurrentTaskId);
+            if (Task.tmpTaskId != 0)
+                TaskSystem.Instance.CurrentTaskId = Task.tmpTaskId;
+            TaskSystem.Instance.SetTask(TaskSystem.Instance.CurrentTaskId);
             ClosePanel();
         });
     }
@@ -106,8 +107,20 @@ public class TaskPanel : MonoBehaviour
             TaskView.gameObject.SetActive(true);
             TaskView.transform.localPosition = new Vector3(150, 218.5f, 0);
             ShowTasks(0);
-        }        
-    } 
+        }
+        else
+            NoTask();
+    }
+
+    void NoTask()
+    {
+        if (TaskSystem.Instance.taskIngInfos.Count == 0)
+        {
+            ShowTaskInfo("无任务", "当前无任务");
+            RewardObj.SetActive(false);
+            TraceBtn.gameObject.SetActive(false);
+        }       
+    }
     void ClosePanel()
     {
         PlayerCtrl.Instance.isGod = false;

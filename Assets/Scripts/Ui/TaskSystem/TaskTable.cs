@@ -35,16 +35,19 @@ public struct TaskInfo
     public int taskId;
     public string taskName;
     public string taskDesc;
-    public int finishRequest;
+    public bool isNeedPreTask;
+    public int PreTaskId;
+    public int lvRequest;
+    public int taskKey;
     public TaskPosType targetPos;
     public TaskReward[] taskRewards;
 }
 [Serializable]
 public struct TaskReward
 { 
-    [Header("奖励类型")]
+    //[Header("奖励类型")]
     public TaskItemType taskItemType;
-    [Header("奖励数量")]
+    //[Header("奖励数量")]
     public int count;
 }
 

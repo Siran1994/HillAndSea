@@ -23,20 +23,22 @@ public class TaskSystem : MonoBehaviour
 
     private void Start()
     {
-        UpdateTask();
-        
+        UpdateTask();        
     }  
     //任务展示
-    public void ShowTask(int taskId)
+    public void SetTask(int taskId)
     {
-        var info = taskTable.GetTaskInfo(taskId);
+        TaskInfo info = taskTable.GetTaskInfo(taskId);
         taskTips.SetTaskInfo(info.taskName, info.taskDesc);
+        //显示当前任务指引
+        Messenger.Broadcast("ShowHudTip", info.targetPos, true);
+        LvTaskCheck(CurrentTaskId, PlayerTable.Instance.lv);
     }
 
     //任务检测
     public void CheckTask(int TaskId, int Key)
     {
-        if (CurrentTaskId == TaskId && taskTable.GetTaskInfo(TaskId).finishRequest == Key)
+        if (CurrentTaskId == TaskId && taskTable.GetTaskInfo(TaskId).taskKey == Key)
         {
             //任务完成,设置状态
             taskTable.SetTaskState(TaskId);
@@ -74,21 +76,61 @@ public class TaskSystem : MonoBehaviour
         for (int i = 0; i < taskTable.taskInfos.Length; i++)
         {
             if (taskTable.GetTaskState(taskTable.taskInfos[i].taskId) == 0)
-            {                
-                taskIngInfos.Add(taskTable.taskInfos[i]);
-                CurrentTaskId = taskTable.taskInfos[i].taskId;
-                taskTips.SetTaskInfo(taskTable.taskInfos[i].taskName, taskTable.taskInfos[i].taskDesc);
-                //显示指引
-                Messenger.Broadcast("ShowHudTip", taskTable.taskInfos[i].targetPos,true);
-                LvTaskCheck(CurrentTaskId, PlayerTable.Instance.lv);
-                return;
+            {
+                if (taskTable.taskInfos[i].isNeedPreTask == false)//有前置任务
+                {
+                    if (PlayerTable.Instance.lv >= taskTable.taskInfos[i].lvRequest)
+                    {
+                        taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
+                    }
+                }
+                else
+                {
+                    //需要测试----------------------------------------------------------------------
+                    if (CheckPreTask(taskTable.taskInfos[i].PreTaskId))
+                    {
+                        taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
+                        if (taskIngInfos.Count != 0)
+                        {
+                            CurrentTaskId = taskIngInfos[0].taskId;
+                            //展示当前任务信息
+                            SetTask(CurrentTaskId);
+                        }
+                        else
+                            NoTask();
+                        return;
+                    }                   
+                }
             }
             else
-            {
-                taskEdInfos.Add(taskTable.taskInfos[i]);
-            }
-        }       
+                taskEdInfos.Add(taskTable.taskInfos[i]);//已完成任务列表
+
+        }
+
+        if (taskIngInfos.Count != 0)
+        {
+            CurrentTaskId = taskIngInfos[0].taskId;
+            //展示当前任务信息
+            SetTask(CurrentTaskId);
+        }
+        else
+            NoTask();
     }
+
+    //任务全部完成
+    public void NoTask()
+    {
+        taskTips.SetTaskInfo("无任务", "当前无任务");
+    }
+    //检测前置任务
+    public bool CheckPreTask(int preTaskId)
+    {
+        if (taskTable.GetTaskState(preTaskId) == 1)
+            return true;
+        return false;
+    }
+
+
     //等级目标任务检测
     public void LvTaskCheck(int TaskId, int lv)
     {

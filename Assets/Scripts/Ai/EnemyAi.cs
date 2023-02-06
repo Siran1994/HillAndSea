@@ -43,7 +43,8 @@ public class EnemyAi : BaseAi
                 SetEnemyState(AIState.Escape);
                 walkSpeed += 6;
                 runSpeed += 6;
-                anim.speed *= 2;
+                if (anim)
+                    anim.speed *= 2;
                 TimeManager.DelayCallBack(20, delegate
                 {
                     walkSpeed = currentWSpeed;

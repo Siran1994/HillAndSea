@@ -200,7 +200,7 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 60;         
+            lv = 1;         
             exp = 0;
             maxExp = 80;
             maxHp = 0;
@@ -321,7 +321,7 @@ public class PlayerTable : ScriptableObject
     public void LvUp(int lv, bool isSetExp = false)
     {
         SceneCtrl.Instance.LvEvent(lv);
-        if (lv > 60)
+        if (lv >= 60)
         {
             PlayerPrefs.SetInt("ScoIsDead", 0);
             PlayerPrefs.SetInt("ApeIsDead", 0);
@@ -329,6 +329,7 @@ public class PlayerTable : ScriptableObject
             PlayerPrefs.SetInt("KunIsDead", 0);
             PlayerPrefs.SetInt("FoxIsDead", 0);
             SetProps(600, 130, 60, 30000 + 5000 * (lv - 60), isSetExp);
+            TaskSystem.Instance.CheckTask(1018, 19);
             return;
         }
         switch (lv)
@@ -362,6 +363,7 @@ public class PlayerTable : ScriptableObject
             case 10:
                 SetProps(55, 5, 3, 550, isSetExp);
                 ADManager._instance.onEvent("level10");
+                TaskSystem.Instance.CheckTask(1002, 1);
                 break;
             case 11:
                 SetProps(110, 12, 6, 640, isSetExp);
@@ -394,6 +396,7 @@ public class PlayerTable : ScriptableObject
             case 20:
                 SetProps(110, 15, 6, 1700, isSetExp);
                 ADManager._instance.onEvent("level20");
+                TaskSystem.Instance.CheckTask(1006, 5);
                 break;
             case 21:
                 SetProps(180, 25, 15, 1860, isSetExp);
@@ -426,6 +429,7 @@ public class PlayerTable : ScriptableObject
             case 30:
                 SetProps(180, 25, 15, 3494, isSetExp);
                 ADManager._instance.onEvent("level30");
+                TaskSystem.Instance.CheckTask(1009, 8);
                 break;
             case 31:
                 SetProps(300, 50, 35, 3726, isSetExp);
@@ -458,6 +462,7 @@ public class PlayerTable : ScriptableObject
             case 40:
                 SetProps(300, 50, 35, 6440, isSetExp);
                 ADManager._instance.onEvent("level40");
+                TaskSystem.Instance.CheckTask(1012, 11);
                 break;
             case 41:
                 SetProps(500, 110, 60, 7440, isSetExp);
@@ -490,6 +495,7 @@ public class PlayerTable : ScriptableObject
             case 50:
                 SetProps(800, 250, 95, 12550, isSetExp);
                 ADManager._instance.onEvent("level50");
+                TaskSystem.Instance.CheckTask(1015, 14);
                 break;
             case 51:
                 SetProps(800, 250, 95, 13550, isSetExp);
