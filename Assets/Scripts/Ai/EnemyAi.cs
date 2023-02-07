@@ -49,7 +49,8 @@ public class EnemyAi : BaseAi
                 {
                     walkSpeed = currentWSpeed;
                     runSpeed = currentRSpeed;
-                    anim.speed = 1;
+                    if (anim)
+                        anim.speed = 1;
                 });
             });
         });

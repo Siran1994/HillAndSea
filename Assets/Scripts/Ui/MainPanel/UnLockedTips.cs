@@ -26,19 +26,19 @@ public class UnLockedTips : MonoBehaviour
 
     IEnumerator ShowTaskTip(Action action)
     {       
-        bg.DOFade(1, 0.5f);
-        Icon.DOFade(1, 0.5f);
-        title.DOFade(1, 0.5f);
-        content.DOColor(new Color(126 / 255, 1, 55 / 255, 1), 0.5f)
+        bg.DOFade(1, 1f);
+        Icon.DOFade(1, 1f);
+        title.DOFade(1, 1f);
+        content.DOColor(new Color(126 / 255, 1, 55 / 255, 1), 1f)
             .OnStart(delegate
             {
                 action?.Invoke();
             });
-        yield return new WaitForSeconds(0.5f);
-        bg.DOFade(0, 0.5f);
-        Icon.DOFade(0, 0.5f);
-        title.DOFade(0, 0.5f);
-        content.DOFade(0, 0.5f).OnComplete(delegate
+        yield return new WaitForSeconds(1f);
+        bg.DOFade(0, 1f);
+        Icon.DOFade(0, 1f);
+        title.DOFade(0, 1f);
+        content.DOFade(0, 1f).OnComplete(delegate
         {
             gameObject.SetActive(false);            
         });       

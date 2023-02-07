@@ -35,6 +35,8 @@ public class TaskSystem : MonoBehaviour
         LvTaskCheck(CurrentTaskId, PlayerTable.Instance.lv);
         //进化任务检测
         BigUpCheck(CurrentTaskId, PlayerTable.Instance.stateType);
+        //Boss击杀任务检测
+        BossKillCheck(CurrentTaskId);
     }
 
     //任务检测
@@ -130,8 +132,6 @@ public class TaskSystem : MonoBehaviour
             return true;
         return false;
     }
-
-
     //等级目标任务检测
     public void LvTaskCheck(int TaskId, int lv)
     {
@@ -208,6 +208,50 @@ public class TaskSystem : MonoBehaviour
                 break;
         }
     }
+    //Boss击杀任务检测
+    public void BossKillCheck(int TaskId)
+    {
+        switch(TaskId)
+        {
+            case 1004:
+                if (PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1004, 3);
+                break;
+            case 1008:
+                if (PlayerPrefs.GetInt("ApeIsDead", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1008, 7);
+                break;
+            case 1011:
+                if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1011, 10);
+                break;
+            case 1014:
+                if (PlayerPrefs.GetInt("KunIsDead", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1014, 13);
+                break;
+            case 1017:
+                if (PlayerPrefs.GetInt("FoxIsDead", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1017, 16);
+                break;
+            case 1019:
+                if (PlayerPrefs.GetInt("SkyHitDie", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1019, 18);
+                break;
+            case 1022:
+                if (PlayerPrefs.GetInt("TreeBossIsDead", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1022, 21);
+                break;
+        }
+
+    }
+
 
     //奖励发放
     public void PayReward(int _taskId)
