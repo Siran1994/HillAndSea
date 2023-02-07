@@ -17,6 +17,7 @@ public class Task : MonoBehaviour
                 TaskSystem.Instance.taskPanel.ShowRewardList(info.taskRewards);//展示任务奖励列表
                 tmpTaskId = info.taskId;
                 Debug.Log("当前任务ID是: "+ info.taskId);
+                TaskSystem.Instance.TaskCheck(info.taskId);
             }
         });
     }

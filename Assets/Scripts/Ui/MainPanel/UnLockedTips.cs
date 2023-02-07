@@ -34,7 +34,7 @@ public class UnLockedTips : MonoBehaviour
             {
                 action?.Invoke();
             });
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(2f);
         bg.DOFade(0, 1f);
         Icon.DOFade(0, 1f);
         title.DOFade(0, 1f);

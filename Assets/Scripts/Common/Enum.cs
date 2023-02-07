@@ -217,9 +217,12 @@ public enum BossSceneId
 }
 
 public enum TaskItemType
-{
+{   
     ½ğ±Ò,
-    ¾­Ñéµ¤,  
+    ¾­Ñé,  
+    ÒìÊŞµ°,
+    ÒìÊŞËéÆ¬,
+
     ¹¥»÷µ¤,
     ·ÀÓùµ¤,
     ÖÎÓúµ¤,
@@ -230,6 +233,7 @@ public enum TaskItemType
     ÍÁÁéÖé,
     None
 }
+
 public enum TaskPosType
 {
     None,

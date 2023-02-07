@@ -264,8 +264,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                         TimeManager.DelayCallBack(6f, delegate
                                         {
                                             ADManager._instance.onEvent("TreeBossDie");
-                                            GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>²»ËÀÆÐÌáÊ÷</color>!");
-                                            PlayerPrefs.SetInt("TreeBossIsDead", 1);
+                                            GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>²»ËÀÆÐÌáÊ÷</color>!");                                           
                                             GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                         });
                                         break;
@@ -366,8 +365,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     ADManager._instance.onEvent("defeatFourthBoss");
-                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
-                                    PlayerPrefs.SetInt("KunIsDead", 1);
+                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");                                   
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                 });
                                 break;
@@ -375,8 +373,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 TimeManager.DelayCallBack(1f, delegate
                                 {
                                     ADManager._instance.onEvent("FoxDie");
-                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");
-                                    PlayerPrefs.SetInt("FoxIsDead", 1);
+                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");                                   
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                 });
                                 break;
@@ -390,8 +387,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                         CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
                                         CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
                                         CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
-
-                                        PlayerPrefs.SetInt("SkyHitIsDead", 1);                                      
+                                                                       
                                         GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     });
                                 });
@@ -417,7 +413,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                             {
                                                 ADManager._instance.onEvent("defeatFirstBoss");
                                                 GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
-                                                PlayerPrefs.SetInt("ScoIsDead", 1);
+                                               
                                                 GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                             });
                                             break;
@@ -426,7 +422,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                             {
                                                 ADManager._instance.onEvent("defeatSecondBoss");
                                                 GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
-                                                PlayerPrefs.SetInt("ApeIsDead", 1);
+                                              
                                                 GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                             });
                                             break;
@@ -435,7 +431,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                             {
                                                 ADManager._instance.onEvent("defeatThirdBoss");
                                                 GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
-                                                PlayerPrefs.SetInt("DarIsDead", 1);
+                                               
                                                 GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                             });
                                             break;

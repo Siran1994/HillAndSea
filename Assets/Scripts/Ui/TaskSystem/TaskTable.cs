@@ -44,10 +44,11 @@ public struct TaskInfo
 }
 [Serializable]
 public struct TaskReward
-{ 
-    //[Header("奖励类型")]
+{    
     public TaskItemType taskItemType;
-    //[Header("奖励数量")]
     public int count;
+    public string eggName;
+    public string clipName;
+   
 }
 

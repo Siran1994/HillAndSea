@@ -31,12 +31,7 @@ public class TaskSystem : MonoBehaviour
         taskTips.SetTaskInfo(info.taskName, info.taskDesc);
         //显示当前任务指引
         Messenger.Broadcast("ShowHudTip", info.targetPos, true);
-        //升级任务检测
-        LvTaskCheck(CurrentTaskId, PlayerTable.Instance.lv);
-        //进化任务检测
-        BigUpCheck(CurrentTaskId, PlayerTable.Instance.stateType);
-        //Boss击杀任务检测
-        BossKillCheck(CurrentTaskId);
+        TaskCheck(taskId);
     }
 
     //任务检测
@@ -131,6 +126,17 @@ public class TaskSystem : MonoBehaviour
         if (taskTable.GetTaskState(preTaskId) == 1)
             return true;
         return false;
+    }
+
+    //特殊任务检测
+    public void TaskCheck(int TaskId)
+    {
+        //升级任务检测
+        LvTaskCheck(TaskId, PlayerTable.Instance.lv);
+        //进化任务检测
+        BigUpCheck(TaskId, PlayerTable.Instance.stateType);
+        //Boss击杀任务检测
+        BossKillCheck(TaskId);
     }
     //等级目标任务检测
     public void LvTaskCheck(int TaskId, int lv)
@@ -249,10 +255,7 @@ public class TaskSystem : MonoBehaviour
                     CheckTask(1022, 21);
                 break;
         }
-
     }
-
-
     //奖励发放
     public void PayReward(int _taskId)
     {
@@ -268,27 +271,13 @@ public class TaskSystem : MonoBehaviour
                     case TaskItemType.金币:                                          
                         Messenger.Broadcast("UpdateCoin", info.taskRewards[i].count);
                         break;
-                    case TaskItemType.经验丹:
+                    case TaskItemType.经验:
                         Messenger.Broadcast("UpdatePlayerExp", info.taskRewards[i].count);
                         break;
-                    case TaskItemType.攻击丹:
+                    case TaskItemType.异兽蛋:
                         break;
-                    case TaskItemType.防御丹:
-                        break;
-                    case TaskItemType.治愈丹:
-                        break;
-                    case TaskItemType.金灵珠:
-                        break;
-                    case TaskItemType.木灵珠:
-                        break;
-                    case TaskItemType.水灵珠:
-                        break;
-                    case TaskItemType.火灵珠:
-                        break;
-                    case TaskItemType.土灵珠:
-                        break;
-                    case TaskItemType.None:
-                        break;                  
+                    case TaskItemType.异兽碎片:
+                        break;                                     
                 }
             }
         }        
