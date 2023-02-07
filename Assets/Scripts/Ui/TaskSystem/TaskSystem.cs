@@ -28,10 +28,11 @@ public class TaskSystem : MonoBehaviour
     public void SetTask(int taskId)
     {
         TaskInfo info = taskTable.GetTaskInfo(taskId);
-        taskTips.SetTaskInfo(info.taskName, info.taskDesc);
-        //显示当前任务指引
-        Messenger.Broadcast("ShowHudTip", info.targetPos, true);
-        TaskCheck(taskId);
+        taskTips.SetTaskInfo(info.taskName, info.taskDesc);//设置任务信息
+       
+        Messenger.Broadcast("ShowHudTip", info.targetPos, true); //显示当前任务指引
+
+        TaskCheck(taskId);//任务完成条件检测
     }
 
     //任务检测
@@ -76,28 +77,26 @@ public class TaskSystem : MonoBehaviour
         {
             if (taskTable.GetTaskState(taskTable.taskInfos[i].taskId) == 0)
             {
-                if (taskTable.taskInfos[i].isNeedPreTask == false)//有前置任务
+                if (taskTable.taskInfos[i].isNeedPreTask == false) //没有前置任务
                 {
                     if (PlayerTable.Instance.lv >= taskTable.taskInfos[i].lvRequest)
                     {
                         taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
                     }
                 }
-                else
-                {
-                    //需要测试----------------------------------------------------------------------
+                else //有前置任务
+                {                   
                     if (CheckPreTask(taskTable.taskInfos[i].PreTaskId))
                     {
                         taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
-                        if (taskIngInfos.Count != 0)
+                        if (taskIngInfos.Count > 0)
                         {
                             CurrentTaskId = taskIngInfos[0].taskId;
                             //展示当前任务信息
                             SetTask(CurrentTaskId);
                         }
                         else
-                            NoTask();
-                        return;
+                            NoTask();                       
                     }                   
                 }
             }
@@ -134,9 +133,9 @@ public class TaskSystem : MonoBehaviour
         //升级任务检测
         LvTaskCheck(TaskId, PlayerTable.Instance.lv);
         //进化任务检测
-        BigUpCheck(TaskId, PlayerTable.Instance.stateType);
+       // BigUpCheck(TaskId, PlayerTable.Instance.stateType);
         //Boss击杀任务检测
-        BossKillCheck(TaskId);
+       // BossKillCheck(TaskId);
     }
     //等级目标任务检测
     public void LvTaskCheck(int TaskId, int lv)

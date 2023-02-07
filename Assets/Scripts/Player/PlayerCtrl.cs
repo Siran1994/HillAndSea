@@ -234,6 +234,7 @@ public class PlayerCtrl : MonoBehaviour
     //¼¼ÄÜ
     public void Skill()
     {
+        MusicManager.Instance.PlaySound(12);
         SkillComplete = false;
         SetFreeSkill = true;
 
@@ -249,6 +250,7 @@ public class PlayerCtrl : MonoBehaviour
     int index = 1;
     public void Attack()
     {
+        MusicManager.Instance.PlaySound(12);
         if (SkillComplete)
         {
             SetFreeSkill = false;

@@ -38,8 +38,11 @@ public struct TaskInfo
     public bool isNeedPreTask;
     public int PreTaskId;
     public int lvRequest;
+    //[HideInInspector]
     public int taskKey;
+    //[HideInInspector]
     public TaskPosType targetPos;
+    //[HideInInspector]
     public TaskReward[] taskRewards;
 }
 [Serializable]
@@ -48,7 +51,8 @@ public struct TaskReward
     public TaskItemType taskItemType;
     public int count;
     public string eggName;
+    public int eggCount;
     public string clipName;
-   
+    public int clipCount;
 }
 

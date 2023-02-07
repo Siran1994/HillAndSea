@@ -27,8 +27,6 @@ public class GDModeUi : MonoBehaviour
     [Header("淘汰和剩余")]
     public Text SurplusCountText;//剩余怪物数量
     public Text WeedOutCountText;//淘汰怪物数量   
-    [Header("计时器")]
-    public Text Timer;
     //新手引导界面
     public GameObject UserGuidePanel;
 
@@ -95,7 +93,7 @@ public class GDModeUi : MonoBehaviour
         if (isGDMode)
         {
             GDModeData.Instance.InitData();
-            hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
+            hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
             PlayerCtrl.Instance.isGod = false;
         }       
     }
@@ -103,8 +101,8 @@ public class GDModeUi : MonoBehaviour
     {
         if (GameManager.Instance.isGodWarMode)
         {
-            hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-            hpText.text = "<color=#ffffff><size=36>" + (int)GDModeData.Instance.Hp + "</size></color>" +
+            hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
+            hpText.text = "<color=#ffffff><size=36>" + GDModeData.Instance.Hp + "</size></color>" +
                "<color=#83b218>/" + GDModeData.Instance.MaxHp + "</color>";
         }       
     }
@@ -117,8 +115,8 @@ public class GDModeUi : MonoBehaviour
         WeedOutCountText.text = WeedOutCount.ToString();      
         bossComing = false;
         HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
-        hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-        hpText.text = "<color=#ffffff><size=36>" + (int)GDModeData.Instance.Hp + "</size></color>" +
+        hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
+        hpText.text = "<color=#ffffff><size=36>" + GDModeData.Instance.Hp + "</size></color>" +
                "<color=#83b218>/" + GDModeData.Instance.MaxHp + "</color>";
         atkLv = 0;
         hpLv = 0;
