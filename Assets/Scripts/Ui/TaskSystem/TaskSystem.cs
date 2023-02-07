@@ -133,9 +133,9 @@ public class TaskSystem : MonoBehaviour
         //升级任务检测
         LvTaskCheck(TaskId, PlayerTable.Instance.lv);
         //进化任务检测
-       // BigUpCheck(TaskId, PlayerTable.Instance.stateType);
+        BigUpCheck(TaskId, PlayerTable.Instance.stateType);
         //Boss击杀任务检测
-       // BossKillCheck(TaskId);
+        BossKillCheck(TaskId);
     }
     //等级目标任务检测
     public void LvTaskCheck(int TaskId, int lv)
