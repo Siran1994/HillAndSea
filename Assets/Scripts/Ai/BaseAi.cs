@@ -137,4 +137,38 @@ public class BaseAi : MonoBehaviour
             audioSource.PlayOneShot(clip);
         }           
     }
+    public void CheackBossDie()
+    {
+        switch (enemyType)
+        {
+            case EnemyType.巨蝎:
+                //打败Boss任务
+                TaskSystem.Instance.CheckTask(1004, 3);
+                break;
+            case EnemyType.血猿:
+                //打败Boss任务
+                TaskSystem.Instance.CheckTask(1008, 7);
+                break;
+            case EnemyType.火龙:
+                //打败Boss任务
+                TaskSystem.Instance.CheckTask(1011, 10);
+                break;
+            case EnemyType.巨鲲:
+                //打败Boss任务
+                TaskSystem.Instance.CheckTask(1014, 13);
+                break;
+            case EnemyType.九尾:
+                //打败Boss任务
+                TaskSystem.Instance.CheckTask(1017, 16);
+                break;
+            case EnemyType.刑天:
+                //打败Boss任务
+                TaskSystem.Instance.CheckTask(1019, 18);
+                break;
+            case EnemyType.人参果树精:
+                //打败Boss任务
+                TaskSystem.Instance.CheckTask(1022, 21);
+                break;                 
+        }
+    }
 }

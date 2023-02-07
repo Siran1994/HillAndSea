@@ -727,6 +727,8 @@ public class EnemyAi : BaseAi
        
         CancelInvoke("AutoReceive");
 
+        CheackBossDie();
+
         //¾«Ó¢¹ÖµôÂä
         if (isLord)
         {

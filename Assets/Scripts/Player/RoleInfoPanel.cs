@@ -1,0 +1,107 @@
+using UnityEngine;
+using UnityEngine.UI;
+using DG.Tweening;
+public class RoleInfoPanel : MonoBehaviour
+{
+    public Button OpenBtn;
+    public Button CloseBtn;
+
+    [Header("玩家属性")]
+    public Image HeadProtrait;//当前头像
+    public Text nameText;//名字
+    public Text lvText;//等级
+    public Text classText;//位阶
+    [Header("基础属性")]
+    public Text hpText;//血量
+    public Text hpReceiveText;//血量恢复  
+    public Text atkText;//攻击力
+    public Text defText;//防御力
+    public Text runSpeedText;//移动速度
+    public Text criticalRateText;//暴击
+
+    [Header("进阶属性")]
+    public Text K_AtkText;
+    public Text M_AtkText;
+    public Text S_AtkText;
+    public Text H_AtkText;
+    public Text T_AtkText;
+
+    public Text K_DefText;
+    public Text M_DefText;
+    public Text S_DefText;
+    public Text H_DefText;
+    public Text T_DefText;
+
+    [Header("战力属性")]
+    public Text powerText;
+    private void Start()
+    {
+        OpenBtn.onClick.AddListener(delegate 
+        {
+            MusicManager.Instance.PlaySound(12);
+            transform.DOMoveX(0, 0.5f);
+            UpdateRoInfo();
+        });
+        CloseBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            transform.DOMoveX(-730f, 0.5f);           
+        });
+
+        UpdateRoInfo();
+    }
+
+    void UpdateRoInfo()
+    {
+        HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
+        nameText.text = PlayerTable.Instance.monsterName;
+        lvText.text = PlayerTable.Instance.lv + "级";
+        switch (PlayerTable.Instance.classInfo)
+        {
+            case "幼兽":
+                classText.color = Color.white;
+                break;
+            case "猛兽":
+                classText.color = new Color(0.5425863f, 0.8396226f, 0.6316972f, 1);
+                break;
+            case "荒兽":
+                classText.color = new Color(0.4392157f, 0.6705883f, 0.8f, 1);
+                break;
+            case "幻兽":
+                classText.color = new Color(0.5215687f, 0.4f, 0.8039216f, 1);
+                break;
+            case "神兽":
+                classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
+                break;
+            case "真灵":
+                classText.color = Color.red;
+                break;
+        }
+        if (PlayerTable.Instance.lv > 60)
+            classText.text = "神明";
+        else
+            classText.text = PlayerTable.Instance.classInfo;
+
+        hpText.text = "生命:" + PlayerTable.Instance.hp;
+        hpReceiveText.text = "生命恢复:" + (int)(PlayerTable.Instance.maxHp * 0.15f);
+        atkText.text = "攻击:" + PlayerTable.Instance.atkValue;
+        defText.text = "防御:" + PlayerTable.Instance.def;
+        runSpeedText.text = "移动速度:" + PlayerTable.Instance.runSpeed;
+        criticalRateText.text = "暴击:" + 0 + "%";
+
+        K_AtkText.text = "金攻:" + 0;
+        M_AtkText.text = "木攻:" + 0;
+        S_AtkText.text = "水攻:" + 0;
+        H_AtkText.text = "火攻:" + 0;
+        T_AtkText.text = "土攻:" + 0;
+
+        K_DefText.text = "金抗:" + 0;
+        M_DefText.text = "木抗:" + 0;
+        S_DefText.text = "水抗:" + 0;
+        H_DefText.text = "火抗:" + 0;
+        T_DefText.text = "土抗:" + 0;
+
+        powerText.text = "战斗力: " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);
+
+    }
+}

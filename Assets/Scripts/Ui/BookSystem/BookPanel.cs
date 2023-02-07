@@ -77,6 +77,10 @@ public class BookPanel : MonoBehaviour
             {
                 if (AdGetBtnTxt.text == "解锁")//解锁
                 {
+                    //巨蝎解锁任务
+                    if (currentClipName == "巨蝎")
+                        TaskSystem.Instance.CheckTask(1005, 4);
+
                     PlayerPrefs.SetInt(currentClipName + "UnLocked", 1);
                     var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
                     EggTable.Instance.SetClipCount(currentClipName, -MaxCount);//扣除碎片
@@ -88,7 +92,7 @@ public class BookPanel : MonoBehaviour
                     RoleModel.gameObject.SetActive(true);
                     //播放异兽解锁弹窗
                     roleUnLockPanel.gameObject.SetActive(true);
-                    roleUnLockPanel.ShowInfo(TmpmonsterPool, currentClipName);
+                    roleUnLockPanel.ShowInfo(TmpmonsterPool, currentClipName);                   
                 }
                 else
                 {
@@ -118,11 +122,7 @@ public class BookPanel : MonoBehaviour
                 PlayerTable.Instance.def -= currentDef;
                 PlayerTable.Instance.maxHp -= currentHp;
 
-                PlayerTable.Instance.stateType = TmpmonsterPool.stateType;
-
-                //孵巨蝎任务
-                if (PlayerTable.Instance.stateType == StateType.荒兽 && currentIndex == 6)
-                    TaskSystem.Instance.CheckTask(1005, 4);
+                PlayerTable.Instance.stateType = TmpmonsterPool.stateType;               
 
                 Messenger.Broadcast("ChangeModel", currentIndex);//角色出战               
 
@@ -398,7 +398,7 @@ public class BookPanel : MonoBehaviour
             }
             FightBtn.gameObject.SetActive(false);
             AdGetBtn.gameObject.SetActive(true);
-            progress.fillAmount = clipCount / MaxCount;
+            progress.fillAmount = (float)clipCount / MaxCount;
             progressTxt.text = clipCount + "/" + MaxCount;
 
         }

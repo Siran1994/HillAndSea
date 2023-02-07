@@ -204,8 +204,8 @@ public class PlayerTable : ScriptableObject
             exp = 0;
             maxExp = 80;
             maxHp = 0;
-            hp = 50000;
-            atkValue = 50000;
+            hp = 0;
+            atkValue = 0;
             def = 0;          
             runSpeed = 0;          
         }              

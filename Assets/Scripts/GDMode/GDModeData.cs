@@ -21,28 +21,28 @@ public class GDModeData : ScriptableObject
     }      
 
     [Header("玩家攻击力")]
-    public float Atk;   
+    public int Atk;   
 
     [Header("玩家血量")]
-    public float Hp;
+    public int Hp;
 
     [Header("玩家防御")]
-    public float Def;
+    public int Def;
 
     [Header("玩家最大血量")]
-    public float MaxHp;   
+    public int MaxHp;   
 
     [Header("怪物攻击力")]
-    public float m_Atk;
+    public int m_Atk;
 
     [Header("Boss攻击力")]
-    public float b_Atk;
+    public int b_Atk;
 
     [Header("怪物血量")]
-    public float m_Hp;
+    public int m_Hp;
 
     [Header("怪物最大血量")]
-    public float m_MaxHp;       
+    public int m_MaxHp;       
 
     [Header("玩家技能伤害倍率")]
     public float SkillDamageRate;
@@ -79,27 +79,27 @@ public class GDModeData : ScriptableObject
     public float AutoDropTime;  
 
     [Header("血量上限加成")]
-    public float addMaxHp;
+    public int addMaxHp;
 
     [Header("血量加成")]
-    public float addHp;
+    public int addHp;
 
     [Header("防御加成")]
-    public float addDef;
+    public int addDef;
 
     [Header("攻击加成")]
-    public float addAtk;
+    public int addAtk;
 
     public void InitData()
     {
         Atk = 3000;
-        Hp = 20000f;
+        Hp = 20000;
         Def = 0;
-        MaxHp = 20000f;
-        m_Atk = 2300f;
-        b_Atk = 1300f;
-        m_Hp = 20000f;
-        m_MaxHp = 20000f;
+        MaxHp = 20000;
+        m_Atk = 2300;
+        b_Atk = 1300;
+        m_Hp = 20000;
+        m_MaxHp = 20000;
         SkillDamageRate = 1.3f;
         walkSpeed = 20f;
         runSpeed = 30f;
@@ -112,9 +112,9 @@ public class GDModeData : ScriptableObject
         ShoulderOffset = 14f;
         ArmOffset = 8f;
         AutoDropTime = 60f;       
-        addHp = 6000f;
-        addDef = 150f;
-        addAtk = 200f;
-        addMaxHp = 1000f;
+        addHp = 6000;
+        addDef = 150;
+        addAtk = 200;
+        addMaxHp = 1000;
     } 
 }

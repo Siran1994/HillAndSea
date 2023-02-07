@@ -91,8 +91,7 @@ public class BossRewardPanel : MonoBehaviour
             Messenger.Broadcast("UpdateCoin", int.Parse(CoinTxt.text));
             //经验丹
             Messenger.Broadcast("UpdatePlayerExp", int.Parse(ExpTxt.text));
-            ClosePanel();
-            ClosePanel();
+            ClosePanel();            
         });
     }
 
@@ -128,10 +127,7 @@ public class BossRewardPanel : MonoBehaviour
                 Item3.sprite = RewardItemIcon[0];
                 Item3Name.text = "熔岩蛋";
                 AddCoinTxt.text = "6000";
-                NumFlyAni(0, 6000, AddCoinTxt);
-
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1004, 3);
+                NumFlyAni(0, 6000, AddCoinTxt);               
                 break;
             case EnemyType.血猿:
                 Item1.sprite = RewardItemIcon[0];
@@ -148,10 +144,7 @@ public class BossRewardPanel : MonoBehaviour
                 Item3.sprite = RewardItemIcon[1];
                 Item3Name.text = "玄冥蛋";
                 AddCoinTxt.text = "10000";
-                NumFlyAni(0, 10000, AddCoinTxt);
-
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1008, 7);
+                NumFlyAni(0, 10000, AddCoinTxt);              
                 break;
             case EnemyType.火龙:
                 Item1.sprite = RewardItemIcon[1];
@@ -168,10 +161,7 @@ public class BossRewardPanel : MonoBehaviour
                 Item3.sprite = RewardItemIcon[3];
                 Item3Name.text = "火龙蛋";
                 AddCoinTxt.text = "15000";
-                NumFlyAni(0, 15000, AddCoinTxt);
-
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1011, 10);
+                NumFlyAni(0, 15000, AddCoinTxt);               
                 break;
             case EnemyType.巨鲲:
                 Item1.sprite = RewardItemIcon[3];
@@ -188,10 +178,7 @@ public class BossRewardPanel : MonoBehaviour
                 Item3.sprite = RewardItemIcon[3];
                 Item3Name.text = "火龙蛋";
                 AddCoinTxt.text = "20000";
-                NumFlyAni(0, 20000, AddCoinTxt);
-
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1014, 13);
+                NumFlyAni(0, 20000, AddCoinTxt);                
                 break;
             case EnemyType.九尾:
                 Item1.sprite = RewardItemIcon[2];
@@ -208,10 +195,7 @@ public class BossRewardPanel : MonoBehaviour
                 Item3.sprite = RewardItemIcon[4];
                 Item3Name.text = "碧炎蛋";
                 AddCoinTxt.text = "30000";
-                NumFlyAni(0, 30000, AddCoinTxt);
-
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1017, 16);
+                NumFlyAni(0, 30000, AddCoinTxt);                
                 break;
             case EnemyType.刑天:
                 Item1.sprite = RewardItemIcon[6];
@@ -228,10 +212,7 @@ public class BossRewardPanel : MonoBehaviour
                 Item3.sprite = RewardItemIcon[6];
                 Item3Name.text = "刑天碎片x10";
                 AddCoinTxt.text = "35000";
-                NumFlyAni(0, 35000, AddCoinTxt);
-
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1019, 18);
+                NumFlyAni(0, 35000, AddCoinTxt);               
                 break;
             case EnemyType.人参果树精:
                 Item1.sprite = RewardItemIcon[7];
@@ -248,10 +229,7 @@ public class BossRewardPanel : MonoBehaviour
                 Item3.sprite = RewardItemIcon[7];
                 Item3Name.text = "不化骨碎片x10";
                 AddCoinTxt.text = "45000";
-                NumFlyAni(0, 45000, AddCoinTxt);
-
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1022, 21);
+                NumFlyAni(0, 45000, AddCoinTxt);               
                 break;           
         }
     }

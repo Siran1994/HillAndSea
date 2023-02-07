@@ -54,8 +54,9 @@ public class PlayerModelCtrl : MonoBehaviour
     }
 
     #region 帧事件
-    public void AttackEvent()//玩家开始攻击
+    public void AttackEvent(int index)//玩家开始攻击
     {
+        PlayAtkEffect(index);
         PlaySound(atk);
         Atk(PlayerCtrl.Instance.SetFreeSkill);
         if (isCanEat)
@@ -72,6 +73,8 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
         else
             PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
+
+        TimeManager.DelayCallBack(0.5f, delegate { MuteEffect(); });
     }
     public void HurtAnimEvent()//玩家开始受击
     {
@@ -641,6 +644,24 @@ public class PlayerModelCtrl : MonoBehaviour
                 return;
             audioSource.clip = clip;
             audioSource.Play();
+        }
+    }
+    #endregion
+
+    #region 普攻特效
+    public GameObject[] AtkEffects;
+    public void PlayAtkEffect(int index)
+    {
+        if (AtkEffects.Length > 0)
+            AtkEffects[index].SetActive(true);
+    }
+
+    public void  MuteEffect()
+    {
+        if (AtkEffects.Length > 0)
+        {
+            for (int i = 0; i < AtkEffects.Length; i++)
+                AtkEffects[i].SetActive(false);
         }
     }
     #endregion

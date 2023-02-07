@@ -100,13 +100,13 @@ public class GamePanel : MonoBehaviour
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = PlayerTable.Instance.lv.ToString();       
         //血量
-        hpProgress.fillAmount = (float)PlayerTable.Instance.hp / (float)PlayerTable.Instance.maxHp;
-        hpText.text = (int)PlayerTable.Instance.hp + "/" + (int)PlayerTable.Instance.maxHp;
+        hpProgress.fillAmount = (float)PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+        hpText.text = PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
         //经验值  
-        expProgress.fillAmount = (float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp;
+        expProgress.fillAmount = (float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
         expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-            + (int)(((float)PlayerTable.Instance.exp / (float)PlayerTable.Instance.maxExp) * 100) + "%)";
-        //战力
+            + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
+        //战力公式
         powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);       
         if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))
             powerUpTips.ShowPowerChange(PlayerPrefs.GetInt("OriPower", 0), PlayerPrefs.GetInt("TarPower", 0));
@@ -116,13 +116,13 @@ public class GamePanel : MonoBehaviour
     {
         if (GameManager.Instance.isGodWarMode)
         {            
-            hpProgress.fillAmount = GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
+            hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
+            hpText.text = PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
         }
         else
         {
-            hpProgress.fillAmount = (float)PlayerTable.Instance.hp / (float)PlayerTable.Instance.maxHp;
-            hpText.text = (int)PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
+            hpProgress.fillAmount = (float)PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
+            hpText.text = PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
         }              
     }
   

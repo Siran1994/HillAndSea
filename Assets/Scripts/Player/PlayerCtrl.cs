@@ -154,7 +154,9 @@ public class PlayerCtrl : MonoBehaviour
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.15f) + "</color>", transform.position, Color.white, AniType.Recover);
+                HUDText.Instance.Add("<color=green>+" 
+                    + (int)(PlayerTable.Instance.maxHp *OtherSetting.Instance.PlayerReceiveRate) 
+                    + "</color>", transform.position, Color.white, AniType.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }

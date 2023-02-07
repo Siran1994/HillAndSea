@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-
 public class TaskSystem : MonoBehaviour
 {
     public static TaskSystem Instance;
@@ -32,7 +31,10 @@ public class TaskSystem : MonoBehaviour
         taskTips.SetTaskInfo(info.taskName, info.taskDesc);
         //显示当前任务指引
         Messenger.Broadcast("ShowHudTip", info.targetPos, true);
+        //升级任务检测
         LvTaskCheck(CurrentTaskId, PlayerTable.Instance.lv);
+        //进化任务检测
+        BigUpCheck(CurrentTaskId, PlayerTable.Instance.stateType);
     }
 
     //任务检测
@@ -48,7 +50,7 @@ public class TaskSystem : MonoBehaviour
                 .gamePanel.UnLockedTips
                 .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1,delegate 
                 {
-                    // 发放奖励 
+                    //发放奖励 
                     PayReward(TaskId);
                     //更新任务
                     UpdateTask();
@@ -104,7 +106,6 @@ public class TaskSystem : MonoBehaviour
             }
             else
                 taskEdInfos.Add(taskTable.taskInfos[i]);//已完成任务列表
-
         }
 
         if (taskIngInfos.Count != 0)
@@ -175,6 +176,39 @@ public class TaskSystem : MonoBehaviour
         }
     }
 
+    //进阶任务检查
+    public void BigUpCheck(int TaskId, StateType stateType)
+    {
+        switch (TaskId)
+        {
+            case 1003:
+                if (PlayerTable.Instance.stateType >= StateType.猛兽)
+                    //进阶任务
+                    CheckTask(1003, 2);
+                break;
+            case 1007:
+                if (PlayerTable.Instance.stateType >= StateType.荒兽)
+                    //进阶任务
+                    CheckTask(1007, 6);
+                break;
+            case 1010:
+                if (PlayerTable.Instance.stateType >= StateType.幻兽)
+                    //进阶任务
+                    CheckTask(1010, 9);
+                break;
+            case 1013:
+                if (PlayerTable.Instance.stateType >= StateType.神兽)
+                    //进阶任务
+                    CheckTask(1013, 12);
+                break;
+            case 1016:
+                if (PlayerTable.Instance.stateType >= StateType.真灵)
+                    //进阶任务
+                    CheckTask(1016, 15);
+                break;
+        }
+    }
+
     //奖励发放
     public void PayReward(int _taskId)
     {
@@ -215,5 +249,4 @@ public class TaskSystem : MonoBehaviour
             }
         }        
     }
-
 }

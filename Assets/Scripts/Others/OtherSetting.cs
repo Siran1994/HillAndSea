@@ -40,6 +40,10 @@ public class OtherSetting : ScriptableObject
     public float RecoverSpeed = 5f;   
     [Header("经验提升倍率")]
     public float ExpRate = 1.3f;
+    [Header("玩家血量恢复倍率")]
+    public float PlayerReceiveRate = 0.15f;
+    [Header("敌人血量恢复倍率")]
+    public float EnemyReceiveRate = 0.15f;
     [Header("音乐音量")]
     public float BgmVolume = 0.7f;
     [Header("音效音量")]
