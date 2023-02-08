@@ -375,8 +375,8 @@ public class BossAI : BaseAi
         {
             OutDoor.SetActive(true);
         });
-        
-        CheackBossDie();
+
+        EnemyDieEvent();
 
         TimeManager.DelayCallBack(resetTime, delegate
         {

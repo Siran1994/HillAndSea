@@ -43,7 +43,7 @@ public class OtherSetting : ScriptableObject
     [Header("玩家血量恢复倍率")]
     public float PlayerReceiveRate = 0.15f;
     [Header("敌人血量恢复倍率")]
-    public float EnemyReceiveRate = 0.15f;
+    public float EnemyReceiveRate = 0.1f;
     [Header("音乐音量")]
     public float BgmVolume = 0.7f;
     [Header("音效音量")]

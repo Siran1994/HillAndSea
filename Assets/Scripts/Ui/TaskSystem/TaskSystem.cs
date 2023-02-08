@@ -144,39 +144,27 @@ public class TaskSystem : MonoBehaviour
         {
             case 1002: //10
                 if (lv >= 10)
-                {
                     CheckTask(TaskId, 1);
-                }
                 break;
             case 1006://20
                 if (lv >= 20)
-                {
                     CheckTask(TaskId, 5);
-                }
                 break;
             case 1009://30
                 if (lv >= 30)
-                {
                     CheckTask(TaskId, 8);
-                }
                 break;
             case 1012://40
                 if (lv >= 40)
-                {
                     CheckTask(TaskId, 11);
-                }
                 break;
             case 1015://50
                 if (lv >= 50)
-                {
                     CheckTask(TaskId, 14);
-                }
                 break;
             case 1018://60
                 if (lv >= 60)
-                {
                     CheckTask(TaskId, 17);
-                }
                 break;
         }
     }

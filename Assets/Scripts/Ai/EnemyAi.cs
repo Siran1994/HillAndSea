@@ -222,7 +222,7 @@ public class EnemyAi : BaseAi
                 if (!isChaseOver)
                 {
                     var vec = Random.Range(10f, 20f);
-                    point = GetRandomPos();
+                    point = GetRandomPos(currentEnemyInfo.territorialLimits);
                 }
                 else
                     point = startPoint;
@@ -397,7 +397,7 @@ public class EnemyAi : BaseAi
                 if (Vector3.Distance(transform.position, startPoint) <= 10 && isEscapeBack)
                 {
                     isEscapeBack = false;
-                    navMeshAgent.destination = GetRandomPos();
+                    navMeshAgent.destination = GetRandomPos(currentEnemyInfo.territorialLimits);
                 }
                 break;
             case AIState.Attack:
@@ -428,7 +428,7 @@ public class EnemyAi : BaseAi
                 if (Vector3.Distance(transform.position, startPoint) <= 15 && isEscapeBack)
                 {
                     isEscapeBack = false;
-                    navMeshAgent.destination = GetRandomPos();
+                    navMeshAgent.destination = GetRandomPos(currentEnemyInfo.territorialLimits);
                 }
                 break;
         }
@@ -640,21 +640,7 @@ public class EnemyAi : BaseAi
     }
     #endregion
 
-    private Vector3 GetRandomPos()//获取随机点位
-    {
-        var randX = Random.Range(-currentEnemyInfo.territorialLimits, currentEnemyInfo.territorialLimits);
-        var randZ = Random.Range(-currentEnemyInfo.territorialLimits, currentEnemyInfo.territorialLimits);
-        float randY = transform.position.y;
-        Vector3 v1 = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
-        Ray ray = new Ray(v1, Vector3.down);
-        RaycastHit hitInfo;
-        if (Physics.Raycast(ray, out hitInfo, 50, 1 << LayerMask.NameToLayer("Terrain")))
-        {
-            randY = hitInfo.point.y;
-        }
-        Vector3 point = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
-        return point;
-    }
+    
     public void UpdateEnemyHp(float damage)
     {         
         if (hurt)
@@ -728,7 +714,7 @@ public class EnemyAi : BaseAi
        
         CancelInvoke("AutoReceive");
 
-        CheackBossDie();
+        EnemyDieEvent();
 
         //精英怪掉落
         if (isLord)
@@ -844,7 +830,7 @@ public class EnemyAi : BaseAi
 
     void AutoReceive()//自动恢复
     {
-        UpdateEnemyHp(-currentEnemyInfo.maxHp / 10);       
+        UpdateEnemyHp(-currentEnemyInfo.maxHp * OtherSetting.Instance.EnemyReceiveRate);       
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");

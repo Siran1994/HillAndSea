@@ -55,7 +55,21 @@ public class BaseAi : MonoBehaviour
         TryGetComponent(out anim);
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
-
+    public Vector3 GetRandomPos(int range)//获取随机点位
+    {
+        var randX = Random.Range(-range, range);
+        var randZ = Random.Range(-range, range);
+        float randY = transform.position.y;
+        Vector3 v1 = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
+        Ray ray = new Ray(v1, Vector3.down);
+        RaycastHit hitInfo;
+        if (Physics.Raycast(ray, out hitInfo, 50, 1 << LayerMask.NameToLayer("Terrain")))
+        {
+            randY = hitInfo.point.y;
+        }
+        Vector3 point = new Vector3(transform.position.x + randX * 0.8f, randY, transform.position.z + randZ * 0.8f);
+        return point;
+    }
     public bool CheckTargetIsForword(Vector3 target, bool isLookAt)//前方目标物检测
     {
         Vector3 dir = new Vector3(target.x - transform.position.x, 0, target.z - transform.position.z); //位置差，方向  无视高度                                                                                                        //方式1   点乘  
@@ -120,7 +134,6 @@ public class BaseAi : MonoBehaviour
         yield return new WaitForSeconds(atkTime * 2);
         isAttack = false;
     }
-
     public void PlaySound(AudioClip clip)
     {
         if (audioSource == null && gameObject.activeInHierarchy)
@@ -137,7 +150,7 @@ public class BaseAi : MonoBehaviour
             audioSource.PlayOneShot(clip);
         }           
     }
-    public void CheackBossDie()
+    public void EnemyDieEvent()//击杀Boss任务检测
     {
         switch (enemyType)
         {

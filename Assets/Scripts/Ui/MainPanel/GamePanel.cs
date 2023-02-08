@@ -98,8 +98,9 @@ public class GamePanel : MonoBehaviour
             classText.text = PlayerTable.Instance.classInfo;
 
         nameText.text = PlayerTable.Instance.monsterName;
-        lvText.text = PlayerTable.Instance.lv.ToString();       
+        lvText.text = PlayerTable.Instance.lv.ToString();
         //血量
+        PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
         hpProgress.fillAmount = (float)PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
         hpText.text = PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
         //经验值  

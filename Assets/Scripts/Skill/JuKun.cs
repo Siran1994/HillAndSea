@@ -16,10 +16,14 @@ public class JuKun : MonoBehaviour
     }
     private void Start()
     {
+        isDestroy = false;
+
         bossAI.PlaySound(audioClips[0]);
 
         TimeManager.DelayCallBack(5, delegate
         {
+            if (isDestroy)
+                return;
             bossAI.PlaySound(audioClips[1]);
             if (gameObject.activeSelf)
                 StartCoroutine(Skill1());
@@ -27,6 +31,8 @@ public class JuKun : MonoBehaviour
         });
         TimeManager.DelayCallBack(35, delegate
         {
+            if (isDestroy)
+                return;
             bossAI.PlaySound(audioClips[1]);
             if (gameObject.activeSelf)
                 StartCoroutine(Skill2());
@@ -34,6 +40,8 @@ public class JuKun : MonoBehaviour
         });
         TimeManager.DelayCallBack(45, delegate
         {
+            if (isDestroy)
+                return;
             bossAI.PlaySound(audioClips[1]);
             if (gameObject.activeSelf)
                 StartCoroutine(Skill3());
@@ -43,6 +51,8 @@ public class JuKun : MonoBehaviour
 
     IEnumerator Skill1()
     {
+        if (isDestroy)
+            StopCoroutine(Skill1());
         bossAI.PlaySound(audioClips[4]);
         Messenger.Broadcast("Skill1", bossAI.player.transform.position);
         yield return new WaitForSeconds(5);
@@ -59,6 +69,8 @@ public class JuKun : MonoBehaviour
 
     IEnumerator Skill2()
     {
+        if (isDestroy)
+            StopCoroutine(Skill2());
         bossAI.PlaySound(audioClips[5]);
         Messenger.Broadcast("Skill2", bossAI.player.transform.position);
         yield return new WaitForSeconds(3);
@@ -76,6 +88,8 @@ public class JuKun : MonoBehaviour
 
     IEnumerator Skill3()
     {
+        if (isDestroy)
+            StopCoroutine(Skill3());
         bossAI.PlaySound(audioClips[6]);
         Messenger.Broadcast("Skill3", bossAI.player.transform.position);
         yield return new WaitForSeconds(5);
@@ -89,5 +103,10 @@ public class JuKun : MonoBehaviour
         }
         else
             StartCoroutine(Skill3());
+    }
+    bool isDestroy = false;
+    private void OnDestroy()
+    {
+        isDestroy = true;
     }
 }
