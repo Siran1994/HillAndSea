@@ -114,10 +114,11 @@ public class PlayerModelCtrl : MonoBehaviour
             {
                 if (!colliders[0].gameObject.activeInHierarchy)
                     return;
-                PlaySound(audioHits[Random.Range(0, 3)]);
-                SpeedChangeAni(0.5f);               
-                FrameFrozen(1f);
-                Instantiate(EffectTable.Instance.GetEffect(0), AtkPos.position, Quaternion.identity);
+                PlaySound(audioHits[Random.Range(0, 3)]);//¹¥»÷ÒôÐ§
+                SpeedChangeAni(0.5f);//¼õËÙ
+                FrameFrozen(1f);//¶ÙÖ¡
+                Instantiate(EffectTable.Instance.GetEffect(0), AtkPos.position, Quaternion.identity);//¹¥»÷³öÑªÌØÐ§
+
                 switch (colliders[0].transform.tag)
                 {
                     case "Prop":
@@ -302,7 +303,14 @@ public class PlayerModelCtrl : MonoBehaviour
             }
         }
     }
-        
+
+    void CheckHand()
+    {
+
+    }
+
+
+
     void Eat(bool isSetFreeSkill)//ÍÌÊÉ
     {
         if (isSetFreeSkill)

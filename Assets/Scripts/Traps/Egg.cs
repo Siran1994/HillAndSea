@@ -40,5 +40,5 @@ public class Egg : MonoBehaviour
             if (SmokeEffect)
                 SmokeEffect.SetActive(true);           
         }
-    }
+    }    
 }
