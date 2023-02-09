@@ -1,8 +1,14 @@
+using System;
 using System.Collections.Generic;
-using UnityEngine;
+using Random = UnityEngine.Random;
 
 public static class MyTool
 {
+    public static T ToEnum<T>(this string str)
+    {
+        return (T)Enum.Parse(typeof(T), str);
+    }
+
     /// <summary>
     /// 数组的2个元素位置调换
     /// </summary>

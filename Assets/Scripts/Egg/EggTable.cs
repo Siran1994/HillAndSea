@@ -70,6 +70,20 @@ public class EggTable : ScriptableObject
         }
         return "";
     }
+    public ClipInfo GetClipInfoByName(string clipName)
+    {
+        for (int i = 0; i < eggInfos.Length; i++)
+        {
+            for (int j = 0; j < eggInfos[i].clipInfos.Length; j++)
+            {
+                if (eggInfos[i].clipInfos[j].clipName== clipName)
+                {
+                    return eggInfos[i].clipInfos[j];
+                }
+            }
+        }
+        return eggInfos[0].clipInfos[0];
+    }
 }
 [Serializable]
 public struct EggInfo

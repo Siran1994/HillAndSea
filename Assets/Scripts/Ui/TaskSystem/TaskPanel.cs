@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -193,13 +194,31 @@ public class TaskPanel : MonoBehaviour
         }
         for (int i = 0; i < taskRewards.Length; i++)
         {
-            var taskItemInfo = TaskSystem.Instance.itemTable.GetTaskItmeInfo(taskRewards[i].taskItemType);
             var go = Instantiate(RewardItem, RewardObj.transform);
             go.SetActive(true);
             var item = go.GetComponent<RewardItem>();
-            item.Icon.sprite = taskItemInfo.ItemIcon;
-            item.Count.text = taskRewards[i].count.ToString();
+
+            switch (taskRewards[i].taskItemType)
+            {
+                case TaskItemType.Ω±“:                  
+                case TaskItemType.æ≠—È:
+                    var taskItemInfo = TaskSystem.Instance.itemTable.GetTaskItmeInfo(taskRewards[i].taskItemType);                  
+                    item.Icon.sprite = taskItemInfo.ItemIcon;
+                    item.Count.text = taskRewards[i].count.ToString();                  
+                    break;
+                case TaskItemType.“Ï ﬁµ∞:
+                    var eggInfo = EggTable.Instance.GetEggInfo(taskRewards[i].name.ToEnum<EggType>());
+                    item.Icon.sprite = eggInfo.EggSmallIcon;
+                    item.Count.text = taskRewards[i].count.ToString();
+                    break;
+                case TaskItemType.“Ï ﬁÀÈ∆¨:
+                    var clipInfo = EggTable.Instance.GetClipInfoByName(taskRewards[i].name);
+                    item.Icon.sprite = clipInfo.clipIcon;
+                    item.Count.text = taskRewards[i].count.ToString();
+                    break;
+            }
             tasRewardItemkList.Add(go);
         }
-    }
+    }   
 }
+

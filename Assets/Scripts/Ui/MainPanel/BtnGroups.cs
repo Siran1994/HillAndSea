@@ -5,8 +5,7 @@ public class BtnGroups : MonoBehaviour
 {
     public Button ExpUpBtn;//经验提升
     public Text expText;
-    public Button EggCallBtn;//天降神蛋
-    public Button OnLineBtn;//在线奖励
+    public Button EggCallBtn;//天降神蛋   
     public Button SetBtn;//设置按钮
     public Button ChallengeBtn;//Boss挑战
   
@@ -149,7 +148,7 @@ public class BtnGroups : MonoBehaviour
             {
                 EggFallVideo();
             }
-        });        
+        });
         HatchBtn.onClick.AddListener(delegate //孵蛋
         {
             MusicManager.Instance.PlaySound(12);           

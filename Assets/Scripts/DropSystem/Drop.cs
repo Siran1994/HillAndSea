@@ -94,7 +94,8 @@ public class Drop : MonoBehaviour
                                 break;
                             case "±ÌÑ×µ°":
                                 EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");                               break;
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");
+                                break;
                             case "½á¾§µ°":
                                 EggTable.Instance.SetEggCount("½á¾§µ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!");

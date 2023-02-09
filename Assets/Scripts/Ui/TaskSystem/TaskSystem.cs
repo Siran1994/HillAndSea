@@ -38,6 +38,8 @@ public class TaskSystem : MonoBehaviour
     //ÈÎÎñ¼ì²â
     public void CheckTask(int TaskId, int Key)
     {
+        UpdateTask();
+
         if (CurrentTaskId == TaskId && taskTable.GetTaskInfo(TaskId).taskKey == Key)
         {
             //ÈÎÎñÍê³É,ÉèÖÃ×´Ì¬
@@ -262,8 +264,37 @@ public class TaskSystem : MonoBehaviour
                         Messenger.Broadcast("UpdatePlayerExp", info.taskRewards[i].count);
                         break;
                     case TaskItemType.ÒìÊÞµ°:
+                        switch (info.taskRewards[i].name)
+                        {
+                            case "ÈÛÑÒµ°":
+                                EggTable.Instance.SetEggCount("ÈÛÑÒµ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,3> <color=#ffffff>ÈÛÑÒµ°x1</color>!");
+                                break;
+                            case "ÐþÚ¤µ°":
+                                EggTable.Instance.SetEggCount("ÐþÚ¤µ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!");
+                                break;
+                            case "ÁÛ¼×µ°":
+                                EggTable.Instance.SetEggCount("ÁÛ¼×µ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!");
+                                break;
+                            case "»ðÁúµ°":
+                                EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!");
+                                break;
+                            case "±ÌÑ×µ°":
+                                EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");
+                                break;
+                            case "½á¾§µ°":
+                                EggTable.Instance.SetEggCount("½á¾§µ°", 1);
+                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!");
+                                break;
+                        }
                         break;
                     case TaskItemType.ÒìÊÞËéÆ¬:
+                        EggTable.Instance.SetClipCount(info.taskRewards[i].name, info.taskRewards[i].count);
+                        GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=#e3a31b>" + info.taskRewards[i].name + "x" + info.taskRewards[i].count + "</color>!");
                         break;                                     
                 }
             }

@@ -49,10 +49,7 @@ public struct TaskInfo
 public struct TaskReward
 {    
     public TaskItemType taskItemType;
+    public string name;
     public int count;
-    public string eggName;
-    public int eggCount;
-    public string clipName;
-    public int clipCount;
 }
 
