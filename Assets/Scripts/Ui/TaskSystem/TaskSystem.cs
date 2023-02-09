@@ -38,8 +38,6 @@ public class TaskSystem : MonoBehaviour
     //任务检测
     public void CheckTask(int TaskId, int Key)
     {
-        UpdateTask();
-
         if (CurrentTaskId == TaskId && taskTable.GetTaskInfo(TaskId).taskKey == Key)
         {
             //任务完成,设置状态
