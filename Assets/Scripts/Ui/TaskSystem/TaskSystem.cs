@@ -36,23 +36,29 @@ public class TaskSystem : MonoBehaviour
     }
 
     //任务检测
+    int i = -3;
     public void CheckTask(int TaskId, int Key)
     {
         if (CurrentTaskId == TaskId && taskTable.GetTaskInfo(TaskId).taskKey == Key)
         {
+            i += 3;
             //任务完成,设置状态
             taskTable.SetTaskState(TaskId);
             Messenger.Broadcast("ShowHudTip", taskTable.GetTaskInfo(TaskId).targetPos, false);
             //完成提示
-            GameManager.Instance
-                .gamePanel.UnLockedTips
-                .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1,delegate 
-                {
+            TimeManager.DelayCallBack(i, delegate
+             {
+                 GameManager.Instance
+               .gamePanel.UnLockedTips
+               .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1, delegate
+               {
                     //发放奖励 
                     PayReward(TaskId);
                     //更新任务
                     UpdateTask();
-                });            
+                   i = 0;
+               });
+             });                    
         }
     }
     //任务更新
@@ -106,7 +112,7 @@ public class TaskSystem : MonoBehaviour
 
         if (taskIngInfos.Count != 0)
         {
-            CurrentTaskId = taskIngInfos[0].taskId;
+            CurrentTaskId = taskIngInfos[taskIngInfos.Count-1].taskId;
             //展示当前任务信息
             SetTask(CurrentTaskId);
         }
