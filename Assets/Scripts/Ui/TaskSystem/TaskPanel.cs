@@ -99,8 +99,7 @@ public class TaskPanel : MonoBehaviour
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
 
-        TaskSystem.Instance.UpdateTask();
-        //TaskSystem.Instance.UpdateLvTask(PlayerTable.Instance.lv);
+        TaskSystem.Instance.UpdateTask();       
 
         //Ä¬ÈÏÕ¹Ê¾
         if (TaskSystem.Instance.taskIngInfos.Count > 0)

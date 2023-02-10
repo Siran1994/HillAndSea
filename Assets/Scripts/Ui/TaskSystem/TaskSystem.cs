@@ -48,6 +48,7 @@ public class TaskSystem : MonoBehaviour
             //完成提示
             TimeManager.DelayCallBack(i, delegate
              {
+                 MusicManager.Instance.PlaySound(39);
                  GameManager.Instance
                .gamePanel.UnLockedTips
                .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1, delegate
@@ -119,57 +120,6 @@ public class TaskSystem : MonoBehaviour
         else
             NoTask();
     }
-
-    //更新等级任务
-    public void UpdateLvTask(int Lv)
-    {
-        if (taskIngInfos.Count > 0)
-        {
-            for (int i = taskIngInfos.Count - 1; i >= 0; i--)
-            {
-                taskIngInfos.Remove(taskIngInfos[i]);
-            }
-        }
-        if (taskEdInfos.Count > 0)
-        {
-            for (int i = taskEdInfos.Count - 1; i >= 0; i--)
-            {
-                taskEdInfos.Remove(taskEdInfos[i]);
-            }
-        }
-        //任务检测
-        for (int i = 0; i < taskTable.taskInfos.Length; i++)
-        {
-            if (taskTable.GetTaskState(taskTable.taskInfos[i].taskId) == 0)
-            {
-                if (taskTable.taskInfos[i].isNeedPreTask == false) //没有前置任务
-                {
-                    if (Lv >= taskTable.taskInfos[i].lvRequest)
-                    {
-                        taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
-                    }
-                }
-                else //有前置任务
-                {
-                    if (CheckPreTask(taskTable.taskInfos[i].PreTaskId))
-                    {
-                        taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
-                        if (taskIngInfos.Count > 0)
-                        {
-                            CurrentTaskId = taskIngInfos[0].taskId;
-                            //展示当前任务信息
-                            SetTask(CurrentTaskId);
-                        }
-                        else
-                            NoTask();
-                    }
-                }
-            }
-            else
-                taskEdInfos.Add(taskTable.taskInfos[i]);//已完成任务列表
-        }
-    }
-
     //任务全部完成
     public void NoTask()
     {

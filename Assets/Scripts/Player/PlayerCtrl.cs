@@ -243,7 +243,6 @@ public class PlayerCtrl : MonoBehaviour
             _animator.Play("Atk_1");
         TimeManager.DelayCallBack(1.5f, delegate { SkillComplete = true; });
     }
-
     //¹¥»÷
     bool isAtkCD = true;
     int index = 1;
