@@ -13,8 +13,8 @@ public class TaskSystem : MonoBehaviour
     public List<TaskInfo> taskIngInfos = new List<TaskInfo>();//进行中的任务
     public List<TaskInfo> taskEdInfos = new List<TaskInfo>();//已完成的任务
 
-    public int CurrentTaskId;//当前任务ID
-   
+    public int CurrentTaskId = 1001;//当前任务ID
+
     private void Awake()
     {
         Instance = this;
@@ -53,11 +53,12 @@ public class TaskSystem : MonoBehaviour
                .gamePanel.UnLockedTips
                .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1, delegate
                {
-                    //发放奖励 
-                    PayReward(TaskId);
-                    //更新任务
-                    UpdateTask();
-                   i = 0;
+                   //发放奖励 
+                   PayReward(TaskId);
+                   //更新任务
+                   UpdateTask();
+                   TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });                  
+                   i = -3;
                });
              });                    
         }

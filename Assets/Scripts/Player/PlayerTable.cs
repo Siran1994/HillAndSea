@@ -203,10 +203,10 @@ public class PlayerTable : ScriptableObject
             lv = 60;         
             exp = 0;
             maxExp = 80;
-            maxHp = 1000000;
+            maxHp = 9999999;
             hp = 0;
-            atkValue = 1000000;
-            def = 1000000;          
+            atkValue = 9999999;
+            def = 9999999;          
             runSpeed = 0;          
         }              
         monsterId = tmpPool.Monsters[index].monsterId;

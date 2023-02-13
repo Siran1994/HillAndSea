@@ -160,11 +160,10 @@ public class PropSelectPanel : MonoBehaviour
         {
             ADManager._instance.showInsertDelay(0.8f, 2);
         }
-        //新手引导部分
-        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
-            GetComponent<Image>().raycastTarget = false;
-        else
-            GetComponent<Image>().raycastTarget = true;
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 1)
+        {
+            GetComponent<Image>().enabled = true;
+        }
     }    
     void ClosePanel()
     {

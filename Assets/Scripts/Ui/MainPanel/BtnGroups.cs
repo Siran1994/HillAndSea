@@ -36,6 +36,7 @@ public class BtnGroups : MonoBehaviour
         //解锁孵化和背包系统
         Messenger.AddListener("EnableHatchSystemAndBagSystem", delegate
          {
+             FindObjectOfType<PropSelectPanel>().GetComponent<Image>().enabled = false;
              HatchBtn.gameObject.SetActive(true);
              BagBtn.gameObject.SetActive(true);
              PlayerPrefs.SetInt("EnableHatchSystemAndBagSystem", 1);
@@ -44,7 +45,8 @@ public class BtnGroups : MonoBehaviour
              {
                  if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
                      Messenger.Broadcast("EnterUserGuide", HatchBtn, false);
-             });            
+             });   
+             
          });
         //解锁图鉴系统
         Messenger.AddListener("EnableBookSystem",delegate 

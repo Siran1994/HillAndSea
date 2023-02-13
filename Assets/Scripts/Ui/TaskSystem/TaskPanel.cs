@@ -8,11 +8,11 @@ public class TaskPanel : MonoBehaviour
 {
     public Button taskIngBtn;//进行中任务
     public Transform taskIngArrow;
-    bool isTaskIng = false;
+    public bool isTaskIng = false;
 
     public Button taskEdBtn;//已完成任务
     public Transform taskEdArrow;
-    bool isTaskEd = false;
+    public bool isTaskEd = false;
 
     public Button exitBtn;//退出按钮
 
@@ -85,9 +85,7 @@ public class TaskPanel : MonoBehaviour
         //任务追踪
         TraceBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(12);
-            if (Task.tmpTaskId != 0)
-                TaskSystem.Instance.CurrentTaskId = Task.tmpTaskId;
+            MusicManager.Instance.PlaySound(12);            
             TaskSystem.Instance.SetTask(TaskSystem.Instance.CurrentTaskId);
             ClosePanel();
         });
@@ -97,8 +95,12 @@ public class TaskPanel : MonoBehaviour
         PlayerCtrl.Instance.isGod = true;
         MusicManager.Instance.PlaySound(29);
         transform.localScale = Vector3.one * 0.1f;
-        transform.DOScale(Vector3.one, 0.3f);           
+        transform.DOScale(Vector3.one, 0.3f);
+        UpdateTask();
+    }
 
+    public void UpdateTask()
+    {
         //默认展示
         if (TaskSystem.Instance.taskIngInfos.Count > 0)
         {
@@ -112,7 +114,6 @@ public class TaskPanel : MonoBehaviour
         else
             NoTask();
     }
-
     void NoTask()
     {
         if (TaskSystem.Instance.taskIngInfos.Count == 0)
@@ -167,6 +168,7 @@ public class TaskPanel : MonoBehaviour
         {
             taskList[0].GetComponent<Task>().taskBtn.isOn = true;
             var info = TaskSystem.Instance.taskTable.GetTaskInfo(TmpList[0].taskId);
+            TaskSystem.Instance.CurrentTaskId = TmpList[0].taskId;
             ShowTaskInfo(info.taskName, info.taskDesc);
             ShowRewardList(info.taskRewards);
             if (info.taskId == 1023)
