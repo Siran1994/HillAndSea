@@ -36,7 +36,7 @@ public class BtnGroups : MonoBehaviour
         //解锁孵化和背包系统
         Messenger.AddListener("EnableHatchSystemAndBagSystem", delegate
          {
-             FindObjectOfType<PropSelectPanel>().GetComponent<Image>().enabled = false;
+             GameManager.Instance.propSelectPanel.GetComponent<Image>().enabled = false;
              HatchBtn.gameObject.SetActive(true);
              BagBtn.gameObject.SetActive(true);
              PlayerPrefs.SetInt("EnableHatchSystemAndBagSystem", 1);

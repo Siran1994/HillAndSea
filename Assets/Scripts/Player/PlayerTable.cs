@@ -200,7 +200,7 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 60;         
+            lv = 9;         
             exp = 0;
             maxExp = 80;
             maxHp = 9999999;
@@ -321,6 +321,7 @@ public class PlayerTable : ScriptableObject
     public void LvUp(int lv, bool isSetExp = false)
     {
         SceneCtrl.Instance.LvEvent(lv);
+        LvTaskCheck(lv);
         if (lv >= 60)
         {
             PlayerPrefs.SetInt("ScoIsDead", 0);
@@ -643,8 +644,7 @@ public class PlayerTable : ScriptableObject
             case 99:
                 SetProps(800, 250, 95, 150300, isSetExp);
                 break;           
-        }
-        LvTaskCheck(lv);
+        }      
     }
 
     void SetProps(int _hp, int _atk, int _def, int _maxExp, bool isSetExp = false)

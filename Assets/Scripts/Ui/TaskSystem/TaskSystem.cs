@@ -48,19 +48,25 @@ public class TaskSystem : MonoBehaviour
             //完成提示
             TimeManager.DelayCallBack(i, delegate
             {
-                 MusicManager.Instance.PlaySound(39);
-                 GameManager.Instance
-               .gamePanel.UnLockedTips
-               .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1, delegate
-               {
+                MusicManager.Instance.PlaySound(39);
+                GameManager.Instance
+              .gamePanel.UnLockedTips
+              .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1, delegate
+              {
                    //发放奖励 
                    PayReward(TaskId);
                    //更新任务
                    UpdateTask();
-                   TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });                  
-                   i = -3;
-               });
-             });                    
+                  TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
+                  i = 0;
+              });
+            });
+        }
+        else
+        {
+            //更新任务
+            UpdateTask();
+            TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
         }
     }
     //任务更新
