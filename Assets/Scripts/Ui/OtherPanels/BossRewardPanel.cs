@@ -106,8 +106,10 @@ public class BossRewardPanel : MonoBehaviour
         MusicManager.Instance.PlaySound(12);
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
         PlayerCtrl.Instance.isGod = false;
-    }
-
+        //新手引导部分
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0 && PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
+            Messenger.Broadcast("EnableHatchSystemAndBagSystem");
+    }    
     public void ShowRewardPanel(EnemyType enemyType)
     {
         gameObject.SetActive(true);

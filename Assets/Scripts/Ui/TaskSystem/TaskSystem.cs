@@ -47,7 +47,7 @@ public class TaskSystem : MonoBehaviour
             Messenger.Broadcast("ShowHudTip", taskTable.GetTaskInfo(TaskId).targetPos, false);
             //完成提示
             TimeManager.DelayCallBack(i, delegate
-             {
+            {
                  MusicManager.Instance.PlaySound(39);
                  GameManager.Instance
                .gamePanel.UnLockedTips
@@ -95,31 +95,23 @@ public class TaskSystem : MonoBehaviour
                 {                   
                     if (CheckPreTask(taskTable.taskInfos[i].PreTaskId))
                     {
-                        taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
-                        if (taskIngInfos.Count > 0)
-                        {
-                            CurrentTaskId = taskIngInfos[0].taskId;
-                            //展示当前任务信息
-                            SetTask(CurrentTaskId);
-                        }
-                        else
-                            NoTask();                       
+                        taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表                                         
                     }                   
                 }
             }
             else
                 taskEdInfos.Add(taskTable.taskInfos[i]);//已完成任务列表
         }
-
         if (taskIngInfos.Count != 0)
         {
-            CurrentTaskId = taskIngInfos[taskIngInfos.Count-1].taskId;
+            CurrentTaskId = taskIngInfos[taskIngInfos.Count - 1].taskId;
             //展示当前任务信息
             SetTask(CurrentTaskId);
         }
         else
             NoTask();
-    }
+    }   
+
     //任务全部完成
     public void NoTask()
     {

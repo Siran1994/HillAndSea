@@ -7,15 +7,7 @@ public class UiAni : MonoBehaviour
     {
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-    }
-
-    public void CloseUserGuide()
-    {
-         ADManager._instance.onEvent("closeIntroduce");
-        PlayerCtrl.Instance.isGod = false;
-        GameManager.Instance.UserGuidePanel = null;
-        DestroyImmediate(gameObject);
-    }
+    }   
 
     public void CloseBtn()
     {

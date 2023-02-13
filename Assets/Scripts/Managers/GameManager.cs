@@ -17,19 +17,13 @@ public class GameManager : MonoBehaviour
         Instance = this;            
     }
     //主界面
-    public GamePanel gamePanel;
-    //胜利界面
-    public GameObject WinPanel;  
-    public Button ResumeBtn;   
-    public Text Desc;
+    public GamePanel gamePanel;  
     //失败界面
     public GameObject LosePanel;
     public Button ReStartBtn;
     public Button AdReceiveBtn;    
     //boss挑战界面
-    public BossFightPanel BossFightPanel;
-    //新手引导界面
-    public GameObject UserGuidePanel;
+    public BossFightPanel BossFightPanel;   
     //角色选择界面
     public RoleSelectPanel selectPanel;
     //孵蛋界面
@@ -57,8 +51,7 @@ public class GameManager : MonoBehaviour
     {
         ADManager._instance.onEvent("enterGameInterface");
 
-        bookPanel.gameObject.SetActive(false);
-        WinPanel.SetActive(false);
+        bookPanel.gameObject.SetActive(false);     
         LosePanel.SetActive(false);       
         BossFightPanel.gameObject.SetActive(false);
         itemPanel.gameObject.SetActive(false);
@@ -119,13 +112,8 @@ public class GameManager : MonoBehaviour
         //         Instantiate(UserGuidePanel, transform);               
         //         PlayerPrefs.SetInt("ShowGuide", 1);
         //     }
-        // });
-        
-        ResumeBtn.onClick.AddListener(delegate   //继续游戏
-        {
-            WinPanel.SetActive(false);
-            ADManager._instance.onEvent("clickContinue");
-        });        
+        // });       
+            
         ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
@@ -213,19 +201,7 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < canvasGroups.Length; i++)
             canvasGroups[i].alpha = alpha;
     }
-    #endregion
-
-    #region 内存回收
-    float interval = 50;
-    private void LateUpdate()
-    {
-        if (Time.frameCount % interval == 0)
-        {
-            GC.Collect();
-            Resources.UnloadUnusedAssets();
-        }      
-    }
-    #endregion 
+    #endregion   
     public void EggPopPanelAct()
     {
         TimeManager.DelayCallBack(5f, delegate
@@ -315,13 +291,7 @@ public class GameManager : MonoBehaviour
             PlayerTable.Instance.atkValue = 6100;
             PlayerTable.Instance.def = 2300;                   
         }
-    }
-
-    public void GameOver()
-    {
-        MusicManager.Instance.PlayMusic(2, 0);
-        WinPanel.SetActive(true);       
-    }
+    }    
 
     private void OnDestroy()
     {

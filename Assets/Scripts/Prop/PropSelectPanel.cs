@@ -160,16 +160,15 @@ public class PropSelectPanel : MonoBehaviour
         {
             ADManager._instance.showInsertDelay(0.8f, 2);
         }
-    }
-    private void OnDisable()
-    {
-        PlayerCtrl.Instance.isGod = false;
         //新手引导部分
-        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0 && PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
-            Messenger.Broadcast("EnableHatchSystemAndBagSystem");
-    }
+        if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
+            GetComponent<Image>().raycastTarget = false;
+        else
+            GetComponent<Image>().raycastTarget = true;
+    }    
     void ClosePanel()
     {
+        PlayerCtrl.Instance.isGod = false;
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });       
         for (int i = 0; i < propItems.Length; i++)
         {

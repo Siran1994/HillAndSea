@@ -97,9 +97,7 @@ public class TaskPanel : MonoBehaviour
         PlayerCtrl.Instance.isGod = true;
         MusicManager.Instance.PlaySound(29);
         transform.localScale = Vector3.one * 0.1f;
-        transform.DOScale(Vector3.one, 0.3f);
-
-        TaskSystem.Instance.UpdateTask();       
+        transform.DOScale(Vector3.one, 0.3f);           
 
         //Ä¬ÈÏÕ¹Ê¾
         if (TaskSystem.Instance.taskIngInfos.Count > 0)
