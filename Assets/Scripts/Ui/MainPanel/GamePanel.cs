@@ -108,7 +108,7 @@ public class GamePanel : MonoBehaviour
         expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
             + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
         //战力公式
-        powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);       
+        powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);
         if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))
             powerUpTips.ShowPowerChange(PlayerPrefs.GetInt("OriPower", 0), PlayerPrefs.GetInt("TarPower", 0));
     }

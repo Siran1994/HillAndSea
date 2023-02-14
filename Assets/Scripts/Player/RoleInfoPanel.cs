@@ -41,11 +41,13 @@ public class RoleInfoPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             transform.DOMoveX(0, 0.5f);
             UpdateRoInfo();
+            CloseBtn.gameObject.SetActive(true);
         });
         CloseBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            transform.DOMoveX(-730f, 0.5f);           
+            transform.DOMoveX(-820f, 0.5f);
+            CloseBtn.gameObject.SetActive(false);
         });
 
         UpdateRoInfo();
@@ -82,26 +84,26 @@ public class RoleInfoPanel : MonoBehaviour
         else
             classText.text = PlayerTable.Instance.classInfo;
 
-        hpText.text = "ÉúÃü:<color=#925858>" + PlayerTable.Instance.hp + " %</color>";
-        hpReceiveText.text = "ÉúÃü»Ö¸´:<color=#925858>" + (int)(PlayerTable.Instance.maxHp * 0.15f) + " %</color>";
-        atkText.text = "¹¥»÷:<color=#925858>" + PlayerTable.Instance.atkValue + " %</color>";
-        defText.text = "·ÀÓù:<color=#925858>" + PlayerTable.Instance.def + " %</color>";
-        runSpeedText.text = "ÒÆ¶¯ËÙ¶È:<color=#925858>" + PlayerTable.Instance.runSpeed + " %</color>";
-        criticalRateText.text = "±©»÷:<color=#925858>" + 0 + " %</color>";
+        hpText.text = "ÉúÃü:  <color=#925858>" + PlayerTable.Instance.hp + " </color>";
+        hpReceiveText.text = "ÉúÃü»Ö¸´:  <color=#925858>" + (int)(PlayerTable.Instance.maxHp * 0.15f) + " </color>";
+        atkText.text = "¹¥»÷:  <color=#925858>" + PlayerTable.Instance.atkValue + " </color>";
+        defText.text = "·ÀÓù:  <color=#925858>" + PlayerTable.Instance.def + " </color>";
+        runSpeedText.text = "ÒÆ¶¯ËÙ¶È:  <color=#925858>" + PlayerTable.Instance.runSpeed + " </color>";
+        criticalRateText.text = "±©»÷:  <color=#925858>" + 0 + " %</color>";
 
-        K_AtkText.text = "½ð¹¥:<color=#925858>" + 0 + "</color>";
-        M_AtkText.text = "Ä¾¹¥:<color=#925858>" + 0 + "</color>";
-        S_AtkText.text = "Ë®¹¥:<color=#925858>" + 0 + "</color>";
-        H_AtkText.text = "»ð¹¥:<color=#925858>" + 0 + "</color>";
-        T_AtkText.text = "ÍÁ¹¥:<color=#925858>" + 0 + "</color>";
+        K_AtkText.text = "½ð¹¥:  <color=#925858>" + 0 + "</color>";
+        M_AtkText.text = "Ä¾¹¥:  <color=#925858>" + 0 + "</color>";
+        S_AtkText.text = "Ë®¹¥:  <color=#925858>" + 0 + "</color>";
+        H_AtkText.text = "»ð¹¥:  <color=#925858>" + 0 + "</color>";
+        T_AtkText.text = "ÍÁ¹¥:  <color=#925858>" + 0 + "</color>";
 
-        K_DefText.text = "½ð¿¹:<color=#925858>" + 0 + "</color/>";
-        M_DefText.text = "Ä¾¿¹:<color=#925858>" + 0 + "</color/>";
-        S_DefText.text = "Ë®¿¹:<color=#925858>" + 0 + "</color/>";
-        H_DefText.text = "»ð¿¹:<color=#925858>" + 0 + "</color/>";
-        T_DefText.text = "ÍÁ¿¹:<color=#925858>" + 0 + "</color>";
+        K_DefText.text = "½ð¿¹:  <color=#925858>" + 0 + "</color>";
+        M_DefText.text = "Ä¾¿¹:  <color=#925858>" + 0 + "</color>";
+        S_DefText.text = "Ë®¿¹:  <color=#925858>" + 0 + "</color>";
+        H_DefText.text = "»ð¿¹:  <color=#925858>" + 0 + "</color>";
+        T_DefText.text = "ÍÁ¿¹:  <color=#925858>" + 0 + "</color>";
 
-        powerText.text = "Õ½¶·Á¦:<b> " +
+        powerText.text = "Õ½¶·Á¦:  <b> " +
             (int)(PlayerTable.Instance.maxHp * 0.7f
             + PlayerTable.Instance.atkValue * 0.9f
             + PlayerTable.Instance.def * 1) + "</b>";

@@ -1,4 +1,6 @@
 using DG.Tweening;
+using System;
+using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +13,8 @@ public class ChallengePanel : MonoBehaviour
     public Button DarBtn;//»ðÁú  
     public Button KunBtn;//¾Þöï
     public Button FoxBtn;//¾ÅÎ²
+
+    public Text[] Timers;//¼ÆÊ±Æ÷   
 
     public GameObject BossPanel;
     public Text tip1, tip2;
@@ -31,12 +35,14 @@ public class ChallengePanel : MonoBehaviour
             {
                 BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(true);
                 ScoBtn.enabled = false;
+                Timers[0].gameObject.SetActive(true);
             }
             else
             {
                 BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(false);
                 ScoBtn.enabled = true;
-            }               
+                Timers[0].gameObject.SetActive(false);
+            }                     
         }
         if (PlayerTable.Instance.lv >= 20)
         {
@@ -45,13 +51,14 @@ public class ChallengePanel : MonoBehaviour
             {
                 BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(true);
                 ApeBtn.enabled = false;
+                Timers[1].gameObject.SetActive(true);
             }
             else
             {
                 BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);
                 ApeBtn.enabled = true;
-            }
-                 
+                Timers[1].gameObject.SetActive(false);
+            }                 
         }
         if (PlayerTable.Instance.lv >= 30)
         {
@@ -60,13 +67,14 @@ public class ChallengePanel : MonoBehaviour
             {
                 BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(true);
                 DarBtn.enabled = false;
+                Timers[2].gameObject.SetActive(true);
             }
             else
             {
                 BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(false);
                 DarBtn.enabled = true;
-            }
-                
+                Timers[2].gameObject.SetActive(false);
+            }                
         }
         if (PlayerTable.Instance.lv >= 40)
         {
@@ -75,11 +83,13 @@ public class ChallengePanel : MonoBehaviour
             {
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(true);
                 KunBtn.enabled = false;
+                Timers[3].gameObject.SetActive(true);
             }
             else
             {
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(false);
                 KunBtn.enabled = true;
+                Timers[3].gameObject.SetActive(false);
             }                
         }
         if (PlayerTable.Instance.lv >= 50)
@@ -89,11 +99,13 @@ public class ChallengePanel : MonoBehaviour
             {
                 BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(true);
                 FoxBtn.enabled = false;
+                Timers[4].gameObject.SetActive(true);
             }
             else
             {
                 BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(false);
                 FoxBtn.enabled = true;
+                Timers[4].gameObject.SetActive(false);
             }
         }
     }
@@ -225,5 +237,88 @@ public class ChallengePanel : MonoBehaviour
     {
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
         PlayerCtrl.Instance.isGod = false;
+    }
+    public void StartTimer(EnemyType currentEnemyType)
+    {        
+      
+        switch (currentEnemyType)
+        {
+            case EnemyType.¾ÞÐ«:
+                Observable.Timer(TimeSpan.FromSeconds(180))
+                .Subscribe(_ =>
+                {                    
+                    PlayerPrefs.SetInt("ScoIsDead", 0);
+                })
+                .AddTo(this);
+               
+                break;
+            case EnemyType.ÑªÔ³:
+                Observable.Timer(TimeSpan.FromSeconds(240)) 
+                    .TimeInterval()
+                .Subscribe(_ =>
+                {
+
+                    Debug.Log("300Ãëµ½ÁË");
+                    PlayerPrefs.SetInt("ApeIsDead", 0);
+                })
+                .AddTo(this);
+                break;
+            case EnemyType.»ðÁú:
+                Observable.Timer(TimeSpan.FromSeconds(300))
+                .Subscribe(_ =>
+                {
+                    Debug.Log("5Ãëµ½ÁË");
+                    PlayerPrefs.SetInt("DarIsDead", 0);
+                })
+                .AddTo(this);
+                break;
+            case EnemyType.¾Þöï:
+                Observable.Timer(TimeSpan.FromSeconds(360))
+                .Subscribe(_ =>
+                {
+                    Debug.Log("5Ãëµ½ÁË");
+                    PlayerPrefs.SetInt("KunIsDead", 0);
+                })
+                .AddTo(this);
+                break;
+            case EnemyType.¾ÅÎ²:
+                Observable.Timer(TimeSpan.FromSeconds(420))
+                .Subscribe(_ =>
+                {
+                    Debug.Log("5Ãëµ½ÁË");
+                    PlayerPrefs.SetInt("FoxIsDead", 0);
+                })
+                .AddTo(this);
+                break;
+        }
+    }
+   
+    void Timer(int scened)
+    {
+        int i = 0;
+        Observable.Interval(TimeSpan.FromSeconds(1))
+                  .Subscribe(_ =>
+                  {
+                      i += 1;
+                      if (i >= scened)
+                      {
+                          i = scened;
+
+                      }
+                         
+                      Timers[0].text = ToTimeFormat(180 - i);
+                  })
+                  .AddTo(this);
+    }
+
+    string ToTimeFormat(int time)
+    {
+        int seconds = time;
+
+        int minute = seconds % 3600 / 60;
+
+        seconds = seconds % 3600 % 60;
+
+        return string.Format("{0:D2}:{1:D2}", minute, seconds);
     }
 }

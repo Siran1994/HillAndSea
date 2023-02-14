@@ -117,7 +117,7 @@ public class UiManager : MonoBehaviour
         UpdateBoardCloseBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            PlayerPrefs.SetInt("IsShowUpdateBoar", 1);
+            PlayerPrefs.SetInt("IsShowUpdateBo", 1);
             UpdateBoard.transform.DOScale(Vector3.zero, 0.3f)
             .OnComplete(delegate
             {
@@ -125,7 +125,7 @@ public class UiManager : MonoBehaviour
             });
         });
 
-        if (PlayerPrefs.GetInt("IsShowUpdateBoar", 0) == 0)
+        if (PlayerPrefs.GetInt("IsShowUpdateBo", 0) == 0)
             UpdateBoard.SetActive(true);
         else
             UpdateBoard.SetActive(false);

@@ -200,13 +200,13 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 9;         
+            lv = 60;         
             exp = 0;
             maxExp = 80;
-            maxHp = 9999999;
+            maxHp = 10000000;
             hp = 0;
-            atkValue = 9999999;
-            def = 9999999;          
+            atkValue = 10000000;
+            def = 10000000;          
             runSpeed = 0;          
         }              
         monsterId = tmpPool.Monsters[index].monsterId;
@@ -321,15 +321,7 @@ public class PlayerTable : ScriptableObject
     public void LvUp(int lv, bool isSetExp = false)
     {
         SceneCtrl.Instance.LvEvent(lv);
-        LvTaskCheck(lv);
-        if (lv >= 60)
-        {
-            PlayerPrefs.SetInt("ScoIsDead", 0);
-            PlayerPrefs.SetInt("ApeIsDead", 0);
-            PlayerPrefs.SetInt("DarIsDead", 0);
-            PlayerPrefs.SetInt("KunIsDead", 0);
-            PlayerPrefs.SetInt("FoxIsDead", 0);
-        }
+        LvTaskCheck(lv);       
         if (lv > 99)
         {
             SetProps(600, 130, 60, 150000 + 5000 * (lv - 99), isSetExp);

@@ -109,6 +109,8 @@ public class BossRewardPanel : MonoBehaviour
         //新手引导部分
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0 && PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
             Messenger.Broadcast("EnableHatchSystemAndBagSystem");
+
+      //  GameManager.Instance.challengePanel.StartTimer(currentEnemyType);        
     }    
     public void ShowRewardPanel(EnemyType enemyType)
     {

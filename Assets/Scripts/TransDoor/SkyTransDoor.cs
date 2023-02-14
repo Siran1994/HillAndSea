@@ -1,0 +1,32 @@
+using UnityEngine;
+
+public class SkyTransDoor : MonoBehaviour
+{
+    public GameObject TransEffect;
+    public GameObject FinishEffect;
+    public Transform FinalPos;
+    void Start()
+    {
+        transform.parent.gameObject.SetActive(false);
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {           
+            TransEffect.SetActive(true);
+            MusicManager.Instance.PlaySound(33);
+            TimeManager.DelayCallBack(1.5f, delegate
+            {
+                SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
+                PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                FinishEffect.SetActive(true);
+                TimeManager.DelayCallBack(1.5f, delegate
+                {
+                    TransEffect.SetActive(false);
+                    FinishEffect.SetActive(false);
+                    transform.parent.gameObject.SetActive(false);
+                });                
+            });
+        }
+    }
+}

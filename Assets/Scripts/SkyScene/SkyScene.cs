@@ -8,6 +8,9 @@ public class SkyScene : MonoBehaviour
     public GameObject CamereGo;  
     int Count = 0;
     public Transform FinalPos;
+
+    public GameObject TransDoor;
+    public Transform[] TransDoorPos;
     private void Awake()
     {
         Instance = this;
@@ -30,18 +33,22 @@ public class SkyScene : MonoBehaviour
             case 0:
                 GameManager.Instance.ShowMissonTips("完成白虎之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
+                ShowTansDoor(index);
                 break;
             case 1:
                 GameManager.Instance.ShowMissonTips("完成玄武之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
+                ShowTansDoor(index);
                 break;
             case 2:
                 GameManager.Instance.ShowMissonTips("完成朱雀之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
+                ShowTansDoor(index);
                 break;
             case 3:
                 GameManager.Instance.ShowMissonTips("完成青龙之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
+                ShowTansDoor(index);
                 break;
         }
         if (Count >= 4)
@@ -50,8 +57,7 @@ public class SkyScene : MonoBehaviour
             TimeManager.DelayCallBack(4f, delegate
             {
                 GameManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!");
-                SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
-                PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+              
                 //打败四神兽任务
                 TaskSystem.Instance.CheckTask(1021, 20);
             });
@@ -83,5 +89,18 @@ public class SkyScene : MonoBehaviour
                  Fourinages[index].SetActive(true);                 
              });
          });
+    }
+
+    void ShowTansDoor(int index)
+    {
+        TransDoor.SetActive(true);
+        for (int i = 0; i < TransDoorPos.Length; i++)
+        {
+            if (i == index && Count >= 4)
+            {
+                TransDoor.transform.position = TransDoorPos[i].position;
+                TransDoor.transform.rotation = TransDoorPos[i].rotation;
+            }
+        }
     }
 }

@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     public Button AdReceiveBtn;    
     //boss挑战界面
     public BossFightPanel BossFightPanel;
+    public ChallengePanel challengePanel;
     //属性选择界面
     public PropSelectPanel propSelectPanel;
     //角色选择界面
