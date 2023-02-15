@@ -14,14 +14,16 @@ public class Trap : MonoBehaviour
     public GameObject HandArea;
     public EggHpPanel headHPPanel;
     [HideInInspector]
-    public float hp;
+    public int count;
     bool isDown = false;   
     private void Start()
     {      
         TryGetComponent(out rigidbody);
-        rigidbody.useGravity = true;      
-        hp = PlayerPrefs.GetFloat("DragonFootHp", OtherSetting.Instance.DragonFootHp);
-        headHPPanel.InitData("龙爪");        
+        rigidbody.useGravity = true;
+        //初始次数
+        count = PlayerPrefs.GetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);
+        Debug.Log("当前次数是: " + count);
+        headHPPanel.InitData("龙爪");             
         var go = Instantiate(HandArea);
         go.transform.position = PlayerCtrl.Instance.transform.position;
         go.transform.localScale = Vector3.one * 0.3f;
@@ -35,7 +37,6 @@ public class Trap : MonoBehaviour
             MusicManager.Instance.PlaySound(19);
             if (PlayerCtrl.Instance.isDie == false)
             {
-                
                 CameraPlay.EarthQuakeShake(1.2f, 20, 2);
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
               new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,

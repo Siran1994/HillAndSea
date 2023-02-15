@@ -44,8 +44,10 @@ public class OtherSetting : ScriptableObject
     public float PlayerReceiveRate = 0.15f;
     [Header("敌人血量恢复倍率")]
     public float EnemyReceiveRate = 0.1f;
-    [Header("龙爪总血量")]
-    public float DragonFootHp = 30000;
+    [Header("龙爪攻击次数")]
+    public int DragonFootCount = 10;
+    [Header("蛋攻击次数")]
+    public int EggMaxCount = 4;
     [Header("巨蝎副本刷新时间")]
     public int ScoRefreshTime = 180;
     [Header("血猿副本刷新时间")]

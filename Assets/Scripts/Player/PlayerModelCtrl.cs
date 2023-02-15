@@ -92,7 +92,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             {
                                 isIn = false;
                                 isCanEat = false;
-                                Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * Random.Range(0.8f, 1.2f)));
+                                Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 80 * Random.Range(0.8f, 1.2f)));
                             });
                             DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统   
                             break;
@@ -220,19 +220,23 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders[0].transform.CompareTag("Hand"))
             {
                 var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
-                var damage = PlayerTable.Instance.atkValue * 0.4f * Random.Range(0.85f, 1.15f);
-                if (CurrentTrap.hp <= 0)
-                    return;
-                CurrentTrap.hp -= damage;
-                PlayerPrefs.SetFloat("DragonFootHp", CurrentTrap.hp);
-                CurrentTrap.headHPPanel.ShowEnemyInfo(damage / OtherSetting.Instance.DragonFootHp);
-                CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                HUDText.Instance.Add("- " + (int)damage, chaseTarget.transform.position, Color.white, AniType.Damage);
-                if (CurrentTrap.hp <= 0)
+                CurrentTrap.count -= 1;
+                PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
+                CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);             
+                HUDText.Instance.Add("-1", chaseTarget.transform.position, Color.white, AniType.Damage);
+                if (CurrentTrap.count <= 0)
                 {
+                    CurrentTrap.count = 0;
+
                     Destroy(colliders[0].gameObject);
-                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统   
-                    PlayerPrefs.SetFloat("DragonFootHp", OtherSetting.Instance.DragonFootHp);
+                    //获取金币
+                    Messenger.Broadcast("UpdateCoin", PlayerTable.Instance.lv * 5 + 30);
+
+                    Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 80 * Random.Range(0.8f, 1.2f)));
+
+                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统  
+                    
+                    PlayerPrefs.SetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);
                 }                   
             }
         }
@@ -249,14 +253,19 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders[0].transform.CompareTag("Prop"))
             {
                 var CurrentEgg = colliders[0].transform.GetComponent<Egg>();
+                CurrentEgg.HatchEffect.SetActive(true);
+                CurrentEgg.tweenAnimation.DOPlay();
+                TimeManager.DelayCallBack(0.5f, delegate
+                {
+                    CurrentEgg.HatchEffect.SetActive(false);
+                    CurrentEgg.tweenAnimation.DOPause();
+                });
                 #region 吃鸡模式
                 if (GameManager.Instance.isGodWarMode)
                 {
                     CurrentEgg.gameObject.layer = 0;
                     CurrentEgg.animator.Play("EggDie");
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    CurrentEgg.HatchEffect.SetActive(true);
-                    CurrentEgg.tweenAnimation.DOPlay();
+                    HUDText.Instance.Add("-1", chaseTarget.transform.position, Color.white, AniType.Damage);
                     DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
                     TimeManager.DelayCallBack(0.5f, delegate
                     {
@@ -264,24 +273,15 @@ public class PlayerModelCtrl : MonoBehaviour
                     });
                 }
                 else
-                {
-                    var damage = PlayerTable.Instance.atkValue * 0.4f * Random.Range(0.85f, 1.15f);
-                    if (CurrentEgg.hp <= 0)
-                        return;
-                    CurrentEgg.hp -= damage;
-                    CurrentEgg.headHPPanel.ShowEnemyInfo(damage / CurrentEgg.maxhp);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    CurrentEgg.HatchEffect.SetActive(true);
-                    CurrentEgg.tweenAnimation.DOPlay();
-                    TimeManager.DelayCallBack(0.5f, delegate
+                {                
+                    CurrentEgg.count -= 1;
+                    CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / OtherSetting.Instance.EggMaxCount);
+                    HUDText.Instance.Add("-1", chaseTarget.transform.position, Color.white, AniType.Damage);
+                    if (CurrentEgg.count <= 0)
                     {
-                        CurrentEgg.HatchEffect.SetActive(false);
-                        CurrentEgg.tweenAnimation.DOPause();
-                    });
-
-                    HUDText.Instance.Add("- " + (int)damage, chaseTarget.transform.position, Color.white, AniType.Damage);
-                    if (CurrentEgg.hp <= 0)
+                        CurrentEgg.count = 0;
                         CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
+                    }                        
                 }
                 #endregion
             }
@@ -308,8 +308,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     CurrentEnemy.PlaySound(CurrentEnemy.die);
                     isFirst = false;
                 }
-                CurrentEnemy.UpdateEnemyHp(damage2);
-                CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                CurrentEnemy.UpdateEnemyHp(damage2);              
                 HUDText.Instance.Add("- " + (int)damage2, CurrentEnemy.transform.position, Color.white, AniType.Damage);
                 Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -425,7 +424,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
                     tmpBossAI.UpdateEnemyHp(damage3);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                   
                     HUDText.Instance.Add("- " + (int)damage3, tmpBossAI.transform.position, Color.white, AniType.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
@@ -663,6 +662,7 @@ public class PlayerModelCtrl : MonoBehaviour
         Instantiate(EffectTable.Instance.GetEffect(0), AtkPos.position, Quaternion.identity);//攻击出血特效
         chaseTarget = target;//转向目标
         isFocusEnemy = true;//开始转向
+        CameraPlay.EarthQuakeShake(0.25f, 20, 0.9f);//震屏
     }
     public void OnDrawGizmos()//攻击范围渲染
     {

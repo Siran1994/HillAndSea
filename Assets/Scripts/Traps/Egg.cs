@@ -3,14 +3,14 @@ using DG.Tweening;
 
 public class Egg : MonoBehaviour
 {
-    Rigidbody rigidbody;
+    new Rigidbody rigidbody;
     public GameObject SmokeEffect,HatchEffect;
     public GameObject HandArea;
     public DOTweenAnimation tweenAnimation;
     public EggHpPanel headHPPanel;
     public string Eggname;
     [HideInInspector]
-    public float hp, maxhp;
+    public int count;
     public Animator animator;
     private void Start()
     {
@@ -19,9 +19,9 @@ public class Egg : MonoBehaviour
         if (headHPPanel)
         {
             headHPPanel.InitData(Eggname);
-            maxhp = PlayerTable.Instance.atkValue * 4;
-            hp = maxhp;
-        }              
+            //³õÊ¼´ÎÊý
+            count = OtherSetting.Instance.EggMaxCount;
+        }
     }
 
     private void OnEnable()
