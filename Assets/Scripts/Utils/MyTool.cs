@@ -1,9 +1,28 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using Random = UnityEngine.Random;
 
 public static class MyTool
 {
+    public static string NumberToMinute(int num)
+    {
+        string timeStr = "";
+        if (num <= 0) return "0·Ö0Ãë";
+        if (num / 60 > 0) timeStr += Mathf.Floor(num / 60).ToString() + "·Ö";
+        else timeStr += "0·Ö";
+        if (num % 60 < 10) timeStr += "0" + (num % 60) + "Ãë";
+        else timeStr += (num % 60).ToString() + "Ãë";
+        return timeStr;
+    }
+    public static string ToTimeFormat(this int time)
+    {
+        int seconds = time;
+        int minute = seconds % 3600 / 60;
+        seconds = seconds % 3600 % 60;
+        return string.Format("{0:D2}:{1:D2}", minute, seconds);
+    }
+
     public static T ToEnum<T>(this string str)
     {
         return (T)Enum.Parse(typeof(T), str);

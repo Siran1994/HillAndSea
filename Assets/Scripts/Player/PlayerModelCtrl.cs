@@ -126,34 +126,21 @@ public class PlayerModelCtrl : MonoBehaviour
                             switch (CurrentEnemy.enemyType)
                             {
                                 case EnemyType.¾Þöï:
-                                    TimeManager.DelayCallBack(1f, delegate
-                                    {
-                                        ADManager._instance.onEvent("defeatFourthBoss");
-                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÊÉÔÂ¾Þöï</color>!");
-                                        GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
-                                    });
+                                    ADManager._instance.onEvent("defeatFourthBoss");
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     break;
                                 case EnemyType.¾ÅÎ²:
-                                    TimeManager.DelayCallBack(1f, delegate
-                                    {
-                                        ADManager._instance.onEvent("FoxDie");
-                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Í¿É½¾ÅÎ²</color>!");
-                                        GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
-                                    });
+                                    ADManager._instance.onEvent("FoxDie");
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     break;
                                 case EnemyType.ÐÌÌì:
-                                    TimeManager.DelayCallBack(1f, delegate
+                                    ADManager._instance.onEvent("SkyHitDie");
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
+                                    TimeManager.DelayCallBack(0.5f, delegate
                                     {
-                                        ADManager._instance.onEvent("SkyHitDie");
-                                        GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§±øÐÌÌì</color>!");
-                                        TimeManager.DelayCallBack(0.5f, delegate
-                                        {
-                                            CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
-                                            CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
-                                            CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
-
-                                            GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
-                                        });
+                                        CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
+                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
+                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
                                     });
                                     break;
                             }
@@ -173,31 +160,16 @@ public class PlayerModelCtrl : MonoBehaviour
                                         switch (CurrentBoss.enemyType)
                                         {
                                             case EnemyType.¾ÞÐ«:
-                                                TimeManager.DelayCallBack(1f, delegate
-                                                {
-                                                    ADManager._instance.onEvent("defeatFirstBoss");
-                                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Ä§÷é¾ÞÐ«</color>!");
-
-                                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
-                                                });
+                                                ADManager._instance.onEvent("defeatFirstBoss");
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                                 break;
                                             case EnemyType.ÑªÔ³:
-                                                TimeManager.DelayCallBack(1f, delegate
-                                                {
-                                                    ADManager._instance.onEvent("defeatSecondBoss");
-                                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>ÆëÌì¾ÞÔ³</color>!");
-
-                                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
-                                                });
+                                                ADManager._instance.onEvent("defeatSecondBoss");
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                                 break;
                                             case EnemyType.»ðÁú:
-                                                TimeManager.DelayCallBack(1f, delegate
-                                                {
-                                                    ADManager._instance.onEvent("defeatThirdBoss");
-                                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>Á¶ÓüÄ§Áú</color>!");
-
-                                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
-                                                });
+                                                ADManager._instance.onEvent("defeatThirdBoss");
+                                                GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentBoss.currentEnemyInfo.enemyType);
                                                 break;
                                         }
                                     });
@@ -252,11 +224,16 @@ public class PlayerModelCtrl : MonoBehaviour
                 if (CurrentTrap.hp <= 0)
                     return;
                 CurrentTrap.hp -= damage;
-                CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
+                PlayerPrefs.SetFloat("DragonFootHp", CurrentTrap.hp);
+                CurrentTrap.headHPPanel.ShowEnemyInfo(damage / OtherSetting.Instance.DragonFootHp);
                 CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                 HUDText.Instance.Add("- " + (int)damage, chaseTarget.transform.position, Color.white, AniType.Damage);
                 if (CurrentTrap.hp <= 0)
-                    CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                {
+                    Destroy(colliders[0].gameObject);
+                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//µ°µôÂäÏµÍ³   
+                    PlayerPrefs.SetFloat("DragonFootHp", OtherSetting.Instance.DragonFootHp);
+                }                   
             }
         }
     }
@@ -413,8 +390,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             case EnemyType.ÈË²Î¹ûÊ÷¾«:
                                 TimeManager.DelayCallBack(6f, delegate
                                 {
-                                    ADManager._instance.onEvent("TreeBossDie");
-                                    GameManager.Instance.ShowMissonTips("³É¹¦»÷°Ü<color=#ffff00>²»ËÀÆÐÌáÊ÷</color>!");
+                                    ADManager._instance.onEvent("TreeBossDie");                                  
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                 });
                                 break;

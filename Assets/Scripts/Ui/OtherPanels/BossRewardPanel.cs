@@ -30,42 +30,47 @@ public class BossRewardPanel : MonoBehaviour
     {
         GetBtn.onClick.AddListener(delegate
         {
-            switch (currentEnemyType)
+            MusicManager.Instance.PlaySound(16);
+            VideoManager.getInstance().showVideo(delegate
             {
-                case EnemyType.¾ÞÐ«:
-                    EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
-                    EggTable.Instance.SetEggCount(Item3Name.text, 1);
-                    break;
-                case EnemyType.ÑªÔ³:                   
-                case EnemyType.»ðÁú:                   
-                case EnemyType.¾Þöï:                   
-                case EnemyType.¾ÅÎ²:
-                    EggTable.Instance.SetEggCount(Item1Name.text, 1);
-                    EggTable.Instance.SetEggCount(Item2Name.text, 1);
-                    EggTable.Instance.SetEggCount(Item3Name.text, 1);
-                    break;
-                case EnemyType.ÐÌÌì:
-                    EggTable.Instance.SetClipCount("ÐÌÌì", 20);
-                    EggTable.Instance.SetEggCount(Item2Name.text, 1);
-                    break;
-                case EnemyType.ÈË²Î¹ûÊ÷¾«:
-                    EggTable.Instance.SetClipCount("²»»¯¹Ç",20);
-                    EggTable.Instance.SetEggCount(Item2Name.text, 1);
-                    break;               
-            }
-            //½ð±Ò
-            int _coin = 0;
-            _coin += int.Parse(CoinTxt.text);
-            //¶îÍâ½±Àø½ð±Ò
-            _coin += int.Parse(AddCoinTxt.text);
-            Messenger.Broadcast("UpdateCoin", _coin);
-            //¾­Ñéµ¤
-            Messenger.Broadcast("UpdatePlayerExp", int.Parse(ExpTxt.text));
-            ClosePanel();
+                switch (currentEnemyType)
+                {
+                    case EnemyType.¾ÞÐ«:
+                        EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
+                        EggTable.Instance.SetEggCount(Item3Name.text, 1);
+                        break;
+                    case EnemyType.ÑªÔ³:
+                    case EnemyType.»ðÁú:
+                    case EnemyType.¾Þöï:
+                    case EnemyType.¾ÅÎ²:
+                        EggTable.Instance.SetEggCount(Item1Name.text, 1);
+                        EggTable.Instance.SetEggCount(Item2Name.text, 1);
+                        EggTable.Instance.SetEggCount(Item3Name.text, 1);
+                        break;
+                    case EnemyType.ÐÌÌì:
+                        EggTable.Instance.SetClipCount("ÐÌÌì", 20);
+                        EggTable.Instance.SetEggCount(Item2Name.text, 1);
+                        break;
+                    case EnemyType.ÈË²Î¹ûÊ÷¾«:
+                        EggTable.Instance.SetClipCount("²»»¯¹Ç", 20);
+                        EggTable.Instance.SetEggCount(Item2Name.text, 1);
+                        break;
+                }
+                //½ð±Ò
+                int _coin = 0;
+                _coin += int.Parse(CoinTxt.text);
+                //¶îÍâ½±Àø½ð±Ò
+                _coin += int.Parse(AddCoinTxt.text);
+                Messenger.Broadcast("UpdateCoin", _coin);
+                //¾­Ñéµ¤
+                Messenger.Broadcast("UpdatePlayerExp", int.Parse(ExpTxt.text));
+                ClosePanel();
+            });           
         });
 
         CancelBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(16);
             switch (currentEnemyType)
             {
                 case EnemyType.¾ÞÐ«:
@@ -110,7 +115,11 @@ public class BossRewardPanel : MonoBehaviour
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0 && PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
             Messenger.Broadcast("EnableHatchSystemAndBagSystem");
 
-      //  GameManager.Instance.challengePanel.StartTimer(currentEnemyType);        
+        GameManager.Instance.challengePanel.StartTimer(currentEnemyType, 0, delegate
+        {
+            PlayerPrefs.SetInt("TimerType", 1);
+        });
+
     }    
     public void ShowRewardPanel(EnemyType enemyType)
     {

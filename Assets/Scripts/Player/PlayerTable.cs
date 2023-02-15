@@ -200,15 +200,26 @@ public class PlayerTable : ScriptableObject
     {       
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
-            lv = 60;         
+#if UNITY_EDITOR
+            lv = 60;
             exp = 0;
             maxExp = 80;
-            maxHp = 10000000;
+            maxHp = 100000;
             hp = 0;
-            atkValue = 10000000;
-            def = 10000000;          
-            runSpeed = 0;          
-        }              
+            atkValue = 100000;
+            def = 0;
+            runSpeed = 0;
+#else
+          lv = 1;         
+            exp = 0;
+            maxExp = 80;
+            maxHp = 0;
+            hp = 0;
+            atkValue = 0;
+            def = 0;          
+            runSpeed = 0;   
+#endif
+        }
         monsterId = tmpPool.Monsters[index].monsterId;
         hp += GetMonsterData(stateType, monsterId).hp;
         maxHp += GetMonsterData(stateType, monsterId).hp;

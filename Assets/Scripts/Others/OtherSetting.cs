@@ -44,6 +44,18 @@ public class OtherSetting : ScriptableObject
     public float PlayerReceiveRate = 0.15f;
     [Header("敌人血量恢复倍率")]
     public float EnemyReceiveRate = 0.1f;
+    [Header("龙爪总血量")]
+    public float DragonFootHp = 30000;
+    [Header("巨蝎副本刷新时间")]
+    public int ScoRefreshTime = 180;
+    [Header("血猿副本刷新时间")]
+    public int ApeRefreshTime = 240;
+    [Header("火龙副本刷新时间")]
+    public int DarRefreshTime = 300;
+    [Header("巨鲲副本刷新时间")]
+    public int KunRefreshTime = 360;
+    [Header("九尾副本刷新时间")]
+    public int FoxRefreshTime = 420;
     [Header("音乐音量")]
     public float BgmVolume = 0.7f;
     [Header("音效音量")]

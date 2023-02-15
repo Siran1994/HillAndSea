@@ -1,11 +1,12 @@
 using DG.Tweening;
+using System;
+using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 
-
 public class TimerReward : MonoBehaviour
 {
-    public int finishTime = 300; 
+    int finishTime = 300; 
 
     public Image UnopenBox;
 
@@ -31,10 +32,10 @@ public class TimerReward : MonoBehaviour
 
     public Text AdExpText;
     public Text AdCoinText;
-
+    IDisposable intervalDisposable;
     void Start()
     {
-        InvokeRepeating("TimerUpdate" , 1 , 1);
+        Timer();
 
         OnLineBtn.onClick.AddListener(delegate
         {
@@ -44,15 +45,13 @@ public class TimerReward : MonoBehaviour
             {
                 // 经验奖励窗口
                 ReceivePanel.SetActive(true);
-                OnPanel();                
-
+                OnPanel();
                 ADManager._instance.showInsertDelay(0.8f, 15);
-                finishTime = 300;
+                finishTime = 30;
                 shines.SetActive(false);
                 UnopenBox.sprite = closeSprite;
                 UnopenBox.SetNativeSize();
-
-                InvokeRepeating("TimerUpdate", 1, 1);
+                Timer();               
             }
             else
                 GameManager.Instance.ShowMissonTips("在线奖励时间未到, 请耐心等待哦");
@@ -163,32 +162,26 @@ public class TimerReward : MonoBehaviour
         ReceivePanel.transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
         { ReceivePanel.gameObject.SetActive(false); });
     }
-    private void TimerUpdate()
-    {
-        if(finishTime <= 0)
-        {
-            shines.SetActive(true);
-            UnopenBox.sprite = openSprite;
-            Time.text = "点击领取";
-            Time.color = Color.yellow;
-            CancelInvoke("TimerUpdate");
-            return;
-        }
-        finishTime--;
-        Time.text = NumberToMinute(finishTime);
-        Time.color = Color.white;
-    }
-    public static string NumberToMinute(int num)
-    {
-        string timeStr = "";
-        if (num <= 0) return "0分0秒";
-        if (num / 60 > 0) timeStr += Mathf.Floor(num / 60).ToString() + "分";
-        else timeStr += "0分";
-        if (num % 60 < 10) timeStr += "0" + (num % 60) + "秒";
-        else timeStr += (num % 60).ToString() + "秒";
-        return timeStr;
-    }
 
+    void Timer()
+    {
+        intervalDisposable = Observable.Interval(TimeSpan.FromSeconds(1))
+         .Subscribe(_ =>
+         {
+             finishTime -= 1;
+             Time.text = MyTool.NumberToMinute(finishTime);
+             Time.color = Color.white;
+             if (finishTime <= 0)
+             {
+                 finishTime = 0;
+                 shines.SetActive(true);
+                 UnopenBox.sprite = openSprite;
+                 Time.text = "点击领取";
+                 Time.color = Color.yellow;
+                 intervalDisposable.Dispose();
+             }
+         }).AddTo(this);
+    }
     void UpdateRewardList()
     {
         ExpText.text = (PlayerTable.Instance.lv * 80).ToString();

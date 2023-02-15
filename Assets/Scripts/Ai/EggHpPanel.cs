@@ -1,6 +1,4 @@
 using DG.Tweening;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,9 +7,16 @@ public class EggHpPanel : MonoBehaviour
     public Text Name;
     public Image hp;
     public Image hurt;
+    public bool isHand = false;
     void Start()
     {
-        hurt.fillAmount = hp.fillAmount = 1f;
+        if (isHand)
+        {
+            hp.fillAmount = PlayerPrefs.GetFloat("DragonFootHp", OtherSetting.Instance.DragonFootHp)/ OtherSetting.Instance.DragonFootHp;
+            hurt.fillAmount = hp.fillAmount;
+        }
+        else
+            hurt.fillAmount = hp.fillAmount = 1f;
     }
 
     public void InitData(string name)

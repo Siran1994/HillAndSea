@@ -263,15 +263,19 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Hand"))
                 {
                     var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
-                    var damage = (PlayerTable.Instance.atkValue - PlayerTable.Instance.def) * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
+                    var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     if (CurrentTrap.hp <= 0)
                         return;
                     CurrentTrap.hp -= damage;
-                    CurrentTrap.headHPPanel.ShowEnemyInfo(damage / CurrentTrap.maxhp);
+                    CurrentTrap.headHPPanel.ShowEnemyInfo(damage / OtherSetting.Instance.DragonFootHp);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     HUDText.Instance.Add("- " + (int)damage, CurrentTrap.transform.position, Color.white, AniType.Damage);
                     if (CurrentTrap.hp <= 0)
-                        CurrentTrap.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    {
+                        Destroy(colliders[0].gameObject);
+                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//µ°µôÂäÏµÍ³   
+                        PlayerPrefs.SetFloat("DragonFootHp", OtherSetting.Instance.DragonFootHp);
+                    }                       
                     return;
                 }
             }

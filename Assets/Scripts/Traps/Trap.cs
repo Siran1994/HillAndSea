@@ -14,15 +14,14 @@ public class Trap : MonoBehaviour
     public GameObject HandArea;
     public EggHpPanel headHPPanel;
     [HideInInspector]
-    public float hp, maxhp;
+    public float hp;
     bool isDown = false;   
     private void Start()
     {      
         TryGetComponent(out rigidbody);
-        rigidbody.useGravity = true;
-        headHPPanel.InitData("龙爪");
-        maxhp = 999999;
-        hp = maxhp;
+        rigidbody.useGravity = true;      
+        hp = PlayerPrefs.GetFloat("DragonFootHp", OtherSetting.Instance.DragonFootHp);
+        headHPPanel.InitData("龙爪");        
         var go = Instantiate(HandArea);
         go.transform.position = PlayerCtrl.Instance.transform.position;
         go.transform.localScale = Vector3.one * 0.3f;

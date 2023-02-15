@@ -233,7 +233,7 @@ public class BtnGroups : MonoBehaviour
         {
             PlayerCtrl.Instance.isGod = false;
             EggCallBtn.enabled = false;
-            GameManager.Instance.ShowMissonTips("5s后神蛋降临!");
+            GameManager.Instance.ShowMissonTips("3s后神蛋降临!");
             Messenger.Broadcast("EggComingEvent");
             TimeManager.DelayCallBack(10, delegate
             {

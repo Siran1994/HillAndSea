@@ -7,7 +7,7 @@ using UnityEditor;//编辑状态用
 	 功能:   打AB包系统
  *****************************************/
 [HelpURL("https://github.com/Siran1994")]
-public class AssetBundle : Editor
+public class BuildAB : Editor
 {
     public static Object[] Objs = new Object[] { };
 
@@ -109,9 +109,9 @@ public class AssetBundleWindow : EditorWindow
         GUILayout.Space(10);
         GUI.skin.label.fontSize = 15;
         GUI.skin.label.alignment = TextAnchor.MiddleCenter;
-        if (AssetBundle.Objs.Length > 0)
+        if (BuildAB.Objs.Length > 0)
         {
-            GUILayout.Label("当前总共选择：" + AssetBundle.Objs.Length + "个资源！");
+            GUILayout.Label("当前总共选择：" + BuildAB.Objs.Length + "个资源！");
 
             //绘制文件路径选择
             GUILayout.Space(10);
@@ -156,7 +156,7 @@ public class AssetBundleWindow : EditorWindow
                         Debug.Log("请输入打包文件名！");
                     }
                     {
-                        AssetBundle.StartBuild();
+                        BuildAB.StartBuild();
                     }
                 }
             }

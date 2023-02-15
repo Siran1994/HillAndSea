@@ -34,14 +34,13 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
             {
                 BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                ScoBtn.enabled = false;
-                Timers[0].gameObject.SetActive(true);
+                ScoBtn.enabled = false;               
+                CheckTime(0, EnemyType.¾ÞÐ«);
             }
             else
             {
                 BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                ScoBtn.enabled = true;
-                Timers[0].gameObject.SetActive(false);
+                ScoBtn.enabled = true;               
             }                     
         }
         if (PlayerTable.Instance.lv >= 20)
@@ -50,14 +49,13 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("ApeIsDead", 0) == 1)
             {
                 BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                ApeBtn.enabled = false;
-                Timers[1].gameObject.SetActive(true);
+                ApeBtn.enabled = false;               
+                CheckTime(1, EnemyType.ÑªÔ³);
             }
             else
             {
                 BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                ApeBtn.enabled = true;
-                Timers[1].gameObject.SetActive(false);
+                ApeBtn.enabled = true;               
             }                 
         }
         if (PlayerTable.Instance.lv >= 30)
@@ -66,14 +64,13 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
             {
                 BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                DarBtn.enabled = false;
-                Timers[2].gameObject.SetActive(true);
+                DarBtn.enabled = false;                
+                CheckTime(2, EnemyType.»ðÁú);
             }
             else
             {
                 BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                DarBtn.enabled = true;
-                Timers[2].gameObject.SetActive(false);
+                DarBtn.enabled = true;               
             }                
         }
         if (PlayerTable.Instance.lv >= 40)
@@ -82,14 +79,13 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("KunIsDead", 0) == 1)
             {
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                KunBtn.enabled = false;
-                Timers[3].gameObject.SetActive(true);
+                KunBtn.enabled = false;               
+                CheckTime(3, EnemyType.¾Þöï);
             }
             else
             {
                 BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                KunBtn.enabled = true;
-                Timers[3].gameObject.SetActive(false);
+                KunBtn.enabled = true;                
             }                
         }
         if (PlayerTable.Instance.lv >= 50)
@@ -98,14 +94,13 @@ public class ChallengePanel : MonoBehaviour
             if (PlayerPrefs.GetInt("FoxIsDead", 0) == 1)
             {
                 BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(true);
-                FoxBtn.enabled = false;
-                Timers[4].gameObject.SetActive(true);
+                FoxBtn.enabled = false;                
+                CheckTime(4, EnemyType.¾ÅÎ²);
             }
             else
             {
                 BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                FoxBtn.enabled = true;
-                Timers[4].gameObject.SetActive(false);
+                FoxBtn.enabled = true;               
             }
         }
     }
@@ -231,94 +226,115 @@ public class ChallengePanel : MonoBehaviour
     {
         PlayerCtrl.Instance.isGod = true;
         transform.localScale = Vector3.one * 0.1f;
-        transform.DOScale(Vector3.one, 0.3f);
+        transform.DOScale(Vector3.one, 0.3f);       
     }
     private void OnDisable()
     {
+        PlayerPrefs.SetInt("TimerType", 0);
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
-        PlayerCtrl.Instance.isGod = false;
+        PlayerCtrl.Instance.isGod = false;       
     }
-    public void StartTimer(EnemyType currentEnemyType)
-    {        
-      
+    private void OnDestroy()
+    {
+        PlayerPrefs.SetInt("TimerType", 0);       
+    }
+    void CheckTime(int index, EnemyType currentEnemyType)
+    {
+        if (PlayerPrefs.GetInt("TimerType", 0) == 0)
+        {
+            if (PlayerPrefs.GetInt(index + "BossTime") > 0)
+            {
+                StartTimer(currentEnemyType, PlayerPrefs.GetInt(index + "BossTime"));
+            }
+        }        
+    }
+    public void StartTimer(EnemyType currentEnemyType, int totalTime = 0, Action action = null)
+    {      
         switch (currentEnemyType)
         {
             case EnemyType.¾ÞÐ«:
-                Observable.Timer(TimeSpan.FromSeconds(180))
-                .Subscribe(_ =>
-                {                    
-                    PlayerPrefs.SetInt("ScoIsDead", 0);
-                })
-                .AddTo(this);
-               
+                if (totalTime == 0)
+                    Timer(OtherSetting.Instance.ScoRefreshTime, 0, currentEnemyType);
+                else
+                    Timer(totalTime, 0, currentEnemyType);
                 break;
             case EnemyType.ÑªÔ³:
-                Observable.Timer(TimeSpan.FromSeconds(240)) 
-                    .TimeInterval()
-                .Subscribe(_ =>
-                {
-
-                    Debug.Log("300Ãëµ½ÁË");
-                    PlayerPrefs.SetInt("ApeIsDead", 0);
-                })
-                .AddTo(this);
+                if (totalTime == 0)
+                    Timer(OtherSetting.Instance.ApeRefreshTime, 1, currentEnemyType);
+                else
+                    Timer(totalTime, 1, currentEnemyType);
                 break;
             case EnemyType.»ðÁú:
-                Observable.Timer(TimeSpan.FromSeconds(300))
-                .Subscribe(_ =>
-                {
-                    Debug.Log("5Ãëµ½ÁË");
-                    PlayerPrefs.SetInt("DarIsDead", 0);
-                })
-                .AddTo(this);
+                if (totalTime == 0)
+                    Timer(OtherSetting.Instance.DarRefreshTime, 2, currentEnemyType);
+                else
+                    Timer(totalTime, 2, currentEnemyType);
                 break;
             case EnemyType.¾Þöï:
-                Observable.Timer(TimeSpan.FromSeconds(360))
-                .Subscribe(_ =>
-                {
-                    Debug.Log("5Ãëµ½ÁË");
-                    PlayerPrefs.SetInt("KunIsDead", 0);
-                })
-                .AddTo(this);
+                if (totalTime == 0)
+                    Timer(OtherSetting.Instance.KunRefreshTime, 3, currentEnemyType);
+                else
+                    Timer(totalTime, 3, currentEnemyType);
                 break;
             case EnemyType.¾ÅÎ²:
-                Observable.Timer(TimeSpan.FromSeconds(420))
-                .Subscribe(_ =>
-                {
-                    Debug.Log("5Ãëµ½ÁË");
-                    PlayerPrefs.SetInt("FoxIsDead", 0);
-                })
-                .AddTo(this);
+                if (totalTime == 0)
+                    Timer(OtherSetting.Instance.FoxRefreshTime, 4, currentEnemyType);
+                else
+                    Timer(totalTime, 4, currentEnemyType);
                 break;
         }
-    }
-   
-    void Timer(int scened)
+    }   
+    
+    void Timer(int totalTime, int index, EnemyType currentEnemyType)
     {
-        int i = 0;
-        Observable.Interval(TimeSpan.FromSeconds(1))
+        IDisposable intervalDisposable = 
+            Observable.Interval(TimeSpan.FromSeconds(1))
                   .Subscribe(_ =>
                   {
-                      i += 1;
-                      if (i >= scened)
+                      totalTime -= 1;
+                      PlayerPrefs.SetInt(index + "BossTime", totalTime);
+                      Timers[index].text = MyTool.ToTimeFormat(totalTime);
+                      Timers[index].gameObject.SetActive(true);
+                      if (totalTime <= 0)
                       {
-                          i = scened;
-
+                          totalTime = 0;                         
+                          switch (currentEnemyType)
+                          {
+                              case EnemyType.¾ÞÐ«:
+                                  PlayerPrefs.SetInt("ScoIsDead", 0);
+                                  BossItems[0].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                                  ScoBtn.enabled = true;                                 
+                                  break;
+                              case EnemyType.ÑªÔ³:
+                                  PlayerPrefs.SetInt("ApeIsDead", 0);
+                                  BossItems[1].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                                  ApeBtn.enabled = true;                                 
+                                  break;
+                              case EnemyType.»ðÁú:
+                                  PlayerPrefs.SetInt("DarIsDead", 0);
+                                  BossItems[2].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                                  DarBtn.enabled = true;                                  
+                                  break;
+                              case EnemyType.¾Þöï:
+                                  PlayerPrefs.SetInt("KunIsDead", 0);
+                                  BossItems[3].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                                  KunBtn.enabled = true;                                 
+                                  break;
+                              case EnemyType.¾ÅÎ²:
+                                  PlayerPrefs.SetInt("FoxIsDead", 0);
+                                  BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(false);
+                                  FoxBtn.enabled = true;                                  
+                                  break;
+                          }
+                          Timers[index].gameObject.SetActive(false);                          
                       }
-                         
-                      Timers[0].text = ToTimeFormat(180 - i);
                   })
                   .AddTo(this);
-    }
-
-    string ToTimeFormat(int time)
-    {
-        int seconds = time;
-
-        int minute = seconds % 3600 / 60;
-
-        seconds = seconds % 3600 % 60;
-
-        return string.Format("{0:D2}:{1:D2}", minute, seconds);
-    }
+            Observable.Timer(TimeSpan.FromSeconds(totalTime + 1))
+            .Subscribe(_ =>
+            {
+                intervalDisposable.Dispose();
+            });
+    }    
+   
 }

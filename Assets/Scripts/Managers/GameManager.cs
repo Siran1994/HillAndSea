@@ -1,7 +1,4 @@
 using DG.Tweening;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 public class GameManager : MonoBehaviour
@@ -104,18 +101,7 @@ public class GameManager : MonoBehaviour
                      }
                  });
              }
-         });
-
-        //新手教程
-        //TimeManager.DelayCallBack(1.5f, delegate
-        // {
-        //     if (PlayerPrefs.GetInt("ShowGuide", 0) == 0)
-        //     {
-        //         PlayerCtrl.Instance.isGod = true;
-        //         Instantiate(UserGuidePanel, transform);               
-        //         PlayerPrefs.SetInt("ShowGuide", 1);
-        //     }
-        // });       
+         });           
             
         ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {

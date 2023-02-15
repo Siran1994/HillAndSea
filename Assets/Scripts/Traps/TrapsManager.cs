@@ -51,6 +51,7 @@ public class TrapsManager : MonoBehaviour
         yield return new WaitForSeconds(rate);
         if (PlayerCtrl.Instance.isDie || count <= 0)
         {
+            count = 3;
             StopCoroutine(HandDown());
             yield return null;
         }

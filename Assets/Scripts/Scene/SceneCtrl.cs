@@ -279,15 +279,16 @@ public class SceneCtrl : MonoBehaviour
     }
     #endregion
 
-    #region 特殊事件系统
-
-    //private void Update()
-    //{
-    //    if (Input.GetKeyDown(KeyCode.A))
-    //    {
-    //        Messenger.Broadcast("BossComingEvent");
-    //    }
-    //}
+#region 特殊事件系统
+#if UNITY_EDITOR
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Messenger.Broadcast("BossComingEvent");
+        }
+    }
+#endif
     public void LvEvent(int lv)
     {
         if (BigScene.activeInHierarchy)
@@ -362,5 +363,5 @@ public class SceneCtrl : MonoBehaviour
                 break;
         }
     }
-    #endregion   
+#endregion
 }

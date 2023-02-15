@@ -31,7 +31,7 @@ public class DragonFly : MonoBehaviour
         Dragon.transform.localPosition = posList[0];
         Dragon.SetActive(true);
         Dragon.transform.DOPath(posList.ToArray(), 60).OnComplete(delegate { Dragon.SetActive(false); });
-        TimeManager.DelayCallBack(5, delegate
+        TimeManager.DelayCallBack(3, delegate
         {
             CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 200;
             DragonWarning.sprite = sprites[0];
@@ -70,7 +70,7 @@ public class DragonFly : MonoBehaviour
 
     void EggComing()
     {
-        TimeManager.DelayCallBack(5, delegate
+        TimeManager.DelayCallBack(3, delegate
         {
             DragonWarning.sprite = sprites[1];
             DragonWarning.gameObject.SetActive(true);
