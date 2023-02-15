@@ -232,8 +232,7 @@ public class BtnGroups : MonoBehaviour
         VideoManager.getInstance().showVideo(() =>
         {
             PlayerCtrl.Instance.isGod = false;
-            EggCallBtn.enabled = false;
-            GameManager.Instance.ShowMissonTips("3s∫Û…Òµ∞Ωµ¡Ÿ!");
+            EggCallBtn.enabled = false;           
             Messenger.Broadcast("EggComingEvent");
             TimeManager.DelayCallBack(10, delegate
             {

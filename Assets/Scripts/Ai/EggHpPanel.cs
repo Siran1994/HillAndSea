@@ -7,12 +7,19 @@ public class EggHpPanel : MonoBehaviour
     public Text Name;
     public Image hpProgress;    
     public bool isHand = false;
+    public Material material;
     void Start()
     {
         if (isHand)
+        {
             hpProgress.fillAmount = (float)PlayerPrefs.GetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount) / OtherSetting.Instance.DragonFootCount;
+            material.SetFloat("PerSplitWidth", 10);
+        }           
         else
+        {
             hpProgress.fillAmount = 1f;
+            material.SetFloat("PerSplitWidth", 24.85f);
+        }            
     }
 
     public void InitData(string name)

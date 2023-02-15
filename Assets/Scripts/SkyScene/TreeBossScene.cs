@@ -27,7 +27,8 @@ public class TreeBossScene : MonoBehaviour
 
     IEnumerator BossComing()
     {
-        yield return new WaitForSeconds(2);       
+        yield return new WaitForSeconds(2);
+        MusicManager.Instance.PlaySound(40);
         TimeLine.SetActive(true);
         Camera.SetActive(true);
         TreeBossComing.SetActive(true);
