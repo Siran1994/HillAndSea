@@ -98,6 +98,7 @@ public class PlayerModelCtrl : MonoBehaviour
                             break;
                         case "Enemy":
                             var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
+                            CurrentEnemy.AITrigger.enabled = false;
                             if (CurrentEnemy.dissolve)
                             {
                                 colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate

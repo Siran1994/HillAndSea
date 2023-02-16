@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UniRx;
+using System;
 
 public class BtnGroups : MonoBehaviour
 {
@@ -19,7 +21,7 @@ public class BtnGroups : MonoBehaviour
 
     public GameObject GDModeUi;
 
-    float totalTime = 180;
+    int totalTime = 180;
 
     void Init()
     {      
@@ -195,16 +197,6 @@ public class BtnGroups : MonoBehaviour
                 SkySceneBtn.enabled = true;
             });
         });
-    }   
-    private void Update()
-    {
-        if (ExpUpBtn.enabled == false)
-        {
-            totalTime -= Time.deltaTime;
-            if (totalTime <= 0)
-                totalTime = 0;
-            expText.text = ((int)totalTime) + "s";
-        }
     }
     // 看视频，获得经验提升
     public void ExpDoubleVideo()
@@ -216,12 +208,21 @@ public class BtnGroups : MonoBehaviour
             PlayerCtrl.Instance.isGod = false;
             GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
             GamePanel.rate = OtherSetting.Instance.ExpRate;
+            IDisposable intervalDisposable =  Observable.Interval(TimeSpan.FromSeconds(1))
+            .Subscribe(_ =>
+            {
+                totalTime -= 1;
+                expText.text = totalTime + "s";
+                if (totalTime <= 0)
+                    totalTime = 0;
+            });
             TimeManager.DelayCallBack(180, delegate
             {
                 GamePanel.rate = 1;
                 ExpUpBtn.enabled = true;
                 expText.text = "经验提升";
                 totalTime = 180;
+                intervalDisposable.Dispose();
             });
         });
     }

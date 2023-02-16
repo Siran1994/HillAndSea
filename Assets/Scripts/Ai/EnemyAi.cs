@@ -640,7 +640,6 @@ public class EnemyAi : BaseAi
     }
     #endregion
 
-    
     public void UpdateEnemyHp(float damage)
     {         
         if (hurt)
@@ -748,7 +747,7 @@ public class EnemyAi : BaseAi
                 gameObject.layer = LayerMask.NameToLayer("Enemy");
                 isDying = false;
                 isAttack = false;
-                AICollider.enabled = true;
+                AICollider.enabled = false;
                 AITrigger.enabled = true;
                 currentEnemyInfo.hp = currentEnemyInfo.maxHp;
                 hpPanel.ShowEnemyInfo(-1f);
