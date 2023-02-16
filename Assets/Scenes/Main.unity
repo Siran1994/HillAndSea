@@ -342,8 +342,9 @@ GameObject:
   - component: {fileID: 62296657}
   - component: {fileID: 62296659}
   - component: {fileID: 62296658}
+  - component: {fileID: 62296660}
   m_Layer: 5
-  m_Name: Bg
+  m_Name: UpdateBoard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -407,6 +408,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 62296656}
   m_CullTransparentMesh: 1
+--- !u!114 &62296660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62296656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 490c0f2e03eeef043ab40c7e9e1438c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  title: {fileID: 1255715452}
+  content: {fileID: 175578681}
+  UpdateBoardCloseBtn: {fileID: 1123308769}
 --- !u!1 &68270816
 GameObject:
   m_ObjectHideFlags: 0
@@ -2951,8 +2967,6 @@ MonoBehaviour:
   HatchProgress: {fileID: 1718099197}
   StartGameBtn: {fileID: 1838175275}
   ModelNode: {fileID: 44533047835600388}
-  UpdateBoard: {fileID: 62296656}
-  UpdateBoardCloseBtn: {fileID: 1123308769}
   audioSource: {fileID: 854205902}
 --- !u!82 &854205902
 AudioSource:
@@ -3592,9 +3606,8 @@ GameObject:
   - component: {fileID: 1144211984}
   - component: {fileID: 1144211986}
   - component: {fileID: 1144211985}
-  - component: {fileID: 1144211987}
   m_Layer: 5
-  m_Name: UpdateBoard
+  m_Name: Board
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3637,7 +3650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -3661,20 +3674,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144211983}
   m_CullTransparentMesh: 1
---- !u!114 &1144211987
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1144211983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 490c0f2e03eeef043ab40c7e9e1438c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  title: {fileID: 1255715452}
-  content: {fileID: 175578681}
 --- !u!1 &1169619008
 GameObject:
   m_ObjectHideFlags: 0

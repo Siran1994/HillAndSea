@@ -330,11 +330,11 @@ public class ChallengePanel : MonoBehaviour
                       }
                   })
                   .AddTo(this);
+        
             Observable.Timer(TimeSpan.FromSeconds(totalTime + 1))
             .Subscribe(_ =>
             {
                 intervalDisposable.Dispose();
-            });
-    }    
-   
+            }).AddTo(this);
+    }
 }

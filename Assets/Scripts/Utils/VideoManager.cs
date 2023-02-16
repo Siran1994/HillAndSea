@@ -1,4 +1,3 @@
-using System.Collections;
 using System;
 
 public class VideoManager
@@ -21,5 +20,4 @@ public class VideoManager
             callBack();
         });
     }
-
 }
