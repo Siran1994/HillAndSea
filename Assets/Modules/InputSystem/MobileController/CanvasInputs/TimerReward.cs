@@ -47,7 +47,7 @@ public class TimerReward : MonoBehaviour
                 ReceivePanel.SetActive(true);
                 OnPanel();
                 ADManager._instance.showInsertDelay(0.8f, 15);
-                finishTime = 30;
+                finishTime = 300;
                 shines.SetActive(false);
                 UnopenBox.sprite = closeSprite;
                 UnopenBox.SetNativeSize();
@@ -66,35 +66,7 @@ public class TimerReward : MonoBehaviour
             Messenger.Broadcast("UpdatePlayerExp", exp);
 
             var coin = int.Parse(CoinText.text);
-            Messenger.Broadcast("UpdateCoin", coin);
-
-            switch (EggText.text)
-            {
-                case "熔岩蛋":
-                    EggTable.Instance.SetEggCount("熔岩蛋", 1);
-                    GameManager.Instance.ShowMissonTips("恭喜获得<t=1,3> <color=#ffffff>熔岩蛋x1</color>!");
-                    break;
-                case "玄冥蛋":
-                    EggTable.Instance.SetEggCount("玄冥蛋", 1);
-                    GameManager.Instance.ShowMissonTips("恭喜获得<t=1,4> <color=#3073cf>玄冥蛋x1</color>!");
-                    break;
-                case "鳞甲蛋":
-                    EggTable.Instance.SetEggCount("鳞甲蛋", 1);
-                    GameManager.Instance.ShowMissonTips("恭喜获得<t=1,5> <color=#be30cf>鳞甲蛋x1</color>!");
-                    break;
-                case "火龙蛋":
-                    EggTable.Instance.SetEggCount("火龙蛋", 1);
-                    GameManager.Instance.ShowMissonTips("恭喜获得<t=1,6> <color=#e3a31b>火龙蛋x1</color>!");
-                    break;
-                case "碧炎蛋":
-                    EggTable.Instance.SetEggCount("碧炎蛋", 1);
-                    GameManager.Instance.ShowMissonTips("恭喜获得<t=1,7> <color=#e3a31b>碧炎蛋x1</color>!");
-                    break;
-                case "结晶蛋":
-                    EggTable.Instance.SetEggCount("结晶蛋", 1);
-                    GameManager.Instance.ShowMissonTips("恭喜获得<t=1,8> <color=#e3a31b>结晶蛋x1</color>!");
-                    break;
-            }
+            Messenger.Broadcast("UpdateCoin", coin);          
 
             ClosePanel();
         });
