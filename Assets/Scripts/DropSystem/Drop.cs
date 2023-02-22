@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Tangzx.ABSystem;
 using UnityEngine;
 
 public class Drop : MonoBehaviour
@@ -58,16 +59,27 @@ public class Drop : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            boxCollider.enabled = false;
-            GameObject go = null;
-            if (gameObject.name != "Hp(Clone)")
-                go = Instantiate(DropManager.Instance.DropEffect);
+            boxCollider.enabled = false;           
+            if (gameObject.name != "DropItem.Hp")
+            {                
+                AssetBundleManager.Instance.CreatePrefab("Effects.WhiteOrbConsume", (GameObject go) =>
+                {                   
+                    go.transform.SetParent(PlayerCtrl.Instance.ModelNode);
+                    go.transform.localPosition = Vector3.zero;
+                    go.transform.localScale = Vector3.one * 10;
+                    Destroy(go, 2f);
+                });
+            }
             else
-                go = Instantiate(DropManager.Instance.HpEffect);
-            go.transform.SetParent(PlayerCtrl.Instance.ModelNode);
-            go.transform.localPosition = Vector3.zero;
-            go.transform.localScale = Vector3.one * 10;
-            Destroy(go, 2f);
+            {
+                AssetBundleManager.Instance.CreatePrefab("Effects.HpEffect", (GameObject go) =>
+                {
+                    go.transform.SetParent(PlayerCtrl.Instance.ModelNode);
+                    go.transform.localPosition = Vector3.zero;
+                    go.transform.localScale = Vector3.one * 10;
+                    Destroy(go, 2f);
+                });               
+            }
             switch (dropType)
             {
                 case DropType.蛋:
@@ -106,13 +118,13 @@ public class Drop : MonoBehaviour
                     break;
                 case DropType.技能:
                     MusicManager.Instance.PlaySound(32);
-                    if (CurrentSkillInfo.skillPrefab != null)
+                    if (CurrentSkillInfo.prefabName != null)
                     {
                         HUDText.Instance.Add("获得<color=#286fe5>" + CurrentSkillInfo.skillName + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover,1);
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                         {
                             GameManager.Instance.isGetDropSkill = true;
-                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo.skillPrefab);
+                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo.prefabName);
                             PlayerTable.Instance.skillCD = CurrentSkillInfo.skillCd;
                             Destroy(gameObject);                            
                         });

@@ -1,22 +1,12 @@
 ﻿using UnityEngine;
-public class MusicManager : MonoBehaviour
+public class MusicManager : MonoSigleton<MusicManager>
 {
-    public static MusicManager Instance;
-
     public AudioClip[] bgMusics;
     public AudioClip[] sounds;
     public AudioSource[] audioSource;
-    private void Awake()
+    new void Awake()
     {
-        if (Instance)
-        {
-            DestroyImmediate(this);
-        }
-        else
-        {
-            Instance = this;
-            DontDestroyOnLoad(this);
-        }
+        base.Awake();
     }
     private void Start()
     {

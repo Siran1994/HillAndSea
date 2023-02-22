@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using Tangzx.ABSystem;
 using UnityEngine;
 /*****************************************
 	 文件:   TrapsManager.cs
@@ -9,11 +10,7 @@ using UnityEngine;
  *****************************************/
 [HelpURL("https://github.com/Siran1994")]
 public class TrapsManager : MonoBehaviour
-{
-    public GameObject[] Traps;
-
-    public GameObject[] Eggs;
-
+{   
     [Header("降落范围X")]
     public float RangX = 0.3f;
     [Header("降落高度Y")]
@@ -41,13 +38,14 @@ public class TrapsManager : MonoBehaviour
     {
         count -= 1;
         yield return new WaitForSeconds(rate);
-        GameObject obj = Instantiate(Traps[Random.Range(0, Traps.Length)],
-                PlayerCtrl.Instance.transform.position + new Vector3(0, RangY, 0),
-                Quaternion.Euler(0, -138f, 0));
-
-        obj.transform.localScale = Vector3.zero;
-        obj.transform.DOScale(Vector3.one * 5, 2f);
-        Destroy(obj, 6f);
+        AssetBundleManager.Instance.CreatePrefab("Traps.龙爪", (GameObject go) =>
+        {
+            go.transform.localPosition = PlayerCtrl.Instance.transform.position + new Vector3(0, RangY, 0);
+            go.transform.localRotation = Quaternion.Euler(0, -138f, 0);
+            go.transform.localScale = Vector3.zero;
+            go.transform.DOScale(Vector3.one * 5, 2f);
+            Destroy(go, 6f);
+        });
         yield return new WaitForSeconds(rate);
         if (PlayerCtrl.Instance.isDie || count <= 0)
         {
@@ -62,11 +60,15 @@ public class TrapsManager : MonoBehaviour
     IEnumerator EggDown() //掉蛋
     {
         yield return new WaitForSeconds(1);
-        GameObject obj = Instantiate(Eggs[Random.Range(0, Eggs.Length)],PlayerCtrl.Instance.transform.parent);
-        obj.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + new Vector3(Random.Range(-RangX, RangX), RangY, Random.Range(-RangZ, RangZ));
-        obj.transform.localScale = Vector3.zero;
-        obj.transform.DOScale(Vector3.one * 10, 2f);
-        obj.transform.parent = PlayerCtrl.Instance.transform.parent.parent;
-    }
-    
+        string EggName = "Traps.Egg" + Random.Range(0, 5);
+        Debug.Log(EggName);
+        AssetBundleManager.Instance.CreatePrefab(EggName, (GameObject go) =>
+        {
+            go.transform.SetParent(PlayerCtrl.Instance.transform.parent);
+            go.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + new Vector3(Random.Range(-RangX, RangX), RangY, Random.Range(-RangZ, RangZ));
+            go.transform.localScale = Vector3.zero;
+            go.transform.DOScale(Vector3.one * 10, 2f);
+            go.transform.SetParent(PlayerCtrl.Instance.transform.parent.parent);
+        });
+    }    
 }

@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Tangzx.ABSystem;
+
 public class GamePanel : MonoBehaviour
 {
     [Header("玩家属性")]
@@ -143,16 +145,18 @@ public class GamePanel : MonoBehaviour
             expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
             + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
-            {
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
-
-                TimeManager.DelayCallBack(1f, delegate
-                {
-                    LvUpPanel.LvUp(tmpLv);
-                    count = 0;
-                    tmpLv = 0;
-                    MusicManager.Instance.PlaySound(3);
-                    Destroy(effct, 2f);
+            { 
+                AssetBundleManager.Instance.CreatePrefab("Effects.LvUp", (GameObject go) =>//攻击出血特效
+                {                    
+                    go.transform.parent = PlayerCtrl.Instance.ModelNode;
+                    TimeManager.DelayCallBack(1f, delegate
+                    {
+                        LvUpPanel.LvUp(tmpLv);
+                        count = 0;
+                        tmpLv = 0;
+                        MusicManager.Instance.PlaySound(3);
+                        Destroy(go, 2f);
+                    });
                 });
             }
             CheckExp(exp);
@@ -195,18 +199,19 @@ public class GamePanel : MonoBehaviour
                 + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
                 if (expProgress.fillAmount >= 1)//升级
                 {
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2),
-                    PlayerCtrl.Instance.ModelNode);           
-
-                    TimeManager.DelayCallBack(1f, delegate
-                    {
-                        LvUpPanel.LvUp(0);
-                        MusicManager.Instance.PlaySound(3);
-                        expProgress.fillAmount = (float)extraExp / PlayerTable.Instance.maxExp;
-                        expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-                         + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
-                        PlayerTable.Instance.exp = extraExp;
-                        Destroy(effct, 2f);
+                    AssetBundleManager.Instance.CreatePrefab("Effects.LvUp", (GameObject go) =>//攻击出血特效
+                    {                       
+                        go.transform.parent = PlayerCtrl.Instance.ModelNode;
+                        TimeManager.DelayCallBack(1f, delegate
+                        {
+                            LvUpPanel.LvUp(0);
+                            MusicManager.Instance.PlaySound(3);
+                            expProgress.fillAmount = (float)extraExp / PlayerTable.Instance.maxExp;
+                            expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
+                             + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
+                            PlayerTable.Instance.exp = extraExp;
+                            Destroy(go, 2f);
+                        });
                     });
                 }
             }
@@ -247,9 +252,13 @@ public class GamePanel : MonoBehaviour
         GameObject effct = null;
         if (effct == null && !ClassProgressObj.activeSelf)
         {
-            effct = Instantiate(EffectTable.Instance.GetEffect(3), PlayerCtrl.Instance.ModelNode.parent);
-            effct.transform.localPosition = Vector3.up * 0.3f;
-            effct.transform.localScale = Vector3.one * 1.8f;
+            AssetBundleManager.Instance.CreatePrefab("Effects.BigUping", (GameObject go) =>//攻击出血特效
+            {               
+                go.transform.parent = PlayerCtrl.Instance.ModelNode.parent;
+                effct = go;
+                effct.transform.localPosition = Vector3.up * 0.3f;
+                effct.transform.localScale = Vector3.one * 1.8f;
+            });            
             ClassProgressObj.SetActive(true);
             classProgress.fillAmount = 0;
             classProgress.DOFillAmount(1, OtherSetting.Instance.BigUpTime).OnComplete(delegate
@@ -257,8 +266,13 @@ public class GamePanel : MonoBehaviour
                  MusicManager.Instance.PlaySound(9);
                  ClassProgressObj.SetActive(false);
                  effct.SetActive(false);
-                 var go = Instantiate(EffectTable.Instance.GetEffect(4), PlayerCtrl.Instance.ModelNode);
 
+
+                 AssetBundleManager.Instance.CreatePrefab("Effects.BigUpOver", (GameObject go) =>//攻击出血特效
+                 {
+                     go.transform.parent = PlayerCtrl.Instance.ModelNode;
+                     Destroy(go, 3f);
+                 });
                  PlayerTable.Instance.lv += 1;
                  PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);                
                  TimeManager.DelayCallBack(0.8f, delegate
@@ -268,8 +282,7 @@ public class GamePanel : MonoBehaviour
                          ChangeModel(index);
                      });
                  });
-                 Destroy(effct, 2f);
-                 Destroy(go, 3f);
+                 Destroy(effct, 2f);               
              });
         }
     } 

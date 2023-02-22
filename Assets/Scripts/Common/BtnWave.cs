@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using DG.Tweening;
+using Tangzx.ABSystem;
 
 public class BtnWave : MonoBehaviour, IPointerDownHandler
 {
@@ -14,22 +15,44 @@ public class BtnWave : MonoBehaviour, IPointerDownHandler
 
     public void PlayAni()
     {
-        Image image = CreateImage();
-        float maxHeight = rectTrans.rect.width > rectTrans.rect.height ? rectTrans.rect.width : rectTrans.rect.height;
-        imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxHeight);
-        imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, maxHeight);
-        image.transform.position = this.transform.position;
-        DoWave(image);
+        AssetBundleManager.Instance.CreatePrefab("Effects.WaveUi", (GameObject go) =>
+        {
+            Image image = null;
+            go.transform.parent = transform;
+            image = go.GetComponent<Image>();
+            var imageTrans = image.transform;
+            imageTrans.localPosition = Vector3.zero;
+            imageTrans.localScale = Vector3.zero;
+            imageTrans.localRotation = Quaternion.identity;
+            image.color = waveColor;
+            imageRect = image.rectTransform;
+            float maxHeight = rectTrans.rect.width > rectTrans.rect.height ? rectTrans.rect.width : rectTrans.rect.height;
+            imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxHeight);
+            imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, maxHeight);
+            image.transform.position = this.transform.position;
+            DoWave(image);
+        });
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        Image image = CreateImage();
-        float maxHeight = rectTrans.rect.width > rectTrans.rect.height? rectTrans.rect.width: rectTrans.rect.height;
-        imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxHeight);
-        imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, maxHeight);      
-        image.transform.position = this.transform.position;
-        DoWave(image);
+        AssetBundleManager.Instance.CreatePrefab("Effects.WaveUi", (GameObject go) =>
+        {
+            Image image = null;
+            go.transform.SetParent(transform);
+            image = go.GetComponent<Image>();
+            var imageTrans = image.transform;
+            imageTrans.localPosition = Vector3.zero;
+            imageTrans.localScale = Vector3.zero;
+            imageTrans.localRotation = Quaternion.identity;
+            image.color = waveColor;
+            imageRect = image.rectTransform;
+            float maxHeight = rectTrans.rect.width > rectTrans.rect.height ? rectTrans.rect.width : rectTrans.rect.height;
+            imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, maxHeight);
+            imageRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, maxHeight);
+            image.transform.position = this.transform.position;
+            DoWave(image);
+        });       
     }
     public void DoWave(Image image)
     {
@@ -43,16 +66,5 @@ public class BtnWave : MonoBehaviour, IPointerDownHandler
     void Awake()
     {       
         rectTrans = this.transform as RectTransform;
-    }
-    private Image CreateImage()
-    {       
-        Image image = Instantiate(EffectTable.Instance.GetEffect(14).GetComponent<Image>(), transform);
-        var imageTrans = image.transform;
-        imageTrans.localPosition = Vector3.zero;
-        imageTrans.localScale = Vector3.zero;
-        imageTrans.localRotation = Quaternion.identity;
-        image.color = waveColor;
-        imageRect = image.rectTransform;
-        return image;
-    }
+    }    
 }

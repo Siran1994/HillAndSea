@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Diagnostics;
-using DG.Tweening;
+using Tangzx.ABSystem;
 
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
@@ -21,7 +21,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     private void Start()
     {
-        LoadScene(1);
+        LoadScene(1);      
     }  
    
     private void LoadScene(int lv)

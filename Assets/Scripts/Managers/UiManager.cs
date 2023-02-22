@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Tangzx.ABSystem;
 
 public class UiManager : MonoBehaviour
 {
@@ -111,7 +112,17 @@ public class UiManager : MonoBehaviour
             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate { LevelMgr.Instance.LoadNextLv(2); });            
-        });      
+        });
+      
+        if (PlayerPrefs.GetInt("IsShowUpdateB", 0) == 0)
+        {
+            AssetBundleManager.Instance.CreatePrefab("Panel.UpdateBoard", (GameObject go) =>
+            {
+                go.transform.SetParent(transform);
+                go.transform.localPosition = Vector3.zero;
+                go.GetComponent<Image>().rectTransform.sizeDelta = Vector2.zero;
+            });
+        }
     }
 
     DOTweenAnimation EggAni;
@@ -152,36 +163,42 @@ public class UiManager : MonoBehaviour
         {
             PlayerTable.Instance.stateType = StateType.Ó×ÊÞ;
             PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, Random.Range(0, PlayerTable.Instance.Y_Pool.Monsters.Length));
-        }         
-        var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        PlayerModel.name = PlayerTable.Instance.monsterName;
-        var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
-        if (IsPlayScaleAni)
-        {
-            Shader shader = Shader.Find("Custom/InnerGloss");
-            var PlayerMaterial = meshRenderer.sharedMaterial;
-            var oldShader = PlayerMaterial.shader;           
-            PlayerMaterial.shader = shader;
-            float v = 5;
-            DOTween.To(() => v, x => v = x, 0, 2.5f)
-                .OnUpdate(delegate
-                {
-                    PlayerMaterial.SetFloat("_FresnelBright", v);
-                })
-                .OnComplete(delegate
-                {
-                    PlayerMaterial.shader = oldShader;
-                    TimeManager.DelayCallBack(0.1f, delegate
-                    {
-                        StartGameBtn.gameObject.SetActive(true);
-                    });
-                });
-            PlayerModel.transform.localScale = Vector3.zero;
-
-            SetModelSizeAndPos(PlayerModel);           
         }
-        else
-            SetModelSizeAndPos(PlayerModel);
+        AssetBundleManager.Instance.CreatePrefab("Player." + PlayerTable.Instance.monsterId.ToString(), (GameObject go) =>
+        {
+            GameObject PlayerModel = go;
+            PlayerModel.transform.SetParent(ModelNode);
+            PlayerModel.transform.localRotation = Quaternion.Euler(0,0,0);
+            PlayerModel.transform.localPosition = Vector3.zero;
+            PlayerModel.name = PlayerTable.Instance.monsterName;
+            var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
+            if (IsPlayScaleAni)
+            {
+                Shader shader = Shader.Find("Custom/InnerGloss");
+                var PlayerMaterial = meshRenderer.sharedMaterial;
+                var oldShader = PlayerMaterial.shader;
+                PlayerMaterial.shader = shader;
+                float v = 5;
+                DOTween.To(() => v, x => v = x, 0, 2.5f)
+                    .OnUpdate(delegate
+                    {
+                        PlayerMaterial.SetFloat("_FresnelBright", v);
+                    })
+                    .OnComplete(delegate
+                    {
+                        PlayerMaterial.shader = oldShader;
+                        TimeManager.DelayCallBack(0.1f, delegate
+                        {
+                            StartGameBtn.gameObject.SetActive(true);
+                        });
+                    });
+                PlayerModel.transform.localScale = Vector3.zero;
+
+                SetModelSizeAndPos(PlayerModel);
+            }
+            else
+                SetModelSizeAndPos(PlayerModel);
+        });
     }
 
     public AudioSource audioSource;   

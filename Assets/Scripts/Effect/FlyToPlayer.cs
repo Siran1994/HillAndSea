@@ -1,3 +1,4 @@
+using Tangzx.ABSystem;
 using UnityEngine;
 public class FlyToPlayer : MonoBehaviour
 {
@@ -15,8 +16,11 @@ public class FlyToPlayer : MonoBehaviour
         {
             isComplete = true;
             Messenger.Broadcast("PlayDisAppear");
-            var DisEffect = Instantiate(EffectTable.Instance.GetEffect(17));
-            DisEffect.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position + Vector3.up * 2f;
+
+            AssetBundleManager.Instance.CreatePrefab("Effects.½ð±ÒÏûÊ§", (GameObject go) =>
+            {
+                go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position + Vector3.up * 2f;
+            });
             Destroy(gameObject);
         }
     }

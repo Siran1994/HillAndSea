@@ -194,7 +194,7 @@ public class SceneCtrl : MonoBehaviour
         }       
     }
     void BossSceneSet(GameObject targetScene, Transform startPos, int skyBoxId, bool isBack = false, int BgMusicId = 1)
-    {
+    {        
         InitScene(isBack);
         targetScene.SetActive(true);
         Player.position = startPos.position;
@@ -208,7 +208,7 @@ public class SceneCtrl : MonoBehaviour
         TimeManager.DelayCallBack(2, delegate
         {
             MusicManager.Instance.PlayMusic(BgMusicId, 0);
-        });
+        });       
     }    
     public void InitScene(bool isBack = true)
     {

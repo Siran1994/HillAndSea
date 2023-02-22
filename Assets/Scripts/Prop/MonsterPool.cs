@@ -7,8 +7,9 @@ using UnityEngine;
 public class MonsterPool : ScriptableObject
 {
     [Header("基础属性")]
-    public StateType stateType;//阶段   
-    public MonsterData[] Monsters;
+    public StateType stateType;//阶段  
+    public float runSpeed;//奔跑速度  
+    public MonsterData[] Monsters;   
 }
 
 [Serializable]
@@ -21,7 +22,6 @@ public class MonsterData
     public int hp;//初始血量 
     public int atkValue;//攻击力
     public int def;//防御   
-    public float runSpeed;//奔跑速度  
     public float originalScale = 1f;//初始比例大小 
     public float gdModeScale = 4f;//吃鸡模式比例大小
     public float cameraHight; //相机高度  
@@ -34,10 +34,8 @@ public class MonsterData
     [ShowAssetPreview(32, 32)]
     public Sprite BigIcon;//怪物大头
     [ShowAssetPreview(32, 32)]
-    public Sprite Mask;//怪物遮罩
-    [ShowAssetPreview(32, 32)]
-    public GameObject prefab;//模型   
-    public GameObject skill;//技能   
+    public Sprite Mask;//怪物遮罩   
+    public string skillName;//技能  
     public string skillDesc;//技能介绍
     public float skillCd;//技能CD 
     public int price;//技能价值 

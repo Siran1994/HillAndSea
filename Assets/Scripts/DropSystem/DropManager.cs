@@ -2,6 +2,7 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Tangzx.ABSystem;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -24,13 +25,7 @@ public class DropManager : MonoBehaviour
     }
     public List<EggDropItem> eggDropList = new List<EggDropItem>();
     public List<DropItem> dropItmeList = new List<DropItem>();
-    public SkillTable skillTable;
-    
-    public GameObject SkillItemPrefab;    
-    public GameObject[] BuffItemPrefab;
-
-    public GameObject DropEffect;
-    public GameObject HpEffect;
+    public SkillTable skillTable;   
 
     #region µ°µôÂä
     //¸ÅÂÊµôÂä
@@ -65,41 +60,42 @@ public class DropManager : MonoBehaviour
     }
     void CreateEgg(EggType eggType, Vector3 pos)
     {
-        var go = Instantiate(
-                        EggTable.Instance.GetEggInfo(eggType).prefab,
-                        pos,
-                        Quaternion.identity);
-        go.transform.localScale = Vector3.zero;
-        switch (eggType)
+        AssetBundleManager.Instance.CreatePrefab("DropItem." + EggTable.Instance.GetEggInfo(eggType).Eggname, (GameObject go) =>
         {
-            case EggType.ÈÛÑÒµ°:
-                go.name = "ÈÛÑÒµ°";
-                break;
-            case EggType.ÐþÚ¤µ°:
-                go.name = "ÐþÚ¤µ°";
-                break;
-            case EggType.ÁÛ¼×µ°:
-                go.name = "ÁÛ¼×µ°";
-                break;
-            case EggType.»ðÁúµ°:
-                go.name = "»ðÁúµ°";
-                break;
-            case EggType.±ÌÑ×µ°:
-                go.name = "±ÌÑ×µ°";
-                break;
-            case EggType.½á¾§µ°:
-                go.name = "½á¾§µ°";
-                break;           
-        }
-        #region ³Ô¼¦Ä£Ê½
-        if (GameManager.Instance.isGodWarMode)
-            go.transform.DOScale(Vector3.one * 40, 0.3f);
-        else
-            go.transform.DOScale(Vector3.one * 10, 0.3f);
-        #endregion
+             go.transform.position = pos;
+             go.transform.localRotation = Quaternion.identity;
+             go.transform.localScale = Vector3.zero;
+             switch (eggType)
+             {
+                 case EggType.ÈÛÑÒµ°:
+                     go.name = "ÈÛÑÒµ°";
+                     break;
+                 case EggType.ÐþÚ¤µ°:
+                     go.name = "ÐþÚ¤µ°";
+                     break;
+                 case EggType.ÁÛ¼×µ°:
+                     go.name = "ÁÛ¼×µ°";
+                     break;
+                 case EggType.»ðÁúµ°:
+                     go.name = "»ðÁúµ°";
+                     break;
+                 case EggType.±ÌÑ×µ°:
+                     go.name = "±ÌÑ×µ°";
+                     break;
+                 case EggType.½á¾§µ°:
+                     go.name = "½á¾§µ°";
+                     break;
+             }
+             #region ³Ô¼¦Ä£Ê½
+             if (GameManager.Instance.isGodWarMode)
+                 go.transform.DOScale(Vector3.one * 40, 0.3f);
+             else
+                 go.transform.DOScale(Vector3.one * 10, 0.3f);
+             #endregion
 
-        go.transform.position = pos + new Vector3(Random.Range(-2f, 2f), 1f, Random.Range(-2f, 2f));
-        Destroy(go, 30);
+             go.transform.position = pos + new Vector3(Random.Range(-2f, 2f), 1f, Random.Range(-2f, 2f));
+             Destroy(go, 30);
+         });
     }
     #endregion
 
@@ -119,43 +115,44 @@ public class DropManager : MonoBehaviour
             {
                 switch (dropItmeList[i].dropType)
                 {                   
-                    case DropType.¼¼ÄÜ://¼¼ÄÜµôÂä                                          
-                        CreateItem(DropType.¼¼ÄÜ, SkillItemPrefab, pos);
+                    case DropType.¼¼ÄÜ://¼¼ÄÜµôÂä 
+                        CreateItem(DropType.¼¼ÄÜ, "DropItem.Skill", pos);
                         break;
                     case DropType.Buff://BuffµôÂä   
                         float buffRate = Random.Range(0, 100) * 0.01f;
                         if (buffRate > 0 && buffRate <= 0.36f)
-                            CreateItem(DropType.Buff, BuffItemPrefab[0], pos);
+                            CreateItem(DropType.Buff, "DropItem.Hp", pos);
                         else if (buffRate > 0.36 && buffRate <= 0.58f)
-                            CreateItem(DropType.Buff, BuffItemPrefab[1], pos);
+                            CreateItem(DropType.Buff, "DropItem.Def", pos);
                         else if (buffRate > 0.58f && buffRate <= 0.8f)
-                            CreateItem(DropType.Buff, BuffItemPrefab[2], pos);
+                            CreateItem(DropType.Buff, "DropItem.Atk", pos);
                         else
-                            CreateItem(DropType.Buff, BuffItemPrefab[3], pos);
+                            CreateItem(DropType.Buff, "DropItem.Heart", pos);
                         break;                    
                 }
             }                
             yield return new WaitForSeconds(0.1f);
         }
     }
-    void CreateItem(DropType dropType, GameObject dropObj, Vector3 pos)
+    void CreateItem(DropType dropType, string prefabName, Vector3 pos)
     {
-        var go = Instantiate(
-                        dropObj,
-                        pos,
-                        Quaternion.identity);       
-        go.GetComponent<Drop>().dropType = dropType;
-        if (dropType == DropType.¼¼ÄÜ)
-            go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(23, skillTable.skillInfos.Length)];
-        go.transform.localScale = Vector3.zero;
-        #region ³Ô¼¦Ä£Ê½
-        if (GameManager.Instance.isGodWarMode)
-            go.transform.DOScale(Vector3.one * 4, 0.3f);
-        else
-            go.transform.DOScale(Vector3.one * 1.5f, 0.3f);
-        #endregion
-        go.transform.position = pos + new Vector3(Random.Range(-5f, 5f), 1f, Random.Range(-5f, 5f));
-        Destroy(go, 30);
+        AssetBundleManager.Instance.CreatePrefab(prefabName, (GameObject go) =>
+         {           
+             go.transform.localPosition= pos;
+             go.transform.localRotation = Quaternion.identity;
+             go.GetComponent<Drop>().dropType = dropType;
+             if (dropType == DropType.¼¼ÄÜ)
+                 go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(23, skillTable.skillInfos.Length)];
+             go.transform.localScale = Vector3.zero;
+             #region ³Ô¼¦Ä£Ê½
+             if (GameManager.Instance.isGodWarMode)
+                 go.transform.DOScale(Vector3.one * 4, 0.3f);
+             else
+                 go.transform.DOScale(Vector3.one * 1.5f, 0.3f);
+             #endregion
+             go.transform.position = pos + new Vector3(Random.Range(-5f, 5f), 1f, Random.Range(-5f, 5f));
+             Destroy(go, 30);
+         });       
     }
     #endregion
 }

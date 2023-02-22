@@ -11,8 +11,9 @@ public class SkillTable : ScriptableObject
 
 [Serializable]
 public struct SkillInfo
-{    
-    public GameObject skillPrefab;//技能 
+{
+    //public GameObject skillPrefab;//技能 
+    public string prefabName;//技能描述
     public string skillName;//技能描述
     [ShowAssetPreview(64, 64)]
     public Sprite skillIcon;//技能图标   

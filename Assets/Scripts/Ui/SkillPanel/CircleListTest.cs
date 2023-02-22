@@ -35,7 +35,7 @@ public class CircleListTest : MonoBehaviour
             skillItem.totalLockNum = DropManager.Instance.skillTable.skillInfos[i].Count;
            // skillItem.skillLv.text = "技能等级:" + (PlayerTable.Instance.lv - 10);
             skillItem.skillDesc.text = DropManager.Instance.skillTable.skillInfos[i].skillDesc;
-            skillItem.SkillInstance = DropManager.Instance.skillTable.skillInfos[i].skillPrefab;          
+            skillItem.SkillName = DropManager.Instance.skillTable.skillInfos[i].prefabName;          
             skillItem.SkillCD = DropManager.Instance.skillTable.skillInfos[i].skillCd;
             if (PlayerPrefs.HasKey(DropManager.Instance.skillTable.skillInfos[i].skillName))//获得过的技能列表
             {

@@ -1,4 +1,5 @@
 using System.Collections;
+using Tangzx.ABSystem;
 using UnityEngine;
 public class EnemyAi : BaseAi
 {
@@ -197,7 +198,7 @@ public class EnemyAi : BaseAi
                 GameManager.Instance.isGodWarMode)
                 return;
             if (Time.frameCount % 20 == 0)
-            {
+            {               
                 disDis = 50f;
                 if (Vector3.Distance(player.transform.position, transform.position) >= disDis)
                     ShowAi(false);
@@ -205,7 +206,8 @@ public class EnemyAi : BaseAi
                     ShowAi(true);
             }
         }
-    }
+    }   
+
     public void SetEnemyState(AIState state)
     {
         if (currentEnemyInfo.hp <= 0 && state != AIState.Die) return;
@@ -260,7 +262,7 @@ public class EnemyAi : BaseAi
                 SetFreeSkill(3);
                 break;
             case AIState.Escape:
-                if (navMeshAgent.enabled && gameObject.activeInHierarchy)
+                if (navMeshAgent != null)
                 {
                     navMeshAgent.speed = runSpeed;
                     float randomNum = Random.Range(10f, 20f);
@@ -346,7 +348,7 @@ public class EnemyAi : BaseAi
                 }
                 break;
             case AIState.Chase:                
-                if (GetDistanceWithTarget(DisUnit.CM, player) <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, true)*/)
+                if (GetDistanceWithTarget(DisUnit.CM, player) <= currentEnemyInfo.atkDis && CheckTargetIsForword(player.transform.position, true))
                 {                    
                     SetEnemyState(AIState.Attack);
                     return;
@@ -521,6 +523,8 @@ public class EnemyAi : BaseAi
     {
         if (isFocusPlayer && (enemyType == EnemyType.九尾|| enemyType == EnemyType.人参果树精))
             FocusPlayer();
+        if (Time.frameCount % 20 == 0)
+            ShowHpBar(player.transform.position);
     }
 
     #endregion
@@ -546,14 +550,7 @@ public class EnemyAi : BaseAi
                         break;
                     case 2://死亡自爆
                         Messenger.Broadcast("BossDie");
-                        gameObject.SetActive(false);
-                        //地衍火.SetActive(true);
-                        //AICollider.enabled = false;
-                        //AITrigger.enabled = false;
-                        //TimeManager.DelayCallBack(3, delegate
-                        // {
-                        //     AITrigger.enabled = true;
-                        // });
+                        gameObject.SetActive(false);                       
                         break;
                 }
                 isFocusPlayer = false;
@@ -586,10 +583,19 @@ public class EnemyAi : BaseAi
         SetFreeSkill(1);
         PlaySound(atk);
         if (GetDistanceWithTarget(DisUnit.CM, player) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
-        {            
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
-                   PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
-                   Quaternion.identity);
+        {
+            AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>
+            {               
+                go.transform.localPosition = PlayerCtrl.Instance._playerModelCtrl.AtkPos.position;
+                go.transform.localRotation = Quaternion.identity;
+            });
+
+            AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>
+            {
+                go.transform.localPosition = PlayerCtrl.Instance._playerModelCtrl.AtkPos.position;
+                go.transform.localRotation = Quaternion.identity;
+            });
+
             int damage = 0;
             if (GameManager.Instance.isGodWarMode)
             {

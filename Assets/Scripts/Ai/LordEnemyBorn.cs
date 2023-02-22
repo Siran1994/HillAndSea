@@ -1,6 +1,7 @@
 using NaughtyAttributes;
 using System;
 using System.Collections;
+using Tangzx.ABSystem;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -21,10 +22,8 @@ public class LordEnemyBorn : MonoBehaviour
     public float radius;
     public LordEnemyInfo enemyBorn;
     private Coroutine inits;
-    public bool isLord = true;
-
-    [ShowAssetPreview(32, 32)]
-    public GameObject EnemyPrefab;
+    public bool isLord = true;   
+    public string LordName;
     EnemyAi currentEnemyAi;    
     public void InitEnemy()
     {
@@ -72,11 +71,15 @@ public class LordEnemyBorn : MonoBehaviour
 
     void CreateEnemy(Vector3 pos)
     {
-        var go = Instantiate(EnemyPrefab, pos, Quaternion.identity);
-        currentEnemyAi = go.GetComponent<EnemyAi>();
-        go.transform.SetParent(this.transform);
-        currentEnemyAi.isLord = isLord;
-        currentEnemyAi.InitData(pos, enemyBorn);
+        AssetBundleManager.Instance.CreatePrefab("LordEnemy." + LordName, (GameObject go) =>
+        {
+            go.transform.localPosition = pos;
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.SetParent(this.transform);        
+            currentEnemyAi = go.GetComponent<EnemyAi>();           
+            currentEnemyAi.isLord = isLord;
+            currentEnemyAi.InitData(pos, enemyBorn);
+        });        
     }
 
     void RecycleOrSetFreeEnemy(bool isSetFree)

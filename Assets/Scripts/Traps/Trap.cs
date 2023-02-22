@@ -1,12 +1,13 @@
 using UnityEngine;
 using DG.Tweening;
+using Tangzx.ABSystem;
 /*****************************************
-	 文件:   Trap.cs
-	 作者:   Siran
-	 日期:   2021/6/25 16:50:22
-	 功能:   Nothing
- *****************************************/
- [HelpURL("https://github.com/Siran1994")]
+文件:   Trap.cs
+作者:   Siran
+日期:   2021/6/25 16:50:22
+功能:   Nothing
+*****************************************/
+[HelpURL("https://github.com/Siran1994")]
 public class Trap : MonoBehaviour
 {
     new Rigidbody rigidbody;
@@ -38,9 +39,13 @@ public class Trap : MonoBehaviour
             if (PlayerCtrl.Instance.isDie == false)
             {
                 CameraPlay.EarthQuakeShake(1.2f, 20, 2);
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
-              new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
-              Quaternion.identity);
+                AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>//攻击出血特效
+                {
+                    go.transform.localPosition = 
+                    new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward;
+                    go.transform.localRotation = Quaternion.identity;
+                });
+
                 PlayerCtrl.Instance.UpdatePlayerHp(999999);
             }
         }
@@ -48,8 +53,8 @@ public class Trap : MonoBehaviour
         {
             isDown = true;          
             MusicManager.Instance.PlaySound(19);          
-            CameraPlay.EarthQuakeShake(1.2f, 20, 2);
-            rigidbody.isKinematic = true;
+            CameraPlay.EarthQuakeShake(1.2f, 20, 2);           
+            rigidbody.velocity = Vector3.zero;
             rigidbody.useGravity = false;
             SmokeEffect.SetActive(true);
         }

@@ -43,7 +43,5 @@ public struct EnemyInfo
     public int safeDistance;
     public float atkDis;   
     [ShowAssetPreview(32, 32)]
-    public Sprite headIcon;
-    [ShowAssetPreview(32, 32)]
-    public GameObject prefab;
+    public Sprite headIcon;   
 }

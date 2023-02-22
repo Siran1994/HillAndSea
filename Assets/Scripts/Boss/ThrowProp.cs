@@ -1,3 +1,4 @@
+using Tangzx.ABSystem;
 using UnityEngine;
 public enum SkillType 
 {
@@ -23,21 +24,31 @@ public class ThrowProp : MonoBehaviour
                 GameObject effect;              
                 if (skillType == SkillType.Fire)
                 {
-                    effect = Instantiate(EffectTable.Instance.GetEffect(11));                    
-                    effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
-                    effect.transform.position = targetPos;
-                    GroundFire();
+                    AssetBundleManager.Instance.CreatePrefab("Effects.FireExplosionDirectionalHR", (GameObject go) =>
+                    {
+                        effect = go;
+                        go.transform.localEulerAngles = new Vector3(-90, 0, 0);
+                        go.transform.position = targetPos;
+                        GroundFire();
+                    });
                 }
                 else if(skillType==SkillType.Poisonous)
                 {
-                    effect = Instantiate(EffectTable.Instance.GetEffect(13));                   
-                    effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
-                    effect.transform.position = targetPos;
+                    AssetBundleManager.Instance.CreatePrefab("Effects.PoisonousFog", (GameObject go) =>
+                    {
+                        effect = go;
+                        go.transform.localEulerAngles = new Vector3(-90, 0, 0);
+                        go.transform.position = targetPos;                     
+                    });
                 }
                 else if(skillType==SkillType.Stone)
                 {
-                    effect = Instantiate(EffectTable.Instance.GetEffect(10));                    
-                    effect.transform.position =new Vector3(targetPos.x,targetPos.y+1,targetPos.z);
+                    AssetBundleManager.Instance.CreatePrefab("Effects.Smoke", (GameObject go) =>
+                    {
+                        effect = go;
+                        go.transform.localEulerAngles = new Vector3(-90, 0, 0);
+                        go.transform.position = new Vector3(targetPos.x, targetPos.y + 1, targetPos.z);
+                    });                   
                 }
                 move = false;
                 indicator.CheckDamage(1);                
@@ -46,9 +57,11 @@ public class ThrowProp : MonoBehaviour
     }
     private void GroundFire()
     {
-        GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(12));      
-        groundFire.transform.localEulerAngles = new Vector3(-90,0,0);
-        groundFire.transform.position = targetPos;
+        AssetBundleManager.Instance.CreatePrefab("Effects.FireFieldHR", (GameObject go) =>
+        {           
+            go.transform.localEulerAngles = new Vector3(-90, 0, 0);
+            go.transform.position = targetPos;
+        });
     }
     public void ShotBall(SkillIndicator skillIndicator)
     {

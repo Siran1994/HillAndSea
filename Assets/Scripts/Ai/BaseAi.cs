@@ -55,6 +55,20 @@ public class BaseAi : MonoBehaviour
         TryGetComponent(out anim);
         player = GameObject.FindGameObjectWithTag("Player").gameObject;
     }
+
+    public void ShowHpBar(Vector3 target)
+    {
+        if (Vector3.Distance(target, transform.position) <= OtherSetting.Instance.CanSeeEnemy && currentEnemyInfo.hp > 0)
+        {
+            hpPanel.gameObject.SetActive(true);
+            PlayerCtrl.Instance.isAutoRecive = false;
+        }
+        else
+        {
+            hpPanel.gameObject.SetActive(false);
+            PlayerCtrl.Instance.isAutoRecive = true;
+        }            
+    }
     public Vector3 GetRandomPos(int range)//获取随机点位
     {
         var randX = Random.Range(-range, range);

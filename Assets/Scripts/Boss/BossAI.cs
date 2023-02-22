@@ -1,4 +1,5 @@
 using System.Collections;
+using Tangzx.ABSystem;
 using UnityEngine;
 
 public class BossAI : BaseAi
@@ -40,7 +41,7 @@ public class BossAI : BaseAi
         colliderPos = AICollider.center;
         if (OutDoor)
             OutDoor.SetActive(false);
-        InitData();
+       
     }
     private void InitData()
     {
@@ -50,15 +51,32 @@ public class BossAI : BaseAi
         atkTime = 0;       
         effectPosObj = transform.GetChild(2).gameObject;
         SetBossState(AIState.Idle);
-        StartCoroutine("Timer");        
-       
-        if (!skillIndicator) skillIndicator = Instantiate(EffectTable.Instance.GetEffect(1)).GetComponent<SkillIndicator>();
+        StartCoroutine("Timer");                
         scale = transform.localScale;
     }
-    private void FixedUpdate()
+
+    private void OnEnable()
+    {
+        InitData();
+        if (!skillIndicator)
+        {
+            AssetBundleManager.Instance.CreatePrefab("Effects.SkillArea", (GameObject go) =>
+            {
+                skillIndicator = go.GetComponent<SkillIndicator>();
+            });
+        }
+    }
+    private void OnDisable()
+    {
+        if (skillIndicator)
+            Destroy(skillIndicator.gameObject);
+    }
+    private void LateUpdate()
     {      
         UpdateStateInfo(); 
         if (isFocusPlayer)FocusPlayer();
+        if (Time.frameCount % 20 == 0)
+            ShowHpBar(player.transform.position);
     }
     private void CheckDizzyState()
     {
@@ -73,8 +91,12 @@ public class BossAI : BaseAi
         if (!anim.GetBool("isDizzy"))
         {
             SetBossState(AIState.Dizzy);
-            GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(5), transform);
-            groundFire.transform.localPosition = Vector3.zero;           
+
+            AssetBundleManager.Instance.CreatePrefab("Effects.Tornado", (GameObject go) =>
+            {
+                go.transform.parent = transform;
+                go.transform.localPosition = Vector3.zero;               
+            });           
         }      
     }
     public void SetBossState(AIState state)
@@ -161,8 +183,10 @@ public class BossAI : BaseAi
                 StopNaviGation();
                 anim.SetBool("isDizzy", true);
                 anim.SetBool("isWalk", false);
-                GameObject effect = Instantiate(EffectTable.Instance.GetEffect(6));
-                effect.transform.localEulerAngles = new Vector3(0, 0, -90);
+                AssetBundleManager.Instance.CreatePrefab("Effects.Dizzy", (GameObject go) =>
+                {                    
+                    go.transform.localEulerAngles = new Vector3(0, 0, -90); 
+                });
                 anim.Play("Dizzy");
                 break;
             case AIState.Hurt:
@@ -311,15 +335,33 @@ public class BossAI : BaseAi
     {      
         PlaySound(skill);
         if (enemyType == EnemyType.»ðÁú)
-            throwProp = Instantiate(EffectTable.Instance.GetEffect(7), shotPoint.transform);   
-     
+        {
+            AssetBundleManager.Instance.CreatePrefab("Effects.FireHR", (GameObject go) =>
+            {
+                go.transform.SetParent(shotPoint.transform);
+                go.transform.localPosition = Vector3.zero;
+                throwProp = go;                
+            });
+        }
         else if (enemyType == EnemyType.¾ÞÐ«)
         {
-            throwProp = Instantiate(EffectTable.Instance.GetEffect(8), shotPoint.transform);             
-            throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
+            AssetBundleManager.Instance.CreatePrefab("Effects.Poisonous", (GameObject go) =>
+            {
+                throwProp = go;
+                go.transform.SetParent(shotPoint.transform);
+                go.transform.localPosition = Vector3.zero;
+                go.GetComponent<ThrowProp>().ShotBall(skillIndicator);               
+            });
         }
         else if (enemyType == EnemyType.ÑªÔ³)
-            throwProp = Instantiate(EffectTable.Instance.GetEffect(9), shotPoint.transform);        
+        {
+            AssetBundleManager.Instance.CreatePrefab("Effects.RockCubicA", (GameObject go) =>
+            {               
+                go.transform.SetParent(shotPoint.transform);
+                go.transform.localPosition = Vector3.zero;
+                throwProp = go;
+            });
+        }
     }
     private void ThrowProp()
     {       
@@ -360,8 +402,11 @@ public class BossAI : BaseAi
 
     public void SetEffect(Vector3 vector3)
     {
-        hurtPoint.transform.position = vector3;
-        GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(0), hurtPoint.transform);
+        hurtPoint.transform.position = vector3; 
+        AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>
+        {           
+            go.transform.parent = hurtPoint.transform;
+        });
     }
 
     public void Die()
@@ -479,19 +524,22 @@ public class BossAI : BaseAi
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
         if (enemyType == EnemyType.ÑªÔ³)
         {
-            GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(10), smokePoint.transform);
-            groundFire.transform.SetParent(smokePoint);
+            AssetBundleManager.Instance.CreatePrefab("Effects.Smoke", (GameObject go) =>
+            {                
+                go.transform.parent = smokePoint.transform;
+            });
         }
         if (colliders.Length > 0)
         {
             for (int i = 0; i < colliders.Length; i++)
             {
                 if (colliders[i].CompareTag("Player"))
-                {
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
-                   new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
-                   Quaternion.identity);
-
+                {                   
+                    AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>
+                    {
+                        go.transform.localPosition = new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z);
+                        go.transform.localRotation = Quaternion.identity;
+                    });
                     int damage = 0;
                     if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
                         damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));

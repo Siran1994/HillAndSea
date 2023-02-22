@@ -25,7 +25,7 @@ public class Skill : MonoBehaviour
                 TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
                 if (SkillName == "»€—“Õ¬œ¢")
                 {
-                    SkillInstance.transform.parent = FindObjectOfType<PlayerModelCtrl>().AtkPos;
+                    SkillInstance.transform.parent = PlayerCtrl.Instance._playerModelCtrl.AtkPos;
                     SkillInstance.transform.localPosition = Vector3.zero;
                 }
             }
@@ -65,7 +65,7 @@ public class Skill : MonoBehaviour
                 TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
                 if (SkillName == "»€—“Õ¬œ¢")
                 {
-                    SkillInstance.transform.parent = FindObjectOfType<PlayerModelCtrl>().AtkPos;
+                    SkillInstance.transform.parent = PlayerCtrl.Instance._playerModelCtrl.AtkPos;
                     SkillInstance.transform.localPosition = Vector3.zero;
                 }
             }

@@ -140,14 +140,10 @@ public class PlayerTable : ScriptableObject
     public float skillCd
     {
         get { return GetMonsterData(stateType, monsterId).skillCd; }       
-    }
-    public GameObject prefab
+    }   
+    public string skillName
     {
-        get { return GetMonsterData(stateType, monsterId).prefab; }      
-    }
-    public GameObject skill
-    {
-        get { return GetMonsterData(stateType, monsterId).skill; }
+        get { return GetMonsterData(stateType, monsterId).skillName; }
     }
     public Sprite headPortrait
     {
@@ -201,7 +197,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 1;
+            lv = 50;
             exp = 0;
             maxExp = 80;
             maxHp = 100000;
@@ -221,16 +217,17 @@ public class PlayerTable : ScriptableObject
 #endif
         }
         monsterId = tmpPool.Monsters[index].monsterId;
-        hp += GetMonsterData(stateType, monsterId).hp;
-        maxHp += GetMonsterData(stateType, monsterId).hp;
-        atkValue += GetMonsterData(stateType, monsterId).atkValue;
-        def += GetMonsterData(stateType, monsterId).def;
-        runSpeed = GetMonsterData(stateType, monsterId).runSpeed;
-        originalScale = GetMonsterData(stateType, monsterId).originalScale;
-        gdModeScale = GetMonsterData(stateType, monsterId).gdModeScale;
-        cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
-        cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
-        cameraOffset = GetMonsterData(stateType, monsterId).cameraOffset;
+        MonsterData monsterData = GetMonsterData(stateType, monsterId);
+        hp += monsterData.hp;
+        maxHp += monsterData.hp;
+        atkValue += monsterData.atkValue;
+        def += monsterData.def;
+        runSpeed = tmpPool.runSpeed;           
+        originalScale = monsterData.originalScale;
+        gdModeScale = monsterData.gdModeScale;
+        cameraHight = monsterData.cameraHight;
+        cameraDis = monsterData.cameraDis;
+        cameraOffset = monsterData.cameraOffset;
         skillCD = skillCd;
         PlayerPrefs.SetInt(tmpPool.Monsters[index].name + "UnLocked", 1);        
     }   
@@ -327,8 +324,7 @@ public class PlayerTable : ScriptableObject
             return true;
         else
             return false;
-    }
-
+    }    
     public void LvUp(int lv, bool isSetExp = false)
     {
         SceneCtrl.Instance.LvEvent(lv);

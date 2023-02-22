@@ -3,7 +3,8 @@ using StarterAssets;
 using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
-using UnityEngine.SceneManagement;
+using Tangzx.ABSystem;
+using UniRx;
 
 public class PlayerCtrl : MonoBehaviour
 {
@@ -12,9 +13,7 @@ public class PlayerCtrl : MonoBehaviour
     public float RunSpeed;
     [Header("旋转速度")]
     [Range(0.0f, 0.3f)]
-    public float RotationSmoothTime = 0.12f;
-    [Header("加减速")]
-    public float SpeedChangeRate = 10.0f;
+    public float RotationSmoothTime = 0.12f;  
     [HideInInspector]
     public Transform ModelNode;
     [HideInInspector]
@@ -23,15 +22,22 @@ public class PlayerCtrl : MonoBehaviour
     public Animator _animator;
     [HideInInspector]
     public GameObject PlayerModel;
+    [HideInInspector]
     public GameObject HealthLoopEffect;
+    [HideInInspector]
     public GameObject ExperienceEffect;
+    [HideInInspector]
     public GameObject RunEffect;
     [HideInInspector]
     public GameObject _mainCamera;
     [HideInInspector]
     public OutlineEffect outlineEffect;
-    private CharacterController _controller;
-    private StarterAssetsInputs _input;
+    [HideInInspector]
+    public CharacterController _controller;
+    [HideInInspector]
+    public StarterAssetsInputs _input;
+    [HideInInspector]
+    public PlayerModelCtrl _playerModelCtrl;
     //重力
     public float Gravity = -3.5f;
     public bool Grounded = true;
@@ -43,6 +49,8 @@ public class PlayerCtrl : MonoBehaviour
     public float JumpTimeout = 0.50f;
     public float FallTimeout = 0.15f;
     // player
+    [Header("加减速")]
+    public float SpeedChangeRate = 100.0f;
     public float _speed;
     private float _animationBlend;
     private float _targetRotation = 0.0f;
@@ -52,118 +60,131 @@ public class PlayerCtrl : MonoBehaviour
     public bool canMove = true;
     public bool isDie = false;
     public bool isGod = false;
-   
-    void Awake()
-    {
-        Instance = this;       
-    }   
-    void Start()
-    {      
-        TryGetComponent(out _controller);
-        TryGetComponent(out _input);
-       
-        InitInfo();//根据玩家的选择  
-        ChangeSkill();
-    }
-    public void InitInfo(bool IsPlayScaleAni = false)
-    {        
-        RunSpeed = PlayerTable.Instance.runSpeed;     
-        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        PlayerModel.name = PlayerTable.Instance.monsterName;
-        if (PlayerModel.name == "巨鲲") 
-            PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
-        else if (PlayerModel.name == "鸡蛇兽")
-            PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
-        else if (PlayerModel.name == "烛龙")
-            PlayerModel.transform.localPosition = new Vector3(0, 0.1f, 0f);
-        else
-            PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
-
-        meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
-        if (IsPlayScaleAni)
-        {
-            Shader shader = Shader.Find("Custom/InnerGloss");
-            var PlayerMaterial = meshRenderer.sharedMaterial;
-            var oldShader = PlayerMaterial.shader;
-            PlayerMaterial.shader = shader;
-            float v = 5;
-            DOTween.To(() => v, x => v = x, 0, 2.5f)
-                .OnUpdate(delegate
-                {
-                    PlayerMaterial.SetFloat("_FresnelBright", v);
-                })
-                .OnComplete(delegate
-                {
-                    PlayerMaterial.shader = oldShader;
-                });
-            PlayerModel.transform.localScale = Vector3.zero;
-            PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
-            transform.localScale = Vector3.one;
-        }
-        else
-        {
-            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;           ;
-            transform.localScale = Vector3.one;
-        }
-           
-        _animator = PlayerModel.GetComponent<Animator>();     
-        
-        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
-        transform.rotation= SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).rotation;
-        CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
-        #region 吃鸡模式
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        {
-            if (isGDMode)
-            {                
-                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).originalScale;
-                RunSpeed = GDModeData.Instance.runSpeed;
-                transform.localScale = Vector3.one * PlayerTable.Instance.gdModeScale * 0.45f;
-            }               
-            else
-            {
-                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;                
-                RunSpeed = PlayerTable.Instance.runSpeed;
-                transform.localScale = Vector3.one;
-            }                
-        });
-        #endregion
-        CameraCtrl.Instance.CameraAdjust();           
-    }
-
     public bool isAutoRecive = false;
     float interval = 0;
-    private void Update()
+    void Awake()
     {
-        GroundedCheck();
-        if (canMove)
-            JumpAndGravity();
-        if (canMove && isDie == false)
-            Move();
-        if (isAutoRecive && PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
+        Instance = this;      
+    }    
+    void Start()
+    {
+        InitInfo();//根据玩家的选择  
+        ChangeSkill();
+        Messenger.AddListener("StartBigUp", (int index) =>
         {
-            HealthLoopEffect.SetActive(true);
-
-            interval += Time.deltaTime;
-            if (interval >= 3)
+            CameraCtrl.Instance.Follow.CameraDistance = 7f;
+            CameraCtrl.Instance.Follow.ShoulderOffset.y = 3;
+            transform.DOLocalMoveY(1f, 1);
+            transform.DOLocalRotate(new Vector3(0, 150, 0), 1);
+            transform.DOScale(Vector3.one * 1.1f, 0.2f).OnComplete(delegate
             {
-                interval = 0;
-                PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.15f);
-                if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
+                transform.DOScale(Vector3.one * 0.7f, 0.2f).OnComplete(delegate
                 {
-                    isAutoRecive = false;
-                    PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                    transform.DOScale(Vector3.one * 1.4f, 0.3f).OnComplete(delegate
+                    {
+                        transform.DOScale(Vector3.one, 0.3f).OnComplete(delegate
+                        {
+                            transform.DOScale(Vector3.one * 1.8f, 0.4f).OnComplete(delegate
+                            {
+                                TimeManager.DelayCallBack(2f, delegate
+                                {
+                                    transform.DOLocalMoveY(0f, 1).OnComplete(delegate { CameraCtrl.Instance.CameraAdjust(); });
+                                    transform.DOLocalRotate(new Vector3(0, 0, 0), 1);
+                                    transform.DOScale(Vector3.one, 1);
+                                });
+                            });
+                            CameraPlay.Radial(0.52f, 0.48f, 2f, 0.25f);
+                            CameraPlay.Zoom(0.51f, 0.5f, 2f, 0.5f);
+                        });
+                    });
+                });
+            }).SetDelay(1.1f);
+            AdsorbAllEnemy();
+        });       
+    }
+    public void InitInfo(bool IsPlayScaleAni = false)
+    { 
+        AssetBundleManager.Instance.CreatePrefab("Player." + PlayerTable.Instance.monsterId.ToString(), (GameObject go) =>
+        {
+            RunSpeed = PlayerTable.Instance.runSpeed;
+            PlayerModel = go;          
+            PlayerModel.transform.SetParent(ModelNode);
+            PlayerModel.name = PlayerTable.Instance.monsterName;
+            _animator = go.GetComponent<Animator>();
+            _playerModelCtrl = go.GetComponent<PlayerModelCtrl>();
+            if (PlayerModel.name == "巨鲲")
+                PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
+            else if (PlayerModel.name == "鸡蛇兽")
+                PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
+            else if (PlayerModel.name == "烛龙")
+                PlayerModel.transform.localPosition = new Vector3(0, 0.1f, 0f);
+            else
+                PlayerModel.transform.localPosition = new Vector3(0, -0.1f, -0.5f);
+            meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
+            if (IsPlayScaleAni)
+            {
+                Shader shader = Shader.Find("Custom/InnerGloss");
+                var PlayerMaterial = meshRenderer.sharedMaterial;
+                var oldShader = PlayerMaterial.shader;
+                PlayerMaterial.shader = shader;
+                float v = 5;
+                DOTween.To(() => v, x => v = x, 0, 2.5f)
+                    .OnUpdate(delegate
+                    {
+                        PlayerMaterial.SetFloat("_FresnelBright", v);
+                    })
+                    .OnComplete(delegate
+                    {
+                        PlayerMaterial.shader = oldShader;
+                    });
+                PlayerModel.transform.localScale = Vector3.zero;
+                PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });
+                transform.localScale = Vector3.one;
+            }
+            else
+            {
+                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale; ;
+                transform.localScale = Vector3.one;
+            }
+            if (SceneCtrl.Instance.BigScene.activeInHierarchy)
+            {
+                transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
+                transform.rotation = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).rotation;
+            }               
+            CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
+            #region 吃鸡模式
+            Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+            {
+                if (isGDMode)
+                {
+                    PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).originalScale;
+                    RunSpeed = GDModeData.Instance.runSpeed;
+                    transform.localScale = Vector3.one * PlayerTable.Instance.gdModeScale * 0.45f;
                 }
-                HUDText.Instance.Add("<color=green>+" 
-                    + (int)(PlayerTable.Instance.maxHp *OtherSetting.Instance.PlayerReceiveRate) 
-                    + "</color>", transform.position, Color.white, AniType.Recover);
-                Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-            }                       
-        }
-        else
-            HealthLoopEffect.SetActive(false);        
-    }   
-
+                else
+                {
+                    PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
+                    RunSpeed = PlayerTable.Instance.runSpeed;
+                    transform.localScale = Vector3.one;
+                }
+            });
+            #endregion
+            CameraCtrl.Instance.CameraAdjust();
+            PlayerModel.transform.localRotation = Quaternion.Euler(Vector3.zero);
+            Observable.EveryUpdate()
+              .Where(_ => _animator != null)
+              .Subscribe(_ =>
+              {
+                  if (canMove && isDie == false)
+                  {
+                      Move();
+                      JumpAndGravity();
+                      AutoRecive();
+                      GroundedCheck();
+                  }
+              }).AddTo(this);
+        });                  
+    }
     private void GroundedCheck()
     {       
         Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
@@ -187,20 +208,20 @@ public class PlayerCtrl : MonoBehaviour
         {
             _verticalVelocity += Gravity * Time.deltaTime;
         }       
-    }
-   
+    }   
+
     //移动
     private void Move()
     {
-        float targetSpeed;       
-        targetSpeed = RunSpeed;        
-        if (_input.move == Vector2.zero) targetSpeed = 0.0f;        
+        float targetSpeed;
+        targetSpeed = RunSpeed;
+        if (_input.move == Vector2.zero) targetSpeed = 0.0f;
         float currentHorizontalSpeed = new Vector3(_controller.velocity.x, 0.0f, _controller.velocity.z).magnitude;
         float speedOffset = 0.1f;
-        float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;       
+        float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;
         if (currentHorizontalSpeed < targetSpeed - speedOffset || currentHorizontalSpeed > targetSpeed + speedOffset)
-        {           
-            _speed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed * inputMagnitude, Time.deltaTime * SpeedChangeRate);           
+        {
+            _speed = Mathf.Lerp(currentHorizontalSpeed, targetSpeed * inputMagnitude, Time.deltaTime * SpeedChangeRate);
             _speed = Mathf.Round(_speed * 1000f) / 1000f;
         }
         else
@@ -212,21 +233,23 @@ public class PlayerCtrl : MonoBehaviour
         {
             _targetRotation = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg + _mainCamera.transform.eulerAngles.y;
             float rotation = Mathf.SmoothDampAngle(transform.eulerAngles.y, _targetRotation, ref _rotationVelocity, RotationSmoothTime);
-            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);           
+            transform.rotation = Quaternion.Euler(0.0f, rotation, 0.0f);
         }
         else
         {
             _animationBlend -= Time.deltaTime;
             if (_animationBlend <= 0)
                 _animationBlend = 0;
-        }        
-           
+        }
+
         Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
-       
+
+        Debug.Log(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
         _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
         _animator.SetFloat("Speed", _animationBlend);
-        _animator.SetFloat("MotionSpeed", inputMagnitude);            
+        _animator.SetFloat("MotionSpeed", inputMagnitude);
+
     }
 
     public bool SetFreeSkill = false;
@@ -301,7 +324,65 @@ public class PlayerCtrl : MonoBehaviour
             GameManager.Instance.LosePanel.SetActive(true);
         });       
     }
- 
+    //进阶吸附附近的敌人
+    void AdsorbAllEnemy()
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, 30, 1 << LayerMask.NameToLayer("Enemy"));
+        if (colliders.Length > 0)
+        {
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                if (colliders[i].CompareTag("Enemy"))
+                {
+                    var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
+                    if (currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.巨鲲 || currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.九尾)
+                        return;
+                    currentEnemyAi.navMeshAgent.enabled = false;
+                    currentEnemyAi.transform.DOMove(transform.position + Vector3.up * 1.8f, 2)
+                        .OnComplete(delegate
+                        {
+                            if (currentEnemyAi.dissolve)
+                            {
+                                currentEnemyAi.dissolve.FadeOut();
+                                currentEnemyAi.gameObject.SetActive(false);
+                            }
+                            else
+                                currentEnemyAi.gameObject.SetActive(false);
+
+                        });
+                    currentEnemyAi.hpPanel.gameObject.SetActive(false);
+                    currentEnemyAi.UpdateEnemyHp(99999);
+                    HUDText.Instance.Add("- " + 99999, colliders[i].transform.position, Color.white, AniType.Damage);
+                }
+            }
+        }
+    }
+    //自动恢复
+    void AutoRecive()
+    {
+        if (isAutoRecive && PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
+        {
+            HealthLoopEffect.SetActive(true);
+
+            interval += Time.deltaTime;
+            if (interval >= 3)
+            {
+                interval = 0;
+                PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.15f);
+                if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
+                {
+                    isAutoRecive = false;
+                    PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                }
+                HUDText.Instance.Add("<color=green>+"
+                    + (int)(PlayerTable.Instance.maxHp * OtherSetting.Instance.PlayerReceiveRate)
+                    + "</color>", transform.position, Color.white, AniType.Recover);
+                Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+            }
+        }
+        else
+            HealthLoopEffect.SetActive(false);
+    }
     private void Delay_ResetAtkCD()
     {        
         isAtkCD = true;
@@ -359,26 +440,26 @@ public class PlayerCtrl : MonoBehaviour
     public List<GameObject> SkillGoList = new List<GameObject>();
     public void EnablePlayerSkill()//检测玩家技能
     {
-        if (PlayerTable.Instance.skill)//有技能
+        if (PlayerTable.Instance.skillName != string.Empty)//有技能
         {
-            var go = Instantiate(PlayerTable.Instance.skill, PlayerModel.transform);
-            skill = go.GetComponent<Skill>();
-            go.name = skill.SkillName;
-            SkillGoList.Add(go);
-            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-            PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
-            PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
+            AssetBundleManager.Instance.CreatePrefab("Skill." + PlayerTable.Instance.skillName, (GameObject go) =>
+            {
+                go.transform.SetParent(PlayerModel.transform);
+                skill = go.GetComponent<Skill>();
+                go.name = skill.SkillName;
+                SkillGoList.Add(go);
+                PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
+                Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+                PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
+                PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
+            });
         }
         else
-        {
-            if (SceneManager.GetActiveScene().buildIndex != 1)
-                Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
-        }            
+            Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
     }
     public void ChangeSkill()//更换技能
     {
-        Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
+        Messenger.AddListener("ChangeSkill", (string skillName) =>
         {
             if (SkillGoList.Count > 0)
             {
@@ -388,11 +469,14 @@ public class PlayerCtrl : MonoBehaviour
                     SkillGoList.RemoveAt(i);
                 }
             }
-            var go = Instantiate(skillInstance, PlayerModel.transform);
-            skill = go.GetComponent<Skill>();
-            go.name = skill.SkillName;
-            SkillGoList.Add(go);
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+            AssetBundleManager.Instance.CreatePrefab("Skill." + skillName, (GameObject go) =>
+            {
+                go.transform.SetParent(PlayerModel.transform);
+                skill = go.GetComponent<Skill>();
+                go.name = skill.SkillName;
+                SkillGoList.Add(go);
+                Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+            });                     
         });
     }
     #endregion

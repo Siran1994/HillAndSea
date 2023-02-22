@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Tangzx.ABSystem;
 using UnityEngine;
 
 public class WaterRoll : MonoBehaviour
@@ -53,10 +54,12 @@ public class WaterRoll : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
-        {
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
-                            new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
-                            Quaternion.identity);
+        {            
+            AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>//¹¥»÷³öÑªÌØÐ§
+            {
+                go.transform.localPosition = new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward;
+                go.transform.localRotation = Quaternion.identity;
+            });
             int damage = 0;
             if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
                 damage = (int)(JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));

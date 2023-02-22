@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Tangzx.ABSystem;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -49,7 +50,7 @@ public class EnemyBorn : MonoBehaviour
                 if (RandomPoint(transform.position, radius, out point))
                 {
                     enemyBorn[i].count++;
-                    yield return new WaitForSeconds(0.1f);
+                    yield return new WaitForSeconds(0.2f);
                     CreateEnemy(enemyBorn[i].enemyType, point);                    
                 }
             }
@@ -86,13 +87,14 @@ public class EnemyBorn : MonoBehaviour
     }
 
     void CreateEnemy(EnemyType enemyType,Vector3 pos)
-    {       
-        var go = Instantiate(
-                        EnemyTable.Instance.GetEnemyInfo(enemyType).prefab,
-                        pos,
-                        Quaternion.identity);
-        go.transform.SetParent(this.transform);       
-        go.GetComponent<EnemyAi>().InitData(pos);
+    {
+        AssetBundleManager.Instance.CreatePrefab("Enemy."+ enemyType.ToString(), (GameObject go) =>
+        {
+            go.transform.localPosition = pos;
+            go.transform.localRotation = Quaternion.identity;
+            go.transform.SetParent(this.transform);
+            go.GetComponent<EnemyAi>().InitData(pos);
+        });       
     }
 
     void RecycleOrSetFreeEnemy(bool isSetFree)

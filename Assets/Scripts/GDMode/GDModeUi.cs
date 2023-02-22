@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Tangzx.ABSystem;
+
 public class GDModeUi : MonoBehaviour
 {
     public static GDModeUi Instance;
@@ -26,10 +28,7 @@ public class GDModeUi : MonoBehaviour
     public Image[] images;   
     [Header("淘汰和剩余")]
     public Text SurplusCountText;//剩余怪物数量
-    public Text WeedOutCountText;//淘汰怪物数量   
-    //新手引导界面
-    public GameObject UserGuidePanel;
-
+    public Text WeedOutCountText;//淘汰怪物数量 
     Coroutine inits;
     public int SurplusCount = 40;//剩余数
     public int WeedOutCount = 0;//淘汰数
@@ -145,7 +144,12 @@ public class GDModeUi : MonoBehaviour
             if (PlayerPrefs.GetInt("ShowGDGuide", 0) == 0)
             {
                 PlayerCtrl.Instance.isGod = true;
-                Instantiate(UserGuidePanel, transform);
+                AssetBundleManager.Instance.CreatePrefab("Panel.GDModeUserGuide", (GameObject go) =>
+                {
+                    go.transform.SetParent(transform);
+                    go.transform.localPosition = Vector3.zero;
+                    go.GetComponent<Image>().rectTransform.sizeDelta = Vector2.zero;
+                });
                 PlayerPrefs.SetInt("ShowGDGuide", 1);
             }
         });

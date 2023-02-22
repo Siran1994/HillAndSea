@@ -40,8 +40,7 @@ public class UICanvasControllerInput : MonoBehaviour
         SkillTip.SetActive(false);
         EvolveBtn.gameObject.SetActive(false);
         EatBtn.gameObject.SetActive(false);
-        Speed();
-        Skill();
+        Speed();      
     }
     private void Start()
     {
@@ -68,12 +67,8 @@ public class UICanvasControllerInput : MonoBehaviour
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
                 CDText.text = ((int)(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))).ToString();
-                if (PlayerPrefs.GetInt("FirstUse", 0) == 0)
-                {
-                    PlayerPrefs.SetInt("FirstUse", 1);
-                    SKillCD.gameObject.SetActive(false);
+                 SKillCD.gameObject.SetActive(false);
                     CDText.gameObject.SetActive(false);
-                }
             }
             else
             {
@@ -176,17 +171,17 @@ public class UICanvasControllerInput : MonoBehaviour
     }
     public void Skill()
     {
-        if (PlayerTable.Instance.skill)
+        if (PlayerCtrl.Instance.skill != null)
         {
             if (TmpSkillIcon != null)
                 SKillIcon.sprite = TmpSkillIcon;
             else
-                SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
+                SKillIcon.sprite = PlayerCtrl.Instance.skill.GetComponent<Skill>().SkillImg;
 
             if (TmpSkillName != null)
                 SkillName.text = TmpSkillName;
             else
-                SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
+                SkillName.text = PlayerCtrl.Instance.skill.GetComponent<Skill>().SkillName;
 
             if (GameManager.Instance.isGetDropSkill || GameManager.Instance.isGodWarMode == false)
             {

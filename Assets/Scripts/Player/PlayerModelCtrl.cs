@@ -2,46 +2,48 @@ using UnityEngine;
 using cakeslice;
 using DG.Tweening;
 using UnityEngine.SceneManagement;
+using Tangzx.ABSystem;
 
 public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
-    public float AtkRadius = 2.5f;   
-    
+    public float AtkRadius = 2.5f;      
     int addArea = 0;
     private void Start()
     {
         //检测玩家技能
         if (SceneManager.GetActiveScene().buildIndex != 1)
+        {           
             PlayerCtrl.Instance.EnablePlayerSkill();
-        #region 吃鸡模式
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        {
-            if (isGDMode)
+            #region 吃鸡模式
+            Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
             {
-                addArea = 30;
-                isIn = false;
-                PlayerCtrl.Instance.outlineEffect.enabled = false;
-                isCanEat = false;
-                Messenger.Broadcast("CanEat", false);
-                                   
-                Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);               
-            }
-            else
-            {
-                addArea = 0;
-                if (PlayerCtrl.Instance.SkillGoList.Count > 0)
+                if (isGDMode)
                 {
-                    for (int i = 0; i < PlayerCtrl.Instance.SkillGoList.Count; i++)
-                    {
-                        Destroy(PlayerCtrl.Instance.SkillGoList[i]);
-                        PlayerCtrl.Instance.SkillGoList.RemoveAt(i);
-                    }
+                    addArea = 30;
+                    isIn = false;
+                    PlayerCtrl.Instance.outlineEffect.enabled = false;
+                    isCanEat = false;
+                    Messenger.Broadcast("CanEat", false);
+
+                    Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
                 }
-                PlayerCtrl.Instance.EnablePlayerSkill();
-            }                
-        });       
-        #endregion
+                else
+                {
+                    addArea = 0;
+                    if (PlayerCtrl.Instance.SkillGoList.Count > 0)
+                    {
+                        for (int i = 0; i < PlayerCtrl.Instance.SkillGoList.Count; i++)
+                        {
+                            Destroy(PlayerCtrl.Instance.SkillGoList[i]);
+                            PlayerCtrl.Instance.SkillGoList.RemoveAt(i);
+                        }
+                    }
+                    PlayerCtrl.Instance.EnablePlayerSkill();
+                }
+            });
+            #endregion
+        }
     }  
 
     #region 帧事件
@@ -438,7 +440,7 @@ public class PlayerModelCtrl : MonoBehaviour
     #endregion   
 
     #region 展示金币特效
-    public static void ShowCoinEffect(Vector3 currentPos, Vector3 targetPos, EnemyInfo enemyInfo)
+    public void ShowCoinEffect(Vector3 currentPos, Vector3 targetPos, EnemyInfo enemyInfo)
     {
         if (enemyInfo.enemyType == EnemyType.巨蝎 ||
             enemyInfo.enemyType == EnemyType.血猿 ||
@@ -448,9 +450,11 @@ public class PlayerModelCtrl : MonoBehaviour
             enemyInfo.enemyType == EnemyType.刑天 ||
             enemyInfo.enemyType == EnemyType.人参果树精)
             return;
-        var CoinEffect = Instantiate(EffectTable.Instance.GetEffect(16));
-        CoinEffect.transform.position = currentPos + Vector3.up;
-        CoinEffect.AddComponent<FlyToPlayer>();
+        AssetBundleManager.Instance.CreatePrefab("Effects.金币球", (GameObject go) =>
+        {            
+            go.transform.position = currentPos + Vector3.up;
+            go.AddComponent<FlyToPlayer>();
+        });
         //金币公式  
         int TmpCoin = enemyInfo.lv * 5 + 30;
         //获取金币
@@ -660,7 +664,11 @@ public class PlayerModelCtrl : MonoBehaviour
         PlaySound(audioHits[Random.Range(0, 3)]);//攻击音效
         SpeedChangeAni(0.5f);//减速
         FrameFrozen(1f);//顿帧
-        Instantiate(EffectTable.Instance.GetEffect(0), AtkPos.position, Quaternion.identity);//攻击出血特效
+        AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>//攻击出血特效
+        {
+            go.transform.localPosition = AtkPos.position;
+            go.transform.localRotation = Quaternion.identity;
+        });
         chaseTarget = target;//转向目标
         isFocusEnemy = true;//开始转向
         CameraPlay.EarthQuakeShake(0.25f, 20, 0.9f);//震屏

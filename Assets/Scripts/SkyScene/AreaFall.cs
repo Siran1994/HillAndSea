@@ -1,3 +1,4 @@
+using Tangzx.ABSystem;
 using UnityEngine;
 
 public class AreaFall : MonoBehaviour
@@ -16,11 +17,14 @@ public class AreaFall : MonoBehaviour
                  SceneCtrl.Instance.SunNode.localPosition = Vector3.zero;
                  SceneCtrl.Instance.SunNode.localRotation = RestartPos.localRotation;
                  SceneCtrl.Instance.characterController.enabled = true;
-                 PlayerCtrl.Instance.canMove = true;
+                 PlayerCtrl.Instance.canMove = true;             
 
-                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
-                         new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
-                         Quaternion.identity);
+                 AssetBundleManager.Instance.CreatePrefab("Effects.Blood", (GameObject go) =>//¹¥»÷³öÑªÌØÐ§
+                 {
+                     go.transform.localPosition = new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward;
+                     go.transform.localRotation = Quaternion.identity;
+                 });
+
                  int damage = PlayerTable.Instance.maxHp / 3;
 
                  PlayerCtrl.Instance.UpdatePlayerHp(damage);

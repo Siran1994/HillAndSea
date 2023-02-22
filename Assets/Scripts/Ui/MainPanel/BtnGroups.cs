@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UniRx;
 using System;
+using Tangzx.ABSystem;
 
 public class BtnGroups : MonoBehaviour
 {
@@ -178,9 +179,11 @@ public class BtnGroups : MonoBehaviour
             Messenger.Broadcast("EnterGDScene");
             TimeManager.DelayCallBack(1,delegate
             {
-                var go = Instantiate(EffectTable.Instance.GetEffect(18));
-                go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
-                Destroy(go, 3f);
+                AssetBundleManager.Instance.CreatePrefab("Effects.开始传送", (GameObject go) =>
+                {
+                    go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
+                    Destroy(go, 3f);
+                });
                 GDSceneBtn.enabled = true;
             });
         });
@@ -191,9 +194,11 @@ public class BtnGroups : MonoBehaviour
             Messenger.Broadcast("EnterSkyScene");
             TimeManager.DelayCallBack(1, delegate
             {
-                var go = Instantiate(EffectTable.Instance.GetEffect(18));
-                go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
-                Destroy(go, 3f);
+                AssetBundleManager.Instance.CreatePrefab("Effects.开始传送", (GameObject go) =>
+                {
+                    go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
+                    Destroy(go, 3f);
+                });
                 SkySceneBtn.enabled = true;
             });
         });

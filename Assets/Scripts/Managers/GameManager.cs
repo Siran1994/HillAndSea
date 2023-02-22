@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Tangzx.ABSystem;
 using UnityEngine;
 using UnityEngine.UI;
 public class GameManager : MonoBehaviour
@@ -140,8 +141,11 @@ public class GameManager : MonoBehaviour
                 GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
             else
                 PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-           
-            Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);
+
+            AssetBundleManager.Instance.CreatePrefab("Effects.LvUp", (GameObject go) =>
+            {               
+                go.transform.parent = PlayerCtrl.Instance.ModelNode;
+            });
 
             TimeManager.DelayCallBack(0.3f, delegate
             {
@@ -168,17 +172,20 @@ public class GameManager : MonoBehaviour
         i += 1.5f;
         TimeManager.DelayCallBack(i, delegate
          {
-             var go = Instantiate(EffectTable.Instance.GetEffect(15), Parent);
-             go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
-             go.transform.localPosition = new Vector3(0, 130, 0);
-             go.transform.DOLocalMoveY(250f, 1f)                 
-                  .SetEase(Ease.InOutQuad)
-                  .OnComplete(delegate
-                  {
-                      go.GetComponent<Image>().DOFade(0, 0.5f);
-                      go.GetComponentInChildren<Text>().DOFade(0, 0.5f)
-                      .OnComplete(delegate { Destroy(go); i = 0f; });
-                  });
+             AssetBundleManager.Instance.CreatePrefab("Effects.Tips", (GameObject go) =>
+             {
+                 go.transform.SetParent(Parent);
+                 go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
+                 go.transform.localPosition = new Vector3(0, 130, 0);
+                 go.transform.DOLocalMoveY(250f, 1f)
+                      .SetEase(Ease.InOutQuad)
+                      .OnComplete(delegate
+                      {
+                          go.GetComponent<Image>().DOFade(0, 0.5f);
+                          go.GetComponentInChildren<Text>().DOFade(0, 0.5f)
+                          .OnComplete(delegate { Destroy(go); i = 0f; });
+                      });
+             });          
          });
        
     }

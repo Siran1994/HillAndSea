@@ -73,7 +73,9 @@ public class SkillIndicator : MonoBehaviour
     }
     public void CheckDamage(int value)
     {
-        gameObject.SetActive(false);
+        if (gameObject != null)
+            gameObject.SetActive(false);
+
         Collider[] colliders = Physics.OverlapSphere(transform.position, radius,1 << LayerMask.NameToLayer("Player"));       
         if (colliders.Length > 0)
         {

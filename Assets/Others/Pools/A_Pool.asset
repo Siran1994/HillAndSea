@@ -1,0 +1,157 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ee629fc909e6f94381c668fbfbc3dd0, type: 3}
+  m_Name: A_Pool
+  m_EditorClassIdentifier: 
+  stateType: 3
+  runSpeed: 8
+  Monsters:
+  - monsterId: 7
+    monsterType: 0
+    name: "\u5C71\u87F9"
+    describe: "\u5BAA\u7FFC\u4E4B\u6C34\uFF0C\u5176\u4E2D\u591A\u5C71\u87F9\uFF0C\u5176\u94B3\u5927\u53EF\u5236\u864E\u8C79\uFF0C\u591A\u6816\u6276\u4E0E\u6CBC\u6CFD\u4E4B\u5730\uFF0C\u98DF\u4E4B\u4F7F\u4EBA\u4E0D\u772F\u3002"
+    hp: 1000
+    atkValue: 150
+    def: 80
+    originalScale: 1.5
+    gdModeScale: 7
+    cameraHight: 4
+    cameraDis: 7.5
+    cameraOffset: 3.5
+    clipIcon: {fileID: 21300000, guid: adc3cbc0ece73634a90b1af02127df78, type: 3}
+    headPortrait: {fileID: 21300000, guid: 0db0c05f4d6faf045b1cfcd3142ed238, type: 3}
+    BigIcon: {fileID: 21300000, guid: a481c3b20110357498e2071359ce3cc0, type: 3}
+    Mask: {fileID: 21300000, guid: 321e96d6ab123fc48a1a3d6534bb0c61, type: 3}
+    skillName: "\u51B0\u971C\u523A\u51FB-\u5C71\u87F9"
+    skillDesc: "\u51B0\u971C\u523A\u51FB\uFF1A\u5728\u5730\u9762\u53EC\u5524\u51FA\u51B0\u523A\u88AD\u51FB\u5730\u65B9"
+    skillCd: 9
+    price: 0
+  - monsterId: 23
+    monsterType: 1
+    name: "\u767D\u733F"
+    describe: "\u8986\u4F53\u767D\u6BDB\uFF0C\u591A\u7FA4\u5C45\u4E8E\u5C71\u6797\uFF0C\u733F\u738B\u5584\u4F7F\u9053\u5177\uFF0C\u4E14\u529B\u5927\u65E0\u6BD4"
+    hp: 1400
+    atkValue: 200
+    def: 110
+    originalScale: 0.75
+    gdModeScale: 7
+    cameraHight: 4.8
+    cameraDis: 7.5
+    cameraOffset: 4.3
+    clipIcon: {fileID: 21300000, guid: 45d62d2ee89ffb84e9a6598d778b4964, type: 3}
+    headPortrait: {fileID: 21300000, guid: b0e9ee3d596a2524b87e3c422a9635a1, type: 3}
+    BigIcon: {fileID: 21300000, guid: eac15b0f3baf8104e9cfa2021146d418, type: 3}
+    Mask: {fileID: 21300000, guid: 80d80b44b6229494bbedc6ab3d05511e, type: 3}
+    skillName: "\u98CE\u5CA9\u7206-\u5DE8\u733F"
+    skillDesc: "\u98CE\u5CA9\u66B4\uFF1A\u5438\u9644\u5CA9\u77F3\uFF0C\u538B\u7F29\u7206\u70B8\uFF0C\u4F24\u5BB3\u654C\u4EBA"
+    skillCd: 11
+    price: 7000
+  - monsterId: 13
+    monsterType: 2
+    name: "\u5408\u67B3"
+    describe: "\u5C3E\u90E8\u5982\u82B1\uFF0C\u5E38\u5E38\u9690\u4E8E\u5730\u5E95\uFF0C\u7528\u5C3E\u90E8\u8BF1\u60D1\u730E\u7269\uFF0C\u7136\u540E\u53D1\u52A8\u7A81\u51FB"
+    hp: 1800
+    atkValue: 250
+    def: 130
+    originalScale: 1
+    gdModeScale: 7
+    cameraHight: 7
+    cameraDis: 9
+    cameraOffset: 4
+    clipIcon: {fileID: 21300000, guid: 73aed8e077cc6ec4ab9863d91fd5e25d, type: 3}
+    headPortrait: {fileID: 21300000, guid: d267ac2da6c4751478ba67e923bd831b, type: 3}
+    BigIcon: {fileID: 21300000, guid: 1cc16e3cd445ed042a8192d12e22dadb, type: 3}
+    Mask: {fileID: 21300000, guid: 975d4b2779c145042b5410b3062723f3, type: 3}
+    skillName: "\u9668\u661F-\u5408\u67B3"
+    skillDesc: "\u9668\u661F\uFF1A\u5411\u524D\u65B9\u53EC\u5524\u9668\u77F3\uFF0C\u5BF9\u547D\u4E2D\u654C\u4EBA\u9020\u6210\u4F24\u5BB3"
+    skillCd: 11
+    price: 10000
+  - monsterId: 10
+    monsterType: 2
+    name: "\u5F02\u866B\xB7\u8C6A\u86A3"
+    describe: "\u8C6A\u86A3\u901A\u4F53\u5982\u679C\u9AA8\u5934\u4E00\u6837\u7684\u60E8\u767D\uFF0C\u5E38\u51FA\u73B0\u4E8E\u4E71\u846C\u5C97\u4E4B\u5730\uFF0C\u5176\u6BD2\u8680\u9AA8\u7A7F\u5FC3"
+    hp: 1800
+    atkValue: 250
+    def: 130
+    originalScale: 1.5
+    gdModeScale: 7
+    cameraHight: 7
+    cameraDis: 9
+    cameraOffset: 4
+    clipIcon: {fileID: 21300000, guid: 2350a798c4d06a94e9ff61e9da8356db, type: 3}
+    headPortrait: {fileID: 21300000, guid: db3eba555823e7f468b8f5b1c94eafc7, type: 3}
+    BigIcon: {fileID: 21300000, guid: 1a4a1550f88cdc448abfb3601879ed3c, type: 3}
+    Mask: {fileID: 21300000, guid: 8c5b7b5da42de484e9987fc1ffabf86c, type: 3}
+    skillName: "\u6BD2\u7206-\u8708\u86A3"
+    skillDesc: "\u5728\u524D\u65B9\u5236\u9020\u6BD2\u6C60\u7206\u70B8\uFF0C\u9020\u6210150%\u4F24\u5BB3\uFF0C\u5E76\u5728\u539F\u5730\u7559\u4E0B\u6BD2\u6C60\uFF0C\u5BF9\u4E0A\u9762\u7684\u654C\u4EBA\u6BCF\u79D2\u9020\u6210\u653B\u51FB\u529B\u768450%\u4F24\u5BB3\uFF0C\u6301\u7EED3\u79D2"
+    skillCd: 11
+    price: 10000
+  - monsterId: 14
+    monsterType: 2
+    name: "\u6012\u718A"
+    describe: "\u6012\u718A\u4F3C\u4EBA\u76F4\u7ACB\u800C\u884C\uFF0C\u8179\u90E8\u6709\u6012\u76EE\u82B1\u7EB9\uFF0C\u80CC\u4E0A\u957F\u6709\u706B\u7EA2\u7684\u85E4\u6761\uFF0C\u559C\u6012\uFF0C\u591A\u6709\u4EBA\u8E0F\u5165\u5176\u9886\u5730\u906D\u53D7\u88AD\u51FB"
+    hp: 1800
+    atkValue: 250
+    def: 130
+    originalScale: 1
+    gdModeScale: 7
+    cameraHight: 4
+    cameraDis: 8.5
+    cameraOffset: 4
+    clipIcon: {fileID: 21300000, guid: 8849ce5f3abc3cc4b9babddf39eed4f7, type: 3}
+    headPortrait: {fileID: 21300000, guid: b3ec98f027091f446af26891a141e99a, type: 3}
+    BigIcon: {fileID: 21300000, guid: c8ea5b6b24f7f8c44bf76fd358fa6943, type: 3}
+    Mask: {fileID: 21300000, guid: 41c6824e1839ecb4682492bf665e8e77, type: 3}
+    skillName: "\u51F6\u68D8\u7A7F\u523A-\u6012\u718A"
+    skillDesc: "\u5728\u5730\u8868\u53EC\u5524\u8D64\u8272\u8346\u68D8\uFF0C\u5BF9\u5468\u56F4\u7684\u654C\u4EBA\u9020\u6210\u653B\u51FB\u529B\u7684180%\u4F24\u5BB3"
+    skillCd: 11
+    price: 10000
+  - monsterId: 40
+    monsterType: 2
+    name: "\u50B2\u9765"
+    describe: "\u4F53\u591A\u6BDB\u53D1\uFF0C\u4E3A\u51A5\u5E9C\u94A9\u9B42\u4F7F\u8005\uFF0C\u5E38\u51FA\u6CA1\u5728\u9634\u6E7F\u4E4B\u5730\uFF0C\u5E38\u6709\u9189\u6C49\u5728\u6CB3\u8FB9\u9189\u5012\u540E\u88AB\u5176\u62D6\u5165\u6CB3\u4E2D\u6DF9\u6B7B"
+    hp: 1800
+    atkValue: 250
+    def: 130
+    originalScale: 0.75
+    gdModeScale: 7
+    cameraHight: 4
+    cameraDis: 8.5
+    cameraOffset: 4
+    clipIcon: {fileID: 21300000, guid: 55451415f73c7af4ca7c15f6255ef091, type: 3}
+    headPortrait: {fileID: 21300000, guid: 38cb21b0dd7eb534c9cfa1eb804976bf, type: 3}
+    BigIcon: {fileID: 21300000, guid: d818a51e1492f0741bea68793ea2fc85, type: 3}
+    Mask: {fileID: 21300000, guid: 8c63387a36c58e349b41b66c94ff8aa5, type: 3}
+    skillName: "\u6E6E\u706D-\u50B2\u9765"
+    skillDesc: "\u5411\u524D\u53D1\u51FA\u4E09\u80A1\u9ED1\u6697\u80FD\u91CF\u51B2\u51FB\uFF0C\u6BCF\u80A1\u51B2\u51FB\u9020\u6210130%\u70B9\u4F24\u5BB3"
+    skillCd: 11
+    price: 10000
+  - monsterId: 12
+    monsterType: 3
+    name: "\u86CA\u96D5"
+    describe: "\u9E7F\u5434\u4E4B\u5C71,\u4E0A\u65E0\u8349\u6728,\u591A\u91D1\u77F3,\u6CFD\u66F4\u4E4B\u6C34,\u6C34\u4E2D\u6709\u517D\u7109,\u540D\u65E5\u86CA\u96D5"
+    hp: 2500
+    atkValue: 325
+    def: 180
+    originalScale: 1
+    gdModeScale: 7
+    cameraHight: 5.5
+    cameraDis: 8
+    cameraOffset: 3.4
+    clipIcon: {fileID: 21300000, guid: 9979ed928ffcba44c819519c8fac7458, type: 3}
+    headPortrait: {fileID: 21300000, guid: 5ed53045aed128a429531254c3fb5457, type: 3}
+    BigIcon: {fileID: 21300000, guid: 47ade5db1fab0e645afc7c190917fda7, type: 3}
+    Mask: {fileID: 21300000, guid: 3ffe80e996ef9c44fabd5cfd367fbaf7, type: 3}
+    skillName: "\u58A8\u4E91\u884C\u96E8-\u86CA\u96D5"
+    skillDesc: "\u58A8\u4E91\u884C\u96E8\uFF1A\u5236\u9020\u51E0\u9635\u6C34\u810F\u96E8\u653B\u51FB\u654C\u4EBA"
+    skillCd: 11
+    price: 15000
