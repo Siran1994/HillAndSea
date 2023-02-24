@@ -1,26 +1,11 @@
 using NaughtyAttributes;
 using System;
-using Tangzx.ABSystem;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Create EggTable", fileName = "EggTable")]
 [Serializable]
 public class EggTable : ScriptableObject
 {
-    private static EggTable instance;
-    public static EggTable Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                EggTable EggTable = (EggTable)Resources.Load("EggTable");
-                instance = EggTable;
-            }
-            return instance;
-        }
-    }   
-
     [Header("µÙ¬‰µ∞÷÷")]
     [SerializeField]
     public EggInfo[] eggInfos;

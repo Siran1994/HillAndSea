@@ -22,7 +22,7 @@ public class TaskSystem : MonoBehaviour
 
     private void Start()
     {
-        UpdateTask();        
+        TimeManager.Instance.DelayCallBack(0.3f, delegate { UpdateTask(); });              
     }  
     //任务展示
     public void SetTask(int taskId)
@@ -46,7 +46,7 @@ public class TaskSystem : MonoBehaviour
             taskTable.SetTaskState(TaskId);
             Messenger.Broadcast("ShowHudTip", taskTable.GetTaskInfo(TaskId).targetPos, false);
             //完成提示
-            TimeManager.DelayCallBack(i, delegate
+            TimeManager.Instance.DelayCallBack(i, delegate
             {
                 MusicManager.Instance.PlaySound(39);
                 GameManager.Instance
@@ -57,7 +57,7 @@ public class TaskSystem : MonoBehaviour
                    PayReward(TaskId);
                    //更新任务
                    UpdateTask();
-                  TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
+                  TimeManager.Instance.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
                   i = 0;
               });
             });
@@ -66,7 +66,7 @@ public class TaskSystem : MonoBehaviour
         {
             //更新任务
             UpdateTask();
-            TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
+            TimeManager.Instance.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
         }
     }
     //任务更新
@@ -93,7 +93,7 @@ public class TaskSystem : MonoBehaviour
             {
                 if (taskTable.taskInfos[i].isNeedPreTask == false) //没有前置任务
                 {
-                    if (PlayerTable.Instance.lv >= taskTable.taskInfos[i].lvRequest)
+                    if (DataManager.Instance.playerTable.lv >= taskTable.taskInfos[i].lvRequest)
                     {
                         taskIngInfos.Add(taskTable.taskInfos[i]);//未完成任务列表
                     }
@@ -136,9 +136,9 @@ public class TaskSystem : MonoBehaviour
     public void TaskCheck(int TaskId)
     {
         //升级任务检测
-        LvTaskCheck(TaskId, PlayerTable.Instance.lv);
+        LvTaskCheck(TaskId, DataManager.Instance.playerTable.lv);
         //进化任务检测
-        BigUpCheck(TaskId, PlayerTable.Instance.stateType);
+        BigUpCheck(TaskId, DataManager.Instance.playerTable.stateType);
         //Boss击杀任务检测
         BossKillCheck(TaskId);
     }
@@ -180,27 +180,27 @@ public class TaskSystem : MonoBehaviour
         switch (TaskId)
         {
             case 1003:
-                if (PlayerTable.Instance.stateType >= StateType.猛兽)
+                if (DataManager.Instance.playerTable.stateType >= StateType.猛兽)
                     //进阶任务
                     CheckTask(1003, 2);
                 break;
             case 1007:
-                if (PlayerTable.Instance.stateType >= StateType.荒兽)
+                if (DataManager.Instance.playerTable.stateType >= StateType.荒兽)
                     //进阶任务
                     CheckTask(1007, 6);
                 break;
             case 1010:
-                if (PlayerTable.Instance.stateType >= StateType.幻兽)
+                if (DataManager.Instance.playerTable.stateType >= StateType.幻兽)
                     //进阶任务
                     CheckTask(1010, 9);
                 break;
             case 1013:
-                if (PlayerTable.Instance.stateType >= StateType.神兽)
+                if (DataManager.Instance.playerTable.stateType >= StateType.神兽)
                     //进阶任务
                     CheckTask(1013, 12);
                 break;
             case 1016:
-                if (PlayerTable.Instance.stateType >= StateType.真灵)
+                if (DataManager.Instance.playerTable.stateType >= StateType.真灵)
                     //进阶任务
                     CheckTask(1016, 15);
                 break;
@@ -270,33 +270,33 @@ public class TaskSystem : MonoBehaviour
                         switch (info.taskRewards[i].name)
                         {
                             case "熔岩蛋":
-                                EggTable.Instance.SetEggCount("熔岩蛋", 1);
+                                DataManager.Instance.eggTable.SetEggCount("熔岩蛋", 1);
                                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,3> <color=#ffffff>熔岩蛋x1</color>!");
                                 break;
                             case "玄冥蛋":
-                                EggTable.Instance.SetEggCount("玄冥蛋", 1);
+                                DataManager.Instance.eggTable.SetEggCount("玄冥蛋", 1);
                                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,4> <color=#3073cf>玄冥蛋x1</color>!");
                                 break;
                             case "鳞甲蛋":
-                                EggTable.Instance.SetEggCount("鳞甲蛋", 1);
+                                DataManager.Instance.eggTable.SetEggCount("鳞甲蛋", 1);
                                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,5> <color=#be30cf>鳞甲蛋x1</color>!");
                                 break;
                             case "火龙蛋":
-                                EggTable.Instance.SetEggCount("火龙蛋", 1);
+                                DataManager.Instance.eggTable.SetEggCount("火龙蛋", 1);
                                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,6> <color=#e3a31b>火龙蛋x1</color>!");
                                 break;
                             case "碧炎蛋":
-                                EggTable.Instance.SetEggCount("碧炎蛋", 1);
+                                DataManager.Instance.eggTable.SetEggCount("碧炎蛋", 1);
                                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,7> <color=#e3a31b>碧炎蛋x1</color>!");
                                 break;
                             case "结晶蛋":
-                                EggTable.Instance.SetEggCount("结晶蛋", 1);
+                                DataManager.Instance.eggTable.SetEggCount("结晶蛋", 1);
                                 GameManager.Instance.ShowMissonTips("恭喜获得<t=1,8> <color=#e3a31b>结晶蛋x1</color>!");
                                 break;
                         }
                         break;
                     case TaskItemType.异兽碎片:
-                        EggTable.Instance.SetClipCount(info.taskRewards[i].name, info.taskRewards[i].count);
+                        DataManager.Instance.eggTable.SetClipCount(info.taskRewards[i].name, info.taskRewards[i].count);
                         GameManager.Instance.ShowMissonTips("恭喜获得<color=#e3a31b>" + info.taskRewards[i].name + "x" + info.taskRewards[i].count + "</color>!");
                         break;                                     
                 }

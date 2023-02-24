@@ -40,12 +40,11 @@ public class BossAI : BaseAi
         base.Awake();
         colliderPos = AICollider.center;
         if (OutDoor)
-            OutDoor.SetActive(false);
-       
+            OutDoor.SetActive(false);       
     }
     private void InitData()
     {
-        currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
+        currentEnemyInfo = DataManager.Instance.enemyTable.GetEnemyInfo(enemyType);
         hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;
         atkTime = 0;       
@@ -416,14 +415,14 @@ public class BossAI : BaseAi
         anim.Play("Die");
         StopNaviGation();
         isFocusPlayer = false;
-        TimeManager.DelayCallBack(3, delegate
+        TimeManager.Instance.DelayCallBack(3, delegate
         {
             OutDoor.SetActive(true);
         });
 
         EnemyDieEvent();
 
-        TimeManager.DelayCallBack(resetTime, delegate
+        TimeManager.Instance.DelayCallBack(resetTime, delegate
         {
             if (gameObject.activeInHierarchy)
             {                
@@ -541,10 +540,10 @@ public class BossAI : BaseAi
                         go.transform.localRotation = Quaternion.identity;
                     });
                     int damage = 0;
-                    if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                    if (currentEnemyInfo.atkValue < DataManager.Instance.playerTable.def)
                         damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
                     else
-                        damage = (int)((currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f));
+                        damage = (int)((currentEnemyInfo.atkValue - DataManager.Instance.playerTable.def) * Random.Range(0.85f, 1.15f));
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     return;
                 }

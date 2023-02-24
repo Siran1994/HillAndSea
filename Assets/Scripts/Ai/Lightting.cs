@@ -15,16 +15,16 @@ public class Lightting : MonoBehaviour
             });
 
             int damage = 0;
-            if (FoxAtk < PlayerTable.Instance.def)
+            if (FoxAtk < DataManager.Instance.playerTable.def)
                 damage = (int)(FoxAtk * Random.Range(0.85f, 1.15f));
             else
-                damage = (int)((FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
+                damage = (int)((FoxAtk - DataManager.Instance.playerTable.def) * 1 * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }
 
     void OnEnable()
     {
-        TimeManager.DelayCallBack(1.5f, delegate { gameObject.SetActive(false); });
+        TimeManager.Instance.DelayCallBack(1.5f, delegate { gameObject.SetActive(false); });
     }
 }

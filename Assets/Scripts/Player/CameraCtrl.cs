@@ -1,16 +1,12 @@
-using UnityEngine.InputSystem;
 using UnityEngine;
-using StarterAssets;
 using System.Collections;
-using DG.Tweening;
 using Cinemachine;
 
 public class CameraCtrl : MonoBehaviour
 {
 
     public static CameraCtrl Instance;
-
-    [Header("高清虚拟相机")]
+   
     [Header("跟随对象")]
     public GameObject CinemachineCameraTarget;
     [Header("上移角度")]
@@ -26,29 +22,32 @@ public class CameraCtrl : MonoBehaviour
     public float rotSpeed = 1f;
 
     [HideInInspector]
-    public StarterAssets.StarterAssetsInputs _input; 
+    public StarterAssets.StarterAssetsInputs _input;
+    [HideInInspector]
     public CinemachineVirtualCamera VirtualCamera;
+    [HideInInspector]
     public CinemachineComposer Arm;
+    [HideInInspector]
     public Cinemachine3rdPersonFollow Follow;
     [HideInInspector]
     public float _cinemachineTargetYaw;
     private float _cinemachineTargetPitch;
     private const float _threshold = 0.01f;
 
-
     private void Awake()
     {
-        Instance = this;      
-        Follow = VirtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
-        Arm = VirtualCamera.GetCinemachineComponent<CinemachineComposer>();       
+        Instance = this;             
     }
 
     private void Start()
     {
+        Follow = VirtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
+        Arm = VirtualCamera.GetCinemachineComponent<CinemachineComposer>();
+
         CameraAdjust();
 
-        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", DataManager.Instance.playerTable.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", DataManager.Instance.playerTable.cameraHight);
         VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);
 
         #region 吃鸡模式
@@ -56,9 +55,9 @@ public class CameraCtrl : MonoBehaviour
         {
             if (isGDMode)
             {
-                Follow.CameraDistance = GDModeData.Instance.CameDis;
-                Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
-                Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
+                Follow.CameraDistance = DataManager.Instance.gDModeData.CameDis;
+                Follow.ShoulderOffset.y = DataManager.Instance.gDModeData.ShoulderOffset;
+                Arm.m_TrackedObjectOffset.y = DataManager.Instance.gDModeData.ArmOffset;
             }               
             else
                 CameraAdjust();
@@ -68,11 +67,11 @@ public class CameraCtrl : MonoBehaviour
 
     public void CameraAdjust()
     {
-        Follow.CameraDistance = PlayerTable.Instance.cameraDis;
-        Follow.ShoulderOffset.y = PlayerTable.Instance.cameraHight;
-        Arm.m_TrackedObjectOffset.y = PlayerTable.Instance.cameraOffset;
-        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        Follow.CameraDistance = DataManager.Instance.playerTable.cameraDis;
+        Follow.ShoulderOffset.y = DataManager.Instance.playerTable.cameraHight;
+        Arm.m_TrackedObjectOffset.y = DataManager.Instance.playerTable.cameraOffset;
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", DataManager.Instance.playerTable.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", DataManager.Instance.playerTable.cameraHight);
     }
     private void LateUpdate()
     {

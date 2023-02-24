@@ -39,14 +39,14 @@ public class EnemyAi : BaseAi
         meshRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
         Messenger.AddListener("BossComing", delegate
         {
-            TimeManager.DelayCallBack(0.5f, delegate
+            TimeManager.Instance.DelayCallBack(0.5f, delegate
             {
                 SetEnemyState(AIState.Escape);
                 walkSpeed += 6;
                 runSpeed += 6;
                 if (anim)
                     anim.speed *= 2;
-                TimeManager.DelayCallBack(20, delegate
+                TimeManager.Instance.DelayCallBack(20, delegate
                 {
                     walkSpeed = currentWSpeed;
                     runSpeed = currentRSpeed;
@@ -61,7 +61,7 @@ public class EnemyAi : BaseAi
     float[] scales = { 1f, 1.1f, 1.2f };
     public void InitData(Vector3 pos, LordEnemyInfo enemyInfo = null)
     {
-        currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
+        currentEnemyInfo = DataManager.Instance.enemyTable.GetEnemyInfo(enemyType);
         scale = scales[Random.Range(0, scales.Length)];
         if (enemyType == EnemyType.巨鲲 || enemyType == EnemyType.九尾 || enemyType == EnemyType.刑天 || enemyType == EnemyType.人参果树精)
             scale = 1;
@@ -89,17 +89,17 @@ public class EnemyAi : BaseAi
         #region 吃鸡模式
         if (GameManager.Instance.isGodWarMode == true)
         {
-            scale = GDModeData.Instance.EnemyVolumeCount;
+            scale = DataManager.Instance.gDModeData.EnemyVolumeCount;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
             currentEnemyInfo.lv = 0;
-            currentEnemyInfo.hp = GDModeData.Instance.m_Hp;
-            currentEnemyInfo.maxHp = GDModeData.Instance.m_MaxHp;
-            currentEnemyInfo.atkValue = GDModeData.Instance.m_Atk;            
-            walkSpeed = GDModeData.Instance.walkSpeed;
-            runSpeed = GDModeData.Instance.MonsterRunSpeed;
-            currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
-            currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
-            currentEnemyInfo.atkDis = GDModeData.Instance.EnemyAtkDis;
+            currentEnemyInfo.hp = DataManager.Instance.gDModeData.m_Hp;
+            currentEnemyInfo.maxHp = DataManager.Instance.gDModeData.m_MaxHp;
+            currentEnemyInfo.atkValue = DataManager.Instance.gDModeData.m_Atk;            
+            walkSpeed = DataManager.Instance.gDModeData.walkSpeed;
+            runSpeed = DataManager.Instance.gDModeData.MonsterRunSpeed;
+            currentEnemyInfo.territorialLimits = DataManager.Instance.gDModeData.EnemyLordCircle;
+            currentEnemyInfo.safeDistance = DataManager.Instance.gDModeData.EnemyLordCircle;
+            currentEnemyInfo.atkDis = DataManager.Instance.gDModeData.EnemyAtkDis;
             if (enemyType == EnemyType.刑天)
             {
                 currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
@@ -149,7 +149,7 @@ public class EnemyAi : BaseAi
         //延迟激活
         if (currentEnemyInfo.enemyType == EnemyType.朱雀 || currentEnemyInfo.enemyType == EnemyType.玄武 || currentEnemyInfo.enemyType == EnemyType.青龙 || currentEnemyInfo.enemyType == EnemyType.白虎)
         {
-            TimeManager.DelayCallBack(3, delegate
+            TimeManager.Instance.DelayCallBack(3, delegate
              {
                  navMeshAgent.enabled = true;
                  boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
@@ -546,7 +546,7 @@ public class EnemyAi : BaseAi
                         break;
                     case 1://召唤小人参
                         狐火.SetActive(true);
-                        TimeManager.DelayCallBack(3f,delegate { 狐火.SetActive(false); });
+                        TimeManager.Instance.DelayCallBack(3f,delegate { 狐火.SetActive(false); });
                         break;
                     case 2://死亡自爆
                         Messenger.Broadcast("BossDie");
@@ -599,17 +599,17 @@ public class EnemyAi : BaseAi
             int damage = 0;
             if (GameManager.Instance.isGodWarMode)
             {
-                if (currentEnemyInfo.atkValue < GDModeData.Instance.Def)
+                if (currentEnemyInfo.atkValue < DataManager.Instance.gDModeData.Def)
                     damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
                 else
-                    damage = (int)((currentEnemyInfo.atkValue - GDModeData.Instance.Def) * Random.Range(0.85f, 1.15f));
+                    damage = (int)((currentEnemyInfo.atkValue - DataManager.Instance.gDModeData.Def) * Random.Range(0.85f, 1.15f));
             }
             else
             {
-                if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                if (currentEnemyInfo.atkValue < DataManager.Instance.playerTable.def)
                     damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
                 else
-                    damage = (int)((currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f));
+                    damage = (int)((currentEnemyInfo.atkValue - DataManager.Instance.playerTable.def) * Random.Range(0.85f, 1.15f));
             }            
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
@@ -640,9 +640,9 @@ public class EnemyAi : BaseAi
     public void HurtAnimOverEvent()//设置敌人受击类型
     {
         if (enemyType == EnemyType.刑天)
-            TimeManager.DelayCallBack(10, delegate { inHurt = false; });
+            TimeManager.Instance.DelayCallBack(10, delegate { inHurt = false; });
         else
-            TimeManager.DelayCallBack(3, delegate { inHurt = false; });             
+            TimeManager.Instance.DelayCallBack(3, delegate { inHurt = false; });             
     }
     #endregion
 
@@ -745,7 +745,7 @@ public class EnemyAi : BaseAi
             }
         }           
 
-        TimeManager.DelayCallBack(resetTime, delegate
+        TimeManager.Instance.DelayCallBack(resetTime, delegate
         {
             if (this)
             {              
@@ -770,7 +770,7 @@ public class EnemyAi : BaseAi
         });
         if (OutDoor|| SceneCtrl.Instance.GDSceneToBigSceneDoor)
         {
-            TimeManager.DelayCallBack(10, delegate
+            TimeManager.Instance.DelayCallBack(10, delegate
             {
                 if (OutDoor)
                     OutDoor.SetActive(true);
@@ -835,7 +835,7 @@ public class EnemyAi : BaseAi
 
     void AutoReceive()//自动恢复
     {
-        UpdateEnemyHp(-currentEnemyInfo.maxHp * OtherSetting.Instance.EnemyReceiveRate);       
+        UpdateEnemyHp(-currentEnemyInfo.maxHp * DataManager.Instance.otherSetting.EnemyReceiveRate);       
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");

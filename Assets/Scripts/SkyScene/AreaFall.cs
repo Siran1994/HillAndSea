@@ -25,7 +25,7 @@ public class AreaFall : MonoBehaviour
                      go.transform.localRotation = Quaternion.identity;
                  });
 
-                 int damage = PlayerTable.Instance.maxHp / 3;
+                 int damage = DataManager.Instance.playerTable.maxHp / 3;
 
                  PlayerCtrl.Instance.UpdatePlayerHp(damage);
              }

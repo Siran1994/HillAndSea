@@ -87,44 +87,44 @@ public class EggHatchPanel : MonoBehaviour
         //新手引导部分
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
-            clipIcon.sprite = EggTable.Instance.eggInfos[3].clipInfos[0].clipIcon;
+            clipIcon.sprite = DataManager.Instance.eggTable.eggInfos[3].clipInfos[0].clipIcon;
             TmpClipList.Add(clipIcon.sprite);
             clipName.text = "巨蝎";
             ShowQuality(QualityType.神话);
             int getCount = 3;
             GetCountTxt.text = "x" + getCount;
-            EggTable.Instance.SetClipCount("巨蝎", getCount);
+            DataManager.Instance.eggTable.SetClipCount("巨蝎", getCount);
             TempList.Add(getCount);
 
             if (PlayerPrefs.GetInt("巨蝎" + "UnLocked", 0) == 0)
             {
-                var currentCount = EggTable.Instance.GetClipCount("巨蝎");
-                var maxCount = EggTable.Instance.eggInfos[3].clipInfos[0].MaxCount;
+                var currentCount = DataManager.Instance.eggTable.GetClipCount("巨蝎");
+                var maxCount = DataManager.Instance.eggTable.eggInfos[3].clipInfos[0].MaxCount;
                 //collectProgress.fillAmount = currentCount / maxCount;
                 collectProgress.DOFillAmount((float)currentCount / maxCount, 1.5f);
                 collectProgressTxt.text = currentCount + "/" + maxCount;
 
                 if (currentCount > maxCount)
                 {
-                    TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[3].clipInfos[0].clipPrice;
+                    TotalCoin += (currentCount - maxCount) * DataManager.Instance.eggTable.eggInfos[3].clipInfos[0].clipPrice;
 
-                    EggTable.Instance.SetClipCount("巨蝎", -(currentCount - maxCount));
+                    DataManager.Instance.eggTable.SetClipCount("巨蝎", -(currentCount - maxCount));
                 }
             }
             else
             {
                 collectProgress.fillAmount = 1;
                 collectProgressTxt.text = "当前异兽已解锁!";
-                TotalCoin += getCount * EggTable.Instance.eggInfos[3].clipInfos[0].clipPrice;
+                TotalCoin += getCount * DataManager.Instance.eggTable.eggInfos[3].clipInfos[0].clipPrice;
             }
 
-            TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
+            TimeManager.Instance.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
             if (isOver)
             {
-                TimeManager.DelayCallBack(1.5f, delegate
+                TimeManager.Instance.DelayCallBack(1.5f, delegate
                 {
                     ShowClipList();
-                    TimeManager.DelayCallBack(1, delegate
+                    TimeManager.Instance.DelayCallBack(1, delegate
                     {
                         if (TotalCoin > 0)
                         {
@@ -135,7 +135,7 @@ public class EggHatchPanel : MonoBehaviour
                         }
                         CloseBtn.gameObject.SetActive(true);
                     });
-                    TimeManager.DelayCallBack(4f, delegate
+                    TimeManager.Instance.DelayCallBack(4f, delegate
                     {
                         Tips.gameObject.SetActive(false);
                     });
@@ -144,47 +144,47 @@ public class EggHatchPanel : MonoBehaviour
         }
         else
         {                
-            int index = Random.Range(0, EggTable.Instance.eggInfos[eggIndex].clipInfos.Length);
-            clipIcon.sprite = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipIcon;
+            int index = Random.Range(0, DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos.Length);
+            clipIcon.sprite = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipIcon;
             TmpClipList.Add(clipIcon.sprite);
 
-            var _clipName = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipName;
+            var _clipName = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipName;
             clipName.text = _clipName;
-            ShowQuality(EggTable.Instance.eggInfos[eggIndex].clipInfos[index].qualityType);
+            ShowQuality(DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].qualityType);
             int getCount = Random.Range(3, 6);//单次抽取数量3-6
             GetCountTxt.text = "x" + getCount;
-            EggTable.Instance.SetClipCount(_clipName, getCount);
+            DataManager.Instance.eggTable.SetClipCount(_clipName, getCount);
             TempList.Add(getCount);
 
             if (PlayerPrefs.GetInt(_clipName + "UnLocked", 0) == 0)
             {
-                var currentCount = EggTable.Instance.GetClipCount(_clipName);
-                var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
+                var currentCount = DataManager.Instance.eggTable.GetClipCount(_clipName);
+                var maxCount = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].MaxCount;
                 collectProgress.DOFillAmount((float)currentCount / maxCount, 1.5f);
                 //collectProgress.fillAmount = currentCount / maxCount;
                 collectProgressTxt.text = currentCount + "/" + maxCount;
 
                 if (currentCount > maxCount)
                 {
-                    TotalCoin += (currentCount - maxCount) * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+                    TotalCoin += (currentCount - maxCount) * DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipPrice;
 
-                    EggTable.Instance.SetClipCount(_clipName, -(currentCount - maxCount));
+                    DataManager.Instance.eggTable.SetClipCount(_clipName, -(currentCount - maxCount));
                 }
             }
             else
             {
                 collectProgress.fillAmount = 1;
                 collectProgressTxt.text = "当前异兽已解锁!";
-                TotalCoin += getCount * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
+                TotalCoin += getCount * DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipPrice;
             }
 
-            TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
+            TimeManager.Instance.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
             if (isOver)
             {
-                TimeManager.DelayCallBack(1.5f, delegate
+                TimeManager.Instance.DelayCallBack(1.5f, delegate
                 {
                     ShowClipList();
-                    TimeManager.DelayCallBack(1, delegate
+                    TimeManager.Instance.DelayCallBack(1, delegate
                     {
                         if (TotalCoin > 0)
                         {
@@ -196,7 +196,7 @@ public class EggHatchPanel : MonoBehaviour
                         }
                         CloseBtn.gameObject.SetActive(true);
                     });
-                    TimeManager.DelayCallBack(4f, delegate
+                    TimeManager.Instance.DelayCallBack(4f, delegate
                     {
                         Tips.gameObject.SetActive(false);
                     });

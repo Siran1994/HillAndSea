@@ -20,7 +20,7 @@ public class JuKun : MonoBehaviour
 
         bossAI.PlaySound(audioClips[0]);
 
-        TimeManager.DelayCallBack(5, delegate
+        TimeManager.Instance.DelayCallBack(5, delegate
         {
             if (isDestroy)
                 return;
@@ -29,7 +29,7 @@ public class JuKun : MonoBehaviour
                 StartCoroutine(Skill1());
             GameManager.Instance.ShowMissonTips("噬月巨鲲正在释放水龙卷攻击,请注意躲避!");
         });
-        TimeManager.DelayCallBack(35, delegate
+        TimeManager.Instance.DelayCallBack(35, delegate
         {
             if (isDestroy)
                 return;
@@ -38,7 +38,7 @@ public class JuKun : MonoBehaviour
                 StartCoroutine(Skill2());
             GameManager.Instance.ShowMissonTips("噬月巨鲲正在释放浪花冲击,请注意躲避!");
         });
-        TimeManager.DelayCallBack(45, delegate
+        TimeManager.Instance.DelayCallBack(45, delegate
         {
             if (isDestroy)
                 return;

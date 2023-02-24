@@ -33,7 +33,7 @@ public class CircleListTest : MonoBehaviour
             skillItem.skillLv.gameObject.SetActive(false);
             // 获得解锁所需要的广告次数
             skillItem.totalLockNum = DropManager.Instance.skillTable.skillInfos[i].Count;
-           // skillItem.skillLv.text = "技能等级:" + (PlayerTable.Instance.lv - 10);
+           // skillItem.skillLv.text = "技能等级:" + (DataManager.Instance.playerTable.lv - 10);
             skillItem.skillDesc.text = DropManager.Instance.skillTable.skillInfos[i].skillDesc;
             skillItem.SkillName = DropManager.Instance.skillTable.skillInfos[i].prefabName;          
             skillItem.SkillCD = DropManager.Instance.skillTable.skillInfos[i].skillCd;
@@ -69,7 +69,7 @@ public class CircleListTest : MonoBehaviour
             }
             if (skillItem.skillName.text == "潮汐旋击")
             {
-                if (PlayerTable.Instance.monsterId == MonsterId.玄武)
+                if (DataManager.Instance.playerTable.monsterId == MonsterId.玄武)
                 {
                     skillItem.EquipBtnText.text = "装备";
                     skillItem.EquipBtnImg.sprite = skillItem.Equip;
@@ -127,7 +127,7 @@ public class CircleListTest : MonoBehaviour
             }
             if (TmpRectList[i].skillName.text == "潮汐旋击")
             {
-                if (PlayerTable.Instance.monsterId == MonsterId.玄武)
+                if (DataManager.Instance.playerTable.monsterId == MonsterId.玄武)
                 {
                     TmpRectList[i].EquipBtnText.text = "装备";
                     TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equip;

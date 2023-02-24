@@ -60,7 +60,7 @@ public class DropManager : MonoBehaviour
     }
     void CreateEgg(EggType eggType, Vector3 pos)
     {
-        AssetBundleManager.Instance.CreatePrefab("DropItem." + EggTable.Instance.GetEggInfo(eggType).Eggname, (GameObject go) =>
+        AssetBundleManager.Instance.CreatePrefab("DropItem." + DataManager.Instance.eggTable.GetEggInfo(eggType).Eggname, (GameObject go) =>
         {
              go.transform.position = pos;
              go.transform.localRotation = Quaternion.identity;

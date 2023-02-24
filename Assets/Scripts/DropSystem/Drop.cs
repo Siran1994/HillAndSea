@@ -26,7 +26,7 @@ public class Drop : MonoBehaviour
         }
         TryGetComponent(out boxCollider);
         boxCollider.enabled = false;
-        TimeManager.DelayCallBack(1.5f, delegate { boxCollider.enabled = true; });
+        TimeManager.Instance.DelayCallBack(1.5f, delegate { boxCollider.enabled = true; });
     }
 
     private void CalculateAAndB()
@@ -89,27 +89,27 @@ public class Drop : MonoBehaviour
                         switch (gameObject.name)
                         {
                             case "ÈÛÑÒµ°":
-                                EggTable.Instance.SetEggCount("ÈÛÑÒµ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("ÈÛÑÒµ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,3> <color=#ffffff>ÈÛÑÒµ°x1</color>!");
                                 break;
                             case "ÐþÚ¤µ°":
-                                EggTable.Instance.SetEggCount("ÐþÚ¤µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("ÐþÚ¤µ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!");
                                 break;
                             case "ÁÛ¼×µ°":
-                                EggTable.Instance.SetEggCount("ÁÛ¼×µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("ÁÛ¼×µ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!");
                                 break;
                             case "»ðÁúµ°":
-                                EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!");
                                 break;
                             case "±ÌÑ×µ°":
-                                EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("±ÌÑ×µ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");
                                 break;
                             case "½á¾§µ°":
-                                EggTable.Instance.SetEggCount("½á¾§µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("½á¾§µ°", 1);
                                 GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!");
                                 break;
                         }
@@ -125,7 +125,7 @@ public class Drop : MonoBehaviour
                         {
                             GameManager.Instance.isGetDropSkill = true;
                             Messenger.Broadcast("ChangeSkill", CurrentSkillInfo.prefabName);
-                            PlayerTable.Instance.skillCD = CurrentSkillInfo.skillCd;
+                            DataManager.Instance.playerTable.skillCD = CurrentSkillInfo.skillCd;
                             Destroy(gameObject);                            
                         });
                         return;
@@ -138,37 +138,37 @@ public class Drop : MonoBehaviour
                         {
                             case "Hp(Clone)":                              
                                 MusicManager.Instance.PlaySound(30);
-                                HUDText.Instance.Add("<color=#53c45b>ÑªÁ¿+" + GDModeData.Instance.addHp + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);
-                                if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
+                                HUDText.Instance.Add("<color=#53c45b>ÑªÁ¿+" + DataManager.Instance.gDModeData.addHp + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);
+                                if (DataManager.Instance.gDModeData.Hp < DataManager.Instance.gDModeData.MaxHp)
                                 {
-                                    GDModeData.Instance.Hp += GDModeData.Instance.addHp;
-                                    if (GDModeData.Instance.Hp > GDModeData.Instance.MaxHp)
-                                        GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
+                                    DataManager.Instance.gDModeData.Hp += DataManager.Instance.gDModeData.addHp;
+                                    if (DataManager.Instance.gDModeData.Hp > DataManager.Instance.gDModeData.MaxHp)
+                                        DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
                                     Messenger.Broadcast("UpdatePlayerHp"); //¸üÐÂÍæ¼ÒÐÅÏ¢
                                 }                                                              
                                 break;
                             case "Def(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 2);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1b83e>·ÀÓù+" + GDModeData.Instance.addDef + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);                               
-                                GDModeData.Instance.Def += GDModeData.Instance.addDef;                              
+                                HUDText.Instance.Add("<color=#f1b83e>·ÀÓù+" + DataManager.Instance.gDModeData.addDef + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);                               
+                                DataManager.Instance.gDModeData.Def += DataManager.Instance.gDModeData.addDef;                              
                                 break;
                             case "Atk(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 0);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1783e>¹¥»÷+" + GDModeData.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);                               
-                                GDModeData.Instance.Atk += GDModeData.Instance.addAtk;                               
+                                HUDText.Instance.Add("<color=#f1783e>¹¥»÷+" + DataManager.Instance.gDModeData.addAtk + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);                               
+                                DataManager.Instance.gDModeData.Atk += DataManager.Instance.gDModeData.addAtk;                               
                                 break;
                             case "Heart(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 1);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=green>ÑªÁ¿ÉÏÏÞ+" + GDModeData.Instance.addMaxHp + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);  
-                                GDModeData.Instance.MaxHp += GDModeData.Instance.addMaxHp;
-                                if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
+                                HUDText.Instance.Add("<color=green>ÑªÁ¿ÉÏÏÞ+" + DataManager.Instance.gDModeData.addMaxHp + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);  
+                                DataManager.Instance.gDModeData.MaxHp += DataManager.Instance.gDModeData.addMaxHp;
+                                if (DataManager.Instance.gDModeData.Hp < DataManager.Instance.gDModeData.MaxHp)
                                 {
-                                    GDModeData.Instance.Hp += GDModeData.Instance.addMaxHp;
-                                    if (GDModeData.Instance.Hp > GDModeData.Instance.MaxHp)
-                                        GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
+                                    DataManager.Instance.gDModeData.Hp += DataManager.Instance.gDModeData.addMaxHp;
+                                    if (DataManager.Instance.gDModeData.Hp > DataManager.Instance.gDModeData.MaxHp)
+                                        DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
                                     Messenger.Broadcast("UpdatePlayerHp"); //¸üÐÂÍæ¼ÒÐÅÏ¢
                                 }
                                 break;

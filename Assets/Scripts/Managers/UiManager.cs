@@ -111,10 +111,10 @@ public class UiManager : MonoBehaviour
         {
             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate { LevelMgr.Instance.LoadNextLv(2); });            
+            LevelMgr.Instance.LoadScene(2);                     
         });
       
-        if (PlayerPrefs.GetInt("IsShowUpdateB", 0) == 0)
+        if (PlayerPrefs.GetInt(DataManager.Instance.otherSetting.BoardKey, 0) == 0)
         {
             AssetBundleManager.Instance.CreatePrefab("Panel.UpdateBoard", (GameObject go) =>
             {
@@ -134,7 +134,7 @@ public class UiManager : MonoBehaviour
         EggAni.DOPlay();
         DrawPanel.hatchEgg.HatchEffect.SetActive(true);
        
-        HatchProgress.DOFillAmount(1, OtherSetting.Instance.HatchTime)
+        HatchProgress.DOFillAmount(1, DataManager.Instance.otherSetting.HatchTime)
             .OnUpdate(delegate 
             {
                 tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + " %";
@@ -149,7 +149,7 @@ public class UiManager : MonoBehaviour
                 DrawPanel.hatchEgg.HatchEffect.SetActive(false);
                 ShowPlayerModel(true);                
 
-                TimeManager.DelayCallBack(1f, delegate
+                TimeManager.Instance.DelayCallBack(1f, delegate
                 {
                     HatchProgress.fillAmount = 0;
                 });
@@ -161,16 +161,16 @@ public class UiManager : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
         {
-            PlayerTable.Instance.stateType = StateType.幼兽;
-            PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, Random.Range(0, PlayerTable.Instance.Y_Pool.Monsters.Length));
+            DataManager.Instance.playerTable.stateType = StateType.幼兽;
+            DataManager.Instance.playerTable.InitPlayerData(DataManager.Instance.playerTable.stateType, Random.Range(0, DataManager.Instance.playerTable.Y_Pool.Monsters.Length));
         }
-        AssetBundleManager.Instance.CreatePrefab("Player." + PlayerTable.Instance.monsterId.ToString(), (GameObject go) =>
+        AssetBundleManager.Instance.CreatePrefab("Player." + DataManager.Instance.playerTable.monsterId.ToString(), (GameObject go) =>
         {
             GameObject PlayerModel = go;
             PlayerModel.transform.SetParent(ModelNode);
             PlayerModel.transform.localRotation = Quaternion.Euler(0,0,0);
             PlayerModel.transform.localPosition = Vector3.zero;
-            PlayerModel.name = PlayerTable.Instance.monsterName;
+            PlayerModel.name = DataManager.Instance.playerTable.monsterName;
             var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
             if (IsPlayScaleAni)
             {
@@ -187,7 +187,7 @@ public class UiManager : MonoBehaviour
                     .OnComplete(delegate
                     {
                         PlayerMaterial.shader = oldShader;
-                        TimeManager.DelayCallBack(0.1f, delegate
+                        TimeManager.Instance.DelayCallBack(0.1f, delegate
                         {
                             StartGameBtn.gameObject.SetActive(true);
                         });
@@ -205,7 +205,7 @@ public class UiManager : MonoBehaviour
     public void PlayHatchSound(bool isPlay)
     {
         if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
-            audioSource.volume = OtherSetting.Instance.SoundVolume;
+            audioSource.volume = DataManager.Instance.otherSetting.SoundVolume;
         else
             audioSource.volume = 0;
         if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
@@ -225,7 +225,7 @@ public class UiManager : MonoBehaviour
 
     private void SetModelSizeAndPos(GameObject PlayerModel)
     {
-        switch (PlayerTable.Instance.monsterId)
+        switch (DataManager.Instance.playerTable.monsterId)
         {
             case MonsterId.爪蛙:
                 PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);

@@ -198,7 +198,7 @@ public class RotaryTablePanel : MonoBehaviour
 
             //todo...展示中奖物品，维护数据 --> 注意: index是索引
            // Debug.Log("恭喜您中奖，中奖物品索引是：" + index + "号");
-            TimeManager.DelayCallBack(1.5f, delegate
+            TimeManager.Instance.DelayCallBack(1.5f, delegate
              {
                  MusicManager.Instance.PlaySound(13);
                  UiManager.Instance.LuckyGetPanel.transform.localScale = Vector3.zero;

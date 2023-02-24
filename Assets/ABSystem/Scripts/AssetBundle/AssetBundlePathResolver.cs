@@ -62,6 +62,7 @@ namespace Tangzx.ABSystem
                 filePath = string.Format("file://{0}/StreamingAssets/{1}/{2}", Application.dataPath, BundleSaveDirName, path);
             else
                 filePath = string.Format("{0}/StreamingAssets/{1}/{2}", Application.dataPath, BundleSaveDirName, path);
+            Debug.Log("依赖文件地址: "+filePath);
 #elif UNITY_ANDROID
             if (forWWW)
                 filePath = string.Format("jar:file://{0}!/assets/{1}/{2}", Application.dataPath, BundleSaveDirName, path);

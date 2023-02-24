@@ -4,20 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
 public class PlayerTable : ScriptableObject
-{
-    private static PlayerTable instance;
-    public static PlayerTable Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                PlayerTable PlayerTable = (PlayerTable)Resources.Load("PlayerTable");
-                instance = PlayerTable;                
-            }
-            return instance;
-        }
-    }
+{    
     public float skillCD;
 
     public StateType stateType
@@ -197,7 +184,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 50;
+            lv = 60;
             exp = 0;
             maxExp = 80;
             maxHp = 100000;

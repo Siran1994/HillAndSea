@@ -1,5 +1,4 @@
 using DG.Tweening;
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,8 +23,8 @@ public class LoadingPanel : MonoBehaviour
     private void OnEnable()
     {
         progress.fillAmount = 0;
-        title.text = OtherSetting.Instance.Stories[Random.Range(0, OtherSetting.Instance.Stories.Length)];
-        tip.text = "Tips:" + OtherSetting.Instance.Tips[Random.Range(0, OtherSetting.Instance.Tips.Length)];        
+        title.text = DataManager.Instance.otherSetting.Stories[Random.Range(0, DataManager.Instance.otherSetting.Stories.Length)];
+        tip.text = "Tips:" + DataManager.Instance.otherSetting.Tips[Random.Range(0, DataManager.Instance.otherSetting.Tips.Length)];        
     }   
     //普通加载
     public void ShowLoadingPanel(int loadType = 1)
@@ -52,30 +51,6 @@ public class LoadingPanel : MonoBehaviour
         }
     }
 
-    //场景加载
-    public void ShowLoadingPanel(Action callBack, int loadType = 1)
-    {
-        gameObject.SetActive(true);
-        if (loadType == 1)
-        {
-            NorLoad.SetActive(true);
-            GdLoad.SetActive(false);
-            progress.fillAmount = 0;
-            BgImg.sprite = Bgs[0];
-            progress.DOFillAmount(1, 1)
-            .SetEase(Ease.Linear)
-            .OnComplete(delegate
-            {
-                callBack();                
-            });
-        }
-        else
-        {
-            NorLoad.SetActive(false);
-            GdLoad.SetActive(true);
-            BgImg.sprite = Bgs[1];
-        }
-    }
     //吃鸡加载
     int index = 1;
     public void ShowLoadingPanel(string desc, int loadType = 2)
@@ -92,7 +67,7 @@ public class LoadingPanel : MonoBehaviour
             for (int i = 0; i < HeadPortraitImgs.Length; i++)
             {
                 if (i == 0)
-                    HeadPortraitImgs[i].sprite = PlayerTable.Instance.headPortrait;
+                    HeadPortraitImgs[i].sprite = DataManager.Instance.playerTable.headPortrait;
                 else
                     HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
             }
@@ -133,8 +108,7 @@ public class LoadingPanel : MonoBehaviour
             Count.text = index + i + "/" + 40;
             yield return new WaitForSeconds(Random.Range(0.5f,0.8f));
         }
-        gameObject.SetActive(false);
-       // TimeManager.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume; });
+        gameObject.SetActive(false);      
         Init();
     }    
 

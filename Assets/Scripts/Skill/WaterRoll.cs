@@ -38,7 +38,7 @@ public class WaterRoll : MonoBehaviour
                 SkillArea.SetActive(false);
                 Skill.SetActive(true);
                 boxCollider.enabled = true;
-                TimeManager.DelayCallBack(2f, delegate
+                TimeManager.Instance.DelayCallBack(2f, delegate
                 {
                     transform.DOLocalMove(Vector3.zero, 3f).OnComplete(delegate
                     {
@@ -61,10 +61,10 @@ public class WaterRoll : MonoBehaviour
                 go.transform.localRotation = Quaternion.identity;
             });
             int damage = 0;
-            if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+            if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < DataManager.Instance.playerTable.def)
                 damage = (int)(JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
             else
-                damage = (int)((JuKun.Instance.bossAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f));
+                damage = (int)((JuKun.Instance.bossAI.currentEnemyInfo.atkValue - DataManager.Instance.playerTable.def) * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

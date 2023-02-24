@@ -51,8 +51,8 @@ public class SettingPanel : MonoBehaviour
             if (SceneManager.GetActiveScene().buildIndex != 1)
             {
                 UICanvasControllerInput.Instance.Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
-                CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-                CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+                CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", DataManager.Instance.playerTable.cameraDis);
+                CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", DataManager.Instance.playerTable.cameraHight);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);
                 GameManager.Instance.ShowMissonTips("设置已保存!");
             }           
@@ -98,8 +98,8 @@ public class SettingPanel : MonoBehaviour
             Application.targetFrameRate = 30;
         }           
         Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 2);
-        Distance.value = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-        Hight.value = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        Distance.value = PlayerPrefs.GetFloat("Distance", DataManager.Instance.playerTable.cameraDis);
+        Hight.value = PlayerPrefs.GetFloat("Hight", DataManager.Instance.playerTable.cameraHight);
         View.value = PlayerPrefs.GetFloat("View", 100);
         if (SceneManager.GetActiveScene().buildIndex != 1)
         {
@@ -181,11 +181,9 @@ public class SettingPanel : MonoBehaviour
     public void Home()
     {
         MusicManager.Instance.PlaySound(12);
-        GameManager.Instance._Popup.ShowPopup("提示", "是否回到主界面?", delegate {
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
-            {
-                LevelMgr.Instance.LoadNextLv(1);
-            });
+        GameManager.Instance._Popup.ShowPopup("提示", "是否回到主界面?", delegate
+        {
+            LevelMgr.Instance.LoadScene(1);
         }, false);
     }        
        

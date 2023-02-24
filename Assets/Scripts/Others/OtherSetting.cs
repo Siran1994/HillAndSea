@@ -6,20 +6,8 @@ using UnityEngine;
 [Serializable]
 public class OtherSetting : ScriptableObject
 {
-    private static OtherSetting instance;
-    public static OtherSetting Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                OtherSetting OtherSetting = (OtherSetting)Resources.Load("OtherSetting");
-                instance = OtherSetting;
-            }
-            return instance;
-        }
-    }
-
+    [Header("BoardKey")]
+    public string BoardKey = "abcdefghijk";
     [Header("π÷ŒÔºÏ≤‚æ‡¿Î")]
     public float CanSeeEnemy = 15f;    
     [Header("ÕÊº“∑ıµ∞ÀŸ∂»")]

@@ -173,7 +173,7 @@ namespace Tangzx.ABSystem
             }
             this.CheckDepComplete();
         }
-        string server = "http://allgame.test.efunent.com/group2/test1/AssetBundle/";
+       
         /// <summary>
         /// 其它都准备好了，加载AssetBundle
         /// 注意：这个方法只能被 AssetBundleManager 调用
@@ -185,7 +185,7 @@ namespace Tangzx.ABSystem
 #if UNITY_EDITOR
              _assetBundleSourceFile = bundleManager.pathResolver.GetBundleSourceFile(bundleName);
 #elif UNITY_ANDROID
-            _assetBundleSourceFile = server + bundleName;
+            _assetBundleSourceFile = AssetBundleManager.Instance.server + bundleName;
 #endif
             Debug.Log("当前资源地址是: " + _assetBundleSourceFile);          
             if (File.Exists(_assetBundleCachedFile))

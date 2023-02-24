@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using StarterAssets;
+using System.Collections;
 
 public class UICanvasControllerInput : MonoBehaviour
 {
@@ -32,28 +33,18 @@ public class UICanvasControllerInput : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-    }
-
-    void Init()
-    {
-        Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
-        SkillTip.SetActive(false);
-        EvolveBtn.gameObject.SetActive(false);
-        EatBtn.gameObject.SetActive(false);
-        Speed();      
-    }
+    }    
     private void Start()
     {
-        Init();
+        StartCoroutine(Init());
+    }
+    IEnumerator Init()
+    {
         #region 吃鸡模式
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        {                      
-            SkillBtn.gameObject.SetActive(!isGDMode);
-            UseText.gameObject.SetActive(isGDMode);
-        });
+        Messenger.AddListener("EnterGDMode", (bool isGDMode) => { SkillBtn.gameObject.SetActive(!isGDMode); UseText.gameObject.SetActive(isGDMode); });
         #endregion
         Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
-        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });         
+        Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });
         Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
         Messenger.AddListener("EnableSkill", (bool isHaveSkill, string skillName, Sprite skillImg) =>
         {
@@ -66,16 +57,23 @@ public class UICanvasControllerInput : MonoBehaviour
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = ((int)(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))).ToString();
-                 SKillCD.gameObject.SetActive(false);
-                    CDText.gameObject.SetActive(false);
+                CDText.text = ((int)(DataManager.Instance.playerTable.skillCD * (1 - PropData.reduceSkillCD))).ToString();
+                SKillCD.gameObject.SetActive(false);
+                CDText.gameObject.SetActive(false);
             }
             else
             {
                 tween.Rewind();
                 SkillBtn.gameObject.SetActive(false);
-            }                
-        });        
+            }
+        });
+        yield return new WaitForSeconds(0.1f);
+        Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+        SkillTip.SetActive(false);
+        EvolveBtn.gameObject.SetActive(false);
+        EatBtn.gameObject.SetActive(false);
+        Speed();
+        yield return new WaitForSeconds(0.1f);     
         RunBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -83,24 +81,24 @@ public class UICanvasControllerInput : MonoBehaviour
             PlayerCtrl.Instance.RunEffect.SetActive(true);
 
             if (GameManager.Instance.isGodWarMode)
-                PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.GdSpeed;
+                PlayerCtrl.Instance.RunSpeed = DataManager.Instance.otherSetting.GdSpeed;
             else
             {
                 var targetSpeed = PlayerCtrl.Instance.RunSpeed * 1.5f;
                 PlayerCtrl.Instance.RunSpeed = targetSpeed;
-            }              
+            }
 
             PlayerCtrl.Instance._animator.speed = 1.5f;
-            SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd)
+            SpeedCD.DOFillAmount(0, DataManager.Instance.otherSetting.SpeedCd)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {
                 RunBtn.enabled = true;
                 PlayerCtrl.Instance.RunEffect.SetActive(false);
                 if (GameManager.Instance.isGodWarMode)
-                    PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
+                    PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed;
                 else
-                    PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
+                    PlayerCtrl.Instance.RunSpeed = DataManager.Instance.playerTable.runSpeed;
                 PlayerCtrl.Instance._animator.speed = 1f;
                 Speed();
             });
@@ -121,8 +119,8 @@ public class UICanvasControllerInput : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
-            float v = PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD);
-            tween = DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
+            float v = DataManager.Instance.playerTable.skillCD * (1 - PropData.reduceSkillCD);
+            tween = DOTween.To(() => v, x => v = x, 0, DataManager.Instance.playerTable.skillCD * (1 - PropData.reduceSkillCD))
                 .SetEase(Ease.Linear)
                 .OnUpdate(delegate
                 {
@@ -133,13 +131,13 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.text = "0";
                     CDText.gameObject.SetActive(false);
                 });
-            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
-            .SetEase(Ease.Linear)            
+            SKillCD.DOFillAmount(0, DataManager.Instance.playerTable.skillCD * (1 - PropData.reduceSkillCD))
+            .SetEase(Ease.Linear)
             .OnComplete(delegate
             {
-                Skill();                
+                Skill();
             });
-        });      
+        });
         EvolveBtn.onClick.AddListener(delegate {
             PlayerCtrl.Instance.isGod = true;
             EvolveBtn.enabled = false;
@@ -151,21 +149,20 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         EatBtn.onClick.AddListener(delegate
         {
-            MusicManager.Instance.PlaySound(4);           
+            MusicManager.Instance.PlaySound(4);
             PlayerCtrl.Instance.Eat();
         });
-        TimeManager.DelayCallBack(0.05f, delegate
+        TimeManager.Instance.DelayCallBack(0.05f, delegate
         {
-            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
+            if (DataManager.Instance.playerTable.IsCanBig(DataManager.Instance.playerTable.lv))//升阶条件
                 EvolveBtn.gameObject.SetActive(true);
         });
-    }   
-
+    }
     public void Speed()
     {
         RunBtn.enabled = false;
         SpeedCD.fillAmount = 0;
-        SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed)
+        SpeedCD.DOFillAmount(1, DataManager.Instance.otherSetting.RecoverSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate { RunBtn.enabled = true; });
     }
@@ -192,7 +189,7 @@ public class UICanvasControllerInput : MonoBehaviour
             }                
 
             SkillBtn.enabled = true;          
-            CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();
+            CDText.text = (DataManager.Instance.playerTable.skillCD * (1 - PropData.reduceSkillCD)).ToString();
             SKillCD.fillAmount = 1;
             CDText.gameObject.SetActive(false);
             SKillCD.gameObject.SetActive(false);

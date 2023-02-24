@@ -65,12 +65,11 @@ public class SkillIndicator : MonoBehaviour
         }
         return pos;
     }
-
-    private void Update()
-    {
-        Debug.DrawLine(nearObj.transform.position, Vector3.down, Color.green);
-        Debug.DrawRay(nearObj.transform.position, Vector3.down, Color.green);
-    }
+    //private void Update()
+    //{
+    //    Debug.DrawLine(nearObj.transform.position, Vector3.down, Color.green);
+    //    Debug.DrawRay(nearObj.transform.position, Vector3.down, Color.green);
+    //}
     public void CheckDamage(int value)
     {
         if (gameObject != null)
@@ -83,10 +82,10 @@ public class SkillIndicator : MonoBehaviour
             for (int i = 0; i < colliders.Length; i++)
             {
                 int damage = 0;
-                if (targetAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+                if (targetAI.currentEnemyInfo.atkValue < DataManager.Instance.playerTable.def)
                     damage = (int)(targetAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
                 else
-                    damage = (int)((targetAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1.5f * Random.Range(0.85f, 1.15f));
+                    damage = (int)((targetAI.currentEnemyInfo.atkValue - DataManager.Instance.playerTable.def) * 1.5f * Random.Range(0.85f, 1.15f));
                 PlayerCtrl.Instance.UpdatePlayerHp(damage);
             }
             if (targetAI.enemyType == EnemyType.巨蝎)

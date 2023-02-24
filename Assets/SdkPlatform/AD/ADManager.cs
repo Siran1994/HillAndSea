@@ -181,7 +181,7 @@ public class ADManager : MonoBehaviour
     void logo()
     {
         logoimg.SetActive(false);
-        //if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1 && PlayerTable.Instance.lv > 5)
+        //if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1 && DataManager.Instance.playerTable.lv > 5)
         //{
         //    showInsertDelay(0.5f, 0);
         //}

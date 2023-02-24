@@ -34,7 +34,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= roleItems[1].price)
+            if (DataManager.Instance.playerTable.coin >= roleItems[1].price)
             {
                 Messenger.Broadcast("UpdateCoin", -roleItems[1].price);
                 Messenger.Broadcast("StartBigUp", roleItems[1].index);
@@ -53,7 +53,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= roleItems[2].price)
+            if (DataManager.Instance.playerTable.coin >= roleItems[2].price)
             {               
                 Messenger.Broadcast("UpdateCoin", -roleItems[2].price);                
                 Messenger.Broadcast("StartBigUp", roleItems[2].index);
@@ -110,7 +110,7 @@ public class RoleSelectPanel : MonoBehaviour
         if (ADManager._instance.isNotTapTap)
             ADManager._instance.showInsertDelay(0.8f, 13);
 
-       // TmpStateType = PlayerTable.Instance.stateType;
+       // TmpStateType = DataManager.Instance.playerTable.stateType;
 
         if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
         {
@@ -131,34 +131,34 @@ public class RoleSelectPanel : MonoBehaviour
     void InitRoleItem()
     {
         //–¬Ω¯ªØ¬ﬂº≠       
-        if (PlayerTable.Instance.lv < 20 && PlayerTable.Instance.lv >= 10)
+        if (DataManager.Instance.playerTable.lv < 20 && DataManager.Instance.playerTable.lv >= 10)
         {
-            PlayerTable.Instance.stateType = StateType.√Õ ﬁ;
-            DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
+            DataManager.Instance.playerTable.stateType = StateType.√Õ ﬁ;
+            DisPlayRoleInfo(DataManager.Instance.playerTable.M_Pool, true);
             ADManager._instance.onEvent("M_BigUp");
         }
-        if (PlayerTable.Instance.lv < 30 && PlayerTable.Instance.lv >= 20)
+        if (DataManager.Instance.playerTable.lv < 30 && DataManager.Instance.playerTable.lv >= 20)
         {
-            PlayerTable.Instance.stateType = StateType.ªƒ ﬁ;
-            DisPlayRoleInfo(PlayerTable.Instance.H_Pool, true);
+            DataManager.Instance.playerTable.stateType = StateType.ªƒ ﬁ;
+            DisPlayRoleInfo(DataManager.Instance.playerTable.H_Pool, true);
             ADManager._instance.onEvent("H_BigUp");
         }
-        if (PlayerTable.Instance.lv < 40 && PlayerTable.Instance.lv >= 30)
+        if (DataManager.Instance.playerTable.lv < 40 && DataManager.Instance.playerTable.lv >= 30)
         {
-            PlayerTable.Instance.stateType = StateType.ª√ ﬁ;
-            DisPlayRoleInfo(PlayerTable.Instance.A_Pool, true);
+            DataManager.Instance.playerTable.stateType = StateType.ª√ ﬁ;
+            DisPlayRoleInfo(DataManager.Instance.playerTable.A_Pool, true);
             ADManager._instance.onEvent("A_BigUp");
         }
-        if (PlayerTable.Instance.lv < 50 && PlayerTable.Instance.lv >= 40)
+        if (DataManager.Instance.playerTable.lv < 50 && DataManager.Instance.playerTable.lv >= 40)
         {
-            PlayerTable.Instance.stateType = StateType.…Ò ﬁ;
-            DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
+            DataManager.Instance.playerTable.stateType = StateType.…Ò ﬁ;
+            DisPlayRoleInfo(DataManager.Instance.playerTable.S_Pool, true);
             ADManager._instance.onEvent("S_BigUp");
         }
-        if (PlayerTable.Instance.lv < 60 && PlayerTable.Instance.lv >= 50)
+        if (DataManager.Instance.playerTable.lv < 60 && DataManager.Instance.playerTable.lv >= 50)
         {
-            PlayerTable.Instance.stateType = StateType.’Ê¡È;
-            DisPlayRoleInfo(PlayerTable.Instance.Z_Pool, true);
+            DataManager.Instance.playerTable.stateType = StateType.’Ê¡È;
+            DisPlayRoleInfo(DataManager.Instance.playerTable.Z_Pool, true);
             ADManager._instance.onEvent("Z_BigUp");
         }            
     }
@@ -299,22 +299,22 @@ public class RoleSelectPanel : MonoBehaviour
     }
     public void PoolSet()
     {
-        switch (PlayerTable.Instance.stateType)
+        switch (DataManager.Instance.playerTable.stateType)
         {
             case StateType.√Õ ﬁ:
-                DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                DisPlayRoleInfo(DataManager.Instance.playerTable.M_Pool);
                 break;
             case StateType.ªƒ ﬁ:
-                DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                DisPlayRoleInfo(DataManager.Instance.playerTable.H_Pool);
                 break;
             case StateType.ª√ ﬁ:
-                DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                DisPlayRoleInfo(DataManager.Instance.playerTable.A_Pool);
                 break;
             case StateType.…Ò ﬁ:
-                DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                DisPlayRoleInfo(DataManager.Instance.playerTable.S_Pool);
                 break;
             case StateType.’Ê¡È:
-                DisPlayRoleInfo(PlayerTable.Instance.Z_Pool);
+                DisPlayRoleInfo(DataManager.Instance.playerTable.Z_Pool);
                 break;
         }
     }

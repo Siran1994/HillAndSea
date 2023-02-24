@@ -45,7 +45,7 @@ public class LordAndBossPanel : MonoBehaviour
             SkyHit.SetActive(true);
             TreeBoss.SetActive(false);
             currentSelectIndex = 0;
-            if (PlayerTable.Instance.lv >= 55)
+            if (DataManager.Instance.playerTable.lv >= 55)
             {
                 NoEnterRoomBtn.SetActive(false);
                 EnterRoomBtn.gameObject.SetActive(true);               
@@ -66,7 +66,7 @@ public class LordAndBossPanel : MonoBehaviour
             SkyHit.SetActive(false);
             TreeBoss.SetActive(true);
             currentSelectIndex = 1;
-            if (PlayerTable.Instance.lv >= 60)
+            if (DataManager.Instance.playerTable.lv >= 60)
             {
                 NoEnterRoomBtn.SetActive(false);
                 EnterRoomBtn.gameObject.SetActive(true);               
@@ -130,7 +130,7 @@ public class LordAndBossPanel : MonoBehaviour
                 SkyHit.SetActive(true);
                 TreeBoss.SetActive(false);
                 currentSelectIndex = 0;
-                if (PlayerTable.Instance.lv >= 55)
+                if (DataManager.Instance.playerTable.lv >= 55)
                 {
                     NoEnterRoomBtn.SetActive(false);
                     EnterRoomBtn.gameObject.SetActive(true);
@@ -140,11 +140,11 @@ public class LordAndBossPanel : MonoBehaviour
                     NoEnterRoomBtn.SetActive(true);
                     EnterRoomBtn.gameObject.SetActive(false);
                 }
-                if (PlayerTable.Instance.lv >= 55)
+                if (DataManager.Instance.playerTable.lv >= 55)
                     GDSceneBtn.GetComponent<Image>().sprite = BtnIcons[1];
                 else
                     GDSceneBtn.GetComponent<Image>().sprite = BtnIcons[0];
-                if (PlayerTable.Instance.lv >= 60)
+                if (DataManager.Instance.playerTable.lv >= 60)
                     SkySceneBtn.GetComponent<Image>().sprite = BtnIcons[3];
                 else
                     SkySceneBtn.GetComponent<Image>().sprite = BtnIcons[2];

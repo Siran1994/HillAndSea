@@ -58,16 +58,10 @@ public class BaseAi : MonoBehaviour
 
     public void ShowHpBar(Vector3 target)
     {
-        if (Vector3.Distance(target, transform.position) <= OtherSetting.Instance.CanSeeEnemy && currentEnemyInfo.hp > 0)
-        {
+        if (Vector3.Distance(target, transform.position) <= DataManager.Instance.otherSetting.CanSeeEnemy && currentEnemyInfo.hp > 0)
             hpPanel.gameObject.SetActive(true);
-            PlayerCtrl.Instance.isAutoRecive = false;
-        }
         else
-        {
             hpPanel.gameObject.SetActive(false);
-            PlayerCtrl.Instance.isAutoRecive = true;
-        }            
     }
     public Vector3 GetRandomPos(int range)//获取随机点位
     {
@@ -156,7 +150,7 @@ public class BaseAi : MonoBehaviour
         if (clip != null && audioSource != null)
         {
             if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
-                audioSource.volume = OtherSetting.Instance.SoundVolume;
+                audioSource.volume = DataManager.Instance.otherSetting.SoundVolume;
             else
                 audioSource.volume = 0;
             if (PlayerPrefs.GetInt("SoundMute", 0) == 1)

@@ -74,11 +74,11 @@ public class BagSystem : MonoBehaviour
             switch (selectIndex)
             {
                 case 0:
-                    ItemDesc.text = EggTable.Instance.GetEggDescByName(itemName);
+                    ItemDesc.text = DataManager.Instance.eggTable.GetEggDescByName(itemName);
                     ItemGetTags.text = getTaps[0] + getTaps[4];
                     break;
                 case 1:
-                    // ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
+                    // ItemDesc.text = "集齐" + DataManager.Instance.eggTable.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
                     ItemDesc.text = "搜集指定数量即可在图鉴界面解锁'" + itemName + "'";
                     ItemGetTags.text = getTaps[0] + getTaps[2] + getTaps[4];
                     break;
@@ -175,25 +175,25 @@ public class BagSystem : MonoBehaviour
             eggList[0].GetComponent<BagItem>().itemBtn.isOn = true;
             ItemName.text = eggList[0].gameObject.name;
             ItmeIcon.sprite = eggList[0].GetComponent<BagItem>().itemIcon.sprite;
-            ItemDesc.text = EggTable.Instance.GetEggDescByName(ItemName.text);
+            ItemDesc.text = DataManager.Instance.eggTable.GetEggDescByName(ItemName.text);
             ItemGetTags.text = getTaps[0] + getTaps[4];
         }
         else
         {
-            for (int i = 0; i < EggTable.Instance.eggInfos.Length; i++)
+            for (int i = 0; i < DataManager.Instance.eggTable.eggInfos.Length; i++)
             {
-                if (EggTable.Instance.GetEggCount(EggTable.Instance.eggInfos[i].name) > 0)
+                if (DataManager.Instance.eggTable.GetEggCount(DataManager.Instance.eggTable.eggInfos[i].name) > 0)
                 {
                     var go = Instantiate(ItemGo, BagView.content);
-                    go.name = EggTable.Instance.eggInfos[i].name;
+                    go.name = DataManager.Instance.eggTable.eggInfos[i].name;
                     go.SetActive(true);
                     var item = go.GetComponent<BagItem>();
-                    item.itemIcon.sprite = EggTable.Instance.eggInfos[i].EggSmallIcon;
-                    item.qualityType = EggTable.Instance.eggInfos[i].qualityType;
+                    item.itemIcon.sprite = DataManager.Instance.eggTable.eggInfos[i].EggSmallIcon;
+                    item.qualityType = DataManager.Instance.eggTable.eggInfos[i].qualityType;
                     item.NewIcon.gameObject.SetActive(true);
                     item.itemBtn.group = BagView.content.GetComponent<ToggleGroup>();
                    
-                    item.itemCount.text = EggTable.Instance.GetEggCount(EggTable.Instance.eggInfos[i].name).ToString();
+                    item.itemCount.text = DataManager.Instance.eggTable.GetEggCount(DataManager.Instance.eggTable.eggInfos[i].name).ToString();
                     eggList.Add(go);
                 }
             }
@@ -202,7 +202,7 @@ public class BagSystem : MonoBehaviour
                 eggList[0].GetComponent<BagItem>().itemBtn.isOn = true;
                 ItemName.text = eggList[0].gameObject.name;
                 ItmeIcon.sprite = eggList[0].GetComponent<BagItem>().itemIcon.sprite;
-                ItemDesc.text = EggTable.Instance.GetEggDescByName(ItemName.text);
+                ItemDesc.text = DataManager.Instance.eggTable.GetEggDescByName(ItemName.text);
                 ItemGetTags.text = getTaps[0] + getTaps[4];
             }
         }
@@ -232,28 +232,28 @@ public class BagSystem : MonoBehaviour
             ItemName.text = clipList[0].gameObject.name;
             ItmeIcon.sprite = clipList[0].GetComponent<BagItem>().itemIcon.sprite;
             ItemDesc.text = "搜集指定数量即可在图鉴界面解锁'" + ItemName.text + "'";
-           // ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
+           // ItemDesc.text = "集齐" + DataManager.Instance.eggTable.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
             ItemGetTags.text = getTaps[0] + getTaps[2] + getTaps[4];
         }
         else
         {
-            for (int i = 0; i < EggTable.Instance.eggInfos.Length; i++)
+            for (int i = 0; i < DataManager.Instance.eggTable.eggInfos.Length; i++)
             {
-                for (int j = 0; j < EggTable.Instance.eggInfos[i].clipInfos.Length; j++)
+                for (int j = 0; j < DataManager.Instance.eggTable.eggInfos[i].clipInfos.Length; j++)
                 {
-                    if (EggTable.Instance.GetClipCount(EggTable.Instance.eggInfos[i].clipInfos[j].clipName) >0)
+                    if (DataManager.Instance.eggTable.GetClipCount(DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipName) >0)
                     {
                         var go = Instantiate(ItemGo, BagView.content);
-                        go.name = EggTable.Instance.eggInfos[i].clipInfos[j].clipName;
+                        go.name = DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipName;
                         go.SetActive(true);
                         var item = go.GetComponent<BagItem>();
-                        item.itemIcon.sprite = EggTable.Instance.eggInfos[i].clipInfos[j].clipIcon;
-                        item.NeedCount = EggTable.Instance.eggInfos[i].clipInfos[j].MaxCount;
-                        item.qualityType = EggTable.Instance.eggInfos[i].clipInfos[j].qualityType;
+                        item.itemIcon.sprite = DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipIcon;
+                        item.NeedCount = DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].MaxCount;
+                        item.qualityType = DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].qualityType;
                         item.clipIcon.gameObject.SetActive(true);
                         item.NewIcon.gameObject.SetActive(true);
                         item.itemBtn.group = BagView.content.GetComponent<ToggleGroup>();
-                        item.itemCount.text = EggTable.Instance.GetClipCount(EggTable.Instance.eggInfos[i].clipInfos[j].clipName).ToString();
+                        item.itemCount.text = DataManager.Instance.eggTable.GetClipCount(DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipName).ToString();
                         clipList.Add(go);
                     }
                 }               
@@ -264,7 +264,7 @@ public class BagSystem : MonoBehaviour
                 ItemName.text = clipList[0].gameObject.name;
                 ItmeIcon.sprite = clipList[0].GetComponent<BagItem>().itemIcon.sprite;
                 ItemDesc.text = "搜集指定数量即可在图鉴界面解锁'" + ItemName.text + "'";
-                //ItemDesc.text = "集齐" + EggTable.Instance.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
+                //ItemDesc.text = "集齐" + DataManager.Instance.eggTable.GetClipMaxCountByName(ItemName.text) + "个碎片可解锁该异兽";
                 ItemGetTags.text = getTaps[0] + getTaps[2] + getTaps[4];
             }
         }

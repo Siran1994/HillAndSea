@@ -20,6 +20,8 @@ namespace Tangzx.ABSystem
 
     public class AssetBundleManager : MonoBehaviour
     {
+        public string server = "http://allgame.test.efunent.com/group2/test1/AssetBundle/";
+
         public static Version version = new Version(0, 1, 0);
         public static AssetBundleManager Instance;
         public static string NAME = "AssetBundleManager";
@@ -156,14 +158,13 @@ namespace Tangzx.ABSystem
             if (_initCallback != null)
                 _initCallback();
             _initCallback = null;
-        }
-
+        }      
         IEnumerator LoadDepInfo()
         {
-            string depFile = string.Format("{0}/{1}", pathResolver.BundleCacheDir, pathResolver.DependFileName);
+             string depFile = string.Format("{0}/{1}", pathResolver.BundleCacheDir, pathResolver.DependFileName);            
             //编辑器模式下测试AB_MODE，直接读取
 #if UNITY_EDITOR
-            depFile = pathResolver.GetBundleSourceFile(pathResolver.DependFileName, false);
+             depFile = pathResolver.GetBundleSourceFile(pathResolver.DependFileName, false);
 #endif
 
             if (File.Exists(depFile))
@@ -174,7 +175,8 @@ namespace Tangzx.ABSystem
             }
             else
             {
-                string srcURL = pathResolver.GetBundleSourceFile(pathResolver.DependFileName);
+                //string srcURL = pathResolver.GetBundleSourceFile(pathResolver.DependFileName);
+                string srcURL = server + pathResolver.DependFileName;
                 WWW w = new WWW(srcURL);
                 yield return w;
 
@@ -187,7 +189,7 @@ namespace Tangzx.ABSystem
                 {
                     Debug.LogError(string.Format("{0} not exist!", depFile));
                 }
-		w.Dispose();
+                w.Dispose();
             }
             this.InitComplete();
         }

@@ -33,7 +33,7 @@ public class SkillDamage : MonoBehaviour
         }        
         #endregion
         if (isDelay)
-            TimeManager.DelayCallBack(delayTime, delegate { SkillDamageCheck(damageRate); });
+            TimeManager.Instance.DelayCallBack(delayTime, delegate { SkillDamageCheck(damageRate); });
         else
             SkillDamageCheck(damageRate);
     }
@@ -70,7 +70,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                    var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
+                    var damage = DataManager.Instance.playerTable.atkValue * DataManager.Instance.playerTable.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
                     tmpBossAI.UpdateEnemyHp(damage);
@@ -100,9 +100,9 @@ public class SkillDamage : MonoBehaviour
                     #region 吃鸡模式
                     float damage = 0;
                     if (GameManager.Instance.isGodWarMode)
-                        damage = GDModeData.Instance.Atk * GDModeData.Instance.SkillDamageRate * Random.Range(0.85f, 1.15f) * rate;
+                        damage = DataManager.Instance.gDModeData.Atk * DataManager.Instance.gDModeData.SkillDamageRate * Random.Range(0.85f, 1.15f) * rate;
                     else
-                        damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
+                        damage = DataManager.Instance.playerTable.atkValue * DataManager.Instance.playerTable.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     #endregion
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
@@ -121,7 +121,7 @@ public class SkillDamage : MonoBehaviour
                             else
                             {                                
                                 Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo);
-                                TimeManager.DelayCallBack(1.5f, delegate
+                                TimeManager.Instance.DelayCallBack(1.5f, delegate
                                 {
                                     if (CurrentEnemy.dissolve)
                                     {
@@ -132,7 +132,7 @@ public class SkillDamage : MonoBehaviour
                                     else
                                         Destroy(CurrentEnemy.gameObject, 1);
                                     DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
-                                    TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
+                                    TimeManager.Instance.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
                                 });
                             }                            
                         }
@@ -182,7 +182,7 @@ public class SkillDamage : MonoBehaviour
                                     CurrentEnemy.hpPanel.gameObject.SetActive(false);
                                     break;
                                 case EnemyType.人参果树精:
-                                    TimeManager.DelayCallBack(6f, delegate
+                                    TimeManager.Instance.DelayCallBack(6f, delegate
                                     {
                                         ADManager._instance.onEvent("TreeBossDie");
                                         GameManager.Instance.ShowMissonTips("成功击败<color=#ffff00>不死菩提树</color>!");
@@ -197,7 +197,7 @@ public class SkillDamage : MonoBehaviour
                         }
                         #endregion
                     }
-                    TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });                   
+                    TimeManager.Instance.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });                   
                 }
             }
         }
@@ -224,7 +224,7 @@ public class SkillDamage : MonoBehaviour
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.tweenAnimation.DOPlay();
                         DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
-                        TimeManager.DelayCallBack(0.5f, delegate
+                        TimeManager.Instance.DelayCallBack(0.5f, delegate
                         {   
                             colliders[0].gameObject.SetActive(false);                           
                             return;
@@ -233,7 +233,7 @@ public class SkillDamage : MonoBehaviour
                     else
                     {  
                         CurrentEgg.count -= 1;
-                        CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / OtherSetting.Instance.EggMaxCount);
+                        CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.otherSetting.EggMaxCount);
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.tweenAnimation.DOPlay();
@@ -264,7 +264,7 @@ public class SkillDamage : MonoBehaviour
                     var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
                     CurrentTrap.count -= 1;
                     PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
-                    CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);
+                    CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / DataManager.Instance.otherSetting.DragonFootCount);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     HUDText.Instance.Add("-1", colliders[0].transform.position, Color.white, AniType.Damage);
                     if (CurrentTrap.count <= 0)
@@ -273,13 +273,13 @@ public class SkillDamage : MonoBehaviour
                         Destroy(colliders[0].gameObject);
 
                         //获取金币
-                        Messenger.Broadcast("UpdateCoin", PlayerTable.Instance.lv * 5 + 30);
+                        Messenger.Broadcast("UpdateCoin", DataManager.Instance.playerTable.lv * 5 + 30);
 
-                        Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 80 * Random.Range(0.8f, 1.2f)));
+                        Messenger.Broadcast("UpdatePlayerExp", (int)(DataManager.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
 
-                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统  
+                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.otherSetting.EggrateList);//蛋掉落系统  
 
-                        PlayerPrefs.SetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);
+                        PlayerPrefs.SetInt("DragonFootCount", DataManager.Instance.otherSetting.DragonFootCount);
                     }
                     return;
                 }
@@ -306,10 +306,10 @@ public class SkillDamage : MonoBehaviour
 
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     int damage = 0;
-                    if (GDModeData.Instance.b_Atk < PlayerTable.Instance.def)
+                    if (DataManager.Instance.gDModeData.b_Atk < DataManager.Instance.playerTable.def)
                         damage = (int)(2000 * Random.Range(0.85f, 1.15f) * rate);
                     else
-                        damage = (int)((GDModeData.Instance.b_Atk - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f) * rate);
+                        damage = (int)((DataManager.Instance.gDModeData.b_Atk - DataManager.Instance.playerTable.def) * Random.Range(0.85f, 1.15f) * rate);
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     return;
                 }

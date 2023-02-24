@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Diagnostics;
-using Tangzx.ABSystem;
+using System.Collections;
 
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
@@ -14,7 +14,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public LoadingPanel loadingPanel;
     //设置界面
     public SettingPanel settingPanel;
-
+    private AsyncOperation asyncOperation;   
     new void Awake()
     {
         base.Awake();               
@@ -22,17 +22,32 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     private void Start()
     {
         LoadScene(1);      
-    }  
-   
-    private void LoadScene(int lv)
-    {        
-        int nextScene = lv % (SceneManager.sceneCountInBuildSettings - 1);
-        if (nextScene == 0)
-            nextScene = SceneManager.sceneCountInBuildSettings - 1;
+    }
+
+    public void LoadScene(int lv)
+    {
+        StartCoroutine(LoadSceneAsync(lv));
+    }
+
+    public IEnumerator LoadSceneAsync(int lv)
+    {      
         sw.Reset();
-        sw.Start();       
-        SceneManager.LoadSceneAsync(nextScene);
+        sw.Start();
+        asyncOperation = SceneManager.LoadSceneAsync(lv);
         SceneManager.sceneLoaded += CallBack;
+        if (lv != 1)
+        {
+            loadingPanel.gameObject.SetActive(true);
+            loadingPanel.NorLoad.SetActive(true);
+            loadingPanel.GdLoad.SetActive(false);
+            loadingPanel.progress.fillAmount = 0;
+            loadingPanel.BgImg.sprite = loadingPanel.Bgs[0];
+            while (!asyncOperation.isDone)
+            {                      
+                loadingPanel.progress.fillAmount = asyncOperation.progress;
+                yield return null;
+            }
+        }      
     }
     public void CallBack(Scene scene, LoadSceneMode sceneType)
     {
@@ -43,19 +58,12 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 break;
             case 2:
                 MusicManager.Instance.PlayMusic(1, 0);
+                SceneCtrl.Instance.EnterBossRoom(BossSceneId.大世界);
                 break;
         }
 
         loadingPanel.gameObject.SetActive(false);
         LoadTime = string.Format("加载: {0} ms", sw.ElapsedMilliseconds);
         sw.Stop();
-    }
-
-    
-    public  void LoadNextLv(int lv)
-    {
-        LoadScene(lv);
-    }    
+    }     
 }
-
-

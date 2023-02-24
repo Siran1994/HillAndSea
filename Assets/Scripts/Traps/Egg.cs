@@ -20,7 +20,7 @@ public class Egg : MonoBehaviour
         {
             headHPPanel.InitData(Eggname);
             //³õÊ¼´ÎÊý
-            count = OtherSetting.Instance.EggMaxCount;
+            count = DataManager.Instance.otherSetting.EggMaxCount;
         }
     }
 

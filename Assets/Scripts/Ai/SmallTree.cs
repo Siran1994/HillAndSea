@@ -15,10 +15,10 @@ public class SmallTree : MonoBehaviour
                 go.transform.localRotation = Quaternion.identity;
             });
             int damage = 0;
-            if (Atk < PlayerTable.Instance.def)
+            if (Atk < DataManager.Instance.playerTable.def)
                 damage = (int)(Atk * Random.Range(0.85f, 1.15f));
             else
-                damage = (int)((Atk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
+                damage = (int)((Atk - DataManager.Instance.playerTable.def) * 1 * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

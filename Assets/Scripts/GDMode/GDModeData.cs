@@ -1,25 +1,9 @@
 using System;
 using UnityEngine;
-
-
 [CreateAssetMenu(menuName = "Create GDModeData", fileName = "GDModeData")]
 [Serializable]
 public class GDModeData : ScriptableObject
 {
-    private static GDModeData instance;
-    public static GDModeData Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                GDModeData GDModeData = (GDModeData)Resources.Load("GDModeData");
-                instance = GDModeData;
-            }
-            return instance;
-        }
-    }      
-
     [Header("Íæ¼Ò¹¥»÷Á¦")]
     public int Atk;   
 

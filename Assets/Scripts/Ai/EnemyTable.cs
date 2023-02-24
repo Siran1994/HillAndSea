@@ -6,20 +6,6 @@ using UnityEngine;
 [Serializable]
 public class EnemyTable : ScriptableObject
 {
-    private static EnemyTable instance;
-    public static EnemyTable Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                EnemyTable EnemyInfo = (EnemyTable)Resources.Load("EnemyTable");
-                instance = EnemyInfo;
-            }
-            return instance;
-        }
-    }
-
     public EnemyInfo[] enemyInfos;
 
     public EnemyInfo GetEnemyInfo(EnemyType enemyType)

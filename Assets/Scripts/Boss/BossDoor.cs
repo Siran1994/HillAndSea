@@ -32,7 +32,7 @@ public class BossDoor : MonoBehaviour
                 case BossSceneId.大世界:
                     title = "返回山海大陆";
                     desc = "是否要返回山海大陆?";                   
-                    EnterBossScene(title, desc, 0);
+                    EnterBossScene(title, desc);
                     GameManager.Instance.btnGroups.ReturnBigWorld();
                     break;
                 case BossSceneId.巨蝎:
@@ -79,26 +79,24 @@ public class BossDoor : MonoBehaviour
         }           
     }
     //临时需求
-    void EnterBossScene(BossSceneId bossSceneId, int isInBossRoom = 1)//弹窗询问是否进入目标场景
-    {
-        PlayerPrefs.SetInt("InBossRoom", isInBossRoom);
+    void EnterBossScene(BossSceneId bossSceneId)//弹窗询问是否进入目标场景
+    {      
         ShowEffect();
         PlayerCtrl.Instance.canMove = false;
-        TimeManager.DelayCallBack(2f, delegate
+        TimeManager.Instance.DelayCallBack(2f, delegate
         {
             MusicManager.Instance.PlaySound(16);
             SceneCtrl.Instance.EnterBossRoom(bossSceneId);
         });
     }
 
-    void EnterBossScene(string title, string hint, int isInBossRoom = 1)//弹窗询问是否进入目标场景
+    void EnterBossScene(string title, string hint)//弹窗询问是否进入目标场景
     {
         GameManager.Instance._Popup.ShowPopup(title, hint, delegate
-        {
-            PlayerPrefs.SetInt("InBossRoom", isInBossRoom);
+        {           
             ShowEffect();
             PlayerCtrl.Instance.canMove = false;
-            TimeManager.DelayCallBack(2f, delegate
+            TimeManager.Instance.DelayCallBack(2f, delegate
             {
                 MusicManager.Instance.PlaySound(16);
                 if (GameManager.Instance.isGodWarMode)
@@ -123,7 +121,7 @@ public class BossDoor : MonoBehaviour
         if (Effect)
         {
             Effect.SetActive(true);
-            TimeManager.DelayCallBack(2, delegate { Effect.SetActive(false); });
+            TimeManager.Instance.DelayCallBack(2, delegate { Effect.SetActive(false); });
         }      
         MusicManager.Instance.PlaySound(25);
     }   

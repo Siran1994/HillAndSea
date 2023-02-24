@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System.Collections;
 using Tangzx.ABSystem;
 using UnityEngine;
 using UnityEngine.UI;
@@ -46,12 +47,15 @@ public class GameManager : MonoBehaviour
     //所有的画布
     public CanvasGroup[] canvasGroups;
     // 二级弹窗公用界面
-    public Popup _Popup;   
-
-    private void Init()
+    public Popup _Popup;
+    private void Start()
     {
+        StartCoroutine(Init());
+    }
+    IEnumerator Init()
+    {
+        yield return new WaitForSeconds(0.02f);
         ADManager._instance.onEvent("enterGameInterface");
-
         bookPanel.gameObject.SetActive(false);     
         LosePanel.SetActive(false);       
         BossFightPanel.gameObject.SetActive(false);
@@ -59,63 +63,55 @@ public class GameManager : MonoBehaviour
         selectPanel.gameObject.SetActive(false);
         bossRewardPanel.gameObject.SetActive(false);
         SkillselectPanel.SetActive(true);
-    }   
-
-    private void Start()
-    {
-        Init();
-        // 如果玩家之前没有点击过好评, 900秒后出现窗口
+        yield return new WaitForSeconds(0.1f);
         if (PlayerPrefs.GetInt("Haoping") == 0 && ADManager._instance.isNotTapTap)
-        {
-            Invoke("OpenHaoping", 900);
+        { // 如果玩家之前没有点击过好评, 900秒后出现窗口
+            TimeManager.Instance.DelayCallBack(900, delegate { OpenHaoping(); });
         }
+        yield return new WaitForSeconds(0.05f);
         Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
-         {
-             itemPanel.gameObject.SetActive(isShow);
-             if (isShow)
-             {
-                 itemPanel.itemIcon.sprite = itemPanel.GetIcon(tmpItem.ItemType);
-                 itemPanel.itmeName.text = tmpItem.ItemName;
-                 itemPanel.itmeDesc.text = tmpItem.ItemDesc;
+        {
+            itemPanel.gameObject.SetActive(isShow);
+            if (isShow)
+            {
+                itemPanel.itemIcon.sprite = itemPanel.GetIcon(tmpItem.ItemType);
+                itemPanel.itmeName.text = tmpItem.ItemName;
+                itemPanel.itmeDesc.text = tmpItem.ItemDesc;
 
-                 itemPanel.GetBtn.onClick.AddListener(delegate
-                 {
-                     itemPanel.gameObject.SetActive(false);
-                     tmpItem.BeEat();
-                     switch (tmpItem.ItemType)
-                     {
-                         case ItemType.血龙果:
-                             Debug.Log("玩家加血!!!");
-                             HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover);
-                             if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
-                             {
-                                 PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.1f);
-                                 if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
-                                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-                                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                             }
-                             break;
-                         case ItemType.雪莲:
-                             break;
-                         default:
-                             break;
-                     }
-                 });
-             }
-         });           
-            
+                itemPanel.GetBtn.onClick.AddListener(delegate
+                {
+                    itemPanel.gameObject.SetActive(false);
+                    tmpItem.BeEat();
+                    switch (tmpItem.ItemType)
+                    {
+                        case ItemType.血龙果:
+                            Debug.Log("玩家加血!!!");
+                            HUDText.Instance.Add("<color=green>+" + (int)(DataManager.Instance.playerTable.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover);
+                            if (DataManager.Instance.playerTable.hp < DataManager.Instance.playerTable.maxHp)
+                            {
+                                DataManager.Instance.playerTable.hp += (int)(DataManager.Instance.playerTable.maxHp * 0.1f);
+                                if (DataManager.Instance.playerTable.hp > DataManager.Instance.playerTable.maxHp)
+                                    DataManager.Instance.playerTable.hp = DataManager.Instance.playerTable.maxHp;
+                                Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+                            }
+                            break;
+                        case ItemType.雪莲:
+                            break;
+                        default:
+                            break;
+                    }
+                });
+            }
+        });
         ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
-            Debug.Log("死亡时等级: " + PlayerTable.Instance.lv);
-            DeadPunishment(PlayerTable.Instance.lv);
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
-            {
-                LevelMgr.Instance.LoadNextLv(1);
-            });            
+            Debug.Log("死亡时等级: " + DataManager.Instance.playerTable.lv);
+            DeadPunishment(DataManager.Instance.playerTable.lv);
+            LevelMgr.Instance.LoadScene(1);
         });
-        AdReceiveBtn.onClick.AddListener(delegate 
+        AdReceiveBtn.onClick.AddListener(delegate
         {
             ADManager._instance.onEvent("clickResurrection");
             if (ADManager._instance.isNotTapTap)
@@ -127,8 +123,8 @@ public class GameManager : MonoBehaviour
             }
             else
                 Revive();
-        });       
-    }
+        });
+    }   
     // 看视频复活
     public void Revive()
     {
@@ -138,16 +134,16 @@ public class GameManager : MonoBehaviour
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
             if (isGodWarMode)
-                GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
+                DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
             else
-                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                DataManager.Instance.playerTable.hp = DataManager.Instance.playerTable.maxHp;
 
             AssetBundleManager.Instance.CreatePrefab("Effects.LvUp", (GameObject go) =>
             {               
                 go.transform.parent = PlayerCtrl.Instance.ModelNode;
             });
 
-            TimeManager.DelayCallBack(0.3f, delegate
+            TimeManager.Instance.DelayCallBack(0.3f, delegate
             {
                 MusicManager.Instance.PlaySound(24);
                 PlayerCtrl.Instance._animator.Play("Blend Tree");
@@ -156,7 +152,7 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.isDie = false;
                 ShowMissonTips("重生3秒内处于无敌状态!");
             });
-            TimeManager.DelayCallBack(3, delegate
+            TimeManager.Instance.DelayCallBack(3, delegate
             {
                 PlayerCtrl.Instance.isGod = false;
             });
@@ -170,7 +166,7 @@ public class GameManager : MonoBehaviour
     public void ShowMissonTips(string tips)//提示信息
     {
         i += 1.5f;
-        TimeManager.DelayCallBack(i, delegate
+        TimeManager.Instance.DelayCallBack(i, delegate
          {
              AssetBundleManager.Instance.CreatePrefab("Effects.Tips", (GameObject go) =>
              {
@@ -200,7 +196,7 @@ public class GameManager : MonoBehaviour
     #endregion   
     public void EggPopPanelAct()
     {
-        TimeManager.DelayCallBack(5f, delegate
+        TimeManager.Instance.DelayCallBack(5f, delegate
         {
             _Popup.ShowPopup("经验提升", "是否进一步消化神蛋?\n3分钟内获取经验提升", delegate
             {
@@ -220,72 +216,72 @@ public class GameManager : MonoBehaviour
     public void ClickHaoping()
     {
         ADManager._instance.haoping();       
-        TimeManager.DelayCallBack(1f, delegate
+        TimeManager.Instance.DelayCallBack(1f, delegate
         {           
-            Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f)));
+            Messenger.Broadcast("UpdatePlayerExp", (int)(DataManager.Instance.playerTable.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f)));
         });
     }
     public void DeadPunishment(int lv)//死亡惩罚
     {
-        PlayerTable.Instance.exp = 0;
+        DataManager.Instance.playerTable.exp = 0;
 
         if (lv >= 1 && lv <= 10)
         {
-            PlayerTable.Instance.lv = 1;                  
-            PlayerTable.Instance.maxExp = 80;
-            PlayerTable.Instance.hp = 400;
-            PlayerTable.Instance.maxHp = 400;
-            PlayerTable.Instance.atkValue = 35;
-            PlayerTable.Instance.def = 5;                    
+            DataManager.Instance.playerTable.lv = 1;                  
+            DataManager.Instance.playerTable.maxExp = 80;
+            DataManager.Instance.playerTable.hp = 400;
+            DataManager.Instance.playerTable.maxHp = 400;
+            DataManager.Instance.playerTable.atkValue = 35;
+            DataManager.Instance.playerTable.def = 5;                    
         }
         else if (lv >= 11 && lv <= 20)
         {          
-            PlayerTable.Instance.lv = 11;           
-            PlayerTable.Instance.maxExp = 640;
-            PlayerTable.Instance.hp = 2400;
-            PlayerTable.Instance.maxHp = 2400;
-            PlayerTable.Instance.atkValue = 190;
-            PlayerTable.Instance.def = 55;                       
+            DataManager.Instance.playerTable.lv = 11;           
+            DataManager.Instance.playerTable.maxExp = 640;
+            DataManager.Instance.playerTable.hp = 2400;
+            DataManager.Instance.playerTable.maxHp = 2400;
+            DataManager.Instance.playerTable.atkValue = 190;
+            DataManager.Instance.playerTable.def = 55;                       
         }
         else if (lv >= 21 && lv <= 30)
         {           
-            PlayerTable.Instance.lv = 21;          
-            PlayerTable.Instance.maxExp = 1710;
-            PlayerTable.Instance.hp = 5900;
-            PlayerTable.Instance.maxHp = 5900;
-            PlayerTable.Instance.atkValue = 619;
-            PlayerTable.Instance.def = 164;                  
+            DataManager.Instance.playerTable.lv = 21;          
+            DataManager.Instance.playerTable.maxExp = 1710;
+            DataManager.Instance.playerTable.hp = 5900;
+            DataManager.Instance.playerTable.maxHp = 5900;
+            DataManager.Instance.playerTable.atkValue = 619;
+            DataManager.Instance.playerTable.def = 164;                  
         }
         else if (lv >= 31 && lv <= 40)
         {            
-            PlayerTable.Instance.lv = 31;            
-            PlayerTable.Instance.maxExp = 3450;
-            PlayerTable.Instance.hp = 15000;
-            PlayerTable.Instance.maxHp = 15000;
-            PlayerTable.Instance.atkValue = 1500;
-            PlayerTable.Instance.def = 360;                   
+            DataManager.Instance.playerTable.lv = 31;            
+            DataManager.Instance.playerTable.maxExp = 3450;
+            DataManager.Instance.playerTable.hp = 15000;
+            DataManager.Instance.playerTable.maxHp = 15000;
+            DataManager.Instance.playerTable.atkValue = 1500;
+            DataManager.Instance.playerTable.def = 360;                   
         }
         else if (lv >= 41 && lv <= 50)
         {            
-            PlayerTable.Instance.lv = 41;                
-            PlayerTable.Instance.maxExp = 6200;
-            PlayerTable.Instance.hp = 35500;
-            PlayerTable.Instance.maxHp = 35500;
-            PlayerTable.Instance.atkValue = 3700;
-            PlayerTable.Instance.def = 900;                     
+            DataManager.Instance.playerTable.lv = 41;                
+            DataManager.Instance.playerTable.maxExp = 6200;
+            DataManager.Instance.playerTable.hp = 35500;
+            DataManager.Instance.playerTable.maxHp = 35500;
+            DataManager.Instance.playerTable.atkValue = 3700;
+            DataManager.Instance.playerTable.def = 900;                     
         }
         else
         {
-            if (PlayerTable.Instance.lv - 10 <= 51)
-                PlayerTable.Instance.lv = 51;
+            if (DataManager.Instance.playerTable.lv - 10 <= 51)
+                DataManager.Instance.playerTable.lv = 51;
             else
-                PlayerTable.Instance.lv -= 10;
+                DataManager.Instance.playerTable.lv -= 10;
               
-            PlayerTable.Instance.maxExp = 18100;
-            PlayerTable.Instance.hp = 58000;
-            PlayerTable.Instance.maxHp = 58000;
-            PlayerTable.Instance.atkValue = 6100;
-            PlayerTable.Instance.def = 2300;                   
+            DataManager.Instance.playerTable.maxExp = 18100;
+            DataManager.Instance.playerTable.hp = 58000;
+            DataManager.Instance.playerTable.maxHp = 58000;
+            DataManager.Instance.playerTable.atkValue = 6100;
+            DataManager.Instance.playerTable.def = 2300;                   
         }
     }    
 

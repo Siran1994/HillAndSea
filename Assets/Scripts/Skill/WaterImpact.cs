@@ -35,7 +35,7 @@ public class WaterImpact : MonoBehaviour
                 SkillArea.SetActive(false);
                 Skill.SetActive(true);
                 boxCollider.enabled = true;
-                TimeManager.DelayCallBack(2f, delegate
+                TimeManager.Instance.DelayCallBack(2f, delegate
                 {
                     boxCollider.enabled = false;
                     gameObject.SetActive(false);
@@ -54,10 +54,10 @@ public class WaterImpact : MonoBehaviour
             });
 
             int damage = 0;
-            if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
+            if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < DataManager.Instance.playerTable.def)
                 damage = (int)(JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
             else
-                damage = (int)((JuKun.Instance.bossAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
+                damage = (int)((JuKun.Instance.bossAI.currentEnemyInfo.atkValue - DataManager.Instance.playerTable.def) * 1 * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }

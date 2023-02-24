@@ -209,12 +209,12 @@ public class TaskPanel : MonoBehaviour
                     item.Count.text = taskRewards[i].count.ToString();                  
                     break;
                 case TaskItemType.“Ï ﬁµ∞:
-                    var eggInfo = EggTable.Instance.GetEggInfo(taskRewards[i].name.ToEnum<EggType>());
+                    var eggInfo = DataManager.Instance.eggTable.GetEggInfo(taskRewards[i].name.ToEnum<EggType>());
                     item.Icon.sprite = eggInfo.EggSmallIcon;
                     item.Count.text = taskRewards[i].count.ToString();
                     break;
                 case TaskItemType.“Ï ﬁÀÈ∆¨:
-                    var clipInfo = EggTable.Instance.GetClipInfoByName(taskRewards[i].name);
+                    var clipInfo = DataManager.Instance.eggTable.GetClipInfoByName(taskRewards[i].name);
                     item.Icon.sprite = clipInfo.clipIcon;
                     item.Count.text = taskRewards[i].count.ToString();
                     break;

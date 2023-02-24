@@ -9,22 +9,20 @@ public class UserGuideManager : MonoBehaviour
     public RecGuidence recGuidence;
     public Image Hand;
     Button currBtn;
-    bool isFinish = false;
-    private void Awake()
+    bool isFinish = false;   
+    private void Start()
     {
-        if (PlayerTable.Instance.lv >= 12 || PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
+        if (DataManager.Instance.playerTable.lv >= 12 || PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
         {
             PlayerPrefs.SetInt("EnterUserGuide", 1);
             //-------------新手引导结束-----------
         }
-    }
-    private void Start()
-    {
+
         Hand.gameObject.SetActive(false);
 
         Messenger.AddListener("EnterUserGuide", (Button btn, bool isFinishGuide) =>
         {
-            TimeManager.DelayCallBack(0.8f, delegate
+            TimeManager.Instance.DelayCallBack(0.8f, delegate
             {
                 Hand.gameObject.SetActive(true);
                 Hand.transform.SetParent(btn.transform);

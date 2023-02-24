@@ -55,10 +55,10 @@ public class RoleInfoPanel : MonoBehaviour
 
     void UpdateRoInfo()
     {
-        HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
-        nameText.text = PlayerTable.Instance.monsterName;
-        lvText.text = PlayerTable.Instance.lv + "级";
-        switch (PlayerTable.Instance.classInfo)
+        HeadProtrait.sprite = DataManager.Instance.playerTable.headPortrait;
+        nameText.text = DataManager.Instance.playerTable.monsterName;
+        lvText.text = DataManager.Instance.playerTable.lv + "级";
+        switch (DataManager.Instance.playerTable.classInfo)
         {
             case "幼兽":
                 classText.color = Color.white;
@@ -79,16 +79,16 @@ public class RoleInfoPanel : MonoBehaviour
                 classText.color = Color.red;
                 break;
         }
-        if (PlayerTable.Instance.lv > 60)
+        if (DataManager.Instance.playerTable.lv > 60)
             classText.text = "神明";
         else
-            classText.text = PlayerTable.Instance.classInfo;
+            classText.text = DataManager.Instance.playerTable.classInfo;
 
-        hpText.text = "生命:  <color=#925858>" + PlayerTable.Instance.hp + " </color>";
-        hpReceiveText.text = "生命恢复:  <color=#925858>" + (int)(PlayerTable.Instance.maxHp * 0.15f) + " </color>";
-        atkText.text = "攻击:  <color=#925858>" + PlayerTable.Instance.atkValue + " </color>";
-        defText.text = "防御:  <color=#925858>" + PlayerTable.Instance.def + " </color>";
-        runSpeedText.text = "移动速度:  <color=#925858>" + PlayerTable.Instance.runSpeed + " </color>";
+        hpText.text = "生命:  <color=#925858>" + DataManager.Instance.playerTable.hp + " </color>";
+        hpReceiveText.text = "生命恢复:  <color=#925858>" + (int)(DataManager.Instance.playerTable.maxHp * 0.15f) + " </color>";
+        atkText.text = "攻击:  <color=#925858>" + DataManager.Instance.playerTable.atkValue + " </color>";
+        defText.text = "防御:  <color=#925858>" + DataManager.Instance.playerTable.def + " </color>";
+        runSpeedText.text = "移动速度:  <color=#925858>" + DataManager.Instance.playerTable.runSpeed + " </color>";
         criticalRateText.text = "暴击:  <color=#925858>" + 0 + " %</color>";
 
         K_AtkText.text = "金攻:  <color=#925858>" + 0 + "</color>";
@@ -104,9 +104,9 @@ public class RoleInfoPanel : MonoBehaviour
         T_DefText.text = "土抗:  <color=#925858>" + 0 + "</color>";
 
         powerText.text = "战斗力:  <b> " +
-            (int)(PlayerTable.Instance.maxHp * 0.7f
-            + PlayerTable.Instance.atkValue * 0.9f
-            + PlayerTable.Instance.def * 1) + "</b>";
+            (int)(DataManager.Instance.playerTable.maxHp * 0.7f
+            + DataManager.Instance.playerTable.atkValue * 0.9f
+            + DataManager.Instance.playerTable.def * 1) + "</b>";
 
     }
 }

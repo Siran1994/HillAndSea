@@ -47,12 +47,12 @@ public class RewardUnLock : MonoBehaviour
             Items.enabled = true;
             AdToUnLock.gameObject.SetActive(false);
         }
-        if (ItemName == "HatchBtn_1" && PlayerTable.Instance.lv >= 20)
+        if (ItemName == "HatchBtn_1" && DataManager.Instance.playerTable.lv >= 20)
         {
             Items.enabled = true;
             AdToUnLock.gameObject.SetActive(false);
         }
-        if (ItemName == "HatchBtn_2" && PlayerTable.Instance.lv >= 40)
+        if (ItemName == "HatchBtn_2" && DataManager.Instance.playerTable.lv >= 40)
         {
             Items.enabled = true;
             AdToUnLock.gameObject.SetActive(false);

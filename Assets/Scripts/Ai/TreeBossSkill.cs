@@ -35,10 +35,10 @@ public class TreeBossSkill : MonoBehaviour
             });
 
             int damage = 0;
-            if (FoxAtk < PlayerTable.Instance.def)
+            if (FoxAtk < DataManager.Instance.playerTable.def)
                 damage = (int)(FoxAtk * Random.Range(0.85f, 1.15f));
             else
-                damage = (int)((FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
+                damage = (int)((FoxAtk - DataManager.Instance.playerTable.def) * 1 * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
         }
     }
@@ -54,7 +54,7 @@ public class TreeBossSkill : MonoBehaviour
                 SkillArea.SetActive(false);
                 Skill.SetActive(true);
                 boxCollider.enabled = true;
-                TimeManager.DelayCallBack(2f, delegate
+                TimeManager.Instance.DelayCallBack(2f, delegate
                 {
                     boxCollider.enabled = false;
                     gameObject.SetActive(false);

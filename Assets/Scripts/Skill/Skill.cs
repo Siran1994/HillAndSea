@@ -22,7 +22,7 @@ public class Skill : MonoBehaviour
         {
             if (isFollow)
             {
-                TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
+                TimeManager.Instance.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
                 if (SkillName == "»€—“Õ¬œ¢")
                 {
                     SkillInstance.transform.parent = PlayerCtrl.Instance._playerModelCtrl.AtkPos;
@@ -62,7 +62,7 @@ public class Skill : MonoBehaviour
         {
             if (isFollow)
             {
-                TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
+                TimeManager.Instance.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
                 if (SkillName == "»€—“Õ¬œ¢")
                 {
                     SkillInstance.transform.parent = PlayerCtrl.Instance._playerModelCtrl.AtkPos;
@@ -92,7 +92,7 @@ public class Skill : MonoBehaviour
             }
         }        
         #endregion
-        TimeManager.DelayCallBack(SkillCD, delegate
+        TimeManager.Instance.DelayCallBack(SkillCD, delegate
         {
             if (isDes)
                 return;

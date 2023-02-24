@@ -24,7 +24,7 @@ public class PropSelectPanel : MonoBehaviour
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= propItems[1].price)
+            if (DataManager.Instance.playerTable.coin >= propItems[1].price)
             {                
                 Messenger.Broadcast("UpdateCoin", -propItems[1].price);                
                 addProp(propCardTable.RareCardPool, propItems[1].index);
@@ -41,7 +41,7 @@ public class PropSelectPanel : MonoBehaviour
         SelectBtn2.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= propItems[2].price)
+            if (DataManager.Instance.playerTable.coin >= propItems[2].price)
             {               
                 Messenger.Broadcast("UpdateCoin", -propItems[2].price);                
                 addProp(propCardTable.BestCardPool, propItems[2].index);
@@ -71,14 +71,14 @@ public class PropSelectPanel : MonoBehaviour
         gameObject.SetActive(true);
 
         if (count != 0)
-            PlayerTable.Instance.lv = count;
+            DataManager.Instance.playerTable.lv = count;
         else
-            PlayerTable.Instance.lv += 1;
+            DataManager.Instance.playerTable.lv += 1;
 
-        PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
+        DataManager.Instance.playerTable.LvUp(DataManager.Instance.playerTable.lv);
         Messenger.Broadcast("UpDatePlayerInfo");
         //进化条件检测触发
-        if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
+        if (DataManager.Instance.playerTable.IsCanBig(DataManager.Instance.playerTable.lv))
             Messenger.Broadcast("CanBigUp");
     }
     public void DisPlayPropInfo()
@@ -94,8 +94,8 @@ public class PropSelectPanel : MonoBehaviour
         propItems[1].RoleIcon.sprite = propCardTable.RareCardPool[index2].cardIcon;
         propItems[1].RoleDesc.text = propCardTable.RareCardPool[index2].cardDesc;
         propItems[1].index = index2;
-        propItems[1].price = 400 + PlayerTable.Instance.lv * 50;       
-        if (PlayerTable.Instance.lv >= 60)
+        propItems[1].price = 400 + DataManager.Instance.playerTable.lv * 50;       
+        if (DataManager.Instance.playerTable.lv >= 60)
             propItems[1].price = 3400;
         propItems[1].CoinObj.GetComponentInChildren<Text>().text = propItems[1].price.ToString();
 
@@ -104,35 +104,35 @@ public class PropSelectPanel : MonoBehaviour
         propItems[2].RoleIcon.sprite = propCardTable.BestCardPool[index3].cardIcon;
         propItems[2].RoleDesc.text = propCardTable.BestCardPool[index3].cardDesc;
         propItems[2].index = index3;
-        propItems[2].price = 600 + PlayerTable.Instance.lv * 100;
-        if (PlayerTable.Instance.lv >= 60)
+        propItems[2].price = 600 + DataManager.Instance.playerTable.lv * 100;
+        if (DataManager.Instance.playerTable.lv >= 60)
             propItems[2].price = 7200;
         propItems[2].CoinObj.GetComponentInChildren<Text>().text = propItems[2].price.ToString();
     }
 
     public void addProp(CardInfo[] cardInfos,int index)
     {       
-        PlayerTable.Instance.atkValue +=
-            (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * cardInfos[index].addAtk);
-        PlayerTable.Instance.def +=
-            (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def * cardInfos[index].addDef);
-        PlayerTable.Instance.maxHp +=
-            (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * cardInfos[index].addHpMax);
+        DataManager.Instance.playerTable.atkValue +=
+            (int)(DataManager.Instance.playerTable.GetMonsterData(DataManager.Instance.playerTable.stateType, DataManager.Instance.playerTable.monsterId).atkValue * cardInfos[index].addAtk);
+        DataManager.Instance.playerTable.def +=
+            (int)(DataManager.Instance.playerTable.GetMonsterData(DataManager.Instance.playerTable.stateType, DataManager.Instance.playerTable.monsterId).def * cardInfos[index].addDef);
+        DataManager.Instance.playerTable.maxHp +=
+            (int)(DataManager.Instance.playerTable.GetMonsterData(DataManager.Instance.playerTable.stateType, DataManager.Instance.playerTable.monsterId).hp * cardInfos[index].addHpMax);
       
 
-        PlayerTable.Instance.originalScale += cardInfos[index].addVolume;
-        PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
+        DataManager.Instance.playerTable.originalScale += cardInfos[index].addVolume;
+        PlayerCtrl.Instance.PlayerModel.transform.DOScale(DataManager.Instance.playerTable.originalScale, 1);
 
-        PlayerTable.Instance.skillDamage += cardInfos[index].addSkillDamage;
+        DataManager.Instance.playerTable.skillDamage += cardInfos[index].addSkillDamage;
 
         PropData.addSpeed += cardInfos[index].addMoveSpeed;
 
-        PlayerTable.Instance.runSpeed += PropData.addSpeed;
+        DataManager.Instance.playerTable.runSpeed += PropData.addSpeed;
 
         PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
         if (PropData.reduceSkillCD >= 0.8f)
             PropData.reduceSkillCD = 0.8f;
-        PlayerPrefs.SetInt("TarPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
+        PlayerPrefs.SetInt("TarPower", (int)(DataManager.Instance.playerTable.maxHp * 0.7f + DataManager.Instance.playerTable.atkValue * 0.9f + DataManager.Instance.playerTable.def * 1));
         Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
     }
     public void ShowSelectUi(int index)
@@ -156,7 +156,7 @@ public class PropSelectPanel : MonoBehaviour
         InitPropItem();        
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-        if (PlayerTable.Instance.lv > 5 && ADManager._instance.isNotTapTap)
+        if (DataManager.Instance.playerTable.lv > 5 && ADManager._instance.isNotTapTap)
         {
             ADManager._instance.showInsertDelay(0.8f, 2);
         }

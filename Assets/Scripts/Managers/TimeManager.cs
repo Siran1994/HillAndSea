@@ -1,14 +1,20 @@
 using System;
 using UniRx;
 
-public class TimeManager 
+public class TimeManager : MonoSigleton<TimeManager>
 {
-    public static void DelayCallBack(float Delay, Action CallBack)
+    new void Awake()
+    {
+        base.Awake();
+    }
+
+    public void DelayCallBack(float Delay, Action CallBack)
     {
         Observable.Timer(TimeSpan.FromSeconds(Delay))
            .Subscribe(delegate
            {
                CallBack();
-           });           
+           })
+           .AddTo(this);
     }
 }
