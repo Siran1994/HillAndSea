@@ -68,7 +68,6 @@ public class PlayerCtrl : MonoBehaviour
     {
         StartCoroutine(Init());              
     }
-
     IEnumerator Init()
     {
         InitInfo();//根据玩家的选择  

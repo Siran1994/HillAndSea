@@ -54,14 +54,12 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         switch (scene.buildIndex)
         {
             case 1:
-                MusicManager.Instance.PlayMusic(0, 0);
+                MusicManager.Instance.PlayMusic(0, 0);               
                 break;
             case 2:
-                MusicManager.Instance.PlayMusic(1, 0);
-                SceneCtrl.Instance.EnterBossRoom(BossSceneId.大世界);
+                MusicManager.Instance.PlayMusic(1, 0);              
                 break;
         }
-
         loadingPanel.gameObject.SetActive(false);
         LoadTime = string.Format("加载: {0} ms", sw.ElapsedMilliseconds);
         sw.Stop();

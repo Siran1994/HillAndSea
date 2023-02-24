@@ -131,6 +131,14 @@ public class SceneCtrl : MonoBehaviour
             MusicManager.Instance.PlayMusic(1, 0);
         });
     }
+    public void Test()
+    {
+        characterController.enabled = false;
+        BossSceneSet(BigScene, GetBornPoint(DataManager.Instance.playerTable.lv), 1, true, 1);
+        CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
+        RenderSettings.fog = false;
+        GameManager.Instance.btnGroups.ReturnBigWorld();
+    }
     public void EnterBossRoom(BossSceneId SceneId)
     {       
         if (SceneId == BossSceneId.刑天)  //加载界面

@@ -36,9 +36,8 @@ public class CameraCtrl : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;             
+        Instance = this;
     }
-
     private void Start()
     {
         Follow = VirtualCamera.GetCinemachineComponent<Cinemachine3rdPersonFollow>();
@@ -58,13 +57,12 @@ public class CameraCtrl : MonoBehaviour
                 Follow.CameraDistance = DataManager.Instance.gDModeData.CameDis;
                 Follow.ShoulderOffset.y = DataManager.Instance.gDModeData.ShoulderOffset;
                 Arm.m_TrackedObjectOffset.y = DataManager.Instance.gDModeData.ArmOffset;
-            }               
+            }
             else
                 CameraAdjust();
         });
-        #endregion       
+        #endregion    
     }
-
     public void CameraAdjust()
     {
         Follow.CameraDistance = DataManager.Instance.playerTable.cameraDis;
