@@ -70,7 +70,7 @@ public class CheckEnemy : MonoBehaviour
                         });
                     currentEnemyAi.hpPanel.gameObject.SetActive(false);
                     currentEnemyAi.UpdateEnemyHp(99999);
-                    HUDText.Instance.Add("- " + 99999, colliders[i].transform.position, Color.white, AniType.Damage);                    
+                    HUDText.Instance.Add("- " + 99999, colliders[i].transform.position, Color.white, AniType.Damage, 2);
                 }               
             }
         }

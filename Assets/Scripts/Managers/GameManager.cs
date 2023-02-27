@@ -85,7 +85,7 @@ public class GameManager : MonoBehaviour
                      {
                          case ItemType.ÑªÁú¹û:
                              Debug.Log("Íæ¼Ò¼ÓÑª!!!");
-                             HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover);
+                             HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
                              if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
                              {
                                  PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.1f);

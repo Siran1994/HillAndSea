@@ -62,7 +62,7 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (int exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
         Messenger.AddListener("UpdateCoin", (int _coin) => { UpdatePlayerCoin(_coin); });//更新玩家金币
-        Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo,isShow); });//展示怪物信息
+        Messenger.AddListener("ShowEnemyInfo", (EnemyInfo enemyInfo, bool isShow) => { ShowEnemyInfo(enemyInfo, isShow); });//展示怪物信息
         Messenger.AddListener("UpDatePlayerInfo", delegate { UpDatePlayerInfo(); });//更新玩家信息      
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
         Messenger.AddListener("ChangeModel", (int index) => { ChangeModel(index); });//模型更换       

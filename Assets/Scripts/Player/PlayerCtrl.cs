@@ -151,9 +151,9 @@ public class PlayerCtrl : MonoBehaviour
                     isAutoRecive = false;
                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                 }
-                HUDText.Instance.Add("<color=green>+" 
-                    + (int)(PlayerTable.Instance.maxHp *OtherSetting.Instance.PlayerReceiveRate) 
-                    + "</color>", transform.position, Color.white, AniType.Recover);
+                HUDText.Instance.Add("<color=green>+"
+                    + (int)(PlayerTable.Instance.maxHp * OtherSetting.Instance.PlayerReceiveRate)
+                    + "</color>", transform.position, AniType.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }                       
         }
@@ -312,7 +312,7 @@ public class PlayerCtrl : MonoBehaviour
             else
                 PlayerTable.Instance.hp -= damage;
 
-            HUDText.Instance.Add("- " + damage, transform.position, new Color(0.33f, 0.33f, 0.32f, 1), AniType.Down);
+            HUDText.Instance.Add("<color=#565554>- " + damage + "</color>", transform.position, AniType.Down);
             if (GameManager.Instance.isGodWarMode)
             {
                 if (GDModeData.Instance.Hp <= 0)

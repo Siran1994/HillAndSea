@@ -108,7 +108,7 @@ public class Drop : MonoBehaviour
                     MusicManager.Instance.PlaySound(32);
                     if (CurrentSkillInfo.skillPrefab != null)
                     {
-                        HUDText.Instance.Add("获得<color=#286fe5>" + CurrentSkillInfo.skillName + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover,1);
+                        HUDText.Instance.Add("获得<color=#286fe5>" + CurrentSkillInfo.skillName + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover,1);
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                         {
                             GameManager.Instance.isGetDropSkill = true;
@@ -126,7 +126,7 @@ public class Drop : MonoBehaviour
                         {
                             case "Hp(Clone)":                              
                                 MusicManager.Instance.PlaySound(30);
-                                HUDText.Instance.Add("<color=#53c45b>血量+" + GDModeData.Instance.addHp + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);
+                                HUDText.Instance.Add("<color=#53c45b>血量+" + GDModeData.Instance.addHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);
                                 if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
                                 {
                                     GDModeData.Instance.Hp += GDModeData.Instance.addHp;
@@ -138,19 +138,19 @@ public class Drop : MonoBehaviour
                             case "Def(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 2);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1b83e>防御+" + GDModeData.Instance.addDef + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);                               
+                                HUDText.Instance.Add("<color=#f1b83e>防御+" + GDModeData.Instance.addDef + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
                                 GDModeData.Instance.Def += GDModeData.Instance.addDef;                              
                                 break;
                             case "Atk(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 0);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1783e>攻击+" + GDModeData.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);                               
+                                HUDText.Instance.Add("<color=#f1783e>攻击+" + GDModeData.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
                                 GDModeData.Instance.Atk += GDModeData.Instance.addAtk;                               
                                 break;
                             case "Heart(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 1);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=green>血量上限+" + GDModeData.Instance.addMaxHp + "</color>", PlayerCtrl.Instance.transform.position, Color.white, AniType.Recover, 1);  
+                                HUDText.Instance.Add("<color=green>血量上限+" + GDModeData.Instance.addMaxHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);  
                                 GDModeData.Instance.MaxHp += GDModeData.Instance.addMaxHp;
                                 if (GDModeData.Instance.Hp < GDModeData.Instance.MaxHp)
                                 {

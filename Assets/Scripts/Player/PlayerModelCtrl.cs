@@ -7,41 +7,42 @@ public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
     public float AtkRadius = 2.5f;   
-    
     int addArea = 0;
     private void Start()
     {
         //检测玩家技能
         if (SceneManager.GetActiveScene().buildIndex != 1)
-            PlayerCtrl.Instance.EnablePlayerSkill();
-        #region 吃鸡模式
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
-            if (isGDMode)
+            PlayerCtrl.Instance.EnablePlayerSkill();
+            #region 吃鸡模式
+            Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
             {
-                addArea = 30;
-                isIn = false;
-                PlayerCtrl.Instance.outlineEffect.enabled = false;
-                isCanEat = false;
-                Messenger.Broadcast("CanEat", false);
-                                   
-                Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);               
-            }
-            else
-            {
-                addArea = 0;
-                if (PlayerCtrl.Instance.SkillGoList.Count > 0)
+                if (isGDMode)
                 {
-                    for (int i = 0; i < PlayerCtrl.Instance.SkillGoList.Count; i++)
-                    {
-                        Destroy(PlayerCtrl.Instance.SkillGoList[i]);
-                        PlayerCtrl.Instance.SkillGoList.RemoveAt(i);
-                    }
+                    addArea = 30;
+                    isIn = false;
+                    PlayerCtrl.Instance.outlineEffect.enabled = false;
+                    isCanEat = false;
+                    Messenger.Broadcast("CanEat", false);
+
+                    Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
                 }
-                PlayerCtrl.Instance.EnablePlayerSkill();
-            }                
-        });       
-        #endregion
+                else
+                {
+                    addArea = 0;
+                    if (PlayerCtrl.Instance.SkillGoList.Count > 0)
+                    {
+                        for (int i = 0; i < PlayerCtrl.Instance.SkillGoList.Count; i++)
+                        {
+                            Destroy(PlayerCtrl.Instance.SkillGoList[i]);
+                            PlayerCtrl.Instance.SkillGoList.RemoveAt(i);
+                        }
+                    }
+                    PlayerCtrl.Instance.EnablePlayerSkill();
+                }
+            });
+            #endregion
+        }
     }  
 
     #region 帧事件
@@ -301,7 +302,19 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders[0].transform.CompareTag("Enemy"))
             {
                 var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                var damage2 = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f);
+                Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+
+                float damage = 0;
+                if (PlayerTable.Instance.isBigHit())
+                {
+                    damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f) * 2;
+                    HUDText.Instance.Add("&$" + (int)damage, CurrentEnemy.transform.position, AniType.Damage, 2);
+                }
+                else
+                {
+                    damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f);
+                    HUDText.Instance.Add("- " + (int)damage, CurrentEnemy.transform.position, AniType.Damage);
+                }
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     return;
                 if (isFirst)
@@ -309,9 +322,9 @@ public class PlayerModelCtrl : MonoBehaviour
                     CurrentEnemy.PlaySound(CurrentEnemy.die);
                     isFirst = false;
                 }
-                CurrentEnemy.UpdateEnemyHp(damage2);              
-                HUDText.Instance.Add("- " + (int)damage2, CurrentEnemy.transform.position, Color.white, AniType.Damage);
-                Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+                CurrentEnemy.UpdateEnemyHp(damage);              
+              
+               
                 if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                 {
                     isFirst = true;
@@ -420,14 +433,25 @@ public class PlayerModelCtrl : MonoBehaviour
                 {
                     tmpBossAI = null;
                     if (tmpBossAI == null)
+                    {
                         tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                    var damage3 = PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f);
+                        Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                    }
+                    float damage = 0;
+                    if (PlayerTable.Instance.isBigHit())
+                    {
+                        damage = PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f) * 2;
+                        HUDText.Instance.Add("&$" + (int)damage, tmpBossAI.transform.position, AniType.Damage, 2);
+                    }
+                    else
+                    {
+                        damage = PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f);
+                        HUDText.Instance.Add("- " + (int)damage, tmpBossAI.transform.position, AniType.Damage);
+                    }
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
-                    tmpBossAI.UpdateEnemyHp(damage3);
-                   
-                    HUDText.Instance.Add("- " + (int)damage3, tmpBossAI.transform.position, Color.white, AniType.Damage);
-                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                    tmpBossAI.UpdateEnemyHp(damage);
+                 
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                     return;

@@ -74,7 +74,13 @@ public class SkillDamage : MonoBehaviour
                         return;
                     tmpBossAI.UpdateEnemyHp(damage);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    HUDText.Instance.Add("- " + (int)damage, tmpBossAI.transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
+
+                    HUDText.Instance.Add("- "
+                         + (int)(damage * PlayerTable.Instance.GetDamageRate(PlayerTable.Instance.armorType, tmpBossAI.currentEnemyInfo.armorType)),
+                         tmpBossAI.transform.position,
+                         PlayerTable.Instance.GetColorByArmorType(armorType),
+                         AniType.Damage);
+
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -106,11 +112,14 @@ public class SkillDamage : MonoBehaviour
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     CurrentEnemy.UpdateEnemyHp(damage);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);                   
 
-                    Debug.Log(armorType);
-                    Debug.Log("当前颜色值是: " + PlayerTable.Instance.GetColorByArmorType(armorType));
-                    HUDText.Instance.Add("- " + (int)damage, CurrentEnemy.transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
+                    HUDText.Instance.Add("- "
+                        + (int)(damage * PlayerTable.Instance.GetDamageRate(PlayerTable.Instance.armorType, CurrentEnemy.currentEnemyInfo.armorType)),
+                        CurrentEnemy.transform.position, 
+                        PlayerTable.Instance.GetColorByArmorType(armorType),
+                        AniType.Damage);
+
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {

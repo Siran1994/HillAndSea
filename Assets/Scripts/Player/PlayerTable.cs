@@ -24,6 +24,8 @@ public class PlayerTable : ScriptableObject
     [ShowAssetPreview(16, 16)]
     public Sprite[] ArmorIcons;
 
+    public float BigHitRate = 0.15f;//暴击
+
     public StateType stateType
     {
         get { return (StateType)PlayerPrefs.GetInt("stateType", 0); }
@@ -157,7 +159,7 @@ public class PlayerTable : ScriptableObject
     {
         get { return GetMonsterData(stateType, monsterId).headPortrait; }      
     }
-    public ArmorType GetArmorType
+    public ArmorType armorType
     {
         get { return GetMonsterData(stateType, monsterId).armorType; }
     }
@@ -237,6 +239,14 @@ public class PlayerTable : ScriptableObject
         return damage;
     }
 
+    public bool isBigHit()
+    {
+        if (UnityEngine.Random.Range(0, 100) <= BigHitRate * 100)
+            return true;
+        else
+            return false;
+    }
+
     [Header("幼兽池")]
     [SerializeField]
     public MonsterPool Y_Pool;
@@ -284,12 +294,12 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 1;
+            lv = 50;
             exp = 0;
             maxExp = 80;
             maxHp = 100000;
             hp = 0;
-            atkValue = 100000;
+            atkValue = 500;
             def = 0;
             runSpeed = 0;
 #else
