@@ -1,3 +1,4 @@
+using NaughtyAttributes;
 using System;
 using UnityEngine;
 
@@ -19,6 +20,9 @@ public class PlayerTable : ScriptableObject
         }
     }
     public float skillCD;
+
+    [ShowAssetPreview(16, 16)]
+    public Sprite[] ArmorIcons;
 
     public StateType stateType
     {
@@ -153,6 +157,85 @@ public class PlayerTable : ScriptableObject
     {
         get { return GetMonsterData(stateType, monsterId).headPortrait; }      
     }
+    public ArmorType GetArmorType
+    {
+        get { return GetMonsterData(stateType, monsterId).armorType; }
+    }
+    public Sprite GetArmorTypeIcon(ArmorType armorType) 
+    {
+        return ArmorIcons[(int)armorType];
+    }
+    Color color;
+    public Color GetColorByArmorType(ArmorType armorType)
+    {       
+        switch (armorType)
+        {
+            case ArmorType.金:                
+                ColorUtility.TryParseHtmlString("#ffdb51", out color);
+                break;
+            case ArmorType.木:
+                ColorUtility.TryParseHtmlString("#2bda22", out color);               
+                break;
+            case ArmorType.水:
+                ColorUtility.TryParseHtmlString("#34c9fe", out color);
+                break;
+            case ArmorType.火:
+                ColorUtility.TryParseHtmlString("#e74924", out color);
+                break;
+            case ArmorType.土:
+                ColorUtility.TryParseHtmlString("#9d6400", out color);
+                break;          
+        }
+        return color;
+    }
+    public float GetDamageRate(ArmorType self, ArmorType target)
+    {
+        float damage = 1;
+        switch (self)
+        {
+            case ArmorType.金:
+                if (target == ArmorType.金 || target == ArmorType.水 || target == ArmorType.土)
+                    damage = 1;
+                else if (target == ArmorType.木)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.木:
+                if (target == ArmorType.木 || target == ArmorType.水 || target == ArmorType.火)
+                    damage = 1;
+                else if (target == ArmorType.土)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.水:
+                if (target == ArmorType.水 || target == ArmorType.金 || target == ArmorType.木)
+                    damage = 1;
+                else if (target == ArmorType.火)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.火:
+                if (target == ArmorType.火 || target == ArmorType.木 || target == ArmorType.土)
+                    damage = 1;
+                else if (target == ArmorType.金)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.土:
+                if (target == ArmorType.土 || target == ArmorType.金 || target == ArmorType.火)
+                    damage = 1;
+                else if (target == ArmorType.水)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+        }
+        return damage;
+    }
 
     [Header("幼兽池")]
     [SerializeField]
@@ -221,16 +304,17 @@ public class PlayerTable : ScriptableObject
 #endif
         }
         monsterId = tmpPool.Monsters[index].monsterId;
-        hp += GetMonsterData(stateType, monsterId).hp;
-        maxHp += GetMonsterData(stateType, monsterId).hp;
-        atkValue += GetMonsterData(stateType, monsterId).atkValue;
-        def += GetMonsterData(stateType, monsterId).def;
-        runSpeed = GetMonsterData(stateType, monsterId).runSpeed;
-        originalScale = GetMonsterData(stateType, monsterId).originalScale;
-        gdModeScale = GetMonsterData(stateType, monsterId).gdModeScale;
-        cameraHight = GetMonsterData(stateType, monsterId).cameraHight;
-        cameraDis = GetMonsterData(stateType, monsterId).cameraDis;
-        cameraOffset = GetMonsterData(stateType, monsterId).cameraOffset;
+        MonsterData monsterData = GetMonsterData(stateType, monsterId);
+        hp += monsterData.hp;
+        maxHp += monsterData.hp;
+        atkValue += monsterData.atkValue;
+        def += monsterData.def;
+        runSpeed = tmpPool.runSpeed;
+        originalScale = monsterData.originalScale;
+        gdModeScale = monsterData.gdModeScale;
+        cameraHight = monsterData.cameraHight;
+        cameraDis = monsterData.cameraDis;
+        cameraOffset = monsterData.cameraOffset;
         skillCD = skillCd;
         PlayerPrefs.SetInt(tmpPool.Monsters[index].name + "UnLocked", 1);        
     }   

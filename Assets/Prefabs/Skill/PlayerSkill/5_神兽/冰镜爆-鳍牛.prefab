@@ -39,7 +39,7 @@ Transform:
   - {fileID: 6926987498532060918}
   - {fileID: 8780504518155823818}
   m_Father: {fileID: 5236093539524072870}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &1965084174158068352
 ParticleSystem:
@@ -4991,6 +4991,7 @@ MonoBehaviour:
   isDelay: 0
   delayTime: 0.5
   isPlayer: 1
+  armorType: 0
 --- !u!1 &269114429370195209
 GameObject:
   m_ObjectHideFlags: 0
@@ -5019,9 +5020,9 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 5462677880182923315}
   - {fileID: 8461410477269690092}
   - {fileID: 2759441368674010358}
+  - {fileID: 5462677880182923315}
   m_Father: {fileID: 8333577103912782865}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5072,7 +5073,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 2759441368674010358}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &6412020431997070995
 ParticleSystem:
@@ -9838,7 +9839,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 2759441368674010358}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &8010346176469071395
 ParticleSystem:
@@ -14667,7 +14668,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 2759441368674010358}
-  m_RootOrder: 0
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &1924003386274018768
 ParticleSystem:
@@ -24256,13 +24257,13 @@ Transform:
   m_LocalPosition: {x: -1, y: 1, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 2022948461476919208}
   - {fileID: 8381150119349188179}
   - {fileID: 5995452091522124812}
   - {fileID: 4859403939272462834}
   - {fileID: 3349726442409824479}
+  - {fileID: 2022948461476919208}
   m_Father: {fileID: 5236093539524072870}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &2696773256742949881
 ParticleSystem:
@@ -29214,6 +29215,7 @@ MonoBehaviour:
   isDelay: 0
   delayTime: 0.5
   isPlayer: 1
+  armorType: 0
 --- !u!1 &5462677880182644469
 GameObject:
   m_ObjectHideFlags: 0
@@ -29253,7 +29255,7 @@ Transform:
   - {fileID: 8333577103912794007}
   - {fileID: 8333577103912814817}
   m_Father: {fileID: 5236093539524072870}
-  m_RootOrder: 0
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &5462677880197012767
 ParticleSystem:
@@ -34205,6 +34207,7 @@ MonoBehaviour:
   isDelay: 0
   delayTime: 0.5
   isPlayer: 1
+  armorType: 0
 --- !u!1 &6259344047676653453
 GameObject:
   m_ObjectHideFlags: 0
@@ -53449,10 +53452,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SkillInstance: {fileID: 269114429370195209}
+  armorType: 0
   SkillName: "\u51B0\u955C\u7206"
   SkillImg: {fileID: 21300000, guid: 98d2e917cab08b84fa32568aa5791801, type: 3}
   SkillCD: 3
   isFollow: 0
+  skillDamages:
+  - {fileID: 3507649266577388338}
+  - {fileID: 3618159356036632174}
+  - {fileID: 7548836050909592813}
 --- !u!1 &8333577103912536697
 GameObject:
   m_ObjectHideFlags: 0
@@ -77466,7 +77474,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 2759441368674010358}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &1366451336373801145
 ParticleSystem:
@@ -82250,7 +82258,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 2759441368674010358}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &2046565901978589742
 ParticleSystem:

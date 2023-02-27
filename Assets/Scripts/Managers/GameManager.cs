@@ -109,10 +109,7 @@ public class GameManager : MonoBehaviour
             MusicManager.Instance.PlaySound(1);
             Debug.Log("À¿Õˆ ±µ»º∂: " + PlayerTable.Instance.lv);
             DeadPunishment(PlayerTable.Instance.lv);
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
-            {
-                LevelMgr.Instance.LoadNextLv(1);
-            });            
+            LevelMgr.Instance.LoadScene(1);
         });
         AdReceiveBtn.onClick.AddListener(delegate 
         {

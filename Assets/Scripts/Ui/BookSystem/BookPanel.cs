@@ -349,8 +349,8 @@ public class BookPanel : MonoBehaviour
     void SetRoleInfo(MonsterPool monsterPool, int index = 0)//展示当前碎片信息
     {
         currentIndex = index;
-       
-        SetType(monsterPool.Monsters[index].monsterType);
+        //SetType(monsterPool.Monsters[index].monsterType);       
+        RoleQuality.sprite = PlayerTable.Instance.GetArmorTypeIcon(monsterPool.Monsters[index].armorType);
         GameManager.Instance.gamePanel.SetStar(monsterPool.stateType, starList);
         SetModel(monsterPool.Monsters[index].prefab);
         var clipName = monsterPool.Monsters[index].name;
@@ -360,7 +360,7 @@ public class BookPanel : MonoBehaviour
         RoleHp.text = monsterPool.Monsters[index].hp.ToString();
         RoleAtk.text = monsterPool.Monsters[index].atkValue.ToString();
         RoleDef.text = monsterPool.Monsters[index].def.ToString();
-        RoleSpeed.text = monsterPool.Monsters[index].runSpeed.ToString();
+        RoleSpeed.text = monsterPool.runSpeed.ToString();
         if (monsterPool.Monsters[index].skill != null)
         {
             Skill.SetActive(true);

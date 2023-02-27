@@ -4,7 +4,6 @@ using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
-
 public class PlayerCtrl : MonoBehaviour
 {
     public static PlayerCtrl Instance;  
@@ -30,8 +29,8 @@ public class PlayerCtrl : MonoBehaviour
     public GameObject _mainCamera;
     [HideInInspector]
     public OutlineEffect outlineEffect;
-    private CharacterController _controller;
-    private StarterAssetsInputs _input;
+    public CharacterController _controller;
+    public StarterAssetsInputs _input;
     //重力
     public float Gravity = -3.5f;
     public bool Grounded = true;
@@ -58,10 +57,7 @@ public class PlayerCtrl : MonoBehaviour
         Instance = this;       
     }   
     void Start()
-    {      
-        TryGetComponent(out _controller);
-        TryGetComponent(out _input);
-       
+    {       
         InitInfo();//根据玩家的选择  
         ChangeSkill();
     }
@@ -70,6 +66,7 @@ public class PlayerCtrl : MonoBehaviour
         RunSpeed = PlayerTable.Instance.runSpeed;     
         PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
         PlayerModel.name = PlayerTable.Instance.monsterName;
+        _animator = PlayerModel.GetComponent<Animator>();
         if (PlayerModel.name == "巨鲲") 
             PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
         else if (PlayerModel.name == "鸡蛇兽")
@@ -105,11 +102,11 @@ public class PlayerCtrl : MonoBehaviour
             PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;           ;
             transform.localScale = Vector3.one;
         }
-           
-        _animator = PlayerModel.GetComponent<Animator>();     
-        
-        transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
-        transform.rotation= SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).rotation;
+        if (SceneCtrl.Instance.BigScene.activeInHierarchy)
+        {
+            transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
+            transform.rotation = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).rotation;
+        }
         CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
         #region 吃鸡模式
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
@@ -265,8 +262,8 @@ public class PlayerCtrl : MonoBehaviour
                 {
                     _animator.Play("Atk_1");
                     index -= 1;
-                }               
-                Invoke("Delay_ResetAtkCD", OtherSetting.Instance.AtkSpeed);
+                }
+                TimeManager.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });               
             }
             isAutoRecive = false;
         }                  
@@ -283,7 +280,7 @@ public class PlayerCtrl : MonoBehaviour
                 _animator.Play("Atk_2");
             else
                 _animator.Play("Atk_1");
-            Invoke("Delay_ResetAtkCD", 1.5f);           
+            TimeManager.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });
         }
         isAutoRecive = false;
     }
@@ -300,12 +297,7 @@ public class PlayerCtrl : MonoBehaviour
             MusicManager.Instance.PlaySound(2);
             GameManager.Instance.LosePanel.SetActive(true);
         });       
-    }
- 
-    private void Delay_ResetAtkCD()
-    {        
-        isAtkCD = true;
-    }
+    } 
 
     public void UpdatePlayerHp(int damage)
     {
@@ -320,7 +312,7 @@ public class PlayerCtrl : MonoBehaviour
             else
                 PlayerTable.Instance.hp -= damage;
 
-            HUDText.Instance.Add("<color=green>- " + damage+"</color>", transform.position, Color.white, AniType.Damage);
+            HUDText.Instance.Add("- " + damage, transform.position, new Color(0.33f, 0.33f, 0.32f, 1), AniType.Down);
             if (GameManager.Instance.isGodWarMode)
             {
                 if (GDModeData.Instance.Hp <= 0)

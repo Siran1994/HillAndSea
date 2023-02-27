@@ -222,7 +222,6 @@ public enum TaskItemType
     经验,  
     异兽蛋,
     异兽碎片,
-
     攻击丹,
     防御丹,
     治愈丹,
@@ -252,5 +251,12 @@ public enum TaskPosType
     失落天宫传送门,
     四神兽领地,
     不死菩提树传送门
-
+}
+public enum ArmorType
+{
+    金,
+    木,
+    水,
+    火,
+    土
 }

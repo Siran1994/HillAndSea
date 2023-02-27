@@ -4864,6 +4864,7 @@ MonoBehaviour:
   isDelay: 1
   delayTime: 0.5
   isPlayer: 1
+  armorType: 0
 --- !u!1 &1747377638299782995
 GameObject:
   m_ObjectHideFlags: 0
@@ -4963,6 +4964,7 @@ MonoBehaviour:
   isDelay: 1
   delayTime: 0.5
   isPlayer: 1
+  armorType: 0
 --- !u!1 &5206135173994380686
 GameObject:
   m_ObjectHideFlags: 0
@@ -9827,10 +9829,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SkillInstance: {fileID: 1747377638299782995}
+  armorType: 0
   SkillName: "\u66B4\u566C"
   SkillImg: {fileID: 21300000, guid: 9fd1d37cedfe0164d881968208f08c96, type: 3}
   SkillCD: 6
   isFollow: 0
+  skillDamages:
+  - {fileID: 1747377638715137621}
+  - {fileID: 1747377638066101595}
+  - {fileID: 1747377639279990073}
 --- !u!1 &5206135174475755512
 GameObject:
   m_ObjectHideFlags: 0
@@ -53477,3 +53484,4 @@ MonoBehaviour:
   isDelay: 0
   delayTime: 0.5
   isPlayer: 1
+  armorType: 0

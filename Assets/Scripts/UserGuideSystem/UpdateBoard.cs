@@ -14,7 +14,7 @@ public class UpdateBoard : MonoBehaviour
         UpdateBoardCloseBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            PlayerPrefs.SetInt("IsShowUpdateB", 1);
+            PlayerPrefs.SetInt(OtherSetting.Instance.BoardKey, 1);
             transform.DOScale(Vector3.zero, 0.3f)
             .OnComplete(delegate
             {
@@ -22,7 +22,7 @@ public class UpdateBoard : MonoBehaviour
             });
         });
 
-        if (PlayerPrefs.GetInt("IsShowUpdateB", 0) == 0)
+        if (PlayerPrefs.GetInt(OtherSetting.Instance.BoardKey, 0) == 0)
             gameObject.SetActive(true);
         else
             gameObject.SetActive(false);

@@ -19,7 +19,8 @@ public class OtherSetting : ScriptableObject
             return instance;
         }
     }
-
+    [Header("BoardKey")]
+    public string BoardKey = "abcdefghijk";
     [Header("¹ÖÎï¼ì²â¾àÀë")]
     public float CanSeeEnemy = 15f;    
     [Header("Íæ¼Ò·õµ°ËÙ¶È")]

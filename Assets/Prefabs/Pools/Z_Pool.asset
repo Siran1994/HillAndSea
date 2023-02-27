@@ -13,15 +13,16 @@ MonoBehaviour:
   m_Name: Z_Pool
   m_EditorClassIdentifier: 
   stateType: 5
+  runSpeed: 10
   Monsters:
   - monsterId: 34
     monsterType: 0
+    armorType: 4
     name: "\u6DF7\u6C8C"
     describe: "\u6614\u5E1D\u9E3F\u6C0F\u6709\u4E0D\u624D\u5B50\uFF0C\u63A9\u4E49\u9690\u8D3C\uFF0C\u597D\u884C\u51F6\u615D\uFF0C\u5929\u4E0B\u8C13\u4E4B\u6D51\u6C8C"
     hp: 4500
     atkValue: 250
     def: 200
-    runSpeed: 10
     originalScale: 1.5
     gdModeScale: 7
     cameraHight: 12
@@ -31,6 +32,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 628a5a389cf91144f822b2a91a0120be, type: 3}
     BigIcon: {fileID: 21300000, guid: b4798f2a44873d34b8cefa178daebae8, type: 3}
     Mask: {fileID: 21300000, guid: dd4ec2646993aba4f811a8c509a8b7b2, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: cbeb7bf843f1b254a827c9088e2a83d2, type: 3}
     prefab: {fileID: 6528244653690493387, guid: aac43f75b84a8ca48b79f5eb1b4b3c4f, type: 3}
     skill: {fileID: 425914118310725169, guid: 55a0b7cf72c4abc43816ded7b2952c3b, type: 3}
     skillDesc: "\u5728\u524D\u65B9\u5F15\u7206\u9ED1\u6697\u80FD\u91CF\uFF0C\u5BF9\u8303\u56F4\u654C\u4EBA\u9020\u6210\u653B\u51FB\u529B\u7684230%"
@@ -38,12 +40,12 @@ MonoBehaviour:
     price: 0
   - monsterId: 18
     monsterType: 1
+    armorType: 0
     name: "\u70DB\u9F99"
     describe: "\u5929\u897F\u5317\u6709\u5E7D\u51A5\u65E0\u65E5\u4E4B\u56FD\uFF0C\u6709\u9F99\u8854\u70DB\u800C\u7167\u4E4B\u4E5F"
     hp: 4000
     atkValue: 350
     def: 200
-    runSpeed: 10
     originalScale: 1.5
     gdModeScale: 4
     cameraHight: 8
@@ -53,6 +55,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: bfcf9b1d2c0d5b845be19702621a3b6b, type: 3}
     BigIcon: {fileID: 21300000, guid: a21cddf17b1ff2940a3f3f561ceeec6d, type: 3}
     Mask: {fileID: 21300000, guid: 6135eafe02c3d474c9676433b7cd20cf, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: 953c809b5a40dd846a412db5dd0883a2, type: 3}
     prefab: {fileID: 2882090092723091816, guid: 18bbde0b28f36da4ba7c66eafbc13c95, type: 3}
     skill: {fileID: 8399058065405504123, guid: ff0470d1d01505540b176b192320e568, type: 3}
     skillDesc: "\u9F99\u4E4B\u5410\u606F:\u5BF9\u524D\u65B9\u53D1\u5C04\u96F7\u9706\u5410\u606F\uFF0C\u5BF9\u524D\u65B9\u654C\u4EBA\u9020\u6210\u4F24\u5BB3"
@@ -60,12 +63,12 @@ MonoBehaviour:
     price: 20000
   - monsterId: 42
     monsterType: 2
+    armorType: 2
     name: "\u9F09\u795E"
     describe: "\u597D\u98DF\u4EBA\uFF0C\u66FE\u5728\u4E00\u65B9\u4F5C\u6076\u65E0\u6570\uFF0C\u88AB\u795E\u660E\u5C01\u4E8E\u8367\u60D1\u661F\u3002"
     hp: 4500
     atkValue: 400
     def: 350
-    runSpeed: 10
     originalScale: 1.2
     gdModeScale: 6
     cameraHight: 7
@@ -75,6 +78,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: e16471e85b28c204bbefb9eb65af459d, type: 3}
     BigIcon: {fileID: 21300000, guid: 1e821b84404d6ce48a7094c5d9d32eea, type: 3}
     Mask: {fileID: 21300000, guid: 866e126d27532f842a48956ba67df47a, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: af609e0be9116fe4bae7ec0529811862, type: 3}
     prefab: {fileID: 474740590704376516, guid: f4ab1fbcae8b7a242b0ec9706393f0d9, type: 3}
     skill: {fileID: 2856498711906173902, guid: 95d1bd02d77a08e489ff13a12446e312, type: 3}
     skillDesc: "\u53D1\u51FA\u9707\u8361\uFF0C\u5728\u56DB\u5468\u9707\u8D77\u4E09\u4E2A\u77F3\u67F1\uFF0C\u6BCF\u4E2A\u77F3\u67F1\u9020\u6210180%\u70B9\u4F24\u5BB3"
@@ -82,12 +86,12 @@ MonoBehaviour:
     price: 28000
   - monsterId: 20
     monsterType: 3
+    armorType: 3
     name: "\u6731\u96C0"
     describe: "\u6731\u96C0\uFF0C\u53C8\u540D\u6731\u9E1F\u3002\u56DB\u8C61\u4E4B\u5357\uFF0C\u5C5E\u706B\uFF0C\u5728\u53E4\u4EE3\u90E8\u843D\u5F80\u5F80\u88AB\u5F53\u6210\u201C\u592A\u9633\u201D\u7684\u5F62\u8C61\u5D07\u62DC"
     hp: 5500
     atkValue: 685
     def: 450
-    runSpeed: 10
     originalScale: 1.1
     gdModeScale: 5
     cameraHight: 8
@@ -97,6 +101,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 1a8615764909fa543af7c964bd446946, type: 3}
     BigIcon: {fileID: 21300000, guid: ca13fdf8beab7b3419931cce4cdd80ac, type: 3}
     Mask: {fileID: 21300000, guid: e1619ee5f491929448caeac7afa3f456, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: 959a851c69a73024b8051d6c5d1c46f1, type: 3}
     prefab: {fileID: 5326152395944683696, guid: 58856ec4f6b15cd48baa7280eb84e5e7, type: 3}
     skill: {fileID: 5570722602888594601, guid: d34e179a776e1c345a1c5a4c56c4d19d, type: 3}
     skillDesc: "\u4E09\u5473\u771F\u706B\uFF1A\u5BF9\u524D\u65B9\u6301\u7EED\u706B\u7130\u7206\u7834"
@@ -104,12 +109,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 19
     monsterType: 3
+    armorType: 2
     name: "\u9752\u9F99"
     describe: "\u9752\u9F99\uFF0C\u53C8\u540D\u82CD\u9F99\uFF0C\u56DB\u8C61\u4E4B\u4E1C\uFF0C\u9752\u9F99\u5C5E\u6728,\u4E3B\u5409\u5229\u559C\u5E86\u4E4B\u4E8B\uFF0C\u53C8\u4E34\u5B98\u723B\uFF0C\u638C\u6CD5\u5F8B\u3002"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 1.8
     gdModeScale: 4.5
     cameraHight: 8
@@ -119,6 +124,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 2c64335299185cb498b72b05c6fea924, type: 3}
     BigIcon: {fileID: 21300000, guid: f1c9390161b52234f9a420326ffee890, type: 3}
     Mask: {fileID: 21300000, guid: efd57900bc7a84345b0d1f099ea19164, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: af609e0be9116fe4bae7ec0529811862, type: 3}
     prefab: {fileID: 8429565848236757890, guid: 16714ac1703986f46a8970b3a4fecb94, type: 3}
     skill: {fileID: 3223309757699420964, guid: 70881cc9a9b6cd949a42ffbb32366906, type: 3}
     skillDesc: "\u9F99\u5578\u7834\uFF1A\u53D1\u51FA\u9F99\u543C\u5BF9\u524D\u65B9\u654C\u4EBA\u9020\u6210\u5DE8\u5927\u4F24\u5BB3"
@@ -126,12 +132,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 25
     monsterType: 3
+    armorType: 2
     name: "\u5DE8\u9CB2"
     describe: "\u5317\u51A5\u6709\u9C7C\uFF0C\u5176\u540D\u4E3A\u9CB2\u3002\u9CB2\u4E4B\u5927\uFF0C\u4E0D\u77E5\u5176\u51E0\u5343\u91CC\u4E5F\u3002"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 1.2
     gdModeScale: 6
     cameraHight: 14
@@ -141,6 +147,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 2b2fbdf529676294da0a5cebd46591bd, type: 3}
     BigIcon: {fileID: 21300000, guid: d4985c4983e1f7e4f97039fda0d0c2e0, type: 3}
     Mask: {fileID: 21300000, guid: a1d56a5d49e1c484f915ab0715cb6e7b, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: af609e0be9116fe4bae7ec0529811862, type: 3}
     prefab: {fileID: 1003162582490453422, guid: 1ea12fc9e2df3464c8e77199adbce34c, type: 3}
     skill: {fileID: 588816419664055044, guid: ef95d45ca6231e74c87181492723a6da, type: 3}
     skillDesc: "\u6012\u6D77\u72C2\u9CA8:\u53EC\u55245\u6761\u6DF1\u6D77\u72C2\u9CA8\u51B2\u51FB"
@@ -148,12 +155,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 35
     monsterType: 3
+    armorType: 3
     name: "\u4E5D\u5C3E\u72D0"
     describe: "\u9752\u4E18\u4E4B\u5C71\uFF0C\u6709\u517D\u7109\uFF0C\u5176\u72B6\u5982\u72D0\u800C\u4E5D\u5C3E\uFF0C\u5176\u97F3\u5982\u5A74\u513F\uFF0C\u80FD\u98DF\u4EBA\uFF1B\u98DF\u8005\u4E0D\u86CA"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 0.35
     gdModeScale: 6
     cameraHight: 9
@@ -163,6 +170,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 1e23ad7459c0f7c41b7c22204de76be6, type: 3}
     BigIcon: {fileID: 21300000, guid: 6690e20c2d823f54a8cde9e0a7a0a130, type: 3}
     Mask: {fileID: 21300000, guid: a764279d62f8fe7499b7b301614bd749, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: 959a851c69a73024b8051d6c5d1c46f1, type: 3}
     prefab: {fileID: 804582677680282078, guid: 2c19e61c33acbd1488f4950afa85f348, type: 3}
     skill: {fileID: 5691900030418471914, guid: 005ec7afab260584b96af55a6e11b670, type: 3}
     skillDesc: "\u5411\u524D\u65B9\u53D1\u5C04\u6570\u9053\u5F27\u5F62\u706B\u7403\uFF0C\u5BF9\u51FB\u4E2D\u7684\u654C\u4EBA"
@@ -170,12 +178,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 37
     monsterType: 3
+    armorType: 4
     name: "\u76F8\u67F3"
     describe: "\u86C7\u8EAB\u4E5D\u5934\uFF0C\u98DF\u4EBA\u65E0\u6570\uFF0C\u6240\u5230\u4E4B\u5904\uFF0C\u5C3D\u6210\u6CFD\u56FD"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 1
     gdModeScale: 6
     cameraHight: 9
@@ -185,6 +193,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 3d9e12029e39d1a4d88beb919d4ddaca, type: 3}
     BigIcon: {fileID: 21300000, guid: 9f829fa1506637a48821eeb0030fd4e5, type: 3}
     Mask: {fileID: 21300000, guid: f0620197515c05740a16a6b9c4712d94, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: cbeb7bf843f1b254a827c9088e2a83d2, type: 3}
     prefab: {fileID: 3375437817384572384, guid: 891ee790802638142ae9cfe87287ceea, type: 3}
     skill: {fileID: 8007291959420627385, guid: 42f530ab54b4727499acbb56a6dc4e5f, type: 3}
     skillDesc: "\u5236\u9020\u6BD2\u6CBC\u6CFD\uFF0C\u6301\u7EED\u5BF9\u6CBC\u6CFD\u5185\u7684\u654C\u4EBA\u9020\u6210\u4F24\u5BB3"
@@ -192,12 +201,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 39
     monsterType: 3
+    armorType: 0
     name: "\u5211\u5929"
     describe: "\u5211\u592D\u4E0E\u5E1D\u81F3\u6B64\u4E89\u795E\uFF0C\u5E1D\u65AD\u5176\u9996\uFF0C\u846C\u4E4B\u5E38\u7F8A\u4E4B\u5C71\u3002\u4E43\u4EE5\u4E73\u4E3A\u76EE\uFF0C\u4EE5\u8110\u4E3A\u53E3\uFF0C\u64CD\u5E72\u621A\u4EE5\u821E"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 0.32
     gdModeScale: 6
     cameraHight: 9
@@ -207,6 +216,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 390ee459fce39094ca6b8c59d4684b23, type: 3}
     BigIcon: {fileID: 21300000, guid: 679498d259eeb30469f0ba33d7bd4033, type: 3}
     Mask: {fileID: 21300000, guid: a7f4c69135efa9d41a9ef6aeada7e880, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: 953c809b5a40dd846a412db5dd0883a2, type: 3}
     prefab: {fileID: 908891449803974787, guid: 3716513fb5809664996231ac7695f420, type: 3}
     skill: {fileID: 285745086665792965, guid: f30198777c722e14e828ed7aa662e74c, type: 3}
     skillDesc: "\u6325\u51FA\u5411\u524D\u98DE\u884C\u7684\u706B\u51E4\uFF0C\u5BF9\u8DEF\u5F84\u4E0A\u7684\u654C\u4EBA\u9020\u6210\u653B\u51FB\u529B\u7684220%\u4F24\u5BB3"
@@ -214,12 +224,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 43
     monsterType: 3
+    armorType: 1
     name: "\u7A77\u5947"
     describe: "\u6BC1\u4FE1\u6076\u5FE0\uFF0C\u5D07\u9970\u6076\u8A00\uFF0C\u88AB\u821C\u6D41\u653E\uFF0C\u8FC1\u4E8E\u56DB\u88D4\uFF0C\u4EE5\u5FA1\u9B51\u9B45"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 1.2
     gdModeScale: 6
     cameraHight: 9
@@ -229,6 +239,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 41e3fed8a62916644abc4bcfc4a2a224, type: 3}
     BigIcon: {fileID: 21300000, guid: 96f2c0c56ded50248a80e748f86acdcf, type: 3}
     Mask: {fileID: 21300000, guid: 92726663f721b5b40ba92b70cce7c3fa, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: 287f7ef16d867ad46bac85a1001d003a, type: 3}
     prefab: {fileID: 3157380185150816676, guid: 3b051f229f3e0f64ca4d8d836e09b248, type: 3}
     skill: {fileID: 5206135174314597307, guid: e054f16cb03a2374eb021aab76324a45, type: 3}
     skillDesc: "\u5236\u9020\u51FA\u4E00\u4E2A\u5C0F\u578B\u9ED1\u6D1E\uFF0C\u5BF9\u8303\u56F4\u7684\u654C\u4EBA\u6301\u7EED\u9020\u6210\u4F24\u5BB3"
@@ -236,12 +247,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 44
     monsterType: 3
+    armorType: 0
     name: "\u5E74\u517D"
     describe: "\u592A\u53E4\u6709\u51F6\u517D\uFF0C\u5E38\u4F24\u4EBA\u6027\u547D\u3002\u540E\u7D2B\u5FAE\u661F\u4E0B\u51E1\uFF0C\u6559\u5BFC\u4EBA\u4EEC\u7528\u97AD\u70AE\uFF0C\u8D34\u7EA2\u6765\u964D\u4F0F\u5E74\u517D"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 1.1
     gdModeScale: 6
     cameraHight: 8
@@ -251,6 +262,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: 95f5f7ad6cb54f747802161ea2b5acad, type: 3}
     BigIcon: {fileID: 21300000, guid: fc46e3fa0905ccb45b2c068bbc2af7a0, type: 3}
     Mask: {fileID: 21300000, guid: 1c1955e8fb643d741bbd50f78454cfa2, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: 953c809b5a40dd846a412db5dd0883a2, type: 3}
     prefab: {fileID: 3464092474167810012, guid: d99d08327c9996d46ab607a84fd2b312, type: 3}
     skill: {fileID: 6670036365671258221, guid: 30af8e936313e3c499c9a3a6b5104289, type: 3}
     skillDesc: "\u53EC\u5524\u4E00\u9897\u6DF7\u6C8C\u9668\u77F3\uFF0C\u5BF9\u7838\u5230\u7684\u654C\u4EBA\u9020\u6210170%\u70B9\u4F24\u5BB3\uFF0C\u4E4B\u540E\u5BF9\u63A5\u89E6\u8FC7\u9668\u77F3\u7684\u654C\u4EBA\u9020\u6210130%\u4F24\u5BB3"
@@ -258,12 +270,12 @@ MonoBehaviour:
     price: 35000
   - monsterId: 45
     monsterType: 3
+    armorType: 1
     name: "\u4E0D\u5316\u9AA8"
     describe: "\u96C6\u5929\u5730\u6028\u6C14\uFF0C\u53D6\u5929\u5730\u6B7B\u6C14\uFF0C\u6666\u6C14\u800C\u751F\u3002\u4E0D\u8001\uFF0C\u4E0D\u6B7B\uFF0C\u4E0D\u706D\uFF0C\u88AB\u5929\u5730\u4EBA\u4E09\u754C\u6452\u5F03\u5728\u4F17\u751F\u516D\u9053\u4E4B\u5916"
     hp: 5500
     atkValue: 500
     def: 450
-    runSpeed: 10
     originalScale: 0.8
     gdModeScale: 6
     cameraHight: 9
@@ -273,6 +285,7 @@ MonoBehaviour:
     headPortrait: {fileID: 21300000, guid: acfb9f72c4669524599bb6779cb02c6b, type: 3}
     BigIcon: {fileID: 21300000, guid: 46610125a22c83c49863f2f96d043410, type: 3}
     Mask: {fileID: 21300000, guid: 729ccca041dfe324abfeaccf42c91969, type: 3}
+    ArmorIcon: {fileID: 21300000, guid: 287f7ef16d867ad46bac85a1001d003a, type: 3}
     prefab: {fileID: 8607550961886797714, guid: 5f3a0ef902108b445a9e90a7ac7ca53c, type: 3}
     skill: {fileID: 7567358553162525889, guid: 08638acb55677024ea2927495f2994b7, type: 3}
     skillDesc: "\u5728\u81EA\u8EAB\u5468\u56F4\u53EC\u5524X\u675F\u9ED1\u6697\u80FD\u6D41\uFF0C\u5BF9\u89E6\u78B0\u5230\u5230\u80FD\u6D41\u7684\u654C\u4EBA\u9020\u6210180%\u4F24\u5BB3"

@@ -20,8 +20,7 @@ public class TimerReward : MonoBehaviour
 
     public Button OnLineBtn;
     public Button PartGetBtn;
-    public Button AllGetBtn;
-    public Button CloseBtn;   
+    public Button AllGetBtn;   
 
     [Header("奖励列表")]
     public Text ExpText;
@@ -112,12 +111,7 @@ public class TimerReward : MonoBehaviour
                 }
                 ClosePanel();
             });
-        });
-        CloseBtn.onClick.AddListener(delegate
-        {
-            MusicManager.Instance.PlaySound(12);
-            ClosePanel();
-        });
+        });       
     }
 
     private void OnPanel()

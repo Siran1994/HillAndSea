@@ -182,10 +182,7 @@ public class SettingPanel : MonoBehaviour
     {
         MusicManager.Instance.PlaySound(12);
         GameManager.Instance._Popup.ShowPopup("提示", "是否回到主界面?", delegate {
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate
-            {
-                LevelMgr.Instance.LoadNextLv(1);
-            });
+            LevelMgr.Instance.LoadScene(1);
         }, false);
     }        
        

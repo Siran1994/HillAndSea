@@ -3,15 +3,18 @@ using UnityEngine;
 public class Skill : MonoBehaviour
 {
     public GameObject SkillInstance;
+    public ArmorType armorType;// Ù–‘
     public string SkillName;
     [ShowAssetPreview(64, 64)]
     public Sprite SkillImg;//ººƒ‹
     public float SkillCD;
-    public bool isFollow = false;  
-
+    public bool isFollow = false;
+    public SkillDamage[] skillDamages;
     private void Start()
     {        
         SkillInstance.SetActive(false);       
+        for (int i = 0; i < skillDamages.Length; i++)
+            skillDamages[i].armorType = armorType;
     }
     public void SetFree()
     {
@@ -54,8 +57,7 @@ public class Skill : MonoBehaviour
                 {
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 5 + new Vector3(0, 1f, 0);
                     SkillInstance.transform.localScale = Vector3.one;
-                }
-                    
+                }                    
             }
         }
         else

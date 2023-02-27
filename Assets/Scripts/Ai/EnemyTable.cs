@@ -32,6 +32,7 @@ public class EnemyTable : ScriptableObject
 public struct EnemyInfo
 {
     public EnemyType enemyType;
+    public ArmorType armorType;//π÷ŒÔ Ù–‘
     public EnemyAtkType enemyAtkType;
     public string aiName;  
     public int lv;

@@ -4,6 +4,7 @@ public enum AniType
 {
     Recover,
     Damage,
+    Down,
 }
 
 public class HUDText : MonoBehaviour
@@ -38,7 +39,7 @@ public class HUDText : MonoBehaviour
         floatingTextT.SetParent(ParnetCanvas.transform, false);
         //floatingTextT.localScale = Vector3.one;
         FloatingText floatingText = floatingTextT.GetComponent<FloatingText>();
-        floatingText.aniType = aniType;
+        //floatingText.aniType = aniType;
         floatingText.text = content;
         floatingText.color = color;
         //UGUI处理坐标转换
@@ -52,13 +53,37 @@ public class HUDText : MonoBehaviour
             floatingTextT.localPosition = pos;
             //leanTween用法请查看相关帮助,其实还是比较简单的
             //向上漂浮
-            floatingTextT.transform
+            switch (aniType)
+            {
+                case AniType.Recover:
+                    floatingTextT.transform
                 .DOLocalMoveY(floatingTextT.localPosition.y + 100f, FadeTime)
                 .SetEase(Ease.InOutQuad)
                 .OnComplete(delegate
                 {
                     Destroy(text);
                 });
+                    break;
+                case AniType.Damage:
+                    floatingTextT.transform
+                .DOLocalMoveY(floatingTextT.localPosition.y + 100f, FadeTime)               
+                .SetEase(Ease.InOutQuad)
+                .OnComplete(delegate
+                {
+                    Destroy(text);
+                });
+                    break;
+                case AniType.Down:
+                    floatingTextT.transform
+                .DOLocalMoveY(floatingTextT.localPosition.y - 100f, FadeTime)
+                .SetEase(Ease.InOutQuad)
+                .OnComplete(delegate
+                {
+                    Destroy(text);
+                });
+                    break;
+            }
+            
         }
     }
 }

@@ -7,9 +7,21 @@ public class LvTips : MonoBehaviour
     public Text title;
     public Text content;
     public Sprite[] sprites;
+    public Button BossRoomBtn;
     public void Start()
     {
         ShowLvTips(PlayerTable.Instance.lv);
+        BossRoomBtn.onClick.AddListener(delegate
+        {
+            if (SceneCtrl.Instance.BigScene.activeInHierarchy)
+            {
+                GameManager.Instance.challengePanel.gameObject.SetActive(true);
+                GameManager.Instance.challengePanel.OpenChallengePanel();
+            }
+            else
+                GameManager.Instance.ShowMissonTips("请先完成Boss挑战!!!");
+        });
+
     }
     public void ShowLvTips(int lv)
     {

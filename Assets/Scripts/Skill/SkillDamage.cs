@@ -10,7 +10,7 @@ public class SkillDamage : MonoBehaviour
     public float delayTime = 0.5f;
     int addArea = 0;
     public bool isPlayer = true;
-
+    public ArmorType armorType;//属性
     private void Start()
     {
         Messenger.AddListener("isPlayer",(bool isPlayerSetFree)=>
@@ -74,7 +74,7 @@ public class SkillDamage : MonoBehaviour
                         return;
                     tmpBossAI.UpdateEnemyHp(damage);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    HUDText.Instance.Add("- " + (int)damage, tmpBossAI.transform.position, Color.white, AniType.Damage);
+                    HUDText.Instance.Add("- " + (int)damage, tmpBossAI.transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
@@ -107,7 +107,10 @@ public class SkillDamage : MonoBehaviour
                         return;
                     CurrentEnemy.UpdateEnemyHp(damage);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    HUDText.Instance.Add("- " + (int)damage, CurrentEnemy.transform.position, Color.white, AniType.Damage);
+
+                    Debug.Log(armorType);
+                    Debug.Log("当前颜色值是: " + PlayerTable.Instance.GetColorByArmorType(armorType));
+                    HUDText.Instance.Add("- " + (int)damage, CurrentEnemy.transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
@@ -236,7 +239,7 @@ public class SkillDamage : MonoBehaviour
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.tweenAnimation.DOPlay();
-                        HUDText.Instance.Add("-1", CurrentEgg.transform.position, Color.white, AniType.Damage);
+                        HUDText.Instance.Add("-1", CurrentEgg.transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
                         if (CurrentEgg.count <= 0)
                         {
                             CurrentEgg.count = 0;
@@ -265,7 +268,7 @@ public class SkillDamage : MonoBehaviour
                     PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
                     CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    HUDText.Instance.Add("-1", colliders[0].transform.position, Color.white, AniType.Damage);
+                    HUDText.Instance.Add("-1", colliders[0].transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
                     if (CurrentTrap.count <= 0)
                     {
                         CurrentTrap.count = 0;

@@ -110,7 +110,7 @@ public class UiManager : MonoBehaviour
         {
             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel(delegate { LevelMgr.Instance.LoadNextLv(2); });            
+            LevelMgr.Instance.LoadScene(2);
         });      
     }
 
