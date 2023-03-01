@@ -387,4 +387,12 @@ public class PlayerCtrl : MonoBehaviour
         });
     }
     #endregion
+
+    private void LateUpdate()
+    {
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            PlayerTable.Instance.GetLvDataByMonsterId(3);
+        }
+    }
 }

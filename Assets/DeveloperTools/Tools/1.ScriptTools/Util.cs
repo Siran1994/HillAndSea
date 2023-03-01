@@ -39,6 +39,20 @@ public sealed class Util
             return "";
         }
     }
+    public static string ReadLine(string _path)  //读取
+    {
+        try
+        {
+            StreamReader _sr = File.OpenText(_path);
+            string _data = _sr.ReadLine();
+            _sr.Close();
+            return _data;
+        }
+        catch (System.Exception)
+        {
+            return "";
+        }
+    }
     public static void Write(string _data, string _path)//写入
     {
         try

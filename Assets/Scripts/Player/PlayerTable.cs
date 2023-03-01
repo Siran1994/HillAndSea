@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using UnityEngine;
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
@@ -35,6 +36,9 @@ public class PlayerTable : ScriptableObject
     [Header("真灵池")]
     [SerializeField]
     public MonsterPool Z_Pool;
+    [Header("成长属性表")]
+    [SerializeField]
+    public LvUpDataTable lvUpDataTable;
     #region 持久数据
 
     public StateType stateType
@@ -643,4 +647,21 @@ public class PlayerTable : ScriptableObject
         }
         maxExp = _maxExp;
     }   
+    public Data GetLvDataByMonsterId(int lv, MonsterId monsterId = MonsterId.爪蛙)
+    {
+        Data data;
+        TextAsset textAsset = lvUpDataTable.GetData(monsterId).Lvdata;
+        string[] lines = textAsset.text.Split('\n');     
+        var datas = lines[lv - 1].Split(',');
+        data.hp = int.Parse(datas[0]);      
+        data.atk = int.Parse(datas[1]);       
+        data.def = int.Parse(datas[2]);       
+        return data;
+    }
+    public struct Data
+    {
+        public int hp;
+        public int atk;
+        public int def;
+    }
 }
