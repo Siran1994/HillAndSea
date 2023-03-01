@@ -310,50 +310,47 @@ public class PlayerModelCtrl : MonoBehaviour
             AtkVfx(colliders[0].gameObject);
             if (colliders[0].transform.CompareTag("Enemy"))
             {
-                var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
-                Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+                tmpEnemyAi = colliders[0].transform.GetComponent<EnemyAi>();
 
                 float damage = 0;
                 if (isBigHit())
                 {
                     damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f) * 2;
-                    HUDText.Instance.Add("&$" + (int)damage, CurrentEnemy.transform.position, AniType.Damage, 2);
+                    HUDText.Instance.Add("&$" + (int)damage, tmpEnemyAi.transform.position, AniType.Damage, 2);
                 }
                 else
                 {
                     damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f);
-                    HUDText.Instance.Add("- " + (int)damage, CurrentEnemy.transform.position, AniType.Damage);
+                    HUDText.Instance.Add("- " + (int)damage, tmpEnemyAi.transform.position, AniType.Damage);
                 }
-                if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                if (tmpEnemyAi.currentEnemyInfo.hp <= 0)
                     return;
                 if (isFirst)
                 {
-                    CurrentEnemy.PlaySound(CurrentEnemy.die);
+                    tmpEnemyAi.PlaySound(tmpEnemyAi.die);
                     isFirst = false;
                 }
-                CurrentEnemy.UpdateEnemyHp(damage);              
-              
-               
-                if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                tmpEnemyAi.UpdateEnemyHp(damage);
+                if (tmpEnemyAi.currentEnemyInfo.hp <= 0)
                 {
                     isFirst = true;
                     #region ³Ô¼¦Ä£Ê½
                     if (GameManager.Instance.isGodWarMode)
                     {
-                        if (CurrentEnemy.enemyType == EnemyType.ÐÌÌì)
-                            CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                        if (tmpEnemyAi.enemyType == EnemyType.ÐÌÌì)
+                            tmpEnemyAi.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                         else
                         {
-                            Messenger.Broadcast("UpdateCountUi", CurrentEnemy.currentEnemyInfo);
+                            Messenger.Broadcast("UpdateCountUi", tmpEnemyAi.currentEnemyInfo);
                             TimeManager.DelayCallBack(1.5f, delegate
                             {
-                                if (CurrentEnemy.dissolve)
+                                if (tmpEnemyAi.dissolve)
                                 {
-                                    CurrentEnemy.dissolve.DoFade(delegate { },
-                                    delegate { Destroy(CurrentEnemy.gameObject); });
+                                    tmpEnemyAi.dissolve.DoFade(delegate { },
+                                    delegate { Destroy(tmpEnemyAi.gameObject); });
                                 }
                                 else
-                                    Destroy(CurrentEnemy.gameObject, 1);
+                                    Destroy(tmpEnemyAi.gameObject, 1);
 
                                 DropManager.Instance.DropItemOut(colliders[0].transform.position);//µôÂäÏµÍ³ 
                                 TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
@@ -362,18 +359,18 @@ public class PlayerModelCtrl : MonoBehaviour
                     }
                     else
                     {
-                        if (CurrentEnemy.enemyType == EnemyType.°×»¢ || CurrentEnemy.enemyType == EnemyType.ÐþÎä || CurrentEnemy.enemyType == EnemyType.ÖìÈ¸ || CurrentEnemy.enemyType == EnemyType.ÇàÁú)
+                        if (tmpEnemyAi.enemyType == EnemyType.°×»¢ || tmpEnemyAi.enemyType == EnemyType.ÐþÎä || tmpEnemyAi.enemyType == EnemyType.ÖìÈ¸ || tmpEnemyAi.enemyType == EnemyType.ÇàÁú)
                         {
-                            if (CurrentEnemy.dissolve)
+                            if (tmpEnemyAi.dissolve)
                             {
                                 colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                                 {
                                     colliders[0].gameObject.SetActive(false);
                                 });
-                                CurrentEnemy.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                                tmpEnemyAi.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
                                  delegate
                                  {
-                                     Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
+                                     Destroy(tmpEnemyAi.OutLineNode.GetComponent<Outline>());
                                      isIn = false;
                                      isCanEat = false;
                                  });
@@ -386,11 +383,11 @@ public class PlayerModelCtrl : MonoBehaviour
                                     isCanEat = false;
                                     colliders[0].gameObject.SetActive(false);
                                 });
-                                Destroy(CurrentEnemy.OutLineNode.GetComponent<Outline>());
+                                Destroy(tmpEnemyAi.OutLineNode.GetComponent<Outline>());
                             }
-                            ShowCoinEffect(CurrentEnemy.transform.position, transform.position, CurrentEnemy.currentEnemyInfo);
+                            ShowCoinEffect(tmpEnemyAi.transform.position, transform.position, tmpEnemyAi.currentEnemyInfo);
                         }
-                        switch (CurrentEnemy.enemyType)//»÷°ÜÌì¹¬ËÄÉñÊÞ
+                        switch (tmpEnemyAi.enemyType)//»÷°ÜÌì¹¬ËÄÉñÊÞ
                         {
                             case EnemyType.°×»¢:
                                 SkyScene.Instance.FourinagesDie(0);
@@ -405,24 +402,25 @@ public class PlayerModelCtrl : MonoBehaviour
                                 SkyScene.Instance.FourinagesDie(3);
                                 break;
                             case EnemyType.Ð¡Ê÷¾«:
-                                CurrentEnemy.AICollider.enabled = false;
-                                CurrentEnemy.AITrigger.enabled = false;
-                                CurrentEnemy.hpPanel.gameObject.SetActive(false);
+                                tmpEnemyAi.AICollider.enabled = false;
+                                tmpEnemyAi.AITrigger.enabled = false;
+                                tmpEnemyAi.hpPanel.gameObject.SetActive(false);
                                 break;
                             case EnemyType.ÈË²Î¹ûÊ÷¾«:
                                 TimeManager.DelayCallBack(6f, delegate
                                 {
                                     ADManager._instance.onEvent("TreeBossDie");                                  
-                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(tmpEnemyAi.currentEnemyInfo.enemyType);
                                 });
                                 break;
                             default:
-                                CurrentEnemy.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                                tmpEnemyAi.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                                 break;
                         }
                     }
                     #endregion
-                }                
+                }
+                Messenger.Broadcast("ShowEnemyInfo", tmpEnemyAi.currentEnemyInfo, true);
             }
         }
     }
@@ -439,12 +437,7 @@ public class PlayerModelCtrl : MonoBehaviour
             {
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
-                    tmpBossAI = null;
-                    if (tmpBossAI == null)
-                    {
-                        tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                        Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
-                    }
+                    tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
                     float damage = 0;
                     if (isBigHit())
                     {
@@ -462,6 +455,7 @@ public class PlayerModelCtrl : MonoBehaviour
                  
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     return;
                 }
             }

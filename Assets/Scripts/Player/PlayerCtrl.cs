@@ -386,13 +386,5 @@ public class PlayerCtrl : MonoBehaviour
             Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
         });
     }
-    #endregion
-
-    private void LateUpdate()
-    {
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            PlayerTable.Instance.GetLvDataByMonsterId(3);
-        }
-    }
+    #endregion   
 }

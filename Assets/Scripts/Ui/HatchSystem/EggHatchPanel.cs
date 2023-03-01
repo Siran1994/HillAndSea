@@ -101,7 +101,7 @@ public class EggHatchPanel : MonoBehaviour
                 var currentCount = EggTable.Instance.GetClipCount("¾ÞÐ«");
                 var maxCount = EggTable.Instance.eggInfos[3].clipInfos[0].MaxCount;
                 //collectProgress.fillAmount = currentCount / maxCount;
-                collectProgress.DOFillAmount(currentCount / maxCount, 1.5f);
+                collectProgress.DOFillAmount((float)currentCount / maxCount, 1.5f);
                 collectProgressTxt.text = currentCount + "/" + maxCount;
 
                 if (currentCount > maxCount)
@@ -160,7 +160,7 @@ public class EggHatchPanel : MonoBehaviour
             {
                 var currentCount = EggTable.Instance.GetClipCount(_clipName);
                 var maxCount = EggTable.Instance.eggInfos[eggIndex].clipInfos[index].MaxCount;
-                collectProgress.DOFillAmount(currentCount / maxCount, 1.5f);
+                collectProgress.DOFillAmount((float)currentCount / maxCount, 1.5f);
                 //collectProgress.fillAmount = currentCount / maxCount;
                 collectProgressTxt.text = currentCount + "/" + maxCount;
 

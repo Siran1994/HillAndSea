@@ -1208,6 +1208,7 @@ MonoBehaviour:
   hpPanel: {fileID: 5177552198538753348}
   currentEnemyInfo:
     enemyType: 0
+    armorType: 0
     enemyAtkType: 0
     aiName: 
     lv: 0
@@ -1225,6 +1226,7 @@ MonoBehaviour:
   colliderPos: {x: 0, y: 0, z: 0}
   OutDoor: {fileID: 0}
   isFocusPlayer: 0
+  isLord: 0
   enemyType: 0
   walkSpeed: 6
   runSpeed: 10
@@ -1325,6 +1327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a40633e2d5238d448cb64b36b2cded4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isCutout: 0
 --- !u!114 &-4413231234118755842
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1356,6 +1359,7 @@ MonoBehaviour:
   RenderDelay: 0.3
   m_Effect: 2
   CustomIconPrefab: {fileID: 0}
+  landmark: {fileID: 0}
 --- !u!1 &3455331133814307782
 GameObject:
   m_ObjectHideFlags: 0
@@ -3725,19 +3729,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.01
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.01
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.01
+      value: 0.005
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.55
+      value: 0.96
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3761,7 +3765,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 3.04
+      value: 2.53
       objectReference: {fileID: 0}
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

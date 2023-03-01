@@ -69,7 +69,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+                  
                     var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
@@ -79,10 +79,9 @@ public class SkillDamage : MonoBehaviour
                     HUDText.Instance.Add("- "
                          + (int)(damage * GetDamageRate(PlayerTable.Instance.armorType, tmpBossAI.currentEnemyInfo.armorType)),
                          tmpBossAI.transform.position, AniType.Damage, 0, armorType);
-
-
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     return;
                 }
             }
@@ -101,7 +100,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Enemy"))
                 {                    
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
-                    Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+                   
                     #region ³Ô¼¦Ä£Ê½
                     float damage = 0;
                     if (GameManager.Instance.isGodWarMode)
@@ -205,7 +204,8 @@ public class SkillDamage : MonoBehaviour
                             }
                         }
                         #endregion
-                    }                              
+                    }
+                    Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);                    
                 }
             }
         }

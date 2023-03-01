@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using UnityEngine;
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
@@ -189,7 +188,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 60;
+            lv = 10;
             exp = 0;
             maxExp = 80;
             maxHp = 0;
@@ -209,12 +208,8 @@ public class PlayerTable : ScriptableObject
 #endif
         }
         monsterId = tmpPool.Monsters[index].monsterId;
-        MonsterData monsterData = GetMonsterData(stateType, monsterId);
-        // hp += monsterData.hp;
-        // maxHp += monsterData.hp;
-        // atkValue += monsterData.atkValue;
-        //def += monsterData.def;
-        SetData(lv);//设置属性
+        MonsterData monsterData = GetMonsterData(stateType, monsterId);       
+        SetData(lv);//设置属性,目前通用
         runSpeed = tmpPool.runSpeed;
         originalScale = monsterData.originalScale;
         gdModeScale = monsterData.gdModeScale;
