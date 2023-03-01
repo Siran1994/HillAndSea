@@ -58,38 +58,15 @@ public class RoleInfoPanel : MonoBehaviour
         HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = PlayerTable.Instance.lv + "¼¶";
-        switch (PlayerTable.Instance.classInfo)
-        {
-            case "Ó×ÊÞ":
-                classText.color = Color.white;
-                break;
-            case "ÃÍÊÞ":
-                classText.color = new Color(0.5425863f, 0.8396226f, 0.6316972f, 1);
-                break;
-            case "»ÄÊÞ":
-                classText.color = new Color(0.4392157f, 0.6705883f, 0.8f, 1);
-                break;
-            case "»ÃÊÞ":
-                classText.color = new Color(0.5215687f, 0.4f, 0.8039216f, 1);
-                break;
-            case "ÉñÊÞ":
-                classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
-                break;
-            case "ÕæÁé":
-                classText.color = Color.red;
-                break;
-        }
-        if (PlayerTable.Instance.lv > 60)
-            classText.text = "ÉñÃ÷";
-        else
-            classText.text = PlayerTable.Instance.classInfo;
+
+        GameManager.Instance.gamePanel.SetClassInfo(classText);       
 
         hpText.text = "ÉúÃü:  <color=#925858>" + PlayerTable.Instance.hp + " </color>";
         hpReceiveText.text = "ÉúÃü»Ö¸´:  <color=#925858>" + (int)(PlayerTable.Instance.maxHp * 0.15f) + " </color>";
         atkText.text = "¹¥»÷:  <color=#925858>" + PlayerTable.Instance.atkValue + " </color>";
         defText.text = "·ÀÓù:  <color=#925858>" + PlayerTable.Instance.def + " </color>";
         runSpeedText.text = "ÒÆ¶¯ËÙ¶È:  <color=#925858>" + PlayerTable.Instance.runSpeed + " </color>";
-        criticalRateText.text = "±©»÷:  <color=#925858>" + 0 + " %</color>";
+        criticalRateText.text = "±©»÷:  <color=#925858>" + 15 + " %</color>";
 
         K_AtkText.text = "½ð¹¥:  <color=#925858>" + 0 + "</color>";
         M_AtkText.text = "Ä¾¹¥:  <color=#925858>" + 0 + "</color>";

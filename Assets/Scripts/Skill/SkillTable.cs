@@ -7,6 +7,10 @@ using UnityEngine;
 public class SkillTable : ScriptableObject
 {
     public SkillInfo[] skillInfos;
+    public SkillInfo GetSkillInfoById(int id)
+    {
+        return skillInfos[id];
+    }
 }
 
 [Serializable]

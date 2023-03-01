@@ -67,7 +67,7 @@ public class UICanvasControllerInput : MonoBehaviour
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = ((int)(PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))).ToString();
+                CDText.text = ((int)(PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD))).ToString();
                 if (PlayerPrefs.GetInt("FirstUse", 0) == 0)
                 {
                     PlayerPrefs.SetInt("FirstUse", 1);
@@ -126,8 +126,8 @@ public class UICanvasControllerInput : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
-            float v = PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD);
-            tween = DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
+            float v = PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD);
+            tween = DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD))
                 .SetEase(Ease.Linear)
                 .OnUpdate(delegate
                 {
@@ -138,7 +138,7 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.text = "0";
                     CDText.gameObject.SetActive(false);
                 });
-            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD))
+            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD))
             .SetEase(Ease.Linear)            
             .OnComplete(delegate
             {
@@ -197,7 +197,7 @@ public class UICanvasControllerInput : MonoBehaviour
             }                
 
             SkillBtn.enabled = true;          
-            CDText.text = (PlayerTable.Instance.skillCD * (1 - PropData.reduceSkillCD)).ToString();
+            CDText.text = (PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD)).ToString();
             SKillCD.fillAmount = 1;
             CDText.gameObject.SetActive(false);
             SKillCD.gameObject.SetActive(false);

@@ -292,12 +292,13 @@ public class SceneCtrl : MonoBehaviour
     public void LvEvent(int lv)
     {
         if (BigScene.activeInHierarchy)
-        {        
+        {            
             ShowBossComing(lv);
             ShowEggComing(lv);            
             ShowBossChallgePanel(lv);
             GameManager.Instance.gamePanel.lvTips.ShowLvTips(lv);
             GameManager.Instance.btnGroups.ReturnBigWorld();
+            TaskSystem.Instance.LvTaskCheck(lv);
         }       
     }
     public void ShowBossComing(int lv)

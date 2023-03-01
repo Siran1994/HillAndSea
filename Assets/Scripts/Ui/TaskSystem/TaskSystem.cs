@@ -173,7 +173,21 @@ public class TaskSystem : MonoBehaviour
                 break;
         }
     }
-
+    public void LvTaskCheck(int lv)//等级任务检测
+    {
+        if (lv >= 10 && lv < 20)
+            CheckTask(1002, 1);
+        if (lv >= 20 && lv < 30)
+            CheckTask(1006, 5);
+        if (lv >= 30 && lv < 40)
+            CheckTask(1009, 8);
+        if (lv >= 40 && lv < 50)
+            CheckTask(1012, 11);
+        if (lv >= 50 && lv < 60)
+            CheckTask(1015, 14);
+        if (lv >= 60)
+            CheckTask(1018, 19);
+    }
     //进阶任务检查
     public void BigUpCheck(int TaskId, StateType stateType)
     {

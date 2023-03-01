@@ -69,6 +69,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
+                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
@@ -76,12 +77,10 @@ public class SkillDamage : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
 
                     HUDText.Instance.Add("- "
-                         + (int)(damage * PlayerTable.Instance.GetDamageRate(PlayerTable.Instance.armorType, tmpBossAI.currentEnemyInfo.armorType)),
-                         tmpBossAI.transform.position,
-                         PlayerTable.Instance.GetColorByArmorType(armorType),
-                         AniType.Damage);
+                         + (int)(damage * GetDamageRate(PlayerTable.Instance.armorType, tmpBossAI.currentEnemyInfo.armorType)),
+                         tmpBossAI.transform.position, AniType.Damage, 0, armorType);
 
-                    Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
+
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                     return;
@@ -102,6 +101,7 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Enemy"))
                 {                    
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
+                    Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
                     #region 吃鸡模式
                     float damage = 0;
                     if (GameManager.Instance.isGodWarMode)
@@ -115,12 +115,10 @@ public class SkillDamage : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);                   
 
                     HUDText.Instance.Add("- "
-                        + (int)(damage * PlayerTable.Instance.GetDamageRate(PlayerTable.Instance.armorType, CurrentEnemy.currentEnemyInfo.armorType)),
-                        CurrentEnemy.transform.position, 
-                        PlayerTable.Instance.GetColorByArmorType(armorType),
-                        AniType.Damage);
+                        + (int)(damage * GetDamageRate(PlayerTable.Instance.armorType, CurrentEnemy.currentEnemyInfo.armorType)),
+                        CurrentEnemy.transform.position, AniType.Damage, 0, armorType);
 
-                    Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
+
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                     {
                         #region 吃鸡模式
@@ -207,8 +205,7 @@ public class SkillDamage : MonoBehaviour
                             }
                         }
                         #endregion
-                    }
-                    TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });                   
+                    }                              
                 }
             }
         }
@@ -248,7 +245,7 @@ public class SkillDamage : MonoBehaviour
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.tweenAnimation.DOPlay();
-                        HUDText.Instance.Add("-1", CurrentEgg.transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
+                        HUDText.Instance.Add("-1", CurrentEgg.transform.position, AniType.Damage, 0, armorType);
                         if (CurrentEgg.count <= 0)
                         {
                             CurrentEgg.count = 0;
@@ -277,7 +274,7 @@ public class SkillDamage : MonoBehaviour
                     PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
                     CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    HUDText.Instance.Add("-1", colliders[0].transform.position, PlayerTable.Instance.GetColorByArmorType(armorType), AniType.Damage);
+                    HUDText.Instance.Add("-1", colliders[0].transform.position, AniType.Damage, 0, armorType);
                     if (CurrentTrap.count <= 0)
                     {
                         CurrentTrap.count = 0;
@@ -329,5 +326,54 @@ public class SkillDamage : MonoBehaviour
     private void OnDestroy()
     {
         isDes = true;        
+    }
+
+    public float GetDamageRate(ArmorType self, ArmorType target)//属性相克
+    {
+        float damage = 1;
+        switch (self)
+        {
+            case ArmorType.金:
+                if (target == ArmorType.金 || target == ArmorType.水 || target == ArmorType.土)
+                    damage = 1;
+                else if (target == ArmorType.木)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.木:
+                if (target == ArmorType.木 || target == ArmorType.水 || target == ArmorType.火)
+                    damage = 1;
+                else if (target == ArmorType.土)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.水:
+                if (target == ArmorType.水 || target == ArmorType.金 || target == ArmorType.木)
+                    damage = 1;
+                else if (target == ArmorType.火)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.火:
+                if (target == ArmorType.火 || target == ArmorType.木 || target == ArmorType.土)
+                    damage = 1;
+                else if (target == ArmorType.金)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.土:
+                if (target == ArmorType.土 || target == ArmorType.金 || target == ArmorType.火)
+                    damage = 1;
+                else if (target == ArmorType.水)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+        }
+        return damage;
     }
 }

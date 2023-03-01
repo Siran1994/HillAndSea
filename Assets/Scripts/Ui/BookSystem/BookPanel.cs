@@ -349,8 +349,7 @@ public class BookPanel : MonoBehaviour
     void SetRoleInfo(MonsterPool monsterPool, int index = 0)//展示当前碎片信息
     {
         currentIndex = index;
-        //SetType(monsterPool.Monsters[index].monsterType);       
-        RoleQuality.sprite = PlayerTable.Instance.GetArmorTypeIcon(monsterPool.Monsters[index].armorType);
+        SetArmorType(monsterPool.Monsters[index].armorType);       
         GameManager.Instance.gamePanel.SetStar(monsterPool.stateType, starList);
         SetModel(monsterPool.Monsters[index].prefab);
         var clipName = monsterPool.Monsters[index].name;
@@ -410,26 +409,27 @@ public class BookPanel : MonoBehaviour
             AdGetBtn.gameObject.SetActive(false);
         }
     }
-
-    void SetType(QualityType qualityType)
+    void SetArmorType(ArmorType armorType)
     {
-        switch (qualityType)
+        switch (armorType)
         {
-            case QualityType.普通:
+            case ArmorType.金:
                 RoleQuality.sprite = qualitys[0];
                 break;
-            case QualityType.稀有:
+            case ArmorType.木:
                 RoleQuality.sprite = qualitys[1];
-                break;           
-            case QualityType.史诗:
+                break;
+            case ArmorType.水:
                 RoleQuality.sprite = qualitys[2];
                 break;
-            case QualityType.神话:
+            case ArmorType.火:
                 RoleQuality.sprite = qualitys[3];
                 break;
+            case ArmorType.土:
+                RoleQuality.sprite = qualitys[4];
+                break;            
         }
     }
-
     void CheckPlayerState()//等级解锁
     {
 

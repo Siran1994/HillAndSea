@@ -258,5 +258,6 @@ public enum ArmorType
     д╬,
     к╝,
     ╩П,
-    ма
+    ма,
+    фу╧╔
 }

@@ -70,33 +70,8 @@ public class GamePanel : MonoBehaviour
 
     void UpDatePlayerInfo()//初始化玩家信息
     {
-        HeadProtrait.sprite= PlayerTable.Instance.headPortrait;
-        switch (PlayerTable.Instance.classInfo)
-        {
-            case "幼兽":
-                classText.color = Color.white;
-                break;
-            case "猛兽":
-                classText.color = new Color(0.5425863f, 0.8396226f, 0.6316972f, 1);
-                break;
-            case "荒兽":
-                classText.color = new Color(0.4392157f, 0.6705883f, 0.8f, 1);
-                break;
-            case "幻兽":
-                classText.color = new Color(0.5215687f, 0.4f, 0.8039216f, 1);
-                break;
-            case "神兽":
-                classText.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
-                break;
-            case "真灵":
-                classText.color = Color.red;
-                break;
-        }
-        if (PlayerTable.Instance.lv > 60)
-            classText.text = "神明";
-        else
-            classText.text = PlayerTable.Instance.classInfo;
-
+        HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
+        SetClassInfo(classText);
         nameText.text = PlayerTable.Instance.monsterName;
         lvText.text = PlayerTable.Instance.lv.ToString();
         //血量
@@ -106,7 +81,7 @@ public class GamePanel : MonoBehaviour
         //经验值  
         expProgress.fillAmount = (float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
         expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-            + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
+            + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
         //战力公式
         powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);
         if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))
@@ -136,12 +111,12 @@ public class GamePanel : MonoBehaviour
         {
             exp = exp - PlayerTable.Instance.maxExp;
             tmpLv += 1;
-            count += 1;           
+            count += 1;
             PlayerTable.Instance.LvUp(tmpLv, true);
             PlayerTable.Instance.exp = exp;           
             expProgress.DOFillAmount((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
             expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-            + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
+            + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
             if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
@@ -185,14 +160,14 @@ public class GamePanel : MonoBehaviour
             PlayerTable.Instance.exp += exp;          
             expProgress.DOFillAmount((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
             expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-              + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
+              + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
             if (PlayerTable.Instance.exp >= PlayerTable.Instance.maxExp)
             {
                 var extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
                 PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
                 expProgress.fillAmount = (float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
                 expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-                + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
+                + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
                 if (expProgress.fillAmount >= 1)//升级
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2),
@@ -204,14 +179,43 @@ public class GamePanel : MonoBehaviour
                         MusicManager.Instance.PlaySound(3);
                         expProgress.fillAmount = (float)extraExp / PlayerTable.Instance.maxExp;
                         expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-                         + (int)(((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp) * 100) + "%)";
+                         + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
                         PlayerTable.Instance.exp = extraExp;
                         Destroy(effct, 2f);
                     });
                 }
             }
         }
-    }   
+    }
+
+    public void SetClassInfo(Text text)
+    {
+        switch (PlayerTable.Instance.stateType)
+        {
+            case StateType.幼兽:
+                text.color = Color.white;
+                break;
+            case StateType.猛兽:
+                text.color = new Color(0.5425863f, 0.8396226f, 0.6316972f, 1);
+                break;
+            case StateType.荒兽:
+                text.color = new Color(0.4392157f, 0.6705883f, 0.8f, 1);
+                break;
+            case StateType.幻兽:
+                text.color = new Color(0.5215687f, 0.4f, 0.8039216f, 1);
+                break;
+            case StateType.神兽:
+                text.color = new Color(0.8784314f, 0.4784314f, 0.1215686f, 1);
+                break;
+            case StateType.真灵:
+                text.color = Color.red;
+                break;            
+        }
+        if (PlayerTable.Instance.lv > 60)
+            text.text = "神明";
+        else
+            text.text = PlayerTable.Instance.stateType.ToString();
+    }
 
     void ShowEnemyInfo(EnemyInfo enemyInfo,bool isShow)//展示怪物信息
     {
@@ -290,11 +294,11 @@ public class GamePanel : MonoBehaviour
 
         UpDatePlayerInfo();//更新异兽信息
 
-        ShowClassInfo(PlayerTable.Instance.monsterName, PlayerTable.Instance.classInfo, PlayerTable.Instance.describe);//展示异兽介绍
+        ShowClassInfo(PlayerTable.Instance.monsterName, PlayerTable.Instance.stateType.ToString(), PlayerTable.Instance.describe);//展示异兽介绍
 
         TimeManager.DelayCallBack(1f, delegate
         {
-            if (PlayerTable.Instance.classInfo == "猛兽")
+            if (PlayerTable.Instance.stateType == StateType.猛兽)
                 Messenger.Broadcast("ShowSkillTip");
         });
 

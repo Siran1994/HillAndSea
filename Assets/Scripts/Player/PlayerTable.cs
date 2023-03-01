@@ -1,7 +1,5 @@
-using NaughtyAttributes;
 using System;
 using UnityEngine;
-
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
 public class PlayerTable : ScriptableObject
@@ -19,12 +17,25 @@ public class PlayerTable : ScriptableObject
             return instance;
         }
     }
-    public float skillCD;
-
-    [ShowAssetPreview(16, 16)]
-    public Sprite[] ArmorIcons;
-
-    public float BigHitRate = 0.15f;//暴击
+    [Header("幼兽池")]
+    [SerializeField]
+    public MonsterPool Y_Pool;
+    [Header("猛兽池")]
+    [SerializeField]
+    public MonsterPool M_Pool;
+    [Header("荒兽池")]
+    [SerializeField]
+    public MonsterPool H_Pool;
+    [Header("幻兽池")]
+    [SerializeField]
+    public MonsterPool A_Pool;
+    [Header("神兽池")]
+    [SerializeField]
+    public MonsterPool S_Pool;
+    [Header("真灵池")]
+    [SerializeField]
+    public MonsterPool Z_Pool;
+    #region 持久数据
 
     public StateType stateType
     {
@@ -113,28 +124,8 @@ public class PlayerTable : ScriptableObject
         get { return PlayerPrefs.GetFloat("cameraOffset", 2); }
         set { PlayerPrefs.SetFloat("cameraOffset", value); PlayerPrefs.Save(); }
     }
-    public string classInfo
-    {
-        get
-        {
-            switch (stateType)
-            {
-                case StateType.幼兽:
-                    return "幼兽";                   
-                case StateType.猛兽:
-                    return "猛兽";                   
-                case StateType.荒兽:
-                    return "荒兽";                   
-                case StateType.幻兽:
-                    return "幻兽";                   
-                case StateType.神兽:
-                    return "神兽";
-                case StateType.真灵:
-                    return "真灵";
-            }
-            return "";
-        }        
-    }
+    #endregion
+    #region 临时数据
     public string monsterName
     {
         get { return GetMonsterData(stateType, monsterId).name; }
@@ -145,7 +136,8 @@ public class PlayerTable : ScriptableObject
     }
     public float skillCd
     {
-        get { return GetMonsterData(stateType, monsterId).skillCd; }       
+        get { return GetMonsterData(stateType, monsterId).skillCd; }
+        set { skillCd = value; }
     }
     public GameObject prefab
     {
@@ -163,108 +155,7 @@ public class PlayerTable : ScriptableObject
     {
         get { return GetMonsterData(stateType, monsterId).armorType; }
     }
-    public Sprite GetArmorTypeIcon(ArmorType armorType) 
-    {
-        return ArmorIcons[(int)armorType];
-    }
-    Color color;
-    public Color GetColorByArmorType(ArmorType armorType)
-    {       
-        switch (armorType)
-        {
-            case ArmorType.金:                
-                ColorUtility.TryParseHtmlString("#ffdb51", out color);
-                break;
-            case ArmorType.木:
-                ColorUtility.TryParseHtmlString("#2bda22", out color);               
-                break;
-            case ArmorType.水:
-                ColorUtility.TryParseHtmlString("#34c9fe", out color);
-                break;
-            case ArmorType.火:
-                ColorUtility.TryParseHtmlString("#e74924", out color);
-                break;
-            case ArmorType.土:
-                ColorUtility.TryParseHtmlString("#9d6400", out color);
-                break;          
-        }
-        return color;
-    }
-    public float GetDamageRate(ArmorType self, ArmorType target)
-    {
-        float damage = 1;
-        switch (self)
-        {
-            case ArmorType.金:
-                if (target == ArmorType.金 || target == ArmorType.水 || target == ArmorType.土)
-                    damage = 1;
-                else if (target == ArmorType.木)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.木:
-                if (target == ArmorType.木 || target == ArmorType.水 || target == ArmorType.火)
-                    damage = 1;
-                else if (target == ArmorType.土)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.水:
-                if (target == ArmorType.水 || target == ArmorType.金 || target == ArmorType.木)
-                    damage = 1;
-                else if (target == ArmorType.火)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.火:
-                if (target == ArmorType.火 || target == ArmorType.木 || target == ArmorType.土)
-                    damage = 1;
-                else if (target == ArmorType.金)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.土:
-                if (target == ArmorType.土 || target == ArmorType.金 || target == ArmorType.火)
-                    damage = 1;
-                else if (target == ArmorType.水)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-        }
-        return damage;
-    }
-
-    public bool isBigHit()
-    {
-        if (UnityEngine.Random.Range(0, 100) <= BigHitRate * 100)
-            return true;
-        else
-            return false;
-    }
-
-    [Header("幼兽池")]
-    [SerializeField]
-    public MonsterPool Y_Pool;
-    [Header("猛兽池")]
-    [SerializeField]
-    public MonsterPool M_Pool;
-    [Header("荒兽池")]
-    [SerializeField]
-    public MonsterPool H_Pool;
-    [Header("幻兽池")]
-    [SerializeField]
-    public MonsterPool A_Pool;
-    [Header("神兽池")]
-    [SerializeField]
-    public MonsterPool S_Pool;
-    [Header("真灵池")]
-    [SerializeField]
-    public MonsterPool Z_Pool;
+    #endregion    
     public void InitPlayerData(StateType _stateType, int index)
     {
         switch (_stateType)
@@ -294,12 +185,12 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 50;
+            lv = 60;
             exp = 0;
             maxExp = 80;
             maxHp = 100000;
             hp = 0;
-            atkValue = 500;
+            atkValue = 100000;
             def = 0;
             runSpeed = 0;
 #else
@@ -324,8 +215,7 @@ public class PlayerTable : ScriptableObject
         gdModeScale = monsterData.gdModeScale;
         cameraHight = monsterData.cameraHight;
         cameraDis = monsterData.cameraDis;
-        cameraOffset = monsterData.cameraOffset;
-        skillCD = skillCd;
+        cameraOffset = monsterData.cameraOffset;       
         PlayerPrefs.SetInt(tmpPool.Monsters[index].name + "UnLocked", 1);        
     }   
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
@@ -415,18 +305,16 @@ public class PlayerTable : ScriptableObject
         return tmpData;
     }
 
-    public bool IsCanBig(int lv)
+    public bool IsCanBig(int lv)//进阶条件检测
     {
         if (lv % 10 == 0 && stateType < StateType.真灵 && lv < 60)
             return true;
         else
             return false;
     }
-
     public void LvUp(int lv, bool isSetExp = false)
     {
-        SceneCtrl.Instance.LvEvent(lv);
-        LvTaskCheck(lv);       
+        SceneCtrl.Instance.LvEvent(lv);      
         if (lv > 99)
         {
             SetProps(600, 130, 60, 150000 + 5000 * (lv - 99), isSetExp);
@@ -462,7 +350,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 10:
                 SetProps(55, 5, 3, 736, isSetExp);
-                ADManager._instance.onEvent("level10");               
+                ADManager._instance.onEvent("level10");
                 break;
             case 11:
                 SetProps(110, 12, 6, 800, isSetExp);
@@ -494,7 +382,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 20:
                 SetProps(110, 15, 6, 2139, isSetExp);
-                ADManager._instance.onEvent("level20");              
+                ADManager._instance.onEvent("level20");
                 break;
             case 21:
                 SetProps(180, 25, 15, 2403, isSetExp);
@@ -526,7 +414,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 30:
                 SetProps(180, 25, 15, 4284, isSetExp);
-                ADManager._instance.onEvent("level30");                
+                ADManager._instance.onEvent("level30");
                 break;
             case 31:
                 SetProps(300, 50, 35, 4646, isSetExp);
@@ -558,7 +446,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 40:
                 SetProps(300, 50, 35, 8556, isSetExp);
-                ADManager._instance.onEvent("level40");                
+                ADManager._instance.onEvent("level40");
                 break;
             case 41:
                 SetProps(500, 110, 60, 8970, isSetExp);
@@ -590,7 +478,7 @@ public class PlayerTable : ScriptableObject
                 break;
             case 50:
                 SetProps(800, 250, 95, 15582, isSetExp);
-                ADManager._instance.onEvent("level50");               
+                ADManager._instance.onEvent("level50");
                 break;
             case 51:
                 SetProps(800, 250, 95, 16780, isSetExp);
@@ -618,7 +506,7 @@ public class PlayerTable : ScriptableObject
                 SetProps(800, 250, 95, 24750, isSetExp);
                 break;
             case 59:
-                SetProps(800, 250, 95, 25760, isSetExp);                
+                SetProps(800, 250, 95, 25760, isSetExp);
                 break;
             case 60:
                 SetProps(800, 250, 95, 27025, isSetExp);
@@ -740,8 +628,8 @@ public class PlayerTable : ScriptableObject
                 break;
             case 99:
                 SetProps(800, 250, 95, 150300, isSetExp);
-                break;           
-        }      
+                break;
+        }
     }
 
     void SetProps(int _hp, int _atk, int _def, int _maxExp, bool isSetExp = false)
@@ -749,25 +637,10 @@ public class PlayerTable : ScriptableObject
         if (isSetExp == false)
         {
             maxHp += _hp;
-            hp = maxHp;         
+            hp = maxHp;
             atkValue += _atk;
-            def += _def;          
+            def += _def;
         }
-        maxExp = _maxExp;        
-    }
-    public void LvTaskCheck(int lv)//等级任务检测
-    {
-        if (lv >= 10 && lv < 20)
-            TaskSystem.Instance.CheckTask(1002, 1);
-        if (lv >= 20 && lv < 30)
-            TaskSystem.Instance.CheckTask(1006, 5);
-        if (lv >= 30 && lv < 40)
-            TaskSystem.Instance.CheckTask(1009, 8);
-        if (lv >= 40 && lv < 50)
-            TaskSystem.Instance.CheckTask(1012, 11);
-        if (lv >= 50 && lv < 60)
-            TaskSystem.Instance.CheckTask(1015, 14);
-        if (lv >= 60)
-            TaskSystem.Instance.CheckTask(1018, 19);
-    }
+        maxExp = _maxExp;
+    }   
 }

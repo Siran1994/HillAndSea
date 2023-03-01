@@ -26,38 +26,36 @@ public struct CardInfo
     public QualityType cardType;
     public float addAtk;
     public float addDef;
-    public float addHpMax;
-    public float addVolume;
+    public float addHpMax;   
     public float addSkillDamage;
-    public float reduceSkillCD;
-    public float addMoveSpeed;
-    public float addSkillLv;    
+    public float reduceSkillCD;     
 }
 
 public class PropData
 {
-    public static float addSpeed
+    public static float addAtk//攻击加成
     {
-        get
-        {
-            return PlayerPrefs.GetFloat("addSpeed", 0);
-        }
-        set
-        {
-            PlayerPrefs.SetFloat("addSpeed", value);
-            PlayerPrefs.Save();
-        }
+        get { return PlayerPrefs.GetFloat("addAtk", 0); }
+        set { PlayerPrefs.SetFloat("addAtk", value); PlayerPrefs.Save(); }
     }
-    public static float reduceSkillCD
+    public static float addDef//防御加成
     {
-        get
-        {
-            return PlayerPrefs.GetFloat("reduceSkillCD", 0);
-        }
-        set
-        {
-            PlayerPrefs.SetFloat("reduceSkillCD", value);
-            PlayerPrefs.Save();
-        }
+        get { return PlayerPrefs.GetFloat("addDef", 0); }
+        set { PlayerPrefs.SetFloat("addDef", value); PlayerPrefs.Save(); }
+    }
+    public static float addHpMax//血量加成
+    {
+        get { return PlayerPrefs.GetFloat("addHpMax", 0); }
+        set { PlayerPrefs.SetFloat("addHpMax", value); PlayerPrefs.Save(); }
+    }
+    public static float addSkillDamage//技能伤害加成
+    {
+        get { return PlayerPrefs.GetFloat("addSkillDamage", 0); }
+        set { PlayerPrefs.SetFloat("addSkillDamage", value); PlayerPrefs.Save(); }
+    }
+    public static float reduceSkillCD//CD加成
+    {
+        get { return PlayerPrefs.GetFloat("reduceSkillCD", 0); }
+        set { PlayerPrefs.SetFloat("reduceSkillCD", value); PlayerPrefs.Save(); }
     }
 }

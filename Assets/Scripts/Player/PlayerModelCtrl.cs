@@ -6,7 +6,8 @@ using UnityEngine.SceneManagement;
 public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
-    public float AtkRadius = 2.5f;   
+    public float AtkRadius = 2.5f;
+    public float BigHitRate = 0.15f;//±©»÷
     int addArea = 0;
     private void Start()
     {
@@ -211,6 +212,14 @@ public class PlayerModelCtrl : MonoBehaviour
     #endregion
 
     #region ¹¥»÷¼ì²â
+    public bool isBigHit()
+    {
+        if (Random.Range(0, 100) <= BigHitRate * 100)
+            return true;
+        else
+            return false;
+    }
+
     void CheckHand(float atkRange)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, atkRange, 1 << LayerMask.NameToLayer("Egg"));
@@ -224,8 +233,8 @@ public class PlayerModelCtrl : MonoBehaviour
                 var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
                 CurrentTrap.count -= 1;
                 PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
-                CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);             
-                HUDText.Instance.Add("-1", chaseTarget.transform.position, Color.white, AniType.Damage);
+                CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);
+                HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                 if (CurrentTrap.count <= 0)
                 {
                     CurrentTrap.count = 0;
@@ -267,7 +276,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 {
                     CurrentEgg.gameObject.layer = 0;
                     CurrentEgg.animator.Play("EggDie");
-                    HUDText.Instance.Add("-1", chaseTarget.transform.position, Color.white, AniType.Damage);
+                    HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                     DropManager.Instance.DropItemOut(colliders[0].transform.position);//µôÂäÏµÍ³
                     TimeManager.DelayCallBack(0.5f, delegate
                     {
@@ -278,7 +287,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 {                
                     CurrentEgg.count -= 1;
                     CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / OtherSetting.Instance.EggMaxCount);
-                    HUDText.Instance.Add("-1", chaseTarget.transform.position, Color.white, AniType.Damage);
+                    HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                     if (CurrentEgg.count <= 0)
                     {
                         CurrentEgg.count = 0;
@@ -305,7 +314,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);
 
                 float damage = 0;
-                if (PlayerTable.Instance.isBigHit())
+                if (isBigHit())
                 {
                     damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f) * 2;
                     HUDText.Instance.Add("&$" + (int)damage, CurrentEnemy.transform.position, AniType.Damage, 2);
@@ -413,8 +422,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         }
                     }
                     #endregion
-                }
-                TimeManager.DelayCallBack(5f, delegate { Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, false); });
+                }                
             }
         }
     }
@@ -438,7 +446,7 @@ public class PlayerModelCtrl : MonoBehaviour
                         Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     }
                     float damage = 0;
-                    if (PlayerTable.Instance.isBigHit())
+                    if (isBigHit())
                     {
                         damage = PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f) * 2;
                         HUDText.Instance.Add("&$" + (int)damage, tmpBossAI.transform.position, AniType.Damage, 2);

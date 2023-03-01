@@ -111,23 +111,22 @@ public class PropSelectPanel : MonoBehaviour
     }
 
     public void addProp(CardInfo[] cardInfos,int index)
-    {       
+    {
+        PropData.addAtk += cardInfos[index].addAtk;
+        PropData.addDef += cardInfos[index].addDef;
+        PropData.addHpMax += cardInfos[index].addHpMax;
+        PropData.addSkillDamage += cardInfos[index].addSkillDamage;
+        PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
+
         PlayerTable.Instance.atkValue +=
             (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue * cardInfos[index].addAtk);
         PlayerTable.Instance.def +=
             (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def * cardInfos[index].addDef);
         PlayerTable.Instance.maxHp +=
             (int)(PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp * cardInfos[index].addHpMax);
-      
+           
 
-        PlayerTable.Instance.originalScale += cardInfos[index].addVolume;
-        PlayerCtrl.Instance.PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 1);
-
-        PlayerTable.Instance.skillDamage += cardInfos[index].addSkillDamage;
-
-        PropData.addSpeed += cardInfos[index].addMoveSpeed;
-
-        PlayerTable.Instance.runSpeed += PropData.addSpeed;
+        PlayerTable.Instance.skillDamage += cardInfos[index].addSkillDamage; 
 
         PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;
         if (PropData.reduceSkillCD >= 0.8f)

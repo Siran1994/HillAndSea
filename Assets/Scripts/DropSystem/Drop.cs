@@ -113,7 +113,7 @@ public class Drop : MonoBehaviour
                         {
                             GameManager.Instance.isGetDropSkill = true;
                             Messenger.Broadcast("ChangeSkill", CurrentSkillInfo.skillPrefab);
-                            PlayerTable.Instance.skillCD = CurrentSkillInfo.skillCd;
+                            PlayerTable.Instance.skillCd = CurrentSkillInfo.skillCd;
                             Destroy(gameObject);                            
                         });
                         return;

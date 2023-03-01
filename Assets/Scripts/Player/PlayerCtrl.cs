@@ -94,12 +94,12 @@ public class PlayerCtrl : MonoBehaviour
                     PlayerMaterial.shader = oldShader;
                 });
             PlayerModel.transform.localScale = Vector3.zero;
-            PlayerModel.transform.DOScale(Vector3.one * PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
+            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
             transform.localScale = Vector3.one;
         }
         else
         {
-            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;           ;
+            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale; 
             transform.localScale = Vector3.one;
         }
         if (SceneCtrl.Instance.BigScene.activeInHierarchy)
@@ -113,7 +113,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             if (isGDMode)
             {                
-                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).originalScale;
+                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
                 RunSpeed = GDModeData.Instance.runSpeed;
                 transform.localScale = Vector3.one * PlayerTable.Instance.gdModeScale * 0.45f;
             }               
@@ -356,8 +356,7 @@ public class PlayerCtrl : MonoBehaviour
             var go = Instantiate(PlayerTable.Instance.skill, PlayerModel.transform);
             skill = go.GetComponent<Skill>();
             go.name = skill.SkillName;
-            SkillGoList.Add(go);
-            PlayerTable.Instance.skillCD = PlayerTable.Instance.skillCd;
+            SkillGoList.Add(go);           
             Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
             PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
             PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);

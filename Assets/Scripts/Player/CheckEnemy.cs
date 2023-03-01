@@ -66,11 +66,10 @@ public class CheckEnemy : MonoBehaviour
                             }
                             else
                                 currentEnemyAi.gameObject.SetActive(false);
-
                         });
                     currentEnemyAi.hpPanel.gameObject.SetActive(false);
                     currentEnemyAi.UpdateEnemyHp(99999);
-                    HUDText.Instance.Add("- " + 99999, colliders[i].transform.position, Color.white, AniType.Damage, 2);
+                    HUDText.Instance.Add("- " + 99999, colliders[i].transform.position, AniType.Damage, 2);
                 }               
             }
         }

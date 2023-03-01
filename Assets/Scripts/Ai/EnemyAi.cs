@@ -346,7 +346,7 @@ public class EnemyAi : BaseAi
                 }
                 break;
             case AIState.Chase:                
-                if (GetDistanceWithTarget(DisUnit.CM, player) <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, true)*/)
+                if (GetDistanceWithTarget(DisUnit.CM, player) <= currentEnemyInfo.atkDis && CheckTargetIsForword(player.transform.position, true))
                 {                    
                     SetEnemyState(AIState.Attack);
                     return;
@@ -585,7 +585,7 @@ public class EnemyAi : BaseAi
         }           
         SetFreeSkill(1);
         PlaySound(atk);
-        if (GetDistanceWithTarget(DisUnit.CM, player) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(attackTarget.transform.position, false)*/)
+        if (GetDistanceWithTarget(DisUnit.CM, player) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(player.transform.position, false))
         {            
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                    PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
