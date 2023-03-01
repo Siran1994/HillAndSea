@@ -29,12 +29,10 @@ public class CircleListTest : MonoBehaviour
             itemInstance.SetActive(true);
             var skillItem = itemInstance.GetComponent<SkillItem>();
             skillItem.skillName.text = DropManager.Instance.skillTable.skillInfos[i].skillName;
-            skillItem.skillIcon.sprite = DropManager.Instance.skillTable.skillInfos[i].skillIcon;
-            skillItem.skillLv.gameObject.SetActive(false);
+            skillItem.skillIcon.sprite = DropManager.Instance.skillTable.skillInfos[i].skillIcon;          
             // 获得解锁所需要的广告次数
             skillItem.totalLockNum = DropManager.Instance.skillTable.skillInfos[i].Count;
-           // skillItem.skillLv.text = "技能等级:" + (PlayerTable.Instance.lv - 10);
-            skillItem.skillDesc.text = DropManager.Instance.skillTable.skillInfos[i].skillDesc;
+            skillItem.skillDesc.text = "<color=yellow>【" + DropManager.Instance.skillTable.skillInfos[i].skillName + "】</color>:" + DropManager.Instance.skillTable.skillInfos[i].skillDesc;
             skillItem.SkillInstance = DropManager.Instance.skillTable.skillInfos[i].skillPrefab;          
             skillItem.SkillCD = DropManager.Instance.skillTable.skillInfos[i].skillCd;
             if (PlayerPrefs.HasKey(DropManager.Instance.skillTable.skillInfos[i].skillName))//获得过的技能列表

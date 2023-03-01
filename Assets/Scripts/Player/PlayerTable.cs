@@ -144,7 +144,10 @@ public class PlayerTable : ScriptableObject
     }
     public GameObject prefab
     {
-        get { return GetMonsterData(stateType, monsterId).prefab; }      
+        get
+        {
+            return GetMonsterData(stateType, monsterId).prefab;
+        }      
     }
     public GameObject skill
     {
@@ -188,7 +191,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 10;
+            lv = 50;
             exp = 0;
             maxExp = 80;
             maxHp = 0;
