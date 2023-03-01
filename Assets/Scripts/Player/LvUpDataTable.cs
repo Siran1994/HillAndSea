@@ -4,6 +4,9 @@ using UnityEngine;
 [Serializable]
 public class LvUpDataTable : ScriptableObject
 {
+    [Header("经验值表")]
+    public TextAsset ExpTable;
+    [Header("异兽属性值表")]
     public LvData[] lvDatas;
     public LvData GetData(MonsterId monsterId)
     {

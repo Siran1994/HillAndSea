@@ -308,7 +308,7 @@ public class PlayerTable : ScriptableObject
         }       
         return tmpData;
     }
-
+  
     public bool IsCanBig(int lv)//进阶条件检测
     {
         if (lv % 10 == 0 && stateType < StateType.真灵 && lv < 60)
@@ -320,10 +320,18 @@ public class PlayerTable : ScriptableObject
     {
         SceneCtrl.Instance.LvEvent(lv);      
         if (lv > 99)
-        {
-            SetProps(600, 130, 60, 150000 + 5000 * (lv - 99), isSetExp);
+        {           
+            if (isSetExp == false)
+            {
+                maxHp = 35000;
+                hp = maxHp;
+                atkValue = 4900;
+                def += 3700;
+            }
+            maxExp = 150000 + 5000 * (lv - 99);
             return;
         }
+        SetData(lv, isSetExp);
         switch (lv)
         {
             case 2:
@@ -646,16 +654,35 @@ public class PlayerTable : ScriptableObject
             def += _def;
         }
         maxExp = _maxExp;
-    }   
+    }
+
+    void SetData(int lv, bool isSetExp = false)
+    {
+        var Data = GetLvDataByMonsterId(lv);
+
+        if (isSetExp == false)
+        {
+            maxHp = Data.hp;
+            hp = maxHp;
+            atkValue = Data.atk;
+            def = Data.def;
+        }
+        maxExp = Data.exp;
+    }
+
     public Data GetLvDataByMonsterId(int lv, MonsterId monsterId = MonsterId.爪蛙)
     {
         Data data;
-        TextAsset textAsset = lvUpDataTable.GetData(monsterId).Lvdata;
-        string[] lines = textAsset.text.Split('\n');     
-        var datas = lines[lv - 1].Split(',');
+        TextAsset ExpText = lvUpDataTable.ExpTable;//经验值表
+        TextAsset textAsset = lvUpDataTable.GetData(monsterId).Lvdata;//怪物属性表
+        string[] lines1= ExpText.text.Split('\n');
+        string[] lines2 = textAsset.text.Split('\n');     
+        var datas = lines2[lv - 1].Split(',');
         data.hp = int.Parse(datas[0]);      
         data.atk = int.Parse(datas[1]);       
-        data.def = int.Parse(datas[2]);       
+        data.def = int.Parse(datas[2]);
+        data.exp = int.Parse(lines1[lv - 1]);
+        Debug.Log(lines1[lv - 1]);
         return data;
     }
     public struct Data
@@ -663,5 +690,6 @@ public class PlayerTable : ScriptableObject
         public int hp;
         public int atk;
         public int def;
+        public int exp;
     }
 }
