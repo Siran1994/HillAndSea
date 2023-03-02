@@ -39,7 +39,6 @@ public class PlayerTable : ScriptableObject
     [SerializeField]
     public LvUpDataTable lvUpDataTable;
     #region 持久数据
-
     public StateType stateType
     {
         get { return (StateType)PlayerPrefs.GetInt("stateType", 0); }
@@ -89,8 +88,7 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetInt("def", 0); }
         set { PlayerPrefs.SetInt("def", value); PlayerPrefs.Save(); }
-    }   
-
+    }
     public float skillDamage
     {
         get { return PlayerPrefs.GetFloat("skillDamage", 1); }
@@ -121,7 +119,6 @@ public class PlayerTable : ScriptableObject
         get { return PlayerPrefs.GetFloat("cameraDis", 6); }
         set { PlayerPrefs.SetFloat("cameraDis", value); PlayerPrefs.Save(); }
     }
-
     public float cameraOffset
     {
         get { return PlayerPrefs.GetFloat("cameraOffset", 2); }
@@ -129,6 +126,8 @@ public class PlayerTable : ScriptableObject
     }
     #endregion
     #region 临时数据
+    [HideInInspector]
+    public float skillCd;
     public string monsterName
     {
         get { return GetMonsterData(stateType, monsterId).name; }
@@ -140,9 +139,7 @@ public class PlayerTable : ScriptableObject
     public GameObject prefab
     {
         get { return GetMonsterData(stateType, monsterId).prefab; }
-    }
-    public float skillCd;
-    
+    }   
     public SkillType skillType
     {
         get { return GetMonsterData(stateType, monsterId).skillType; }
@@ -185,23 +182,9 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 60;
-            exp = 0;
-            maxExp = 80;
-            maxHp = 0;
-            hp = 0;
-            atkValue = 0;
-            def = 0;
-            runSpeed = 0;
+            lv = 50;            
 #else
-          lv = 1;         
-            exp = 0;
-            maxExp = 80;
-            maxHp = 0;
-            hp = 0;
-            atkValue = 0;
-            def = 0;          
-            runSpeed = 0;   
+          lv = 1;             
 #endif
         }
         monsterId = tmpPool.Monsters[index].monsterId;
@@ -357,8 +340,7 @@ public class PlayerTable : ScriptableObject
         data.hp = int.Parse(datas[0]);      
         data.atk = int.Parse(datas[1]);       
         data.def = int.Parse(datas[2]);
-        data.exp = int.Parse(lines1[lv - 1]);
-        Debug.Log(lines1[lv - 1]);
+        data.exp = int.Parse(lines1[lv - 1]);        
         return data;
     }
     public struct Data

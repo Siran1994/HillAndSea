@@ -113,8 +113,7 @@ public class DropManager : MonoBehaviour
     {
         for (int i = 0; i < dropItmeList.Count; i++)
         {
-            float tmpRate = Random.Range(0, 100) * 0.01f;
-            Debug.Log("µ±Ç°¸ÅÂÊÊÇ: " + tmpRate);
+            float tmpRate = Random.Range(0, 100) * 0.01f;           
             if (tmpRate <= dropItmeList[i].rate)
             {
                 switch (dropItmeList[i].dropType)
@@ -138,15 +137,35 @@ public class DropManager : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
         }
     }
+
+    SkillType[] skillPool = {
+        SkillType.±ùº®Õð,
+        SkillType.ÈýÎ¶Õæ»ð,
+        SkillType.¶¾ÕÓ,
+        SkillType.¹§Ï²·¢²Æ,
+        SkillType.ÁúÏ¢,
+        SkillType.öïÅôÔ¾,
+        SkillType.Ì¤±ùÁÑ±¬,
+        SkillType.Ð×¼¬´©´Ì,
+        SkillType.±ùËª´Ì»÷,
+        SkillType.Ìì»ðÃð,
+        SkillType.»ð·ïÁÇÔ­,
+        SkillType.ÈÛÑÒ³µ,
+        SkillType.ºü»ð,
+        SkillType.ÑªÕÓ¶¾Ôó,
+        SkillType.ÔÉÐÇ
+    };
+
     void CreateItem(DropType dropType, GameObject dropObj, Vector3 pos)
     {
         var go = Instantiate(
                         dropObj,
                         pos,
-                        Quaternion.identity);       
-        go.GetComponent<Drop>().dropType = dropType;
+                        Quaternion.identity);
+        Drop drop = go.GetComponent<Drop>();
+        drop.dropType = dropType;
         if (dropType == DropType.¼¼ÄÜ)
-            go.GetComponent<Drop>().CurrentSkillInfo = skillTable.skillInfos[Random.Range(23, skillTable.skillInfos.Length)];
+            drop.CurrentSkillInfo = skillTable.GetSkillInfoById(skillPool[Random.Range(0, skillPool.Length)]);
         go.transform.localScale = Vector3.zero;
         #region ³Ô¼¦Ä£Ê½
         if (GameManager.Instance.isGodWarMode)

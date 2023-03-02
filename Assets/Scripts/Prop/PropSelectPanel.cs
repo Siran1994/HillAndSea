@@ -119,6 +119,13 @@ public class PropSelectPanel : MonoBehaviour
         PropData.addSkillDamage += cardInfos[index].addSkillDamage;//技能伤害倍率加成
         PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;//技能CD加成
 
+        Debug.Log("当前攻击加成:" + PropData.addAtk);
+        Debug.Log("当前防御加成:" + PropData.addDef);
+        Debug.Log("当前血量加成:" + PropData.addHpMax);
+        Debug.Log("当前技能伤害加成:" + PropData.addSkillDamage);
+        Debug.Log("当前CD减成:" + PropData.reduceSkillCD);
+
+
         PlayerTable.Instance.atkValue = //攻击公式
             PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).atk +  //怪物独立属性
             (int)(PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).atk * PropData.addAtk) +//属性增长百分比

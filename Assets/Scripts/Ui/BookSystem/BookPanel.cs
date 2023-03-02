@@ -113,10 +113,11 @@ public class BookPanel : MonoBehaviour
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
             {
                 gameObject.SetActive(false);
-                PlayerPrefs.SetInt("OriPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));             
-                currentHp = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).hp;
-                currentAtk = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).atkValue;
-                currentDef = PlayerTable.Instance.GetMonsterData(PlayerTable.Instance.stateType, PlayerTable.Instance.monsterId).def;
+                PlayerPrefs.SetInt("OriPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
+                var data = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv);
+                currentHp = data.hp;
+                currentAtk = data.atk;
+                currentDef = data.def;
                 PlayerTable.Instance.hp -= currentHp;
                 PlayerTable.Instance.atkValue -= currentAtk;
                 PlayerTable.Instance.def -= currentDef;
@@ -356,9 +357,11 @@ public class BookPanel : MonoBehaviour
         RoleName.text = clipName;
         currentClipName = clipName;
         currentMask = monsterPool.Monsters[index].Mask;
-        RoleHp.text = monsterPool.Monsters[index].hp.ToString();
-        RoleAtk.text = monsterPool.Monsters[index].atkValue.ToString();
-        RoleDef.text = monsterPool.Monsters[index].def.ToString();
+
+        var data = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv);
+        RoleHp.text = data.hp.ToString();
+        RoleAtk.text = data.atk.ToString();
+        RoleDef.text = data.def.ToString();
         RoleSpeed.text = monsterPool.runSpeed.ToString();
         if (monsterPool.Monsters[index].skillType != SkillType.None)
         {

@@ -19,10 +19,7 @@ public class MonsterData
     public QualityType monsterType;//怪物等级
     public ArmorType armorType;//怪物属性
     public string name;   //名字   
-    public string describe;//描述    
-    public int hp;//初始血量 
-    public int atkValue;//攻击力
-    public int def;//防御  
+    public string describe;//描述  
     public float originalScale = 1f;//初始比例大小 
     public float gdModeScale = 4f;//吃鸡模式比例大小
     public float cameraHight; //相机高度  
