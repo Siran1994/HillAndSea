@@ -158,6 +158,16 @@ public class DropManager : MonoBehaviour
         Destroy(go, 30);
     }
     #endregion
+
+    private void LateUpdate()
+    {
+        if (Input.GetKeyDown(KeyCode.S))
+        {
+            var go = skillTable.GetSkillInfoById("±¬ÁÑ½¦");
+            Debug.Log(go);
+        }
+    }
+
 }
 
 [Serializable]

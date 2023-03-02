@@ -144,10 +144,7 @@ public class PlayerTable : ScriptableObject
     }
     public GameObject prefab
     {
-        get
-        {
-            return GetMonsterData(stateType, monsterId).prefab;
-        }      
+        get { return GetMonsterData(stateType, monsterId).prefab; }
     }
     public GameObject skill
     {
