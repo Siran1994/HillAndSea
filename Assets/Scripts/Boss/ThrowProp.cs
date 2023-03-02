@@ -1,5 +1,5 @@
 using UnityEngine;
-public enum SkillType 
+public enum BossSkill 
 {
     Fire,
     Poisonous,
@@ -9,7 +9,7 @@ public enum SkillType
 public class ThrowProp : MonoBehaviour
 {
     public int speed;
-    public SkillType skillType;
+    public BossSkill skillType;
     private bool move;
     private Vector3 targetPos;
     private SkillIndicator indicator;
@@ -21,20 +21,20 @@ public class ThrowProp : MonoBehaviour
             if (transform.position == targetPos)
             {
                 GameObject effect;              
-                if (skillType == SkillType.Fire)
+                if (skillType == BossSkill.Fire)
                 {
                     effect = Instantiate(EffectTable.Instance.GetEffect(11));                    
                     effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
                     effect.transform.position = targetPos;
                     GroundFire();
                 }
-                else if(skillType==SkillType.Poisonous)
+                else if(skillType==BossSkill.Poisonous)
                 {
                     effect = Instantiate(EffectTable.Instance.GetEffect(13));                   
                     effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
                     effect.transform.position = targetPos;
                 }
-                else if(skillType==SkillType.Stone)
+                else if(skillType==BossSkill.Stone)
                 {
                     effect = Instantiate(EffectTable.Instance.GetEffect(10));                    
                     effect.transform.position =new Vector3(targetPos.x,targetPos.y+1,targetPos.z);

@@ -37,10 +37,14 @@ public class MonsterData
     [ShowAssetPreview(32, 32)]
     public Sprite Mask;//怪物    
     [ShowAssetPreview(32, 32)]
-    public GameObject prefab;//模型   
+    public GameObject prefab;//模型  
+    public SkillType skillType;//技能类型
+
     public GameObject skill;//技能   
     public string skillDesc;//技能介绍
     public float skillCd;//技能CD 
+
+
     public int price;//技能价值 
 }
 
