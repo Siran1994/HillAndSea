@@ -4,9 +4,7 @@ public class Skill : MonoBehaviour
 {
     public GameObject SkillInstance;
     public ArmorType armorType;//ÊôÐÔ
-    public string SkillName;
-    [ShowAssetPreview(64, 64)]
-    public Sprite SkillImg;//¼¼ÄÜ
+    public SkillType skillType;//¼¼ÄÜÀàÐÍ
     public float SkillCD;
     public bool isFollow = false;
     public SkillDamage[] skillDamages;
@@ -26,7 +24,7 @@ public class Skill : MonoBehaviour
             if (isFollow)
             {
                 TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
-                if (SkillName == "ÈÛÑÒÍÂÏ¢")
+                if (skillType == SkillType.ÈÛÑÒÍÂÏ¢)
                 {
                     SkillInstance.transform.parent = FindObjectOfType<PlayerModelCtrl>().AtkPos;
                     SkillInstance.transform.localPosition = Vector3.zero;
@@ -35,29 +33,29 @@ public class Skill : MonoBehaviour
             else
             {
                 SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
-                if (SkillName == "ÁúÖ®ÍÂÏ¢" || SkillName == "ËªÂä")
+                if (skillType == SkillType.ÁúÏ¢ || skillType == SkillType.ËªÂä)
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 10f + new Vector3(0, 1f, 0);
-                else if (SkillName == "ÁúÐ¥ÆÆ")
+                else if (skillType == SkillType.ÁúÐ¥ÆÆ)
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 8f + new Vector3(0, 8, 0);
-                else if (SkillName == "±ùËª´Ì»÷")
+                else if (skillType == SkillType.±ùËª´Ì»÷)
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward + new Vector3(0, 1f, 0);
-                else if (SkillName == "ºü»ð")
+                else if (skillType == SkillType.ºü»ð)
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 8f + new Vector3(0, 3f, 0);
                 else
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 10 + new Vector3(0, 1f, 0);
 
-                if (SkillName == "ÕðµØ" || SkillName == "±¬ÁÑ½¦")
+                if (skillType == SkillType.ÕðµØ || skillType == SkillType.±¬ÁÑ½¦)
                 {
                 }
                 else
                     SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
 
                 SkillInstance.transform.localScale = Vector3.one * 4f;
-                if (SkillName == "»ð·ïÁÇÔ­")
+                if (skillType == SkillType.»ð·ïÁÇÔ­)
                 {
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 5 + new Vector3(0, 1f, 0);
                     SkillInstance.transform.localScale = Vector3.one;
-                }                    
+                }
             }
         }
         else
@@ -65,7 +63,7 @@ public class Skill : MonoBehaviour
             if (isFollow)
             {
                 TimeManager.DelayCallBack(SkillCD, delegate { PlayerCtrl.Instance.SkillComplete = true; });
-                if (SkillName == "ÈÛÑÒÍÂÏ¢")
+                if (skillType == SkillType.ÈÛÑÒÍÂÏ¢)
                 {
                     SkillInstance.transform.parent = FindObjectOfType<PlayerModelCtrl>().AtkPos;
                     SkillInstance.transform.localPosition = Vector3.zero;
@@ -74,22 +72,22 @@ public class Skill : MonoBehaviour
             else
             {
                 SkillInstance.transform.parent = PlayerCtrl.Instance.transform.parent;
-                if (SkillName == "ÁúÖ®ÍÂÏ¢" || SkillName == "ËªÂä")
+                if (skillType == SkillType.ÁúÏ¢ || skillType == SkillType.ËªÂä)
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 6f + new Vector3(0, 0.5f, 0);
-                else if (SkillName == "ÁúÐ¥ÆÆ")
+                else if (skillType == SkillType.ÁúÐ¥ÆÆ)
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 4f + new Vector3(0, 4, 0);
-                else if (SkillName == "±ùËª´Ì»÷")
+                else if (skillType == SkillType.±ùËª´Ì»÷)
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward + new Vector3(0, 0.5f, 0);
                 else
                     SkillInstance.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + PlayerCtrl.Instance.transform.forward * 2 + new Vector3(0, 0.5f, 0);
 
-                if (SkillName == "ÕðµØ" || SkillName == "±¬ÁÑ½¦")
+                if (skillType == SkillType.ÕðµØ || skillType == SkillType.±¬ÁÑ½¦)
                 {
                 }
                 else
                     SkillInstance.transform.localRotation = PlayerCtrl.Instance.transform.localRotation;
                 // SkillInstance.transform.localScale = Vector3.one;
-                if (SkillName == "»ð·ïÁÇÔ­")
+                if (skillType == SkillType.»ð·ïÁÇÔ­)
                     SkillInstance.transform.localScale = Vector3.one * 0.5f;
             }
         }        

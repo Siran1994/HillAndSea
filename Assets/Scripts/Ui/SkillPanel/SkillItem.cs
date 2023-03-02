@@ -17,7 +17,7 @@ public class SkillItem : MonoBehaviour
     public Text AdDescText;
     public int adCount;
     public int totalLockNum;
-    public GameObject SkillInstance;   
+    public SkillInfo skillInfo;   
     public float SkillCD;
 
     public Image ItemBg;
@@ -30,7 +30,7 @@ public class SkillItem : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(27);           
             PlayerPrefs.SetString("CurrentSkillName", skillName.text);
-            Messenger.Broadcast("ChangeSkill", SkillInstance);
+            Messenger.Broadcast("ChangeSkill", skillInfo);
             PlayerTable.Instance.skillCd = SkillCD;
             transform.DOScale(1.2f, 0.2f);
             transform.DOScale(1f, 0.2f).SetDelay(0.2f).OnComplete(delegate 

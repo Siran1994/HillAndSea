@@ -360,12 +360,14 @@ public class BookPanel : MonoBehaviour
         RoleAtk.text = monsterPool.Monsters[index].atkValue.ToString();
         RoleDef.text = monsterPool.Monsters[index].def.ToString();
         RoleSpeed.text = monsterPool.runSpeed.ToString();
-        if (monsterPool.Monsters[index].skill != null)
+        if (monsterPool.Monsters[index].skillType != SkillType.None)
         {
             Skill.SetActive(true);
-            SkillIcon.sprite = monsterPool.Monsters[index].skill.GetComponent<Skill>().SkillImg;
-            SkillName.text = monsterPool.Monsters[index].skill.GetComponent<Skill>().SkillName;
-            SkillDesc.text = monsterPool.Monsters[index].skillDesc;
+            var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(monsterPool.Monsters[index].skillType);//技能信息
+
+            SkillIcon.sprite = skillInfo.skillIcon;
+            SkillName.text = skillInfo.skillType.ToString();
+            SkillDesc.text = skillInfo.skillDesc;
         }
         else
             Skill.SetActive(false);

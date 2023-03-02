@@ -106,13 +106,13 @@ public class Drop : MonoBehaviour
                     break;
                 case DropType.技能:
                     MusicManager.Instance.PlaySound(32);
-                    if (CurrentSkillInfo.skillPrefab != null)
+                    if (CurrentSkillInfo.skillType != SkillType.None)
                     {
-                        HUDText.Instance.Add("获得<color=#286fe5>" + CurrentSkillInfo.skillName + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover,1);
+                        HUDText.Instance.Add("获得<color=#286fe5>" + CurrentSkillInfo.skillType.ToString() + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover,1);
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                         {
                             GameManager.Instance.isGetDropSkill = true;
-                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo.skillPrefab);
+                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo);
                             PlayerTable.Instance.skillCd = CurrentSkillInfo.skillCd;
                             Destroy(gameObject);                            
                         });

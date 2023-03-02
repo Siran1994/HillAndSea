@@ -28,20 +28,21 @@ public class CircleListTest : MonoBehaviour
             var itemInstance = Instantiate(Item);
             itemInstance.SetActive(true);
             var skillItem = itemInstance.GetComponent<SkillItem>();
-            skillItem.skillName.text = DropManager.Instance.skillTable.skillInfos[i].skillName;
+            var skillName = DropManager.Instance.skillTable.skillInfos[i].skillType.ToString();
+            skillItem.skillName.text = skillName;
             skillItem.skillIcon.sprite = DropManager.Instance.skillTable.skillInfos[i].skillIcon;          
             // 获得解锁所需要的广告次数
             skillItem.totalLockNum = DropManager.Instance.skillTable.skillInfos[i].Count;
-            skillItem.skillDesc.text = "<color=yellow>【" + DropManager.Instance.skillTable.skillInfos[i].skillName + "】</color>:" + DropManager.Instance.skillTable.skillInfos[i].skillDesc;
-            skillItem.SkillInstance = DropManager.Instance.skillTable.skillInfos[i].skillPrefab;          
+            skillItem.skillDesc.text = "<color=yellow>【" + skillName + "】</color>:" + DropManager.Instance.skillTable.skillInfos[i].skillDesc;
+            skillItem.skillInfo = DropManager.Instance.skillTable.skillInfos[i];          
             skillItem.SkillCD = DropManager.Instance.skillTable.skillInfos[i].skillCd;
-            if (PlayerPrefs.HasKey(DropManager.Instance.skillTable.skillInfos[i].skillName))//获得过的技能列表
+            if (PlayerPrefs.HasKey(skillName))//获得过的技能列表
             {
-                if (DropManager.Instance.skillTable.skillInfos[i].skillName == PlayerPrefs.GetString(DropManager.Instance.skillTable.skillInfos[i].skillName))
+                if (skillName == PlayerPrefs.GetString(skillName))
                 {
                     skillItem.AdUnLockBtn.gameObject.SetActive(false);
 
-                    if (PlayerPrefs.GetString("CurrentSkillName") == DropManager.Instance.skillTable.skillInfos[i].skillName)
+                    if (PlayerPrefs.GetString("CurrentSkillName") == skillName)
                     {
                         skillItem.EquipBtnText.text = "已装备";
                         skillItem.EquipBtnImg.sprite = skillItem.Equiped;
@@ -61,7 +62,7 @@ public class CircleListTest : MonoBehaviour
             {
                 skillItem.AdUnLockBtn.gameObject.SetActive(true);
                 // 记录观看广告次数
-                string skillAdCount = DropManager.Instance.skillTable.skillInfos[i].skillName + "_skill";
+                string skillAdCount = skillName + "_skill";
                 skillItem.AdDescText.text = "观看解锁视频(" + PlayerPrefs.GetInt(skillAdCount) + "/" + DropManager.Instance.skillTable.skillInfos[i].Count + ")";
                 skillItem.ItemBg.sprite = skillItem.LockSprite;
             }
@@ -94,13 +95,14 @@ public class CircleListTest : MonoBehaviour
     {
         for (int i = 0; i < TmpRectList.Count; i++)
         {
-            if (PlayerPrefs.HasKey(DropManager.Instance.skillTable.skillInfos[i].skillName))
+            var skillName = DropManager.Instance.skillTable.skillInfos[i].skillType.ToString();
+            if (PlayerPrefs.HasKey(skillName))
             {
-                if (DropManager.Instance.skillTable.skillInfos[i].skillName == PlayerPrefs.GetString(DropManager.Instance.skillTable.skillInfos[i].skillName))
+                if (skillName == PlayerPrefs.GetString(skillName))
                 {
                     TmpRectList[i].AdUnLockBtn.gameObject.SetActive(false);
 
-                    if (PlayerPrefs.GetString("CurrentSkillName") == DropManager.Instance.skillTable.skillInfos[i].skillName)
+                    if (PlayerPrefs.GetString("CurrentSkillName") == skillName)
                     {
                         TmpRectList[i].EquipBtnText.text = "已装备";
                         TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equiped;
@@ -119,7 +121,7 @@ public class CircleListTest : MonoBehaviour
             else
             {
                 TmpRectList[i].AdUnLockBtn.gameObject.SetActive(true);
-                string skillAdCount = DropManager.Instance.skillTable.skillInfos[i].skillName + "_skill";
+                string skillAdCount = skillName + "_skill";
                 TmpRectList[i].AdDescText.text = "观看解锁视频(" + PlayerPrefs.GetInt(skillAdCount) + "/" + DropManager.Instance.skillTable.skillInfos[i].Count + ")";
                 TmpRectList[i].ItemBg.sprite = TmpRectList[i].LockSprite;
             }

@@ -137,19 +137,16 @@ public class PlayerTable : ScriptableObject
     {
         get { return GetMonsterData(stateType, monsterId).describe; }
     }
-    public float skillCd
-    {
-        get { return GetMonsterData(stateType, monsterId).skillCd; }
-        set { skillCd = value; }
-    }
     public GameObject prefab
     {
         get { return GetMonsterData(stateType, monsterId).prefab; }
     }
-    public GameObject skill
+    public float skillCd;
+    
+    public SkillType skillType
     {
-        get { return GetMonsterData(stateType, monsterId).skill; }
-    }
+        get { return GetMonsterData(stateType, monsterId).skillType; }
+    }   
     public Sprite headPortrait
     {
         get { return GetMonsterData(stateType, monsterId).headPortrait; }      
@@ -188,7 +185,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 50;
+            lv = 60;
             exp = 0;
             maxExp = 80;
             maxHp = 0;

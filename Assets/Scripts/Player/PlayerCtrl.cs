@@ -351,15 +351,19 @@ public class PlayerCtrl : MonoBehaviour
     public List<GameObject> SkillGoList = new List<GameObject>();
     public void EnablePlayerSkill()//检测玩家技能
     {
-        if (PlayerTable.Instance.skill)//有技能
+        if (PlayerTable.Instance.skillType != SkillType.None)//有技能
         {
-            var go = Instantiate(PlayerTable.Instance.skill, PlayerModel.transform);
+            var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(PlayerTable.Instance.skillType);//技能信息
+            PlayerTable.Instance.skillCd = skillInfo.skillCd;//技能CD
+
+            var go = Instantiate(skillInfo.skillPrefab, PlayerModel.transform);//实例化技能
+
             skill = go.GetComponent<Skill>();
-            go.name = skill.SkillName;
+            go.name = PlayerTable.Instance.skillType.ToString();//技能名称
             SkillGoList.Add(go);           
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
-            PlayerPrefs.SetString(skill.SkillName, skill.SkillName);
-            PlayerPrefs.SetString("CurrentSkillName", skill.SkillName);
+            Messenger.Broadcast("EnableSkill", true, go.name, skillInfo.skillIcon);
+            PlayerPrefs.SetString(go.name, go.name);
+            PlayerPrefs.SetString("CurrentSkillName", go.name);
         }
         else
         {
@@ -369,7 +373,7 @@ public class PlayerCtrl : MonoBehaviour
     }
     public void ChangeSkill()//更换技能
     {
-        Messenger.AddListener("ChangeSkill", (GameObject skillInstance) =>
+        Messenger.AddListener("ChangeSkill", (SkillInfo skillInfo) =>
         {
             if (SkillGoList.Count > 0)
             {
@@ -379,11 +383,14 @@ public class PlayerCtrl : MonoBehaviour
                     SkillGoList.RemoveAt(i);
                 }
             }
-            var go = Instantiate(skillInstance, PlayerModel.transform);
+            PlayerTable.Instance.skillCd = skillInfo.skillCd;//技能CD
+
+            var go = Instantiate(skillInfo.skillPrefab, PlayerModel.transform);
+
             skill = go.GetComponent<Skill>();
-            go.name = skill.SkillName;
+            go.name = skillInfo.skillType.ToString();
             SkillGoList.Add(go);
-            Messenger.Broadcast("EnableSkill", true, skill.SkillName, skill.SkillImg);
+            Messenger.Broadcast("EnableSkill", true, go.name, skillInfo.skillIcon);
         });
     }
     #endregion   

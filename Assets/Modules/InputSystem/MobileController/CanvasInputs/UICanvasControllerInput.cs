@@ -176,17 +176,21 @@ public class UICanvasControllerInput : MonoBehaviour
     }
     public void Skill()
     {
-        if (PlayerTable.Instance.skill)
+        if (PlayerTable.Instance.skillType != SkillType.None)//有技能
         {
+            var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(PlayerTable.Instance.skillType);//技能信息
+            PlayerTable.Instance.skillCd = skillInfo.skillCd;//技能CD
+
+
             if (TmpSkillIcon != null)
                 SKillIcon.sprite = TmpSkillIcon;
             else
-                SKillIcon.sprite = PlayerTable.Instance.skill.GetComponent<Skill>().SkillImg;
+                SKillIcon.sprite = skillInfo.skillIcon;
 
             if (TmpSkillName != null)
                 SkillName.text = TmpSkillName;
             else
-                SkillName.text = PlayerTable.Instance.skill.GetComponent<Skill>().SkillName;
+                SkillName.text = PlayerTable.Instance.skillType.ToString();
 
             if (GameManager.Instance.isGetDropSkill || GameManager.Instance.isGodWarMode == false)
             {
