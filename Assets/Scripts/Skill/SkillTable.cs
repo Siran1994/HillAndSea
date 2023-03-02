@@ -7,11 +7,11 @@ using UnityEngine;
 public class SkillTable : ScriptableObject
 {
     public SkillInfo[] skillInfos;
-    public GameObject GetSkillInfoById(string _skillName)
+    public GameObject GetSkillInfoById(SkillType _skillType)
     {
         for (int i = 0; i < skillInfos.Length; i++)
         {
-            if (skillInfos[i].skillName == _skillName)
+            if (skillInfos[i].skillType == _skillType)
             {
                 return skillInfos[i].skillPrefab;
             }

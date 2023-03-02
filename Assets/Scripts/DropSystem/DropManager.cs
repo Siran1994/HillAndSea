@@ -163,7 +163,7 @@ public class DropManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
-            var go = skillTable.GetSkillInfoById("±¬ÁÑ½¦");
+            var go = skillTable.GetSkillInfoById(SkillType.ÈýÎ¶Õæ»ð);
             Debug.Log(go);
         }
     }
