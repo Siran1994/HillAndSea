@@ -161,7 +161,7 @@ public enum MonsterId
     鼉神,
     穷奇,
     年兽,
-    不化骨,   
+    不化骨,    
 }
 public enum StateType
 {
@@ -297,5 +297,19 @@ public enum SkillType
     暴噬,
     恭喜发财,
     暗黑侵蚀,
+    None
+}
+
+public enum BuffType
+{
+    烧灼,
+    冰冻,
+    眩晕,
+    迟缓,
+    中毒,
+    流血,
+    回复,
+    强盛,
+    虚弱,
     None
 }

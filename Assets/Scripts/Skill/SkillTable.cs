@@ -24,6 +24,7 @@ public class SkillTable : ScriptableObject
 public struct SkillInfo
 {
     public SkillType skillType;//技能类型
+    public BuffType buffType;//buff类型
     public GameObject skillPrefab;//技能    
     [ShowAssetPreview(64, 64)]
     public Sprite skillIcon;//技能图标   

@@ -89,7 +89,6 @@ public class Dissolve : MonoBehaviour
             m.color = new Color(1, 0, 0, 0.5f);
             m.DOColor(new Color(1, 1, 1, 1), 0.5f).OnComplete(() => { ResurmMaterials(); });
         }
-    }  
-        
+    }          
 }
 
