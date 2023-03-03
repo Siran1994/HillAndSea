@@ -6,14 +6,7 @@ using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 public class PlayerCtrl : MonoBehaviour
 {
-    public static PlayerCtrl Instance;  
-    [Header("奔跑")]
-    public float RunSpeed;
-    [Header("旋转速度")]
-    [Range(0.0f, 0.3f)]
-    public float RotationSmoothTime = 0.12f;
-    [Header("加减速")]
-    public float SpeedChangeRate = 10.0f;
+    public static PlayerCtrl Instance;    
     [HideInInspector]
     public Transform ModelNode;
     [HideInInspector]
@@ -21,15 +14,14 @@ public class PlayerCtrl : MonoBehaviour
     [HideInInspector]
     public Animator _animator;
     [HideInInspector]
-    public GameObject PlayerModel;
-    public GameObject HealthLoopEffect;
-    public GameObject ExperienceEffect;
-    public GameObject RunEffect;
+    public GameObject PlayerModel, HealthLoopEffect, ExperienceEffect, RunEffect;   
     [HideInInspector]
     public GameObject _mainCamera;
     [HideInInspector]
     public OutlineEffect outlineEffect;
+    [HideInInspector]
     public CharacterController _controller;
+    [HideInInspector]
     public StarterAssetsInputs _input;
     //重力
     public float Gravity = -3.5f;
@@ -42,6 +34,13 @@ public class PlayerCtrl : MonoBehaviour
     public float JumpTimeout = 0.50f;
     public float FallTimeout = 0.15f;
     // player
+    [Header("奔跑")]
+    public float RunSpeed;
+    [Header("旋转速度")]
+    [Range(0.0f, 0.3f)]
+    public float RotationSmoothTime = 0.12f;
+    [Header("加减速")]
+    public float SpeedChangeRate = 10.0f;
     public float _speed;
     private float _animationBlend;
     private float _targetRotation = 0.0f;
@@ -51,7 +50,7 @@ public class PlayerCtrl : MonoBehaviour
     public bool canMove = true;
     public bool isDie = false;
     public bool isGod = false;
-   
+    public bool isAutoRecive = false;
     void Awake()
     {
         Instance = this;       
@@ -127,8 +126,7 @@ public class PlayerCtrl : MonoBehaviour
         #endregion
         CameraCtrl.Instance.CameraAdjust();           
     }
-
-    public bool isAutoRecive = false;
+    
     float interval = 0;
     private void Update()
     {
@@ -137,30 +135,9 @@ public class PlayerCtrl : MonoBehaviour
             JumpAndGravity();
         if (canMove && isDie == false)
             Move();
-        if (isAutoRecive && PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
-        {
-            HealthLoopEffect.SetActive(true);
-
-            interval += Time.deltaTime;
-            if (interval >= 3)
-            {
-                interval = 0;
-                PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.15f);
-                if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
-                {
-                    isAutoRecive = false;
-                    PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-                }
-                HUDText.Instance.Add("<color=green>+"
-                    + (int)(PlayerTable.Instance.maxHp * OtherSetting.Instance.PlayerReceiveRate)
-                    + "</color>", transform.position, AniType.Recover);
-                Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-            }                       
-        }
-        else
-            HealthLoopEffect.SetActive(false);        
+        AutoRecive();    
     }   
-
+    //地面检测
     private void GroundedCheck()
     {       
         Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
@@ -216,12 +193,9 @@ public class PlayerCtrl : MonoBehaviour
             _animationBlend -= Time.deltaTime;
             if (_animationBlend <= 0)
                 _animationBlend = 0;
-        }        
-           
-        Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;
-       
+        }          
+        Vector3 targetDirection = Quaternion.Euler(0.0f, _targetRotation, 0.0f) * Vector3.forward;       
         _controller.Move(targetDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
-
         _animator.SetFloat("Speed", _animationBlend);
         _animator.SetFloat("MotionSpeed", inputMagnitude);            
     }
@@ -234,8 +208,8 @@ public class PlayerCtrl : MonoBehaviour
         SkillComplete = false;
         SetFreeSkill = true;
 
-        if (CheckClipName("Skill_1"))
-            _animator.Play("Skill_1");
+        if (MyTools.CheckClipName(_animator, "Skill_1"))
+        _animator.Play("Skill_1");
         else
             _animator.Play("Atk_1");
         TimeManager.DelayCallBack(1.5f, delegate { SkillComplete = true; });
@@ -252,8 +226,8 @@ public class PlayerCtrl : MonoBehaviour
             if (isAtkCD && isDie == false)
             {
                 isAtkCD = false;                
-                var atkString = "Atk_" + index;              
-                if (CheckClipName(atkString))
+                var atkString = "Atk_" + index;
+                if (MyTools.CheckClipName(_animator, atkString))
                 {
                     _animator.Play(atkString);
                     index += 1;
@@ -271,12 +245,11 @@ public class PlayerCtrl : MonoBehaviour
     //吞噬
     public void Eat()
     {
-        SetFreeSkill = false;
-        ADManager._instance.onEvent("firstEat");
+        SetFreeSkill = false;       
         if (isAtkCD && isDie == false)
         {
             isAtkCD = false;
-            if (CheckClipName("Atk_2"))
+            if (MyTools.CheckClipName(_animator, "Atk_2"))
                 _animator.Play("Atk_2");
             else
                 _animator.Play("Atk_1");
@@ -284,6 +257,34 @@ public class PlayerCtrl : MonoBehaviour
         }
         isAutoRecive = false;
     }
+    //自动恢复
+    void AutoRecive()
+    {
+        if (isAutoRecive && PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
+        {
+            HealthLoopEffect.SetActive(true);
+
+            interval += Time.deltaTime;
+            if (interval >= 3)
+            {
+                interval = 0;
+                PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.15f);
+                if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
+                {
+                    isAutoRecive = false;
+                    PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                }
+                HUDText.Instance.Add("<color=green>+"
+                    + (int)(PlayerTable.Instance.maxHp * OtherSetting.Instance.PlayerReceiveRate)
+                    + "</color>", transform.position, AniType.Recover);
+                Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+            }
+        }
+        else
+            HealthLoopEffect.SetActive(false);
+    }
+
+
     //死亡
     public void Die()
     {
@@ -333,17 +334,6 @@ public class PlayerCtrl : MonoBehaviour
             isAutoRecive = false;
         }
     }
-    public bool CheckClipName(string clipName)
-    {
-        AnimationClip[] clips = _animator.runtimeAnimatorController.animationClips;
-        for (int i = 0; i < clips.Length; i++)
-        {
-            if (clipName == clips[i].name)
-                return true;
-        }
-        return false;
-    }
-
     #region 技能相关
     [HideInInspector]
     public Skill skill;

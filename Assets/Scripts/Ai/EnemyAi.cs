@@ -1,3 +1,5 @@
+using cakeslice;
+using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 public class EnemyAi : BaseAi
@@ -267,7 +269,7 @@ public class EnemyAi : BaseAi
                     point = new Vector3(randomNum + transform.position.x, transform.position.y, transform.position.z + randomNum);                  
                     if (navMeshAgent.isOnNavMesh)
                         navMeshAgent.destination = point;
-                    if (CheckClipName("Run_1"))
+                    if (MyTools.CheckClipName(anim, "Run_1"))
                         anim.Play("Run_1");
                     else
                     {
@@ -289,7 +291,7 @@ public class EnemyAi : BaseAi
                 float randomNum1 = Random.Range(20f, 30f);
                 point = new Vector3(randomNum1 + transform.position.x, transform.position.y, transform.position.z + randomNum1);
                 navMeshAgent.destination = point;
-                if (CheckClipName("Run_1"))
+                if (MyTools.CheckClipName(anim, "Run_1"))
                     anim.Play("Run_1");
                 else
                 {
@@ -366,7 +368,7 @@ public class EnemyAi : BaseAi
                     navMeshAgent.destination = player.transform.position;
                 if (!canFly)
                 {
-                    if (CheckClipName("Run_1"))
+                    if (MyTools.CheckClipName(anim, "Run_1"))
                         anim.Play("Run_1");
                     else
                         anim.Play("Walk_1");
@@ -382,7 +384,7 @@ public class EnemyAi : BaseAi
                 {
                     anim.speed = 1;                   
                     SetEnemyState(AIState.EscapeOver);
-                    if (CheckClipName("Run_1"))
+                    if (MyTools.CheckClipName(anim, "Run_1"))
                         anim.Play("Run_1");
                     else
                         anim.Play("Walk_1");
@@ -478,7 +480,7 @@ public class EnemyAi : BaseAi
                     anim.Play(atkString);
                     break;                
                 default:
-                    if (CheckClipName("Atk_2"))
+                    if (MyTools.CheckClipName(anim, "Atk_2"))
                     {
                         atkString = "Atk_" + Random.Range(1, 3);
                         anim.Play(atkString);
@@ -546,14 +548,7 @@ public class EnemyAi : BaseAi
                         break;
                     case 2://ËÀÍö×Ô±¬
                         Messenger.Broadcast("BossDie");
-                        gameObject.SetActive(false);
-                        //µØÑÜ»ð.SetActive(true);
-                        //AICollider.enabled = false;
-                        //AITrigger.enabled = false;
-                        //TimeManager.DelayCallBack(3, delegate
-                        // {
-                        //     AITrigger.enabled = true;
-                        // });
+                        gameObject.SetActive(false);                        
                         break;
                 }
                 isFocusPlayer = false;
@@ -612,7 +607,7 @@ public class EnemyAi : BaseAi
     {           
         if (!canFly)
         {
-            if (CheckClipName("Idle_02"))
+            if (MyTools.CheckClipName(anim, "Idle_02"))
                 anim.Play("Idle_02");
             else
                 anim.Play("Idle_1");
@@ -656,7 +651,8 @@ public class EnemyAi : BaseAi
             return;
         }       
         if (currentEnemyInfo.hp <= 0 && !isDying)
-        {           
+        {
+            EnemyAiDie();
             isDying = true;
             SetEnemyState(AIState.Die);
             return;
@@ -699,6 +695,8 @@ public class EnemyAi : BaseAi
     int eggIndex;
     public virtual void Die()
     {
+       
+
         isFocusPlayer = false;
         PlaySound(die);
         anim.Play("Die");
@@ -776,6 +774,97 @@ public class EnemyAi : BaseAi
             });
         }
     }
+
+    void EnemyAiDie()//AiËÀÍö
+    {
+        if (currentEnemyInfo.hp <= 0)
+        {
+            #region ³Ô¼¦Ä£Ê½
+
+            if (GameManager.Instance.isGodWarMode)
+            {
+                if (enemyType == EnemyType.ÐÌÌì)
+                    gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                else
+                {
+                    Messenger.Broadcast("UpdateCountUi", currentEnemyInfo);
+                    TimeManager.DelayCallBack(1.5f, delegate
+                    {
+                        if (dissolve)
+                        {
+                            dissolve.DoFade(
+                           delegate { },
+                           delegate { Destroy(gameObject); });
+                        }
+                        else
+                            Destroy(gameObject, 1);
+                        DropManager.Instance.DropItemOut(transform.position);//µôÂäÏµÍ³ 
+                        TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
+                    });
+                }
+            }
+            else
+            {
+                if (enemyType == EnemyType.°×»¢ || enemyType == EnemyType.ÐþÎä || enemyType == EnemyType.ÖìÈ¸ || enemyType == EnemyType.ÇàÁú)
+                {
+                    if (dissolve)
+                    {
+                        transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                        {
+                            gameObject.SetActive(false);
+                        });
+                        dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                         delegate
+                         {
+                             Destroy(OutLineNode.GetComponent<Outline>());
+                         });
+                    }
+                    else
+                    {
+                        transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                        {
+                            gameObject.SetActive(false);
+                        });
+                        Destroy(OutLineNode.GetComponent<Outline>());
+                    }
+                    PlayerModelCtrl.ShowCoinEffect(transform.position, transform.position, currentEnemyInfo);
+                }
+                switch (enemyType)//»÷°ÜÌì¹¬ËÄÉñÊÞ
+                {
+                    case EnemyType.°×»¢:
+                        SkyScene.Instance.FourinagesDie(0);
+                        break;
+                    case EnemyType.ÐþÎä:
+                        SkyScene.Instance.FourinagesDie(1);
+                        break;
+                    case EnemyType.ÖìÈ¸:
+                        SkyScene.Instance.FourinagesDie(2);
+                        break;
+                    case EnemyType.ÇàÁú:
+                        SkyScene.Instance.FourinagesDie(3);
+                        break;
+                    case EnemyType.Ð¡Ê÷¾«:
+                        AICollider.enabled = false;
+                        AITrigger.enabled = false;
+                        hpPanel.gameObject.SetActive(false);
+                        break;
+                    case EnemyType.ÈË²Î¹ûÊ÷¾«:
+                        TimeManager.DelayCallBack(6f, delegate
+                        {
+                            ADManager._instance.onEvent("TreeBossDie");
+                            PlayerPrefs.SetInt("TreeBossIsDead", 1);
+                            GameManager.Instance.bossRewardPanel.ShowRewardPanel(currentEnemyInfo.enemyType);
+                        });
+                        break;
+                    default:
+                        gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                        break;
+                }
+            }
+            #endregion
+        }
+    }
+
     IEnumerator ChaseOver()
     {       
         yield return new WaitForSeconds(1);

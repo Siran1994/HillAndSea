@@ -2,7 +2,6 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-
 public class SettingPanel : MonoBehaviour
 {
     public Sprite On;
@@ -50,7 +49,7 @@ public class SettingPanel : MonoBehaviour
 
             if (SceneManager.GetActiveScene().buildIndex != 1)
             {
-                UICanvasControllerInput.Instance.Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+                GameManager.Instance.PlayPanel.Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
                 CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
                 CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);

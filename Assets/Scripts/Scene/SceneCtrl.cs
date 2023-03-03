@@ -297,13 +297,13 @@ public class SceneCtrl : MonoBehaviour
             ShowEggComing(lv);            
             ShowBossChallgePanel(lv);
             GameManager.Instance.gamePanel.lvTips.ShowLvTips(lv);
-            GameManager.Instance.btnGroups.ReturnBigWorld();
-            TaskSystem.Instance.LvTaskCheck(lv);
-        }       
+            GameManager.Instance.btnGroups.ReturnBigWorld();           
+        }
+        TaskSystem.Instance.LvTaskCheck(lv);
     }
     public void ShowBossComing(int lv)
     {
-        if ((lv == 6 || lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74 || lv == 84 || lv == 94) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
+        if (lv == 6 || lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74 || lv == 84 || lv == 94)
         {
             Messenger.Broadcast("BossComingEvent");
             ADManager._instance.onEvent("firstGragonAttack");
@@ -311,8 +311,8 @@ public class SceneCtrl : MonoBehaviour
     }
     public void ShowEggComing(int lv)
     {
-        if ((lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96) && PlayerPrefs.GetInt("InBossRoom", 0) == 0)
-        {
+        if (lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96)
+        { 
             Messenger.Broadcast("EggComingEvent");
             ADManager._instance.onEvent("eggEventTrigger");
         }

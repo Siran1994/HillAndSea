@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-
 public class BossAI : BaseAi
 {
     public GameObject effectPosObj = null;//特效位置节点
@@ -299,7 +298,7 @@ public class BossAI : BaseAi
             if (!isSkillTime)
             {
                 var atkString = "Atk_" + Random.Range(1, 3);
-                if (!CheckClipName("Atk_2"))
+                if (!MyTools.CheckClipName(anim, "Atk_2"))
                     anim.Play("Atk_1");
                 else
                     anim.Play(atkString);
@@ -338,7 +337,8 @@ public class BossAI : BaseAi
             return;
         }
         if (currentEnemyInfo.hp <= 0 && !isDying)
-        {           
+        {
+            BossAiDie();
             anim.SetBool("isDying", true);
             isDying = true;
             SetBossState(AIState.Die);
@@ -405,6 +405,13 @@ public class BossAI : BaseAi
         });
 
     }
+    void BossAiDie()
+    {
+        if (currentEnemyInfo.hp <= 0)
+            gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+    }
+
+
     private void StopNaviGation()
     {
         if (navMeshAgent.isOnNavMesh)
@@ -417,8 +424,8 @@ public class BossAI : BaseAi
             navMeshAgent.isStopped = false;
     }   
     private string GetAtkClip()
-    {       
-        if (!CheckClipName("Atk_2")) return "Atk_1";
+    {
+        if (!MyTools.CheckClipName(anim, "Atk_2")) return "Atk_1";
         float num = Random.Range(0f, 1f);
         if (num < 0.5f) return "Atk_1";
         else return "Atk_2";

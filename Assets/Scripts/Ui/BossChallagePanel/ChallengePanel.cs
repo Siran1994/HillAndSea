@@ -293,7 +293,7 @@ public class ChallengePanel : MonoBehaviour
                   {
                       totalTime -= 1;
                       PlayerPrefs.SetInt(index + "BossTime", totalTime);
-                      Timers[index].text = MyTool.ToTimeFormat(totalTime);
+                      Timers[index].text = MyTools.ToTimeFormat(totalTime);
                       Timers[index].gameObject.SetActive(true);
                       if (totalTime <= 0)
                       {

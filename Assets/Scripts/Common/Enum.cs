@@ -109,7 +109,6 @@ public enum EffectType
     BigUping,//进阶中
     BigUpOver,//进阶完成
 }
-
 public enum MonsterId
 {   
     爪蛙,
@@ -164,7 +163,6 @@ public enum MonsterId
     年兽,
     不化骨,   
 }
-
 public enum StateType
 {
     幼兽,
@@ -174,7 +172,6 @@ public enum StateType
     神兽,
     真灵
 }
-
 public enum ItemType
 {
     血龙果,
@@ -187,7 +184,6 @@ public enum QualityType
     史诗,
     神话
 }
-
 public enum EggType
 {
     熔岩蛋,
@@ -215,7 +211,6 @@ public enum BossSceneId
     天宫,
     人参果树精
 }
-
 public enum TaskItemType
 {   
     金币,
@@ -232,7 +227,6 @@ public enum TaskItemType
     土灵珠,
     None
 }
-
 public enum TaskPosType
 {
     None,
@@ -261,7 +255,6 @@ public enum ArmorType
     土,
     普攻
 }
-
 public enum SkillType
 {
     爆裂溅,

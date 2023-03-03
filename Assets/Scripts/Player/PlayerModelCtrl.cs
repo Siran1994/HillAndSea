@@ -311,7 +311,6 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders[0].transform.CompareTag("Enemy"))
             {
                 tmpEnemyAi = colliders[0].transform.GetComponent<EnemyAi>();
-
                 float damage = 0;
                 if (isBigHit())
                 {
@@ -331,95 +330,6 @@ public class PlayerModelCtrl : MonoBehaviour
                     isFirst = false;
                 }
                 tmpEnemyAi.UpdateEnemyHp(damage);
-                if (tmpEnemyAi.currentEnemyInfo.hp <= 0)
-                {
-                    isFirst = true;
-                    #region 吃鸡模式
-                    if (GameManager.Instance.isGodWarMode)
-                    {
-                        if (tmpEnemyAi.enemyType == EnemyType.刑天)
-                            tmpEnemyAi.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                        else
-                        {
-                            Messenger.Broadcast("UpdateCountUi", tmpEnemyAi.currentEnemyInfo);
-                            TimeManager.DelayCallBack(1.5f, delegate
-                            {
-                                if (tmpEnemyAi.dissolve)
-                                {
-                                    tmpEnemyAi.dissolve.DoFade(delegate { },
-                                    delegate { Destroy(tmpEnemyAi.gameObject); });
-                                }
-                                else
-                                    Destroy(tmpEnemyAi.gameObject, 1);
-
-                                DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统 
-                                TimeManager.DelayCallBack(2f, delegate { Messenger.Broadcast("BornNext"); });
-                            });
-                        }
-                    }
-                    else
-                    {
-                        if (tmpEnemyAi.enemyType == EnemyType.白虎 || tmpEnemyAi.enemyType == EnemyType.玄武 || tmpEnemyAi.enemyType == EnemyType.朱雀 || tmpEnemyAi.enemyType == EnemyType.青龙)
-                        {
-                            if (tmpEnemyAi.dissolve)
-                            {
-                                colliders[0].gameObject.transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
-                                {
-                                    colliders[0].gameObject.SetActive(false);
-                                });
-                                tmpEnemyAi.dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
-                                 delegate
-                                 {
-                                     Destroy(tmpEnemyAi.OutLineNode.GetComponent<Outline>());
-                                     isIn = false;
-                                     isCanEat = false;
-                                 });
-                            }
-                            else
-                            {
-                                colliders[0].transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
-                                {
-                                    isIn = false;
-                                    isCanEat = false;
-                                    colliders[0].gameObject.SetActive(false);
-                                });
-                                Destroy(tmpEnemyAi.OutLineNode.GetComponent<Outline>());
-                            }
-                            ShowCoinEffect(tmpEnemyAi.transform.position, transform.position, tmpEnemyAi.currentEnemyInfo);
-                        }
-                        switch (tmpEnemyAi.enemyType)//击败天宫四神兽
-                        {
-                            case EnemyType.白虎:
-                                SkyScene.Instance.FourinagesDie(0);
-                                break;
-                            case EnemyType.玄武:
-                                SkyScene.Instance.FourinagesDie(1);
-                                break;
-                            case EnemyType.朱雀:
-                                SkyScene.Instance.FourinagesDie(2);
-                                break;
-                            case EnemyType.青龙:
-                                SkyScene.Instance.FourinagesDie(3);
-                                break;
-                            case EnemyType.小树精:
-                                tmpEnemyAi.AICollider.enabled = false;
-                                tmpEnemyAi.AITrigger.enabled = false;
-                                tmpEnemyAi.hpPanel.gameObject.SetActive(false);
-                                break;
-                            case EnemyType.人参果树精:
-                                TimeManager.DelayCallBack(6f, delegate
-                                {
-                                    ADManager._instance.onEvent("TreeBossDie");                                  
-                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(tmpEnemyAi.currentEnemyInfo.enemyType);
-                                });
-                                break;
-                            default:
-                                tmpEnemyAi.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                                break;
-                        }
-                    }
-                    #endregion
-                }
                 Messenger.Broadcast("ShowEnemyInfo", tmpEnemyAi.currentEnemyInfo, true);
             }
         }
@@ -451,10 +361,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     }
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
-                    tmpBossAI.UpdateEnemyHp(damage);
-                 
-                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
-                        tmpBossAI.gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    tmpBossAI.UpdateEnemyHp(damage);                   
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     return;
                 }

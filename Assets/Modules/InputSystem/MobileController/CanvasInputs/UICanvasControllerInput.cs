@@ -2,11 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using StarterAssets;
-
 public class UICanvasControllerInput : MonoBehaviour
 {
-    public static UICanvasControllerInput Instance;
-
     [Header("æµÕ∑“∆∂Ø¡È√Ù∂»")]
     public float Sensitivity = 2f;
     [Header("Output")]
@@ -28,11 +25,7 @@ public class UICanvasControllerInput : MonoBehaviour
    
     string TmpSkillName;
     Sprite TmpSkillIcon;
-    Tweener tween;
-    private void Awake()
-    {
-        Instance = this;
-    }
+    Tweener tween;   
 
     void Init()
     {
@@ -112,6 +105,9 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         SkillBtn.onClick.AddListener(delegate
         {
+            MusicManager.Instance.PlaySound(12);
+            PlayerCtrl.Instance.isGod = true;
+
             if (UseText.gameObject.activeInHierarchy)
             {
                 UseCount -= 1;
@@ -121,9 +117,9 @@ public class UICanvasControllerInput : MonoBehaviour
             }
             if (SkillTip.activeInHierarchy)
                 SkillTip.SetActive(false);
-            PlayerCtrl.Instance.isGod = true;
+           
             SkillBtn.enabled = false;
-            MusicManager.Instance.PlaySound(12);
+           
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
             float v = PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD);

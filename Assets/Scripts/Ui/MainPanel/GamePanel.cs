@@ -350,9 +350,10 @@ public class GamePanel : MonoBehaviour
 
     public void PlayerEatAni()//吞噬进度条动画
     {
+        ADManager._instance.onEvent("firstEat");
         EatProgressObj.SetActive(true);
         EatProgress.fillAmount = 0;
-        UICanvasControllerInput.Instance.EatBtn.gameObject.SetActive(false);//关闭吞噬按钮
+        GameManager.Instance.PlayPanel.EatBtn.gameObject.SetActive(false);//关闭吞噬按钮
         EatProgress.DOFillAmount(1, OtherSetting.Instance.EatSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate

@@ -14,7 +14,9 @@ public class GameManager : MonoBehaviour
         Instance = this;            
     }
     //主界面
-    public GamePanel gamePanel;  
+    public GamePanel gamePanel;
+    //玩家控制界面
+    public UICanvasControllerInput PlayPanel;
     //失败界面
     public GameObject LosePanel;
     public Button ReStartBtn;
@@ -65,8 +67,8 @@ public class GameManager : MonoBehaviour
         Init();
         // 如果玩家之前没有点击过好评, 900秒后出现窗口
         if (PlayerPrefs.GetInt("Haoping") == 0 && ADManager._instance.isNotTapTap)
-        {
-            Invoke("OpenHaoping", 900);
+        {           
+            TimeManager.DelayCallBack(900, delegate { OpenHaoping(); });
         }
         Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
          {

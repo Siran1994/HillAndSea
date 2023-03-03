@@ -53,7 +53,7 @@ public class BaseAi : MonoBehaviour
         hpPanel = GetComponentInChildren<HeadHPPanel>();
         TryGetComponent(out navMeshAgent);
         TryGetComponent(out anim);
-        player = GameObject.FindGameObjectWithTag("Player").gameObject;
+        player = SceneCtrl.Instance.SunNode.gameObject;
     }
     public Vector3 GetRandomPos(int range)//获取随机点位
     {
@@ -111,21 +111,7 @@ public class BaseAi : MonoBehaviour
     {
         Quaternion landRotation = Quaternion.LookRotation(PlayerCtrl.Instance.transform.position - transform.position, Vector3.up);
         transform.rotation = Quaternion.Slerp(transform.rotation, landRotation, Time.deltaTime * 2f);
-    }
-
-    /// <summary>
-    /// 遍历是否存在某一动画
-    /// </summary>
-    public bool CheckClipName(string clipName)
-    {
-        AnimationClip[] clips = anim.runtimeAnimatorController.animationClips;
-        for (int i = 0; i < clips.Length; i++)
-        {
-            if (clipName == clips[i].name)
-                return true;
-        }
-        return false;
-    }
+    }   
     /// <summary>
     /// 攻击间隔协程
     /// </summary>

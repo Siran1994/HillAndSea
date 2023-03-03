@@ -34,7 +34,7 @@ public class BtnGroups : MonoBehaviour
         });
         #endregion
        
-        Messenger.AddListener("BigUpSuccess", delegate { UICanvasControllerInput.Instance.SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
+        Messenger.AddListener("BigUpSuccess", delegate { GameManager.Instance.PlayPanel.SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
         //解锁孵化和背包系统
         Messenger.AddListener("EnableHatchSystemAndBagSystem", delegate
          {

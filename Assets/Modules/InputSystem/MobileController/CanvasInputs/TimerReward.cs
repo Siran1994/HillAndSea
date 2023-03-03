@@ -135,7 +135,7 @@ public class TimerReward : MonoBehaviour
          .Subscribe(_ =>
          {
              finishTime -= 1;
-             Time.text = MyTool.NumberToMinute(finishTime);
+             Time.text = MyTools.NumberToMinute(finishTime);
              Time.color = Color.white;
              if (finishTime <= 0)
              {

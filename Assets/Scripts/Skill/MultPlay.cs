@@ -9,7 +9,7 @@ public class MultPlay : MonoBehaviour
     private void OnEnable()
     {
         SkillCounts[0].SetActive(true);        
-        if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä && UICanvasControllerInput.Instance.SkillName.text.Equals("³±Ï«Ðý»÷"))
+        if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä && GameManager.Instance.PlayPanel.SkillName.text.Equals("³±Ï«Ðý»÷"))
         {
             if (isDes)
                 return;

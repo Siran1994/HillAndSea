@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEditor;
 using System.IO;
 using System.Security.Cryptography;
@@ -10,12 +10,11 @@ using System.Threading;
 using System.Text.RegularExpressions;
 using System.Collections.Generic;
 using System.Net;
-using Debug = UnityEngine.Debug;
 using System.Collections;
-using Object = UnityEngine.Object;
-using UnityEngine.UI;
 using UnityEngine.Networking;
-#pragma warning disable 0618,0649,0414
+using Random = UnityEngine.Random;
+using Debug = UnityEngine.Debug;
+#pragma warning disable 0618, 0649, 0414
 /*****************************************
 文件:   Util.cs
 作者:   Siran
@@ -39,20 +38,6 @@ public sealed class Util
             return "";
         }
     }
-    public static string ReadLine(string _path)  //读取
-    {
-        try
-        {
-            StreamReader _sr = File.OpenText(_path);
-            string _data = _sr.ReadLine();
-            _sr.Close();
-            return _data;
-        }
-        catch (System.Exception)
-        {
-            return "";
-        }
-    }
     public static void Write(string _data, string _path)//写入
     {
         try
@@ -62,6 +47,10 @@ public sealed class Util
             sw.Write(_data);
             sw.Close();
             fs.Close();
+#if UNITY_EDITOR
+            AssetDatabase.Refresh();//资源刷新      
+#endif
+
         }
         catch (System.Exception)
         {
@@ -309,7 +298,7 @@ public sealed class Util
     #region --- 反射 ---
     [Conditional("Debug")]
     [Obsolete("这个方法过时了,请使用NewMethod代替")]
-    public static void MethodDo(string DllPath, string ClassName, string MethodName,string callKey="直接调用", object[] paras = null)
+    public static void MethodDo(string DllPath, string ClassName, string MethodName, string callKey = "直接调用", object[] paras = null)
     {
         Assembly asm = Assembly.LoadFrom(DllPath);//加载程序集
         Type t = asm.GetType(ClassName);//获取类名                                        
@@ -353,7 +342,7 @@ public sealed class Util
     #region --- 多线程 ---
     public static void MyTask(Action action)
     {
-       new Thread(new ThreadStart(action)).Start();        
+        new Thread(new ThreadStart(action)).Start();
     }
     #endregion
     #region --- 正则表达式 ---
@@ -431,7 +420,7 @@ public sealed class Util
                         data[j + 1] = data[j] - data[j + 1];
                         data[j] = data[j] - data[j + 1];
                     }
-                }                
+                }
             }
         }
         return data;
@@ -484,7 +473,7 @@ public sealed class Util
         else
         {
             Debug.Log(request.downloadHandler.text);
-           // ParseJson(request.downloadHandler.text);
+            // ParseJson(request.downloadHandler.text);
         }
     }
     public IEnumerator SendGet(string url)//Get请求
@@ -508,7 +497,7 @@ public sealed class Util
                 else
                 {
                     Debug.Log(result.text);
-                   // ParseJson(result.text);
+                    // ParseJson(result.text);
                 }
             }
         }
@@ -542,7 +531,7 @@ public sealed class Util
                 {
                     //Json解析
                     Debug.Log(result.text);
-                   // ParseJson(result.text);
+                    // ParseJson(result.text);
                 }
             }
         }
@@ -559,14 +548,14 @@ public sealed class Util
     /// <param name="path">网络地址</param>
     /// <param name="ResType">资源类型</param>
     /// <param name="index">下标</param>    
-    public static void LoadRes(string path, string ResType, int index = 0,string name="")
+    public static void LoadRes(string path, string ResType, int index = 0, string name = "")
     {
-        IEnumerator Load = ParseRes(path, ResType, index,name);
+        IEnumerator Load = ParseRes(path, ResType, index, name);
         Load.MoveNext();
         while (!((WWW)(Load.Current)).isDone) ;
         Load.MoveNext();
     }
-    static IEnumerator ParseRes(string path, string ResType, int index,string name)
+    static IEnumerator ParseRes(string path, string ResType, int index, string name)
     {
         WWW www = new WWW(path);
         yield return www;
@@ -575,22 +564,22 @@ public sealed class Util
             switch (ResType)
             {
                 case "Txt":
-                   // ParseXML(www.text);
+                    // ParseXML(www.text);
                     break;
                 case "Tex":
                     switch (index)
                     {
                         case 1:
-                           var img = www.texture;
+                            var img = www.texture;
                             break;
-                    }                       
+                    }
                     break;
                 case "AB":
                     switch (index)
                     {
                         case 1:
-                          var skin1 = (GUISkin)www.assetBundle.LoadAsset(name);
-                            break;                       
+                            var skin1 = (GUISkin)www.assetBundle.LoadAsset(name);
+                            break;
                     }
                     www.assetBundle.Unload(false);
                     break;
@@ -598,20 +587,20 @@ public sealed class Util
                     switch (index)
                     {
                         case 1:
-                            var clip = www.GetAudioClip(false,true,AudioType.OGGVORBIS);
-                            break;                       
+                            var clip = www.GetAudioClip(false, true, AudioType.OGGVORBIS);
+                            break;
                     }
                     break;
                 case "Video":
                     switch (index)
                     {
                         case 1:
-                           // var video = www.GetMovieTexture();
+                            // var video = www.GetMovieTexture();
                             break;
                     }
                     break;
             }
-        }        
+        }
     }
     #endregion
     #region --- 执行指令
@@ -621,10 +610,10 @@ public sealed class Util
         try
         {
             using (Process myPro = new Process())
-            {               
+            {
                 ProcessStartInfo psi = new ProcessStartInfo(cmdExe, cmdStr);
                 myPro.StartInfo = psi;
-                myPro.Start();                
+                myPro.Start();
                 if (iswait)
                     myPro.WaitForExit();
                 result = true;
@@ -634,6 +623,13 @@ public sealed class Util
         {
         }
         return result;
+    }
+    #endregion
+    #region --- 随机数
+    public static int GetRandomNum()
+    {
+        System.Random random = new System.Random();
+        return random.Next(1, 65535);
     }
     #endregion
 }
@@ -1134,5 +1130,87 @@ public static class MyTools
         return index;
     }
     #endregion
-}
 
+    /// <summary>
+    /// 数组的2个元素位置调换
+    /// </summary>
+    public static void Swap<T>(this T[] array, int index1, int index2)
+    {
+        T temp = array[index2];
+        array[index2] = array[index1];
+        array[index1] = temp;
+    }
+    /// <summary>
+    /// 列表的2个元素位置调换
+    /// </summary>
+    public static void Swap<T>(this List<T> list, int index1, int index2)
+    {
+        T temp = list[index2];
+        list[index2] = list[index1];
+        list[index1] = temp;
+    }
+
+    /// <summary>
+    /// 乱序排序数组
+    /// </summary>
+    public static void SortRandom<T>(this T[] array)
+    {
+        int randomIndex;
+        for (int i = array.Length - 1; i > 0; i--)
+        {
+            randomIndex = Random.Range(0, i);
+            array.Swap(randomIndex, i);
+        }
+    }
+    /// <summary>
+    /// 乱序排序列表
+    /// </summary>
+    public static void SortRandom<T>(this List<T> list)
+    {
+        int randomIndex;
+        for (int i = list.Count - 1; i > 0; i--)
+        {
+            randomIndex = Random.Range(0, i);
+            list.Swap(randomIndex, i);
+        }
+    }
+    /// <summary>
+    /// 时间格式 0分:0秒 秒转分秒
+    /// </summary>
+    public static string NumberToMinute(int num)
+    {
+        string timeStr = "";
+        if (num <= 0) return "0分0秒";
+        if (num / 60 > 0) timeStr += Mathf.Floor(num / 60).ToString() + "分";
+        else timeStr += "0分";
+        if (num % 60 < 10) timeStr += "0" + (num % 60) + "秒";
+        else timeStr += (num % 60).ToString() + "秒";
+        return timeStr;
+    }/// <summary>
+     /// 时间格式 00:00 秒转分秒
+     /// </summary>
+    public static string ToTimeFormat(this int time)
+    {
+        int seconds = time;
+        int minute = seconds % 3600 / 60;
+        seconds = seconds % 3600 % 60;
+        return string.Format("{0:D2}:{1:D2}", minute, seconds);
+    }
+    /// <summary>
+    /// string 转枚举
+    /// </summary>
+    public static T ToEnum<T>(this string str)
+    {
+        return (T)Enum.Parse(typeof(T), str);
+    }
+    public static bool CheckClipName(Animator animator, string clipName)
+    {
+        AnimationClip[] clips = animator.runtimeAnimatorController.animationClips;
+        for (int i = 0; i < clips.Length; i++)
+        {
+            if (clipName == clips[i].name)
+                return true;
+        }
+        return false;
+    }
+}
