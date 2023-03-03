@@ -38,7 +38,7 @@ public class SkillIndicator : MonoBehaviour
         transform.localScale=new Vector3(dis,transform.localScale.y,dis);
         projector.orthographicSize = dis * .6f;
         StopCoroutine("StartTimer");
-        StartCoroutine("StartTimer");
+       // StartCoroutine("StartTimer");
     }
     private IEnumerator StartTimer()
     {

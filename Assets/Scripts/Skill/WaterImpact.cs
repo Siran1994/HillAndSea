@@ -19,28 +19,45 @@ public class WaterImpact : MonoBehaviour
         Skill.SetActive(false);
         SkillArea.SetActive(true);
         boxCollider.enabled = false;
-        meshRenderer.material.DOFade(0, 0f);
+        //meshRenderer.material.DOFade(0, 0f);
     }
 
     public void StartSkill()
     {
         Init();
 
-        meshRenderer.material.DOFade(1, 2f).OnComplete(delegate
+        TimeManager.DelayCallBack(2, delegate
         {
-            meshRenderer.material.DOFade(0, 1f)
-            .OnComplete(delegate
+            //audioSource.enabled = true;
+            SkillArea.SetActive(false);
+            Skill.SetActive(true);
+            boxCollider.enabled = true;
+            TimeManager.DelayCallBack(2f, delegate
             {
-                SkillArea.SetActive(false);
-                Skill.SetActive(true);
-                boxCollider.enabled = true;
-                TimeManager.DelayCallBack(2f, delegate
+                transform.DOLocalMove(Vector3.zero, 3f).OnComplete(delegate
                 {
+                    //audioSource.enabled = false;
                     boxCollider.enabled = false;
                     gameObject.SetActive(false);
                 });
             });
         });
+
+        //meshRenderer.material.DOFade(1, 2f).OnComplete(delegate
+        //{
+        //    meshRenderer.material.DOFade(0, 1f)
+        //    .OnComplete(delegate
+        //    {
+        //        SkillArea.SetActive(false);
+        //        Skill.SetActive(true);
+        //        boxCollider.enabled = true;
+        //        TimeManager.DelayCallBack(2f, delegate
+        //        {
+        //            boxCollider.enabled = false;
+        //            gameObject.SetActive(false);
+        //        });
+        //    });
+        //});
     }
     private void OnTriggerEnter(Collider other)
     {

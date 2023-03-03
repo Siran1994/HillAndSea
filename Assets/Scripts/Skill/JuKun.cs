@@ -1,7 +1,5 @@
 using System.Collections;
 using UnityEngine;
-
-
 public class JuKun : MonoBehaviour
 {
     public static JuKun Instance;
