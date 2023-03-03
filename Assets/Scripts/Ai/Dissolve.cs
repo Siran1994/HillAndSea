@@ -87,7 +87,7 @@ public class Dissolve : MonoBehaviour
             Material m = materials[i];
             MaterialModify.SetMaterialRenderingMode(materials[i], MaterialModify.RenderingMode.Fade);
             m.color = new Color(1, 0, 0, 0.5f);
-            m.DOColor(new Color(1, 1, 1, 1), 0.8f).OnComplete(() => { ResurmMaterials(); });
+            m.DOColor(new Color(1, 1, 1, 1), 0.5f).OnComplete(() => { ResurmMaterials(); });
         }
     }  
         

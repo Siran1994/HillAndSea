@@ -5,7 +5,7 @@ public class FoxSkill : MonoBehaviour
 {
     public GameObject SkillArea;
     public GameObject Skill;
-    public MeshRenderer meshRenderer;
+  //  public MeshRenderer meshRenderer;
     public BoxCollider boxCollider;
 
     public int FoxAtk = 5000;
@@ -20,7 +20,7 @@ public class FoxSkill : MonoBehaviour
         Skill.SetActive(false);
         SkillArea.SetActive(true);
         boxCollider.enabled = false;
-        meshRenderer.material.DOFade(0, 0f);      
+      //  meshRenderer.material.DOFade(0, 0f);      
     }
 
     private void OnTriggerEnter(Collider other)
@@ -42,21 +42,34 @@ public class FoxSkill : MonoBehaviour
     void OnEnable()
     {
         Init();
-        meshRenderer.material.DOFade(1, 1f).OnComplete(delegate
-        {
-            meshRenderer.material.DOFade(0, 1f)
-            .OnComplete(delegate
-            {               
-                SkillArea.SetActive(false);              
-                Skill.SetActive(true);
-                MultDamage();
-                TimeManager.DelayCallBack(2f, delegate
-                {
-                    boxCollider.enabled = false;
-                    gameObject.SetActive(false);
-                });
-            });
-        });
+        TimeManager.DelayCallBack(2, delegate
+         {
+
+             SkillArea.SetActive(false);
+             Skill.SetActive(true);
+             MultDamage();
+             TimeManager.DelayCallBack(2f, delegate
+             {
+                 boxCollider.enabled = false;
+                 gameObject.SetActive(false);
+             });
+         });
+
+        //meshRenderer.material.DOFade(1, 1f).OnComplete(delegate
+        //{
+        //    meshRenderer.material.DOFade(0, 1f)
+        //    .OnComplete(delegate
+        //    {               
+        //        SkillArea.SetActive(false);              
+        //        Skill.SetActive(true);
+        //        MultDamage();
+        //        TimeManager.DelayCallBack(2f, delegate
+        //        {
+        //            boxCollider.enabled = false;
+        //            gameObject.SetActive(false);
+        //        });
+        //    });
+        //});
     }
 
     void MultDamage()

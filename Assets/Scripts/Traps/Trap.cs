@@ -26,8 +26,17 @@ public class Trap : MonoBehaviour
         headHPPanel.InitData("龙爪");             
         var go = Instantiate(HandArea);
         go.transform.position = PlayerCtrl.Instance.transform.position;
-        go.transform.localScale = Vector3.one * 0.3f;
-        go.transform.DOScale(new Vector3(10, 10, 10), 3);
+        Projector projector = go.GetComponent<Projector>();
+        float v = 0;
+        DOTween.To(() => v, x => v = x, 4.5f, 2.5f)
+            .OnUpdate(delegate
+            {
+                projector.orthographicSize = v;
+            })
+            .OnComplete(delegate
+            {
+                projector.orthographicSize = v;
+            });
         Destroy(go, 5);          
     }    
     private void OnTriggerEnter(Collider other)

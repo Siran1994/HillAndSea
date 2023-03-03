@@ -3,10 +3,8 @@ using UnityEngine;
 
 public class SkillIndicator : MonoBehaviour
 {
-    private float readyTime=30;
-    private float oriRadius;
-    private float oriSpeed;
-    private Material material;
+    private float readyTime=30; 
+    private float oriSpeed; 
     private float radius = 10;
     public bool isInSkillArea;
     private BossAI targetAI;
@@ -15,8 +13,8 @@ public class SkillIndicator : MonoBehaviour
 
     private void Start()
     {
-        material = transform.GetChild(0).GetComponent<MeshRenderer>().material;
-        oriRadius = transform.GetComponent<MeshFilter>().mesh.bounds.size.x/2;
+      
+      
         nearObj = GameObject.FindGameObjectWithTag("Player").gameObject;
         projector =transform.GetChild(0).GetComponent<Projector>();
     }
@@ -33,26 +31,10 @@ public class SkillIndicator : MonoBehaviour
     {
         targetAI = bossAI;
         gameObject.SetActive(true);
-        transform.position = pos;
-        radius = oriRadius*dis;
+        transform.position = pos;      
         transform.localScale=new Vector3(dis,transform.localScale.y,dis);
-        projector.orthographicSize = dis * .6f;
-        StopCoroutine("StartTimer");
-       // StartCoroutine("StartTimer");
-    }
-    private IEnumerator StartTimer()
-    {
-        int index = 0;
-        material.color = new Color(material.color.r, material.color.g, material.color.b, 0.1f);
-        projector.material = material;
-        while (index <readyTime)
-        {
-            yield return new WaitForSeconds(0.1f);
-            ++index;
-            material.color=new Color(material.color.r, material.color.g, material.color.b, material.color.a+0.02f);
-            projector.material = material;
-        }        
-    }
+        projector.orthographicSize = dis * .6f;       
+    }    
     public Vector3 GetSkillPos()
     {
         Vector3 pos = Vector3.zero;

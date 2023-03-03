@@ -33,7 +33,7 @@ public class PlayerCtrl : MonoBehaviour
     private float _fallTimeoutDelta;
     public float JumpTimeout = 0.50f;
     public float FallTimeout = 0.15f;
-    // player
+    //player
     [Header("±¼ÅÜ")]
     public float RunSpeed;
     [Header("Ðý×ªËÙ¶È")]
