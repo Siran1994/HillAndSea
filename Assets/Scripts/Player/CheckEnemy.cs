@@ -1,5 +1,7 @@
 using UnityEngine;
 using DG.Tweening;
+using cakeslice;
+
 public class CheckEnemy : MonoBehaviour
 {
     EnemyAi enemyAi;
@@ -53,9 +55,11 @@ public class CheckEnemy : MonoBehaviour
                 if (colliders[i].CompareTag("Enemy"))
                 {
                     var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
+                    currentEnemyAi.AICollider.enabled = false;
+                    currentEnemyAi.AITrigger.enabled = false;
                     if (currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾Þöï|| currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾ÅÎ²)
                         return;
-                    currentEnemyAi.navMeshAgent.enabled = false;
+                    currentEnemyAi.navMeshAgent.enabled = false;                   
                     currentEnemyAi.transform.DOMove(transform.position + Vector3.up * 1.8f, 2)
                         .OnComplete(delegate
                         {
@@ -66,6 +70,7 @@ public class CheckEnemy : MonoBehaviour
                             }
                             else
                                 currentEnemyAi.gameObject.SetActive(false);
+                            Destroy(currentEnemyAi.OutLineNode.GetComponent<Outline>());
                         });
                     currentEnemyAi.hpPanel.gameObject.SetActive(false);
                     currentEnemyAi.UpdateEnemyHp(99999);

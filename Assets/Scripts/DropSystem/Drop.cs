@@ -112,8 +112,7 @@ public class Drop : MonoBehaviour
                         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
                         {
                             GameManager.Instance.isGetDropSkill = true;
-                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo);
-                            PlayerTable.Instance.skillCd = CurrentSkillInfo.skillCd;
+                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo);                           
                             Destroy(gameObject);                            
                         });
                         return;

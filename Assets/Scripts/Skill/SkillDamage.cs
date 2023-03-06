@@ -68,18 +68,19 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                  
-                    var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
+                    var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();                  
 
-
-                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
-                        return;
-                    tmpBossAI.UpdateEnemyHp(damage);                   
+                    var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;                  
+                    tmpBossAI.UpdateEnemyHp(damage);     
 
                     HUDText.Instance.Add("- "
                          + (int)(damage * GetDamageRate(PlayerTable.Instance.armorType, tmpBossAI.currentEnemyInfo.armorType)),
-                         tmpBossAI.transform.position, AniType.Damage, 0, armorType);                    
+                         tmpBossAI.transform.position, AniType.Damage, 0, armorType);
+
+                    if (tmpBossAI.currentEnemyInfo.hp <= 0)
+                        return;
+                    if (tmpBossAI.buffGo == null)//上Buff
+                        tmpBossAI.buffGo = BuffManager.Instance.buffTable.SetBuff(buffType, tmpBossAI);
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     return;
                 }
@@ -100,23 +101,24 @@ public class SkillDamage : MonoBehaviour
                 {
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
-
-                    BuffManager.Instance.buffTable.SetBuff(buffType, CurrentEnemy);
-
                     #region 吃鸡模式
                     float damage = 0;
                     if (GameManager.Instance.isGodWarMode)
                         damage = GDModeData.Instance.Atk * GDModeData.Instance.SkillDamageRate * Random.Range(0.85f, 1.15f) * rate;
                     else
                         damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
-                    #endregion
-                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
-                        return;
+                    #endregion    
+                    
                     CurrentEnemy.UpdateEnemyHp(damage);
 
                     HUDText.Instance.Add("- "
-                        + (int)(damage * GetDamageRate(PlayerTable.Instance.armorType, CurrentEnemy.currentEnemyInfo.armorType)),
-                        CurrentEnemy.transform.position, AniType.Damage, 0, armorType);                   
+                        + (int)(damage * GetDamageRate(armorType, CurrentEnemy.currentEnemyInfo.armorType)),
+                        CurrentEnemy.transform.position, AniType.Damage, 0, armorType);
+
+                    if (CurrentEnemy.currentEnemyInfo.hp <= 0)
+                        return;
+                    if (CurrentEnemy.buffGo == null)//上Buff
+                        CurrentEnemy.buffGo = BuffManager.Instance.buffTable.SetBuff(buffType, CurrentEnemy);
 
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);                    
                 }
@@ -241,7 +243,7 @@ public class SkillDamage : MonoBehaviour
         isDes = true;        
     }
 
-    public float GetDamageRate(ArmorType self, ArmorType target)//属性相克
+    public static float GetDamageRate(ArmorType self, ArmorType target)//属性相克
     {
         float damage = 1;
         switch (self)

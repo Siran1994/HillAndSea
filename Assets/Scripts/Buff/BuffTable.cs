@@ -1,6 +1,7 @@
 using NaughtyAttributes;
 using System;
 using UnityEngine;
+using UniRx;
 
 [CreateAssetMenu(menuName = "Create BuffTable", fileName = "BuffTable")]
 [Serializable]
@@ -20,45 +21,37 @@ public class BuffTable : ScriptableObject
         return buffInfos[0];
     }
 
-    public void SetBuff(BuffType buffType, BaseAi baseAi)
+    public GameObject SetBuff(BuffType buffType, BaseAi baseAi)//ÉÏBuff
     {
-        var info = baseAi;      
-        Debug.Log(baseAi.tag);
-        if (baseAi.CompareTag("Enemy"))
-            info = baseAi as EnemyAi;
-        else
-            info = baseAi as BossAI;
-        GameObject buffGo = Instantiate(buffInfos[(int)buffType].buffPrefab, info.transform);
-        buffGo.transform.localPosition += new Vector3(0, 0.5f, 0);
-        switch (buffType)
-        {
-            case BuffType.ÉÕ×Æ:
-                             
-                break;
-            case BuffType.±ù¶³:
-             
-                break;
-            case BuffType.Ñ£ÔÎ:
-              
-                break;
-            case BuffType.³Ù»º:
-              
-                break;
-            case BuffType.ÖÐ¶¾:
-               
-                break;
-            case BuffType.Á÷Ñª:
-                break;
-            case BuffType.»Ø¸´:
-                break;
-            case BuffType.Ç¿Ê¢:
-                break;
-            case BuffType.ÐéÈõ:
-                break;
-            case BuffType.None:
-                break;            
-        }
-       
+        var info = baseAi;
+        var buffInfo = buffInfos[(int)buffType];
+        Debug.Log(baseAi.tag);     
+        GameObject buffGo = Instantiate(buffInfo.buffPrefab, info.transform);
+        buffGo.transform.localPosition += new Vector3(0, 1f, 0);
+        buffGo.transform.localScale = Vector3.one * 2f;
+        TimeManager.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
+        BuffDamage(info, buffInfo);        
+        return buffGo;
+    }
+
+    void BuffDamage(BaseAi info, BuffInfo buffInfo)//buffÉËº¦
+    {
+        Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
+                  .Where(_ => info.buffGo != null)
+                  .Subscribe(_ =>
+                  {
+                      float damage = 400;
+                      if (info.currentEnemyInfo.hp <= 0)
+                          return;
+                      if (info.CompareTag("Enemy"))
+                          (info as EnemyAi).UpdateEnemyHp(damage);
+                      else
+                          (info as BossAI).UpdateEnemyHp(damage);
+
+                      HUDText.Instance.Add("- "
+                          + (int)(damage * SkillDamage.GetDamageRate(buffInfo.armorType, info.currentEnemyInfo.armorType)),
+                          info.transform.position, AniType.Damage, 0, buffInfo.armorType);
+                  });
     }
 }
 [Serializable]

@@ -573,7 +573,7 @@ public class EnemyAi : BaseAi
     {
         if (PlayerCtrl.Instance.isGod)
             return;
-        if (Random.Range(0, 100) <= 50 && EnemySkill != null)
+        if (Random.Range(0, 100) <= 30 && EnemySkill != null)
         {
             EnemySkill.SetFree();
             return;
@@ -694,8 +694,7 @@ public class EnemyAi : BaseAi
     } 
     int eggIndex;
     public virtual void Die()
-    {
-       
+    {       
 
         isFocusPlayer = false;
         PlaySound(die);

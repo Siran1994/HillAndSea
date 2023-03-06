@@ -175,9 +175,6 @@ public class UICanvasControllerInput : MonoBehaviour
         if (PlayerTable.Instance.skillType != SkillType.None)//有技能
         {
             var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(PlayerTable.Instance.skillType);//技能信息
-            PlayerTable.Instance.skillCd = skillInfo.skillCd;//技能CD
-
-
             if (TmpSkillIcon != null)
                 SKillIcon.sprite = TmpSkillIcon;
             else

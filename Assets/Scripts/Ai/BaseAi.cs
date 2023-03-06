@@ -45,6 +45,7 @@ public class BaseAi : MonoBehaviour
     public bool isDying = false;
     public bool isBorn = false;  
     public AudioClip atk, hurt, die, skill,bellow;
+    public GameObject buffGo;
 
     public void Awake()
     {
