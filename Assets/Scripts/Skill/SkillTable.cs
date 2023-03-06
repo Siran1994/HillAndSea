@@ -23,12 +23,11 @@ public class SkillTable : ScriptableObject
 [Serializable]
 public struct SkillInfo
 {
-    public SkillType skillType;//技能类型
-    public BuffType buffType;//buff类型
+    public SkillType skillType;//技能类型   
     public GameObject skillPrefab;//技能    
     [ShowAssetPreview(64, 64)]
     public Sprite skillIcon;//技能图标   
     public string skillDesc;//技能描述
     public float skillCd;//技能CD 
-    public int Count;
+    public int Count;//Ad次数
 }

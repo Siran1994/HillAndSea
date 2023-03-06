@@ -9,6 +9,7 @@ public class SkillDamage : MonoBehaviour
     int addArea = 0;
     public bool isPlayer = true;
     public ArmorType armorType;//属性
+    public BuffType buffType;//Buff类型
     private void Start()
     {
         Messenger.AddListener("isPlayer",(bool isPlayerSetFree)=>
@@ -98,7 +99,10 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Enemy"))
                 {
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();                   
+                    var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
+
+                    BuffManager.Instance.buffTable.SetBuff(buffType, CurrentEnemy);
+
                     #region 吃鸡模式
                     float damage = 0;
                     if (GameManager.Instance.isGodWarMode)

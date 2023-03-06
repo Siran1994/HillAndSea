@@ -1,17 +1,21 @@
 using UnityEngine;
 public class Skill : MonoBehaviour
 {
-    public GameObject SkillInstance;
-    public ArmorType armorType;//属性
+    public GameObject SkillInstance;  
     public SkillType skillType;//技能类型
+    public ArmorType armorType;//属性
+    public BuffType buffType;//buff类型
     public float SkillCD;
     public bool isFollow = false;
     public SkillDamage[] skillDamages;
     private void Start()
     {        
-        SkillInstance.SetActive(false);       
+        SkillInstance.SetActive(false);
         for (int i = 0; i < skillDamages.Length; i++)
-            skillDamages[i].armorType = armorType;
+        {
+            skillDamages[i].armorType = armorType;//设置五行属性
+            skillDamages[i].buffType = buffType;//设置Buff类型
+        }          
     }
     public void SetFree()
     {

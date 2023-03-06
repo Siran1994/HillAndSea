@@ -20,22 +20,32 @@ public class BuffTable : ScriptableObject
         return buffInfos[0];
     }
 
-    public void SetBuff<T>(BuffType buffType, T target)
+    public void SetBuff(BuffType buffType, BaseAi baseAi)
     {
+        var info = baseAi;      
+        Debug.Log(baseAi.tag);
+        if (baseAi.CompareTag("Enemy"))
+            info = baseAi as EnemyAi;
+        else
+            info = baseAi as BossAI;
+        GameObject buffGo = Instantiate(buffInfos[(int)buffType].buffPrefab, info.transform);
+        buffGo.transform.localPosition += new Vector3(0, 0.5f, 0);
         switch (buffType)
         {
             case BuffType.ÉÕ×Æ:
-
+                             
                 break;
             case BuffType.±ù¶³:
-
+             
                 break;
             case BuffType.Ñ£ÔÎ:
-
+              
                 break;
             case BuffType.³Ù»º:
+              
                 break;
             case BuffType.ÖÐ¶¾:
+               
                 break;
             case BuffType.Á÷Ñª:
                 break;
@@ -48,6 +58,7 @@ public class BuffTable : ScriptableObject
             case BuffType.None:
                 break;            
         }
+       
     }
 }
 [Serializable]
