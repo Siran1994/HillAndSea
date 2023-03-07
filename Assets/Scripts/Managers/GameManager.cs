@@ -1,6 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -9,9 +10,11 @@ public class GameManager : MonoBehaviour
     public bool isGetDropSkill = false;
     // 自定义变量
     public static bool BackFromBoss = true;
+    public EventSystem eventSystem; 
     private void Awake()
     {
-        Instance = this;            
+        Instance = this;
+        eventSystem = EventSystem.current;
     }
     //主界面
     public GamePanel gamePanel;
