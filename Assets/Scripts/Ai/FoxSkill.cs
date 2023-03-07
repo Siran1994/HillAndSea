@@ -1,4 +1,3 @@
-using DG.Tweening;
 using UnityEngine;
 
 public class FoxSkill : MonoBehaviour
@@ -25,7 +24,7 @@ public class FoxSkill : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && PlayerCtrl.Instance.isGod == false)
         {
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                           new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
@@ -36,6 +35,9 @@ public class FoxSkill : MonoBehaviour
             else
                 damage = (int)((FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
+
+            if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                BuffManager.Instance.buffTable.SetBuff(BuffType.ÉÕ×Æ, other.GetComponentInChildren<PlayerModelCtrl>());
         }
     }
 

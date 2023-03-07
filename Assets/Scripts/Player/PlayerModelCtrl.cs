@@ -8,7 +8,10 @@ public class PlayerModelCtrl : MonoBehaviour
     public Transform AtkPos;
     public float AtkRadius = 2.5f;
     public float BigHitRate = 0.15f;//暴击
+    [HideInInspector]
+    public GameObject buffGo;
     int addArea = 0;
+    public Transform EffectPos;//特效挂点
     private void Start()
     {
         //检测玩家技能

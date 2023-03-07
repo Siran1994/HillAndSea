@@ -303,7 +303,7 @@ public class PlayerCtrl : MonoBehaviour
     public void UpdatePlayerHp(int damage)
     {
         if (isGod == false)
-        {
+        {           
             _animator.Play("Hurt");
             CancelInvoke("PlayerAutoReceive");
             Messenger.Broadcast("ShowHitImgAni");//展示受击动画  

@@ -21,37 +21,98 @@ public class BuffTable : ScriptableObject
         return buffInfos[0];
     }
 
-    public GameObject SetBuff(BuffType buffType, BaseAi baseAi)//上Buff
+    public GameObject SetBuff<T>(BuffType buffType, T target)//上Buff
     {
-        var info = baseAi;
+        GameObject buffGo = null;
         var buffInfo = buffInfos[(int)buffType];
-        Debug.Log(baseAi.tag);     
-        GameObject buffGo = Instantiate(buffInfo.buffPrefab, info.transform);
-        buffGo.transform.localPosition += new Vector3(0, 1f, 0);
-        buffGo.transform.localScale = Vector3.one * 2f;
-        TimeManager.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
-        BuffDamage(info, buffInfo);        
+        if (target.GetType() == typeof(EnemyAi))
+        {
+            EnemyAi info = target as EnemyAi;
+            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo.transform.localPosition += new Vector3(0, 0.5f, 0);
+            buffGo.transform.localScale = Vector3.one * 1f;
+            TimeManager.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
+            BuffDamage(info, buffInfo);
+        }
+        if (target.GetType() == typeof(BossAI))
+        {
+            BossAI info = target as BossAI;
+            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo.transform.localPosition += new Vector3(0, 1f, 0);
+            buffGo.transform.localScale = Vector3.one * 2f;
+            TimeManager.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
+            BuffDamage(info, buffInfo);
+        }
+        if (target.GetType() == typeof(PlayerModelCtrl))
+        {
+            PlayerModelCtrl info = target as PlayerModelCtrl;
+            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo.transform.localPosition += new Vector3(0, 1f, 0);
+            buffGo.transform.localScale = Vector3.one * 2f;
+            TimeManager.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
+            BuffDamage(info, buffInfo);
+        }
         return buffGo;
     }
 
-    void BuffDamage(BaseAi info, BuffInfo buffInfo)//buff伤害
+
+    void BuffDamage<T>(T target, BuffInfo buffInfo)//buff伤害
     {
-        Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
+        if (target.GetType() == typeof(EnemyAi))
+        {
+            EnemyAi info = target as EnemyAi;
+            Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
+                  .Where(_ => info.buffGo != null)
+                  .Subscribe(_ =>
+                  {
+                      float damage = 400;
+                      if (info.currentEnemyInfo.hp <= 0)
+                          return;                      
+                      (info as EnemyAi).UpdateEnemyHp(damage);
+                      HUDText.Instance.Add("- "
+                          + damage,
+                          info.transform.position, AniType.Damage, 0, buffInfo.armorType);
+                  });
+        }
+        if (target.GetType() == typeof(BossAI))
+        {
+            BossAI info = target as BossAI;
+            Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
                   .Where(_ => info.buffGo != null)
                   .Subscribe(_ =>
                   {
                       float damage = 400;
                       if (info.currentEnemyInfo.hp <= 0)
                           return;
-                      if (info.CompareTag("Enemy"))
-                          (info as EnemyAi).UpdateEnemyHp(damage);
-                      else
-                          (info as BossAI).UpdateEnemyHp(damage);
-
+                      (info as BossAI).UpdateEnemyHp(damage);
                       HUDText.Instance.Add("- "
-                          + (int)(damage * SkillDamage.GetDamageRate(buffInfo.armorType, info.currentEnemyInfo.armorType)),
+                          + damage,
                           info.transform.position, AniType.Damage, 0, buffInfo.armorType);
                   });
+        }
+        if (target.GetType() == typeof(PlayerModelCtrl))
+        {           
+            PlayerModelCtrl info = target as PlayerModelCtrl;         
+            Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
+                  .Take(3)
+                  .Subscribe(_ =>
+                  {                    
+                      int damage = 400;
+                      PlayerTable.Instance.hp -= 400;
+                      if (PlayerTable.Instance.hp <= 0)
+                      {
+                          PlayerTable.Instance.hp = 0;
+                          PlayerCtrl.Instance.Die();
+                      }                         
+                      Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+                      if (PlayerTable.Instance.hp <= 0)
+                          return;                   
+                      HUDText.Instance.Add("- "
+                          + damage,
+                          info.transform.position, AniType.Damage, 0, buffInfo.armorType);
+                  });
+        }
+
     }
 }
 [Serializable]

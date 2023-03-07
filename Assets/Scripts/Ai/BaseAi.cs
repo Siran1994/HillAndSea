@@ -46,7 +46,7 @@ public class BaseAi : MonoBehaviour
     public bool isBorn = false;  
     public AudioClip atk, hurt, die, skill,bellow;
     public GameObject buffGo;
-
+    public Transform EffectPos;//ÌØÐ§¹Òµã
     public void Awake()
     {
         if (TryGetComponent(out dissolve))

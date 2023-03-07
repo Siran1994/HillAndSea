@@ -116,7 +116,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 934377539851363202}
   m_LocalRotation: {x: 1.4920657e-12, y: 0.000002003226, z: -0.72224796, w: 0.6916343}
-  m_LocalPosition: {x: -0.07059051, y: 0.1742501, z: 0.0000002406993}
+  m_LocalPosition: {x: -0.07059051, y: 0.1742501, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 4447772677915033835}
@@ -1442,8 +1442,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AtkPos: {fileID: 2193258318874756370}
   AtkRadius: 2
-  SkillGo: {fileID: 0}
-  skill: {fileID: 0}
+  BigHitRate: 0.15
+  buffGo: {fileID: 0}
+  EffectPos: {fileID: 1384205791674753109}
   audioSource: {fileID: 0}
   die: {fileID: 8300000, guid: 65131654323752d4daa60e030eb96480, type: 3}
   atk: {fileID: 8300000, guid: 1efb351bb5794f14690a709dc7c23fdd, type: 3}
@@ -1456,6 +1457,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: b37d2a0b767731d4e96cf4b0461fc1ee, type: 3}
   - {fileID: 8300000, guid: 58afacf47fc4d1c4eb7f53161f857af3, type: 3}
   - {fileID: 8300000, guid: 2a6e283827d3611478d606338b72ffea, type: 3}
+  AtkEffects: []
 --- !u!54 &4180418189109976198
 Rigidbody:
   m_ObjectHideFlags: 0

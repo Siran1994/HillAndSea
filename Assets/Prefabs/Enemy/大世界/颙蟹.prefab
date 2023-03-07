@@ -117,6 +117,7 @@ MonoBehaviour:
   hpPanel: {fileID: 6435252512982907272}
   currentEnemyInfo:
     enemyType: 0
+    armorType: 0
     enemyAtkType: 0
     aiName: 
     lv: 0
@@ -152,6 +153,8 @@ MonoBehaviour:
   die: {fileID: 8300000, guid: dab67ff76d06dec4f9ce73daf6058304, type: 3}
   skill: {fileID: 0}
   bellow: {fileID: 0}
+  buffGo: {fileID: 0}
+  EffectPos: {fileID: 8917549824956600862}
   skillPre: {fileID: 0}
   "\u95EA\u7535": {fileID: 0}
   "\u72D0\u706B": {fileID: 0}
@@ -2421,6 +2424,10 @@ PrefabInstance:
     - target: {fileID: 2290214460693389929, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2290214460693389931, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c71bdc25f828fbb43b0f95501735266f, type: 3}

@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class SkillIndicator : MonoBehaviour
@@ -12,10 +11,8 @@ public class SkillIndicator : MonoBehaviour
     private Projector projector;
 
     private void Start()
-    {
-      
-      
-        nearObj = GameObject.FindGameObjectWithTag("Player").gameObject;
+    {       
+        nearObj = SceneCtrl.Instance.SunNode.gameObject;
         projector =transform.GetChild(0).GetComponent<Projector>();
     }
     private void OnEnable()
@@ -58,8 +55,7 @@ public class SkillIndicator : MonoBehaviour
         gameObject.SetActive(false);
         Collider[] colliders = Physics.OverlapSphere(transform.position, radius,1 << LayerMask.NameToLayer("Player"));       
         if (colliders.Length > 0)
-        {
-            nearObj = GameObject.FindGameObjectWithTag("Player").gameObject;          
+        {               
             for (int i = 0; i < colliders.Length; i++)
             {
                 int damage = 0;
@@ -67,16 +63,27 @@ public class SkillIndicator : MonoBehaviour
                     damage = (int)(targetAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
                 else
                     damage = (int)((targetAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1.5f * Random.Range(0.85f, 1.15f));
-                PlayerCtrl.Instance.UpdatePlayerHp(damage);
+                PlayerCtrl.Instance.UpdatePlayerHp(damage);               
             }
-            if (targetAI.enemyType == EnemyType.巨蝎)
+            switch (targetAI.enemyType)
             {
-                oriSpeed = PlayerCtrl.Instance._speed;
-                PlayerCtrl.Instance._speed /= 4;
-                Invoke("ResurmSpeed", 3f);               
-                targetAI.ang = 0;
-                targetAI.SetBossState(AIState.Chase);
-                return;
+                case EnemyType.巨蝎:
+                    oriSpeed = PlayerCtrl.Instance._speed;
+                    PlayerCtrl.Instance._speed /= 4;
+                    Invoke("ResurmSpeed", 3f);
+                    targetAI.ang = 0;
+                    targetAI.SetBossState(AIState.Chase);
+                    if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                        BuffManager.Instance.buffTable.SetBuff(BuffType.中毒, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                    break;
+                case EnemyType.血猿:
+                    if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                        BuffManager.Instance.buffTable.SetBuff(BuffType.眩晕, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                    break;
+                case EnemyType.火龙:
+                    if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                        BuffManager.Instance.buffTable.SetBuff(BuffType.烧灼, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                    break;
             }
         }
         else

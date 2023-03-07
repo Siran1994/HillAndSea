@@ -717,6 +717,7 @@ MonoBehaviour:
   hpPanel: {fileID: 0}
   currentEnemyInfo:
     enemyType: 0
+    armorType: 0
     enemyAtkType: 0
     aiName: 
     lv: 0
@@ -734,6 +735,7 @@ MonoBehaviour:
   colliderPos: {x: 0, y: 0, z: 0}
   OutDoor: {fileID: 0}
   isFocusPlayer: 0
+  isLord: 0
   enemyType: 42
   walkSpeed: 6
   runSpeed: 8
@@ -751,6 +753,8 @@ MonoBehaviour:
   die: {fileID: 8300000, guid: dab67ff76d06dec4f9ce73daf6058304, type: 3}
   skill: {fileID: 0}
   bellow: {fileID: 0}
+  buffGo: {fileID: 0}
+  EffectPos: {fileID: 3963329332644006872}
   skillPre: {fileID: 7233023738081927873, guid: 5b00f77cf590c964784bf5cbdce55da1, type: 3}
   "\u95EA\u7535": {fileID: 0}
   "\u72D0\u706B": {fileID: 0}
@@ -815,6 +819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a40633e2d5238d448cb64b36b2cded4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isCutout: 0
 --- !u!114 &1325898680736703273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -846,6 +851,7 @@ MonoBehaviour:
   RenderDelay: 0.3
   m_Effect: 2
   CustomIconPrefab: {fileID: 0}
+  landmark: {fileID: 0}
 --- !u!1 &5260127631473839644
 GameObject:
   m_ObjectHideFlags: 0
