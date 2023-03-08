@@ -309,7 +309,7 @@ public enum BuffType
     中毒,
     流血,
     回复,
-    强盛,
+    狂暴,
     虚弱,
     None
 }

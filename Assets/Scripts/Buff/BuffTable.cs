@@ -55,17 +55,16 @@ public class BuffTable : ScriptableObject
         return buffGo;
     }
 
-
     void BuffDamage<T>(T target, BuffInfo buffInfo)//buff伤害
     {
         if (target.GetType() == typeof(EnemyAi))
         {
             EnemyAi info = target as EnemyAi;
             Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
-                  .Where(_ => info.buffGo != null)
+                  .Take(3)
                   .Subscribe(_ =>
                   {
-                      float damage = 400;
+                      float damage = buffInfo.damageRate;
                       if (info.currentEnemyInfo.hp <= 0)
                           return;                      
                       (info as EnemyAi).UpdateEnemyHp(damage);
@@ -78,10 +77,10 @@ public class BuffTable : ScriptableObject
         {
             BossAI info = target as BossAI;
             Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
-                  .Where(_ => info.buffGo != null)
+                  .Take(3)
                   .Subscribe(_ =>
                   {
-                      float damage = 400;
+                      float damage = buffInfo.damageRate;
                       if (info.currentEnemyInfo.hp <= 0)
                           return;
                       (info as BossAI).UpdateEnemyHp(damage);
@@ -96,9 +95,9 @@ public class BuffTable : ScriptableObject
             Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
                   .Take(3)
                   .Subscribe(_ =>
-                  {                    
-                      int damage = 400;
-                      PlayerTable.Instance.hp -= 400;
+                  {
+                      float damage = buffInfo.damageRate;
+                      PlayerTable.Instance.hp -= (int)damage;
                       if (PlayerTable.Instance.hp <= 0)
                       {
                           PlayerTable.Instance.hp = 0;
@@ -112,7 +111,6 @@ public class BuffTable : ScriptableObject
                           info.transform.position, AniType.Damage, 0, buffInfo.armorType);
                   });
         }
-
     }
 }
 [Serializable]
@@ -123,8 +121,9 @@ public struct BuffInfo
     [ShowAssetPreview(64, 64)]
     public Sprite buffIcon;//buff图标   
     public string buffDesc;//buff描述
-    public float gapTime;//间隔时间
-    public float lastTime;//持续时间
     public ArmorType armorType;//伤害类型
-    public bool CanOperate;
+    public float damageRate;//伤害比例
+    public float gapTime;//间隔时间
+    public float lastTime;//持续时间   
+    public bool CanOperate;//是否可以操作
 }
