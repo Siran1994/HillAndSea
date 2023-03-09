@@ -297,6 +297,9 @@ public enum SkillType
     暴噬,
     恭喜发财,
     暗黑侵蚀,
+    圣治,
+    开山,
+    愤怒一击,
     None
 }
 

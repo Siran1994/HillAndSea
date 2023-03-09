@@ -231,6 +231,8 @@ public class SkillDamage : MonoBehaviour
                     else
                         damage = (int)((GDModeData.Instance.b_Atk - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f) * rate);
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
+                    if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                        BuffManager.Instance.buffTable.SetBuff(buffType, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                     return;
                 }
             }

@@ -61,7 +61,7 @@ public class BuffTable : ScriptableObject
         {
             EnemyAi info = target as EnemyAi;
             Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
-                  .Take(3)
+                  .Take((int)(buffInfo.lastTime / buffInfo.gapTime))
                   .Subscribe(_ =>
                   {
                       float damage = buffInfo.damageRate;
@@ -77,7 +77,7 @@ public class BuffTable : ScriptableObject
         {
             BossAI info = target as BossAI;
             Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
-                  .Take(3)
+                  .Take((int)(buffInfo.lastTime / buffInfo.gapTime))
                   .Subscribe(_ =>
                   {
                       float damage = buffInfo.damageRate;
@@ -93,7 +93,7 @@ public class BuffTable : ScriptableObject
         {           
             PlayerModelCtrl info = target as PlayerModelCtrl;         
             Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
-                  .Take(3)
+                  .Take((int)(buffInfo.lastTime / buffInfo.gapTime))
                   .Subscribe(_ =>
                   {
                       float damage = buffInfo.damageRate;
