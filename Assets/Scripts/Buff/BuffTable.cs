@@ -112,6 +112,21 @@ public class BuffTable : ScriptableObject
                   });
         }
     }
+    void BuffSpecialAffect<T>(T target, BuffInfo buffInfo)//buff∆‰À˚”∞œÏ
+    {
+        if (target.GetType() == typeof(EnemyAi))
+        {
+            EnemyAi info = target as EnemyAi;
+        }
+        if (target.GetType() == typeof(BossAI))
+        {
+            BossAI info = target as BossAI;
+        }
+        if (target.GetType() == typeof(PlayerModelCtrl))
+        {
+            PlayerModelCtrl info = target as PlayerModelCtrl;
+        }
+    }
 }
 [Serializable]
 public struct BuffInfo

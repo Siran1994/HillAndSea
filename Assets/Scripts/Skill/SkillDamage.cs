@@ -8,7 +8,9 @@ public class SkillDamage : MonoBehaviour
     public float delayTime = 0.5f;
     int addArea = 0;
     public bool isPlayer = true;
+    [HideInInspector]
     public ArmorType armorType;// Ù–‘
+    [HideInInspector]
     public BuffType buffType;//Buff¿‡–Õ
     private void Start()
     {
