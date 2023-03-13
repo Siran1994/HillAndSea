@@ -96,16 +96,11 @@ public class LoadingPanel : MonoBehaviour
                 else
                     HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
             }
-           
-            DOTween.To(() => index, x => index = x, 31, 1.5f)
-                .OnStart(delegate 
-                {
-                    MusicManager.Instance.PlaySound(35);
-                })
-                .OnUpdate(delegate
-                {
-                    Count.text = index + "/" + 40;                   
-                });
+            MusicManager.Instance.PlaySound(35);
+            MyTools.DoTweenTo(index, 31, 1.5f, (float v) =>
+            {
+                Count.text = (int)v + "/" + 40;
+            }, delegate { });
             StartCoroutine(InitHeadPortrait());
         }
     }

@@ -4,13 +4,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 
-public class RotaryTablePanel : MonoBehaviour
+public class DrawPanel : MonoBehaviour
 {
     //单次开始抽奖抽奖结束的事件
     private Action<bool> PlayingAction;
     
     public Button drawBtn; // 抽奖按钮， 
-    public HatchEgg hatchEgg;
 
     // 抽奖图片父物体
     public Transform rewardImgTran;
@@ -21,7 +20,7 @@ public class RotaryTablePanel : MonoBehaviour
     public Transform eff_SelectFrame;
     // 抽奖图片
     private Transform[] rewardTransArr;
-    private RotaryCell[] rewardCellArr;
+    private DrawItem[] rewardCellArr;
 
     // 默认展示状态
     private bool isInitState;
@@ -95,11 +94,11 @@ public class RotaryTablePanel : MonoBehaviour
         drawBtn.onClick.AddListener(OnClickDrawFun);  
 
         rewardTransArr = new Transform[rewardImgTran.childCount];
-        rewardCellArr = new RotaryCell[rewardImgTran.childCount];
+        rewardCellArr = new DrawItem[rewardImgTran.childCount];
         for (int i = 0; i < rewardImgTran.childCount; i++)
         {
             rewardTransArr[i] = rewardImgTran.GetChild(i);
-            rewardCellArr[i] = rewardTransArr[i].GetComponent<RotaryCell>();
+            rewardCellArr[i] = rewardTransArr[i].GetComponent<DrawItem>();
         }
 
         // 默认展示时间
@@ -128,7 +127,7 @@ public class RotaryTablePanel : MonoBehaviour
         {
             for (int i = 0; i < rewardCellArr.Length; i++)
             {
-                rewardCellArr[i].ShowEff(RotaryCell.EffType.all, false);
+                rewardCellArr[i].ShowEff(DrawItem.EffType.all, false);
             }
         }
 
@@ -141,7 +140,7 @@ public class RotaryTablePanel : MonoBehaviour
     public void RestoreDefault(int index = 0)
     {
         index--;
-        rewardCellArr[index].ShowEff(RotaryCell.EffType.all, false);
+        rewardCellArr[index].ShowEff(DrawItem.EffType.all, false);
     }
 
 
@@ -178,41 +177,30 @@ public class RotaryTablePanel : MonoBehaviour
     void SetHaloPos(int index)
     {
         MusicManager.Instance.PlaySound(14);
-        hatchEgg.ShowEgg(index);
+        UiManager.Instance.hatchEgg.ShowEgg(index);
 
-        rewardCellArr[index - 1 < 0 ? rewardCellArr.Length - 1 : index - 1].ShowEff(RotaryCell.EffType.turn, false);
-        rewardCellArr[index].ShowEff(RotaryCell.EffType.turn, true);
+        rewardCellArr[index - 1 < 0 ? rewardCellArr.Length - 1 : index - 1].ShowEff(DrawItem.EffType.turn, false);
+        rewardCellArr[index].ShowEff(DrawItem.EffType.turn, true);
 
         // 中奖 && 此ID == 中奖ID
         if (DrawWinning && index == rewardIndex)
         {
-            rewardCellArr[index].ShowEff(RotaryCell.EffType.select, true);
-            rewardCellArr[index].ShowEff(RotaryCell.EffType.turn, false);
+            rewardCellArr[index].ShowEff(DrawItem.EffType.select, true);
+            rewardCellArr[index].ShowEff(DrawItem.EffType.turn, false);
             IsOnClickPlaying = false;
             DrawEnd = true;
             if (PlayingAction != null)
             {
                 PlayingAction(false);
-
             }
-
             //todo...展示中奖物品，维护数据 --> 注意: index是索引
            // Debug.Log("恭喜您中奖，中奖物品索引是：" + index + "号");
-            TimeManager.DelayCallBack(1.5f, delegate
+            TimeManager.DelayCallBack(1, delegate
              {
-                 MusicManager.Instance.PlaySound(13);
-                 UiManager.Instance.LuckyGetPanel.transform.localScale = Vector3.zero;
-                 UiManager.Instance.LuckyGetPanel.SetActive(true);
-                 UiManager.Instance.LuckyGetPanel.transform.DOScale(Vector3.one, 0.5f);
-
-                 UiManager.Instance.LuckyGetEggImg.sprite = UiManager.Instance.EggSprites[index];
-                 PlayerPrefs.SetInt("EggId", index);
-                // hatchEgg.Eggs[index].transform.DOLocalMoveY(hatchEgg.Eggs[index].transform.localPosition.y + 0.3f, 1f).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo);
+                 UiManager.Instance.DrawEgg(index, rewardCellArr[index].GetComponent<Image>().sprite);
              });                   
         }
-    }    
-
-
+    } 
     // 点击抽奖按钮
     void OnClickDrawFun()
     {
@@ -258,9 +246,7 @@ public class RotaryTablePanel : MonoBehaviour
             {
                 PlayingAction(true);
             }
-
             StartCoroutine(StartDrawAni());
-
         }
     }            
 

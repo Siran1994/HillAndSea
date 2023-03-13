@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
 
 public class PowerUpTips : MonoBehaviour
 {
@@ -18,19 +17,15 @@ public class PowerUpTips : MonoBehaviour
         else
             arraw.sprite = sprites[1];
         AddPower.text = change.ToString();
-        DOTween.To(() => ori, x => ori = x, tar, 2.5f)
-            .OnUpdate(delegate
-            {
-                OriPower.text = ori.ToString();
-            })
-            .OnComplete(delegate
-            {
-                ori = tar;
-                OriPower.text = ori.ToString();
-                PlayerPrefs.SetInt("OriPower", tar);
-                TimeManager.DelayCallBack(1.5f, delegate { gameObject.SetActive(false); });
-            });
-
+        MyTools.DoTweenTo(ori, tar, 2.5f, (float v) =>
+        {
+            OriPower.text = ((int)v).ToString();
+        }, delegate
+        {
+            ori = tar;
+            OriPower.text = ori.ToString();
+            PlayerPrefs.SetInt("OriPower", tar);
+            TimeManager.DelayCallBack(1.5f, delegate { gameObject.SetActive(false); });
+        });
     }
-
 }

@@ -53,23 +53,20 @@ public class HatchItem : MonoBehaviour
                     ConfirmInfo.text = "快速孵化";
                     AdIcon.gameObject.SetActive(true);
                     StateInfo.SetActive(true);
-                    float t = (GetTimeStampSecond() - PlayerPrefs.GetInt("ExitTime")) * 60;                 
+                    float t = (GetTimeStampSecond() - PlayerPrefs.GetInt("ExitTime")) * 60;
 
-                    tween = DOTween.To(() => t, x => t = x, 0, t)
-                            .SetEase(Ease.Linear)
-                            .OnUpdate(delegate
-                            {
-                                Info.text = "距离孵化时间还剩<color=red>" + (int)t + "</color>秒";
-                            })
-                            .OnComplete(delegate
-                            {
-                                RedPoint.gameObject.SetActive(true);
-                                Info.text = "距离孵化时间还剩0秒";
-                                StateInfo.SetActive(false);
-                                AdIcon.gameObject.SetActive(false);
-                                ConfirmInfo.text = "孵化";
-                                ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
-                            });
+                    tween = MyTools.DoTweenTo(t, 0, t, (float v) =>
+                    {
+                        Info.text = "距离孵化时间还剩<color=red>" + (int)v + "</color>秒";
+                    }, delegate
+                    {
+                        RedPoint.gameObject.SetActive(true);
+                        Info.text = "距离孵化时间还剩0秒";
+                        StateInfo.SetActive(false);
+                        AdIcon.gameObject.SetActive(false);
+                        ConfirmInfo.text = "孵化";
+                        ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
+                    });                    
                 }
             }       
         }
@@ -102,21 +99,18 @@ public class HatchItem : MonoBehaviour
                 else
                     t = EggTable.Instance.eggInfos[index].hatchTime;
 
-                tween = DOTween.To(() => t, x => t = x, 0, t)
-                        .SetEase(Ease.Linear)
-                        .OnUpdate(delegate
-                        {
-                            Info.text = "距离孵化时间还剩<color=red>" + (int)t + "</color>秒";
-                        })
-                        .OnComplete(delegate
-                        {
-                            RedPoint.gameObject.SetActive(true);
-                            Info.text = "距离孵化时间还剩0秒";
-                            StateInfo.SetActive(false);
-                            AdIcon.gameObject.SetActive(false);
-                            ConfirmInfo.text = "孵化";
-                            ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
-                        });
+                tween = MyTools.DoTweenTo(t, 0, t, (float v) =>
+                {
+                    Info.text = "距离孵化时间还剩<color=red>" + (int)v + "</color>秒";
+                }, delegate
+                {
+                    RedPoint.gameObject.SetActive(true);
+                    Info.text = "距离孵化时间还剩0秒";
+                    StateInfo.SetActive(false);
+                    AdIcon.gameObject.SetActive(false);
+                    ConfirmInfo.text = "孵化";
+                    ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
+                });
             }           
         });
         EggSelectBtn.onClick.AddListener(delegate

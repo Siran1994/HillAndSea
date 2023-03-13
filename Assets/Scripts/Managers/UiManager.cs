@@ -4,31 +4,20 @@ using DG.Tweening;
 
 public class UiManager : MonoBehaviour
 {
-    public static UiManager Instance;   
-    public Button SettingBtn;
+    public static UiManager Instance;
 
-    public GameObject StartPanel; //开始界面
-    public Button StartBtn;
-    public RotaryTablePanel DrawPanel; //抽奖界面  
+    public MainPanel mainPanel;//烛既然没
+    public DrawPanel drawPanel; //抽奖界面 
+    public HatchEgg hatchEgg;
 
     public GameObject LuckyGetPanel; //中蛋界面
-    public Image LuckyGetEggImg;
-    public Sprite[] EggSprites;
-    public Button StartHatchBtn;   
+    public Button StartHatchBtn;
+    public Image LuckyGetEggImg;   
 
-    public GameObject HatchPanel; //孵蛋界面
-    public Text tips;
-    public Image HatchProgress;
-    public Button StartGameBtn;
-    public Transform ModelNode;  
-   
-    private void Init()
-    {
-        StartPanel.SetActive(true);      
-        DrawPanel.gameObject.SetActive(false);      
-        LuckyGetPanel.SetActive(false);
-        HatchPanel.SetActive(false);        
-    }
+    public AudioSource audioSource;
+    public Transform ModelNode;//玩家模型挂点    
+    int targetIndex = 0;
+    Sprite EggSprite;
 
     private void Awake()
     {
@@ -36,116 +25,63 @@ public class UiManager : MonoBehaviour
     }
     private void Start()
     {
-        HatchProgress.fillAmount = 0;
-        tips.text = "当前孵化进度:0%";      
-
-        ADManager._instance.onEvent("enterGame");
-        if (PlayerPrefs.GetInt("GameOver", 0) == 1)
+        mainPanel.StartBgBtn.onClick.AddListener(delegate
         {
-            StartPanel.SetActive(false);
-            MusicManager.Instance.audioSource[0].Pause();
-            MusicManager.Instance.PlaySound(0);
-            if (PlayerPrefs.GetInt("isHaveRole", 0) == 0) //没有存档记录
-                DrawPanel.gameObject.SetActive(true);
-            else
-            {
-                StartGameBtn.gameObject.SetActive(true);
-                ShowPlayerModel();
-                DrawPanel.hatchEgg.ShowOrNot(false);
-            }
-        }
-        else
-        {
-            Init();
-        }
-        SettingBtn.onClick.AddListener(delegate {
-            //ADManager._instance.showInsertDelay(0.8f, 4);
-            MusicManager.Instance.PlaySound(12);
-            LevelMgr.Instance.settingPanel.gameObject.SetActive(true);
-        });
-
-        StartBtn.onClick.AddListener(delegate
-        {
-             ADManager._instance.onEvent("clickStart");
-
-            if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1)
-            {
-                //ADManager._instance.showInsertDelay(0.8f, 1);
-            }
-            else
-            {
-                PlayerPrefs.SetInt("firstTimeEnterGame", 1);
-            }
+            ADManager._instance.onEvent("clickStart");
 
             MusicManager.Instance.audioSource[0].Pause();
             MusicManager.Instance.PlaySound(0);
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0) //没有存档记录
             {
                 ADManager._instance.onEvent("enterSelectionInterface");
-                DrawPanel.gameObject.SetActive(true);
+                drawPanel.gameObject.SetActive(true);
             }
             else
-            {
-                DrawPanel.hatchEgg.HatchEffect.SetActive(false);
-                StartGameBtn.gameObject.SetActive(true);
+            {               
+                mainPanel.StartGameBtn.gameObject.SetActive(true);
                 ShowPlayerModel();
-                DrawPanel.hatchEgg.ShowOrNot(false);
-            }           
+
+                hatchEgg.ShowOrNot(false);
+                hatchEgg.HatchEffect.SetActive(false);
+            }
         });
 
         StartHatchBtn.onClick.AddListener(delegate
         {
             ADManager._instance.onEvent("clickStartHatch");
             MusicManager.Instance.PlaySound(12);           
-            StartGameBtn.gameObject.SetActive(false);
             LuckyGetPanel.SetActive(false);
-            DrawPanel.gameObject.SetActive(false);           
-            HatchPanel.SetActive(true);
+            drawPanel.gameObject.SetActive(false);           
             MusicManager.Instance.PlayMusic(5, 0);
-            HatchEgg();
-            PlayerPrefs.SetInt("GameOver", 0);
-        });      
-
-        StartGameBtn.onClick.AddListener(delegate
-        {
-            ADManager._instance.onEvent("ClickStartGame");
-            MusicManager.Instance.PlaySound(11);
-            LevelMgr.Instance.LoadScene(2);
-        });      
+            HatchEgg();           
+        });           
     }
 
-    DOTweenAnimation EggAni;
-
-    void HatchEgg()
+    public void DrawEgg(int index, Sprite taget)//抽蛋
     {
-        PlayHatchSound(true);        
-        EggAni = DrawPanel.hatchEgg.Eggs[PlayerPrefs.GetInt("EggId")].GetComponent<DOTweenAnimation>();
-        EggAni.DOPlay();
-        DrawPanel.hatchEgg.HatchEffect.SetActive(true);
-       
-        HatchProgress.DOFillAmount(1, OtherSetting.Instance.HatchTime)
-            .OnUpdate(delegate 
-            {
-                tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + " %";
-            })
-            .OnComplete(delegate 
-            {
-                PlayHatchSound(false);
-                MusicManager.Instance.PlaySound(9);              
-                HatchProgress.fillAmount = 1;
-                HatchProgress.transform.parent.gameObject.SetActive(false);
-                DrawPanel.hatchEgg.ShowOrNot(false);
-                DrawPanel.hatchEgg.HatchEffect.SetActive(false);
-                ShowPlayerModel(true);                
+        MusicManager.Instance.PlaySound(13);
+        LuckyGetPanel.transform.localScale = Vector3.zero;
+        LuckyGetPanel.SetActive(true);
+        LuckyGetPanel.transform.DOScale(Vector3.one, 0.5f);
+        LuckyGetEggImg.sprite = taget;
+        targetIndex = index;
+    }
 
-                TimeManager.DelayCallBack(1f, delegate
-                {
-                    HatchProgress.fillAmount = 0;
-                });
-                PlayerPrefs.SetInt("isHaveRole", 1);
-            });
+    void HatchEgg()//孵蛋
+    {
+        PlayHatchSound(true);
+        hatchEgg.Eggs[targetIndex].GetComponent<DOTweenAnimation>().DOPlay();
+        hatchEgg.HatchEffect.SetActive(true);
+
+        mainPanel.ShowHatchProgress(delegate
+        {
+            PlayHatchSound(false);
+            hatchEgg.ShowOrNot(false);
+            hatchEgg.HatchEffect.SetActive(false);
+            ShowPlayerModel(true);
+            PlayerPrefs.SetInt("isHaveRole", 1);
+        });          
     }   
-
     void ShowPlayerModel(bool IsPlayScaleAni = false)
     {
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
@@ -161,31 +97,28 @@ public class UiManager : MonoBehaviour
             Shader shader = Shader.Find("Custom/InnerGloss");
             var PlayerMaterial = meshRenderer.sharedMaterial;
             var oldShader = PlayerMaterial.shader;           
-            PlayerMaterial.shader = shader;
-            float v = 5;
-            DOTween.To(() => v, x => v = x, 0, 2.5f)
-                .OnUpdate(delegate
+            PlayerMaterial.shader = shader;        
+            MyTools.DoTweenTo(5, 0, 2.5f, (float v) =>
+            {
+                PlayerMaterial.SetFloat("_FresnelBright", v);
+            }, delegate
+            {
+                PlayerMaterial.shader = oldShader;
+                TimeManager.DelayCallBack(0.1f, delegate
                 {
-                    PlayerMaterial.SetFloat("_FresnelBright", v);
-                })
-                .OnComplete(delegate
-                {
-                    PlayerMaterial.shader = oldShader;
-                    TimeManager.DelayCallBack(0.1f, delegate
-                    {
-                        StartGameBtn.gameObject.SetActive(true);
-                    });
+                    mainPanel.StartGameBtn.gameObject.SetActive(true);
                 });
-            PlayerModel.transform.localScale = Vector3.zero;
+            });
 
+            PlayerModel.transform.localScale = Vector3.zero;
             SetModelSizeAndPos(PlayerModel);           
         }
         else
             SetModelSizeAndPos(PlayerModel);
     }
 
-    public AudioSource audioSource;   
-    public void PlayHatchSound(bool isPlay)
+     
+    void PlayHatchSound(bool isPlay)
     {
         if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
             audioSource.volume = OtherSetting.Instance.SoundVolume;

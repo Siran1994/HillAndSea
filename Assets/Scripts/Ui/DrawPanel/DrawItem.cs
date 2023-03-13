@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class RotaryCell : MonoBehaviour
+public class DrawItem : MonoBehaviour
 {
     public Transform[] turnEff;
     public Transform[] seletEff;
