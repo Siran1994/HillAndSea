@@ -1,13 +1,9 @@
-﻿using System.Linq;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-using SickscoreGames;
 
 namespace SickscoreGames.HUDNavigationSystem
 {
@@ -23,8 +19,6 @@ namespace SickscoreGames.HUDNavigationSystem
 				return _Instance;
 			}
 		}
-
-
 		#region Variables
 		// SYSTEM
 		public bool isEnabled // use the EnableSystem(bool) method to change this value.
@@ -35,33 +29,13 @@ namespace SickscoreGames.HUDNavigationSystem
 		[SerializeField]private bool _isEnabled = true;
 
 		// REFERENCES
+        [HideInInspector]
 		public Camera PlayerCamera;
-		public Transform PlayerController;
+        [HideInInspector]
+        public Transform PlayerController;
 		public _RotationReference RotationReference = _RotationReference.Camera;
 		public _UpdateMode UpdateMode = _UpdateMode.LateUpdate;
-		public bool KeepAliveOnLoad = true;
-
-		// RADAR
-		[Tooltip("Enable, if you want to use the radar feature.")]
-		public bool useRadar = true;
-		[Tooltip("Select the radar mode you want to use.")]
-		public RadarModes radarMode = RadarModes.RotateRadar;
-		[Tooltip("Define the radar zoom. Change value to zoom the radar. Set to 1 for default radar zoom.")]
-		public float radarZoom = 1f;
-		[Tooltip("Define the radar radius. Elements outside this radius will be displayed on the border of the radar.")]
-		public float radarRadius = 50f;
-		[Tooltip("Define the maximum radar radius. Elements outside this radius will be hidden.")]
-		public float radarMaxRadius = 75f;
-		[Tooltip("Enable, if you want to show arrows pointing upwards/downwards if the element is physically above or below a certain distance.")]
-		public bool useRadarHeightSystem = true;
-		[Tooltip("Minimum distance upwards to activate the element's ABOVE arrow.")]
-		public float radarDistanceAbove = 10f;
-		[Tooltip("Minimum distance downwards to activate the element's BELOW arrow.")]
-		public float radarDistanceBelow = 10f;
-		[Tooltip("(DEBUG) Enable to show the radar's height gizmos.")]
-		public bool showRadarHeightGizmos = false;
-		[SerializeField]protected Vector2 radarHeightGizmoSize = new Vector2 (100f, 100f);
-		[SerializeField]protected Color radarHeightGizmoColor = new Color (0f, 0f, 1f, .4f);
+		public bool KeepAliveOnLoad = true;		
 
 		// COMPASS BAR
 		[Tooltip("Enable, if you want to use the compass bar feature.")]
@@ -93,33 +67,6 @@ namespace SickscoreGames.HUDNavigationSystem
 		[Tooltip("Minimum opacity of the indicator. Set value to 0, to completely fade-out the indicator.")]
 		public float indicatorMinFade = 0f;
 
-		// MINIMAP
-		[Tooltip("Enable, if you want to use the minimap feature.")]
-		public bool useMinimap = true;
-		[Tooltip("Assign the map profile for your minimap.")]
-		public HNSMapProfile minimapProfile;
-		[HideInInspector]public HNSMapProfile currentMinimapProfile;
-		[Tooltip("Select the minimap mode you want to use.")]
-		public MinimapModes minimapMode = MinimapModes.RotatePlayer;
-		[Tooltip("Define the minimap scale. Change value to zoom the minimap.")]
-		public float minimapScale = .25f;
-		[Tooltip("Define the minimap radius. Elements outside this radius will be displayed on the border of the minimap.")]
-		public float minimapRadius = 75f;
-		[Tooltip("(DEBUG) Enable to show the minimap bounds gizmos.")]
-		public bool showMinimapBounds = true;
-		[SerializeField]protected Color minimapBoundsGizmoColor = new Color (0f, 1f, 0f, .85f);
-		[Tooltip("Enable, if you want to show arrows pointing upwards/downwards if the element is physically above or below a certain distance.")]
-		public bool useMinimapHeightSystem = true;
-		[Tooltip("Minimum distance upwards to activate the element's ABOVE arrow.")]
-		public float minimapDistanceAbove = 10f;
-		[Tooltip("Minimum distance downwards to activate the element's BELOW arrow.")]
-		public float minimapDistanceBelow = 10f;
-		[Tooltip("(DEBUG) Enable to show the minimap's height gizmos.")]
-		public bool showMinimapHeightGizmos = false;
-		[SerializeField]protected Vector2 minimapHeightGizmoSize = new Vector2 (100f, 100f);
-		[SerializeField]protected Color minimapHeightGizmoColor = new Color (0f, 0f, 1f, .4f);
-
-
 		[HideInInspector]
 		public List<HUDNavigationElement> NavigationElements;
 
@@ -130,15 +77,15 @@ namespace SickscoreGames.HUDNavigationSystem
 		#region Main Methods
 		void Awake ()
 		{
-			// destroy duplicate instances
-			if (_Instance != null) {
-				Destroy (this.gameObject);
-				return;
-			}
+			//// destroy duplicate instances
+			//if (_Instance != null) {
+			//	Destroy (this.gameObject);
+			//	return;
+			//}
 
-			// dont destroy on load
-			if (KeepAliveOnLoad)
-			    DontDestroyOnLoad (this.gameObject);
+			//// dont destroy on load
+			//if (KeepAliveOnLoad)
+			//    DontDestroyOnLoad (this.gameObject);
 
 			_Instance = this;
 		}
@@ -146,6 +93,8 @@ namespace SickscoreGames.HUDNavigationSystem
 
 		protected virtual void Start ()
 		{
+            if (PlayerCamera == null)
+                PlayerCamera = Camera.main;
             if (PlayerController == null)
                 PlayerController = GameObject.FindWithTag("Player").transform;
 
@@ -285,20 +234,7 @@ namespace SickscoreGames.HUDNavigationSystem
 
 			// remove element from list
 			NavigationElements.Remove (element);
-		}
-
-
-		/// <summary>
-		/// Enable / Disable the radar feature at runtime.
-		/// </summary>
-		/// <param name="value">value</param>
-		public void EnableRadar (bool value)
-		{
-			if (useRadar != value) {
-				useRadar = value;
-				_HUDNavigationCanvas.ShowRadar (value);
-			}
-		}
+		}	
 
 
 		/// <summary>
@@ -324,20 +260,7 @@ namespace SickscoreGames.HUDNavigationSystem
 				useIndicators = value;
 				_HUDNavigationCanvas.ShowIndicators (value);
 			}
-		}
-
-
-		/// <summary>
-		/// Enable / Disable the minimap feature at runtime.
-		/// </summary>
-		/// <param name="value">value</param>
-		public void EnableMinimap (bool value)
-		{
-			if (useMinimap != value) {
-				useMinimap = value;
-				_HUDNavigationCanvas.ShowMinimap (value);
-			}
-		}
+		}		
 		#endregion
 
 
@@ -345,18 +268,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		void InitAllComponents ()
 		{
 			if (_HUDNavigationCanvas == null)
-				return;
-
-			// init radar
-			if (useRadar) {
-				_HUDNavigationCanvas.InitRadar ();
-
-				// make sure max radius is greater than radius
-				if (radarMaxRadius < radarRadius)
-					radarMaxRadius = radarRadius;
-			} else {
-				_HUDNavigationCanvas.ShowRadar (false);
-			}
+				return;			
 
 			// init compass bar
 			if (useCompassBar)
@@ -368,13 +280,8 @@ namespace SickscoreGames.HUDNavigationSystem
 			if (useIndicators)
 				_HUDNavigationCanvas.InitIndicators ();
 			else
-				_HUDNavigationCanvas.ShowIndicators (false);
+				_HUDNavigationCanvas.ShowIndicators (false);		
 			
-			// init minimap
-			if (useMinimap && minimapProfile != null)
-				_HUDNavigationCanvas.InitMinimap (minimapProfile);
-			else
-				_HUDNavigationCanvas.ShowMinimap (false);
 		}
 
 
@@ -392,19 +299,12 @@ namespace SickscoreGames.HUDNavigationSystem
 			UpdateNavigationElements ();
 
 			// get rotation reference
-			Transform rotationReference = GetRotationReference ();
-
-			// update radar
-			if (useRadar)
-				_HUDNavigationCanvas.UpdateRadar (rotationReference, radarMode);
+			Transform rotationReference = GetRotationReference ();	
 
 			// update compass bar
 			if (useCompassBar)
 				_HUDNavigationCanvas.UpdateCompassBar (rotationReference);
-
-			// update minimap
-			if (useMinimap && minimapProfile != null && PlayerController != null)
-				_HUDNavigationCanvas.UpdateMinimap (rotationReference, minimapMode, PlayerController, minimapProfile, minimapScale);
+			
 		}
 
 
@@ -420,12 +320,9 @@ namespace SickscoreGames.HUDNavigationSystem
 
 				// check if element is active
 				if (!element.IsActive) {
-					// disable all marker instances
-					element.SetMarkerActive (NavigationElementType.Radar, false);
-					element.SetMarkerActive (NavigationElementType.CompassBar, false);
-					element.SetMarkerActive (NavigationElementType.Minimap, false);
+					// disable all marker instances				
+					element.SetMarkerActive (NavigationElementType.CompassBar, false);				
 					element.SetIndicatorActive (false);
-
 					// skip the element
 					continue;
 				}
@@ -433,11 +330,7 @@ namespace SickscoreGames.HUDNavigationSystem
 				// cache element values
 				Vector3 _worldPos = element.GetPosition ();
 				Vector3 _screenPos = PlayerCamera.WorldToScreenPoint (_worldPos);
-				float _distance = element.GetDistance (PlayerController.transform);
-
-				// update radar
-				if (useRadar && element.Radar != null)
-					UpdateRadarElement (element, _screenPos, _distance);
+				float _distance = element.GetDistance (PlayerController.transform);				
 
 				// update compass bar
 				if (useCompassBar && element.CompassBar != null)
@@ -445,11 +338,7 @@ namespace SickscoreGames.HUDNavigationSystem
 
 				// update indicator
 				if (useIndicators && element.Indicator != null)
-					UpdateIndicatorElement (element, _screenPos, _distance);
-
-				// update minimap
-				if (useMinimap && element.Minimap != null && currentMinimapProfile != null)
-					UpdateMinimapElement (element, _screenPos, _distance);
+					UpdateIndicatorElement (element, _screenPos, _distance);				
 			}
 		}
 
@@ -464,34 +353,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		{
 			#if UNITY_EDITOR
 			if (PlayerController == null || Selection.activeGameObject != this.gameObject)
-				return;
-			
-			// draw height system debug gizmos
-			bool _radarHeightGizmos = useRadarHeightSystem && showRadarHeightGizmos;
-			bool _minimapHeightGizmos = useMinimapHeightSystem && showMinimapHeightGizmos;
-			if (_radarHeightGizmos || _minimapHeightGizmos) {
-				Vector3 playerPos = PlayerController.position;
-
-				// draw radar height planes
-				if (_radarHeightGizmos) {
-					Gizmos.color = radarHeightGizmoColor;
-					Gizmos.DrawCube (playerPos + (Vector3.up * radarDistanceAbove), new Vector3(radarHeightGizmoSize.x, .01f, radarHeightGizmoSize.y));
-					Gizmos.DrawCube (playerPos - (Vector3.up * radarDistanceBelow), new Vector3(radarHeightGizmoSize.x, .01f, radarHeightGizmoSize.y));
-				}
-
-				// draw minimap height planes
-				if (_minimapHeightGizmos) {
-					Gizmos.color = minimapHeightGizmoColor;
-					Gizmos.DrawCube (playerPos + (Vector3.up * minimapDistanceAbove), new Vector3(minimapHeightGizmoSize.x, .01f, minimapHeightGizmoSize.y));
-					Gizmos.DrawCube (playerPos - (Vector3.up * minimapDistanceBelow), new Vector3(minimapHeightGizmoSize.x, .01f, minimapHeightGizmoSize.y));
-				}
-			}
-
-			// draw map bounds
-			if (showMinimapBounds && minimapProfile != null) {
-				Gizmos.color = minimapBoundsGizmoColor;
-				Gizmos.DrawWireCube (minimapProfile.MapBounds.center, minimapProfile.MapBounds.size);
-			}
+				return;		
 			#endif
 		}
 
@@ -510,74 +372,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		#endregion
 
 
-		#region Radar Methods
-		void UpdateRadarElement (HUDNavigationElement element, Vector3 screenPos, float distance)
-		{
-			float _scaledRadius = radarRadius * radarZoom;
-			float _scaledMaxRadius = radarMaxRadius * radarZoom;
-
-			// check if element is hidden within the radar
-			if (element.hideInRadar) {
-				element.SetMarkerActive (NavigationElementType.Radar, false);
-				return;
-			}
-
-			// check distance
-			if (distance > _scaledRadius) {
-				// invoke events
-				if (element.IsInRadarRadius) {
-					element.IsInRadarRadius = false;
-					element.OnLeaveRadius.Invoke (element, NavigationElementType.Radar);
-				}
-
-				// check max distance
-				if (distance > _scaledMaxRadius && !element.ignoreRadarRadius) {
-					element.SetMarkerActive (NavigationElementType.Radar, false);
-					return;
-				}
-
-				// set scaled distance when out of range
-				distance = _scaledRadius;
-			} else {
-				// invoke events
-				if (!element.IsInRadarRadius) {
-					element.IsInRadarRadius = true;
-					element.OnEnterRadius.Invoke (element, NavigationElementType.Radar);
-				}
-			}
-
-			// rotate marker within radar with gameobject?
-			Transform rotationReference = GetRotationReference ();
-			if (radarMode == RadarModes.RotateRadar) {
-				element.Radar.PrefabRect.rotation = Quaternion.identity;
-				if (element.rotateWithGameObject)
-					element.Radar.Icon.transform.rotation = Quaternion.Euler (new Vector3 (0f, 0f, -element.transform.eulerAngles.y + rotationReference.eulerAngles.y));
-			} else {
-				if (element.rotateWithGameObject)
-					element.Radar.Icon.transform.rotation = Quaternion.Euler (new Vector3 (0f, 0f, -element.transform.eulerAngles.y));
-			}
-
-			// keep marker icon identity rotation?
-			if (!element.rotateWithGameObject)
-				element.Radar.Icon.transform.rotation = Quaternion.identity;
-
-			// set marker active
-			element.SetMarkerActive (NavigationElementType.Radar, true);
-
-			// calculate marker position
-			Vector3 posOffset = element.GetPositionOffset (PlayerController.position);
-			Vector3 markerPos = new Vector3 (posOffset.x, posOffset.z, 0f);
-			markerPos.Normalize ();
-			markerPos *= (distance / _scaledRadius) * (_HUDNavigationCanvas.Radar.ElementContainer.GetRadius () - element.GetIconRadius (NavigationElementType.Radar));
-
-			// set marker position
-			element.SetMarkerPosition (NavigationElementType.Radar, markerPos);
-
-			// handle marker's above/below arrows
-			element.ShowRadarAboveArrow (useRadarHeightSystem && element.useRadarHeightSystem && element.IsInRadarRadius && -posOffset.y < -radarDistanceAbove);
-			element.ShowRadarBelowArrow (useRadarHeightSystem && element.useRadarHeightSystem && element.IsInRadarRadius && -posOffset.y > radarDistanceBelow);
-		}
-		#endregion
+	
 
 
 		#region CompassBar Methods
@@ -708,66 +503,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		#endregion
 
 
-		#region Minimap Methods
-		void UpdateMinimapElement (HUDNavigationElement element, Vector3 screenPos, float distance)
-		{
-			// check if element is hidden within the minimap
-			if (element.hideInMinimap) {
-				element.SetMarkerActive (NavigationElementType.Minimap, false);
-				return;
-			}
-
-			// check distance
-			if (distance > minimapRadius) {
-				// invoke events
-				if (element.IsInMinimapRadius) {
-					element.IsInMinimapRadius = false;
-					element.OnLeaveRadius.Invoke (element, NavigationElementType.Minimap);
-				}
-
-				// hide element
-				if (!element.ignoreMinimapRadius) {
-					element.SetMarkerActive (NavigationElementType.Minimap, false);
-					return;
-				}
-			} else {
-				// invoke events
-				if (!element.IsInMinimapRadius) {
-					element.IsInMinimapRadius = true;
-					element.OnEnterRadius.Invoke (element, NavigationElementType.Minimap);
-				}
-			}
-
-			// rotate marker within minimap with gameobject?
-			if (element.rotateWithGameObjectMM)
-				element.Minimap.Icon.transform.rotation = Quaternion.Euler (new Vector3 (0f, 0f, -element.transform.eulerAngles.y));
-			else
-				element.Minimap.Icon.transform.rotation = Quaternion.identity;
-
-			// set marker active
-			element.SetMarkerActive (NavigationElementType.Minimap, true);
-
-			// calculate marker position
-			Vector2 unitScale = minimapProfile.GetMapUnitScale ();
-			Vector3 posOffset = element.GetPositionOffset (PlayerController.position);
-			Vector3 markerPos = new Vector3 (posOffset.x * unitScale.x, posOffset.z * unitScale.y, 0f) * minimapScale;
-
-			// adjust marker position when using minimap rotation mode
-			if (minimapMode == MinimapModes.RotateMinimap)
-				markerPos = PlayerController.MinimapRotationOffset (markerPos);
-
-			// always keep marker within minimap rect
-			bool outOfBounds = false;
-			markerPos = _HUDNavigationCanvas.Minimap.ElementContainer.KeepInRectBounds (markerPos, out outOfBounds);
-
-			// set marker position
-			element.SetMarkerPosition (NavigationElementType.Minimap, markerPos);
-
-			// handle marker's above/below arrows
-			element.ShowMinimapAboveArrow (useMinimapHeightSystem && element.useMinimapHeightSystem && !outOfBounds && -posOffset.y < -minimapDistanceAbove);
-			element.ShowMinimapBelowArrow (useMinimapHeightSystem && element.useMinimapHeightSystem && !outOfBounds && -posOffset.y > minimapDistanceBelow);
-		}
-		#endregion
+	
 
 
 		#region Configuration Methods
@@ -778,23 +514,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		public void ApplySceneConfiguration (HNSSceneConfiguration config)
 		{
 			if (config == null)
-				return;
-
-			// override radar settings
-			if (config.overrideRadarSettings) {
-				// radar usage changed?
-				if (_HUDNavigationCanvas != null && this.useRadar != config.useRadar)
-					_HUDNavigationCanvas.ShowRadar (config.useRadar);
-				
-				this.useRadar = config.useRadar;
-				this.radarMode = config.radarMode;
-				this.radarZoom = config.radarZoom;
-				this.radarRadius = config.radarRadius;
-				this.radarMaxRadius = config.radarMaxRadius;
-				this.useRadarHeightSystem = config.useRadarHeightSystem;
-				this.radarDistanceAbove = config.radarDistanceAbove;
-				this.radarDistanceBelow = config.radarDistanceBelow;
-			}
+				return;			
 
 			// override compass bar settings
 			if (config.overrideCompassBarSettings) {
@@ -823,30 +543,7 @@ namespace SickscoreGames.HUDNavigationSystem
 				this.useIndicatorFading = config.useIndicatorFading;
 				this.indicatorFadeRadius = config.indicatorFadeRadius;
 				this.indicatorMinFade = config.indicatorMinFade;
-			}
-
-			// override minimap settings
-			if (config.overrideMinimapSettings) {
-				// assign new minimap profile
-				if (this.currentMinimapProfile != config.minimapProfile) {
-					this.currentMinimapProfile = config.minimapProfile;
-					if (_HUDNavigationCanvas != null)
-						_HUDNavigationCanvas.SetMinimapProfile (this.currentMinimapProfile);
-				}
-
-				// minimap usage changed?
-				if (_HUDNavigationCanvas != null && this.useMinimap != config.useMinimap)
-					_HUDNavigationCanvas.ShowMinimap (config.useMinimap);
-
-				this.useMinimap = config.useMinimap;
-				this.minimapMode = config.minimapMode;
-				this.minimapScale = config.minimapScale;
-				this.minimapRadius = config.minimapRadius;
-				this.showMinimapBounds = config.showMinimapBounds;
-				this.useMinimapHeightSystem = config.useMinimapHeightSystem;
-				this.minimapDistanceAbove = config.minimapDistanceAbove;
-				this.minimapDistanceBelow = config.minimapDistanceBelow;
-			}
+			}			
 		}
 		#endregion
 	}

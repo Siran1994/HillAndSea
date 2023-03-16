@@ -56,7 +56,7 @@ public class WaterImpact : MonoBehaviour
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
             if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                BuffManager.Instance.buffTable.SetBuff(BuffType.±ù¶³, other.GetComponentInChildren<PlayerModelCtrl>());
+                GameManager.Instance.buffTable.SetBuff(BuffType.±ù¶³, other.GetComponentInChildren<PlayerModelCtrl>());
         }
     }
 }

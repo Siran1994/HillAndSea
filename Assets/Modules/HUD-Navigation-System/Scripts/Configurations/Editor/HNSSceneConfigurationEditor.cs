@@ -74,12 +74,6 @@ public class HNSSceneConfigurationEditor : HUDNavigationBaseEditor
 		// OVERRIDES
 		GUILayout.Space (8); // SPACE
 		EditorGUILayout.LabelField ("Override Settings?", headerStyle);
-
-		EditorGUILayout.BeginHorizontal ();
-		EditorGUILayout.PropertyField (_pOverrideRadarSettings, new GUIContent ("Radar"));
-		EditorGUILayout.LabelField ((hudTarget.overrideRadarSettings) ? "OVERRIDDEN" : "DEFAULT", (hudTarget.overrideRadarSettings) ? disabledStyle : enabledStyle, GUILayout.Width (100));
-		EditorGUILayout.EndHorizontal ();
-
 		EditorGUILayout.BeginHorizontal ();
 		EditorGUILayout.PropertyField (_pOverrideCompassBarSettings, new GUIContent ("Compass Bar"));
 		EditorGUILayout.LabelField ((hudTarget.overrideCompassBarSettings) ? "OVERRIDDEN" : "DEFAULT", (hudTarget.overrideCompassBarSettings) ? disabledStyle : enabledStyle, GUILayout.Width (100));
@@ -88,47 +82,8 @@ public class HNSSceneConfigurationEditor : HUDNavigationBaseEditor
 		EditorGUILayout.BeginHorizontal ();
 		EditorGUILayout.PropertyField (_pOverrideIndicatorSettings, new GUIContent ("Indicator"));
 		EditorGUILayout.LabelField ((hudTarget.overrideIndicatorSettings) ? "OVERRIDDEN" : "DEFAULT", (hudTarget.overrideIndicatorSettings) ? disabledStyle : enabledStyle, GUILayout.Width (100));
-		EditorGUILayout.EndHorizontal ();
-
-		EditorGUILayout.BeginHorizontal ();
-		EditorGUILayout.PropertyField (_pOverrideMinimapSettings, new GUIContent ("Minimap"));
-		EditorGUILayout.LabelField ((hudTarget.overrideMinimapSettings) ? "OVERRIDDEN" : "DEFAULT", (hudTarget.overrideMinimapSettings) ? disabledStyle : enabledStyle, GUILayout.Width (100));
-		EditorGUILayout.EndHorizontal ();
-		GUILayout.Space (8); // SPACE
-
-		// RADAR SETTINGS
-		if (hudTarget.overrideRadarSettings) {
-			EditorGUILayout.BeginVertical (boxStyle);
-			_radar_ = EditorGUILayout.BeginToggleGroup ("Radar Settings", _radar_);
-			if (_radar_) {
-				GUILayout.Space (4); // SPACE
-				// CONTENT BEGIN
-				EditorGUILayout.PropertyField (_pUseRadar, new GUIContent ("Use Radar?"));
-				if (hudTarget.useRadar) {
-					GUILayout.Space (4); // SPACE
-					EditorGUILayout.PropertyField (_pRadarMode);
-					EditorGUILayout.Slider (_pRadarZoom, .1f, 5f, "Radar Zoom");
-					EditorGUILayout.Slider (_pRadarRadius, 1f, 500f, "Radar Radius");
-					EditorGUILayout.Slider (_pRadarMaxRadius, 1f, 500f, "Radar Radius (Border)");
-					if (_pRadarMaxRadius.floatValue < _pRadarRadius.floatValue)
-						_pRadarMaxRadius.floatValue = _pRadarRadius.floatValue;
-
-					// height system settings
-					GUILayout.Space (4); // SPACE
-					EditorGUILayout.BeginVertical (boxStyle);
-					_pUseRadarHeightSystem.boolValue = EditorGUILayout.ToggleLeft ("Enable Height System", _pUseRadarHeightSystem.boolValue, subHeaderStyle);
-					if (hudTarget.useRadarHeightSystem) {
-						GUILayout.Space (4); // SPACE
-						EditorGUILayout.Slider (_pRadarDistanceAbove, 1f, 100f, new GUIContent ("Min. Distance Above"));
-						EditorGUILayout.Slider (_pRadarDistanceBelow, 1f, 100f, new GUIContent ("Min. Distance Below"));
-					}
-					EditorGUILayout.EndVertical ();
-				}
-				// CONTENT ENDOF
-			}
-			EditorGUILayout.EndToggleGroup ();
-			EditorGUILayout.EndVertical ();
-		}
+		EditorGUILayout.EndHorizontal ();		
+		GUILayout.Space (8); // SPACE		
 
 		// COMPASS BAR SETTINGS
 		if (hudTarget.overrideCompassBarSettings) {
@@ -208,57 +163,12 @@ public class HNSSceneConfigurationEditor : HUDNavigationBaseEditor
 				// CONTENT ENDOF
 			}
 			EditorGUILayout.EndToggleGroup ();
-			EditorGUILayout.EndVertical ();
-		}
+			EditorGUILayout.EndVertical ();	}
 
-		// MINIMAP SETTINGS
-		if (hudTarget.overrideMinimapSettings) {
-			EditorGUILayout.BeginVertical (boxStyle);
-			_minimap_ = EditorGUILayout.BeginToggleGroup ("Minimap Settings", _minimap_);
-			if (_minimap_) {
-				GUILayout.Space (4); // SPACE
-				// CONTENT BEGIN
-				EditorGUILayout.PropertyField (_pUseMinimap, new GUIContent ("Use Minimap?"));
-				if (hudTarget.useMinimap) {
-					GUILayout.Space (4); // SPACE
-					EditorGUILayout.PropertyField (_pMinimapProfile, new GUIContent ("Minimap Profile"));
-					if (hudTarget.minimapProfile != null) {
-						EditorGUILayout.PropertyField (_pMinimapMode);
-						EditorGUILayout.Slider (_pMinimapScale, .01f, 1f, "Minimap Scale");
-						EditorGUILayout.Slider (_pMinimapRadius, 1f, 500f, "Minimap Radius");
-
-						// height system settings
-						GUILayout.Space (4); // SPACE
-						EditorGUILayout.BeginVertical (boxStyle);
-						_pUseMinimapHeightSystem.boolValue = EditorGUILayout.ToggleLeft ("Enable Height System", _pUseMinimapHeightSystem.boolValue, subHeaderStyle);
-						if (hudTarget.useMinimapHeightSystem) {
-							GUILayout.Space (4); // SPACE
-							EditorGUILayout.Slider (_pMinimapDistanceAbove, 1f, 100f, new GUIContent ("Min. Distance Above"));
-							EditorGUILayout.Slider (_pMinimapDistanceBelow, 1f, 100f, new GUIContent ("Min. Distance Below"));
-						}
-						EditorGUILayout.EndVertical ();
-					}
-
-					GUILayout.Space (4); // SPACE
-
-					if (hudTarget.minimapProfile == null) {
-						// create profile button
-						if (GUILayout.Button ("Create New Profile", GUILayout.Height (20))) {
-							GameObject textureCreatorGO = new GameObject ("HNS TextureCreator");
-							textureCreatorGO.transform.position = Vector3.zero;
-							textureCreatorGO.AddComponent<HNSTextureCreator> ();
-							Selection.activeGameObject = textureCreatorGO;
-						}
-					}
-				}
-				// CONTENT ENDOF
-			}
-			EditorGUILayout.EndToggleGroup ();
-			EditorGUILayout.EndVertical ();
-		}
+		
 
 		// show/hide expand button
-		showExpandButton = hudTarget.overrideRadarSettings || hudTarget.overrideCompassBarSettings || hudTarget.overrideIndicatorSettings || hudTarget.overrideMinimapSettings;
+		showExpandButton = hudTarget.overrideCompassBarSettings || hudTarget.overrideIndicatorSettings;
 
 		// apply modified properties
 		serializedObject.ApplyModifiedProperties ();

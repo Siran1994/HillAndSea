@@ -182,7 +182,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 50;            
+            lv = 1;            
 #else
           lv = 1;             
 #endif

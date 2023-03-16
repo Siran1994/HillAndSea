@@ -1,8 +1,4 @@
-﻿using System.Linq;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -95,11 +91,7 @@ public class HUDNavigationSystemEditor : HUDNavigationBaseEditor
 		EditorGUILayout.EndVertical ();
 
 		// FEATURES
-		GUILayout.Space (8); // SPACE
-		EditorGUILayout.BeginHorizontal ();
-		EditorGUILayout.PropertyField (_pUseRadar, new GUIContent ("Radar Feature"));
-		EditorGUILayout.LabelField ((hudTarget.useRadar) ? "ENABLED" : "DISABLED", (hudTarget.useRadar) ? enabledStyle : disabledStyle, GUILayout.Width (100));
-		EditorGUILayout.EndHorizontal ();
+		GUILayout.Space (8); // SPACE	
 
 		EditorGUILayout.BeginHorizontal ();
 		EditorGUILayout.PropertyField (_pUseCompassBar, new GUIContent ("Compass Bar Feature"));
@@ -110,11 +102,7 @@ public class HUDNavigationSystemEditor : HUDNavigationBaseEditor
 		EditorGUILayout.PropertyField (_pUseIndicators, new GUIContent ("Indicator Feature"));
 		EditorGUILayout.LabelField ((hudTarget.useIndicators) ? "ENABLED" : "DISABLED", (hudTarget.useIndicators) ? enabledStyle : disabledStyle, GUILayout.Width (100));
 		EditorGUILayout.EndHorizontal ();
-
-		EditorGUILayout.BeginHorizontal ();
-		EditorGUILayout.PropertyField (_pUseMinimap, new GUIContent ("Minimap Feature"));
-		EditorGUILayout.LabelField ((hudTarget.useMinimap) ? "ENABLED" : "DISABLED", (hudTarget.useMinimap) ? enabledStyle : disabledStyle, GUILayout.Width (100));
-		EditorGUILayout.EndHorizontal ();
+		
 		GUILayout.Space (8); // SPACE
 
 		// SYSTEM SETTINGS
@@ -130,42 +118,7 @@ public class HUDNavigationSystemEditor : HUDNavigationBaseEditor
 			// CONTENT ENDOF
 		}
 		EditorGUILayout.EndToggleGroup();
-		EditorGUILayout.EndVertical();
-
-		// RADAR SETTINGS
-		if (hudTarget.useRadar) {
-			EditorGUILayout.BeginVertical (boxStyle);
-			_radar_ = EditorGUILayout.BeginToggleGroup ("Radar Settings", _radar_);
-			if (_radar_) {
-				GUILayout.Space (4); // SPACE
-				// CONTENT BEGIN
-				EditorGUILayout.PropertyField (_pRadarMode);
-				EditorGUILayout.Slider (_pRadarZoom, .1f, 5f, "Radar Zoom");
-				EditorGUILayout.Slider (_pRadarRadius, 1f, 500f, "Radar Radius");
-				EditorGUILayout.Slider (_pRadarMaxRadius, 1f, 500f, "Radar Radius (Border)");
-				if (_pRadarMaxRadius.floatValue < _pRadarRadius.floatValue)
-					_pRadarMaxRadius.floatValue = _pRadarRadius.floatValue;
-
-				// height system settings
-				GUILayout.Space (4); // SPACE
-				EditorGUILayout.BeginVertical (boxStyle);
-				_pUseRadarHeightSystem.boolValue = EditorGUILayout.ToggleLeft ("Enable Height System", _pUseRadarHeightSystem.boolValue, subHeaderStyle);
-				if (hudTarget.useRadarHeightSystem) {
-					GUILayout.Space (4); // SPACE
-					EditorGUILayout.Slider (_pRadarDistanceAbove, 1f, 100f, new GUIContent ("Min. Distance Above"));
-					EditorGUILayout.Slider (_pRadarDistanceBelow, 1f, 100f, new GUIContent ("Min. Distance Below"));
-					EditorGUILayout.PropertyField (_pShowRadarHeightGizmos, new GUIContent ("Show Debug Gizmos"));
-					if (hudTarget.showRadarHeightGizmos) {
-						EditorGUILayout.PropertyField (_pRadarHeightGizmoSize, new GUIContent ("> Gizmo Size"));
-						EditorGUILayout.PropertyField (_pRadarHeightGizmoColor, new GUIContent ("> Gizmo Color"));
-					}
-				}
-				EditorGUILayout.EndVertical ();
-				// CONTENT ENDOF
-			}
-			EditorGUILayout.EndToggleGroup ();
-			EditorGUILayout.EndVertical ();
-		}
+		EditorGUILayout.EndVertical();	
 
 		// COMPASS BAR SETTINGS
 		if (hudTarget.useCompassBar) {
@@ -239,59 +192,10 @@ public class HUDNavigationSystemEditor : HUDNavigationBaseEditor
 			EditorGUILayout.EndToggleGroup ();
 			EditorGUILayout.EndVertical ();
 		}
-
-		// MINIMAP SETTINGS
-		if (hudTarget.useMinimap) {
-			EditorGUILayout.BeginVertical (boxStyle);
-			_minimap_ = EditorGUILayout.BeginToggleGroup ("Minimap Settings", _minimap_);
-			if (_minimap_) {
-				GUILayout.Space (4); // SPACE
-				// CONTENT BEGIN
-				EditorGUILayout.PropertyField (_pMinimapProfile, new GUIContent ("Minimap Profile"));
-				if (hudTarget.minimapProfile != null) {
-					EditorGUILayout.PropertyField (_pMinimapMode);
-					EditorGUILayout.Slider (_pMinimapScale, .01f, 1f, "Minimap Scale");
-					EditorGUILayout.Slider (_pMinimapRadius, 1f, 500f, "Minimap Radius");
-					EditorGUILayout.PropertyField (_pShowMinimapBounds, new GUIContent ("Show Minimap Bounds"));
-					if (hudTarget.showMinimapBounds)
-						EditorGUILayout.PropertyField (_pMinimapBoundsGizmoColor, new GUIContent ("> Gizmo Color"));
-
-					// height system settings
-					GUILayout.Space (4); // SPACE
-					EditorGUILayout.BeginVertical (boxStyle);
-					_pUseMinimapHeightSystem.boolValue = EditorGUILayout.ToggleLeft ("Enable Height System", _pUseMinimapHeightSystem.boolValue, subHeaderStyle);
-					if (hudTarget.useMinimapHeightSystem) {
-						GUILayout.Space (4); // SPACE
-						EditorGUILayout.Slider (_pMinimapDistanceAbove, 1f, 100f, new GUIContent ("Min. Distance Above"));
-						EditorGUILayout.Slider (_pMinimapDistanceBelow, 1f, 100f, new GUIContent ("Min. Distance Below"));
-						EditorGUILayout.PropertyField (_pShowMinimapHeightGizmos, new GUIContent ("Show Debug Gizmos"));
-						if (hudTarget.showMinimapHeightGizmos) {
-							EditorGUILayout.PropertyField (_pMinimapHeightGizmoSize, new GUIContent ("> Gizmo Size"));
-							EditorGUILayout.PropertyField (_pMinimapHeightGizmoColor, new GUIContent ("> Gizmo Color"));
-						}
-					}
-					EditorGUILayout.EndVertical ();
-				}
-
-				GUILayout.Space (4); // SPACE
-
-				if (hudTarget.minimapProfile == null) {
-					// create profile button
-					if (GUILayout.Button ("Create New Profile", GUILayout.Height (20))) {
-						GameObject textureCreatorGO = new GameObject ("HNS TextureCreator");
-						textureCreatorGO.transform.position = Vector3.zero;
-						textureCreatorGO.AddComponent<HNSTextureCreator> ();
-						Selection.activeGameObject = textureCreatorGO;
-					}
-				}
-				// CONTENT ENDOF
-			}
-			EditorGUILayout.EndToggleGroup ();
-			EditorGUILayout.EndVertical ();
-		}
+		
 
 		// show/hide expand button
-		showExpandButton = hudTarget.useRadar || hudTarget.useCompassBar || hudTarget.useIndicators || hudTarget.useMinimap;
+		showExpandButton = hudTarget.useCompassBar || hudTarget.useIndicators;
 
 		// apply modified properties
 		serializedObject.ApplyModifiedProperties ();

@@ -21,11 +21,9 @@ namespace SickscoreGames.HUDNavigationSystem
 		}
 
 
-		#region Variables
-		public _RadarReferences Radar;
+		#region Variables	
 		public _CompassBarReferences CompassBar;
-		public _IndicatorReferences Indicator;
-		public _MinimapReferences Minimap;
+		public _IndicatorReferences Indicator;		
 
 		public float CompassBarCurrentDegrees { get; private set; }
 
@@ -58,9 +56,9 @@ namespace SickscoreGames.HUDNavigationSystem
 			if (_HUDNavigationSystem == null)
 				_HUDNavigationSystem = HUDNavigationSystem.Instance;
 
-			// dont destroy on load
-			if (_HUDNavigationSystem != null && _HUDNavigationSystem.KeepAliveOnLoad)
-				DontDestroyOnLoad (this.gameObject);
+			//// dont destroy on load
+			//if (_HUDNavigationSystem != null && _HUDNavigationSystem.KeepAliveOnLoad)
+			//	DontDestroyOnLoad (this.gameObject);
 		}
 
 
@@ -77,46 +75,7 @@ namespace SickscoreGames.HUDNavigationSystem
 			isEnabled = value;
 			this.gameObject.SetActive (value);
 		}
-		#endregion
-
-
-		#region Radar Methods
-		public void InitRadar ()
-		{
-			// check references
-			if (Radar.Panel == null || Radar.Radar == null || Radar.ElementContainer == null) {
-				ReferencesMissing ("Radar");
-				return;
-			}
-
-			// show radar
-			ShowRadar (true);
-		}
-
-
-		public void ShowRadar (bool value)
-		{
-			if (Radar.Panel != null)
-				Radar.Panel.gameObject.SetActive (value);
-		}
-
-
-		public void UpdateRadar (Transform rotationReference, RadarModes radarType)
-		{
-			// assign map / player indicator rotation
-			if (radarType == RadarModes.RotateRadar) {
-				// set radar rotation
-				Radar.Radar.transform.rotation = Quaternion.Euler (Radar.Panel.transform.eulerAngles.x, Radar.Panel.transform.eulerAngles.y, rotationReference.eulerAngles.y);
-				if (Radar.PlayerIndicator != null)
-					Radar.PlayerIndicator.transform.rotation = Radar.Panel.transform.rotation;
-			} else {
-				// set player indicator rotation
-				Radar.Radar.transform.rotation = Radar.Panel.transform.rotation;
-				if (Radar.PlayerIndicator != null)
-					Radar.PlayerIndicator.transform.rotation = Quaternion.Euler (Radar.Panel.transform.eulerAngles.x, Radar.Panel.transform.eulerAngles.y, -rotationReference.eulerAngles.y);
-			}
-		}
-		#endregion
+		#endregion	
 
 
 		#region Compass Bar Methods
@@ -175,110 +134,6 @@ namespace SickscoreGames.HUDNavigationSystem
 		#endregion
 
 
-		#region Minimap Methods
-		public void InitMinimap (HNSMapProfile profile)
-		{
-			// check references
-			if (Minimap.Panel == null || Minimap.MapMaskImage == null || Minimap.MapContainer == null || Minimap.ElementContainer == null) {
-				ReferencesMissing ("Minimap");
-				return;
-			}
-
-			// set minimap background
-			Minimap.MapMaskImage.color = profile.MapBackground;
-
-			// create minimap image gameobject
-			GameObject imageGO = new GameObject (profile.MapTexture.name);
-			imageGO.transform.SetParent (Minimap.MapContainer, false);
-
-			// setup minimap image component
-			Image image = imageGO.AddComponent<Image> ();
-			image.sprite = profile.MapTexture;
-			image.preserveAspect = true;
-			image.SetNativeSize ();
-
-			// create custom layers
-			if (profile.CustomLayers.Count > 0) {
-				int layerCount = 0;
-				foreach (CustomLayer layer in profile.CustomLayers.Reverse<CustomLayer> ()) {
-					if (layer.sprite == null)
-						continue;
-
-					// create layer image gameobject
-					GameObject layerGO = new GameObject (layer.name + "_Layer_" + layerCount++);
-					layerGO.transform.SetParent (Minimap.MapContainer, false);
-					layerGO.SetActive (layer.enabled);
-
-					// setup minimap image component
-					Image layerImage = layerGO.AddComponent<Image> ();
-					layerImage.sprite = layer.sprite;
-					layerImage.preserveAspect = true;
-					layerImage.SetNativeSize ();
-
-					// assign layer instance
-					layer.instance = layerGO;
-				}
-			}
-
-			// show minimap
-			ShowMinimap (true);
-		}
-
-
-		public void ShowMinimap (bool value)
-		{
-			if (Minimap.Panel != null)
-				Minimap.Panel.gameObject.SetActive (value);
-		}
-
-
-		public void UpdateMinimap (Transform rotationReference, MinimapModes minimapMode, Transform playerTransform, HNSMapProfile profile, float scale)
-		{
-			// assign map rotation
-			Quaternion identityRotation = Minimap.Panel.transform.rotation;
-			Quaternion mapRotation = identityRotation;
-			if (minimapMode == MinimapModes.RotateMinimap)
-				mapRotation = Quaternion.Euler (Minimap.Panel.transform.eulerAngles.x, Minimap.Panel.transform.eulerAngles.y, rotationReference.eulerAngles.y);
-
-			// set player indicator rotation
-			if (Minimap.PlayerIndicator != null) {
-				if (minimapMode == MinimapModes.RotateMinimap)
-					Minimap.PlayerIndicator.transform.rotation = identityRotation;
-				else
-                    Minimap.PlayerIndicator.localEulerAngles = new Vector3(0, 0, -playerTransform.localEulerAngles.y);
-               // Minimap.PlayerIndicator.transform.rotation = Quaternion.Euler (Minimap.Panel.transform.eulerAngles.x, Minimap.Panel.transform.eulerAngles.y, -rotationReference.eulerAngles.y);
-			}
-
-			// calculate map position
-			Vector2 unitScale = profile.GetMapUnitScale ();
-			Vector3 posOffset = profile.MapBounds.center - playerTransform.position;
-			Vector3 mapPos = new Vector3 (posOffset.x * unitScale.x, posOffset.z * unitScale.y, 0f) * scale;
-
-			// adjust map position when using minimap rotation mode
-			if (minimapMode == MinimapModes.RotateMinimap)
-				mapPos = playerTransform.MinimapRotationOffset (mapPos);
-
-			// set map position, rotation and scale
-			Minimap.MapContainer.localPosition = new Vector2 (mapPos.x, mapPos.y);
-			Minimap.MapContainer.rotation = mapRotation;
-			Minimap.MapContainer.localScale = new Vector3 (scale, scale, 1f);
-		}
-
-
-		/// <summary>
-		/// Sets the minimap profile. Useful when e.g. loading a new level
-		/// </summary>
-		/// <param name="profile">Profile.</param>
-		public void SetMinimapProfile (HNSMapProfile profile)
-		{
-			if (profile != null)
-				InitMinimap (profile);
-			else
-				ShowMinimap (false);
-		}
-		#endregion
-
-
 		#region Utility Methods
 		void ReferencesMissing (string feature)
 		{
@@ -289,15 +144,6 @@ namespace SickscoreGames.HUDNavigationSystem
 
 
 		#region Subclasses
-		[System.Serializable]
-		public class _RadarReferences
-		{
-			public RectTransform Panel;
-			public RectTransform Radar;
-			public RectTransform PlayerIndicator;
-			public RectTransform ElementContainer;
-		}
-
 
 		[System.Serializable]
 		public class _CompassBarReferences
@@ -313,18 +159,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		{
 			public RectTransform Panel;
 			public RectTransform ElementContainer;
-		}
-
-
-		[System.Serializable]
-		public class _MinimapReferences
-		{
-			public RectTransform Panel;
-			public Image MapMaskImage;
-			public RectTransform MapContainer;
-			public RectTransform PlayerIndicator;
-			public RectTransform ElementContainer;
-		}
+		}		
 		#endregion
 	}
 }

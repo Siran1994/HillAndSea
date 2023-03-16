@@ -2,6 +2,7 @@
 using UnityEngine.SceneManagement;
 using System.Diagnostics;
 using System.Collections;
+using UnityEngine.Events;
 
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
@@ -24,17 +25,18 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         LoadScene(1);
     }
 
-    public void LoadScene(int lv)
+    public void LoadScene(int lv, UnityAction<Scene, LoadSceneMode> action = null)
     {
-        StartCoroutine(LoadSceneAsync(lv));
+        StartCoroutine(LoadSceneAsync(lv, action));
     }
 
-    public IEnumerator LoadSceneAsync(int lv)
-    {       
+    public IEnumerator LoadSceneAsync(int lv, UnityAction<Scene, LoadSceneMode> action)
+    {
         sw.Reset();
         sw.Start();
         asyncOperation = SceneManager.LoadSceneAsync(lv);
         SceneManager.sceneLoaded += CallBack;
+        SceneManager.sceneLoaded += action;
         if (lv != 1)
         {
             loadingPanel.gameObject.SetActive(true);

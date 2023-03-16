@@ -12,10 +12,10 @@ public class AreaFall : MonoBehaviour
          {
              if (transform.name == AreaName)
              {
-                 SceneCtrl.Instance.Player.position = RestartPos.position;
-                 SceneCtrl.Instance.SunNode.localPosition = Vector3.zero;
-                 SceneCtrl.Instance.SunNode.localRotation = RestartPos.localRotation;
-                 SceneCtrl.Instance.characterController.enabled = true;
+                 PlayerCtrl.Instance.transform.parent.position = RestartPos.position;
+                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+                 PlayerCtrl.Instance.transform.localRotation = RestartPos.localRotation;
+                 PlayerCtrl.Instance.transform.GetComponent<CharacterController>().enabled = true;
                  PlayerCtrl.Instance.canMove = true;
 
                  GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),

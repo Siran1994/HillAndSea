@@ -8,11 +8,11 @@ public enum AIState
     Attack,//攻击
     Escape,//逃离
     ReadyToEscape,//准备逃离    
-    EscapeOver,
+    EscapeOver,//逃离完成
     Hurt,//受伤
     Die,//死亡
     Dizzy,//眩晕
-    FlyIdle,
+    FlyIdle,//飞停
     TakeOff,//下降
     Land,//着陆
     Move,//移动

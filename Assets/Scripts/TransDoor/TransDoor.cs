@@ -17,7 +17,7 @@ public class TransDoor : MonoBehaviour
             MusicManager.Instance.PlaySound(33);
             TimeManager.DelayCallBack(1.5f, delegate
              {
-                 SceneCtrl.Instance.Player.SetPositionAndRotation(TargetTrans.position + Vector3.up * 2f, Quaternion.identity);
+                 PlayerCtrl.Instance.transform.parent.SetPositionAndRotation(TargetTrans.position + Vector3.up * 2f, Quaternion.identity);
                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                  TimeManager.DelayCallBack(.5f, delegate
                   {

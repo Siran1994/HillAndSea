@@ -57,12 +57,7 @@ namespace SickscoreGames.HUDNavigationSystem
 			
 			// misc
 			this.Prefabs = element.Prefabs;
-
-			// radar settings
-			this.hideInRadar = element.hideInRadar;
-			this.ignoreRadarRadius = element.ignoreRadarRadius;
-			this.rotateWithGameObject = element.rotateWithGameObject;
-			this.useRadarHeightSystem = element.useRadarHeightSystem;
+			
 
 			// compass bar settings
 			this.hideInCompassBar = element.hideInCompassBar;
@@ -80,13 +75,7 @@ namespace SickscoreGames.HUDNavigationSystem
 			this.useIndicatorDistanceText = element.useIndicatorDistanceText;
 			this.showOffscreenIndicatorDistance = element.showOffscreenIndicatorDistance;
 			this.indicatorOnscreenDistanceTextFormat = element.indicatorOnscreenDistanceTextFormat;
-			this.indicatorOffscreenDistanceTextFormat = element.indicatorOffscreenDistanceTextFormat;
-
-			// minimap settings
-			this.hideInMinimap = element.hideInMinimap;
-			this.ignoreMinimapRadius = element.ignoreMinimapRadius;
-			this.rotateWithGameObjectMM = element.rotateWithGameObjectMM;
-			this.useMinimapHeightSystem = element.useMinimapHeightSystem;
+			this.indicatorOffscreenDistanceTextFormat = element.indicatorOffscreenDistanceTextFormat;			
 		}
 		#endregion
 	}

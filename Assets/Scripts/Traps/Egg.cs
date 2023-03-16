@@ -26,7 +26,7 @@ public class Egg : MonoBehaviour
 
     private void OnEnable()
     {
-        if (SceneCtrl.Instance.BigScene.activeInHierarchy == false && animator == null)
+        if (animator == null)
             Destroy(gameObject);
     }
     private void OnTriggerEnter(Collider other)

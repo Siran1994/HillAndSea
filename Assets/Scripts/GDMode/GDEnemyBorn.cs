@@ -83,7 +83,7 @@ public class GDEnemyBorn : MonoBehaviour
         GameManager.Instance.SetCanvasAlpha(0);
         BossCG.SetActive(true);//ÐÌÌì³ö³¡
         yield return new WaitForSeconds(6);
-        SceneCtrl.Instance.Player.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
+        PlayerCtrl.Instance.transform.parent.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
         PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
         CameraCtrl.Instance.Follow.CameraDistance = 40f;
         CameraCtrl.Instance.Follow.ShoulderOffset.y = 12f;

@@ -211,6 +211,10 @@ public sealed class bl_MiniMap : MonoBehaviour
     private void Start()
     {
         if (ActiveMiniMap == null) ActiveMiniMap = this;
+        if (m_Target == null)
+        {
+            m_Target = PlayerCtrl.Instance.FindChild("PlayerCameraRoot").gameObject;
+        }
     }
 
     /// <summary>

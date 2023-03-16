@@ -13,7 +13,7 @@ public class LvTips : MonoBehaviour
         ShowLvTips(PlayerTable.Instance.lv);
         BossRoomBtn.onClick.AddListener(delegate
         {
-            if (SceneCtrl.Instance.BigScene.activeInHierarchy)
+            if (/*SceneCtrl.Instance.BigScene.activeInHierarchy*/true)
             {
                 GameManager.Instance.challengePanel.gameObject.SetActive(true);
                 GameManager.Instance.challengePanel.OpenChallengePanel();

@@ -706,7 +706,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 500, y: -207}
+  m_AnchoredPosition: {x: 232, y: -212.5}
   m_SizeDelta: {x: 252, y: 294}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &91892177
@@ -2225,7 +2225,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1550, y: -207}
+  m_AnchoredPosition: {x: 1324, y: -212.5}
   m_SizeDelta: {x: 252, y: 294}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &678222433
@@ -2405,7 +2405,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 850, y: -207}
+  m_AnchoredPosition: {x: 596, y: -212.5}
   m_SizeDelta: {x: 252, y: 294}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &729646297
@@ -2669,14 +2669,8 @@ MonoBehaviour:
   LuckyGetPanel: {fileID: 215478950}
   StartHatchBtn: {fileID: 1787223266}
   LuckyGetEggImg: {fileID: 1169619010}
-  EggSprites:
-  - {fileID: 21300000, guid: 7d434faa08103194cade69e79d908e13, type: 3}
-  - {fileID: 21300000, guid: 13e3322aa20a82d4ca069e8dd674b36c, type: 3}
-  - {fileID: 21300000, guid: 8e8c8f1c74b24ed4db2e593b3e412fea, type: 3}
-  - {fileID: 21300000, guid: b72298d1e12dc3a43812b56afb4736da, type: 3}
-  - {fileID: 21300000, guid: 2b06e0427954566498e2f95021f7b169, type: 3}
-  ModelNode: {fileID: 44533047835600388}
   audioSource: {fileID: 854205902}
+  ModelNode: {fileID: 44533047835600388}
 --- !u!82 &854205902
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3838,7 +3832,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1900, y: -207}
+  m_AnchoredPosition: {x: 1688, y: -212.5}
   m_SizeDelta: {x: 252, y: 294}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1296294285
@@ -4404,7 +4398,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1200, y: -207}
+  m_AnchoredPosition: {x: 960, y: -212.5}
   m_SizeDelta: {x: 252, y: 294}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1604326545
@@ -4816,6 +4810,7 @@ GameObject:
   - component: {fileID: 1658264291}
   - component: {fileID: 1658264293}
   - component: {fileID: 1658264292}
+  - component: {fileID: 1658264294}
   m_Layer: 5
   m_Name: LuckyDraw
   m_TagString: Untagged
@@ -4885,6 +4880,32 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1658264290}
   m_CullTransparentMesh: 1
+--- !u!114 &1658264294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658264290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 50
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: -100
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!4 &1690907142 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4079472497763648826, guid: 77f0e3ffabedd6546933eeda97897678, type: 3}

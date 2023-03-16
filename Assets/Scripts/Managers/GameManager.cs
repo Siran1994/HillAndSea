@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public bool isGetDropSkill = false;
     // 自定义变量
     public static bool BackFromBoss = true;
+    [HideInInspector]
     public EventSystem eventSystem; 
     private void Awake()
     {
@@ -50,12 +51,17 @@ public class GameManager : MonoBehaviour
     //所有的画布
     public CanvasGroup[] canvasGroups;
     // 二级弹窗公用界面
-    public Popup _Popup;   
+    public Popup _Popup;
+
+    [Header("巨龙警告")]
+    public Image DragonWarning;
+
+    [Header("buff表")]
+    public BuffTable buffTable;
 
     private void Init()
     {
         ADManager._instance.onEvent("enterGameInterface");
-
         bookPanel.gameObject.SetActive(false);     
         LosePanel.SetActive(false);       
         BossFightPanel.gameObject.SetActive(false);

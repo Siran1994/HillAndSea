@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75691fe4a49db4a21986bd2b7ebe85e1, type: 3}
   m_Name: BuiltShaders
   m_EditorClassIdentifier: 
-  creationDateTicks: 638140697349367630
+  creationDateTicks: 638144039118926168
   shaders:
   - name: Stylized Powerups/Unlit Simple
     simpleName: Unlit Simple
@@ -215,6 +215,12 @@ MonoBehaviour:
       includeInBuild: 1
       includeInVariant: 0
     - keyword: VERTEXLIGHT_ON
+      includeInBuild: 1
+      includeInVariant: 0
+    - keyword: _PARALLAXMAP
+      includeInBuild: 1
+      includeInVariant: 0
+    - keyword: _DETAIL_MULX2
       includeInBuild: 1
       includeInVariant: 0
     isInternal: 1
@@ -3314,5 +3320,41 @@ MonoBehaviour:
     isReadOnly: 0
     variants: []
     path: "Assets/Modules/3.ScreenEffect(\u5C4F\u5E55\u7279\u6548)/Resources/CameraPlay_Hit.shader"
+  - name: Nature/Tree Soft Occlusion Leaves
+    simpleName: Tree Soft Occlusion Leaves
+    isExpanded: 0
+    includeInBuild: 1
+    keywords:
+    - keyword: SHADOWS_DEPTH
+      includeInBuild: 1
+      includeInVariant: 0
+    - keyword: SHADOWS_CUBE
+      includeInBuild: 1
+      includeInVariant: 0
+    - keyword: POINT
+      includeInBuild: 1
+      includeInVariant: 0
+    - keyword: SPOT
+      includeInBuild: 1
+      includeInVariant: 0
+    isInternal: 1
+    isReadOnly: 0
+    variants: []
+    path: Resources/unity_builtin_extra
+  - name: Nature/Tree Soft Occlusion Bark
+    simpleName: Tree Soft Occlusion Bark
+    isExpanded: 0
+    includeInBuild: 1
+    keywords:
+    - keyword: SHADOWS_DEPTH
+      includeInBuild: 1
+      includeInVariant: 0
+    - keyword: SHADOWS_CUBE
+      includeInBuild: 1
+      includeInVariant: 0
+    isInternal: 1
+    isReadOnly: 0
+    variants: []
+    path: Resources/unity_builtin_extra
   sortType: 2
   hideReadOnlyShaders: 0

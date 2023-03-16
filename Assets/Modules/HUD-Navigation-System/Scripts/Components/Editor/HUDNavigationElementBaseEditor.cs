@@ -1,9 +1,4 @@
-﻿using System.Linq;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.Serialization;
+﻿using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -32,12 +27,12 @@ public class HUDNavigationElementBaseEditor : HUDNavigationBaseEditor
 
 		// cache serialized properties
 		SerializedProperty _pPrefabs = serializedObject.FindProperty ("Prefabs");
-		SerializedProperty _pRadarPrefab = _pPrefabs.FindPropertyRelative ("RadarPrefab");
+	
 		SerializedProperty _pCompassBarPrefab = _pPrefabs.FindPropertyRelative ("CompassBarPrefab");
 		SerializedProperty _pIndicatorPrefab = _pPrefabs.FindPropertyRelative ("IndicatorPrefab");
-		SerializedProperty _pMinimapPrefab = _pPrefabs.FindPropertyRelative ("MinimapPrefab");
+		
 
-		SerializedProperty _pHideInRadar = serializedObject.FindProperty ("hideInRadar");
+		
 		SerializedProperty _pIgnoreRadarRadius = serializedObject.FindProperty ("ignoreRadarRadius");
 		SerializedProperty _pRotateWithGameObject = serializedObject.FindProperty ("rotateWithGameObject");
 		SerializedProperty _pUseRadarHeightSystem = serializedObject.FindProperty ("useRadarHeightSystem");
@@ -56,12 +51,7 @@ public class HUDNavigationElementBaseEditor : HUDNavigationBaseEditor
 		SerializedProperty _pUseIndicatorDistanceText = serializedObject.FindProperty ("useIndicatorDistanceText");
 		SerializedProperty _pShowOffscreenIndicatorDistance = serializedObject.FindProperty ("showOffscreenIndicatorDistance");
 		SerializedProperty _pIndicatorOnscreenDistanceTextFormat = serializedObject.FindProperty ("indicatorOnscreenDistanceTextFormat");
-		SerializedProperty _pIndicatorOffscreenDistanceTextFormat = serializedObject.FindProperty ("indicatorOffscreenDistanceTextFormat");
-
-		SerializedProperty _pHideInMinimap = serializedObject.FindProperty ("hideInMinimap");
-		SerializedProperty _pIgnoreMinimapRadius = serializedObject.FindProperty ("ignoreMinimapRadius");
-		SerializedProperty _pRotateWithGameObjectMM = serializedObject.FindProperty ("rotateWithGameObjectMM");
-		SerializedProperty _pUseMinimapHeightSystem = serializedObject.FindProperty ("useMinimapHeightSystem");
+		SerializedProperty _pIndicatorOffscreenDistanceTextFormat = serializedObject.FindProperty ("indicatorOffscreenDistanceTextFormat");	
 
 		// render child content
 		OnChildInspectorGUI ();
@@ -69,66 +59,12 @@ public class HUDNavigationElementBaseEditor : HUDNavigationBaseEditor
 		// hide if settings asset is used
 		if (!_hideSettings) {
 			// PREFABS
-			EditorGUILayout.BeginVertical (boxStyle);
-			EditorGUILayout.PropertyField (_pRadarPrefab, new GUIContent ("Radar Prefab", "Assign a radar prefab, if you want to use this feature."));
+			EditorGUILayout.BeginVertical (boxStyle);		
 			EditorGUILayout.PropertyField (_pCompassBarPrefab, new GUIContent ("CompassBar Prefab", "Assign a compass bar prefab, if you want to use this feature."));
-			EditorGUILayout.PropertyField (_pIndicatorPrefab, new GUIContent ("Indicator Prefab", "Assign an indicator prefab, if you want to use this feature."));
-			EditorGUILayout.PropertyField (_pMinimapPrefab, new GUIContent ("Minimap Prefab", "Assign a minimap prefab, if you want to use this feature."));
+			EditorGUILayout.PropertyField (_pIndicatorPrefab, new GUIContent ("Indicator Prefab", "Assign an indicator prefab, if you want to use this feature."));		
 			EditorGUILayout.EndVertical ();
 
-			GUILayout.Space (8); // SPACE
-
-			// RADAR SETTINGS
-			if (_pRadarPrefab.objectReferenceValue != null) {
-				SerializedObject _sRadarObject = new SerializedObject (_pRadarPrefab.objectReferenceValue);
-
-				EditorGUILayout.BeginVertical (boxStyle);
-				_radar_ = EditorGUILayout.BeginToggleGroup ("Radar Settings", _radar_);
-				if (_radar_) {
-					GUILayout.Space (4); // SPACE
-					// CONTENT BEGIN
-					EditorGUILayout.PropertyField (_pHideInRadar, new GUIContent ("Hide In Radar", "If enabled, this element will be hidden within the radar."));
-					EditorGUILayout.PropertyField (_pIgnoreRadarRadius, new GUIContent ("Ignore Radius", "Enable, if this element should always be visible within the radar. Useful for e.g. quest markers."));
-					EditorGUILayout.PropertyField (_pRotateWithGameObject, new GUIContent ("Rotate With GameObject", "If enabled, this element will rotate within the radar depending on it's gameobject's rotation."));
-
-					// height system settings
-					GUILayout.Space (4); // SPACE
-					EditorGUILayout.BeginVertical (boxStyle);
-					_pUseRadarHeightSystem.boolValue = EditorGUILayout.ToggleLeft (new GUIContent ("Enable Height System", "Enable if you want to use the height system on this element."), _pUseRadarHeightSystem.boolValue, subHeaderStyle);
-					if (_pUseRadarHeightSystem.boolValue) {
-						if (hudNavigationSystem != null && !hudNavigationSystem.useRadarHeightSystem) {
-							GUILayout.Space (4); // SPACE
-							EditorGUILayout.HelpBox ("The Height System is deactivated!\nEnable this feature on the HUDNavigationSystem component.", MessageType.Warning);
-						}
-						if (_pRadarPrefab.objectReferenceValue == null) {
-							GUILayout.Space (4); // SPACE
-							EditorGUILayout.HelpBox ("Radar Prefab is missing!", MessageType.Error);
-						} else {
-							if (_sRadarObject.FindProperty ("ArrowAbove") == null) {
-								GUILayout.Space (4); // SPACE
-								EditorGUILayout.HelpBox ("Radar Prefab has no ArrowAbove reference assigned!", MessageType.Warning);
-							}
-							if (_sRadarObject.FindProperty ("ArrowBelow") == null) {
-								GUILayout.Space (4); // SPACE
-								EditorGUILayout.HelpBox ("Radar Prefab has no ArrowBelow reference assigned!", MessageType.Warning);
-							}
-						}
-					}
-					EditorGUILayout.EndVertical ();
-
-					if (showHelpboxes) {
-						if (_pHideInRadar.boolValue)
-							EditorGUILayout.HelpBox ("Element will be hidden within the radar.", MessageType.Info);
-						if (_pIgnoreRadarRadius.boolValue)
-							EditorGUILayout.HelpBox ("The element will always be rendered within the radar, independent of the actual distance.", MessageType.Info);
-						if (_pRotateWithGameObject.boolValue)
-							EditorGUILayout.HelpBox ("Element within the radar will rotate depending on it's gameobject's rotation.", MessageType.Info);
-					}
-					// CONTENT ENDOF
-				}
-				EditorGUILayout.EndToggleGroup ();
-				EditorGUILayout.EndVertical ();
-			}
+			GUILayout.Space (8); // SPACE		
 
 			// COMPASS BAR SETTINGS
 			if (_pCompassBarPrefab.objectReferenceValue != null) {
@@ -229,58 +165,7 @@ public class HUDNavigationElementBaseEditor : HUDNavigationBaseEditor
 				EditorGUILayout.EndToggleGroup ();
 				EditorGUILayout.EndVertical ();
 			}
-
-			// MINIMAP SETTINGS
-			if (_pMinimapPrefab.objectReferenceValue != null) {
-				SerializedObject _sMinimapObject = new SerializedObject (_pMinimapPrefab.objectReferenceValue);
-
-				EditorGUILayout.BeginVertical (boxStyle);
-				_minimap_ = EditorGUILayout.BeginToggleGroup ("Minimap Settings", _minimap_);
-				if (_minimap_) {
-					GUILayout.Space (4); // SPACE
-					// CONTENT BEGIN
-					EditorGUILayout.PropertyField (_pHideInMinimap, new GUIContent ("Hide In Minimap", "If enabled, this element will be hidden within the minimap."));
-					EditorGUILayout.PropertyField (_pIgnoreMinimapRadius, new GUIContent ("Ignore Radius", "Enable, if this element should always be visible within the minimap. Useful for e.g. quest markers."));
-					EditorGUILayout.PropertyField (_pRotateWithGameObjectMM, new GUIContent ("Rotate With GameObject", "If enabled, this element will rotate within the minimap depending on it's gameobject's rotation."));
-
-					// height system settings
-					GUILayout.Space (4); // SPACE
-					EditorGUILayout.BeginVertical (boxStyle);
-					_pUseMinimapHeightSystem.boolValue = EditorGUILayout.ToggleLeft (new GUIContent ("Enable Height System", "Enable if you want to use the height system on this element."), _pUseMinimapHeightSystem.boolValue, subHeaderStyle);
-					if (_pUseMinimapHeightSystem.boolValue) {
-						if (hudNavigationSystem != null && !hudNavigationSystem.useMinimapHeightSystem) {
-							GUILayout.Space (4); // SPACE
-							EditorGUILayout.HelpBox ("The Height System is deactivated!\nEnable this feature on the HUDNavigationSystem component.", MessageType.Warning);
-						}
-						if (_pMinimapPrefab.objectReferenceValue == null) {
-							GUILayout.Space (4); // SPACE
-							EditorGUILayout.HelpBox ("Minimap Prefab is missing!", MessageType.Error);
-						} else {
-							if (_sMinimapObject.FindProperty ("ArrowAbove") == null) {
-								GUILayout.Space (4); // SPACE
-								EditorGUILayout.HelpBox ("Minimap Prefab has no ArrowAbove reference assigned!", MessageType.Warning);
-							}
-							if (_sMinimapObject.FindProperty ("ArrowBelow") == null) {
-								GUILayout.Space (4); // SPACE
-								EditorGUILayout.HelpBox ("Minimap Prefab has no ArrowBelow reference assigned!", MessageType.Warning);
-							}
-						}
-					}
-					EditorGUILayout.EndVertical ();
-
-					if (showHelpboxes) {
-						if (_pHideInMinimap.boolValue)
-							EditorGUILayout.HelpBox ("Element will be hidden within the minimap.", MessageType.Info);
-						if (_pIgnoreMinimapRadius.boolValue)
-							EditorGUILayout.HelpBox ("The element will always be rendered within the minimap, independent of the actual distance.", MessageType.Info);
-						if (_pRotateWithGameObjectMM.boolValue)
-							EditorGUILayout.HelpBox ("Element within the minimap will rotate depending on it's gameobject's rotation.", MessageType.Info);
-					}
-					// CONTENT ENDOF
-				}
-				EditorGUILayout.EndToggleGroup ();
-				EditorGUILayout.EndVertical ();
-			}
+			
 		}
 
 		// render child end content

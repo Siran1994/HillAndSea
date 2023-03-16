@@ -12,7 +12,7 @@ public class SkillIndicator : MonoBehaviour
 
     private void Start()
     {       
-        nearObj = SceneCtrl.Instance.SunNode.gameObject;
+        nearObj = PlayerCtrl.Instance.transform.gameObject;
         projector =transform.GetChild(0).GetComponent<Projector>();
     }
     private void OnEnable()
@@ -74,15 +74,15 @@ public class SkillIndicator : MonoBehaviour
                     targetAI.ang = 0;
                     targetAI.SetBossState(AIState.Chase);
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                        BuffManager.Instance.buffTable.SetBuff(BuffType.中毒, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                        GameManager.Instance.buffTable.SetBuff(BuffType.中毒, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                     break;
                 case EnemyType.血猿:
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                        BuffManager.Instance.buffTable.SetBuff(BuffType.眩晕, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                        GameManager.Instance.buffTable.SetBuff(BuffType.眩晕, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                     break;
                 case EnemyType.火龙:
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                        BuffManager.Instance.buffTable.SetBuff(BuffType.烧灼, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                        GameManager.Instance.buffTable.SetBuff(BuffType.烧灼, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                     break;
             }
         }

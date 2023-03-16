@@ -1,8 +1,5 @@
-﻿using System.Linq;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -28,7 +25,7 @@ namespace SickscoreGames.HUDNavigationSystem
 		#region Variables
 		public List<Configuration> Configurations;
 
-		private HUDNavigationSystem _HUDNavigationSystem;
+		HUDNavigationSystem _HUDNavigationSystem;
 		#endregion
 
 
@@ -64,8 +61,8 @@ namespace SickscoreGames.HUDNavigationSystem
 				_HUDNavigationSystem = HUDNavigationSystem.Instance;
 
             // dont destroy on load
-			if (_HUDNavigationSystem != null && _HUDNavigationSystem.KeepAliveOnLoad)
-				DontDestroyOnLoad (this.gameObject);
+			//if (_HUDNavigationSystem != null && _HUDNavigationSystem.KeepAliveOnLoad)
+			//	DontDestroyOnLoad (this.gameObject);
 		}
 		#endregion
 
@@ -73,36 +70,39 @@ namespace SickscoreGames.HUDNavigationSystem
 		#region Utility Methods
 		void OnSceneChanged (Scene scene, Scene nextScene)
 		{
-			// return if no configuration is assigned
-			if (Configurations.Count <= 0) {
+            // check/assign references
+            if (_HUDNavigationSystem == null)
+            {
+                _HUDNavigationSystem = HUDNavigationSystem.Instance;
+                if (_HUDNavigationSystem == null)
+                {
+                    Debug.LogError("[HNS SceneManager] HUDNavigationSystem not found in scene!");
+                    this.enabled = false;
+                    return;
+                }
+            }
+
+            if (scene.name != "Init" && scene.name != "Main")
+            {
+                // enable/disable HNS within this scene
+                _HUDNavigationSystem.EnableSystem(true);
+            }
+            else
+            {
+                // enable/disable HNS within this scene
+                _HUDNavigationSystem.EnableSystem(false);
+            }
+
+            // return if no configuration is assigned
+            if (Configurations.Count <= 0) {
 				Debug.LogWarning("[HNS SceneManager] Could't find any scene configuration!");
 				return;
 			}
-
-			// get configuration matching currently active scene
-			Configuration config = Configurations.Where (c => c._Scene != null && c._Config != null && c._Scene.path.Equals (nextScene.path)).FirstOrDefault ();
-			HNSSceneConfiguration sceneConfig = config._Config;
-			if (sceneConfig == null && !config._DisabledInScene) {
-				Debug.Log("[HNS SceneManager] Configuration is missing for current scene!");
-				return;
-			}
-
-			// check/assign references
-			if (_HUDNavigationSystem == null) {
-				_HUDNavigationSystem = HUDNavigationSystem.Instance;
-				if (_HUDNavigationSystem == null) {
-					Debug.LogError ("[HNS SceneManager] HUDNavigationSystem not found in scene!");
-					this.enabled = false;
-					return;
-				}
-			}
-
-			// enable/disable HNS within this scene
-			_HUDNavigationSystem.EnableSystem (!config._DisabledInScene);
+			
 
 			// apply configuration
-			if (sceneConfig != null)
-				_HUDNavigationSystem.ApplySceneConfiguration (sceneConfig);
+			if (Configurations[0]._Config != null)
+				_HUDNavigationSystem.ApplySceneConfiguration (Configurations[0]._Config);
 		}
 		#endregion
 	}
@@ -111,9 +111,7 @@ namespace SickscoreGames.HUDNavigationSystem
 	#region Subclasses
 	[System.Serializable]
 	public struct Configuration
-	{
-		public HNSSceneAsset _Scene;
-		public bool _DisabledInScene;
+	{		
 		public HNSSceneConfiguration _Config;
 	}
 	#endregion

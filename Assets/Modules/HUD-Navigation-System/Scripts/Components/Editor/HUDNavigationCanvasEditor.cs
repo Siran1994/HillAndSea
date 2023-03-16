@@ -14,7 +14,7 @@ public class HUDNavigationCanvasEditor : HUDNavigationBaseEditor
 {
 	#region Variables
 	protected HUDNavigationCanvas hudTarget;
-	private bool _radar_, _compassBar_, _indicator_, _minimap_;
+	private bool _compassBar_, _indicator_;
 	private bool _hasMissingReferences = true;
 	#endregion
 
@@ -35,18 +35,10 @@ public class HUDNavigationCanvasEditor : HUDNavigationBaseEditor
 		// update serialized object
 		serializedObject.Update ();
 
-		// cache serialized properties
-		SerializedProperty _pRadar = serializedObject.FindProperty ("Radar");
+		// cache serialized properties		
 		SerializedProperty _pCompassBar = serializedObject.FindProperty ("CompassBar");
 		SerializedProperty _pIndicator = serializedObject.FindProperty ("Indicator");
-		SerializedProperty _pMinimap = serializedObject.FindProperty ("Minimap");
-
-		// radar references
-		EditorGUILayout.BeginVertical (boxStyle);
-		_radar_ = EditorGUILayout.BeginToggleGroup ("Radar References", _radar_);
-		DrawReferences (_pRadar, _radar_);
-		EditorGUILayout.EndToggleGroup ();
-		EditorGUILayout.EndVertical ();
+		
 
 		GUILayout.Space (2); // SPACE
 
@@ -65,13 +57,7 @@ public class HUDNavigationCanvasEditor : HUDNavigationBaseEditor
 		DrawReferences (_pIndicator, _indicator_);
 		EditorGUILayout.EndToggleGroup ();
 		EditorGUILayout.EndVertical ();
-
-		// minimap references
-		EditorGUILayout.BeginVertical (boxStyle);
-		_minimap_ = EditorGUILayout.BeginToggleGroup ("Minimap References", _minimap_);
-		DrawReferences (_pMinimap, _minimap_);
-		EditorGUILayout.EndToggleGroup ();
-		EditorGUILayout.EndVertical ();
+	
 
 		// check for missing references
 		if (_hasMissingReferences)
@@ -86,8 +72,8 @@ public class HUDNavigationCanvasEditor : HUDNavigationBaseEditor
 	protected override void OnExpandSettings (bool value)
 	{
 		base.OnExpandSettings (value);
-		_radar_ = _compassBar_ = _indicator_ = _minimap_ = value;
-	}
+        _compassBar_ = _indicator_ = value;
+    }
 	#endregion
 
 

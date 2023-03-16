@@ -98,11 +98,10 @@ public class PlayerCtrl : MonoBehaviour
             PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale; 
             transform.localScale = Vector3.one;
         }
-        if (SceneCtrl.Instance.BigScene.activeInHierarchy)
-        {
-            transform.position = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).position;
-            transform.rotation = SceneCtrl.Instance.GetBornPoint(PlayerTable.Instance.lv).rotation;
-        }
+        //副本起始点
+        transform.position = SceneCtrl.Instance.SceneStartPos.position;
+        transform.rotation = SceneCtrl.Instance.SceneStartPos.rotation;
+
         CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
         #region 吃鸡模式
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>

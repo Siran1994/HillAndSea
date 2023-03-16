@@ -54,7 +54,7 @@ public class BaseAi : MonoBehaviour
         hpPanel = GetComponentInChildren<HeadHPPanel>();
         TryGetComponent(out navMeshAgent);
         TryGetComponent(out anim);
-        player = SceneCtrl.Instance.SunNode.gameObject;
+        player = PlayerCtrl.Instance.transform.gameObject;
     }
     public Vector3 GetRandomPos(int range)//获取随机点位
     {

@@ -1,12 +1,5 @@
-﻿using System;
-using System.Linq;
-using System.Reflection;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.Events;
-using SickscoreGames;
 
 namespace SickscoreGames.HUDNavigationSystem
 {
@@ -54,14 +47,6 @@ namespace SickscoreGames.HUDNavigationSystem
 			return markerPos;
 		}
 
-
-		public static float GetIconRadius (this HUDNavigationElement element, NavigationElementType elementType)
-		{
-			float radius = (elementType == NavigationElementType.Radar) ? element.Radar.PrefabRect.sizeDelta.x : element.Minimap.PrefabRect.sizeDelta.x;
-			return radius / 2f;
-		}
-
-
 		public static bool IsVisibleOnScreen (this HUDNavigationElement element, Vector3 screenPos)
 		{
 			return screenPos.z > 0 && screenPos.x > 0 && screenPos.x < Screen.width && screenPos.y > 0 && screenPos.y < Screen.height;
@@ -70,13 +55,10 @@ namespace SickscoreGames.HUDNavigationSystem
 
 		public static void SetMarkerPosition (this HUDNavigationElement element, NavigationElementType elementType, Vector3 markerPos, RectTransform parentRect = null)
 		{
-			// set marker position
-			if (elementType == NavigationElementType.Radar)
-				element.Radar.transform.localPosition = markerPos;
-			else if (elementType == NavigationElementType.CompassBar)
+			// set marker position			
+			 if (elementType == NavigationElementType.CompassBar)
 				element.CompassBar.transform.position = new Vector3 (markerPos.x + parentRect.localPosition.x, parentRect.position.y, 0f);
-			else if (elementType == NavigationElementType.Minimap)
-				element.Minimap.transform.localPosition = markerPos;
+			
 		}
 
 
@@ -85,15 +67,10 @@ namespace SickscoreGames.HUDNavigationSystem
 			// get marker gameobject
 			GameObject markerGO = null;
 			switch (elementType) {
-				case NavigationElementType.Radar:
-					markerGO = element.Radar.gameObject;
-					break;
+				
 				case NavigationElementType.CompassBar:
 					markerGO = element.CompassBar.gameObject;
-					break;
-				case NavigationElementType.Minimap:
-					markerGO = element.Minimap.gameObject;
-					break;
+					break;			
 				default:
 					break;
 			}
@@ -113,31 +90,7 @@ namespace SickscoreGames.HUDNavigationSystem
 				}
 			}
 		}
-		#endregion
-
-
-		#region Radar Extension Methods
-		public static void ShowRadarAboveArrow (this HUDNavigationElement element, bool value)
-		{
-			if (element.Radar.ArrowAbove == null)
-				return;
-
-			// only update if value has changed
-			if (value != element.Radar.ArrowAbove.gameObject.activeSelf)
-				element.Radar.ArrowAbove.gameObject.SetActive (value);
-		}
-
-
-		public static void ShowRadarBelowArrow (this HUDNavigationElement element, bool value)
-		{
-			if (element.Radar.ArrowBelow == null)
-				return;
-
-			// only update if value has changed
-			if (value != element.Radar.ArrowBelow.gameObject.activeSelf)
-				element.Radar.ArrowBelow.gameObject.SetActive (value);
-		}
-		#endregion
+		#endregion	
 
 
 		#region CompassBar Extension Methods
@@ -245,38 +198,6 @@ namespace SickscoreGames.HUDNavigationSystem
 			// set indicator fade
 			float fade = (distance - 1f) / (fadeRadius - 1f);
 			element.Indicator.PrefabCanvasGroup.alpha = Mathf.Lerp (1f * minFade, 1f, Mathf.Clamp01 (fade));
-		}
-		#endregion
-
-
-		#region Minimap Extension Methods
-		public static Vector3 MinimapRotationOffset (this Transform _transform, Vector3 position)
-		{
-			Vector2 offset = position.x * new Vector2 (_transform.right.x, -_transform.right.z);
-			offset += position.y * new Vector2 (-_transform.forward.x, _transform.forward.z);
-			return offset;
-		}
-
-
-		public static void ShowMinimapAboveArrow (this HUDNavigationElement element, bool value)
-		{
-			if (element.Minimap.ArrowAbove == null)
-				return;
-
-			// only update if value has changed
-			if (value != element.Minimap.ArrowAbove.gameObject.activeSelf)
-				element.Minimap.ArrowAbove.gameObject.SetActive (value);
-		}
-
-
-		public static void ShowMinimapBelowArrow (this HUDNavigationElement element, bool value)
-		{
-			if (element.Minimap.ArrowBelow == null)
-				return;
-
-			// only update if value has changed
-			if (value != element.Minimap.ArrowBelow.gameObject.activeSelf)
-				element.Minimap.ArrowBelow.gameObject.SetActive (value);
 		}
 		#endregion
 

@@ -1,60 +1,33 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
 public class SceneCtrl : MonoBehaviour
 {
     public static SceneCtrl Instance;
 
-    [Header("玩家")]
-    public Transform Player;
-    public Transform SunNode;
-    public CharacterController characterController;
-
-    [Header("场景副本")]
-    public GameObject BigScene;    //大世界场景
-    public GameObject DesertScene; //巨蝎场景
-    public GameObject ForestScene; //巨猿场景
-    public GameObject VolcanoScene;//火龙场景
-    public GameObject SeaScene;   //巨鲲场景
-    public GameObject FoxScene;  //九尾场景
-    public GameObject GAndDScene;//神魔场景
-    public GameObject SkyScene;  //天宫场景
-    public GameObject TreeBossScene;//树精Boss场景
-
+    [Header("场景起始点")]
+    public Transform SceneStartPos;
     [Header("副本传送门")]
-    public GameObject DesertSceneDoor;
-    public GameObject ForestSceneDoor;
-    public GameObject VolcanoSceneDoor;
-    public GameObject SeaSceneDoor;
-    public GameObject FoxSceneDoor;
-    public GameObject GandDSceneDoor;
-    public GameObject SkySceneDoor;
-    public GameObject TreeBossSceneDoor;
-
-    [Header("副本场景起点(Boos房落脚点)")]
-    public Transform DesertStartPos;
-    public Transform ForestStartPos;
-    public Transform VolcanoStartPos;
-    public Transform SeaStartPos;
-    public Transform FoxStartPos;
-    public Transform GandDStartPos;
-    public Transform SkyStartPos;
-    public Transform TreeBossStartPos;
-
-    public GameObject GDSceneToBigSceneDoor;
-
+    public GameObject NextSceneDoor;
     [Header("场景天空盒")]
-    public Skybox skybox;
-    public Material[] skyboxMate;
+    [HideInInspector]
+    public Material skyboxMat;  
     public Light dirLight;
     float v = 176f;
     float Speed = 0.5f;
+
     private void Awake()
     {
-        Instance = this;       
+        Instance = this; 
     }
     private void Start()
     {
-        InitData();
+        skyboxMat = RenderSettings.skybox;
+        skyboxMat.SetFloat("_Exposure", 1);
+        dirLight.color = new Color(1, 1, 1);
+        skyboxMat.SetFloat("_Rotation", v);
+       // InitScene();
         //巨龙降临事件
         Messenger.AddListener("BossComing", delegate
         {
@@ -65,10 +38,10 @@ public class SceneCtrl : MonoBehaviour
 
                 MyTools.DoTweenTo(1, 0.3f, 3, (float v) =>
                 {
-                    skybox.material.SetFloat("_Exposure", v);
+                    skyboxMat.SetFloat("_Exposure", v);
                 }, delegate
                 {
-                    skybox.material.SetFloat("_Exposure", 0.3f);
+                    skyboxMat.SetFloat("_Exposure", 0.3f);
                     MusicManager.Instance.PlaySound(18);
                 });
 
@@ -81,10 +54,10 @@ public class SceneCtrl : MonoBehaviour
                     MusicManager.Instance.PlaySound(18);
                     MyTools.DoTweenTo(0.3f, 1, 3, (float v) =>
                     {
-                        skybox.material.SetFloat("_Exposure", v);
+                        skyboxMat.SetFloat("_Exposure", v);
                     }, delegate
                     {
-                        skybox.material.SetFloat("_Exposure", 1);
+                        skyboxMat.SetFloat("_Exposure", 1);
                     });
 
                     dirLight.DOColor(new Color(1, 1, 1), 3);
@@ -101,205 +74,114 @@ public class SceneCtrl : MonoBehaviour
         v += Time.fixedDeltaTime * Speed;
         if (v >= 360)
             v = 0;
-        skybox.material.SetFloat("_Rotation", v);
-    }
-    private void InitData()
-    {
-        skybox.material.SetFloat("_Exposure", 1);
-        dirLight.color = new Color(1, 1, 1);
-        skybox.material.SetFloat("_Rotation", v);
-        InitScene(true);
-        TimeManager.DelayCallBack(2, delegate
-        {
-            MusicManager.Instance.PlayMusic(1, 0);
-        });
+        skyboxMat.SetFloat("_Rotation", v);
     }
     public void EnterBossRoom(BossSceneId SceneId)
-    {       
+    {
         if (SceneId == BossSceneId.刑天)  //加载界面
             LevelMgr.Instance.loadingPanel.ShowLoadingPanel("吃鸡模式");
         else
-            LevelMgr.Instance.loadingPanel.ShowLoadingPanel();      
-        characterController.enabled = false;          
+            LevelMgr.Instance.loadingPanel.ShowLoadingPanel();
+        PlayerCtrl.Instance.GetComponent<CharacterController>().enabled = false;
         switch (SceneId)
         {
             case BossSceneId.大世界:
-                BossSceneSet(BigScene, GetBornPoint(PlayerTable.Instance.lv), 1, true, 1);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 100;
-                RenderSettings.fog = false;
-                GameManager.Instance.btnGroups.ReturnBigWorld();
+                BossSceneSet(2, SceneStartPos, 1);               
                 break;
             case BossSceneId.巨蝎:
-                BossSceneSet(DesertScene, DesertStartPos, 1, false, 3);
+                BossSceneSet(3, SceneStartPos, 3);
                 ADManager._instance.onEvent("enterFirstBossRoom");
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
-                RenderSettings.fog = false;
                 break;
             case BossSceneId.白猿:
-                BossSceneSet(ForestScene, ForestStartPos, 1, false, 3);
+                BossSceneSet(4, SceneStartPos, 3);
                 ADManager._instance.onEvent("enterSecondBossRoom");
                 RenderSettings.fog = false;
                 break;
             case BossSceneId.火龙:
-                BossSceneSet(VolcanoScene, VolcanoStartPos, 0, false, 3);
+                BossSceneSet(5, SceneStartPos, 3);
                 ADManager._instance.onEvent("enterThirdBossRoom");
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
-                RenderSettings.fog = false;
                 break;
             case BossSceneId.巨鲲:
-                BossSceneSet(SeaScene, SeaStartPos, 2, false, 3);
+                BossSceneSet(6, SceneStartPos, 3);
                 ADManager._instance.onEvent("enterFourthBossRoom");
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
-                RenderSettings.fog = false;
                 break;
             case BossSceneId.九尾狐:
-                BossSceneSet(FoxScene, FoxStartPos, 3);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
+                BossSceneSet(7, SceneStartPos, 1);              
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
-                RenderSettings.fog = false;
                 ADManager._instance.onEvent("EnterFoxScene");
                 break;
             case BossSceneId.刑天:
-                BossSceneSet(GAndDScene, GandDStartPos, 4, false, 6);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
+                BossSceneSet(8, SceneStartPos, 6);               
                 GameManager.Instance.isGodWarMode = true;
-                Messenger.Broadcast("EnterGDMode", true);               
-                RenderSettings.fog = false;
+                Messenger.Broadcast("EnterGDMode", true);
                 ADManager._instance.onEvent("EnterGDScene");
                 break;
             case BossSceneId.天宫:
-                BossSceneSet(SkyScene, SkyStartPos, 5, false, 7);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 180;
-                RenderSettings.fog = false;
+                BossSceneSet(9, SceneStartPos, 7);              
                 ADManager._instance.onEvent("EnterSkyScene");
                 //传送到天宫任务
                 TaskSystem.Instance.CheckTask(1020, 19);
                 break;
             case BossSceneId.人参果树精:
-                BossSceneSet(TreeBossScene, TreeBossStartPos, 5, false, 8);
+                BossSceneSet(10, SceneStartPos, 8);
                 CameraCtrl.Instance._cinemachineTargetYaw = 180;
                 RenderSettings.fog = true;
                 ADManager._instance.onEvent("EnterTreeBossScene");
                 break;
-        }       
+        }
     }
-    void BossSceneSet(GameObject targetScene, Transform startPos, int skyBoxId, bool isBack = false, int BgMusicId = 1)
+    void BossSceneSet(int sceneId, Transform startPos, int BgMusicId)
     {
-        InitScene(isBack);
-        targetScene.SetActive(true);
-        Player.position = startPos.position;
-        SunNode.localPosition = Vector3.zero;
-        SunNode.localRotation = startPos.localRotation;       
-        CameraCtrl.Instance._cinemachineTargetYaw = Player.eulerAngles.y - 360;       
-        skybox.material = skyboxMate[skyBoxId];
-        characterController.enabled = true;
-        PlayerCtrl.Instance.isGod = false;
-        PlayerCtrl.Instance.canMove = true;
-        TimeManager.DelayCallBack(2, delegate
+        LevelMgr.Instance.LoadScene(sceneId, (Scene scene, LoadSceneMode sceneType) =>
         {
+            //InitScene();
+            PlayerCtrl.Instance.transform.parent.position = startPos.position;
+            PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
+            PlayerCtrl.Instance.transform.localRotation = startPos.localRotation;
+            CameraCtrl.Instance._cinemachineTargetYaw = PlayerCtrl.Instance.transform.parent.eulerAngles.y - 360;
+            PlayerCtrl.Instance.GetComponent<CharacterController>().enabled = true;
+            PlayerCtrl.Instance.isGod = false;
+            PlayerCtrl.Instance.canMove = true;
             MusicManager.Instance.PlayMusic(BgMusicId, 0);
         });
-    }    
-    public void InitScene(bool isBack = true)
-    {
-        BigScene.SetActive(isBack);
-        DesertScene.SetActive(false);
-        ForestScene.SetActive(false);
-        VolcanoScene.SetActive(false);
-        SeaScene.SetActive(false);
-        FoxScene.SetActive(false);
-        GAndDScene.SetActive(false);
-        SkyScene.SetActive(false);
-        TreeBossScene.SetActive(false);
-
-        if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
-            DesertSceneDoor.SetActive(true);
-        else
-            DesertSceneDoor.SetActive(false);
-        if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
-            ForestSceneDoor.SetActive(true);
-        else
-            ForestSceneDoor.SetActive(false);
-        if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
-            VolcanoSceneDoor.SetActive(true);
-        else
-            VolcanoSceneDoor.SetActive(false);
-        if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-            SeaSceneDoor.SetActive(true);
-        else
-            SeaSceneDoor.SetActive(false);
-        if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
-            FoxSceneDoor.SetActive(true);
-        else
-            FoxSceneDoor.SetActive(false);
-
-        //正式版记得修改
-        if (PlayerTable.Instance.lv >= 51)
-            GandDSceneDoor.SetActive(true);
-        else
-            GandDSceneDoor.SetActive(false);
-
-        if (PlayerTable.Instance.lv >= 55)
-            SkySceneDoor.SetActive(true);
-        else
-            SkySceneDoor.SetActive(false);
-    }  
-
-    #region 地标提示系统
-    public Transform XLY, JXHA, ZHD, HKPY, FYP, SSY, PYG, WLY;
-    public Transform GetBornPoint(int lv)
-    {
-        if (lv > 0 && lv <= 10)
-            return XLY;   //0-10
-        if (lv > 10 && lv <= 15)
-            return JXHA;  //10-15
-        if (lv > 15 && lv <= 20)
-            return ZHD; //15-25
-        if (lv > 20 && lv <= 25)
-            return HKPY; //20-25
-        if (lv > 25 && lv <= 35)
-            return FYP; //25-35       
-        if (lv > 35 && lv <= 40)
-            return SSY; //35-40
-        if (lv > 40 && lv <= 50)
-            return PYG; //45-55
-        if (lv > 50 && lv <= 60)
-            return WLY; //50-60
-        return WLY;
     }
-    #endregion
+    public void InitScene()
+    {
+
+        if (PlayerPrefs.GetInt("ScoIsDead", 0) == 0 
+            || PlayerPrefs.GetInt("ApeIsDead", 0) == 0 
+            || PlayerPrefs.GetInt("DarIsDead", 0) == 0 
+            || PlayerPrefs.GetInt("KunIsDead", 0) == 0 
+            || PlayerPrefs.GetInt("FoxIsDead", 0) == 0
+            || PlayerTable.Instance.lv >= 51
+            || PlayerTable.Instance.lv >= 55)
+            NextSceneDoor.SetActive(true);
+        else
+            NextSceneDoor.SetActive(false);       
+    }    
 
 #region 特殊事件系统
-#if UNITY_EDITOR
-    private void Update()
+    public void LvEvent(int lv)//等级事件
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Messenger.Broadcast("BossComingEvent");
-        }
-    }
-#endif
-    public void LvEvent(int lv)
-    {
-        if (BigScene.activeInHierarchy)
-        {            
-            ShowBossComing(lv);
-            ShowEggComing(lv);            
-            ShowBossChallgePanel(lv);
-            GameManager.Instance.gamePanel.lvTips.ShowLvTips(lv);
-            GameManager.Instance.btnGroups.ReturnBigWorld();           
-        }
+        ShowBossComing(lv);
+        ShowEggComing(lv);
+        ShowBossChallgePanel(lv);
+        GameManager.Instance.gamePanel.lvTips.ShowLvTips(lv);
+        GameManager.Instance.btnGroups.ReturnBigWorld();
         TaskSystem.Instance.LvTaskCheck(lv);
     }
-    public void ShowBossComing(int lv)
+    public void ShowBossComing(int lv)//巨龙来袭
     {
-        if (lv == 6 || lv == 14 || lv == 24 || lv == 34 || lv == 44 || lv == 54 || lv == 64 || lv == 74 || lv == 84 || lv == 94)
+        if (lv == 6)
         {
             Messenger.Broadcast("BossComingEvent");
             ADManager._instance.onEvent("firstGragonAttack");
         }
     }
-    public void ShowEggComing(int lv)
+    public void ShowEggComing(int lv)//神蛋降临
     {
         if (lv == 16 || lv == 26 || lv == 36 || lv == 46 || lv == 56 || lv == 66 || lv == 76 || lv == 86 || lv == 96)
         { 
@@ -307,12 +189,12 @@ public class SceneCtrl : MonoBehaviour
             ADManager._instance.onEvent("eggEventTrigger");
         }
     }   
-    public void ShowBossChallgePanel(int lv)
+    public void ShowBossChallgePanel(int lv)//Boss挑战
     {
+        NextSceneDoor.SetActive(true);
         switch (lv)
         {
-            case 11:
-                DesertSceneDoor.SetActive(true);               
+            case 11:                      
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
@@ -324,29 +206,25 @@ public class SceneCtrl : MonoBehaviour
                      });                   
                 });
                 break;
-            case 21:
-                ForestSceneDoor.SetActive(true);               
+            case 21:                           
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
                 });
                 break;
-            case 31:
-                VolcanoSceneDoor.SetActive(true);               
+            case 31:                       
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
                 });
                 break;
-            case 41:
-                SeaSceneDoor.SetActive(true);                 
+            case 41:                            
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(3);
                 });
                 break;
-            case 51:
-                FoxSceneDoor.SetActive(true);               
+            case 51:                          
                 TimeManager.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(4);

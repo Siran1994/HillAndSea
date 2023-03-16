@@ -82,7 +82,7 @@ public class SkillDamage : MonoBehaviour
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
                     if (tmpBossAI.buffGo == null)//ÉÏBuff
-                        tmpBossAI.buffGo = BuffManager.Instance.buffTable.SetBuff(buffType, tmpBossAI);
+                        tmpBossAI.buffGo = GameManager.Instance.buffTable.SetBuff(buffType, tmpBossAI);
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     return;
                 }
@@ -120,7 +120,7 @@ public class SkillDamage : MonoBehaviour
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     if (CurrentEnemy.buffGo == null)//ÉÏBuff
-                        CurrentEnemy.buffGo = BuffManager.Instance.buffTable.SetBuff(buffType, CurrentEnemy);
+                        CurrentEnemy.buffGo = GameManager.Instance.buffTable.SetBuff(buffType, CurrentEnemy);
 
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);                    
                 }
@@ -234,7 +234,7 @@ public class SkillDamage : MonoBehaviour
                         damage = (int)((GDModeData.Instance.b_Atk - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f) * rate);
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                        BuffManager.Instance.buffTable.SetBuff(buffType, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                        GameManager.Instance.buffTable.SetBuff(buffType, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                     return;
                 }
             }

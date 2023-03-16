@@ -1,8 +1,5 @@
-﻿using System.Linq;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -14,7 +11,6 @@ public class HUDNavigationSceneManagerEditor : HUDNavigationBaseEditor
 	#region Variables
 	protected HUDNavigationSceneManager hudTarget;
 	#endregion
-
 
 	#region Main Methods
 	void OnEnable ()
@@ -52,17 +48,9 @@ public class HUDNavigationSceneManagerEditor : HUDNavigationBaseEditor
 				// CONTENT BEGIN
 				EditorGUILayout.BeginVertical ();
 
-				EditorGUILayout.BeginHorizontal ();
-				EditorGUILayout.PropertyField (_pDisabledInScene, new GUIContent ("Disabled In Scene"));
-				EditorGUILayout.LabelField ((_pDisabledInScene.boolValue) ? "DISABLED" : "ENABLED", (_pDisabledInScene.boolValue) ? disabledStyle : enabledStyle, GUILayout.Width (100));
-				EditorGUILayout.EndHorizontal ();
+                EditorGUILayout.PropertyField(_cConfig.FindPropertyRelative("_Config"), new GUIContent("Config"));
 
-				EditorGUILayout.PropertyField (_cConfig.FindPropertyRelative ("_Scene"), new GUIContent ("Scene"));
-
-				if (!_pDisabledInScene.boolValue)
-					EditorGUILayout.PropertyField (_cConfig.FindPropertyRelative ("_Config"), new GUIContent ("Config"));
-				
-				EditorGUILayout.EndVertical ();
+                EditorGUILayout.EndVertical ();
 
 				if (GUILayout.Button (new GUIContent ("X", "Delete"), GUILayout.Width (18), GUILayout.Height (18)))
 					hudTarget.Configurations.RemoveAt (i);
