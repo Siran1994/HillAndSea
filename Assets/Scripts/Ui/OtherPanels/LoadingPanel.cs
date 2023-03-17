@@ -26,83 +26,34 @@ public class LoadingPanel : MonoBehaviour
         progress.fillAmount = 0;
         title.text = OtherSetting.Instance.Stories[Random.Range(0, OtherSetting.Instance.Stories.Length)];
         tip.text = "Tips:" + OtherSetting.Instance.Tips[Random.Range(0, OtherSetting.Instance.Tips.Length)];        
-    }   
-    //∆’Õ®º”‘ÿ
-    public void ShowLoadingPanel(int loadType = 1)
-    {
-        gameObject.SetActive(true);
-        if (loadType == 1)
-        {
-            NorLoad.SetActive(true);
-            GdLoad.SetActive(false);           
-            BgImg.sprite = Bgs[0];
-            progress.fillAmount = 0;
-            progress.DOFillAmount(1, 2)
-           .SetEase(Ease.Linear)
-           .OnComplete(delegate
-           {
-               gameObject.SetActive(false);
-           });
-        }
-        else
-        {
-            NorLoad.SetActive(false);
-            GdLoad.SetActive(true);
-            BgImg.sprite = Bgs[1];
-        }
     }
-
-    //≥°æ∞º”‘ÿ
-    public void ShowLoadingPanel(Action callBack, int loadType = 1)
-    {
-        gameObject.SetActive(true);
-        if (loadType == 1)
-        {
-            NorLoad.SetActive(true);
-            GdLoad.SetActive(false);
-            progress.fillAmount = 0;
-            BgImg.sprite = Bgs[0];
-            progress.DOFillAmount(1, 1)
-            .SetEase(Ease.Linear)
-            .OnComplete(delegate
-            {
-                callBack();                
-            });
-        }
-        else
-        {
-            NorLoad.SetActive(false);
-            GdLoad.SetActive(true);
-            BgImg.sprite = Bgs[1];
-        }
-    }
-    //≥‘º¶º”‘ÿ
+    //≥‘º¶º”‘ÿ   
     int index = 1;
-    public void ShowLoadingPanel(string desc, int loadType = 2)
-    {
+    public void ShowLoadingPanel(Action action)
+    {      
         MusicManager.Instance.PlaySound(34);
         MusicManager.Instance.audioSource[0].volume = 0;
         gameObject.SetActive(true);
-        if (loadType == 2)
+        NorLoad.SetActive(false);
+        GdLoad.SetActive(true);
+        BgImg.sprite = Bgs[1];
+        HeadPortraitImgs.SortRandom();
+        for (int i = 0; i < HeadPortraitImgs.Length; i++)
         {
-            NorLoad.SetActive(false);
-            GdLoad.SetActive(true);
-            BgImg.sprite = Bgs[1];            
-            HeadPortraitImgs.SortRandom();
-            for (int i = 0; i < HeadPortraitImgs.Length; i++)
-            {
-                if (i == 0)
-                    HeadPortraitImgs[i].sprite = PlayerTable.Instance.headPortrait;
-                else
-                    HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
-            }
-            MusicManager.Instance.PlaySound(35);
-            MyTools.DoTweenTo(index, 31, 1.5f, (float v) =>
-            {
-                Count.text = (int)v + "/" + 40;
-            }, delegate { });
-            StartCoroutine(InitHeadPortrait());
+            if (i == 0)
+                HeadPortraitImgs[i].sprite = PlayerTable.Instance.headPortrait;
+            else
+                HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
         }
+        MusicManager.Instance.PlaySound(35);
+        MyTools.DoTweenTo(index, 31, 1.5f, (float v) =>
+        {
+            Count.text = (int)v + "/" + 40;
+        }, delegate 
+        {
+            action();
+        });
+        StartCoroutine(InitHeadPortrait());
     }
     IEnumerator InitHeadPortrait()
     {
@@ -129,7 +80,7 @@ public class LoadingPanel : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(0.5f,0.8f));
         }
         gameObject.SetActive(false);
-       // TimeManager.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume; });
+       // TimeManager.Instance.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume; });
         Init();
     }    
 

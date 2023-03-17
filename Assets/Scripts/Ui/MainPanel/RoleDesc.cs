@@ -19,7 +19,7 @@ public class RoleDesc : MonoBehaviour
         classInfo.text = classinfo;
         classdesc.text = desc;
         SetStar(PlayerTable.Instance.stateType, Stars);
-        TimeManager.DelayCallBack(5f, delegate
+        TimeManager.Instance.DelayCallBack(5f, delegate
         {
             ClassInfoObj.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
             {

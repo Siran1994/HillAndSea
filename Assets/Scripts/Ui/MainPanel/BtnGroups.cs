@@ -43,7 +43,7 @@ public class BtnGroups : MonoBehaviour
              BagBtn.gameObject.SetActive(true);
              PlayerPrefs.SetInt("EnableHatchSystemAndBagSystem", 1);
              //新手引导部分
-             TimeManager.DelayCallBack(0.5f, delegate
+             TimeManager.Instance.DelayCallBack(0.5f, delegate
              {
                  if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
                      Messenger.Broadcast("EnterUserGuide", HatchBtn, false);
@@ -56,7 +56,7 @@ public class BtnGroups : MonoBehaviour
             BookBtn.gameObject.SetActive(true);
             PlayerPrefs.SetInt("EnableBookSystem", 1);
             //新手引导部分
-            TimeManager.DelayCallBack(0.5f, delegate
+            TimeManager.Instance.DelayCallBack(0.5f, delegate
             {
                 if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
                     Messenger.Broadcast("EnterUserGuide", BookBtn, false);
@@ -176,7 +176,7 @@ public class BtnGroups : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             GDSceneBtn.enabled = false;
             Messenger.Broadcast("EnterGDScene");
-            TimeManager.DelayCallBack(1,delegate
+            TimeManager.Instance.DelayCallBack(1,delegate
             {
                 var go = Instantiate(EffectTable.Instance.GetEffect(18));
                 go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
@@ -189,7 +189,7 @@ public class BtnGroups : MonoBehaviour
             MusicManager.Instance.PlaySound(12);
             SkySceneBtn.enabled = false;
             Messenger.Broadcast("EnterSkyScene");
-            TimeManager.DelayCallBack(1, delegate
+            TimeManager.Instance.DelayCallBack(1, delegate
             {
                 var go = Instantiate(EffectTable.Instance.GetEffect(18));
                 go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
@@ -216,7 +216,7 @@ public class BtnGroups : MonoBehaviour
                 if (totalTime <= 0)
                     totalTime = 0;
             });
-            TimeManager.DelayCallBack(180, delegate
+            TimeManager.Instance.DelayCallBack(180, delegate
             {
                 GamePanel.rate = 1;
                 ExpUpBtn.enabled = true;
@@ -235,7 +235,7 @@ public class BtnGroups : MonoBehaviour
             PlayerCtrl.Instance.isGod = false;
             EggCallBtn.enabled = false;           
             Messenger.Broadcast("EggComingEvent");
-            TimeManager.DelayCallBack(10, delegate
+            TimeManager.Instance.DelayCallBack(10, delegate
             {
                 EggCallBtn.enabled = true;
             });

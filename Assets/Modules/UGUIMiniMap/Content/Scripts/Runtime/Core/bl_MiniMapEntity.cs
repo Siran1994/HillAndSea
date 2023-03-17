@@ -3,12 +3,6 @@ using UnityEngine.UI;
 using Lovatto.MiniMap;
 using System;
 using UniRx;
-
-/// <summary>
-/// Default minimap entity handler
-/// This script is attached to the game objects that we wanna show in the minimap
-/// If you want to use your custom script simply inherit your script from bl_MiniMapEntityBase and use this as reference.
-/// </summary>
 public class bl_MiniMapEntity : bl_MiniMapEntityBase
 {
     [Serializable]
@@ -453,13 +447,7 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
             {
                 CreateIcon();
                 MiniMapOwner.RegisterItem(this);
-            }).AddTo(this);
-
-        //if (MiniMapOwner != null)
-        //{
-          
-        //}
-        //else { Debug.Log("You need a MiniMap in scene for use MiniMap Items."); }
+            }).AddTo(this);       
     }
     /// <summary>
     /// If you need destroy icon when this gameObject is destroy.

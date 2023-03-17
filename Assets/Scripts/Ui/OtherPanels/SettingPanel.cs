@@ -30,7 +30,7 @@ public class SettingPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
-            SceneCtrl.Instance.EnterBossRoom(BossSceneId.大世界);
+            SceneCtrl.Instance.EnterBossRoom(SceneId.始龙之地);
         });       
         HomeBtn.onClick.AddListener(delegate
         {

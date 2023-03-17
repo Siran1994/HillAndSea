@@ -15,12 +15,12 @@ public class SkyTransDoor : MonoBehaviour
         {           
             TransEffect.SetActive(true);
             MusicManager.Instance.PlaySound(33);
-            TimeManager.DelayCallBack(1.5f, delegate
+            TimeManager.Instance.DelayCallBack(1.5f, delegate
             {
                 PlayerCtrl.Instance.transform.parent.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
                 PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
                 FinishEffect.SetActive(true);
-                TimeManager.DelayCallBack(1.5f, delegate
+                TimeManager.Instance.DelayCallBack(1.5f, delegate
                 {
                     TransEffect.SetActive(false);
                     FinishEffect.SetActive(false);

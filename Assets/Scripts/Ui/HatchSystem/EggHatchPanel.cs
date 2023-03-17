@@ -118,13 +118,13 @@ public class EggHatchPanel : MonoBehaviour
                 TotalCoin += getCount * EggTable.Instance.eggInfos[3].clipInfos[0].clipPrice;
             }
 
-            TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
+            TimeManager.Instance.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
             if (isOver)
             {
-                TimeManager.DelayCallBack(1.5f, delegate
+                TimeManager.Instance.DelayCallBack(1.5f, delegate
                 {
                     ShowClipList();
-                    TimeManager.DelayCallBack(1, delegate
+                    TimeManager.Instance.DelayCallBack(1, delegate
                     {
                         if (TotalCoin > 0)
                         {
@@ -135,7 +135,7 @@ public class EggHatchPanel : MonoBehaviour
                         }
                         CloseBtn.gameObject.SetActive(true);
                     });
-                    TimeManager.DelayCallBack(4f, delegate
+                    TimeManager.Instance.DelayCallBack(4f, delegate
                     {
                         Tips.gameObject.SetActive(false);
                     });
@@ -178,13 +178,13 @@ public class EggHatchPanel : MonoBehaviour
                 TotalCoin += getCount * EggTable.Instance.eggInfos[eggIndex].clipInfos[index].clipPrice;
             }
 
-            TimeManager.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
+            TimeManager.Instance.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
             if (isOver)
             {
-                TimeManager.DelayCallBack(1.5f, delegate
+                TimeManager.Instance.DelayCallBack(1.5f, delegate
                 {
                     ShowClipList();
-                    TimeManager.DelayCallBack(1, delegate
+                    TimeManager.Instance.DelayCallBack(1, delegate
                     {
                         if (TotalCoin > 0)
                         {
@@ -196,7 +196,7 @@ public class EggHatchPanel : MonoBehaviour
                         }
                         CloseBtn.gameObject.SetActive(true);
                     });
-                    TimeManager.DelayCallBack(4f, delegate
+                    TimeManager.Instance.DelayCallBack(4f, delegate
                     {
                         Tips.gameObject.SetActive(false);
                     });

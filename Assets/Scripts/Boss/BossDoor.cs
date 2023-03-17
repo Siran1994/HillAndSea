@@ -3,17 +3,16 @@ public class BossDoor : MonoBehaviour
 {
     public Animator animator;
     public GameObject Effect;   
-    public BossSceneId SceneId;   
+    public SceneId SceneId;   
     private void Start()
     {
         Messenger.AddListener("EnterGDScene", delegate
         {           
-            EnterBossScene(BossSceneId.刑天);  
-            
+            EnterBossScene(SceneId.刑天);              
         });
         Messenger.AddListener("EnterSkyScene", delegate
         {            
-            EnterBossScene(BossSceneId.天宫);
+            EnterBossScene(SceneId.天宫);
             GameManager.Instance.btnGroups.GDSceneBtn.gameObject.SetActive(false);
             GameManager.Instance.btnGroups.SkySceneBtn.gameObject.SetActive(false);
         });
@@ -28,48 +27,48 @@ public class BossDoor : MonoBehaviour
             string desc = "";            
             switch (SceneId)
             {
-                case BossSceneId.大世界:
+                case SceneId.始龙之地:
                     title = "返回山海大陆";
                     desc = "是否要返回山海大陆?";                   
                     EnterBossScene(title, desc);
                     GameManager.Instance.btnGroups.ReturnBigWorld();
                     break;
-                case BossSceneId.巨蝎:
+                case SceneId.巨蝎:
                     title = "Boss挑战"; 
                     desc = "是否进入黄金沙漠挑战魔鏖巨蝎?";
                     EnterBossScene(title, desc);
                     break;
-                case BossSceneId.白猿:
+                case SceneId.白猿:
                     title = "Boss挑战"; 
                     desc = "是否进入旷野森林挑战齐天巨猿?";
                     EnterBossScene(title, desc);
                     break;
-                case BossSceneId.火龙:
+                case SceneId.火龙:
                     title = "Boss挑战";
                     desc = "是否进入炎热地狱挑战炼狱魔龙?";
                     EnterBossScene(title, desc);
                     break;
-                case BossSceneId.巨鲲:
+                case SceneId.巨鲲:
                     title = "Boss挑战"; 
                     desc = "是否进入无尽大海挑战噬月巨鲲?";
                     EnterBossScene(title, desc);
                     break;
-                case BossSceneId.九尾狐:
+                case SceneId.九尾狐:
                     title = "Boss挑战"; 
                     desc = "是否进入青丘之山挑战涂山九尾?";
                     EnterBossScene(title, desc);
                     break;
-                case BossSceneId.刑天:
+                case SceneId.刑天:
                     title = "Boss挑战"; 
                     desc = "是否进入神魔战场挑战魔兵刑天?";
                     EnterBossScene(title, desc);
                     break;
-                case BossSceneId.天宫:
+                case SceneId.天宫:
                     title = "Boss挑战"; 
                     desc = "是否进入失落天宫挑战四方位神兽?";
                     EnterBossScene(title, desc);
                     break;
-                case BossSceneId.人参果树精:
+                case SceneId.人参果树精:
                     title = "Boss挑战";
                     desc = "是否进入云顶天宫挑战不死菩提树?";
                     EnterBossScene(title, desc);
@@ -78,11 +77,11 @@ public class BossDoor : MonoBehaviour
         }           
     }
     //临时需求
-    void EnterBossScene(BossSceneId bossSceneId)//弹窗询问是否进入目标场景
+    void EnterBossScene(SceneId bossSceneId)//弹窗询问是否进入目标场景
     {        
         ShowEffect();
         PlayerCtrl.Instance.canMove = false;
-        TimeManager.DelayCallBack(2f, delegate
+        TimeManager.Instance.DelayCallBack(2f, delegate
         {
             MusicManager.Instance.PlaySound(16);
             SceneCtrl.Instance.EnterBossRoom(bossSceneId);
@@ -95,7 +94,7 @@ public class BossDoor : MonoBehaviour
         {           
             ShowEffect();
             PlayerCtrl.Instance.canMove = false;
-            TimeManager.DelayCallBack(2f, delegate
+            TimeManager.Instance.DelayCallBack(2f, delegate
             {
                 MusicManager.Instance.PlaySound(16);
                 if (GameManager.Instance.isGodWarMode)
@@ -120,7 +119,7 @@ public class BossDoor : MonoBehaviour
         if (Effect)
         {
             Effect.SetActive(true);
-            TimeManager.DelayCallBack(2, delegate { Effect.SetActive(false); });
+            TimeManager.Instance.DelayCallBack(2, delegate { Effect.SetActive(false); });
         }      
         MusicManager.Instance.PlaySound(25);
     }   

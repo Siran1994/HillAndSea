@@ -44,13 +44,13 @@ public class FoxSkill : MonoBehaviour
     void OnEnable()
     {
         Init();
-        TimeManager.DelayCallBack(2, delegate
+        TimeManager.Instance.DelayCallBack(2, delegate
          {
 
              SkillArea.SetActive(false);
              Skill.SetActive(true);
              MultDamage();
-             TimeManager.DelayCallBack(2f, delegate
+             TimeManager.Instance.DelayCallBack(2f, delegate
              {
                  boxCollider.enabled = false;
                  gameObject.SetActive(false);
@@ -65,7 +65,7 @@ public class FoxSkill : MonoBehaviour
         //        SkillArea.SetActive(false);              
         //        Skill.SetActive(true);
         //        MultDamage();
-        //        TimeManager.DelayCallBack(2f, delegate
+        //        TimeManager.Instance.DelayCallBack(2f, delegate
         //        {
         //            boxCollider.enabled = false;
         //            gameObject.SetActive(false);
@@ -77,28 +77,28 @@ public class FoxSkill : MonoBehaviour
     void MultDamage()
     {
         boxCollider.enabled = false;
-        TimeManager.DelayCallBack(0.25f, delegate
+        TimeManager.Instance.DelayCallBack(0.25f, delegate
         {
             boxCollider.enabled = true;
-            TimeManager.DelayCallBack(0.25f, delegate
+            TimeManager.Instance.DelayCallBack(0.25f, delegate
             {
                 boxCollider.enabled = false;
-                TimeManager.DelayCallBack(0.25f, delegate
+                TimeManager.Instance.DelayCallBack(0.25f, delegate
                 {
                     boxCollider.enabled = true;
-                    TimeManager.DelayCallBack(0.25f, delegate
+                    TimeManager.Instance.DelayCallBack(0.25f, delegate
                     {
                         boxCollider.enabled = false;
-                        TimeManager.DelayCallBack(0.25f, delegate
+                        TimeManager.Instance.DelayCallBack(0.25f, delegate
                         {
                             boxCollider.enabled = true;
-                            TimeManager.DelayCallBack(0.25f, delegate
+                            TimeManager.Instance.DelayCallBack(0.25f, delegate
                             {
                                 boxCollider.enabled = false;
-                                TimeManager.DelayCallBack(0.25f, delegate
+                                TimeManager.Instance.DelayCallBack(0.25f, delegate
                                 {
                                     boxCollider.enabled = true;
-                                    TimeManager.DelayCallBack(0.25f, delegate
+                                    TimeManager.Instance.DelayCallBack(0.25f, delegate
                                     {
                                         boxCollider.enabled = false;
                                     });

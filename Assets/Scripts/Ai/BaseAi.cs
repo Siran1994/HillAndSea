@@ -22,9 +22,7 @@ public class BaseAi : MonoBehaviour
     [HideInInspector]
     public EnemyAtkType TmpatkType;
     [HideInInspector]
-    public Vector3 colliderPos;
-    [HideInInspector]
-    public GameObject OutDoor;
+    public Vector3 colliderPos;   
     [HideInInspector]
     public bool isFocusPlayer = false;
     [HideInInspector]

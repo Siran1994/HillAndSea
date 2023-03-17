@@ -10694,9 +10694,10 @@ GameObject:
   m_Component:
   - component: {fileID: 3450159570797330775}
   - component: {fileID: 959758082679619487}
+  - component: {fileID: 543652104497518824}
   m_Layer: 0
   m_Name: TreeBossScene
-  m_TagString: Untagged
+  m_TagString: Scene
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10740,6 +10741,22 @@ MonoBehaviour:
   TreeBossComing: {fileID: 265440098569669557}
   TreeBossDieing: {fileID: 265440099507331072}
   BossBorn: {fileID: 4310647986794421852}
+--- !u!114 &543652104497518824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3450159570797330774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35cbf1805c3710b4195abe2dc3e94685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SceneStartPos: {fileID: 2138851962}
+  NextSceneDoor: {fileID: 1371888706104585423}
+  skyboxMat: {fileID: 0}
+  dirLight: {fileID: 3578928416660291281}
 --- !u!1 &3450159571549908436
 GameObject:
   m_ObjectHideFlags: 0
@@ -37390,6 +37407,10 @@ PrefabInstance:
       propertyPath: m_RootOrder
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3261535292361294523, guid: 8dbd6b65f42d3524585894faa5ddd582, type: 3}
+      propertyPath: SceneId
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3822142474013071777, guid: 8dbd6b65f42d3524585894faa5ddd582, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -37556,11 +37577,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8dbd6b65f42d3524585894faa5ddd582, type: 3}
---- !u!4 &1748026877111154293 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7455879810157689528, guid: 8dbd6b65f42d3524585894faa5ddd582, type: 3}
-  m_PrefabInstance: {fileID: 9167822518323449037}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8731066529389870164 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 436951135151648921, guid: 8dbd6b65f42d3524585894faa5ddd582, type: 3}
@@ -37569,5 +37585,10 @@ GameObject:
 --- !u!1 &1371888706104585423 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7796658408853397506, guid: 8dbd6b65f42d3524585894faa5ddd582, type: 3}
+  m_PrefabInstance: {fileID: 9167822518323449037}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1748026877111154293 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7455879810157689528, guid: 8dbd6b65f42d3524585894faa5ddd582, type: 3}
   m_PrefabInstance: {fileID: 9167822518323449037}
   m_PrefabAsset: {fileID: 0}

@@ -26,6 +26,6 @@ public class Lightting : MonoBehaviour
 
     void OnEnable()
     {
-        TimeManager.DelayCallBack(1.5f, delegate { gameObject.SetActive(false); });
+        TimeManager.Instance.DelayCallBack(1.5f, delegate { gameObject.SetActive(false); });
     }
 }

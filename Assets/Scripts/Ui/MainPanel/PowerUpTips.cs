@@ -24,7 +24,7 @@ public class PowerUpTips : MonoBehaviour
             ori = tar;
             OriPower.text = ori.ToString();
             PlayerPrefs.SetInt("OriPower", tar);
-            TimeManager.DelayCallBack(1.5f, delegate { Destroy(gameObject); });
+            TimeManager.Instance.DelayCallBack(1.5f, delegate { Destroy(gameObject); });
         });
     }
 }

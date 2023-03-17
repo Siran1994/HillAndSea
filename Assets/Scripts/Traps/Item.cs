@@ -11,7 +11,7 @@ public class Item : MonoBehaviour
     {
         boxCollider.enabled = false;
         HideNode.SetActive(false);
-        TimeManager.DelayCallBack(60, delegate
+        TimeManager.Instance.DelayCallBack(60, delegate
          {
              HideNode.SetActive(true);
              boxCollider.enabled = true;

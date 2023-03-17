@@ -33,7 +33,7 @@ public class SkillDamage : MonoBehaviour
         }        
         #endregion
         if (isDelay)
-            TimeManager.DelayCallBack(delayTime, delegate { SkillDamageCheck(damageRate); });
+            TimeManager.Instance.DelayCallBack(delayTime, delegate { SkillDamageCheck(damageRate); });
         else
             SkillDamageCheck(damageRate);
     }
@@ -149,7 +149,7 @@ public class SkillDamage : MonoBehaviour
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.tweenAnimation.DOPlay();
                         DropManager.Instance.DropItemOut(colliders[0].transform.position);//µÙ¬‰œµÕ≥
-                        TimeManager.DelayCallBack(0.5f, delegate
+                        TimeManager.Instance.DelayCallBack(0.5f, delegate
                         {   
                             colliders[0].gameObject.SetActive(false);                           
                             return;

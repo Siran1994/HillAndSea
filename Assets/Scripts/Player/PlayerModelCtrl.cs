@@ -93,7 +93,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 ADManager._instance.onEvent("eatEgg");
                                 Destroy(colliders[0].gameObject);
                             });
-                            TimeManager.DelayCallBack(1f, delegate
+                            TimeManager.Instance.DelayCallBack(1f, delegate
                             {
                                 isIn = false;
                                 isCanEat = false;
@@ -142,7 +142,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 case EnemyType.刑天:
                                     ADManager._instance.onEvent("SkyHitDie");
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
-                                    TimeManager.DelayCallBack(0.5f, delegate
+                                    TimeManager.Instance.DelayCallBack(0.5f, delegate
                                     {
                                         CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
                                         CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
@@ -161,7 +161,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                     isIn = false;
                                     isCanEat = false;
                                     CurrentBoss.gameObject.SetActive(false);
-                                    TimeManager.DelayCallBack(1f, delegate
+                                    TimeManager.Instance.DelayCallBack(1f, delegate
                                     {
                                         switch (CurrentBoss.enemyType)
                                         {
@@ -194,7 +194,7 @@ public class PlayerModelCtrl : MonoBehaviour
         else
             PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
 
-        TimeManager.DelayCallBack(0.5f, delegate { MuteEffect(); });
+        TimeManager.Instance.DelayCallBack(0.5f, delegate { MuteEffect(); });
     }
     public void HurtAnimEvent()//玩家开始受击
     {
@@ -269,7 +269,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 var CurrentEgg = colliders[0].transform.GetComponent<Egg>();
                 CurrentEgg.HatchEffect.SetActive(true);
                 CurrentEgg.tweenAnimation.DOPlay();
-                TimeManager.DelayCallBack(0.5f, delegate
+                TimeManager.Instance.DelayCallBack(0.5f, delegate
                 {
                     CurrentEgg.HatchEffect.SetActive(false);
                     CurrentEgg.tweenAnimation.DOPause();
@@ -281,7 +281,7 @@ public class PlayerModelCtrl : MonoBehaviour
                     CurrentEgg.animator.Play("EggDie");
                     HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                     DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
-                    TimeManager.DelayCallBack(0.5f, delegate
+                    TimeManager.Instance.DelayCallBack(0.5f, delegate
                     {
                         colliders[0].gameObject.SetActive(false);
                     });
@@ -450,7 +450,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 Quaternion.Euler(0, landRotation.eulerAngles.y, 0),
                 Time.deltaTime * 20f);
 
-            TimeManager.DelayCallBack(0.1f, delegate
+            TimeManager.Instance.DelayCallBack(0.1f, delegate
              {
                  chaseTarget = null;
                  isFocusEnemy = false;

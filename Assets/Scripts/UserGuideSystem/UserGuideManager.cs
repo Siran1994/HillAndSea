@@ -24,7 +24,7 @@ public class UserGuideManager : MonoBehaviour
 
         Messenger.AddListener("EnterUserGuide", (Button btn, bool isFinishGuide) =>
         {
-            TimeManager.DelayCallBack(0.8f, delegate
+            TimeManager.Instance.DelayCallBack(0.8f, delegate
             {
                 Hand.gameObject.SetActive(true);
                 Hand.transform.SetParent(btn.transform);

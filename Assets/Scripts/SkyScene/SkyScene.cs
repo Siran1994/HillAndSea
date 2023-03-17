@@ -54,7 +54,7 @@ public class SkyScene : MonoBehaviour
         if (Count >= 4)
         {
             Count = 4;           
-            TimeManager.DelayCallBack(4f, delegate
+            TimeManager.Instance.DelayCallBack(4f, delegate
             {
                 TipManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!");
               
@@ -76,7 +76,7 @@ public class SkyScene : MonoBehaviour
         CamereGo.SetActive(true);      
         TimeLines[index].SetActive(true);
         TipManager.Instance.SetCanvasAlpha(0);       
-        TimeManager.DelayCallBack(3, delegate
+        TimeManager.Instance.DelayCallBack(3, delegate
          {
              for (int i = 0; i < TimeLines.Length; i++)
              {
@@ -84,7 +84,7 @@ public class SkyScene : MonoBehaviour
              }            
              CamereGo.SetActive(false);
              TipManager.Instance.SetCanvasAlpha(1);
-             TimeManager.DelayCallBack(1, delegate
+             TimeManager.Instance.DelayCallBack(1, delegate
              {
                  Fourinages[index].SetActive(true);                 
              });

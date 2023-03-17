@@ -97,10 +97,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale; 
             transform.localScale = Vector3.one;
-        }
-        //副本起始点
-       // transform.position = SceneCtrl.Instance.SceneStartPos.position;
-       // transform.rotation = SceneCtrl.Instance.SceneStartPos.rotation;
+        }     
 
         CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
         #region 吃鸡模式
@@ -208,7 +205,7 @@ public class PlayerCtrl : MonoBehaviour
         _animator.Play("Skill_1");
         else
             _animator.Play("Atk_1");
-        TimeManager.DelayCallBack(1.5f, delegate { SkillComplete = true; });
+        TimeManager.Instance.DelayCallBack(1.5f, delegate { SkillComplete = true; });
     }
     //攻击
     bool isAtkCD = true;
@@ -233,7 +230,7 @@ public class PlayerCtrl : MonoBehaviour
                     _animator.Play("Atk_1");
                     index -= 1;
                 }
-                TimeManager.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });               
+                TimeManager.Instance.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });               
             }
             isAutoRecive = false;
         }                  
@@ -249,7 +246,7 @@ public class PlayerCtrl : MonoBehaviour
                 _animator.Play("Atk_2");
             else
                 _animator.Play("Atk_1");
-            TimeManager.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });
+            TimeManager.Instance.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });
         }
         isAutoRecive = false;
     }
@@ -289,7 +286,7 @@ public class PlayerCtrl : MonoBehaviour
         canMove = false;        
         isAutoRecive = false;
         isGod = true;
-        TimeManager.DelayCallBack(1.5f, delegate
+        TimeManager.Instance.DelayCallBack(1.5f, delegate
         {
             MusicManager.Instance.PlaySound(2);
             GameManager.Instance.LosePanel.SetActive(true);

@@ -15,16 +15,16 @@ public class TransDoor : MonoBehaviour
             boxCollider.enabled = false;
             TransEffect.SetActive(true);
             MusicManager.Instance.PlaySound(33);
-            TimeManager.DelayCallBack(1.5f, delegate
+            TimeManager.Instance.DelayCallBack(1.5f, delegate
              {
                  PlayerCtrl.Instance.transform.parent.SetPositionAndRotation(TargetTrans.position + Vector3.up * 2f, Quaternion.identity);
                  PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
-                 TimeManager.DelayCallBack(.5f, delegate
+                 TimeManager.Instance.DelayCallBack(.5f, delegate
                   {
                       TargetTrans.GetComponentInChildren<TransDoor>().FinishEffect.SetActive(true);
                   });
                  TipManager.Instance.ShowMissonTips("<color=red>10s</color>可再次使用传送门!");
-                 TimeManager.DelayCallBack(10, delegate 
+                 TimeManager.Instance.DelayCallBack(10, delegate 
                  {
                      boxCollider.enabled = true;
                      TransEffect.SetActive(false);

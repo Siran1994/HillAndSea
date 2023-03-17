@@ -29,7 +29,7 @@ public class BigWaterRoll : MonoBehaviour
         }
         if (isSetFree)
         {
-            TimeManager.DelayCallBack(4, delegate
+            TimeManager.Instance.DelayCallBack(4, delegate
              {
                  tweenAnimation.DOPlay();
              });

@@ -105,7 +105,7 @@ public class UiManager : MonoBehaviour
             }, delegate
             {
                 PlayerMaterial.shader = oldShader;
-                TimeManager.DelayCallBack(0.1f, delegate
+                TimeManager.Instance.DelayCallBack(0.1f, delegate
                 {
                     mainPanel.StartGameBtn.gameObject.SetActive(true);
                 });

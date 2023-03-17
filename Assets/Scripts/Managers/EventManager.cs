@@ -92,11 +92,11 @@ public class EventManager : MonoBehaviour
         switch (lv)
         {
             case 11:
-                TimeManager.DelayCallBack(6f, delegate
+                TimeManager.Instance.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(0);
                     //新手引导部分
-                    TimeManager.DelayCallBack(1f, delegate
+                    TimeManager.Instance.DelayCallBack(1f, delegate
                     {
                         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
                             Messenger.Broadcast("EnterUserGuide", GameManager.Instance.BossFightPanel.EnterBtn, false);
@@ -104,25 +104,25 @@ public class EventManager : MonoBehaviour
                 });
                 break;
             case 21:
-                TimeManager.DelayCallBack(6f, delegate
+                TimeManager.Instance.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(1);
                 });
                 break;
             case 31:
-                TimeManager.DelayCallBack(6f, delegate
+                TimeManager.Instance.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(2);
                 });
                 break;
             case 41:
-                TimeManager.DelayCallBack(6f, delegate
+                TimeManager.Instance.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(3);
                 });
                 break;
             case 51:
-                TimeManager.DelayCallBack(6f, delegate
+                TimeManager.Instance.DelayCallBack(6f, delegate
                 {
                     GameManager.Instance.BossFightPanel.ShowBossChallengePanel(4);
                 });

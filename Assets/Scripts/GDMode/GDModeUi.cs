@@ -54,7 +54,7 @@ public class GDModeUi : MonoBehaviour
                 GameManager.Instance.isGodWarMode = false;
                 //LevelMgr.Instance.settingPanel.IsEnterGDMode();//进入神魔战场是否降低帧率              
                 gameObject.SetActive(false);
-                SceneCtrl.Instance.EnterBossRoom(BossSceneId.大世界);
+                SceneCtrl.Instance.EnterBossRoom(SceneId.始龙之地);
                 if (inits != null)
                     StopCoroutine(inits);
             },false);            
@@ -70,10 +70,10 @@ public class GDModeUi : MonoBehaviour
             {
                 SurplusCount = 1;
                 TipManager.Instance.ShowMissonTips("恭喜你在神魔战场中幸存下来!");
-                TimeManager.DelayCallBack(3, delegate
+                TimeManager.Instance.DelayCallBack(3, delegate
                  {
                      Messenger.Broadcast("BossBorn");
-                     TimeManager.DelayCallBack(5, delegate
+                     TimeManager.Instance.DelayCallBack(5, delegate
                      {
                          TipManager.Instance.ShowClassInfo("刑天", "真灵", "刑天与帝至此争神，帝断其首，葬之常羊之山。乃以乳为目，以脐为口，操干戚以舞");
                      });
@@ -129,7 +129,7 @@ public class GDModeUi : MonoBehaviour
     private void OnEnable()
     {
         InitData();
-        TimeManager.DelayCallBack(7f, delegate
+        TimeManager.Instance.DelayCallBack(7f, delegate
         {
             if (GameManager.Instance.isGodWarMode)
                 inits = StartCoroutine(UpdateInfo());
@@ -140,7 +140,7 @@ public class GDModeUi : MonoBehaviour
             }
         });
         //LevelMgr.Instance.settingPanel.IsEnterGDMode();
-        TimeManager.DelayCallBack(4f, delegate
+        TimeManager.Instance.DelayCallBack(4f, delegate
         {
             if (PlayerPrefs.GetInt("ShowGDGuide", 0) == 0)
             {
@@ -177,7 +177,7 @@ public class GDModeUi : MonoBehaviour
         var info = go.GetComponent<KillInfo>();
         info.texts[1].text = killer;
         info.texts[2].text = beKiller;
-        TimeManager.DelayCallBack(4, delegate { info.Disapear(); });       
+        TimeManager.Instance.DelayCallBack(4, delegate { info.Disapear(); });       
     }
 
     public void ShowKillIcon(Sprite killer, Sprite beKiller)//击杀头像
@@ -191,7 +191,7 @@ public class GDModeUi : MonoBehaviour
         KillBar.localScale = Vector3.one * 1.3f;
         MonsterAIcon.sprite = killer;
         MonsterBIcon.sprite = beKiller;
-        TimeManager.DelayCallBack(2.5f, delegate {
+        TimeManager.Instance.DelayCallBack(2.5f, delegate {
             for (int i = 0; i < images.Length; i++)
             {
                 images[i].DOFade(0, 1f)

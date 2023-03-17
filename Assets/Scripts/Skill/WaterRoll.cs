@@ -36,7 +36,7 @@ public class WaterRoll : MonoBehaviour
                 SkillArea.SetActive(false);
                 Skill.SetActive(true);
                 boxCollider.enabled = true;
-                TimeManager.DelayCallBack(2f, delegate
+                TimeManager.Instance.DelayCallBack(2f, delegate
                 {
                     transform.DOLocalMove(Vector3.zero, 3f).OnComplete(delegate
                     {

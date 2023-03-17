@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
 
 public class DrawPanel : MonoBehaviour
 {
@@ -194,7 +193,7 @@ public class DrawPanel : MonoBehaviour
             }
             //todo...展示中奖物品，维护数据 --> 注意: index是索引
            // Debug.Log("恭喜您中奖，中奖物品索引是：" + index + "号");
-            TimeManager.DelayCallBack(1, delegate
+            TimeManager.Instance.DelayCallBack(1, delegate
              {
                  UiManager.Instance.DrawEgg(index, rewardCellArr[index].GetComponent<Image>().sprite);
              });                   

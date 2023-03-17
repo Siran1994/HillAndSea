@@ -36,9 +36,7 @@ public class BossAI : BaseAi
     new void Awake()
     {
         base.Awake();
-        colliderPos = AICollider.center;
-        if (OutDoor)
-            OutDoor.SetActive(false);
+        colliderPos = AICollider.center;       
         InitData();
     }
     private void InitData()
@@ -371,18 +369,18 @@ public class BossAI : BaseAi
         anim.Play("Die");
         StopNaviGation();
         isFocusPlayer = false;
-        TimeManager.DelayCallBack(3, delegate
+        TimeManager.Instance.DelayCallBack(3, delegate
         {
-            OutDoor.SetActive(true);
+            SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
         });
 
         EnemyDieEvent();
 
-        TimeManager.DelayCallBack(resetTime, delegate
+        TimeManager.Instance.DelayCallBack(resetTime, delegate
         {
             if (gameObject.activeInHierarchy)
-            {                
-                OutDoor.SetActive(false);
+            {
+                SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(false);
                 gameObject.SetActive(true);
                 gameObject.layer = LayerMask.NameToLayer("Enemy");
                 isDying = false;
@@ -403,15 +401,12 @@ public class BossAI : BaseAi
                 SetBossState(AIState.Idle);
             }
         });
-
     }
     void BossAiDie()
     {
         if (currentEnemyInfo.hp <= 0)
             gameObject.layer = LayerMask.NameToLayer("EnemyDie");
     }
-
-
     private void StopNaviGation()
     {
         if (navMeshAgent.isOnNavMesh)

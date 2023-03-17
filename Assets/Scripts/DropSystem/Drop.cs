@@ -25,7 +25,7 @@ public class Drop : MonoBehaviour
         }
         TryGetComponent(out boxCollider);
         boxCollider.enabled = false;
-        TimeManager.DelayCallBack(1.5f, delegate { boxCollider.enabled = true; });
+        TimeManager.Instance.DelayCallBack(1.5f, delegate { boxCollider.enabled = true; });
     }
 
     private void CalculateAAndB()

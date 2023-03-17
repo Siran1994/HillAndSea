@@ -13,7 +13,7 @@ public class MultPlay : MonoBehaviour
         {
             if (isDes)
                 return;
-            TimeManager.DelayCallBack(5, delegate
+            TimeManager.Instance.DelayCallBack(5, delegate
              {
                  if (isDes)
                      return;
@@ -26,7 +26,7 @@ public class MultPlay : MonoBehaviour
             {
                 if (isDes)
                     return;
-                TimeManager.DelayCallBack(i + 0.8f, delegate
+                TimeManager.Instance.DelayCallBack(i + 0.8f, delegate
                 {
                     if (isDes)
                         return;
@@ -40,24 +40,24 @@ public class MultPlay : MonoBehaviour
                 return;
             if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
             {
-                TimeManager.DelayCallBack(1, delegate
+                TimeManager.Instance.DelayCallBack(1, delegate
                 {
                     if (isDes)
                         return;
                     PlayerCtrl.Instance._animator.Play("Blend Tree");
                 });
             }           
-            TimeManager.DelayCallBack(interval, delegate
+            TimeManager.Instance.DelayCallBack(interval, delegate
             {
                 if (isDes)
                     return;
                 SkillCounts[1].SetActive(true);
-                TimeManager.DelayCallBack(interval, delegate
+                TimeManager.Instance.DelayCallBack(interval, delegate
                 {
                     if (isDes)
                         return;
                     SkillCounts[2].SetActive(true);
-                    TimeManager.DelayCallBack(6f, delegate
+                    TimeManager.Instance.DelayCallBack(6f, delegate
                     {
                         if (isDes)
                             return;

@@ -519,9 +519,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1738339030513076244}
+  - component: {fileID: 2958818066047329530}
   m_Layer: 0
   m_Name: ForestScene
-  m_TagString: Untagged
+  m_TagString: Scene
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
@@ -544,6 +545,22 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2958818066047329530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738339030513076245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35cbf1805c3710b4195abe2dc3e94685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SceneStartPos: {fileID: 435491830}
+  NextSceneDoor: {fileID: 2634045903945351633}
+  skyboxMat: {fileID: 0}
+  dirLight: {fileID: 1738339030415042596}
 --- !u!1 &1738339030516729662
 GameObject:
   m_ObjectHideFlags: 0
@@ -694,6 +711,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1738339030513076244}
     m_Modifications:
+    - target: {fileID: 836797137, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
+      propertyPath: SceneId
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 836797137, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: BornPoint
       value: 

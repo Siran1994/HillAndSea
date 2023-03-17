@@ -30,28 +30,28 @@ public class GDEnemyBorn : MonoBehaviour
     {
         Init();
 
-        TimeManager.DelayCallBack(4f, delegate
+        TimeManager.Instance.DelayCallBack(4f, delegate
         {
             if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
                 EnemyBorn();
         });
-        TimeManager.DelayCallBack(40, delegate
+        TimeManager.Instance.DelayCallBack(40, delegate
         {
             if (GDModeUi.Instance.bossComing == false)
                 NorEnemys[0].SetActive(true);
-            TimeManager.DelayCallBack(40, delegate
+            TimeManager.Instance.DelayCallBack(40, delegate
             {
                 if (GDModeUi.Instance.bossComing == false)
                     NorEnemys[1].SetActive(true);
-                TimeManager.DelayCallBack(40, delegate
+                TimeManager.Instance.DelayCallBack(40, delegate
                 {
                     if (GDModeUi.Instance.bossComing == false)
                         NorEnemys[2].SetActive(true);
-                    TimeManager.DelayCallBack(40, delegate
+                    TimeManager.Instance.DelayCallBack(40, delegate
                     {
                         if (GDModeUi.Instance.bossComing == false)
                             NorEnemys[3].SetActive(true);
-                        TimeManager.DelayCallBack(60, delegate
+                        TimeManager.Instance.DelayCallBack(60, delegate
                         {
                             if (GDModeUi.Instance.bossComing == false)
                             {

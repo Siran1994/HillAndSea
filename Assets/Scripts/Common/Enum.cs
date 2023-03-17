@@ -199,17 +199,17 @@ public enum DropType
     技能,
     Buff,
 }
-public enum BossSceneId
+public enum SceneId
 {
-    大世界,
-    巨蝎,
-    白猿,
-    火龙,
-    巨鲲,
-    九尾狐,
-    刑天,
-    天宫,
-    人参果树精
+    始龙之地 = 2,
+    巨蝎 = 3,
+    白猿 = 4,
+    火龙 = 5,
+    巨鲲 = 6,
+    九尾狐 = 7,
+    刑天 = 8,
+    天宫 = 9,
+    人参果树精 = 10
 }
 public enum TaskItemType
 {   
@@ -302,7 +302,6 @@ public enum SkillType
     愤怒一击,
     None
 }
-
 public enum BuffType
 {
     烧灼,

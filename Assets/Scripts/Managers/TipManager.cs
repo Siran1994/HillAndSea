@@ -54,7 +54,7 @@ public class TipManager : MonoBehaviour
     {
         var go = Instantiate(WarningImg, canvasGroups[2].transform);
         var tip = go.GetComponent<Image>();
-        TimeManager.DelayCallBack(3, delegate
+        TimeManager.Instance.DelayCallBack(3, delegate
         {
             tip.sprite = sprite;
             tip.DOFade(1, 1)
@@ -127,7 +127,7 @@ public class TipManager : MonoBehaviour
     public void ShowMissonTips(string tips)//提示信息
     {
         i += 1.5f;
-        TimeManager.DelayCallBack(i, delegate
+        TimeManager.Instance.DelayCallBack(i, delegate
         {
             var go = Instantiate(EffectTable.Instance.GetEffect(15), TargetCanvas.transform);
             go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;

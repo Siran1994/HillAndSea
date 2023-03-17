@@ -160,7 +160,7 @@ public class BookPanel : MonoBehaviour
         {
             FindCilpByName("¾ÞÐ«");
             RoleMask.sprite= PlayerTable.Instance.H_Pool.Monsters[6].Mask;
-            TimeManager.DelayCallBack(0.5f, delegate
+            TimeManager.Instance.DelayCallBack(0.5f, delegate
              {
                  Messenger.Broadcast("EnterUserGuide", AdGetBtn, true);
              });            

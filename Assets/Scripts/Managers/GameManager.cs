@@ -66,7 +66,7 @@ public class GameManager : MonoSigleton<GameManager>
         // 如果玩家之前没有点击过好评, 900秒后出现窗口
         if (PlayerPrefs.GetInt("Haoping") == 0 && ADManager._instance.isNotTapTap)
         {           
-            TimeManager.DelayCallBack(900, delegate { OpenHaoping(); });
+            TimeManager.Instance.DelayCallBack(900, delegate { OpenHaoping(); });
         }
         Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
         {
@@ -109,7 +109,7 @@ public class GameManager : MonoSigleton<GameManager>
            
             Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);
 
-            TimeManager.DelayCallBack(0.3f, delegate
+            TimeManager.Instance.DelayCallBack(0.3f, delegate
             {
                 MusicManager.Instance.PlaySound(24);
                 PlayerCtrl.Instance._animator.Play("Blend Tree");
@@ -118,7 +118,7 @@ public class GameManager : MonoSigleton<GameManager>
                 PlayerCtrl.Instance.isDie = false;
                 TipManager.Instance.ShowMissonTips("重生3秒内处于无敌状态!");
             });
-            TimeManager.DelayCallBack(3, delegate
+            TimeManager.Instance.DelayCallBack(3, delegate
             {
                 PlayerCtrl.Instance.isGod = false;
             });
@@ -128,7 +128,7 @@ public class GameManager : MonoSigleton<GameManager>
       
     public void EggPopPanelAct()
     {
-        TimeManager.DelayCallBack(5f, delegate
+        TimeManager.Instance.DelayCallBack(5f, delegate
         {
             TipManager.Instance.ShowPopup("经验提升", "是否进一步消化神蛋?\n3分钟内获取经验提升", delegate
             {
@@ -149,7 +149,7 @@ public class GameManager : MonoSigleton<GameManager>
     public void ClickHaoping()
     {
         ADManager._instance.haoping();       
-        TimeManager.DelayCallBack(1f, delegate
+        TimeManager.Instance.DelayCallBack(1f, delegate
         {           
             Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f)));
         });

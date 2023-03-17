@@ -111,7 +111,7 @@ public class GamePanel : MonoBehaviour
             {
                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
 
-                TimeManager.DelayCallBack(1f, delegate
+                TimeManager.Instance.DelayCallBack(1f, delegate
                 {
                     LvUpPanel.LvUp(tmpLv);
                     count = 0;
@@ -138,7 +138,7 @@ public class GamePanel : MonoBehaviour
     {
         MusicManager.Instance.PlaySound(6);
         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
-        TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
+        TimeManager.Instance.DelayCallBack(1, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
         tmpLv = PlayerTable.Instance.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);       
@@ -163,7 +163,7 @@ public class GamePanel : MonoBehaviour
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2),
                     PlayerCtrl.Instance.ModelNode);           
 
-                    TimeManager.DelayCallBack(1f, delegate
+                    TimeManager.Instance.DelayCallBack(1f, delegate
                     {
                         LvUpPanel.LvUp(0);
                         MusicManager.Instance.PlaySound(3);
@@ -232,7 +232,6 @@ public class GamePanel : MonoBehaviour
         }
         else
             MonsterInfoObj.SetActive(false);
-
     }
    
     void BigUp(int index)//怪物进阶
@@ -255,7 +254,7 @@ public class GamePanel : MonoBehaviour
 
                  PlayerTable.Instance.lv += 1;
                  PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);                
-                 TimeManager.DelayCallBack(0.8f, delegate
+                 TimeManager.Instance.DelayCallBack(0.8f, delegate
                  {
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
                      {
@@ -286,7 +285,7 @@ public class GamePanel : MonoBehaviour
 
         TipManager.Instance.ShowClassInfo(PlayerTable.Instance.monsterName, PlayerTable.Instance.stateType.ToString(), PlayerTable.Instance.describe);//展示异兽介绍
 
-        TimeManager.DelayCallBack(1f, delegate
+        TimeManager.Instance.DelayCallBack(1f, delegate
         {
             if (PlayerTable.Instance.stateType == StateType.猛兽)
                 Messenger.Broadcast("ShowSkillTip");

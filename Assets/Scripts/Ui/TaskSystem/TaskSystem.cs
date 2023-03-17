@@ -46,7 +46,7 @@ public class TaskSystem : MonoBehaviour
             taskTable.SetTaskState(TaskId);
             Messenger.Broadcast("ShowHudTip", taskTable.GetTaskInfo(TaskId).targetPos, false);
             //完成提示
-            TimeManager.DelayCallBack(i, delegate
+            TimeManager.Instance.DelayCallBack(i, delegate
             {
                 MusicManager.Instance.PlaySound(39);
                 TipManager.Instance
@@ -56,7 +56,7 @@ public class TaskSystem : MonoBehaviour
                     PayReward(TaskId);
                     //更新任务
                     UpdateTask();
-                    TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
+                    TimeManager.Instance.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
                     i = 0;
                 });
             });
@@ -65,7 +65,7 @@ public class TaskSystem : MonoBehaviour
         {
             //更新任务
             UpdateTask();
-            TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
+            TimeManager.Instance.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
         }
     }
     //任务更新

@@ -53,7 +53,7 @@ public class TreeBossSkill : MonoBehaviour
                 SkillArea.SetActive(false);
                 Skill.SetActive(true);
                 boxCollider.enabled = true;
-                TimeManager.DelayCallBack(2f, delegate
+                TimeManager.Instance.DelayCallBack(2f, delegate
                 {
                     boxCollider.enabled = false;
                     gameObject.SetActive(false);

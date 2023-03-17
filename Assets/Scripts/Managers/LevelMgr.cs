@@ -39,29 +39,47 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         sw.Reset();
         sw.Start();
         asyncOperation = SceneManager.LoadSceneAsync(lv);
-        SceneManager.sceneLoaded += CallBack;       
+        SceneManager.sceneLoaded += CallBack;
         if (lv != 1)
         {
-            loadingPanel.gameObject.SetActive(true);
-            loadingPanel.NorLoad.SetActive(true);
-            loadingPanel.GdLoad.SetActive(false);
-            loadingPanel.progress.fillAmount = 0;
-            loadingPanel.BgImg.sprite = loadingPanel.Bgs[0];
-            while (!asyncOperation.isDone)
+            if (lv != (int)SceneId.刑天)
             {
-                loadingPanel.progress.fillAmount = asyncOperation.progress;
-                yield return null;
-            }
-            Observable.EveryUpdate()
-                .Where(_ => asyncOperation.isDone)
-                .Take(1)
-                .Subscribe(delegate 
+                loadingPanel.gameObject.SetActive(true);
+                loadingPanel.NorLoad.SetActive(true);
+                loadingPanel.GdLoad.SetActive(false);
+                loadingPanel.progress.fillAmount = 0;
+                loadingPanel.BgImg.sprite = loadingPanel.Bgs[0];
+                while (!asyncOperation.isDone)
                 {
-                    action();
-                    TimeManager.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
-                })
-                .AddTo(this);
-        }
+                    loadingPanel.progress.fillAmount = asyncOperation.progress;
+                    yield return null;
+                }
+                Observable.EveryUpdate()
+                    .Where(_ => asyncOperation.isDone)
+                    .Take(1)
+                    .Subscribe(delegate
+                    {
+                        action();
+                        TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
+                    })
+                    .AddTo(this);
+            }
+            else
+            {
+                loadingPanel.ShowLoadingPanel(delegate
+                {
+                    Observable.EveryUpdate()
+                        .Where(_ => asyncOperation.isDone)
+                        .Take(1)
+                        .Subscribe(delegate
+                        {
+                            action();
+                            TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
+                        })
+                        .AddTo(this);
+                });//神魔战场加载动画
+            }
+        }        
     }
     public void CallBack(Scene scene, LoadSceneMode sceneType)
     {

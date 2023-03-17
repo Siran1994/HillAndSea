@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class SceneInfo : MonoBehaviour
 {
+    [Header("场景ID")]
+    public SceneId sceneId;
     [Header("场景起始点")]
     public Transform SceneStartPos;
     [Header("副本传送门")]
@@ -20,28 +22,71 @@ public class SceneInfo : MonoBehaviour
         skyboxMat.SetFloat("_Exposure", 1);
         dirLight.color = new Color(1, 1, 1);
         skyboxMat.SetFloat("_Rotation", v);
-
-        if (PlayerPrefs.GetInt("ScoIsDead", 0) == 0
-           || PlayerPrefs.GetInt("ApeIsDead", 0) == 0
-           || PlayerPrefs.GetInt("DarIsDead", 0) == 0
-           || PlayerPrefs.GetInt("KunIsDead", 0) == 0
-           || PlayerPrefs.GetInt("FoxIsDead", 0) == 0
-           || PlayerTable.Instance.lv >= 51
-           || PlayerTable.Instance.lv >= 55)
-            NextSceneDoor.SetActive(true);
-        else
-            NextSceneDoor.SetActive(false);
-
+        NextSceneDoor.SetActive(false);
         //巨龙降临事件
-        Messenger.AddListener("BossComing", delegate
-        {
-            SkyBoxAni();
-        });
+        Messenger.AddListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画
+        //等级触发事件
+        Messenger.AddListener("LvEvent", (int lv) => { CheckTransDoor(lv); });//检测传送门是否能开启
     }
+    void CheckTransDoor(int lv)//检查传送门
+    {
+        switch (sceneId)
+        {
+            case SceneId.始龙之地:
+                if (PlayerTable.Instance.lv >= 10)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.巨蝎:
+                if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.白猿:
+                if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.火龙:
+                if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.巨鲲:
+                if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.九尾狐:
+                if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.刑天:
+                if (PlayerTable.Instance.lv >= 51)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.天宫:
+                if (PlayerTable.Instance.lv >= 55)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;                    
+        }
+    }
+
     #region 天空盒设置
     public void SkyBoxAni()
     {
-        TimeManager.DelayCallBack(0.5f, delegate
+        TimeManager.Instance.DelayCallBack(0.5f, delegate
         {
             Speed += 1;
             MusicManager.Instance.PlaySound(18);
@@ -57,7 +102,7 @@ public class SceneInfo : MonoBehaviour
 
             dirLight.DOColor(new Color(0.25f, 0.25f, 0.25f), 3);
 
-            TimeManager.DelayCallBack(23, delegate
+            TimeManager.Instance.DelayCallBack(23, delegate
             {
                 Speed = 0.5f;
 
