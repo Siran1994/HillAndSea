@@ -67,7 +67,7 @@ public class EggSelectPanel : MonoBehaviour
             }
             else
             {
-                GameManager.Instance._Popup.ShowPopup("金币不足", "当前金币不足,是否看视频获得?",delegate 
+                TipManager.Instance.ShowPopup("金币不足", "当前金币不足,是否看视频获得?",delegate 
                 {
                     VideoManager.getInstance().showVideo(() =>
                     {

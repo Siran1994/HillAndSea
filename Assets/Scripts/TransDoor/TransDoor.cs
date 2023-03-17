@@ -23,7 +23,7 @@ public class TransDoor : MonoBehaviour
                   {
                       TargetTrans.GetComponentInChildren<TransDoor>().FinishEffect.SetActive(true);
                   });
-                 GameManager.Instance.ShowMissonTips("<color=red>10s</color>可再次使用传送门!");
+                 TipManager.Instance.ShowMissonTips("<color=red>10s</color>可再次使用传送门!");
                  TimeManager.DelayCallBack(10, delegate 
                  {
                      boxCollider.enabled = true;

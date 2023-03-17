@@ -294,7 +294,7 @@ public class PlayerTable : ScriptableObject
     }
     public void LvUp(int lv, bool isSetExp = false)
     {
-        SceneCtrl.Instance.LvEvent(lv);      
+        Messenger.Broadcast("LvEvent", lv);   
         if (lv > 99)
         {           
             if (isSetExp == false)

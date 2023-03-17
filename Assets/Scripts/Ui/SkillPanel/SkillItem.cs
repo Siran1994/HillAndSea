@@ -51,7 +51,7 @@ public class SkillItem : MonoBehaviour
             if (ADManager._instance.isNotTapTap)
             {
                 tempSkillName = skillName.text;
-                GameManager.Instance._Popup.ShowPopup("技能选择", "是否观看视频来解锁技能?",delegate
+                TipManager.Instance.ShowPopup("技能选择", "是否观看视频来解锁技能?",delegate
                 {
                     UnlockSkillRecall();
                 });

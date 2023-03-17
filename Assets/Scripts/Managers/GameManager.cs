@@ -1,10 +1,9 @@
-using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-public class GameManager : MonoBehaviour
+public class GameManager : MonoSigleton<GameManager>
 {
-    public static GameManager Instance;
+   // public static GameManager Instance;
 
     public bool isGodWarMode = false;   
     public bool isGetDropSkill = false;
@@ -12,9 +11,10 @@ public class GameManager : MonoBehaviour
     public static bool BackFromBoss = true;
     [HideInInspector]
     public EventSystem eventSystem; 
-    private void Awake()
+    new void Awake()
     {
-        Instance = this;
+        base.Awake();
+       // Instance = this;
         eventSystem = EventSystem.current;
     }
     //主界面
@@ -43,19 +43,9 @@ public class GameManager : MonoBehaviour
     //任务界面
     public TaskPanel taskPanel;
     //技能选择界面
-    public GameObject SkillselectPanel;
-    //拾取物界面
-    public ItemPanel itemPanel;   
+    public GameObject SkillselectPanel;     
    //按钮组
     public BtnGroups btnGroups;
-    //所有的画布
-    public CanvasGroup[] canvasGroups;
-    // 二级弹窗公用界面
-    public Popup _Popup;
-
-    [Header("巨龙警告")]
-    public Image DragonWarning;
-
     [Header("buff表")]
     public BuffTable buffTable;
 
@@ -64,8 +54,7 @@ public class GameManager : MonoBehaviour
         ADManager._instance.onEvent("enterGameInterface");
         bookPanel.gameObject.SetActive(false);     
         LosePanel.SetActive(false);       
-        BossFightPanel.gameObject.SetActive(false);
-        itemPanel.gameObject.SetActive(false);
+        BossFightPanel.gameObject.SetActive(false);       
         selectPanel.gameObject.SetActive(false);
         bossRewardPanel.gameObject.SetActive(false);
         SkillselectPanel.SetActive(true);
@@ -80,40 +69,9 @@ public class GameManager : MonoBehaviour
             TimeManager.DelayCallBack(900, delegate { OpenHaoping(); });
         }
         Messenger.AddListener("ShowItemInfo", (bool isShow, Item tmpItem) =>
-         {
-             itemPanel.gameObject.SetActive(isShow);
-             if (isShow)
-             {
-                 itemPanel.itemIcon.sprite = itemPanel.GetIcon(tmpItem.ItemType);
-                 itemPanel.itmeName.text = tmpItem.ItemName;
-                 itemPanel.itmeDesc.text = tmpItem.ItemDesc;
-
-                 itemPanel.GetBtn.onClick.AddListener(delegate
-                 {
-                     itemPanel.gameObject.SetActive(false);
-                     tmpItem.BeEat();
-                     switch (tmpItem.ItemType)
-                     {
-                         case ItemType.血龙果:
-                             Debug.Log("玩家加血!!!");
-                             HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
-                             if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
-                             {
-                                 PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.1f);
-                                 if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
-                                     PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-                                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                             }
-                             break;
-                         case ItemType.雪莲:
-                             break;
-                         default:
-                             break;
-                     }
-                 });
-             }
-         });           
-            
+        {
+            TipManager.Instance.ShowItemPanel(isShow, tmpItem);
+        });
         ReStartBtn.onClick.AddListener(delegate  //从零开始,死亡惩罚
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
@@ -127,7 +85,7 @@ public class GameManager : MonoBehaviour
             ADManager._instance.onEvent("clickResurrection");
             if (ADManager._instance.isNotTapTap)
             {
-                _Popup.ShowPopup("原地复活", "是否观看视频原地满血复活?", delegate
+                TipManager.Instance.ShowPopup("原地复活", "是否观看视频原地满血复活?", delegate
                 {
                     Revive();
                 });
@@ -158,52 +116,21 @@ public class GameManager : MonoBehaviour
                 PlayerCtrl.Instance.canMove = true;
                 Messenger.Broadcast("UpdatePlayerHp");
                 PlayerCtrl.Instance.isDie = false;
-                ShowMissonTips("重生3秒内处于无敌状态!");
+                TipManager.Instance.ShowMissonTips("重生3秒内处于无敌状态!");
             });
             TimeManager.DelayCallBack(3, delegate
             {
                 PlayerCtrl.Instance.isGod = false;
             });
         });
-    }
+    }   
 
-    #region 提示模块
-    [Header("提示框")]
-    public Transform Parent;
-    float i = -1.5f;
-    public void ShowMissonTips(string tips)//提示信息
-    {
-        i += 1.5f;
-        TimeManager.DelayCallBack(i, delegate
-         {
-             var go = Instantiate(EffectTable.Instance.GetEffect(15), Parent);
-             go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
-             go.transform.localPosition = new Vector3(0, 130, 0);
-             go.transform.DOLocalMoveY(250f, 1f)                 
-                  .SetEase(Ease.InOutQuad)
-                  .OnComplete(delegate
-                  {
-                      go.GetComponent<Image>().DOFade(0, 0.5f);
-                      go.GetComponentInChildren<Text>().DOFade(0, 0.5f)
-                      .OnComplete(delegate { Destroy(go); i = 0f; });
-                  });
-         });
-       
-    }
-    #endregion
-
-    #region 画布处理
-    public void SetCanvasAlpha(int alpha)
-    {
-        for (int i = 0; i < canvasGroups.Length; i++)
-            canvasGroups[i].alpha = alpha;
-    }
-    #endregion   
+      
     public void EggPopPanelAct()
     {
         TimeManager.DelayCallBack(5f, delegate
         {
-            _Popup.ShowPopup("经验提升", "是否进一步消化神蛋?\n3分钟内获取经验提升", delegate
+            TipManager.Instance.ShowPopup("经验提升", "是否进一步消化神蛋?\n3分钟内获取经验提升", delegate
             {
                 btnGroups.ExpDoubleVideo();
             });
@@ -212,7 +139,8 @@ public class GameManager : MonoBehaviour
     // 打开好评弹窗窗口
     private void OpenHaoping()
     {
-        _Popup.ShowPopup("意见收集", "喜欢这个游戏吗?\n给予我们好评, 获得经验奖励", delegate {
+        TipManager.Instance.ShowPopup("意见收集", "喜欢这个游戏吗?\n给予我们好评, 获得经验奖励", delegate 
+        {
             ClickHaoping();
         }, false);
         PlayerPrefs.SetInt("Haoping", 1);

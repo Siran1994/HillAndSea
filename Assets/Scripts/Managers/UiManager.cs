@@ -25,7 +25,7 @@ public class UiManager : MonoBehaviour
     }
     private void Start()
     {
-        mainPanel.StartBgBtn.onClick.AddListener(delegate
+        mainPanel.StartBgBtn.onClick.AddListener(delegate //首页开始按钮
         {
             ADManager._instance.onEvent("clickStart");
 
@@ -34,19 +34,20 @@ public class UiManager : MonoBehaviour
             if (PlayerPrefs.GetInt("isHaveRole", 0) == 0) //没有存档记录
             {
                 ADManager._instance.onEvent("enterSelectionInterface");
-                drawPanel.gameObject.SetActive(true);
+                drawPanel.gameObject.SetActive(true);//抽蛋界面
             }
-            else
+            else             //存在角色               
             {               
                 mainPanel.StartGameBtn.gameObject.SetActive(true);
-                ShowPlayerModel();
-
+                ShowPlayerModel();//展示角色
                 hatchEgg.ShowOrNot(false);
-                hatchEgg.HatchEffect.SetActive(false);
+                DestroyImmediate(LuckyGetPanel);
+                DestroyImmediate(drawPanel.gameObject);
+                DestroyImmediate(hatchEgg.EggPoint.gameObject);
             }
         });
 
-        StartHatchBtn.onClick.AddListener(delegate
+        StartHatchBtn.onClick.AddListener(delegate  //开始孵化
         {
             ADManager._instance.onEvent("clickStartHatch");
             MusicManager.Instance.PlaySound(12);           

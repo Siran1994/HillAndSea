@@ -26,7 +26,10 @@ public class MainPanel : MonoBehaviour
         {
             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
-            LevelMgr.Instance.LoadScene(2);
+            LevelMgr.Instance.LoadScene(2,delegate 
+            {
+                Instantiate(LevelMgr.Instance.manager);
+            });
         });
     }
 

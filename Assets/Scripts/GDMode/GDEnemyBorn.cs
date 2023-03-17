@@ -80,7 +80,7 @@ public class GDEnemyBorn : MonoBehaviour
     {       
         MusicManager.Instance.audioSource[0].volume = 0;
         CameraPlay.WidescreenH_ON(Color.black, 1, camera);
-        GameManager.Instance.SetCanvasAlpha(0);
+        TipManager.Instance.SetCanvasAlpha(0);
         BossCG.SetActive(true);//刑天出场
         yield return new WaitForSeconds(6);
         PlayerCtrl.Instance.transform.parent.SetPositionAndRotation(FinalPos.position + Vector3.up * 2f, Quaternion.identity);
@@ -94,7 +94,7 @@ public class GDEnemyBorn : MonoBehaviour
         BossCG.SetActive(false);//刑天退场
         MusicManager.Instance.PlayMusic(7, 0);
         BossBorn.SetActive(true);
-        GameManager.Instance.SetCanvasAlpha(1);
+        TipManager.Instance.SetCanvasAlpha(1);
         MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
     }
     void InitEnemy()

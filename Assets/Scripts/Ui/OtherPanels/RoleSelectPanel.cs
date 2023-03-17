@@ -42,7 +42,7 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
             {
-                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
+                TipManager.Instance.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
                     RoleEvolve(1);
                 });               
@@ -61,7 +61,7 @@ public class RoleSelectPanel : MonoBehaviour
             }
             else
             {
-                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
+                TipManager.Instance.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁异兽进阶?", delegate 
                 {
                     RoleEvolve(2);                   
                 });                
@@ -88,7 +88,7 @@ public class RoleSelectPanel : MonoBehaviour
             {
                 if (ADManager._instance.isNotTapTap)
                 {
-                    GameManager.Instance._Popup.ShowPopup("刷新列表", "是否观看视频刷新进化列表?", delegate
+                    TipManager.Instance.ShowPopup("刷新列表", "是否观看视频刷新进化列表?", delegate
                     {
                         RefreshRole();
                     });

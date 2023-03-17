@@ -49,17 +49,16 @@ public class TaskSystem : MonoBehaviour
             TimeManager.DelayCallBack(i, delegate
             {
                 MusicManager.Instance.PlaySound(39);
-                GameManager.Instance
-              .gamePanel.UnLockedTips
-              .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "ÈÎÎñÍê³É", 1, delegate
-              {
-                   //·¢·Å½±Àø 
-                   PayReward(TaskId);
-                   //¸üÐÂÈÎÎñ
-                   UpdateTask();
-                  TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
-                  i = 0;
-              });
+                TipManager.Instance
+                .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "ÈÎÎñÍê³É", 1, delegate
+                {
+                    //·¢·Å½±Àø 
+                    PayReward(TaskId);
+                    //¸üÐÂÈÎÎñ
+                    UpdateTask();
+                    TimeManager.DelayCallBack(2, delegate { taskPanel.UpdateTask(); });
+                    i = 0;
+                });
             });
         }
         else
@@ -285,33 +284,33 @@ public class TaskSystem : MonoBehaviour
                         {
                             case "ÈÛÑÒµ°":
                                 EggTable.Instance.SetEggCount("ÈÛÑÒµ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,3> <color=#ffffff>ÈÛÑÒµ°x1</color>!");
+                                TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,3> <color=#ffffff>ÈÛÑÒµ°x1</color>!");
                                 break;
                             case "ÐþÚ¤µ°":
                                 EggTable.Instance.SetEggCount("ÐþÚ¤µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!");
+                                TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!");
                                 break;
                             case "ÁÛ¼×µ°":
                                 EggTable.Instance.SetEggCount("ÁÛ¼×µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!");
+                                TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!");
                                 break;
                             case "»ðÁúµ°":
                                 EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!");
+                                TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!");
                                 break;
                             case "±ÌÑ×µ°":
                                 EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");
+                                TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");
                                 break;
                             case "½á¾§µ°":
                                 EggTable.Instance.SetEggCount("½á¾§µ°", 1);
-                                GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!");
+                                TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!");
                                 break;
                         }
                         break;
                     case TaskItemType.ÒìÊÞËéÆ¬:
                         EggTable.Instance.SetClipCount(info.taskRewards[i].name, info.taskRewards[i].count);
-                        GameManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=#e3a31b>" + info.taskRewards[i].name + "x" + info.taskRewards[i].count + "</color>!");
+                        TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=#e3a31b>" + info.taskRewards[i].name + "x" + info.taskRewards[i].count + "</color>!");
                         break;                                     
                 }
             }

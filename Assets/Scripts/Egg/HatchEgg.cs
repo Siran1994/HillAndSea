@@ -11,7 +11,7 @@ public class HatchEgg : MonoBehaviour
     public Skybox skybox;  
     void Start()
     {
-        var EggID = PlayerPrefs.GetInt("EggId", 0);       
+        var EggID = PlayerPrefs.GetInt("EggId", 0);
     }
 
     float v = 73f;

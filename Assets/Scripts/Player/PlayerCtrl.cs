@@ -99,8 +99,8 @@ public class PlayerCtrl : MonoBehaviour
             transform.localScale = Vector3.one;
         }
         //副本起始点
-        transform.position = SceneCtrl.Instance.SceneStartPos.position;
-        transform.rotation = SceneCtrl.Instance.SceneStartPos.rotation;
+       // transform.position = SceneCtrl.Instance.SceneStartPos.position;
+       // transform.rotation = SceneCtrl.Instance.SceneStartPos.rotation;
 
         CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
         #region 吃鸡模式

@@ -31,22 +31,22 @@ public class SkyScene : MonoBehaviour
         switch (index)
         {
             case 0:
-                GameManager.Instance.ShowMissonTips("完成白虎之试炼(" + Count + "/4)");
+                TipManager.Instance.ShowMissonTips("完成白虎之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
                 ShowTansDoor(index);
                 break;
             case 1:
-                GameManager.Instance.ShowMissonTips("完成玄武之试炼(" + Count + "/4)");
+                TipManager.Instance.ShowMissonTips("完成玄武之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
                 ShowTansDoor(index);
                 break;
             case 2:
-                GameManager.Instance.ShowMissonTips("完成朱雀之试炼(" + Count + "/4)");
+                TipManager.Instance.ShowMissonTips("完成朱雀之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
                 ShowTansDoor(index);
                 break;
             case 3:
-                GameManager.Instance.ShowMissonTips("完成青龙之试炼(" + Count + "/4)");
+                TipManager.Instance.ShowMissonTips("完成青龙之试炼(" + Count + "/4)");
                 ShowTimeLine(index);
                 ShowTansDoor(index);
                 break;
@@ -56,7 +56,7 @@ public class SkyScene : MonoBehaviour
             Count = 4;           
             TimeManager.DelayCallBack(4f, delegate
             {
-                GameManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!");
+                TipManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!");
               
                 //打败四神兽任务
                 TaskSystem.Instance.CheckTask(1021, 20);
@@ -74,8 +74,8 @@ public class SkyScene : MonoBehaviour
     void ShowTimeLine(int index)
     {       
         CamereGo.SetActive(true);      
-        TimeLines[index].SetActive(true);        
-        GameManager.Instance.SetCanvasAlpha(0);       
+        TimeLines[index].SetActive(true);
+        TipManager.Instance.SetCanvasAlpha(0);       
         TimeManager.DelayCallBack(3, delegate
          {
              for (int i = 0; i < TimeLines.Length; i++)
@@ -83,7 +83,7 @@ public class SkyScene : MonoBehaviour
                  TimeLines[i].SetActive(false);                
              }            
              CamereGo.SetActive(false);
-             GameManager.Instance.SetCanvasAlpha(1);
+             TipManager.Instance.SetCanvasAlpha(1);
              TimeManager.DelayCallBack(1, delegate
              {
                  Fourinages[index].SetActive(true);                 

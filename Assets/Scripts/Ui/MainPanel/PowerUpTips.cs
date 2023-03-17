@@ -9,8 +9,7 @@ public class PowerUpTips : MonoBehaviour
     public Sprite[] sprites;
 
     public void ShowPowerChange(int ori,int tar)
-    {
-        gameObject.SetActive(true);
+    {       
         var change = tar - ori;
         if (change >= 0)
             arraw.sprite = sprites[0];
@@ -25,7 +24,7 @@ public class PowerUpTips : MonoBehaviour
             ori = tar;
             OriPower.text = ori.ToString();
             PlayerPrefs.SetInt("OriPower", tar);
-            TimeManager.DelayCallBack(1.5f, delegate { gameObject.SetActive(false); });
+            TimeManager.DelayCallBack(1.5f, delegate { Destroy(gameObject); });
         });
     }
 }

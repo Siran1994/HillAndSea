@@ -1,8 +1,5 @@
-using UnityEngine.InputSystem;
 using UnityEngine;
-using StarterAssets;
 using System.Collections;
-using DG.Tweening;
 using Cinemachine;
 
 public class CameraCtrl : MonoBehaviour
@@ -49,7 +46,7 @@ public class CameraCtrl : MonoBehaviour
 
         Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
         Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 1000);
+        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", OtherSetting.Instance.CameraDis);
 
         #region ³Ô¼¦Ä£Ê½
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>

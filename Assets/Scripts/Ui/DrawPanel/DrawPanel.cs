@@ -87,7 +87,6 @@ public class DrawPanel : MonoBehaviour
     public void Start()
     {
         Init();
-        
     }
     public void Init()
     {        

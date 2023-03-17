@@ -32,7 +32,7 @@ public class PropSelectPanel : MonoBehaviour
             }
             else
             {
-                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate
+                TipManager.Instance.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate
                 {
                     AttributeSelect(1);
                 });
@@ -49,7 +49,7 @@ public class PropSelectPanel : MonoBehaviour
             }
             else
             {
-                GameManager.Instance._Popup.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
+                TipManager.Instance.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁属性加成?", delegate 
                 {
                     AttributeSelect(2);                    
                 });                

@@ -91,7 +91,7 @@ public class BossDoor : MonoBehaviour
 
     void EnterBossScene(string title, string hint)//弹窗询问是否进入目标场景
     {
-        GameManager.Instance._Popup.ShowPopup(title, hint, delegate
+        TipManager.Instance.ShowPopup(title, hint, delegate
         {           
             ShowEffect();
             PlayerCtrl.Instance.canMove = false;

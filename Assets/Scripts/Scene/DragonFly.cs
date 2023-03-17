@@ -21,14 +21,12 @@ public class DragonFly : MonoBehaviour
     public float count;
     List<Vector3> posList = new List<Vector3>();
     public void Start()
-    {
-        GameManager.Instance.DragonWarning.gameObject.SetActive(false);
+    {       
         Dragon.SetActive(false);
         for (int i = 0; i < LinePos.Length; i++)
         {
             posList.Add(LinePos[i].position);
         }
-
         Messenger.AddListener("BossComingEvent", delegate { BossComing(); });//¾ÞÁúÀ´Ï®¶¯»­
 
         Messenger.AddListener("BossComing", delegate
@@ -36,17 +34,6 @@ public class DragonFly : MonoBehaviour
             StartCoroutine(HandDown());//Ìì½µÁú½Å
         });
     }
-
-#if UNITY_EDITOR
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Messenger.Broadcast("BossComingEvent");
-        }
-    }
-#endif
-
     void BossComing()
     {
         Dragon.transform.localPosition = posList[0];
@@ -54,43 +41,15 @@ public class DragonFly : MonoBehaviour
         Dragon.transform
             .DOPath(posList.ToArray(), 30)
             .SetEase(Ease.Linear)
-            .OnComplete(delegate 
+            .OnComplete(delegate
             {
                 Dragon.SetActive(false);
             });
-        TimeManager.DelayCallBack(3, delegate
-        {          
-            GameManager.Instance.DragonWarning.sprite = sprite;
-            GameManager.Instance.DragonWarning.gameObject.SetActive(true);
-            GameManager.Instance.DragonWarning.DOFade(1, 1)
-            .OnComplete(delegate
-            {
-                MusicManager.Instance.PlaySound(20);
-                GameManager.Instance.DragonWarning.DOFade(0, 0.7f)
-                .OnComplete(delegate
-                {
-                    GameManager.Instance.DragonWarning.DOFade(1, 0.7f)
-                   .OnComplete(delegate
-                   {
-                       MusicManager.Instance.PlaySound(20);
-                       GameManager.Instance.DragonWarning.DOFade(0, 0.7f).OnComplete(delegate
-                       {
-                           GameManager.Instance.DragonWarning.DOFade(1, 0.7f)
-                           .OnComplete(delegate
-                           {
-                               MusicManager.Instance.PlaySound(20);
-                               GameManager.Instance.DragonWarning.DOFade(0, 1).OnComplete(delegate
-                               {
-                                   ADManager._instance.onEvent("20secondsAfterFirstGragonAttack");
-                                   Messenger.Broadcast("BossComing");
-                                   GameManager.Instance.DragonWarning.gameObject.SetActive(false);
-                                   MusicManager.Instance.PlayMusic(4, 0);
-                               });
-                           });
-                       });
-                   });
-                });
-            });
+        TipManager.Instance.ShowWarningImg(sprite, delegate
+        {
+            ADManager._instance.onEvent("20secondsAfterFirstGragonAttack");
+            Messenger.Broadcast("BossComing");
+            MusicManager.Instance.PlayMusic(4, 0);
         });
     }
 

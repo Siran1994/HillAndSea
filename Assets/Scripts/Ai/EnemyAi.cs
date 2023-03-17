@@ -759,7 +759,7 @@ public class EnemyAi : BaseAi
                 SetEnemyState(AIState.Idle);
             }
         });
-        if (OutDoor|| SceneCtrl.Instance.NextSceneDoor)
+        if (OutDoor|| SceneCtrl.Instance.GetSceneInfo().NextSceneDoor)
         {
             TimeManager.DelayCallBack(10, delegate
             {
@@ -767,8 +767,8 @@ public class EnemyAi : BaseAi
                     OutDoor.SetActive(true);
                 if (enemyType == EnemyType.ÐÌÌì)
                 {
-                    SceneCtrl.Instance.NextSceneDoor.SetActive(true);
-                    SceneCtrl.Instance.NextSceneDoor.transform.position = transform.position + new Vector3(10, 0, 10);
+                    SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
+                    SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.transform.position = transform.position + new Vector3(10, 0, 10);
                 }                    
             });
         }

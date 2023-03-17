@@ -48,7 +48,7 @@ public class GDModeUi : MonoBehaviour
         ExitModeBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            GameManager.Instance._Popup.ShowPopup("退出副本", "退出副本将不会保留当前数据,确定?", delegate 
+            TipManager.Instance.ShowPopup("退出副本", "退出副本将不会保留当前数据,确定?", delegate 
             {
                 Messenger.Broadcast("EnterGDMode", false);
                 GameManager.Instance.isGodWarMode = false;
@@ -69,13 +69,13 @@ public class GDModeUi : MonoBehaviour
             if (SurplusCount <= 1)
             {
                 SurplusCount = 1;
-                GameManager.Instance.ShowMissonTips("恭喜你在神魔战场中幸存下来!");
+                TipManager.Instance.ShowMissonTips("恭喜你在神魔战场中幸存下来!");
                 TimeManager.DelayCallBack(3, delegate
                  {
                      Messenger.Broadcast("BossBorn");
                      TimeManager.DelayCallBack(5, delegate
                      {
-                         GameManager.Instance.gamePanel.ShowClassInfo("刑天", "真灵", "刑天与帝至此争神，帝断其首，葬之常羊之山。乃以乳为目，以脐为口，操干戚以舞");
+                         TipManager.Instance.ShowClassInfo("刑天", "真灵", "刑天与帝至此争神，帝断其首，葬之常羊之山。乃以乳为目，以脐为口，操干戚以舞");
                      });
                      bossComing = true;
                  });              

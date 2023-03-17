@@ -12,7 +12,7 @@ public class UnLockedTips : MonoBehaviour
     public Text content;
     public Sprite[] Icons;   
     public void ShowUnLockedTips(string _title, string _content, int _index = 0, Action action = null)
-    {       
+    {
         title.text = _title;
         content.text = _content;
         Icon.sprite = Icons[_index];
@@ -40,7 +40,7 @@ public class UnLockedTips : MonoBehaviour
         title.DOFade(0, 1f);
         content.DOFade(0, 1f).OnComplete(delegate
         {
-            gameObject.SetActive(false);            
+            Destroy(gameObject);
         });       
     }
 
@@ -57,7 +57,7 @@ public class UnLockedTips : MonoBehaviour
         title.DOFade(0, 3f);
         content.DOFade(0, 3f);
         yield return new WaitForSeconds(3.1f);
-        gameObject.SetActive(false);       
+        Destroy(gameObject); 
     }
 
     private void Init()
@@ -65,7 +65,6 @@ public class UnLockedTips : MonoBehaviour
         bg.DOFade(0, 0);
         Icon.DOFade(0, 0);
         title.DOFade(0, 0);
-        content.DOFade(0, 0);
-        gameObject.SetActive(true);
+        content.DOFade(0, 0);       
     }
 }

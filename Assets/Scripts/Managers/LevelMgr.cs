@@ -2,7 +2,8 @@
 using UnityEngine.SceneManagement;
 using System.Diagnostics;
 using System.Collections;
-using UnityEngine.Events;
+using System;
+using UniRx;
 
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
@@ -15,6 +16,9 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public LoadingPanel loadingPanel;
     //设置界面
     public SettingPanel settingPanel;
+
+    public GameManager manager;
+
     private AsyncOperation asyncOperation;
     new void Awake()
     {
@@ -25,18 +29,17 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         LoadScene(1);
     }
 
-    public void LoadScene(int lv, UnityAction<Scene, LoadSceneMode> action = null)
+    public void LoadScene(int lv, Action action = null)
     {
         StartCoroutine(LoadSceneAsync(lv, action));
     }
 
-    public IEnumerator LoadSceneAsync(int lv, UnityAction<Scene, LoadSceneMode> action)
+    public IEnumerator LoadSceneAsync(int lv, Action action)
     {
         sw.Reset();
         sw.Start();
         asyncOperation = SceneManager.LoadSceneAsync(lv);
-        SceneManager.sceneLoaded += CallBack;
-        SceneManager.sceneLoaded += action;
+        SceneManager.sceneLoaded += CallBack;       
         if (lv != 1)
         {
             loadingPanel.gameObject.SetActive(true);
@@ -49,6 +52,15 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 loadingPanel.progress.fillAmount = asyncOperation.progress;
                 yield return null;
             }
+            Observable.EveryUpdate()
+                .Where(_ => asyncOperation.isDone)
+                .Take(1)
+                .Subscribe(delegate 
+                {
+                    action();
+                    TimeManager.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
+                })
+                .AddTo(this);
         }
     }
     public void CallBack(Scene scene, LoadSceneMode sceneType)
@@ -61,9 +73,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             case 2:
                 MusicManager.Instance.PlayMusic(1, 0);
                 break;
-        }
-
-        loadingPanel.gameObject.SetActive(false);
+        }        
         LoadTime = string.Format("加载: {0} ms", sw.ElapsedMilliseconds);
         sw.Stop();
     }       

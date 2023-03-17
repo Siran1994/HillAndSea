@@ -22,7 +22,7 @@ public class RoleUnLockPanel : MonoBehaviour
 
     public void ShowInfo(MonsterPool monsterPool, string roleName)//Õ¹Ê¾ÐÇÐÇ
     {
-        GameManager.Instance.gamePanel.SetStar(monsterPool.stateType, stars);
+        RoleDesc.SetStar(monsterPool.stateType, stars);
         switch (monsterPool.stateType)
         {
             case StateType.Ó×ÊÞ:

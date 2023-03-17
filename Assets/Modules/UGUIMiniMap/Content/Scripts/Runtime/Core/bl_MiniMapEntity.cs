@@ -2,6 +2,7 @@
 using UnityEngine.UI;
 using Lovatto.MiniMap;
 using System;
+using UniRx;
 
 /// <summary>
 /// Default minimap entity handler
@@ -443,14 +444,22 @@ public class bl_MiniMapEntity : bl_MiniMapEntityBase
         isInteractable = iconSettings.Interactable;
     }
 
-    private void OnEnable()
+    private void Start()
     {
-        if (MiniMapOwner != null)
-        {
-            CreateIcon();
-            MiniMapOwner.RegisterItem(this);
-        }
-        else { Debug.Log("You need a MiniMap in scene for use MiniMap Items."); }
+        Observable.EveryLateUpdate()
+            .Where(_ => MiniMapOwner != null)
+            .Take(1)
+            .Subscribe(delegate
+            {
+                CreateIcon();
+                MiniMapOwner.RegisterItem(this);
+            }).AddTo(this);
+
+        //if (MiniMapOwner != null)
+        //{
+          
+        //}
+        //else { Debug.Log("You need a MiniMap in scene for use MiniMap Items."); }
     }
     /// <summary>
     /// If you need destroy icon when this gameObject is destroy.

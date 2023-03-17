@@ -22,13 +22,7 @@ public class Egg : MonoBehaviour
             //³õÊ¼´ÎÊý
             count = OtherSetting.Instance.EggMaxCount;
         }
-    }
-
-    private void OnEnable()
-    {
-        if (animator == null)
-            Destroy(gameObject);
-    }
+    }  
     private void OnTriggerEnter(Collider other)
     {       
         if (other.name == "Terrain")

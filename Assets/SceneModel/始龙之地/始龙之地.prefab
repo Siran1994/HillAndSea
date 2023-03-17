@@ -533,7 +533,7 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 1
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -5075,11 +5075,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9096171085282146734}
-  - component: {fileID: 682958396}
   - component: {fileID: 5307747132891856388}
+  - component: {fileID: 150047367}
   m_Layer: 0
   m_Name: "\u59CB\u9F99\u4E4B\u5730"
-  m_TagString: Untagged
+  m_TagString: Scene
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5116,22 +5116,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &682958396
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9096171085282146729}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aedbd6dac19864f4b960810bfd2e3e1b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SceneStartPos: {fileID: 4973056340022602980}
-  NextSceneDoor: {fileID: 9062124311380378423}
-  skyboxMat: {fileID: 0}
-  dirLight: {fileID: 7244895117526230824}
 --- !u!114 &5307747132891856388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5156,6 +5140,22 @@ MonoBehaviour:
   RangZ: 3
   rate: 3.5
   count: 3
+--- !u!114 &150047367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9096171085282146729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35cbf1805c3710b4195abe2dc3e94685, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SceneStartPos: {fileID: 4973056340022602980}
+  NextSceneDoor: {fileID: 9062124311380378423}
+  skyboxMat: {fileID: 0}
+  dirLight: {fileID: 7244895117526230824}
 --- !u!1 &9096171085294909155
 GameObject:
   m_ObjectHideFlags: 0

@@ -53,7 +53,7 @@ public class SettingPanel : MonoBehaviour
                 CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
                 CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
                 CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);
-                GameManager.Instance.ShowMissonTips("设置已保存!");
+                TipManager.Instance.ShowMissonTips("设置已保存!");
             }           
         });
         Low.onValueChanged.AddListener((bool isOn) =>
@@ -180,7 +180,7 @@ public class SettingPanel : MonoBehaviour
     public void Home()
     {
         MusicManager.Instance.PlaySound(12);
-        GameManager.Instance._Popup.ShowPopup("提示", "是否回到主界面?", delegate {
+        TipManager.Instance.ShowPopup("提示", "是否回到主界面?", delegate {
             LevelMgr.Instance.LoadScene(1);
         }, false);
     }        

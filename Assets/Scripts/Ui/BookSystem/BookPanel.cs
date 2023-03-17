@@ -350,8 +350,8 @@ public class BookPanel : MonoBehaviour
     void SetRoleInfo(MonsterPool monsterPool, int index = 0)//展示当前碎片信息
     {
         currentIndex = index;
-        SetArmorType(monsterPool.Monsters[index].armorType);       
-        GameManager.Instance.gamePanel.SetStar(monsterPool.stateType, starList);
+        SetArmorType(monsterPool.Monsters[index].armorType);
+        RoleDesc.SetStar(monsterPool.stateType, starList);
         SetModel(monsterPool.Monsters[index].prefab);
         var clipName = monsterPool.Monsters[index].name;
         RoleName.text = clipName;

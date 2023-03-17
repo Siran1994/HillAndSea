@@ -129,7 +129,7 @@ public class BtnGroups : MonoBehaviour
         {
             if (ADManager._instance.isNotTapTap)
             {
-                GameManager.Instance._Popup.ShowPopup("经验提升", "是否观看视频获得经验迅速提升?", delegate
+                TipManager.Instance.ShowPopup("经验提升", "是否观看视频获得经验迅速提升?", delegate
                 {
                     ExpDoubleVideo();
                 });
@@ -143,7 +143,7 @@ public class BtnGroups : MonoBehaviour
         {
             if (ADManager._instance.isNotTapTap)
             {
-                GameManager.Instance._Popup.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
+                TipManager.Instance.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
                 {
                     EggFallVideo();
                 });
@@ -206,7 +206,7 @@ public class BtnGroups : MonoBehaviour
         {
             ExpUpBtn.enabled = false;
             PlayerCtrl.Instance.isGod = false;
-            GameManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
+            TipManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
             GamePanel.rate = OtherSetting.Instance.ExpRate;
             IDisposable intervalDisposable =  Observable.Interval(TimeSpan.FromSeconds(1))
             .Subscribe(_ =>

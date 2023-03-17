@@ -38,12 +38,13 @@ public class UserGuideManager : MonoBehaviour
             GuidePanel.SetActive(true);
             btn.onClick.AddListener(CallBack);
 
-            if (GameManager.Instance._Popup.gameObject.activeInHierarchy)
-                GameManager.Instance._Popup.gameObject.SetActive(false);
+            if (TipManager.Instance.gameObject.activeInHierarchy)
+                TipManager.Instance.gameObject.SetActive(false);
         });
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 1)
         {
-            DestroyImmediate(gameObject);
+            DestroyImmediate(GuidePanel);
+            Destroy(GameManager.Instance.GetComponent<UserGuideManager>());
         }
     }
 
@@ -56,7 +57,8 @@ public class UserGuideManager : MonoBehaviour
         if (isFinish)
         {
             PlayerPrefs.SetInt("EnterUserGuide", 1);
-            DestroyImmediate(gameObject);
+            DestroyImmediate(GuidePanel);
+            Destroy(GameManager.Instance.GetComponent<UserGuideManager>());
         }
     }
 

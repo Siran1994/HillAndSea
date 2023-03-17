@@ -7,7 +7,7 @@ public class FallPlane : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Íæ¼ÒµôÂä!!!!");
-            PlayerCtrl.Instance.GetComponent<CharacterController>().enabled = false;
+            PlayerCtrl.Instance._controller.enabled = false;
             PlayerCtrl.Instance.canMove = false;
             Messenger.Broadcast("PlayerFall");
         }

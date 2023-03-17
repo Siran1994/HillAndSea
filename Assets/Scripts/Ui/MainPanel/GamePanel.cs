@@ -13,8 +13,7 @@ public class GamePanel : MonoBehaviour
     public Text nameText;
     public Text classText;
     public Text lvText;
-    public Text powerText;
-    public PowerUpTips powerUpTips; 
+    public Text powerText; 
 
     [Header("怪物属性")]
     public GameObject MonsterInfoObj;
@@ -23,14 +22,7 @@ public class GamePanel : MonoBehaviour
     public Image MonsterHurtProgress;
     public Text MonsterName;
     public Text MonsterLv;
-    public Text MonsterHp;
-
-    [Header("进阶怪物介绍")]
-    public GameObject ClassInfoObj;
-    public Text classname;
-    public Text classInfo;
-    public Text classdesc;
-    public GameObject[] Stars;
+    public Text MonsterHp;   
 
     [Header("进阶过程")]
     public GameObject ClassProgressObj;
@@ -42,10 +34,7 @@ public class GamePanel : MonoBehaviour
 
     [Header("升级界面")]
     public PropSelectPanel LvUpPanel;
-    public Animation hitAnim;
-
-    [Header("解锁提示")]
-    public UnLockedTips UnLockedTips;
+    public Animation hitAnim;    
 
     [Header("等级解锁提示")]
     public LvTips lvTips;
@@ -86,7 +75,7 @@ public class GamePanel : MonoBehaviour
         //战力公式
         powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);
         if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))
-            powerUpTips.ShowPowerChange(PlayerPrefs.GetInt("OriPower", 0), PlayerPrefs.GetInt("TarPower", 0));
+            TipManager.Instance.ShowPowerChange(PlayerPrefs.GetInt("OriPower", 0), PlayerPrefs.GetInt("TarPower", 0));
     }
    
     private void UpdatePlayerHp()//更新玩家血量
@@ -142,7 +131,7 @@ public class GamePanel : MonoBehaviour
         for (int i = 0; i < Coins.Length; i++)
             Coins[i].CoinText.text = PlayerTable.Instance.coin.ToString();
         if (_coin > 0)
-            GameManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + _coin + "个!");
+            TipManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + _coin + "个!");
     }
 
     private void UpdatePlayerExp(int exp)//更新经验值
@@ -150,7 +139,7 @@ public class GamePanel : MonoBehaviour
         MusicManager.Instance.PlaySound(6);
         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
         TimeManager.DelayCallBack(1, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
-        GameManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
+        TipManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
         tmpLv = PlayerTable.Instance.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);       
         count = 0;
@@ -295,7 +284,7 @@ public class GamePanel : MonoBehaviour
 
         UpDatePlayerInfo();//更新异兽信息
 
-        ShowClassInfo(PlayerTable.Instance.monsterName, PlayerTable.Instance.stateType.ToString(), PlayerTable.Instance.describe);//展示异兽介绍
+        TipManager.Instance.ShowClassInfo(PlayerTable.Instance.monsterName, PlayerTable.Instance.stateType.ToString(), PlayerTable.Instance.describe);//展示异兽介绍
 
         TimeManager.DelayCallBack(1f, delegate
         {
@@ -327,27 +316,7 @@ public class GamePanel : MonoBehaviour
                 TaskSystem.Instance.CheckTask(1016, 15);
                 break;            
         }
-    }
-
-    public void ShowClassInfo(string name,string classinfo,string desc)//展示进阶后的怪物说明
-    {
-        if (!ClassInfoObj.activeInHierarchy)
-            ClassInfoObj.SetActive(true);
-
-        ClassInfoObj.transform.DOScale(Vector3.one * 1.4f, 0.8f).SetEase(Ease.Linear);
-        ClassInfoObj.transform.DOLocalMoveX(-300, 0.8f);
-        classname.text = name;
-        classInfo.text = classinfo;        
-        classdesc.text = desc;
-        SetStar(PlayerTable.Instance.stateType, Stars);
-        TimeManager.DelayCallBack(5f, delegate 
-        {
-            ClassInfoObj.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
-            {
-                ClassInfoObj.SetActive(false);               
-            });
-        });        
-    }
+    }   
 
     public void PlayerEatAni()//吞噬进度条动画
     {
@@ -364,62 +333,5 @@ public class GamePanel : MonoBehaviour
                 TaskSystem.Instance.CheckTask(1001,0);                
             });
     }
-    public void SetStar(StateType stateType, GameObject[] starList)
-    {
-        switch (stateType)
-        {
-            case StateType.幼兽:
-                ShowStar(starList, 1);
-                break;
-            case StateType.猛兽:
-                ShowStar(starList, 2);
-                break;
-            case StateType.荒兽:
-                ShowStar(starList, 3);
-                break;
-            case StateType.幻兽:
-                ShowStar(starList, 4);
-                break;
-            case StateType.神兽:
-                ShowStar(starList, 5);
-                break;
-            case StateType.真灵:
-                ShowStar(starList, 6);
-                break;
-        }
-    }
-
-    public void ShowStar(GameObject[] starList, int count)
-    {
-        for (int i = 0; i < starList.Length; i++)
-        {
-            starList[i].SetActive(false);
-        }
-        switch (count)
-        {
-            case 1:
-                starList[0].SetActive(true);
-                break;
-            case 2:
-                for (int i = 0; i < starList.Length - 4; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 3:
-                for (int i = 0; i < starList.Length - 3; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 4:
-                for (int i = 0; i < starList.Length - 2; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 5:
-                for (int i = 0; i < starList.Length - 1; i++)
-                    starList[i].SetActive(true);
-                break;
-            case 6:
-                for (int i = 0; i < starList.Length; i++)
-                    starList[i].SetActive(true);
-                break;
-        }
-    }
+    
 }

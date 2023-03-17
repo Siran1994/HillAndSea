@@ -25,5 +25,5 @@ public class TargetPos : MonoBehaviour
             HudTip.SetActive(true);
         else
             HudTip.SetActive(false);
-    }
+    }    
 }
