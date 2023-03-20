@@ -38,43 +38,49 @@ public class SceneInfo : MonoBehaviour
                 else
                     NextSceneDoor.SetActive(false);
                 break;
-            case SceneId.¾ÞÐ«:
+            case SceneId.»Æ½ðÉ³Ä®:
                 if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
                     NextSceneDoor.SetActive(true);
                 else
                     NextSceneDoor.SetActive(false);
                 break;
-            case SceneId.°×Ô³:
+            case SceneId.¾ÅÀèÕÓÔó:
+                if (PlayerTable.Instance.lv >= 20)
+                    NextSceneDoor.SetActive(true);
+                else
+                    NextSceneDoor.SetActive(false);
+                break;
+            case SceneId.¿ñÒ°É­ÁÖ:
                 if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
                     NextSceneDoor.SetActive(true);
                 else
                     NextSceneDoor.SetActive(false);
                 break;
-            case SceneId.»ðÁú:
+            case SceneId.Ñ×ÈÈµØÓü:
                 if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
                     NextSceneDoor.SetActive(true);
                 else
                     NextSceneDoor.SetActive(false);
                 break;
-            case SceneId.¾Þöï:
+            case SceneId.ÎÞ¾¡´óº£:
                 if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
                     NextSceneDoor.SetActive(true);
                 else
                     NextSceneDoor.SetActive(false);
                 break;
-            case SceneId.¾ÅÎ²ºü:
+            case SceneId.ÇàÇðÖ®É½:
                 if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
                     NextSceneDoor.SetActive(true);
                 else
                     NextSceneDoor.SetActive(false);
                 break;
-            case SceneId.ÐÌÌì:
+            case SceneId.ÉñÄ§Õ½³¡:
                 if (PlayerTable.Instance.lv >= 51)
                     NextSceneDoor.SetActive(true);
                 else
                     NextSceneDoor.SetActive(false);
                 break;
-            case SceneId.Ìì¹¬:
+            case SceneId.Ê§ÂäÌì¹¬:
                 if (PlayerTable.Instance.lv >= 55)
                     NextSceneDoor.SetActive(true);
                 else

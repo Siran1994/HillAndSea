@@ -42,7 +42,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         SceneManager.sceneLoaded += CallBack;
         if (lv != 1)
         {
-            if (lv != (int)SceneId.刑天)
+            if (lv != (int)SceneId.神魔战场)
             {
                 loadingPanel.gameObject.SetActive(true);
                 loadingPanel.NorLoad.SetActive(true);

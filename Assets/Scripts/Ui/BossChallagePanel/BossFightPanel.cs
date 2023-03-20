@@ -43,7 +43,7 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("firstClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.¾ÞÐ«);
+                    SceneCtrl.Instance.EnterBossRoom(SceneId.»Æ½ðÉ³Ä®);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -54,7 +54,7 @@ public class BossFightPanel : MonoBehaviour
                      ADManager._instance.onEvent("secondClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.°×Ô³);
+                    SceneCtrl.Instance.EnterBossRoom(SceneId.¿ñÒ°É­ÁÖ);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -65,7 +65,7 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("thirdClickBossChallenge");                   
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.»ðÁú);
+                    SceneCtrl.Instance.EnterBossRoom(SceneId.Ñ×ÈÈµØÓü);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -76,7 +76,7 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("fourthClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.¾Þöï);
+                    SceneCtrl.Instance.EnterBossRoom(SceneId.ÎÞ¾¡´óº£);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -86,7 +86,7 @@ public class BossFightPanel : MonoBehaviour
                 {                    
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.¾ÅÎ²ºü);
+                    SceneCtrl.Instance.EnterBossRoom(SceneId.ÇàÇðÖ®É½);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;

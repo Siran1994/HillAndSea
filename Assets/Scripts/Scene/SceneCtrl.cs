@@ -12,45 +12,46 @@ public class SceneCtrl : MonoBehaviour
         switch (SceneId)
         {
             case SceneId.始龙之地:
+            case SceneId.九黎沼泽:
                 BossSceneSet((int)SceneId, 1);
                 break;
-            case SceneId.巨蝎:
+            case SceneId.黄金沙漠:
                 BossSceneSet((int)SceneId, 3);
                 ADManager._instance.onEvent("enterFirstBossRoom");
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
                 break;
-            case SceneId.白猿:
+            case SceneId.狂野森林:
                 BossSceneSet((int)SceneId, 3);
                 ADManager._instance.onEvent("enterSecondBossRoom");             
                 break;
-            case SceneId.火龙:
+            case SceneId.炎热地狱:
                 BossSceneSet((int)SceneId, 3);
                 ADManager._instance.onEvent("enterThirdBossRoom");
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
                 break;
-            case SceneId.巨鲲:
+            case SceneId.无尽大海:
                 BossSceneSet((int)SceneId, 3);
                 ADManager._instance.onEvent("enterFourthBossRoom");
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
                 break;
-            case SceneId.九尾狐:
+            case SceneId.青丘之山:
                 BossSceneSet((int)SceneId, 1);
                 CameraCtrl.Instance._cinemachineTargetYaw = 90;
                 ADManager._instance.onEvent("EnterFoxScene");
                 break;
-            case SceneId.刑天:
+            case SceneId.神魔战场:
                 BossSceneSet((int)SceneId, 6);
                 GameManager.Instance.isGodWarMode = true;
                 Messenger.Broadcast("EnterGDMode", true);
                 ADManager._instance.onEvent("EnterGDScene");
                 break;
-            case SceneId.天宫:
+            case SceneId.失落天宫:
                 BossSceneSet((int)SceneId, 7);
                 ADManager._instance.onEvent("EnterSkyScene");
                 //传送到天宫任务
                 TaskSystem.Instance.CheckTask(1020, 19);
                 break;
-            case SceneId.人参果树精:
+            case SceneId.云顶天宫:
                 BossSceneSet((int)SceneId, 8);
                 CameraCtrl.Instance._cinemachineTargetYaw = 180;               
                 ADManager._instance.onEvent("EnterTreeBossScene");

@@ -8,11 +8,11 @@ public class BossDoor : MonoBehaviour
     {
         Messenger.AddListener("EnterGDScene", delegate
         {           
-            EnterBossScene(SceneId.刑天);              
+            EnterBossScene(SceneId.神魔战场);              
         });
         Messenger.AddListener("EnterSkyScene", delegate
         {            
-            EnterBossScene(SceneId.天宫);
+            EnterBossScene(SceneId.失落天宫);
             GameManager.Instance.btnGroups.GDSceneBtn.gameObject.SetActive(false);
             GameManager.Instance.btnGroups.SkySceneBtn.gameObject.SetActive(false);
         });
@@ -28,47 +28,48 @@ public class BossDoor : MonoBehaviour
             switch (SceneId)
             {
                 case SceneId.始龙之地:
-                    title = "返回山海大陆";
-                    desc = "是否要返回山海大陆?";                   
+                case SceneId.九黎沼泽:
+                    title = "发现新的世界";
+                    desc = "是否要进入新的山海大陆?";                   
                     EnterBossScene(title, desc);
                     GameManager.Instance.btnGroups.ReturnBigWorld();
                     break;
-                case SceneId.巨蝎:
+                case SceneId.黄金沙漠:
                     title = "Boss挑战"; 
                     desc = "是否进入黄金沙漠挑战魔鏖巨蝎?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.白猿:
+                case SceneId.狂野森林:
                     title = "Boss挑战"; 
                     desc = "是否进入旷野森林挑战齐天巨猿?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.火龙:
+                case SceneId.炎热地狱:
                     title = "Boss挑战";
                     desc = "是否进入炎热地狱挑战炼狱魔龙?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.巨鲲:
+                case SceneId.无尽大海:
                     title = "Boss挑战"; 
                     desc = "是否进入无尽大海挑战噬月巨鲲?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.九尾狐:
+                case SceneId.青丘之山:
                     title = "Boss挑战"; 
                     desc = "是否进入青丘之山挑战涂山九尾?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.刑天:
+                case SceneId.神魔战场:
                     title = "Boss挑战"; 
                     desc = "是否进入神魔战场挑战魔兵刑天?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.天宫:
+                case SceneId.失落天宫:
                     title = "Boss挑战"; 
                     desc = "是否进入失落天宫挑战四方位神兽?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.人参果树精:
+                case SceneId.云顶天宫:
                     title = "Boss挑战";
                     desc = "是否进入云顶天宫挑战不死菩提树?";
                     EnterBossScene(title, desc);
