@@ -82,13 +82,18 @@ public class PlayerCtrl : MonoBehaviour
             var PlayerMaterial = meshRenderer.sharedMaterial;
             var oldShader = PlayerMaterial.shader;
             PlayerMaterial.shader = shader;
-            MyTools.DoTweenTo(5, 0, 2.5f, (float v) =>
-            {
-                PlayerMaterial.SetFloat("_FresnelBright", v);
-            }, delegate
-            {
-                PlayerMaterial.shader = oldShader;               
-            }); 
+
+            float v = 5;
+            DOTween.To(() => v, x => v = x, 0, 2.5f)
+                .OnUpdate(delegate
+                {
+                    PlayerMaterial.SetFloat("_FresnelBright", v);
+                })
+                .OnComplete(delegate
+                {
+                    PlayerMaterial.shader = oldShader;
+                });          
+
             PlayerModel.transform.localScale = Vector3.zero;
             PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
             transform.localScale = Vector3.one;

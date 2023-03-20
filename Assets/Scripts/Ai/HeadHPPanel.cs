@@ -8,9 +8,9 @@ public class HeadHPPanel : MonoBehaviour
     public Image hp;
     public Image hurt;
     private void Start()
-    {
+    {      
         gameObject.SetActive(false);
-        hurt.fillAmount = hp.fillAmount = 1f;
+        hurt.fillAmount = hp.fillAmount = 1f;      
     }
     public void InitData(int lv, string name)
     {
@@ -34,9 +34,22 @@ public class HeadHPPanel : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
-
+    bool isDised = false;
+    private void OnEnable()
+    {
+        isDised = false;
+    }
+    private void OnDisable()
+    {
+        isDised = true;
+    }
+    private void OnDestroy()
+    {
+        isDised = true;
+    }
     void Update()
     {
-        transform.rotation = Camera.main.transform.rotation;
+        if (isDised == false)
+            transform.rotation = Camera.main.transform.rotation;
     }
 }

@@ -11,13 +11,16 @@ using UniRx;
 public class LevelMgr : MonoSigleton<LevelMgr>
 {
     static Stopwatch sw = new Stopwatch();
-    public static string LoadTime = string.Empty; 
+    public static string LoadTime = string.Empty;
     //加载界面
     public LoadingPanel loadingPanel;
     //设置界面
     public SettingPanel settingPanel;
 
     public GameManager manager;
+
+    [HideInInspector]
+    public GameObject GameManager;
 
     private AsyncOperation asyncOperation;
     new void Awake()
@@ -79,7 +82,14 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         .AddTo(this);
                 });//神魔战场加载动画
             }
-        }        
+        }
+        else
+        {
+            if (GameManager)
+            {
+                GameManager.SetActive(false);
+            }
+        }
     }
     public void CallBack(Scene scene, LoadSceneMode sceneType)
     {

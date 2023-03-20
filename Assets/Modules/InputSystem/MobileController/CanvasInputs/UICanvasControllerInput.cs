@@ -123,15 +123,18 @@ public class UICanvasControllerInput : MonoBehaviour
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
 
-            float cd = PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD);
-            tween = MyTools.DoTweenTo(cd, 0, cd, (float v) =>
-            {
-                CDText.text = ((int)v).ToString();
-            }, delegate
-            {
-                CDText.text = "0";
-                CDText.gameObject.SetActive(false);
-            });
+            float v = PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD);
+            tween = DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD))
+                .SetEase(Ease.Linear)
+                .OnUpdate(delegate
+                {
+                    CDText.text = ((int)v).ToString();
+                })
+                .OnComplete(delegate
+                {
+                    CDText.text = "0";
+                    CDText.gameObject.SetActive(false);
+                });
 
             SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCd * (1 - PropData.reduceSkillCD))
             .SetEase(Ease.Linear)            

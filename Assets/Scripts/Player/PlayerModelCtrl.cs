@@ -402,19 +402,14 @@ public class PlayerModelCtrl : MonoBehaviour
         PlayerCtrl.Instance.RunSpeed = 0;
         if (GameManager.Instance.isGodWarMode)
         {
-            MyTools.DoTweenTo(PlayerCtrl.Instance.RunSpeed, GDModeData.Instance.runSpeed, interval * 2f, (float v) => { }, delegate
-            {
-                PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
-            });
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, GDModeData.Instance.runSpeed, interval * 2f)
+            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed; });
         }
         else
         {
-            MyTools.DoTweenTo(PlayerCtrl.Instance.RunSpeed, PlayerTable.Instance.runSpeed, interval * 2f, (float v) => { }, delegate
-            {
-                PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
-            });          
-        }
-       
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval * 2f)
+           .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed; });
+        }       
     }
     #endregion
 

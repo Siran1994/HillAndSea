@@ -249,12 +249,14 @@ public class BossRewardPanel : MonoBehaviour
 
     void NumFlyAni(int ori, int tar, Text text)
     {
-        MyTools.DoTweenTo(ori, tar, 1.5f, (float v) =>
-        {
-            text.text = ((int)v).ToString();
-        }, delegate
-        {
-            text.text = tar.ToString();
-        });       
+        DOTween.To(() => ori, x => ori = x, tar, 1.5f)
+          .OnUpdate(delegate
+          {
+              text.text = ori.ToString();
+          })
+          .OnComplete(delegate
+          {
+              text.text = tar.ToString();
+          });
     }    
 }

@@ -14,7 +14,6 @@ using System.Collections;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
 using Debug = UnityEngine.Debug;
-using DG.Tweening;
 #pragma warning disable 0618, 0649, 0414
 /*****************************************
 文件:   Util.cs
@@ -1213,18 +1212,5 @@ public static class MyTools
                 return true;
         }
         return false;
-    }
-    public static Tweener DoTweenTo(float start, float end, float time, Action<float> update, Action finish)
-    {
-       return DOTween.To(() => start, x => start = x, end, time)
-                .SetEase(Ease.Linear)
-                .OnUpdate(delegate
-                {
-                    update(start);
-                })
-                .OnComplete(delegate
-                {
-                    finish();
-                });
-    }
+    }    
 }

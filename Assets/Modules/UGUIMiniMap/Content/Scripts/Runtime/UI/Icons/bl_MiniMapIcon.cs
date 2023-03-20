@@ -71,6 +71,7 @@ namespace Lovatto.MiniMap
         void OnEnable()
         {
             Messenger.AddListener("SetMiniMap", CallBack);
+            isDised = false;
         }
 
         void CallBack()
@@ -83,6 +84,7 @@ namespace Lovatto.MiniMap
         void OnDisable()
         {
             Messenger.RemoveListener("SetMiniMap", CallBack);
+            isDised = true;
         }
         /// <summary>
         /// 
@@ -303,6 +305,22 @@ namespace Lovatto.MiniMap
             if (fadeOut) { textAreaBackground.SetActive(false); }
         }
 
-        public override void SpawnedDelayed(float v) { delay = v; StartCoroutine(FadeIcon()); }
+        public override void SpawnedDelayed(float v)
+        {
+            delay = v;
+            if (isDised == false)
+                StartCoroutine(FadeIcon());
+            else
+                StopCoroutine(FadeIcon());
+        }
+
+        bool isDised = false;
+
+       
+        private void OnDestroy()
+        {
+            isDised = true;
+        }
+
     }   
 }

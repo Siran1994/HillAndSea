@@ -95,31 +95,41 @@ public class SceneInfo : MonoBehaviour
         TimeManager.Instance.DelayCallBack(0.5f, delegate
         {
             Speed += 1;
-            MusicManager.Instance.PlaySound(18);
-
-            MyTools.DoTweenTo(1, 0.3f, 3, (float v) =>
-            {
-                skyboxMat.SetFloat("_Exposure", v);
-            }, delegate
-            {
-                skyboxMat.SetFloat("_Exposure", 0.3f);
-                MusicManager.Instance.PlaySound(18);
-            });
+            float v = 1;
+            DOTween.To(() => v, x => v = x, 0.3f, 3f)
+                .OnStart(delegate
+                {
+                    MusicManager.Instance.PlaySound(18);
+                })
+                .OnUpdate(delegate
+                {
+                    skyboxMat.SetFloat("_Exposure", v);
+                })
+                .OnComplete(delegate
+                {
+                    skyboxMat.SetFloat("_Exposure", 0.3f);
+                    MusicManager.Instance.PlaySound(18);
+                });           
 
             dirLight.DOColor(new Color(0.25f, 0.25f, 0.25f), 3);
 
             TimeManager.Instance.DelayCallBack(23, delegate
             {
                 Speed = 0.5f;
-
-                MusicManager.Instance.PlaySound(18);
-                MyTools.DoTweenTo(0.3f, 1, 3, (float v) =>
-                {
-                    skyboxMat.SetFloat("_Exposure", v);
-                }, delegate
-                {
-                    skyboxMat.SetFloat("_Exposure", 1);
-                });
+                float v1 = 0.3f;
+                DOTween.To(() => v1, x => v1 = x, 1, 3f)
+                     .OnStart(delegate
+                     {
+                         MusicManager.Instance.PlaySound(18);
+                     })
+                    .OnUpdate(delegate
+                    {
+                        skyboxMat.SetFloat("_Exposure", v);
+                    })
+                    .OnComplete(delegate
+                    {
+                        skyboxMat.SetFloat("_Exposure", 1);
+                    });
 
                 dirLight.DOColor(new Color(1, 1, 1), 3);
                 MusicManager.Instance.PlayMusic(1, 0);

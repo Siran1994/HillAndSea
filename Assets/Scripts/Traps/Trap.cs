@@ -27,13 +27,16 @@ public class Trap : MonoBehaviour
         var go = Instantiate(HandArea);
         go.transform.position = PlayerCtrl.Instance.transform.position;
         Projector projector = go.GetComponent<Projector>();
-        MyTools.DoTweenTo(0, 4.5f, 2.5f, (float v) =>
-        {
-            projector.orthographicSize = v;
-        }, delegate
-        {
-            projector.orthographicSize = 4.5f;
-        });
+        float v = 0;
+        DOTween.To(() => v, x => v = x, 4.5f, 2.5f)
+            .OnUpdate(delegate
+            {
+                projector.orthographicSize = v;
+            })
+            .OnComplete(delegate
+            {
+                projector.orthographicSize = 4.5f;
+            });       
         Destroy(go, 5);          
     }    
     private void OnTriggerEnter(Collider other)

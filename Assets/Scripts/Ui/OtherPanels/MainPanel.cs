@@ -28,7 +28,10 @@ public class MainPanel : MonoBehaviour
             MusicManager.Instance.PlaySound(11);
             LevelMgr.Instance.LoadScene(2,delegate 
             {
-                Instantiate(LevelMgr.Instance.manager);
+                if (LevelMgr.Instance.GameManager == null)
+                    LevelMgr.Instance.GameManager = Instantiate(LevelMgr.Instance.manager).gameObject;
+                else
+                    LevelMgr.Instance.GameManager.SetActive(true);
             });
         });
     }

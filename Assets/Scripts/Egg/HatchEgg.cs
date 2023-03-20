@@ -7,21 +7,11 @@ public class HatchEgg : MonoBehaviour
     public GameObject[] Eggs;
 
     public GameObject HatchEffect;
-
-    public Skybox skybox;  
+    
     void Start()
     {
         var EggID = PlayerPrefs.GetInt("EggId", 0);
-    }
-
-    float v = 73f;
-    private void FixedUpdate()
-    {
-        v += Time.fixedDeltaTime;
-        if (v >= 360)
-            v = 0;
-        skybox.material.SetFloat("_Rotation", v);
-    }
+    }   
 
     public void ShowEgg(int index)
     {

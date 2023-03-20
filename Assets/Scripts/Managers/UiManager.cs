@@ -98,18 +98,22 @@ public class UiManager : MonoBehaviour
             Shader shader = Shader.Find("Custom/InnerGloss");
             var PlayerMaterial = meshRenderer.sharedMaterial;
             var oldShader = PlayerMaterial.shader;           
-            PlayerMaterial.shader = shader;        
-            MyTools.DoTweenTo(5, 0, 2.5f, (float v) =>
-            {
-                PlayerMaterial.SetFloat("_FresnelBright", v);
-            }, delegate
-            {
-                PlayerMaterial.shader = oldShader;
-                TimeManager.Instance.DelayCallBack(0.1f, delegate
+            PlayerMaterial.shader = shader;
+
+            float v = 5;
+            DOTween.To(() => v, x => v = x, 0, 2.5f)
+                .OnUpdate(delegate
                 {
-                    mainPanel.StartGameBtn.gameObject.SetActive(true);
-                });
-            });
+                    PlayerMaterial.SetFloat("_FresnelBright", v);
+                })
+                .OnComplete(delegate
+                {
+                    PlayerMaterial.shader = oldShader;
+                    TimeManager.Instance.DelayCallBack(0.1f, delegate
+                    {
+                        mainPanel.StartGameBtn.gameObject.SetActive(true);
+                    });
+                });           
 
             PlayerModel.transform.localScale = Vector3.zero;
             SetModelSizeAndPos(PlayerModel);           

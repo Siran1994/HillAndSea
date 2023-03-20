@@ -2,9 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 public class GameManager : MonoSigleton<GameManager>
-{
-   // public static GameManager Instance;
-
+{ 
     public bool isGodWarMode = false;   
     public bool isGetDropSkill = false;
     // 自定义变量
@@ -13,8 +11,7 @@ public class GameManager : MonoSigleton<GameManager>
     public EventSystem eventSystem; 
     new void Awake()
     {
-        base.Awake();
-       // Instance = this;
+        base.Awake();      
         eventSystem = EventSystem.current;
     }
     //主界面
@@ -77,10 +74,27 @@ public class GameManager : MonoSigleton<GameManager>
             ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
             Debug.Log("死亡时等级: " + PlayerTable.Instance.lv);
-            DeadPunishment(PlayerTable.Instance.lv);
-            LevelMgr.Instance.LoadScene(1);
+            DeadPunishment(PlayerTable.Instance.lv);          
+            LosePanel.SetActive(false);
+            if (isGodWarMode)
+                GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
+            else
+                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+
+            Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);
+            MusicManager.Instance.PlaySound(24);
+            PlayerCtrl.Instance._animator.Play("Blend Tree");
+            PlayerCtrl.Instance.canMove = true;
+            Messenger.Broadcast("UpdatePlayerHp");
+            Messenger.Broadcast("UpDatePlayerInfo");
+            PlayerCtrl.Instance.isDie = false;
+            TipManager.Instance.ShowMissonTips("重生3秒内处于无敌状态!");
+            TimeManager.Instance.DelayCallBack(3, delegate
+            {
+                PlayerCtrl.Instance.isGod = false;
+            });
         });
-        AdReceiveBtn.onClick.AddListener(delegate 
+        AdReceiveBtn.onClick.AddListener(delegate  //立即复活
         {
             ADManager._instance.onEvent("clickResurrection");
             if (ADManager._instance.isNotTapTap)
@@ -109,15 +123,12 @@ public class GameManager : MonoSigleton<GameManager>
            
             Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);
 
-            TimeManager.Instance.DelayCallBack(0.3f, delegate
-            {
-                MusicManager.Instance.PlaySound(24);
-                PlayerCtrl.Instance._animator.Play("Blend Tree");
-                PlayerCtrl.Instance.canMove = true;
-                Messenger.Broadcast("UpdatePlayerHp");
-                PlayerCtrl.Instance.isDie = false;
-                TipManager.Instance.ShowMissonTips("重生3秒内处于无敌状态!");
-            });
+            MusicManager.Instance.PlaySound(24);
+            PlayerCtrl.Instance._animator.Play("Blend Tree");
+            PlayerCtrl.Instance.canMove = true;
+            Messenger.Broadcast("UpdatePlayerHp");
+            PlayerCtrl.Instance.isDie = false;
+            TipManager.Instance.ShowMissonTips("重生3秒内处于无敌状态!");
             TimeManager.Instance.DelayCallBack(3, delegate
             {
                 PlayerCtrl.Instance.isGod = false;
@@ -157,65 +168,24 @@ public class GameManager : MonoSigleton<GameManager>
     public void DeadPunishment(int lv)//死亡惩罚
     {
         PlayerTable.Instance.exp = 0;
-
         if (lv >= 1 && lv <= 10)
-        {
-            PlayerTable.Instance.lv = 1;                  
-            PlayerTable.Instance.maxExp = 80;
-            PlayerTable.Instance.hp = 400;
-            PlayerTable.Instance.maxHp = 400;
-            PlayerTable.Instance.atkValue = 35;
-            PlayerTable.Instance.def = 5;                    
-        }
+            PlayerTable.Instance.lv = 1;
         else if (lv >= 11 && lv <= 20)
-        {          
-            PlayerTable.Instance.lv = 11;           
-            PlayerTable.Instance.maxExp = 640;
-            PlayerTable.Instance.hp = 2400;
-            PlayerTable.Instance.maxHp = 2400;
-            PlayerTable.Instance.atkValue = 190;
-            PlayerTable.Instance.def = 55;                       
-        }
+            PlayerTable.Instance.lv = 11;
         else if (lv >= 21 && lv <= 30)
-        {           
-            PlayerTable.Instance.lv = 21;          
-            PlayerTable.Instance.maxExp = 1710;
-            PlayerTable.Instance.hp = 5900;
-            PlayerTable.Instance.maxHp = 5900;
-            PlayerTable.Instance.atkValue = 619;
-            PlayerTable.Instance.def = 164;                  
-        }
+            PlayerTable.Instance.lv = 21;
         else if (lv >= 31 && lv <= 40)
-        {            
-            PlayerTable.Instance.lv = 31;            
-            PlayerTable.Instance.maxExp = 3450;
-            PlayerTable.Instance.hp = 15000;
-            PlayerTable.Instance.maxHp = 15000;
-            PlayerTable.Instance.atkValue = 1500;
-            PlayerTable.Instance.def = 360;                   
-        }
+            PlayerTable.Instance.lv = 31;
         else if (lv >= 41 && lv <= 50)
-        {            
-            PlayerTable.Instance.lv = 41;                
-            PlayerTable.Instance.maxExp = 6200;
-            PlayerTable.Instance.hp = 35500;
-            PlayerTable.Instance.maxHp = 35500;
-            PlayerTable.Instance.atkValue = 3700;
-            PlayerTable.Instance.def = 900;                     
-        }
+            PlayerTable.Instance.lv = 41;
         else
         {
             if (PlayerTable.Instance.lv - 10 <= 51)
                 PlayerTable.Instance.lv = 51;
             else
-                PlayerTable.Instance.lv -= 10;
-              
-            PlayerTable.Instance.maxExp = 18100;
-            PlayerTable.Instance.hp = 58000;
-            PlayerTable.Instance.maxHp = 58000;
-            PlayerTable.Instance.atkValue = 6100;
-            PlayerTable.Instance.def = 2300;                   
+                PlayerTable.Instance.lv -= 10;                          
         }
+        PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
     }    
 
     private void OnDestroy()
