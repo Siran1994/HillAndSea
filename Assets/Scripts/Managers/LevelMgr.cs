@@ -86,9 +86,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         else
         {
             if (GameManager)
-            {
                 GameManager.SetActive(false);
-            }
         }
     }
     public void CallBack(Scene scene, LoadSceneMode sceneType)

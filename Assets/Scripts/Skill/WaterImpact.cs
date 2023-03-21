@@ -48,11 +48,15 @@ public class WaterImpact : MonoBehaviour
                           new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                           Quaternion.identity);
 
-            int damage = 0;
-            if (JuKun.Instance.bossAI.currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                damage = (int)(JuKun.Instance.bossAI.currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
-            else
-                damage = (int)((JuKun.Instance.bossAI.currentEnemyInfo.atkValue - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
+            var damage = HUDText.Instance.DamageCounter
+                         ((int)JuKun.Instance.bossAI.currentEnemyInfo.atkValue,
+                         PlayerTable.Instance.def,
+                         ArmorType.ˮ,
+                         PlayerTable.Instance.armorType,
+                         false,
+                         1.5f,
+                         0);
+
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
             if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)

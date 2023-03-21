@@ -70,14 +70,19 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();                  
+                    var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
 
-                    var damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;                  
-                    tmpBossAI.UpdateEnemyHp(damage);     
+                    var damage = HUDText.Instance.DamageCounter
+                        (PlayerTable.Instance.atkValue,
+                        tmpBossAI.currentEnemyInfo.def,
+                        PlayerTable.Instance.armorType,
+                        tmpBossAI.currentEnemyInfo.armorType,
+                        false,
+                        PlayerTable.Instance.skillDamage,
+                        0);
+                    HUDText.Instance.Add("- " + damage, tmpBossAI.transform.position, AniType.Damage);
 
-                    HUDText.Instance.Add("- "
-                         + (int)(damage * GetDamageRate(PlayerTable.Instance.armorType, tmpBossAI.currentEnemyInfo.armorType)),
-                         tmpBossAI.transform.position, AniType.Damage, 0, armorType);
+                    tmpBossAI.UpdateEnemyHp(damage);
 
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
@@ -104,18 +109,20 @@ public class SkillDamage : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
                     #region 吃鸡模式
-                    float damage = 0;
-                    if (GameManager.Instance.isGodWarMode)
-                        damage = GDModeData.Instance.Atk * GDModeData.Instance.SkillDamageRate * Random.Range(0.85f, 1.15f) * rate;
-                    else
-                        damage = PlayerTable.Instance.atkValue * PlayerTable.Instance.skillDamage * Random.Range(0.85f, 1.15f) * rate;
-                    #endregion    
-                    
-                    CurrentEnemy.UpdateEnemyHp(damage);
 
-                    HUDText.Instance.Add("- "
-                        + (int)(damage * GetDamageRate(armorType, CurrentEnemy.currentEnemyInfo.armorType)),
-                        CurrentEnemy.transform.position, AniType.Damage, 0, armorType);
+                    var damage = HUDText.Instance.DamageCounter
+                        (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue,
+                        CurrentEnemy.currentEnemyInfo.def,
+                        PlayerTable.Instance.armorType,
+                        CurrentEnemy.currentEnemyInfo.armorType,
+                        false,
+                        GameManager.Instance.isGodWarMode ? GDModeData.Instance.SkillDamageRate : PlayerTable.Instance.skillDamage,
+                        0);
+
+                    HUDText.Instance.Add("- " + damage, CurrentEnemy.transform.position, AniType.Damage);
+
+                    #endregion
+                    CurrentEnemy.UpdateEnemyHp(damage);
 
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
@@ -227,12 +234,18 @@ public class SkillDamage : MonoBehaviour
                            new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                            Quaternion.identity);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    int damage = 0;
-                    if (GDModeData.Instance.b_Atk < PlayerTable.Instance.def)
-                        damage = (int)(2000 * Random.Range(0.85f, 1.15f) * rate);
-                    else
-                        damage = (int)((GDModeData.Instance.b_Atk - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f) * rate);
+
+                    var damage = HUDText.Instance.DamageCounter
+                       (GDModeData.Instance.b_Atk,
+                       PlayerTable.Instance.def,
+                       armorType,
+                       PlayerTable.Instance.armorType,
+                       false,
+                       damageRate,
+                       0);
+
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
+
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
                         GameManager.Instance.buffTable.SetBuff(buffType, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                     return;
@@ -247,52 +260,5 @@ public class SkillDamage : MonoBehaviour
         isDes = true;        
     }
 
-    public static float GetDamageRate(ArmorType self, ArmorType target)//属性相克
-    {
-        float damage = 1;
-        switch (self)
-        {
-            case ArmorType.金:
-                if (target == ArmorType.金 || target == ArmorType.水 || target == ArmorType.土)
-                    damage = 1;
-                else if (target == ArmorType.木)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.木:
-                if (target == ArmorType.木 || target == ArmorType.水 || target == ArmorType.火)
-                    damage = 1;
-                else if (target == ArmorType.土)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.水:
-                if (target == ArmorType.水 || target == ArmorType.金 || target == ArmorType.木)
-                    damage = 1;
-                else if (target == ArmorType.火)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.火:
-                if (target == ArmorType.火 || target == ArmorType.木 || target == ArmorType.土)
-                    damage = 1;
-                else if (target == ArmorType.金)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-            case ArmorType.土:
-                if (target == ArmorType.土 || target == ArmorType.金 || target == ArmorType.火)
-                    damage = 1;
-                else if (target == ArmorType.水)
-                    damage = 1.25f;
-                else
-                    damage = 0.75f;
-                break;
-        }
-        return damage;
-    }
+   
 }

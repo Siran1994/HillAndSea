@@ -12,11 +12,14 @@ public class Lightting : MonoBehaviour
                             Quaternion.identity);
 
 
-            int damage = 0;
-            if (FoxAtk < PlayerTable.Instance.def)
-                damage = (int)(FoxAtk * Random.Range(0.85f, 1.15f));
-            else
-                damage = (int)((FoxAtk - PlayerTable.Instance.def) * 1 * Random.Range(0.85f, 1.15f));
+            var damage = HUDText.Instance.DamageCounter
+                         (FoxAtk,
+                         PlayerTable.Instance.def,
+                         ArmorType.½ð,
+                         PlayerTable.Instance.armorType,
+                         false,
+                         1.5f,
+                         0);
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
             if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)

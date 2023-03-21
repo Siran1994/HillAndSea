@@ -68,7 +68,28 @@ public class HUDText : MonoBehaviour
             }
             
         }
-    }  
+    }
+
+    public static bool isBigHit()//是否暴击
+    {
+        if (Random.Range(0, 100) <= PropData.bigHitRate * 100)
+            return true;
+        else
+            return false;
+    }
+
+    public int DamageCounter(int I_atk, int P_def, ArmorType I_armorType, ArmorType P_armorType, bool isBigHit = false, float damRate = 1, float otherDamRate = 0)
+    {
+        float damage = 0;
+        if (I_atk - P_def <= I_atk * 0.15f)
+            damage = I_atk * 0.15f * damRate * (1 + otherDamRate) * GetDamageRate(I_armorType, P_armorType) * Random.Range(0.85f, 1.15f);
+        else
+            damage = (I_atk - P_def) * damRate * (1 + otherDamRate) * GetDamageRate(I_armorType, P_armorType) * Random.Range(0.85f, 1.15f);
+        if (isBigHit)
+            damage *= 2;
+        return (int)damage;
+    }
+
     public Color GetColorByArmorType(ArmorType armorType)//五行字体颜色转换
     {
         switch (armorType)
@@ -93,5 +114,56 @@ public class HUDText : MonoBehaviour
                 break;
         }
         return color;
+    }
+    public float GetDamageRate(ArmorType self, ArmorType target)//属性相克
+    {
+        float damage = 1;
+        switch (self)
+        {
+            case ArmorType.金:
+                if (target == ArmorType.金 || target == ArmorType.水 || target == ArmorType.土)
+                    damage = 1;
+                else if (target == ArmorType.木)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.木:
+                if (target == ArmorType.木 || target == ArmorType.水 || target == ArmorType.火)
+                    damage = 1;
+                else if (target == ArmorType.土)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.水:
+                if (target == ArmorType.水 || target == ArmorType.金 || target == ArmorType.木)
+                    damage = 1;
+                else if (target == ArmorType.火)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.火:
+                if (target == ArmorType.火 || target == ArmorType.木 || target == ArmorType.土)
+                    damage = 1;
+                else if (target == ArmorType.金)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.土:
+                if (target == ArmorType.土 || target == ArmorType.金 || target == ArmorType.火)
+                    damage = 1;
+                else if (target == ArmorType.水)
+                    damage = 1.25f;
+                else
+                    damage = 0.75f;
+                break;
+            case ArmorType.普攻:
+                damage = 1;
+                break;
+        }
+        return damage;
     }
 }

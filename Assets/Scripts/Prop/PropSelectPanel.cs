@@ -110,7 +110,7 @@ public class PropSelectPanel : MonoBehaviour
         propItems[2].CoinObj.GetComponentInChildren<Text>().text = propItems[2].price.ToString();
     }
 
-    public void addProp(CardInfo[] cardInfos,int index)
+    public void addProp(CardInfo[] cardInfos,int index)//卡牌属性成长
     {
         //卡牌属性(百分比)
         PropData.addAtk += cardInfos[index].addAtk;//攻击加成

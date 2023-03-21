@@ -58,4 +58,9 @@ public class PropData
         get { return PlayerPrefs.GetFloat("reduceSkillCD", 0); }
         set { PlayerPrefs.SetFloat("reduceSkillCD", value); PlayerPrefs.Save(); }
     }
+    public static float bigHitRate//±©»÷ÂÊ
+    {
+        get { return PlayerPrefs.GetFloat("bigHitRate", 0.15f); }
+        set { PlayerPrefs.SetFloat("bigHitRate", value); PlayerPrefs.Save(); }
+    }
 }

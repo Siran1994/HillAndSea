@@ -491,14 +491,16 @@ public class BossAI : BaseAi
                 if (colliders[i].CompareTag("Player"))
                 {
                     GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
-                   new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z),
-                   Quaternion.identity);
+                   new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z), Quaternion.identity);
 
-                    int damage = 0;
-                    if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                        damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
-                    else
-                        damage = (int)((currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f));
+                    var damage = HUDText.Instance.DamageCounter(
+                        (int)currentEnemyInfo.atkValue, 
+                        currentEnemyInfo.def, 
+                        currentEnemyInfo.armorType,
+                        PlayerTable.Instance.armorType, 
+                        HUDText.isBigHit(), 
+                        1, 
+                        0);
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
                     return;
                 }

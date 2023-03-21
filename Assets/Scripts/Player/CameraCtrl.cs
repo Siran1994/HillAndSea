@@ -101,9 +101,9 @@ public class CameraCtrl : MonoBehaviour
 
     #region Οΰ»ϊΥπ¶―
 
-     public void PlayCameraShake()
+    public void PlayCameraShake()
     {
-        CameraShake();        
+        CameraShake();
     }
 
     public void CameraShake()

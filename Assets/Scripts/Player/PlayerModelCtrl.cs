@@ -6,8 +6,7 @@ using UnityEngine.SceneManagement;
 public class PlayerModelCtrl : MonoBehaviour
 {  
     public Transform AtkPos;
-    public float AtkRadius = 2.5f;
-    public float BigHitRate = 0.15f;//±©»÷
+    public float AtkRadius = 2.5f;  
     [HideInInspector]
     public GameObject buffGo;
     int addArea = 0;
@@ -215,13 +214,7 @@ public class PlayerModelCtrl : MonoBehaviour
     #endregion
 
     #region ¹¥»÷¼ì²â
-    public bool isBigHit()
-    {
-        if (Random.Range(0, 100) <= BigHitRate * 100)
-            return true;
-        else
-            return false;
-    }
+   
 
     void CheckHand(float atkRange)
     {
@@ -314,17 +307,22 @@ public class PlayerModelCtrl : MonoBehaviour
             if (colliders[0].transform.CompareTag("Enemy"))
             {
                 tmpEnemyAi = colliders[0].transform.GetComponent<EnemyAi>();
-                float damage = 0;
-                if (isBigHit())
-                {
-                    damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f) * 2;
-                    HUDText.Instance.Add("&$" + (int)damage, tmpEnemyAi.transform.position, AniType.Damage, 2);
-                }
+               
+                bool isBigHit = HUDText.isBigHit();
+                var damage = HUDText.Instance.DamageCounter
+                    (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue,
+                    tmpEnemyAi.currentEnemyInfo.def,
+                    PlayerTable.Instance.armorType,
+                    tmpEnemyAi.currentEnemyInfo.armorType,
+                    isBigHit,
+                    1,
+                    0);
+
+                if (isBigHit)
+                    HUDText.Instance.Add("&$" + damage, tmpEnemyAi.transform.position, AniType.Damage, 2);
                 else
-                {
-                    damage = (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue) * Random.Range(0.85f, 1.15f);
-                    HUDText.Instance.Add("- " + (int)damage, tmpEnemyAi.transform.position, AniType.Damage);
-                }
+                    HUDText.Instance.Add("- " + damage, tmpEnemyAi.transform.position, AniType.Damage);
+
                 if (tmpEnemyAi.currentEnemyInfo.hp <= 0)
                     return;
                 if (isFirst)
@@ -351,17 +349,23 @@ public class PlayerModelCtrl : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Boss"))
                 {
                     tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
-                    float damage = 0;
-                    if (isBigHit())
-                    {
-                        damage = PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f) * 2;
-                        HUDText.Instance.Add("&$" + (int)damage, tmpBossAI.transform.position, AniType.Damage, 2);
-                    }
+
+                  
+                    bool isBigHit = HUDText.isBigHit();
+                    var damage = HUDText.Instance.DamageCounter
+                        (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue,
+                        tmpBossAI.currentEnemyInfo.def,
+                        PlayerTable.Instance.armorType,
+                        tmpBossAI.currentEnemyInfo.armorType,
+                       isBigHit,
+                        1,
+                        0);
+
+                    if (isBigHit)
+                        HUDText.Instance.Add("&$" + damage, tmpBossAI.transform.position, AniType.Damage, 2);
                     else
-                    {
-                        damage = PlayerTable.Instance.atkValue * Random.Range(0.85f, 1.15f);
-                        HUDText.Instance.Add("- " + (int)damage, tmpBossAI.transform.position, AniType.Damage);
-                    }
+                        HUDText.Instance.Add("- " + damage, tmpBossAI.transform.position, AniType.Damage);
+
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
                     tmpBossAI.UpdateEnemyHp(damage);                   

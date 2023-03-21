@@ -577,22 +577,17 @@ public class EnemyAi : BaseAi
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                    PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
                    Quaternion.identity);
-            int damage = 0;
-            if (GameManager.Instance.isGodWarMode)
-            {
-                if (currentEnemyInfo.atkValue < GDModeData.Instance.Def)
-                    damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
-                else
-                    damage = (int)((currentEnemyInfo.atkValue - GDModeData.Instance.Def) * Random.Range(0.85f, 1.15f));
-            }
-            else
-            {
-                if (currentEnemyInfo.atkValue < PlayerTable.Instance.def)
-                    damage = (int)(currentEnemyInfo.atkValue * Random.Range(0.85f, 1.15f));
-                else
-                    damage = (int)((currentEnemyInfo.atkValue - PlayerTable.Instance.def) * Random.Range(0.85f, 1.15f));
-            }            
-            PlayerCtrl.Instance.UpdatePlayerHp(damage);
+
+          
+            var damage = HUDText.Instance.DamageCounter
+                (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : (int)currentEnemyInfo.atkValue,
+                GameManager.Instance.isGodWarMode ? GDModeData.Instance.Def : currentEnemyInfo.def,
+                currentEnemyInfo.armorType,
+                PlayerTable.Instance.armorType,
+                HUDText.isBigHit(),
+                1,
+                0);
+            PlayerCtrl.Instance.UpdatePlayerHp(damage);         
         }
     }
     public void AttackOverEvent()
