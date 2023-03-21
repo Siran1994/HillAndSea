@@ -3,9 +3,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 using StarterAssets;
 public class UICanvasControllerInput : MonoBehaviour
-{
-    [Header("æµÕ∑“∆∂Ø¡È√Ù∂»")]
-    public float Sensitivity = 2f;
+{   
     [Header("Output")]
     public StarterAssetsInputs starterAssetsInputs;
 
@@ -28,8 +26,7 @@ public class UICanvasControllerInput : MonoBehaviour
     Tweener tween;   
 
     void Init()
-    {
-        Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
+    {       
         SkillTip.SetActive(false);
         EvolveBtn.gameObject.SetActive(false);
         EatBtn.gameObject.SetActive(false);
@@ -212,7 +209,7 @@ public class UICanvasControllerInput : MonoBehaviour
 
     public void VirtualLookInput(Vector2 virtualLookDirection)
     {
-        starterAssetsInputs.LookInput(virtualLookDirection * Sensitivity);
+        starterAssetsInputs.LookInput(virtualLookDirection * PlayerPrefs.GetFloat("Sensitive", OtherSetting.Instance.Sensitivity));
     }
 
     public void VirtualJumpInput(bool virtualJumpState)

@@ -23,6 +23,8 @@ public class OtherSetting : ScriptableObject
     public string BoardKey = "abcdefghijk";
     [Header("相机视野范围")]
     public float CameraDis = 300f;
+    [Header("镜头移动灵敏度")]
+    public float Sensitivity = 2f;
     [Header("怪物检测距离")]
     public float CanSeeEnemy = 15f;    
     [Header("玩家孵蛋速度")]
