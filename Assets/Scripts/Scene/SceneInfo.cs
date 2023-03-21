@@ -135,7 +135,7 @@ public class SceneInfo : MonoBehaviour
                 MusicManager.Instance.PlayMusic(1, 0);
 
                 TipManager.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 500;
+                //CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = 1000;
             });
         });
     }

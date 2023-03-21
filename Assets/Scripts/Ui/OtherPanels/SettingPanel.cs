@@ -52,7 +52,7 @@ public class SettingPanel : MonoBehaviour
                 GameManager.Instance.PlayPanel.Sensitivity = PlayerPrefs.GetFloat("Sensitive", 2);
                 CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
                 CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 100);
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", 1000);
                 TipManager.Instance.ShowMissonTips("设置已保存!");
             }           
         });
@@ -96,7 +96,7 @@ public class SettingPanel : MonoBehaviour
             ResolutionRatio(2);
             Application.targetFrameRate = 30;
         }           
-        Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 2);
+        Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 3);
         Distance.value = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
         Hight.value = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
         View.value = PlayerPrefs.GetFloat("View", 100);
