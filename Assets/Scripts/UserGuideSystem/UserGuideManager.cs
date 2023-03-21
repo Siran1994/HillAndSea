@@ -36,10 +36,7 @@ public class UserGuideManager : MonoBehaviour
             isFinish = isFinishGuide;
             recGuidence.Target = btn.GetComponent<Image>();
             GuidePanel.SetActive(true);
-            btn.onClick.AddListener(CallBack);
-
-            if (TipManager.Instance.gameObject.activeInHierarchy)
-                TipManager.Instance.gameObject.SetActive(false);
+            btn.onClick.AddListener(CallBack);           
         });
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 1)
         {

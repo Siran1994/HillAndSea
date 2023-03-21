@@ -16,7 +16,7 @@ public class SceneInfo : MonoBehaviour
     float v = 176f;
     float Speed = 0.5f;
 
-    private void Start()
+    private void OnEnable()
     {
         skyboxMat = RenderSettings.skybox;
         skyboxMat.SetFloat("_Exposure", 1);
@@ -24,70 +24,13 @@ public class SceneInfo : MonoBehaviour
         skyboxMat.SetFloat("_Rotation", v);
         NextSceneDoor.SetActive(false);
         //巨龙降临事件
-        Messenger.AddListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画
-        //等级触发事件
-        Messenger.AddListener("LvEvent", (int lv) => { CheckTransDoor(lv); });//检测传送门是否能开启
+        Messenger.AddListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画        
     }
-    void CheckTransDoor(int lv)//检查传送门
+
+    private void OnDestroy()
     {
-        switch (sceneId)
-        {
-            case SceneId.始龙之地:
-                if (PlayerTable.Instance.lv >= 10)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.黄金沙漠:
-                if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.九黎沼泽:
-                if (PlayerTable.Instance.lv >= 20)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.狂野森林:
-                if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.炎热地狱:
-                if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.无尽大海:
-                if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.青丘之山:
-                if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.神魔战场:
-                if (PlayerTable.Instance.lv >= 51)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;
-            case SceneId.失落天宫:
-                if (PlayerTable.Instance.lv >= 55)
-                    NextSceneDoor.SetActive(true);
-                else
-                    NextSceneDoor.SetActive(false);
-                break;                    
-        }
-    }
+        Messenger.RemoveListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画        
+    }   
 
     #region 天空盒设置
     public void SkyBoxAni()
@@ -144,10 +87,6 @@ public class SceneInfo : MonoBehaviour
         if (v >= 360)
             v = 0;
         skyboxMat.SetFloat("_Rotation", v);
-    }
-    private void OnDestroy()
-    {
-        Messenger.ClearAllDelegate();
-    }
+    }    
     #endregion
 }

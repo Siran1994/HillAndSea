@@ -96,6 +96,8 @@ public class BuffTable : ScriptableObject
                   .Take((int)(buffInfo.lastTime / buffInfo.gapTime))
                   .Subscribe(_ =>
                   {
+                      if (PlayerTable.Instance.hp <= 0 || PlayerCtrl.Instance.isDie || PlayerCtrl.Instance.isGod)
+                          return;
                       float damage = buffInfo.damageRate;
                       PlayerTable.Instance.hp -= (int)damage;
                       if (PlayerTable.Instance.hp <= 0)
@@ -103,9 +105,7 @@ public class BuffTable : ScriptableObject
                           PlayerTable.Instance.hp = 0;
                           PlayerCtrl.Instance.Die();
                       }                         
-                      Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                      if (PlayerTable.Instance.hp <= 0)
-                          return;                   
+                      Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息                                      
                       HUDText.Instance.Add("- "
                           + damage,
                           info.transform.position, AniType.Damage, 0, buffInfo.armorType);

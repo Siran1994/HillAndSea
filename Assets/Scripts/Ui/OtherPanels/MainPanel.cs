@@ -26,7 +26,7 @@ public class MainPanel : MonoBehaviour
         {
             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
-            LevelMgr.Instance.LoadScene(2,delegate 
+            LevelMgr.Instance.LoadScene(2, delegate
             {
                 if (LevelMgr.Instance.GameManager == null)
                     LevelMgr.Instance.GameManager = Instantiate(LevelMgr.Instance.manager).gameObject;

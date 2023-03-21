@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-
 public class UiManager : MonoBehaviour
 {
     public static UiManager Instance;
@@ -138,12 +137,6 @@ public class UiManager : MonoBehaviour
         else
             audioSource.Stop();
     }
-
-    private void OnDestroy()
-    {
-        Messenger.ClearAllDelegate();
-    }
-
     private void SetModelSizeAndPos(GameObject PlayerModel)
     {
         switch (PlayerTable.Instance.monsterId)

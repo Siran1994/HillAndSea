@@ -228,7 +228,7 @@ MeshCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 4
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1537406354558880837, guid: b8a89c0d5669f164a9485d29240028b2, type: 3}
 --- !u!1 &2427607258459617513
@@ -371,14 +371,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Settings: {fileID: 0}
   Prefabs:
-    RadarPrefab: {fileID: 114649513964931752, guid: 7df08e2a2fd0940469fa781e26554019, type: 3}
     CompassBarPrefab: {fileID: 114875581833013858, guid: d04e4256c86dfc4439da3d1b4407458e, type: 3}
     IndicatorPrefab: {fileID: 114724236924444632, guid: b97d8841013a7a643bb2c5c9fe8da06e, type: 3}
-    MinimapPrefab: {fileID: 114416010850775958, guid: a8f2acb57900dfa4fa38df814b1b9a5c, type: 3}
-  hideInRadar: 0
-  ignoreRadarRadius: 0
-  rotateWithGameObject: 1
-  useRadarHeightSystem: 1
   hideInCompassBar: 0
   ignoreCompassBarRadius: 0
   useCompassBarDistanceText: 1
@@ -393,10 +387,6 @@ MonoBehaviour:
   showOffscreenIndicatorDistance: 0
   indicatorOnscreenDistanceTextFormat: '{0}m'
   indicatorOffscreenDistanceTextFormat: '{0}'
-  hideInMinimap: 0
-  ignoreMinimapRadius: 0
-  rotateWithGameObjectMM: 1
-  useMinimapHeightSystem: 1
   OnElementReady:
     m_PersistentCalls:
       m_Calls: []
@@ -413,14 +403,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   IsActive: 1
-  Radar: {fileID: 0}
   CompassBar: {fileID: 0}
   Indicator: {fileID: 0}
-  Minimap: {fileID: 0}
-  IsInRadarRadius: 0
   IsInCompassBarRadius: 0
   IsInIndicatorRadius: 0
-  IsInMinimapRadius: 0
 --- !u!1001 &414365958871375215
 PrefabInstance:
   m_ObjectHideFlags: 0

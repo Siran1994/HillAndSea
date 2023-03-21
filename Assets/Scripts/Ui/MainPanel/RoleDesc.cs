@@ -4,8 +4,7 @@ using UnityEngine.UI;
 
 public class RoleDesc : MonoBehaviour
 {
-    [Header("进阶怪物介绍")]
-    public GameObject ClassInfoObj;
+    [Header("进阶怪物介绍")]   
     public Text classname;
     public Text classInfo;
     public Text classdesc;
@@ -13,15 +12,16 @@ public class RoleDesc : MonoBehaviour
 
     public void ShowClassInfo(string name, string classinfo, string desc)//展示进阶后的怪物说明
     {
-        ClassInfoObj.transform.DOScale(Vector3.one * 1.2f, 0.8f).SetEase(Ease.Linear);
-        ClassInfoObj.transform.DOLocalMoveX(-300, 0.8f);
+        gameObject.transform.localScale = Vector3.zero;
+        gameObject.transform.DOScale(Vector3.one * 1.2f, 0.8f).SetEase(Ease.Linear);
+        gameObject.transform.DOLocalMoveX(-300, 0.8f);
         classname.text = name;
         classInfo.text = classinfo;
         classdesc.text = desc;
         SetStar(PlayerTable.Instance.stateType, Stars);
         TimeManager.Instance.DelayCallBack(5f, delegate
         {
-            ClassInfoObj.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
+            gameObject.transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.Linear).OnComplete(delegate
             {
                 Destroy(gameObject);
             });

@@ -26,7 +26,8 @@ public class ChallengePanel : MonoBehaviour
     public Button EnterBtn;
     public void OpenChallengePanel()
     {
-        //ADManager._instance.showInsertDelay(0.8f, 8);        
+        //ADManager._instance.showInsertDelay(0.8f, 8); 
+        gameObject.SetActive(true);
         BossPanel.SetActive(false);
         if (PlayerTable.Instance.lv >= 10)
         {

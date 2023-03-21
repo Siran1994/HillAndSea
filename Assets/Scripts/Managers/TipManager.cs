@@ -5,10 +5,7 @@ using UnityEngine.UI;
 
 public class TipManager : MonoBehaviour
 {
-    public static TipManager Instance;
-
-    [Header("目标画布")]
-    public Canvas TargetCanvas;
+    public static TipManager Instance; 
 
     [Header("解锁提示")]
     public GameObject UnLockedTips;
@@ -129,7 +126,7 @@ public class TipManager : MonoBehaviour
         i += 1.5f;
         TimeManager.Instance.DelayCallBack(i, delegate
         {
-            var go = Instantiate(EffectTable.Instance.GetEffect(15), TargetCanvas.transform);
+            var go = Instantiate(EffectTable.Instance.GetEffect(15), canvasGroups[1].transform);
             go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
             go.transform.localPosition = new Vector3(0, 130, 0);
             go.transform.DOLocalMoveY(250f, 1f)

@@ -102,9 +102,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale; 
             transform.localScale = Vector3.one;
-        }     
-
-        CameraCtrl.Instance._cinemachineTargetYaw = transform.eulerAngles.y - 360;
+        }
         #region 吃鸡模式
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
@@ -128,12 +126,15 @@ public class PlayerCtrl : MonoBehaviour
     float interval = 0;
     private void Update()
     {
-        GroundedCheck();
-        if (canMove)
-            JumpAndGravity();
-        if (canMove && isDie == false)
-            Move();
-        AutoRecive();    
+        if (_controller.enabled)
+        {
+            GroundedCheck();
+            if (canMove)
+                JumpAndGravity();
+            if (canMove && isDie == false)
+                Move();
+            AutoRecive();
+        }           
     }   
     //地面检测
     private void GroundedCheck()
@@ -305,13 +306,14 @@ public class PlayerCtrl : MonoBehaviour
             _animator.Play("Hurt");
             CancelInvoke("PlayerAutoReceive");
             Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
-            CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);
+            CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);//震动
             if (GameManager.Instance.isGodWarMode)
                 GDModeData.Instance.Hp -= damage;
             else
                 PlayerTable.Instance.hp -= damage;
 
             HUDText.Instance.Add("<color=#565554>- " + damage + "</color>", transform.position, AniType.Down);
+          
             if (GameManager.Instance.isGodWarMode)
             {
                 if (GDModeData.Instance.Hp <= 0)
@@ -327,7 +329,7 @@ public class PlayerCtrl : MonoBehaviour
                     PlayerTable.Instance.hp = 0;
                     Die();
                 }
-            }           
+            }
             Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             isAutoRecive = false;
         }
@@ -378,7 +380,7 @@ public class PlayerCtrl : MonoBehaviour
             skill = go.GetComponent<Skill>();
             go.name = skillInfo.skillType.ToString();
             SkillGoList.Add(go);
-            Messenger.Broadcast("EnableSkill", true, go.name, skillInfo.skillIcon);
+            Messenger.Broadcast("EnableSkill", true, go.name, skillInfo.skillIcon);            
         });
     }
     #endregion   

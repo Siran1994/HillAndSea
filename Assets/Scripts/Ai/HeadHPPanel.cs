@@ -22,34 +22,17 @@ public class HeadHPPanel : MonoBehaviour
     public void ShowEnemyInfo(float hp)
     {
         if (!gameObject.activeInHierarchy)
-            gameObject.SetActive(true);       
+            gameObject.SetActive(true);
         this.hp.fillAmount -= hp;
         if (hurt.fillAmount != this.hp.fillAmount)
             hurt.DOFillAmount(this.hp.fillAmount, 1f).SetEase(Ease.OutCubic);
         if (this.hp.fillAmount <= 0)
             gameObject.SetActive(false);
     }   
-    
-    private void HideHeadPanel()
+      
+    void LateUpdate()
     {
-        gameObject.SetActive(false);
-    }
-    bool isDised = false;
-    private void OnEnable()
-    {
-        isDised = false;
-    }
-    private void OnDisable()
-    {
-        isDised = true;
-    }
-    private void OnDestroy()
-    {
-        isDised = true;
-    }
-    void Update()
-    {
-        if (isDised == false)
+        if (LevelMgr.Instance.GameManager.activeInHierarchy)
             transform.rotation = Camera.main.transform.rotation;
     }
 }

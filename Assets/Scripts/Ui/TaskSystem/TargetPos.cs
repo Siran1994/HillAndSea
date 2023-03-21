@@ -5,19 +5,7 @@ public class TargetPos : MonoBehaviour
     public GameObject HudTip;
     public TaskPosType taskPosType;
     bool _isShow = false;
-    TaskPosType taskPos;
-    private void Start()
-    {
-        Messenger.AddListener("ShowHudTip", (TaskPosType _taskPosType, bool isShow) =>
-        {
-            _isShow = isShow;
-            taskPos = _taskPosType;
-            if (isShow && taskPosType == _taskPosType)
-                HudTip.SetActive(true);
-            else
-                HudTip.SetActive(false);
-        });
-    }
+    TaskPosType taskPos;   
 
     private void OnEnable()
     {
@@ -25,5 +13,31 @@ public class TargetPos : MonoBehaviour
             HudTip.SetActive(true);
         else
             HudTip.SetActive(false);
-    }    
+
+        Messenger.AddListener("ShowHudTip", (TaskPosType _taskPosType, bool isShow) =>
+        {
+            CallBack(_taskPosType, isShow);
+        });
+    }
+
+    void CallBack(TaskPosType _taskPosType, bool isShow)
+    {
+        if (HudTip)
+        {
+            _isShow = isShow;
+            taskPos = _taskPosType;
+            if (isShow && taskPosType == _taskPosType)
+                HudTip.SetActive(true);
+            else
+                HudTip.SetActive(false);
+        }       
+    }
+
+    private void OnDestroy()
+    {
+        Messenger.RemoveListener("ShowHudTip", (TaskPosType _taskPosType, bool isShow) =>
+        {
+            CallBack(_taskPosType, isShow);
+        });
+    }
 }
