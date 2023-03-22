@@ -19,11 +19,11 @@ public class PropCardTable : ScriptableObject
 [Serializable]
 public struct CardInfo
 {
+    public QualityType cardType;
     public string cardName;
     [ShowAssetPreview(64, 64)]
     public Sprite cardIcon;//¼¼ÄÜÍ¼±ê
-    public string cardDesc;
-    public QualityType cardType;
+    public string cardDesc;   
     public float addAtk;
     public float addDef;
     public float addHpMax;   
