@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class FoxSkill : MonoBehaviour
@@ -46,57 +47,38 @@ public class FoxSkill : MonoBehaviour
     void OnEnable()
     {
         Init();
-        TimeManager.Instance.DelayCallBack(2, delegate
+        TimeManager.Instance.DelayForSecondsAction(2, delegate
          {
-
              SkillArea.SetActive(false);
              Skill.SetActive(true);
-             MultDamage();
-             TimeManager.Instance.DelayCallBack(2f, delegate
+             StartCoroutine(MultDamage());
+             TimeManager.Instance.DelayForSecondsAction(2f, delegate
              {
                  boxCollider.enabled = false;
                  gameObject.SetActive(false);
              });
          });      
     }
-
-    void MultDamage()
+    IEnumerator MultDamage()
     {
         boxCollider.enabled = false;
-        TimeManager.Instance.DelayCallBack(0.25f, delegate
-        {
-            boxCollider.enabled = true;
-            TimeManager.Instance.DelayCallBack(0.25f, delegate
-            {
-                boxCollider.enabled = false;
-                TimeManager.Instance.DelayCallBack(0.25f, delegate
-                {
-                    boxCollider.enabled = true;
-                    TimeManager.Instance.DelayCallBack(0.25f, delegate
-                    {
-                        boxCollider.enabled = false;
-                        TimeManager.Instance.DelayCallBack(0.25f, delegate
-                        {
-                            boxCollider.enabled = true;
-                            TimeManager.Instance.DelayCallBack(0.25f, delegate
-                            {
-                                boxCollider.enabled = false;
-                                TimeManager.Instance.DelayCallBack(0.25f, delegate
-                                {
-                                    boxCollider.enabled = true;
-                                    TimeManager.Instance.DelayCallBack(0.25f, delegate
-                                    {
-                                        boxCollider.enabled = false;
-                                    });
-                                });
-                            });
-                        });
-                    });
-                });
-            });
-        });
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = true;
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = false;
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = true;
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = false;
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = true;
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = false;
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = true;
+        yield return new WaitForSeconds(.25f);
+        boxCollider.enabled = false;          
     }
-
     private void OnDisable()
     {
         Init();

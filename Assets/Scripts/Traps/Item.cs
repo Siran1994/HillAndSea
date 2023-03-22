@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Item : MonoBehaviour
@@ -11,10 +12,13 @@ public class Item : MonoBehaviour
     {
         boxCollider.enabled = false;
         HideNode.SetActive(false);
-        TimeManager.Instance.DelayCallBack(60, delegate
-         {
-             HideNode.SetActive(true);
-             boxCollider.enabled = true;
-         });
+        StartCoroutine(Receive());     
+    }
+
+    IEnumerator Receive()
+    {
+        yield return new WaitForSeconds(30);
+        HideNode.SetActive(true);
+        boxCollider.enabled = true;
     }
 }

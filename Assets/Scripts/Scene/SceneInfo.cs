@@ -15,12 +15,12 @@ public class SceneInfo : MonoBehaviour
     public Light dirLight;
     float v = 176f;
     float Speed = 0.5f;
-
+    Color color;
     private void OnEnable()
     {
         skyboxMat = RenderSettings.skybox;
-        skyboxMat.SetFloat("_Exposure", 1);
-        dirLight.color = new Color(1, 1, 1);
+        skyboxMat.SetFloat("_Exposure", 1);      
+        color = dirLight.color;
         skyboxMat.SetFloat("_Rotation", v);
         NextSceneDoor.SetActive(false);
         //巨龙降临事件
@@ -74,7 +74,7 @@ public class SceneInfo : MonoBehaviour
                         skyboxMat.SetFloat("_Exposure", 1);
                     });
 
-                dirLight.DOColor(new Color(1, 1, 1), 3);
+                dirLight.DOColor(color, 3);
                 MusicManager.Instance.PlayMusic(1, 0);
                 TipManager.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");                
             });

@@ -20,12 +20,12 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 40
   m_LinearFogEnd: 120
-  m_AmbientSkyColor: {r: 0.43137255, g: 0.5921569, b: 0.62352943, a: 1}
+  m_AmbientSkyColor: {r: 1, g: 1, b: 1, a: 1}
   m_AmbientEquatorColor: {r: 0.8392157, g: 0.627451, b: 0.1764706, a: 1}
   m_AmbientGroundColor: {r: 0.2627451, g: 0.2627451, b: 0.2627451, a: 1}
   m_AmbientIntensity: 2
-  m_AmbientMode: 1
-  m_SubtractiveShadowColor: {r: 1, g: 1, b: 1, a: 1}
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.41960785, g: 0.47843137, b: 0.627451, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: 188565a4439ceb04787a8b0a72ab317e, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
@@ -33,12 +33,12 @@ RenderSettings:
   m_HaloTexture: {fileID: 0}
   m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
   m_DefaultReflectionMode: 0
-  m_DefaultReflectionResolution: 128
+  m_DefaultReflectionResolution: 16
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 8047677016231525660}
-  m_IndirectSpecularColor: {r: 0.36759797, g: 0.41984743, b: 0.45606333, a: 1}
+  m_IndirectSpecularColor: {r: 0.36475462, g: 0.41670153, b: 0.4527489, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -179,8 +179,28 @@ PrefabInstance:
       value: "\u59CB\u9F99\u4E4B\u5730"
       objectReference: {fileID: 0}
     - target: {fileID: 4543290875441266868, guid: 81392c6884cfe4f49acdc3befc59716f, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4543290875441266868, guid: 81392c6884cfe4f49acdc3befc59716f, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4543290875441266868, guid: 81392c6884cfe4f49acdc3befc59716f, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4543290875441266868, guid: 81392c6884cfe4f49acdc3befc59716f, type: 3}
       propertyPath: m_Intensity
       value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4543290875441266868, guid: 81392c6884cfe4f49acdc3befc59716f, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8121471555258413924, guid: 81392c6884cfe4f49acdc3befc59716f, type: 3}
+      propertyPath: m_EnableTreeColliders
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81392c6884cfe4f49acdc3befc59716f, type: 3}

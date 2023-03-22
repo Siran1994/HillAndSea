@@ -369,39 +369,39 @@ public class BossAI : BaseAi
         anim.Play("Die");
         StopNaviGation();
         isFocusPlayer = false;
-        TimeManager.Instance.DelayCallBack(3, delegate
+        TimeManager.Instance.DelayForSecondsAction(3, delegate
         {
             SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
         });
 
         EnemyDieEvent();
 
-        TimeManager.Instance.DelayCallBack(resetTime, delegate
-        {
-            if (gameObject.activeInHierarchy)
-            {
-                SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(false);
-                gameObject.SetActive(true);
-                gameObject.layer = LayerMask.NameToLayer("Enemy");
-                isDying = false;
-                atkTime = 0;
-                AICollider.enabled = true;
-                AITrigger.enabled = true;
-                currentEnemyInfo.hp = currentEnemyInfo.maxHp;
-                hpPanel.ShowEnemyInfo(-1f);
-                transform.localScale = scale;
-                isFocusPlayer = true;
-                isFirst = true;
-                navMeshAgent.enabled = true;
-                if (navMeshAgent.isOnNavMesh)
-                    navMeshAgent.isStopped = false;
-                if (dissolve)
-                    dissolve.FadeIn();
-                ResuemNaviGation();             
-                SetBossState(AIState.Idle);
-            }
-        });
+        StartCoroutine(Receive());//定时重生            
     }
+    IEnumerator Receive()//重生
+    {
+        yield return new WaitForSeconds(resetTime);
+        SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(false);
+        gameObject.SetActive(true);
+        gameObject.layer = LayerMask.NameToLayer("Enemy");
+        isDying = false;
+        atkTime = 0;
+        AICollider.enabled = true;
+        AITrigger.enabled = true;
+        currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+        hpPanel.ShowEnemyInfo(-1f);
+        transform.localScale = scale;
+        isFocusPlayer = true;
+        isFirst = true;
+        navMeshAgent.enabled = true;
+        if (navMeshAgent.isOnNavMesh)
+            navMeshAgent.isStopped = false;
+        if (dissolve)
+            dissolve.FadeIn();
+        ResuemNaviGation();
+        SetBossState(AIState.Idle);
+    }
+
     void BossAiDie()
     {
         if (currentEnemyInfo.hp <= 0)

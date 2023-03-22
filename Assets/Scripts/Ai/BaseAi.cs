@@ -44,7 +44,7 @@ public class BaseAi : MonoBehaviour
     public bool isBorn = false;  
     public AudioClip atk, hurt, die, skill,bellow;
     public GameObject buffGo;
-    public Transform EffectPos;//特效挂点
+    public Transform EffectPos;//特效挂点   
     public void Awake()
     {
         if (TryGetComponent(out dissolve))
@@ -53,7 +53,8 @@ public class BaseAi : MonoBehaviour
         TryGetComponent(out navMeshAgent);
         TryGetComponent(out anim);
         player = PlayerCtrl.Instance.transform.gameObject;
-    }
+        
+    }  
     public Vector3 GetRandomPos(int range)//获取随机点位
     {
         var randX = Random.Range(-range, range);
