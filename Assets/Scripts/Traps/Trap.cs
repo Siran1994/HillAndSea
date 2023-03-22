@@ -21,8 +21,7 @@ public class Trap : MonoBehaviour
         TryGetComponent(out rigidbody);
         rigidbody.useGravity = true;
         //初始次数
-        count = PlayerPrefs.GetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);
-        Debug.Log("当前次数是: " + count);
+        count = PlayerPrefs.GetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);      
         headHPPanel.InitData("龙爪");             
         var go = Instantiate(HandArea);
         go.transform.position = PlayerCtrl.Instance.transform.position;

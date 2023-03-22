@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44657826, g: 0.49641263, b: 0.57481676, a: 1}
+  m_IndirectSpecularColor: {r: 0.39137426, g: 0.43501452, b: 0.50372446, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1650,6 +1650,7 @@ MonoBehaviour:
     hp: 0
     maxHp: 0
     atkValue: 0
+    def: 0
     exp: 0
     territorialLimits: 0
     safeDistance: 0
@@ -1659,7 +1660,6 @@ MonoBehaviour:
   AIState: 0
   TmpatkType: 0
   colliderPos: {x: 0, y: 0, z: 0}
-  OutDoor: {fileID: 0}
   isFocusPlayer: 0
   isLord: 0
   enemyType: 55
@@ -2684,7 +2684,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79e0dc01ec5ddb743b5a5f067a00bbd3, type: 3}
---- !u!4 &838180463 stripped
+--- !u!4 &838180464 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 838180462}
@@ -2780,7 +2780,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 739118747728613023, guid: 8c3eb1f3396dfc74d8a4479a50126368, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 104.6
+      value: 95.92
       objectReference: {fileID: 0}
     - target: {fileID: 739118747728613023, guid: 8c3eb1f3396dfc74d8a4479a50126368, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3837,7 +3837,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b6cf57b3924268408b158c992c65688, type: 3}
---- !u!4 &1282334329 stripped
+--- !u!4 &1282334330 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 1282334328}
@@ -4060,8 +4060,8 @@ Transform:
   m_LocalPosition: {x: 22.98, y: 0, z: -60.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 838180463}
-  - {fileID: 1282334329}
+  - {fileID: 838180464}
+  - {fileID: 1282334330}
   m_Father: {fileID: 0}
   m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

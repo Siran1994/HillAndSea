@@ -43,8 +43,7 @@ public class DropManager : MonoBehaviour
     {
         for (int i = 0; i < eggDropList.Count; i++)
         {
-            float tmpRate = Random.Range(0, 100) * 0.01f;
-            Debug.Log("当前概率是: " + tmpRate);
+            float tmpRate = Random.Range(0, 100) * 0.01f;          
             if (tmpRate <= rateList[i])
                 CreateEgg(eggDropList[i].eggType, pos);
             yield return new WaitForSeconds(0.1f);

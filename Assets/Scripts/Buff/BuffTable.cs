@@ -24,7 +24,7 @@ public class BuffTable : ScriptableObject
     public GameObject SetBuff<T>(BuffType buffType, T target)//…œBuff
     {
         GameObject buffGo = null;
-        var buffInfo = buffInfos[(int)buffType];
+        var buffInfo = buffInfos[(int)buffType];//buff–≈œ¢
         if (target.GetType() == typeof(EnemyAi))
         {
             EnemyAi info = target as EnemyAi;
