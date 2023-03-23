@@ -31,7 +31,6 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     {
         LoadScene(1);
     }
-
     public void LoadScene(int lv, Action action = null)
     {
         StartCoroutine(LoadSceneAsync(lv, action));

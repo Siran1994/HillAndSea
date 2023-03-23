@@ -21,6 +21,7 @@ MonoBehaviour:
     hp: 3200
     maxHp: 3200
     atkValue: 200
+    def: 0
     exp: 0
     territorialLimits: 20
     safeDistance: 5
@@ -35,6 +36,7 @@ MonoBehaviour:
     hp: 10000
     maxHp: 10000
     atkValue: 800
+    def: 0
     exp: 0
     territorialLimits: 20
     safeDistance: 5
@@ -49,6 +51,7 @@ MonoBehaviour:
     hp: 35000
     maxHp: 35000
     atkValue: 1160
+    def: 0
     exp: 0
     territorialLimits: 20
     safeDistance: 5
@@ -63,6 +66,7 @@ MonoBehaviour:
     hp: 60000
     maxHp: 60000
     atkValue: 2000
+    def: 0
     exp: 0
     territorialLimits: 65
     safeDistance: 65
@@ -77,6 +81,7 @@ MonoBehaviour:
     hp: 200000
     maxHp: 200000
     atkValue: 4000
+    def: 0
     exp: 0
     territorialLimits: 60
     safeDistance: 50
@@ -91,6 +96,7 @@ MonoBehaviour:
     hp: 500000
     maxHp: 500000
     atkValue: 8000
+    def: 0
     exp: 0
     territorialLimits: 60
     safeDistance: 60
@@ -105,6 +111,7 @@ MonoBehaviour:
     hp: 600000
     maxHp: 600000
     atkValue: 10000
+    def: 0
     exp: 0
     territorialLimits: 60
     safeDistance: 300
@@ -119,6 +126,7 @@ MonoBehaviour:
     hp: 20000
     maxHp: 20000
     atkValue: 2000
+    def: 0
     exp: 0
     territorialLimits: 55
     safeDistance: 40
@@ -126,84 +134,90 @@ MonoBehaviour:
     headIcon: {fileID: 0}
     prefab: {fileID: 1573554969436637642, guid: 75715815515d43a47b699096aaf094a9, type: 3}
   - enemyType: 8
-    armorType: 0
+    armorType: 3
     enemyAtkType: 0
     aiName: "\u9E21"
     lv: 1
-    hp: 60
-    maxHp: 60
+    hp: 40
+    maxHp: 40
     atkValue: 70
-    exp: 60
+    def: 0
+    exp: 50
     territorialLimits: 20
     safeDistance: 5
     atkDis: 30
     headIcon: {fileID: 0}
     prefab: {fileID: 5534339905612249119, guid: b5f4d5e4652a9ad44b671347a50c5aca, type: 3}
   - enemyType: 9
-    armorType: 0
+    armorType: 2
     enemyAtkType: 2
     aiName: "\u722A\u86D9"
     lv: 3
-    hp: 100
-    maxHp: 100
+    hp: 70
+    maxHp: 70
     atkValue: 80
-    exp: 100
+    def: 0
+    exp: 80
     territorialLimits: 20
     safeDistance: 6
     atkDis: 220
     headIcon: {fileID: 21300000, guid: 0e8dd71a39150e740b9fea75839752da, type: 3}
     prefab: {fileID: 21475573964346311, guid: ab89d53d5741c8e4c8c1dadb64418921, type: 3}
   - enemyType: 10
-    armorType: 0
+    armorType: 2
     enemyAtkType: 1
     aiName: "\u5BC4\u5C45\u87F9"
-    lv: 5
-    hp: 150
-    maxHp: 150
+    lv: 4
+    hp: 90
+    maxHp: 90
     atkValue: 90
-    exp: 150
+    def: 0
+    exp: 110
     territorialLimits: 20
     safeDistance: 6
     atkDis: 220
     headIcon: {fileID: 21300000, guid: fe6d3640018d4734abdfd0664df4580b, type: 3}
     prefab: {fileID: 9049230950860797881, guid: f3a006b47df3b234291f5f07090adad6, type: 3}
   - enemyType: 11
-    armorType: 0
+    armorType: 1
     enemyAtkType: 1
     aiName: "\u82B1\u87F9"
-    lv: 7
-    hp: 230
-    maxHp: 230
+    lv: 6
+    hp: 130
+    maxHp: 130
     atkValue: 130
-    exp: 220
+    def: 0
+    exp: 150
     territorialLimits: 20
     safeDistance: 7
     atkDis: 230
     headIcon: {fileID: 0}
     prefab: {fileID: 7274833720823211374, guid: 4ae1566573a35a6499caa01ee51f11a9, type: 3}
   - enemyType: 12
-    armorType: 0
+    armorType: 4
     enemyAtkType: 1
     aiName: "\u6E1A\u8C61"
-    lv: 9
-    hp: 380
-    maxHp: 380
+    lv: 8
+    hp: 320
+    maxHp: 320
     atkValue: 155
-    exp: 300
+    def: 0
+    exp: 270
     territorialLimits: 20
     safeDistance: 7
     atkDis: 300
     headIcon: {fileID: 21300000, guid: c4f79c239d89d174e93c9fe766fb657b, type: 3}
     prefab: {fileID: 2539121152316758532, guid: d0899b6ee4534c14abc6067fb1afe54b, type: 3}
   - enemyType: 13
-    armorType: 0
+    armorType: 4
     enemyAtkType: 2
     aiName: "\u9ED1\u725B"
-    lv: 11
-    hp: 750
-    maxHp: 750
+    lv: 10
+    hp: 540
+    maxHp: 540
     atkValue: 220
-    exp: 350
+    def: 0
+    exp: 330
     territorialLimits: 22
     safeDistance: 9
     atkDis: 280
@@ -217,6 +231,7 @@ MonoBehaviour:
     hp: 920
     maxHp: 920
     atkValue: 250
+    def: 0
     exp: 400
     territorialLimits: 22
     safeDistance: 9
@@ -231,6 +246,7 @@ MonoBehaviour:
     hp: 1100
     maxHp: 1100
     atkValue: 320
+    def: 0
     exp: 600
     territorialLimits: 23
     safeDistance: 10
@@ -245,6 +261,7 @@ MonoBehaviour:
     hp: 1340
     maxHp: 1340
     atkValue: 385
+    def: 0
     exp: 800
     territorialLimits: 23
     safeDistance: 10
@@ -259,6 +276,7 @@ MonoBehaviour:
     hp: 1680
     maxHp: 1680
     atkValue: 430
+    def: 0
     exp: 1000
     territorialLimits: 23
     safeDistance: 10
@@ -273,6 +291,7 @@ MonoBehaviour:
     hp: 2250
     maxHp: 2250
     atkValue: 600
+    def: 0
     exp: 1200
     territorialLimits: 24
     safeDistance: 11
@@ -287,6 +306,7 @@ MonoBehaviour:
     hp: 2620
     maxHp: 2620
     atkValue: 630
+    def: 0
     exp: 1400
     territorialLimits: 24
     safeDistance: 11
@@ -301,6 +321,7 @@ MonoBehaviour:
     hp: 2940
     maxHp: 2940
     atkValue: 770
+    def: 0
     exp: 1600
     territorialLimits: 24
     safeDistance: 11
@@ -315,6 +336,7 @@ MonoBehaviour:
     hp: 3340
     maxHp: 3340
     atkValue: 820
+    def: 0
     exp: 1800
     territorialLimits: 25
     safeDistance: 12
@@ -329,6 +351,7 @@ MonoBehaviour:
     hp: 3800
     maxHp: 3800
     atkValue: 890
+    def: 0
     exp: 2000
     territorialLimits: 25
     safeDistance: 12
@@ -343,6 +366,7 @@ MonoBehaviour:
     hp: 4600
     maxHp: 4600
     atkValue: 1120
+    def: 0
     exp: 2200
     territorialLimits: 28
     safeDistance: 15
@@ -357,6 +381,7 @@ MonoBehaviour:
     hp: 5150
     maxHp: 5150
     atkValue: 1260
+    def: 0
     exp: 2400
     territorialLimits: 29
     safeDistance: 16
@@ -371,6 +396,7 @@ MonoBehaviour:
     hp: 5850
     maxHp: 5850
     atkValue: 1500
+    def: 0
     exp: 2600
     territorialLimits: 29
     safeDistance: 16
@@ -385,6 +411,7 @@ MonoBehaviour:
     hp: 6400
     maxHp: 6400
     atkValue: 1670
+    def: 0
     exp: 2800
     territorialLimits: 29
     safeDistance: 16
@@ -399,6 +426,7 @@ MonoBehaviour:
     hp: 6950
     maxHp: 6950
     atkValue: 1870
+    def: 0
     exp: 3000
     territorialLimits: 30
     safeDistance: 17
@@ -413,6 +441,7 @@ MonoBehaviour:
     hp: 9000
     maxHp: 9000
     atkValue: 2470
+    def: 0
     exp: 3200
     territorialLimits: 30
     safeDistance: 18
@@ -427,6 +456,7 @@ MonoBehaviour:
     hp: 10500
     maxHp: 10500
     atkValue: 2860
+    def: 0
     exp: 2600
     territorialLimits: 30
     safeDistance: 18
@@ -441,6 +471,7 @@ MonoBehaviour:
     hp: 14000
     maxHp: 14000
     atkValue: 3300
+    def: 0
     exp: 3600
     territorialLimits: 30
     safeDistance: 18
@@ -455,6 +486,7 @@ MonoBehaviour:
     hp: 17000
     maxHp: 17000
     atkValue: 3850
+    def: 0
     exp: 3700
     territorialLimits: 30
     safeDistance: 19
@@ -469,6 +501,7 @@ MonoBehaviour:
     hp: 19000
     maxHp: 19000
     atkValue: 4070
+    def: 0
     exp: 3800
     territorialLimits: 30
     safeDistance: 19
@@ -483,6 +516,7 @@ MonoBehaviour:
     hp: 25000
     maxHp: 25000
     atkValue: 4510
+    def: 0
     exp: 4000
     territorialLimits: 30
     safeDistance: 20
@@ -497,6 +531,7 @@ MonoBehaviour:
     hp: 28000
     maxHp: 28000
     atkValue: 4840
+    def: 0
     exp: 4200
     territorialLimits: 31
     safeDistance: 21
@@ -511,6 +546,7 @@ MonoBehaviour:
     hp: 31000
     maxHp: 31000
     atkValue: 5280
+    def: 0
     exp: 4400
     territorialLimits: 32
     safeDistance: 22
@@ -525,6 +561,7 @@ MonoBehaviour:
     hp: 34500
     maxHp: 34500
     atkValue: 5720
+    def: 0
     exp: 4600
     territorialLimits: 33
     safeDistance: 23
@@ -539,6 +576,7 @@ MonoBehaviour:
     hp: 37500
     maxHp: 37500
     atkValue: 6160
+    def: 0
     exp: 4800
     territorialLimits: 34
     safeDistance: 24
@@ -553,6 +591,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6870
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -567,6 +606,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6250
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -581,6 +621,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6250
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -595,6 +636,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6250
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -609,6 +651,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6250
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -623,6 +666,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6250
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -637,6 +681,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6250
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -651,6 +696,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 7000
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -665,6 +711,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 7000
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -679,6 +726,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 7000
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -693,6 +741,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 7000
+    def: 0
     exp: 5000
     territorialLimits: 35
     safeDistance: 25
@@ -707,6 +756,7 @@ MonoBehaviour:
     hp: 43000
     maxHp: 43000
     atkValue: 7000
+    def: 0
     exp: 6000
     territorialLimits: 35
     safeDistance: 25
@@ -721,6 +771,7 @@ MonoBehaviour:
     hp: 45000
     maxHp: 45000
     atkValue: 7000
+    def: 0
     exp: 7000
     territorialLimits: 35
     safeDistance: 25
@@ -735,6 +786,7 @@ MonoBehaviour:
     hp: 45000
     maxHp: 45000
     atkValue: 6500
+    def: 0
     exp: 8000
     territorialLimits: 36
     safeDistance: 26
@@ -749,6 +801,7 @@ MonoBehaviour:
     hp: 47000
     maxHp: 47000
     atkValue: 6800
+    def: 0
     exp: 9000
     territorialLimits: 37
     safeDistance: 27
@@ -763,6 +816,7 @@ MonoBehaviour:
     hp: 60000
     maxHp: 60000
     atkValue: 8000
+    def: 0
     exp: 10000
     territorialLimits: 38
     safeDistance: 28
@@ -777,6 +831,7 @@ MonoBehaviour:
     hp: 60000
     maxHp: 60000
     atkValue: 8000
+    def: 0
     exp: 11000
     territorialLimits: 39
     safeDistance: 29
@@ -791,6 +846,7 @@ MonoBehaviour:
     hp: 60000
     maxHp: 60000
     atkValue: 8000
+    def: 0
     exp: 12000
     territorialLimits: 40
     safeDistance: 30
@@ -805,6 +861,7 @@ MonoBehaviour:
     hp: 60000
     maxHp: 60000
     atkValue: 8000
+    def: 0
     exp: 13000
     territorialLimits: 40
     safeDistance: 30
@@ -819,6 +876,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 7000
+    def: 0
     exp: 13000
     territorialLimits: 40
     safeDistance: 30
@@ -833,6 +891,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 6500
+    def: 0
     exp: 13000
     territorialLimits: 40
     safeDistance: 30
@@ -847,6 +906,7 @@ MonoBehaviour:
     hp: 40000
     maxHp: 40000
     atkValue: 9000
+    def: 0
     exp: 13000
     territorialLimits: 40
     safeDistance: 30

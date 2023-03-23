@@ -196,6 +196,19 @@ public class PropSelectPanel : MonoBehaviour
 
     public int GetCardIndex()
     {
-        return PlayerTable.Instance.lv % 9;
+        int index = 0;
+        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 9)
+            index = 0;
+        if (PlayerTable.Instance.lv >= 10 && PlayerTable.Instance.lv <= 19)
+            index = 1;
+        if (PlayerTable.Instance.lv >= 20 && PlayerTable.Instance.lv <= 29)
+            index = 1;
+        if (PlayerTable.Instance.lv >= 30 && PlayerTable.Instance.lv <= 39)
+            index = 1;
+        if (PlayerTable.Instance.lv >= 40 && PlayerTable.Instance.lv <= 49)
+            index = 1;
+        if (PlayerTable.Instance.lv >= 50)
+            index = 1;
+        return index;
     }
 }

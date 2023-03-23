@@ -59,7 +59,7 @@ public class SkyScene : MonoBehaviour
                 TipManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!");
               
                 //打败四神兽任务
-                TaskSystem.Instance.CheckTask(1021, 20);
+                TaskSystem.Instance.CheckTask(1021, 21);
             });
 
             for (int i = 0; i < Fourinages.Length; i++)

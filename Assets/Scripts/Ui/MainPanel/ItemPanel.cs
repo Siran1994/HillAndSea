@@ -39,6 +39,10 @@ public class ItemPanel : MonoBehaviour
                                 PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
                             Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
                         }
+                        PlayerPrefs.SetInt("EatXLG", PlayerPrefs.GetInt("EatXLG", 0) + 1);
+                        if (PlayerPrefs.GetInt("EatXLG", 0) >= 3)
+                            //血龙果任务
+                            TaskSystem.Instance.CheckTask(1001, 1);
                         break;
                     case ItemType.雪莲:
                         break;                   

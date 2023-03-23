@@ -296,23 +296,23 @@ public class GamePanel : MonoBehaviour
         {            
             case StateType.猛兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1003, 2);
+                TaskSystem.Instance.CheckTask(1003, 3);
                 break;
             case StateType.荒兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1007, 6);
+                TaskSystem.Instance.CheckTask(1007, 7);
                 break;
             case StateType.幻兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1010, 9);
+                TaskSystem.Instance.CheckTask(1010, 10);
                 break;
             case StateType.神兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1013, 12);
+                TaskSystem.Instance.CheckTask(1013, 13);
                 break;
             case StateType.真灵:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1016, 15);
+                TaskSystem.Instance.CheckTask(1016, 16);
                 break;            
         }
     }   
@@ -329,7 +329,7 @@ public class GamePanel : MonoBehaviour
             {
                 EatProgressObj.SetActive(false);
                 //吞噬任务
-                TaskSystem.Instance.CheckTask(1001,0);                
+                TaskSystem.Instance.CheckTask(1000,0);                
             });
     }
     

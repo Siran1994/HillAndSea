@@ -138,7 +138,7 @@ public class SceneCtrl : MonoBehaviour
                 BossSceneSet((int)SceneId, 7);
                 ADManager._instance.onEvent("EnterSkyScene");
                 //传送到天宫任务
-                TaskSystem.Instance.CheckTask(1020, 19);
+                TaskSystem.Instance.CheckTask(1020, 20);
                 break;
             case SceneId.云顶天宫:
                 BossSceneSet((int)SceneId, 8);

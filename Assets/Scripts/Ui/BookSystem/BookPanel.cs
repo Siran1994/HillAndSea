@@ -79,7 +79,7 @@ public class BookPanel : MonoBehaviour
                 {
                     //¾ÞÐ«½âËøÈÎÎñ
                     if (currentClipName == "¾ÞÐ«")
-                        TaskSystem.Instance.CheckTask(1005, 4);
+                        TaskSystem.Instance.CheckTask(1005, 5);
 
                     PlayerPrefs.SetInt(currentClipName + "UnLocked", 1);
                     var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
