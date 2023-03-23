@@ -78,7 +78,7 @@ public class SkillDamage : MonoBehaviour
                         PlayerTable.Instance.armorType,
                         tmpBossAI.currentEnemyInfo.armorType,
                         false,
-                        PlayerTable.Instance.skillDamage,
+                        rate + PropData.addSkillDamage,
                         0);
                     HUDText.Instance.Add("- " + damage, tmpBossAI.transform.position, AniType.Damage);
 
@@ -116,7 +116,7 @@ public class SkillDamage : MonoBehaviour
                         PlayerTable.Instance.armorType,
                         CurrentEnemy.currentEnemyInfo.armorType,
                         false,
-                        GameManager.Instance.isGodWarMode ? GDModeData.Instance.SkillDamageRate : PlayerTable.Instance.skillDamage,
+                        GameManager.Instance.isGodWarMode ? GDModeData.Instance.SkillDamageRate : rate + PropData.addSkillDamage,
                         0);
 
                     HUDText.Instance.Add("- " + damage, CurrentEnemy.transform.position, AniType.Damage);

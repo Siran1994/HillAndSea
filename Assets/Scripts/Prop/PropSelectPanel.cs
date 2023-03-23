@@ -86,45 +86,42 @@ public class PropSelectPanel : MonoBehaviour
         int index1 = Random.Range(0, propCardTable.NorCardPool.Length);
         propItems[0].RoleName.text = propCardTable.NorCardPool[index1].cardName;
         propItems[0].RoleIcon.sprite = propCardTable.NorCardPool[index1].cardIcon;
-        propItems[0].RoleDesc.text = propCardTable.NorCardPool[index1].cardDesc;
+        propItems[0].RoleDesc.text = propCardTable.NorCardPool[index1].cards[GetCardIndex()].cardDesc;
         propItems[0].index = index1;
 
         int index2 = Random.Range(0, propCardTable.RareCardPool.Length);
         propItems[1].RoleName.text = propCardTable.RareCardPool[index2].cardName;
         propItems[1].RoleIcon.sprite = propCardTable.RareCardPool[index2].cardIcon;
-        propItems[1].RoleDesc.text = propCardTable.RareCardPool[index2].cardDesc;
+        propItems[1].RoleDesc.text = propCardTable.RareCardPool[index2].cards[GetCardIndex()].cardDesc;
         propItems[1].index = index2;
-        propItems[1].price = 400 + PlayerTable.Instance.lv * 50;       
-        if (PlayerTable.Instance.lv >= 60)
-            propItems[1].price = 3400;
+        propItems[1].price = propCardTable.RareCardPool[index2].cards[GetCardIndex()].price;      
         propItems[1].CoinObj.GetComponentInChildren<Text>().text = propItems[1].price.ToString();
 
         int index3 = Random.Range(0, propCardTable.BestCardPool.Length);
         propItems[2].RoleName.text = propCardTable.BestCardPool[index3].cardName;
         propItems[2].RoleIcon.sprite = propCardTable.BestCardPool[index3].cardIcon;
-        propItems[2].RoleDesc.text = propCardTable.BestCardPool[index3].cardDesc;
+        propItems[2].RoleDesc.text = propCardTable.BestCardPool[index3].cards[GetCardIndex()].cardDesc;
         propItems[2].index = index3;
-        propItems[2].price = 600 + PlayerTable.Instance.lv * 100;
-        if (PlayerTable.Instance.lv >= 60)
-            propItems[2].price = 7200;
+        propItems[2].price = propCardTable.RareCardPool[index2].cards[GetCardIndex()].price;       
         propItems[2].CoinObj.GetComponentInChildren<Text>().text = propItems[2].price.ToString();
     }
 
     public void addProp(CardInfo[] cardInfos,int index)//卡牌属性成长
     {
         //卡牌属性(百分比)
-        PropData.addAtk += cardInfos[index].addAtk;//攻击加成
-        PropData.addDef += cardInfos[index].addDef;//防御加成
-        PropData.addHpMax += cardInfos[index].addHpMax;//血量上线加成
-        PropData.addSkillDamage += cardInfos[index].addSkillDamage;//技能伤害倍率加成
-        PropData.reduceSkillCD += cardInfos[index].reduceSkillCD;//技能CD加成
+        PropData.addAtk += cardInfos[index].cards[GetCardIndex()].addAtk;//攻击加成
+        PropData.addDef += cardInfos[index].cards[GetCardIndex()].addDef;//防御加成
+        PropData.addHpMax += cardInfos[index].cards[GetCardIndex()].addHpMax;//血量上线加成
+        PropData.addSkillDamage += cardInfos[index].cards[GetCardIndex()].addSkillDamage;//技能伤害倍率加成
+        PropData.addCritRate += cardInfos[index].cards[GetCardIndex()].addCritRate;//暴击率加成
+        PropData.addCritDam += cardInfos[index].cards[GetCardIndex()].addCritDam;//暴击伤害加成
 
         Debug.Log("当前攻击加成:" + PropData.addAtk);
         Debug.Log("当前防御加成:" + PropData.addDef);
         Debug.Log("当前血量加成:" + PropData.addHpMax);
         Debug.Log("当前技能伤害加成:" + PropData.addSkillDamage);
-        Debug.Log("当前CD减成:" + PropData.reduceSkillCD);
-
+        Debug.Log("当前暴击率加成:" + PropData.addCritRate);
+        Debug.Log("当前暴击伤害加成:" + PropData.addCritDam);
 
         PlayerTable.Instance.atkValue = //攻击公式
             PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).atk +  //怪物独立属性
@@ -139,12 +136,7 @@ public class PropSelectPanel : MonoBehaviour
         PlayerTable.Instance.maxHp = //血量上限公式
             PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).hp +  //怪物独立属性
             (int)(PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).hp * PropData.addHpMax) +//属性增长百分比
-            0;
-
-        PlayerTable.Instance.skillDamage += PropData.addSkillDamage; //技能增伤        
-
-        if (PropData.reduceSkillCD >= 0.8f) //CD减免上限
-            PropData.reduceSkillCD = 0.8f;
+            0;   
 
         PlayerPrefs.SetInt("TarPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
         Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
@@ -200,5 +192,10 @@ public class PropSelectPanel : MonoBehaviour
                 addProp(propCardTable.BestCardPool, propItems[index].index);
             ShowSelectUi(index);
         });
-    }     
+    }
+
+    public int GetCardIndex()
+    {
+        return PlayerTable.Instance.lv % 9;
+    }
 }

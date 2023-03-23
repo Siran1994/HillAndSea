@@ -72,7 +72,7 @@ public class HUDText : MonoBehaviour
 
     public static bool isBigHit()//是否暴击
     {
-        if (Random.Range(0, 100) <= PropData.bigHitRate * 100)
+        if (Random.Range(0, 100) <= PropData.addCritRate * 100)
             return true;
         else
             return false;
@@ -86,7 +86,7 @@ public class HUDText : MonoBehaviour
         else
             damage = (I_atk - P_def) * damRate * (1 + otherDamRate) * GetDamageRate(I_armorType, P_armorType) * Random.Range(0.85f, 1.15f);
         if (isBigHit)
-            damage *= 2;
+            damage *= PropData.addCritDam;
         return (int)damage;
     }
 

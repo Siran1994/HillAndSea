@@ -88,11 +88,6 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefs.GetInt("def", 0); }
         set { PlayerPrefs.SetInt("def", value); PlayerPrefs.Save(); }
-    }
-    public float skillDamage
-    {
-        get { return PlayerPrefs.GetFloat("skillDamage", 1); }
-        set { PlayerPrefs.SetFloat("skillDamage", value); PlayerPrefs.Save(); }
     }   
     public float runSpeed
     {

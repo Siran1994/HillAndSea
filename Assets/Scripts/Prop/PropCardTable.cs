@@ -23,12 +23,19 @@ public struct CardInfo
     public string cardName;
     [ShowAssetPreview(64, 64)]
     public Sprite cardIcon;//技能图标
-    public string cardDesc;   
-    public float addAtk;
-    public float addDef;
-    public float addHpMax;   
-    public float addSkillDamage;
-    public float reduceSkillCD;     
+    public Card[] cards;
+}
+[Serializable]
+public struct Card
+{
+    public string cardDesc;//描述
+    public int addHpMax;//血量上限
+    public int addAtk;//攻击
+    public int addDef;//防御      
+    public float addSkillDamage;//技能伤害
+    public float addCritRate; //暴击率
+    public float addCritDam; //暴击伤害
+    public int price;//价格
 }
 
 public class PropData
@@ -52,15 +59,15 @@ public class PropData
     {
         get { return PlayerPrefs.GetFloat("addSkillDamage", 0); }
         set { PlayerPrefs.SetFloat("addSkillDamage", value); PlayerPrefs.Save(); }
-    }
-    public static float reduceSkillCD//CD加成
+    }  
+    public static float addCritRate//暴击率
     {
-        get { return PlayerPrefs.GetFloat("reduceSkillCD", 0); }
-        set { PlayerPrefs.SetFloat("reduceSkillCD", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetFloat("addCritRate", 0.15f); }
+        set { PlayerPrefs.SetFloat("addCritRate", value); PlayerPrefs.Save(); }
     }
-    public static float bigHitRate//暴击率
+    public static float addCritDam//暴击伤害
     {
-        get { return PlayerPrefs.GetFloat("bigHitRate", 0.15f); }
-        set { PlayerPrefs.SetFloat("bigHitRate", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetFloat("addCritDam", 2.0f); }
+        set { PlayerPrefs.SetFloat("addCritDam", value); PlayerPrefs.Save(); }
     }
 }
