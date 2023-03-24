@@ -42,7 +42,7 @@ public class CheckEnemy : MonoBehaviour
                     });
                 });
             }).SetDelay(1.1f);
-            AdsorbAllEnemy();
+            AdsorbAllEnemy();          
         });       
     }
     void AdsorbAllEnemy()
@@ -57,6 +57,7 @@ public class CheckEnemy : MonoBehaviour
                     var currentEnemyAi = colliders[i].GetComponent<EnemyAi>();
                     currentEnemyAi.AICollider.enabled = false;
                     currentEnemyAi.AITrigger.enabled = false;
+                 
                     if (currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾Þöï|| currentEnemyAi.currentEnemyInfo.enemyType == EnemyType.¾ÅÎ²)
                         return;
                     currentEnemyAi.navMeshAgent.enabled = false;                   
@@ -71,12 +72,13 @@ public class CheckEnemy : MonoBehaviour
                             else
                                 currentEnemyAi.gameObject.SetActive(false);
                             Destroy(currentEnemyAi.OutLineNode.GetComponent<Outline>());
+                            Messenger.Broadcast("CanEat", false);
                         });
                     currentEnemyAi.hpPanel.gameObject.SetActive(false);
                     currentEnemyAi.UpdateEnemyHp(99999);
-                    HUDText.Instance.Add("- " + 99999, colliders[i].transform.position, AniType.Damage, 2);
+                    HUDText.Instance.Add("- " + 99999, colliders[i].transform.position, AniType.Damage, 2);                   
                 }               
-            }
+            }           
         }
     }
     private void OnTriggerEnter(Collider other)

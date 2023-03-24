@@ -126,7 +126,7 @@ public class PlayerCtrl : MonoBehaviour
     float interval = 0;
     private void Update()
     {
-        if (_controller.enabled)
+        if (_controller.enabled && _animator != null)
         {
             GroundedCheck();
             if (canMove)

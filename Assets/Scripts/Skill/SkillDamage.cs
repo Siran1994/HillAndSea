@@ -258,7 +258,5 @@ public class SkillDamage : MonoBehaviour
     private void OnDestroy()
     {
         isDes = true;        
-    }
-
-   
+    }   
 }

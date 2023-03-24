@@ -60,6 +60,12 @@ public class SceneCtrl : MonoBehaviour
                     else
                         SceneInfo.NextSceneDoor.SetActive(false);
                     break;
+                case SceneId.大荒之地:
+                    if (PlayerTable.Instance.lv >= 30)
+                        SceneInfo.NextSceneDoor.SetActive(true);
+                    else
+                        SceneInfo.NextSceneDoor.SetActive(false);
+                    break;
                 case SceneId.炎热地狱:
                     if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
                         SceneInfo.NextSceneDoor.SetActive(true);
@@ -93,8 +99,6 @@ public class SceneCtrl : MonoBehaviour
             }
         }
     }
-
-
     public void EnterBossRoom(SceneId SceneId)
     {             
         PlayerCtrl.Instance._controller.enabled = false;
@@ -102,6 +106,7 @@ public class SceneCtrl : MonoBehaviour
         {
             case SceneId.始龙之地:
             case SceneId.九黎沼泽:
+            case SceneId.大荒之地:
                 BossSceneSet((int)SceneId, 1);
                 break;
             case SceneId.黄金沙漠:

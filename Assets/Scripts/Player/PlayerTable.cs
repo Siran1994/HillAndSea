@@ -183,7 +183,7 @@ public class PlayerTable : ScriptableObject
 #endif
         }
         monsterId = tmpPool.Monsters[index].monsterId;
-        MonsterData monsterData = GetMonsterData(stateType, monsterId);       
+        MonsterData monsterData = GetMonsterData(stateType, monsterId);
         SetData(lv);//设置属性,目前通用
         runSpeed = tmpPool.runSpeed;
         originalScale = monsterData.originalScale;
@@ -324,11 +324,12 @@ public class PlayerTable : ScriptableObject
         maxExp = Data.exp;
     }
 
-    public Data GetLvDataByMonsterId(int lv, MonsterId monsterId = MonsterId.爪蛙)
+    public Data GetLvDataByMonsterId(int lv)
     {
         Data data;
         TextAsset ExpText = lvUpDataTable.ExpTable;//经验值表
         TextAsset textAsset = lvUpDataTable.GetData(monsterId).Lvdata;//怪物属性表
+        Debug.Log("读表怪物ID是: " + monsterId);
         string[] lines1= ExpText.text.Split('\n');
         string[] lines2 = textAsset.text.Split('\n');     
         var datas = lines2[lv - 1].Split(',');

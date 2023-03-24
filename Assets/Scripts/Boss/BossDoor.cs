@@ -29,7 +29,8 @@ public class BossDoor : MonoBehaviour
             {
                 case SceneId.始龙之地:
                 case SceneId.九黎沼泽:
-                    title = "发现新的世界";
+                case SceneId.大荒之地:
+                    title = "解锁新的世界";
                     desc = "是否要进入新的山海大陆?";                   
                     EnterBossScene(title, desc);
                     GameManager.Instance.btnGroups.ReturnBigWorld();
