@@ -7,14 +7,9 @@ public class DragonFly : MonoBehaviour
     public Transform[] LinePos;
     public GameObject Dragon;
     public Sprite sprite;
-
-    public GameObject Hand;
-    [Header("½µÂä·¶Î§X")]
-    public float RangX = 0.3f;
+    public GameObject Hand;  
     [Header("½µÂä¸ß¶ÈY")]
-    public float RangY;
-    [Header("½µÂä·¶Î§Z")]
-    public float RangZ = 0.3f;
+    public float RangY;   
     [Header("½µÂäÆµÂÊ/s")]
     public float rate;
     [Header("½µÂä´ÎÊı")]
@@ -74,5 +69,4 @@ public class DragonFly : MonoBehaviour
         else
             StartCoroutine(HandDown());
     }
-
 }

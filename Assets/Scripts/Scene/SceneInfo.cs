@@ -13,9 +13,9 @@ public class SceneInfo : MonoBehaviour
     [HideInInspector]
     public Material skyboxMat;
     public Light dirLight;
-    float v = 176f;
-    float Speed = 0.5f;
-    Color color;
+    public float v = 176f;
+    public float Speed = 0.5f;
+    public Color color;
     private void OnEnable()
     {
         skyboxMat = RenderSettings.skybox;

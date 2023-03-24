@@ -1,0 +1,73 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.AI;
+public class SandStorm : MonoBehaviour
+{
+    public NavMeshAgent navMeshAgent;
+    public GameObject player;
+    public BoxCollider boxCollider;
+    public float speed = 5f;
+    public int Atk = 500;
+    public void Awake()
+    {        
+        TryGetComponent(out navMeshAgent);      
+        player = PlayerCtrl.Instance.transform.gameObject;
+        player.GetComponent<NavMeshObstacle>().enabled = false;
+    }
+
+    private void Start()
+    {
+        if (navMeshAgent.isOnNavMesh)
+        {          
+            navMeshAgent.SetDestination(player.transform.position);
+            navMeshAgent.speed = speed;
+            navMeshAgent.stoppingDistance = 0;
+            StartCoroutine(MultDamage());
+        }       
+    }
+    private void LateUpdate()
+    {
+        if (navMeshAgent.isOnNavMesh && player != null)
+            navMeshAgent.SetDestination(player.transform.position);
+    }
+    private void OnDestroy()
+    {
+        player.GetComponent<NavMeshObstacle>().enabled = true;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player") && PlayerCtrl.Instance.isGod == false)
+        {
+            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+                          new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
+                          Quaternion.identity);
+
+            var damage = HUDText.Instance.DamageCounter
+                        (Atk,
+                        PlayerTable.Instance.def,
+                        ArmorType.Õ¡,
+                        PlayerTable.Instance.armorType,
+                        false,
+                        1.5f,
+                        0);
+            PlayerCtrl.Instance.UpdatePlayerHp(damage);
+
+            if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                GameManager.Instance.buffTable.SetBuff(BuffType.≥Ÿª∫, other.GetComponentInChildren<PlayerModelCtrl>());
+        }
+    }
+    bool isTrue = false;
+    IEnumerator MultDamage()
+    {
+        if (gameObject.activeInHierarchy)
+        {
+            yield return new WaitForSeconds(1f);
+            isTrue = !isTrue;
+            boxCollider.enabled = isTrue;
+            StartCoroutine(MultDamage());
+        }
+        else
+            StopCoroutine(MultDamage());
+    }
+}

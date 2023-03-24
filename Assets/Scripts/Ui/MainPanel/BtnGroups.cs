@@ -141,17 +141,30 @@ public class BtnGroups : MonoBehaviour
         });       
         EggCallBtn.onClick.AddListener(delegate // 天降神蛋按钮
         {
-            if (ADManager._instance.isNotTapTap)
+            switch (SceneCtrl.Instance.GetSceneInfo().sceneId)
             {
-                TipManager.Instance.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
-                {
-                    EggFallVideo();
-                });
-            }
-            else
-            {
-                EggFallVideo();
-            }
+                case SceneId.黄金沙漠:
+                case SceneId.狂野森林:
+                case SceneId.炎热地狱:
+                case SceneId.无尽大海:
+                case SceneId.青丘之山:
+                case SceneId.云顶天宫:
+                    TipManager.Instance.ShowMissonTips("请先完成Boss挑战!!!");
+                    break;
+                default:
+                    if (ADManager._instance.isNotTapTap)
+                    {
+                        TipManager.Instance.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
+                        {
+                            EggFallVideo();
+                        });
+                    }
+                    else
+                    {
+                        EggFallVideo();
+                    }
+                    break;
+            }            
         });
         HatchBtn.onClick.AddListener(delegate //孵蛋
         {

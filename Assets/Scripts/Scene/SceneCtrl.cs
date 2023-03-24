@@ -6,17 +6,12 @@ public class SceneCtrl : MonoBehaviour
     public static SceneCtrl Instance;
     public GameObject[] Eggs;
     public Sprite sprite;
-
     [Header("½µÂä·¶Î§X")]
     public float RangX = 0.3f;
     [Header("½µÂä¸ß¶ÈY")]
     public float RangY;
     [Header("½µÂä·¶Î§Z")]
-    public float RangZ = 0.3f;
-    [Header("½µÂäÆµÂÊ/s")]
-    public float rate;
-    [Header("½µÂä´ÎÊı")]
-    public float count;
+    public float RangZ = 0.3f; 
 
     private void Awake()
     {

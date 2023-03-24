@@ -3,9 +3,7 @@ using DG.Tweening;
 using cakeslice;
 
 public class CheckEnemy : MonoBehaviour
-{
-    EnemyAi enemyAi;
-    BossAI BossAI;
+{ 
     bool isIn = false;
     SphereCollider sphereCollider;   
     private void Start()
@@ -85,7 +83,7 @@ public class CheckEnemy : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {           
-            enemyAi = other.GetComponent<EnemyAi>();            
+            var enemyAi = other.GetComponent<EnemyAi>();            
             if (enemyAi.currentEnemyInfo.hp <= 0)
             {
                 enemyAi.hpPanel.gameObject.SetActive(false);
@@ -95,7 +93,7 @@ public class CheckEnemy : MonoBehaviour
         }
         if (other.CompareTag("Boss"))
         {
-            BossAI = other.GetComponent<BossAI>();
+            var  BossAI = other.GetComponent<BossAI>();
             if (BossAI.currentEnemyInfo.hp <= 0)
             {
                 BossAI.hpPanel.gameObject.SetActive(false);
@@ -109,15 +107,15 @@ public class CheckEnemy : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            if (enemyAi)
-                enemyAi.hpPanel.gameObject.SetActive(false);
+            var enemyAi = other.GetComponent<EnemyAi>();
+            enemyAi.hpPanel.gameObject.SetActive(false);
             isIn = false;          
             PlayerCtrl.Instance.isAutoRecive = true;           
         }
         if (other.CompareTag("Boss"))
         {
-            if (BossAI)
-                BossAI.hpPanel.gameObject.SetActive(false);            
+            var BossAI = other.GetComponent<BossAI>();
+            BossAI.hpPanel.gameObject.SetActive(false);            
             isIn = false;
             PlayerCtrl.Instance.isAutoRecive = true;
         }       
@@ -127,7 +125,7 @@ public class CheckEnemy : MonoBehaviour
         if (other.CompareTag("Enemy") && isIn == false)
         {            
             isIn = true;
-            enemyAi = other.GetComponent<EnemyAi>();
+            var enemyAi = other.GetComponent<EnemyAi>();
             if (enemyAi.currentEnemyInfo.hp <= 0)
             {
                 enemyAi.hpPanel.gameObject.SetActive(false);
@@ -139,7 +137,7 @@ public class CheckEnemy : MonoBehaviour
         if (other.CompareTag("Boss") && isIn == false)
         {
             isIn = true;
-            BossAI = other.GetComponent<BossAI>();
+            var BossAI = other.GetComponent<BossAI>();
             if (BossAI.currentEnemyInfo.hp <= 0)
             {
                 BossAI.hpPanel.gameObject.SetActive(false);
