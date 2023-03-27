@@ -5,7 +5,7 @@ public class SandStorm : MonoBehaviour
 {
     public NavMeshAgent navMeshAgent;
     public GameObject player;
-    public BoxCollider boxCollider;
+    public SphereCollider boxCollider;
     public float speed = 5f;
     public int Atk = 500;
     public void Awake()
@@ -62,7 +62,7 @@ public class SandStorm : MonoBehaviour
     {
         if (gameObject.activeInHierarchy)
         {
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(2f);
             isTrue = !isTrue;
             boxCollider.enabled = isTrue;
             StartCoroutine(MultDamage());

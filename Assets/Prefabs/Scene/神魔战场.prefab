@@ -6673,12 +6673,12 @@ Terrain:
   m_TreeMaximumFullLODCount: 50
   m_DetailObjectDistance: 80
   m_DetailObjectDensity: 1
-  m_HeightmapPixelError: 5
+  m_HeightmapPixelError: 200
   m_SplatMapDistance: 1000
   m_HeightmapMaximumLOD: 0
   m_ShadowCastingMode: 2
   m_DrawHeightmap: 1
-  m_DrawInstanced: 1
+  m_DrawInstanced: 0
   m_DrawTreesAndFoliage: 1
   m_ReflectionProbeUsage: 1
   m_MaterialTemplate: {fileID: 10652, guid: 0000000000000000f000000000000000, type: 0}
@@ -6967,11 +6967,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35cbf1805c3710b4195abe2dc3e94685, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneId: 9
+  sceneId: 10
   SceneStartPos: {fileID: 1482624400095405982}
   NextSceneDoor: {fileID: 5637936492623911958}
   skyboxMat: {fileID: 0}
   dirLight: {fileID: 4003765395654953771}
+  v: 176
+  Speed: 0.5
+  color: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &4246481793834953756
 GameObject:
   m_ObjectHideFlags: 0
@@ -38383,7 +38386,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 836797137, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: SceneId
-      value: 10
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 836797137, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: BornPoint

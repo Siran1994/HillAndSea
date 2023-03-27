@@ -100,6 +100,9 @@ public enum EnemyType
     旱魃,//70
     不化骨,//70
 
+    //----------------特殊---------
+    食人花,
+
 }
 public enum EffectType
 {
