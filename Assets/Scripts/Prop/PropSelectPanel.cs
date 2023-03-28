@@ -187,7 +187,6 @@ public class PropSelectPanel : MonoBehaviour
             ShowSelectUi(index);
         });
     }
-
     public int GetCardIndex()
     {
         int index = 0;

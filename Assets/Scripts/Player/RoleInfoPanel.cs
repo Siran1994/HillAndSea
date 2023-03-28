@@ -66,7 +66,7 @@ public class RoleInfoPanel : MonoBehaviour
         atkText.text = "¹¥»÷:  <color=#925858>" + PlayerTable.Instance.atkValue + " </color>";
         defText.text = "·ÀÓù:  <color=#925858>" + PlayerTable.Instance.def + " </color>";
         runSpeedText.text = "ÒÆ¶¯ËÙ¶È:  <color=#925858>" + PlayerTable.Instance.runSpeed + " </color>";
-        criticalRateText.text = "±©»÷:  <color=#925858>" + 15 + " %</color>";
+        criticalRateText.text = "±©»÷:  <color=#925858>" + PropData.addCritRate * 100 + " %</color>";
 
         K_AtkText.text = "½ð¹¥:  <color=#925858>" + 0 + "</color>";
         M_AtkText.text = "Ä¾¹¥:  <color=#925858>" + 0 + "</color>";
