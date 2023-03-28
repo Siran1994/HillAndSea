@@ -40,20 +40,20 @@ public struct Card
 
 public class PropData
 {
-    public static float addAtk//攻击加成
+    public static int addAtk//攻击加成
     {
-        get { return PlayerPrefs.GetFloat("addAtk", 0); }
-        set { PlayerPrefs.SetFloat("addAtk", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("addAtk", 0); }
+        set { PlayerPrefs.SetInt("addAtk", value); PlayerPrefs.Save(); }
     }
-    public static float addDef//防御加成
+    public static int addDef//防御加成
     {
-        get { return PlayerPrefs.GetFloat("addDef", 0); }
-        set { PlayerPrefs.SetFloat("addDef", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("addDef", 0); }
+        set { PlayerPrefs.SetInt("addDef", value); PlayerPrefs.Save(); }
     }
-    public static float addHpMax//血量加成
+    public static int addHpMax//血量加成
     {
-        get { return PlayerPrefs.GetFloat("addHpMax", 0); }
-        set { PlayerPrefs.SetFloat("addHpMax", value); PlayerPrefs.Save(); }
+        get { return PlayerPrefs.GetInt("addHpMax", 0); }
+        set { PlayerPrefs.SetInt("addHpMax", value); PlayerPrefs.Save(); }
     }
     public static float addSkillDamage//技能伤害加成
     {

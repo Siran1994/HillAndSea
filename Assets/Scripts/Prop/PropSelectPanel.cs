@@ -108,7 +108,7 @@ public class PropSelectPanel : MonoBehaviour
 
     public void addProp(CardInfo[] cardInfos,int index)//卡牌属性成长
     {
-        //卡牌属性(百分比)
+        //卡牌属性
         PropData.addAtk += cardInfos[index].cards[GetCardIndex()].addAtk;//攻击加成
         PropData.addDef += cardInfos[index].cards[GetCardIndex()].addDef;//防御加成
         PropData.addHpMax += cardInfos[index].cards[GetCardIndex()].addHpMax;//血量上线加成
@@ -123,20 +123,14 @@ public class PropSelectPanel : MonoBehaviour
         Debug.Log("当前暴击率加成:" + PropData.addCritRate);
         Debug.Log("当前暴击伤害加成:" + PropData.addCritDam);
 
-        PlayerTable.Instance.atkValue = //攻击公式
-            PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).atk +  //怪物独立属性
-            (int)(PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).atk * PropData.addAtk) +//属性增长百分比
-            0;                                                                        //怪物固定属性
+        //攻击公式                                          //怪物独立属性                                        //卡牌属性  //怪物固定属性
+        PlayerTable.Instance.atkValue = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).atk + PropData.addAtk + 0;
 
-        PlayerTable.Instance.def = //防御公式
-             PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).def +  //怪物独立属性
-            (int)(PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).def * PropData.addDef) +//属性增长百分比
-            0;
+        //防御公式                                         //怪物独立属性                                        //卡牌属性
+        PlayerTable.Instance.def = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).def + PropData.addDef + 0;
 
-        PlayerTable.Instance.maxHp = //血量上限公式
-            PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).hp +  //怪物独立属性
-            (int)(PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).hp * PropData.addHpMax) +//属性增长百分比
-            0;   
+        //血量上限公式                                     //怪物独立属性                                          //卡牌属性
+        PlayerTable.Instance.maxHp = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).hp + PropData.addHpMax + 0;
 
         PlayerPrefs.SetInt("TarPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
         Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
