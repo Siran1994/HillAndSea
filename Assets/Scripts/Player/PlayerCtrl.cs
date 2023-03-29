@@ -304,8 +304,8 @@ public class PlayerCtrl : MonoBehaviour
         if (isGod == false)
         {           
             _animator.Play("Hurt");
-            CancelInvoke("PlayerAutoReceive");
-            Messenger.Broadcast("ShowHitImgAni");//展示受击动画  
+            CancelInvoke("PlayerAutoReceive");          
+            CameraPlay.Hit(Color.green, 0.5f);//展示受击动画  
             CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);//震动
             if (GameManager.Instance.isGodWarMode)
                 GDModeData.Instance.Hp -= damage;

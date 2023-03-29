@@ -33,8 +33,7 @@ public class GamePanel : MonoBehaviour
     public Image EatProgress;
 
     [Header("升级界面")]
-    public PropSelectPanel LvUpPanel;
-    public Animation hitAnim;    
+    public PropSelectPanel LvUpPanel;  
 
     [Header("等级解锁提示")]
     public LvTips lvTips;
@@ -47,8 +46,7 @@ public class GamePanel : MonoBehaviour
 
     private void Start()
     {
-        UpDatePlayerInfo();
-        Messenger.AddListener("ShowHitImgAni", delegate { hitAnim.Play("hit_img_anim");});//播放受击动画
+        UpDatePlayerInfo();       
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量
         Messenger.AddListener("UpdatePlayerExp", (int exp) => { UpdatePlayerExp(exp); });//更新玩家经验值
         Messenger.AddListener("UpdateCoin", (int _coin) => { UpdatePlayerCoin(_coin); });//更新玩家金币

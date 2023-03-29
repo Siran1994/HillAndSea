@@ -119,15 +119,16 @@ public class EnemyAi : BaseAi
             scale = 1.5f;
             eggIndex = enemyInfo.EggIndex;
         }
-        if (enemyType == EnemyType.∞◊ª¢ || enemyType == EnemyType.÷Ï»∏ || enemyType == EnemyType.–˛Œ‰ || enemyType == EnemyType.«‡¡˙)
+        //ÃÏπ¨Àƒ…Ò ﬁ
+        if (IsFourBeast(currentEnemyInfo.enemyType))
         {
             currentEnemyInfo.hp = 100000;
             currentEnemyInfo.maxHp = currentEnemyInfo.hp;
         }
+
         hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
         isDying = false;       
         transform.localScale *= scale;
-
         currentEnemyInfo.atkDis *= scale + .1f;
 
         if (pos != Vector3.zero)
@@ -140,7 +141,7 @@ public class EnemyAi : BaseAi
         else
             startPoint = transform.position;
         //—”≥Ÿº§ªÓ
-        if (currentEnemyInfo.enemyType == EnemyType.÷Ï»∏ || currentEnemyInfo.enemyType == EnemyType.–˛Œ‰ || currentEnemyInfo.enemyType == EnemyType.«‡¡˙ || currentEnemyInfo.enemyType == EnemyType.∞◊ª¢)
+        if (IsFourBeast(currentEnemyInfo.enemyType))
         {
             TimeManager.Instance.DelayForSecondsAction(3, delegate
              {
@@ -162,7 +163,19 @@ public class EnemyAi : BaseAi
             TmpatkType = currentEnemyInfo.enemyAtkType;
         }        
     }
-
+    bool IsFourBeast(EnemyType enemyType)
+    {
+        switch (enemyType)
+        {
+            case EnemyType.∞◊ª¢:
+            case EnemyType.–˛Œ‰:
+            case EnemyType.÷Ï»∏:
+            case EnemyType.«‡¡˙:
+                return true;
+            default:
+                return false;
+        }
+    }
     private void OnEnable()
     {
         SetEnemyState(AIState.Idle);        
@@ -572,19 +585,18 @@ public class EnemyAi : BaseAi
         }           
         SetFreeSkill(1);
         PlaySound(atk);
-        if (GetDistanceWithTarget(DisUnit.CM, player) - PlayerCtrl.Instance.meshRenderer.localBounds.size.y * 100 / 2 <= currentEnemyInfo.atkDis && CheckTargetIsForword(player.transform.position, false))
+        if (GetDistanceWithTarget(DisUnit.CM, player)<= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(player.transform.position, false)*/)
         {            
             GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
                    PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
                    Quaternion.identity);
-
           
             var damage = HUDText.Instance.DamageCounter
                 (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : (int)currentEnemyInfo.atkValue,
-                GameManager.Instance.isGodWarMode ? GDModeData.Instance.Def : currentEnemyInfo.def,
-                currentEnemyInfo.armorType,
-                PlayerTable.Instance.armorType,
-                HUDText.isBigHit(),
+                GameManager.Instance.isGodWarMode ? GDModeData.Instance.Def : PlayerTable.Instance.def,
+                ArmorType.∆’π•,
+                ArmorType.∆’π•,
+                false,
                 1,
                 0);
             PlayerCtrl.Instance.UpdatePlayerHp(damage);         

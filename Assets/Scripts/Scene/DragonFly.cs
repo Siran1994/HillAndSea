@@ -34,7 +34,7 @@ public class DragonFly : MonoBehaviour
         Dragon.transform.localPosition = posList[0];
         Dragon.SetActive(true);
         Dragon.transform
-            .DOPath(posList.ToArray(), 30)
+            .DOPath(posList.ToArray(), 40)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {
@@ -58,7 +58,7 @@ public class DragonFly : MonoBehaviour
 
         obj.transform.localScale = Vector3.zero;
         obj.transform.DOScale(Vector3.one * 5, 2f);
-        Destroy(obj, 6f);
+        Destroy(obj, 7f);
         yield return new WaitForSeconds(rate);
         if (PlayerCtrl.Instance.isDie || count <= 0)
         {
@@ -69,4 +69,14 @@ public class DragonFly : MonoBehaviour
         else
             StartCoroutine(HandDown());
     }
+
+#if UNITY_EDITOR
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            BossComing();
+        }
+    }
+#endif
 }

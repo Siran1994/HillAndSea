@@ -10,7 +10,16 @@ public class LvUpDataTable : ScriptableObject
     public LvData[] lvDatas;
     public LvData GetData(MonsterId monsterId)
     {
-        return lvDatas[(int)monsterId];
+        Debug.Log("目标怪物ID是: " + monsterId);       
+        for (int i = 0; i < lvDatas.Length; i++)
+        {
+            if (lvDatas[i].monsterId == monsterId)
+            {
+                Debug.Log("读表下标是: " + i);
+                return lvDatas[i];
+            }               
+        }
+        return lvDatas[0];
     }
 }
 

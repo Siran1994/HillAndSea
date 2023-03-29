@@ -185,16 +185,6 @@ public class SceneCtrl : MonoBehaviour
     {
         return GameObject.FindGameObjectWithTag("Scene").GetComponent<SceneInfo>();
     }
-#if UNITY_EDITOR
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Messenger.Broadcast("BossComingEvent");
-        }
-    }
-#endif
-
     #region Ìì½µÉñµ°
     void EggComing()
     {
