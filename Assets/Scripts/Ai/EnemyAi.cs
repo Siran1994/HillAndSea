@@ -220,10 +220,13 @@ public class EnemyAi : BaseAi
         switch (state)
         {
             case AIState.Idle:
-                if (!canFly) anim.Play("Idle_1");
-                else anim.Play("Fly_01");
-                if (navMeshAgent.isOnNavMesh)
-                    SetEnemyState(AIState.Patrol);
+                if (currentEnemyInfo.enemyType != EnemyType.食人花)
+                {
+                    if (!canFly) anim.Play("Idle_1");
+                    else anim.Play("Fly_01");
+                    if (navMeshAgent.isOnNavMesh)
+                        SetEnemyState(AIState.Patrol);
+                }                              
                 break;
             case AIState.Patrol:
                 if (!isChaseOver)
@@ -242,7 +245,12 @@ public class EnemyAi : BaseAi
                 navMeshAgent.stoppingDistance = 0;
                 break;
             case AIState.ReadyToChase:
-                if (!canFly) anim.Play("Idle_1");
+                if (currentEnemyInfo.enemyType != EnemyType.食人花)
+                {
+                    if (!canFly) anim.Play("Idle_1");
+                }                    
+                else
+                    anim.Play("Wake");
                 StartCoroutine(ReadyToChase());
                 isFocusPlayer = true;
                 SetFreeSkill(2);
@@ -312,6 +320,19 @@ public class EnemyAi : BaseAi
         switch (AIState)
         {
             case AIState.Idle:
+                if (currentEnemyInfo.enemyType == EnemyType.食人花)
+                {
+                    currentEnemyInfo.safeDistance = 5;                   
+
+                    float diss = GetDistanceWithTarget(DisUnit.M, player, true);
+                    if (diss <= currentEnemyInfo.safeDistance)
+                    {                      
+                        if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(player.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//主动攻击
+                            SetEnemyState(AIState.ReadyToChase);
+                        else if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)//逃跑
+                            SetEnemyState(AIState.ReadyToEscape);                        
+                    }
+                }
                 break;
             case AIState.Patrol:
                 if (!navMeshAgent.pathPending && !isWalking)
