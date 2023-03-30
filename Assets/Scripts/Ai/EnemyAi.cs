@@ -736,15 +736,15 @@ public class EnemyAi : BaseAi
         }
         StartCoroutine(Receive());//定时重生
         
-        if (SceneCtrl.Instance.GetSceneInfo().NextSceneDoor)
+        if (LevelMgr.Instance.GetSceneInfo().NextSceneDoor)
         {
             TimeManager.Instance.DelayForSecondsAction(10, delegate
             {
-                SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
+                LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
                 if (enemyType == EnemyType.刑天)
                 {
-                    SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
-                    SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.transform.position = transform.position + new Vector3(10, 0, 10);
+                    LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
+                    LevelMgr.Instance.GetSceneInfo().NextSceneDoor.transform.position = transform.position + new Vector3(10, 0, 10);
                 }                    
             });
         }

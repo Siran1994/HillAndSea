@@ -13,7 +13,7 @@ public class LvTips : MonoBehaviour
         ShowLvTips(PlayerTable.Instance.lv);
         BossRoomBtn.onClick.AddListener(delegate
         {
-            switch (SceneCtrl.Instance.GetSceneInfo().sceneId)
+            switch (LevelMgr.Instance.GetSceneInfo().sceneId)
             {               
                 case SceneId.»Æ½ðÉ³Ä®:
                 case SceneId.¿ñÒ°É­ÁÖ:

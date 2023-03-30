@@ -54,7 +54,7 @@ public class GDModeUi : MonoBehaviour
                 GameManager.Instance.isGodWarMode = false;
                 //LevelMgr.Instance.settingPanel.IsEnterGDMode();//进入神魔战场是否降低帧率              
                 gameObject.SetActive(false);
-                SceneCtrl.Instance.EnterBossRoom(SceneId.始龙之地);
+                LevelMgr.Instance.LoadScene(LevelMgr.Instance.EnterTargetScene());
                 if (inits != null)
                     StopCoroutine(inits);
             },false);            

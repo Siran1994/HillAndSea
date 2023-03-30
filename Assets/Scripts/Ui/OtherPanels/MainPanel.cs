@@ -20,20 +20,7 @@ public class MainPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             LevelMgr.Instance.settingPanel.gameObject.SetActive(true);
-        });
-        //Ω¯»Î”Œœ∑
-        StartGameBtn.onClick.AddListener(delegate
-        {
-            ADManager._instance.onEvent("ClickStartGame");
-            MusicManager.Instance.PlaySound(11);
-            LevelMgr.Instance.LoadScene(2, delegate
-            {
-                if (LevelMgr.Instance.GameManager == null)
-                    LevelMgr.Instance.GameManager = Instantiate(LevelMgr.Instance.manager).gameObject;
-                else
-                    LevelMgr.Instance.GameManager.SetActive(true);
-            });
-        });
+        });        
     }
 
     public void ShowHatchProgress(Action action)

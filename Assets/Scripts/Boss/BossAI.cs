@@ -371,7 +371,7 @@ public class BossAI : BaseAi
         isFocusPlayer = false;
         TimeManager.Instance.DelayForSecondsAction(3, delegate
         {
-            SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
+            LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
         });
 
         EnemyDieEvent();
@@ -381,7 +381,7 @@ public class BossAI : BaseAi
     IEnumerator Receive()//ÖØÉú
     {
         yield return new WaitForSeconds(resetTime);
-        SceneCtrl.Instance.GetSceneInfo().NextSceneDoor.SetActive(false);
+        LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(false);
         gameObject.SetActive(true);
         gameObject.layer = LayerMask.NameToLayer("Enemy");
         isDying = false;

@@ -91,7 +91,7 @@ public class EnemyBorn : MonoBehaviour
                         EnemyTable.Instance.GetEnemyInfo(enemyType).prefab,
                         pos,
                         Quaternion.identity);
-        go.transform.SetParent(this.transform);       
+        go.transform.SetParent(transform);       
         go.GetComponent<EnemyAi>().InitData(pos);
     }
 

@@ -32,7 +32,7 @@ public class HeadHPPanel : MonoBehaviour
       
     void LateUpdate()
     {
-        if (LevelMgr.Instance.GameManager.activeInHierarchy)
+        if (LevelMgr.Instance.GameManagerGo.activeInHierarchy)
             transform.rotation = Camera.main.transform.rotation;
     }
 }

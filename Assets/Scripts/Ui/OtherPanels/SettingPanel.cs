@@ -18,7 +18,7 @@ public class SettingPanel : MonoBehaviour
     private void Start()
     {
         InitData();
-
+        //关闭按钮
         CloseBtn.onClick.AddListener(delegate 
         {
             MusicManager.Instance.PlaySound(12);
@@ -26,18 +26,21 @@ public class SettingPanel : MonoBehaviour
                 PlayerCtrl.Instance.isGod = false;
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
         });
+        //防卡传送
         TranslateBtn.onClick.AddListener(delegate 
         {
             MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
-            SceneCtrl.Instance.EnterBossRoom(SceneId.始龙之地);
-        });       
+            LevelMgr.Instance.LoadScene(LevelMgr.Instance.EnterTargetScene());
+        }); 
+        //放回首页
         HomeBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
             Home();
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
         });
+        //设置保存
         SaveSettingBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
@@ -55,6 +58,7 @@ public class SettingPanel : MonoBehaviour
                 TipManager.Instance.ShowMissonTips("设置已保存!");
             }           
         });
+        //低画质
         Low.onValueChanged.AddListener((bool isOn) =>
         {
             if (isOn)
@@ -66,6 +70,7 @@ public class SettingPanel : MonoBehaviour
                 Application.targetFrameRate = 30;
             }
         });
+        //高画质
         High.onValueChanged.AddListener((bool isOn) =>
         {
             if (isOn)
@@ -78,7 +83,6 @@ public class SettingPanel : MonoBehaviour
             }
         });        
     }
-
     void InitData()
     {
         if (PlayerPrefs.GetInt("Quality", 0) == 0)

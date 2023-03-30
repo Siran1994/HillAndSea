@@ -24,7 +24,8 @@ public class UiManager : MonoBehaviour
     }
     private void Start()
     {
-        mainPanel.StartBgBtn.onClick.AddListener(delegate //首页开始按钮
+        //首页开始按钮
+        mainPanel.StartBgBtn.onClick.AddListener(delegate 
         {
             ADManager._instance.onEvent("clickStart");
 
@@ -45,8 +46,8 @@ public class UiManager : MonoBehaviour
                 DestroyImmediate(hatchEgg.EggPoint.gameObject);
             }
         });
-
-        StartHatchBtn.onClick.AddListener(delegate  //开始孵化
+        //开始孵化
+        StartHatchBtn.onClick.AddListener(delegate  
         {
             ADManager._instance.onEvent("clickStartHatch");
             MusicManager.Instance.PlaySound(12);           
@@ -54,7 +55,20 @@ public class UiManager : MonoBehaviour
             drawPanel.gameObject.SetActive(false);           
             MusicManager.Instance.PlayMusic(5, 0);
             HatchEgg();           
-        });           
+        });
+        //进入游戏
+        mainPanel.StartGameBtn.onClick.AddListener(delegate
+        {
+            ADManager._instance.onEvent("ClickStartGame");
+            MusicManager.Instance.PlaySound(11);
+            LevelMgr.Instance.LoadScene(LevelMgr.Instance.EnterTargetScene(), delegate
+            {
+                if (LevelMgr.Instance.GameManagerGo == null)
+                    LevelMgr.Instance.GameManagerGo = Instantiate(LevelMgr.Instance.manager).gameObject;
+                else
+                    LevelMgr.Instance.GameManagerGo.SetActive(true);
+            });
+        });
     }
 
     public void DrawEgg(int index, Sprite taget)//抽蛋
@@ -96,7 +110,7 @@ public class UiManager : MonoBehaviour
         {
             Shader shader = Shader.Find("Custom/InnerGloss");
             var PlayerMaterial = meshRenderer.sharedMaterial;
-            var oldShader = PlayerMaterial.shader;           
+            var oldShader = PlayerMaterial.shader;
             PlayerMaterial.shader = shader;
 
             float v = 5;
@@ -112,14 +126,19 @@ public class UiManager : MonoBehaviour
                     {
                         mainPanel.StartGameBtn.gameObject.SetActive(true);
                     });
-                });           
+                });
 
             PlayerModel.transform.localScale = Vector3.zero;
-            SetModelSizeAndPos(PlayerModel);           
+            SetModelSizeAndPos(PlayerModel);
         }
         else
+        {
+            if (meshRenderer.sharedMaterial.shader.name != "Standard")
+                meshRenderer.sharedMaterial.shader = Shader.Find("Standard");
             SetModelSizeAndPos(PlayerModel);
+        }
     }
+           
 
      
     void PlayHatchSound(bool isPlay)

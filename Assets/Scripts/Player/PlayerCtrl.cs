@@ -283,7 +283,6 @@ public class PlayerCtrl : MonoBehaviour
             HealthLoopEffect.SetActive(false);
     }
 
-
     //死亡
     public void Die()
     {
@@ -304,8 +303,8 @@ public class PlayerCtrl : MonoBehaviour
         if (isGod == false)
         {           
             _animator.Play("Hurt");
-            CancelInvoke("PlayerAutoReceive");          
-            CameraPlay.Hit(Color.green, 0.5f);//展示受击动画  
+            CancelInvoke("PlayerAutoReceive");
+            CameraPlay.Hit(new Color(0.14f, 0.5f, 0.14f), 0.5f);//展示受击动画  
             CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);//震动
             if (GameManager.Instance.isGodWarMode)
                 GDModeData.Instance.Hp -= damage;

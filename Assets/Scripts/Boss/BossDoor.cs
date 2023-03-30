@@ -33,7 +33,7 @@ public class BossDoor : MonoBehaviour
                     title = "解锁新的世界";
                     desc = "是否要进入新的山海大陆?";                   
                     EnterBossScene(title, desc);
-                    GameManager.Instance.btnGroups.ReturnBigWorld();
+                    GameManager.Instance.btnGroups.CheckGDAndSky(PlayerTable.Instance.lv);
                     break;
                 case SceneId.黄金沙漠:
                     title = "Boss挑战"; 
@@ -86,7 +86,7 @@ public class BossDoor : MonoBehaviour
         TimeManager.Instance.DelayCallBack(2f, delegate
         {
             MusicManager.Instance.PlaySound(16);
-            SceneCtrl.Instance.EnterBossRoom(bossSceneId);
+            LevelMgr.Instance.LoadScene((int)bossSceneId);
         });
     }
 
@@ -105,7 +105,7 @@ public class BossDoor : MonoBehaviour
                     GameManager.Instance.isGodWarMode = false;
                     GDModeUi.Instance.gameObject.SetActive(false);
                 }
-                SceneCtrl.Instance.EnterBossRoom(SceneId);
+                LevelMgr.Instance.LoadScene((int)SceneId);
             });
         }, false, true);
     }    

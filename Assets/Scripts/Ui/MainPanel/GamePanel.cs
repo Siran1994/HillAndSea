@@ -175,7 +175,6 @@ public class GamePanel : MonoBehaviour
             }
         }
     }
-
     public void SetClassInfo(Text text)
     {
         switch (PlayerTable.Instance.stateType)

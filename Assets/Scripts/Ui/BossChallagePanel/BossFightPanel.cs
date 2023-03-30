@@ -43,7 +43,7 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("firstClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.黄金沙漠);
+                    LevelMgr.Instance.LoadScene((int)SceneId.黄金沙漠);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -54,7 +54,7 @@ public class BossFightPanel : MonoBehaviour
                      ADManager._instance.onEvent("secondClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.狂野森林);
+                    LevelMgr.Instance.LoadScene((int)SceneId.狂野森林);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -65,7 +65,7 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("thirdClickBossChallenge");                   
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.炎热地狱);
+                    LevelMgr.Instance.LoadScene((int)SceneId.炎热地狱);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -76,7 +76,7 @@ public class BossFightPanel : MonoBehaviour
                     ADManager._instance.onEvent("fourthClickBossChallenge");
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.无尽大海);
+                    LevelMgr.Instance.LoadScene((int)SceneId.无尽大海);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;
@@ -86,7 +86,7 @@ public class BossFightPanel : MonoBehaviour
                 {                    
                     MusicManager.Instance.PlaySound(23);
                     gameObject.SetActive(false);
-                    SceneCtrl.Instance.EnterBossRoom(SceneId.青丘之山);
+                    LevelMgr.Instance.LoadScene((int)SceneId.青丘之山);
                     EnterBtn.onClick.RemoveAllListeners();
                 });
                 break;

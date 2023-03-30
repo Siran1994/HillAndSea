@@ -90,16 +90,16 @@ public class BtnGroups : MonoBehaviour
             BagBtn.gameObject.SetActive(true);
             BookBtn.gameObject.SetActive(true);
         }
-        ReturnBigWorld();
+        CheckGDAndSky(PlayerTable.Instance.lv);
     }
     //临时需求
-    public void ReturnBigWorld()
+    public void CheckGDAndSky(int lv)
     {
-        if (PlayerTable.Instance.lv >= 55)
+        if (lv >= 55)
             GDSceneBtn.gameObject.SetActive(true);
         else
             GDSceneBtn.gameObject.SetActive(false);
-        if (PlayerTable.Instance.lv >= 60)
+        if (lv >= 60)
             SkySceneBtn.gameObject.SetActive(true);
         else
             SkySceneBtn.gameObject.SetActive(false);
@@ -141,7 +141,7 @@ public class BtnGroups : MonoBehaviour
         });       
         EggCallBtn.onClick.AddListener(delegate // 天降神蛋按钮
         {
-            switch (SceneCtrl.Instance.GetSceneInfo().sceneId)
+            switch (LevelMgr.Instance.GetSceneInfo().sceneId)
             {
                 case SceneId.黄金沙漠:
                 case SceneId.狂野森林:

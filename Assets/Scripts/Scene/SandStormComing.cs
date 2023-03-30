@@ -62,7 +62,7 @@ public class SandStormComing : MonoBehaviour
     }
     void SkyBoxAni()
     {
-        var Info = SceneCtrl.Instance.GetSceneInfo();
+        var Info = LevelMgr.Instance.GetSceneInfo();
 
         TimeManager.Instance.DelayCallBack(0.5f, delegate
         {           
