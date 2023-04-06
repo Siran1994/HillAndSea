@@ -160,8 +160,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             _verticalVelocity += Gravity * Time.deltaTime;
         }       
-    }
-   
+    }   
     //“∆∂Ø
     private void Move()
     {
@@ -282,7 +281,6 @@ public class PlayerCtrl : MonoBehaviour
         else
             HealthLoopEffect.SetActive(false);
     }
-
     //À¿Õˆ
     public void Die()
     {

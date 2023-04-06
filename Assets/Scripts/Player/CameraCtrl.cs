@@ -56,9 +56,13 @@ public class CameraCtrl : MonoBehaviour
                 Follow.CameraDistance = GDModeData.Instance.CameDis;
                 Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
                 Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
-            }               
+                VirtualCamera.m_Lens.FarClipPlane = 200f;
+            }
             else
+            {
                 CameraAdjust();
+            }
+               
         });
         #endregion       
     }

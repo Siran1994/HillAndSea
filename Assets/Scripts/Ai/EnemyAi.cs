@@ -32,14 +32,14 @@ public class EnemyAi : BaseAi
         meshRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
         Messenger.AddListener("BossComing", delegate
         {
-            TimeManager.Instance.DelayForSecondsAction(0.5f, delegate
+            TimeManager.Instance.DelayCallBack(0.5f, delegate
             {
                 SetEnemyState(AIState.Escape);
                 walkSpeed += 6;
                 runSpeed += 6;
                 if (anim)
                     anim.speed *= 2;
-                TimeManager.Instance.DelayForSecondsAction(20, delegate
+                TimeManager.Instance.DelayCallBack(20, delegate
                 {
                     walkSpeed = currentWSpeed;
                     runSpeed = currentRSpeed;
@@ -143,7 +143,7 @@ public class EnemyAi : BaseAi
         //延迟激活
         if (IsFourBeast(currentEnemyInfo.enemyType))
         {
-            TimeManager.Instance.DelayForSecondsAction(3, delegate
+            TimeManager.Instance.DelayCallBack(3, delegate
              {
                  navMeshAgent.enabled = true;
                  boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
@@ -570,7 +570,7 @@ public class EnemyAi : BaseAi
                         break;
                     case 1://召唤小人参
                         狐火.SetActive(true);
-                        TimeManager.Instance.DelayForSecondsAction(3f,delegate { 狐火.SetActive(false); });
+                        TimeManager.Instance.DelayCallBack(3f,delegate { 狐火.SetActive(false); });
                         break;
                     case 2://死亡自爆
                         Messenger.Broadcast("BossDie");
@@ -599,7 +599,7 @@ public class EnemyAi : BaseAi
     {
         if (PlayerCtrl.Instance.isGod)
             return;
-        if (Random.Range(0, 100) <= 30 && EnemySkill != null)
+        if (Random.Range(0, 100) <= 10 && EnemySkill != null)
         {
             EnemySkill.SetFree();
             return;
@@ -649,9 +649,9 @@ public class EnemyAi : BaseAi
     public void HurtAnimOverEvent()//设置敌人受击类型
     {
         if (enemyType == EnemyType.刑天)
-            TimeManager.Instance.DelayForSecondsAction(10, delegate { inHurt = false; });
+            TimeManager.Instance.DelayCallBack(10, delegate { inHurt = false; });
         else
-            TimeManager.Instance.DelayForSecondsAction(3, delegate { inHurt = false; });             
+            TimeManager.Instance.DelayCallBack(3, delegate { inHurt = false; });             
     }
     #endregion
 
@@ -671,8 +671,7 @@ public class EnemyAi : BaseAi
             return;
         }       
         if (currentEnemyInfo.hp <= 0 && !isDying)
-        {
-            EnemyAiDie();
+        {           
             isDying = true;
             SetEnemyState(AIState.Die);
             return;
@@ -714,8 +713,7 @@ public class EnemyAi : BaseAi
     } 
     int eggIndex;
     public virtual void Die()
-    {       
-
+    {
         isFocusPlayer = false;
         PlaySound(die);
         anim.Play("Die");
@@ -730,8 +728,8 @@ public class EnemyAi : BaseAi
        
         CancelInvoke("AutoReceive");
 
-        EnemyDieEvent();
-
+        EnemyDieEvent();//死亡事件检测     
+        EnemyAiDie();//Ai死亡
         //精英怪掉落
         if (isLord)
         {
@@ -755,20 +753,7 @@ public class EnemyAi : BaseAi
                     break;               
             }
         }
-        StartCoroutine(Receive());//定时重生
-        
-        if (LevelMgr.Instance.GetSceneInfo().NextSceneDoor)
-        {
-            TimeManager.Instance.DelayForSecondsAction(10, delegate
-            {
-                LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
-                if (enemyType == EnemyType.刑天)
-                {
-                    LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
-                    LevelMgr.Instance.GetSceneInfo().NextSceneDoor.transform.position = transform.position + new Vector3(10, 0, 10);
-                }                    
-            });
-        }
+        StartCoroutine(Receive());//定时重生      
     }
     IEnumerator Receive()//重生
     {
@@ -791,8 +776,6 @@ public class EnemyAi : BaseAi
         boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
         SetEnemyState(AIState.Idle);
     }
-
-
     void EnemyAiDie()//Ai死亡
     {
         if (currentEnemyInfo.hp <= 0)
@@ -806,24 +789,23 @@ public class EnemyAi : BaseAi
                 else
                 {
                     Messenger.Broadcast("UpdateCountUi", currentEnemyInfo);
-                    TimeManager.Instance.DelayForSecondsAction(1.5f, delegate
+                    if (dissolve)
                     {
-                        if (dissolve)
-                        {
-                            dissolve.DoFade(
-                           delegate { },
-                           delegate { Destroy(gameObject); });
-                        }
-                        else
+                        dissolve.DoFade(
+                       delegate { },
+                       delegate { Destroy(gameObject); });
+                    }
+                    else
+                    {
+                        if (gameObject)
                             Destroy(gameObject, 1);
-                        DropManager.Instance.DropItemOut(transform.position);//掉落系统 
-                        TimeManager.Instance.DelayForSecondsAction(2f, delegate { Messenger.Broadcast("BornNext"); });
-                    });
+                    }
+                    DropManager.Instance.DropItemOut(transform.position);//掉落系统                  
                 }
             }
             else
             {
-                if (enemyType == EnemyType.白虎 || enemyType == EnemyType.玄武 || enemyType == EnemyType.朱雀 || enemyType == EnemyType.青龙)
+                if (IsFourBeast(currentEnemyInfo.enemyType))//击败天宫四神兽
                 {
                     if (dissolve)
                     {
@@ -867,7 +849,7 @@ public class EnemyAi : BaseAi
                         hpPanel.gameObject.SetActive(false);
                         break;
                     case EnemyType.人参果树精:
-                        TimeManager.Instance.DelayForSecondsAction(6f, delegate
+                        TimeManager.Instance.DelayCallBack(6f, delegate
                         {
                             ADManager._instance.onEvent("TreeBossDie");
                             PlayerPrefs.SetInt("TreeBossIsDead", 1);
@@ -942,4 +924,3 @@ public class EnemyAi : BaseAi
         }
     }   
 }
-

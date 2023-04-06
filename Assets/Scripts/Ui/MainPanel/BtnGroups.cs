@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using UniRx;
 using System;
-
 public class BtnGroups : MonoBehaviour
 {
     public Button ExpUpBtn;//经验提升
@@ -62,7 +61,6 @@ public class BtnGroups : MonoBehaviour
                     Messenger.Broadcast("EnterUserGuide", BookBtn, false);
             });
         });
-
         //技能检测
         if (PlayerTable.Instance.lv >= 10 && PlayerTable.Instance.stateType != StateType.幼兽)
             SkillSelectBtn.gameObject.SetActive(true);
@@ -141,30 +139,20 @@ public class BtnGroups : MonoBehaviour
         });       
         EggCallBtn.onClick.AddListener(delegate // 天降神蛋按钮
         {
-            switch (LevelMgr.Instance.GetSceneInfo().sceneId)
+            if (LevelMgr.Instance.isBossRoom)
+                TipManager.Instance.ShowMissonTips("请先完成Boss挑战!!!");
+            else
             {
-                case SceneId.黄金沙漠:
-                case SceneId.狂野森林:
-                case SceneId.炎热地狱:
-                case SceneId.无尽大海:
-                case SceneId.青丘之山:
-                case SceneId.云顶天宫:
-                    TipManager.Instance.ShowMissonTips("请先完成Boss挑战!!!");
-                    break;
-                default:
-                    if (ADManager._instance.isNotTapTap)
-                    {
-                        TipManager.Instance.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
-                        {
-                            EggFallVideo();
-                        });
-                    }
-                    else
+                if (ADManager._instance.isNotTapTap)
+                {
+                    TipManager.Instance.ShowPopup("天降神蛋", "召唤神蛋, 吞噬可获得大量经验!", delegate
                     {
                         EggFallVideo();
-                    }
-                    break;
-            }            
+                    });
+                }
+                else
+                    EggFallVideo();
+            }
         });
         HatchBtn.onClick.AddListener(delegate //孵蛋
         {
@@ -187,28 +175,26 @@ public class BtnGroups : MonoBehaviour
         GDSceneBtn.onClick.AddListener(delegate//神魔战场
         {           
             MusicManager.Instance.PlaySound(12);
-            GDSceneBtn.enabled = false;
-            Messenger.Broadcast("EnterGDScene");
-            TimeManager.Instance.DelayCallBack(1,delegate
+            if (LevelMgr.Instance.isBossRoom)
+                TipManager.Instance.ShowMissonTips("请先完成当前挑战!!!");
+            else
             {
-                var go = Instantiate(EffectTable.Instance.GetEffect(18));
-                go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
-                Destroy(go, 3f);
-                GDSceneBtn.enabled = true;
-            });
+                GDSceneBtn.enabled = false;
+                LevelMgr.Instance.EnterBossScene(SceneId.神魔战场);
+                TimeManager.Instance.DelayCallBack(1, delegate { GDSceneBtn.enabled = true; });
+            }
         });
         SkySceneBtn.onClick.AddListener(delegate//天宫
         {
             MusicManager.Instance.PlaySound(12);
-            SkySceneBtn.enabled = false;
-            Messenger.Broadcast("EnterSkyScene");
-            TimeManager.Instance.DelayCallBack(1, delegate
+            if (LevelMgr.Instance.isBossRoom)
+                TipManager.Instance.ShowMissonTips("请先完成当前挑战!!!");
+            else
             {
-                var go = Instantiate(EffectTable.Instance.GetEffect(18));
-                go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
-                Destroy(go, 3f);
-                SkySceneBtn.enabled = true;
-            });
+                SkySceneBtn.enabled = false;
+                LevelMgr.Instance.EnterBossScene(SceneId.失落天宫);
+                TimeManager.Instance.DelayCallBack(1, delegate { SkySceneBtn.enabled = true; });
+            }                
         });
     }
     // 看视频，获得经验提升

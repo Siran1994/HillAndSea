@@ -1,5 +1,8 @@
 using System.Collections;
 using UnityEngine;
+using UniRx;
+using System;
+using Random = UnityEngine.Random;
 
 public class GDEnemyBorn : MonoBehaviour
 {
@@ -13,15 +16,10 @@ public class GDEnemyBorn : MonoBehaviour
     public Camera camera;
     public Transform FinalPos;    
     private void Start()
-    {
-        Init();
-        Messenger.AddListener("BornNext", delegate
-        {
-            if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
-                EnemyBorn();
-        });
+    {      
         Messenger.AddListener("BossBorn", delegate
         {
+            disposable.Dispose();
             StartCoroutine(BossComing());
         });
     }
@@ -29,40 +27,7 @@ public class GDEnemyBorn : MonoBehaviour
     private void OnEnable()
     {
         Init();
-
-        TimeManager.Instance.DelayCallBack(4f, delegate
-        {
-            if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
-                EnemyBorn();
-        });
-        TimeManager.Instance.DelayCallBack(40, delegate
-        {
-            if (GDModeUi.Instance.bossComing == false)
-                NorEnemys[0].SetActive(true);
-            TimeManager.Instance.DelayCallBack(40, delegate
-            {
-                if (GDModeUi.Instance.bossComing == false)
-                    NorEnemys[1].SetActive(true);
-                TimeManager.Instance.DelayCallBack(40, delegate
-                {
-                    if (GDModeUi.Instance.bossComing == false)
-                        NorEnemys[2].SetActive(true);
-                    TimeManager.Instance.DelayCallBack(40, delegate
-                    {
-                        if (GDModeUi.Instance.bossComing == false)
-                            NorEnemys[3].SetActive(true);
-                        TimeManager.Instance.DelayCallBack(60, delegate
-                        {
-                            if (GDModeUi.Instance.bossComing == false)
-                            {
-                                NorEnemys[4].SetActive(true);
-                                NorEnemys[5].SetActive(true);
-                            }
-                        });
-                    });
-                });
-            });
-        });
+        StartCoroutine(EnemyComing());
     }
     void Init()
     {     
@@ -76,6 +41,38 @@ public class GDEnemyBorn : MonoBehaviour
             Destroy(BossBorn.transform.GetChild(0).gameObject);
         }
     }
+    IDisposable disposable;
+    IEnumerator EnemyComing()
+    {
+        yield return new WaitForSeconds(4);
+        if (GDModeUi.Instance.bossComing == false && GameManager.Instance.isGodWarMode)
+        {
+            EnemyBorn();
+            disposable = Observable.Interval(TimeSpan.FromSeconds(15))//Ã¿¸ô15ÃëË¢Ò»Ö»¹Ö
+                .Where(_ => GDModeUi.Instance.bossComing == false)
+                .Subscribe(delegate
+                {
+                    EnemyBorn();
+                })
+                .AddTo(this);
+        }           
+        yield return new WaitForSeconds(40);
+        if (GDModeUi.Instance.bossComing == false)
+            NorEnemys[0].SetActive(true);
+        yield return new WaitForSeconds(40);
+        if (GDModeUi.Instance.bossComing == false)
+            NorEnemys[1].SetActive(true);
+        yield return new WaitForSeconds(40);
+        if (GDModeUi.Instance.bossComing == false)
+            NorEnemys[3].SetActive(true);
+        yield return new WaitForSeconds(60);
+        if (GDModeUi.Instance.bossComing == false)
+        {
+            NorEnemys[4].SetActive(true);
+            NorEnemys[5].SetActive(true);
+        }
+    }
+
     IEnumerator BossComing()
     {       
         MusicManager.Instance.audioSource[0].volume = 0;
@@ -125,7 +122,7 @@ public class GDEnemyBorn : MonoBehaviour
             EnemyType.ÏàÁø,
             EnemyType.÷éÄ§,
             EnemyType.¿üÄ¾ÀÇ,
-            EnemyType.ÇîÆæ            
+            EnemyType.ÇîÆæ
          };
     void EnemyBorn()
     {

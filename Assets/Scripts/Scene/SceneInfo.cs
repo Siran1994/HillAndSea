@@ -15,7 +15,7 @@ public class SceneInfo : MonoBehaviour
     public Light dirLight;
     public float v = 176f;
     public float Speed = 0.5f;
-    public Color color;
+    public Color color;    
     private void OnEnable()
     {
         skyboxMat = RenderSettings.skybox;
@@ -23,15 +23,23 @@ public class SceneInfo : MonoBehaviour
         color = dirLight.color;
         skyboxMat.SetFloat("_Rotation", v);
         NextSceneDoor.SetActive(false);
+        Messenger.AddListener("OpenDoor", delegate 
+        {
+            if (NextSceneDoor)
+                NextSceneDoor.SetActive(true);
+        });
         //巨龙降临事件
         Messenger.AddListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画        
     }
-
     private void OnDestroy()
     {
-        Messenger.RemoveListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画        
+        Messenger.RemoveListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画    
+        Messenger.RemoveListener("OpenDoor", delegate
+        {
+            if (NextSceneDoor)
+                NextSceneDoor.SetActive(true);
+        });
     }   
-
     #region 天空盒设置
     public void SkyBoxAni()
     {
@@ -80,7 +88,6 @@ public class SceneInfo : MonoBehaviour
             });
         });
     }
-
     private void FixedUpdate()
     {
         v += Time.fixedDeltaTime * Speed;

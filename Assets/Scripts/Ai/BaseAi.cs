@@ -22,7 +22,7 @@ public class BaseAi : MonoBehaviour
     [HideInInspector]
     public EnemyAtkType TmpatkType;
     [HideInInspector]
-    public Vector3 colliderPos;   
+    public Vector3 colliderPos;
     [HideInInspector]
     public bool isFocusPlayer = false;
     [HideInInspector]
@@ -35,14 +35,14 @@ public class BaseAi : MonoBehaviour
     [Header("描边")]
     public Transform OutLineNode;
     public BoxCollider AICollider;
-    public BoxCollider AITrigger;    
+    public BoxCollider AITrigger;
     [Header("攻击CD")]
     public float atkTime = 1f;
     public bool canFly = false;//飞行生物
     public bool isAttack = false;
     public bool isDying = false;
-    public bool isBorn = false;  
-    public AudioClip atk, hurt, die, skill,bellow;
+    public bool isBorn = false;
+    public AudioClip atk, hurt, die, skill, bellow;
     public GameObject buffGo;
     public Transform EffectPos;//特效挂点   
     public void Awake()
@@ -53,8 +53,8 @@ public class BaseAi : MonoBehaviour
         TryGetComponent(out navMeshAgent);
         TryGetComponent(out anim);
         player = PlayerCtrl.Instance.transform.gameObject;
-        
-    }  
+
+    }
     public Vector3 GetRandomPos(int range)//获取随机点位
     {
         var randX = Random.Range(-range, range);
@@ -111,7 +111,7 @@ public class BaseAi : MonoBehaviour
     {
         Quaternion landRotation = Quaternion.LookRotation(PlayerCtrl.Instance.transform.position - transform.position, Vector3.up);
         transform.rotation = Quaternion.Slerp(transform.rotation, landRotation, Time.deltaTime * 2f);
-    }   
+    }
     /// <summary>
     /// 攻击间隔协程
     /// </summary>
@@ -134,7 +134,7 @@ public class BaseAi : MonoBehaviour
             if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
                 return;
             audioSource.PlayOneShot(clip);
-        }           
+        }
     }
     public void EnemyDieEvent()//击杀Boss任务检测
     {
@@ -175,7 +175,7 @@ public class BaseAi : MonoBehaviour
                 PlayerPrefs.SetInt("TreeBossIsDead", 1);
                 //打败Boss任务
                 TaskSystem.Instance.CheckTask(1022, 22);
-                break;                 
+                break;
         }
-    }
+    }   
 }

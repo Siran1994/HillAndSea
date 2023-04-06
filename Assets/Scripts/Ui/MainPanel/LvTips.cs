@@ -13,19 +13,10 @@ public class LvTips : MonoBehaviour
         ShowLvTips(PlayerTable.Instance.lv);
         BossRoomBtn.onClick.AddListener(delegate
         {
-            switch (LevelMgr.Instance.GetSceneInfo().sceneId)
-            {               
-                case SceneId.黄金沙漠:
-                case SceneId.狂野森林:
-                case SceneId.炎热地狱:
-                case SceneId.无尽大海:
-                case SceneId.青丘之山:
-                    TipManager.Instance.ShowMissonTips("请先完成Boss挑战!!!");
-                    break;
-                default:
-                    GameManager.Instance.challengePanel.OpenChallengePanel();
-                    break;               
-            }           
+            if (LevelMgr.Instance.isBossRoom)
+                TipManager.Instance.ShowMissonTips("请先完成Boss挑战!!!");
+            else
+                GameManager.Instance.challengePanel.OpenChallengePanel();
         });
 
     }

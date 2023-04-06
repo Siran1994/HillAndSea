@@ -189,6 +189,7 @@ public class PropSelectPanel : MonoBehaviour
     }
     public int GetCardIndex()
     {
+        Debug.Log("¿¨ÅÆ¼ÇµÃÐÞ¸Ä!!!!!!!!!!!!!!!!");
         int index = 0;
         if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 9)
             index = 0;

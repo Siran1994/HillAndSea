@@ -12,9 +12,9 @@ public class DropBorn : MonoBehaviour
     public float HeartBuffRate = 0.25f;
     BoxCollider boxCollider;
     private void Start()
-    {
-        DropItemOut(transform.position);//掉落系统
+    {      
         TryGetComponent(out boxCollider);
+        DropItemOut(transform.position);//掉落系统        
     }
 
     #region 技能和Buff掉落
@@ -78,5 +78,3 @@ public class DropBorn : MonoBehaviour
         }
     }
 }
-
-

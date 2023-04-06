@@ -83,10 +83,10 @@ public class LordAndBossPanel : MonoBehaviour
             switch (currentSelectIndex)
             {
                 case 0://进入刑天副本
-                    Messenger.Broadcast("EnterGDScene");
+                    LevelMgr.Instance.EnterBossScene(SceneId.神魔战场);
                     break;
                 case 1://进入天宫副本
-                    Messenger.Broadcast("EnterSkyScene");
+                    LevelMgr.Instance.EnterBossScene(SceneId.失落天宫);
                     break;
             }
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });

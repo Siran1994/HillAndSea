@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Collections;
 using System;
 using UniRx;
-using Debug = UnityEngine.Debug;
 
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
@@ -17,35 +16,32 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public LoadingPanel loadingPanel;
     //设置界面
     public SettingPanel settingPanel;
-
     public GameManager manager;
-
     [HideInInspector]
     public GameObject GameManagerGo;
-
     private AsyncOperation asyncOperation;
+    public bool isBossRoom = false;//当前是否Boss房
     new void Awake()
     {
         base.Awake();               
     }
     private void Start()
     {
-        LoadScene(1);
+        LoadScene(SceneId.首页场景);
     }
-    public void LoadScene(int lv, Action action = null)
+    public void LoadScene(SceneId sceneId, Action action = null)
     {
-        StartCoroutine(LoadSceneAsync(lv, action));
+        StartCoroutine(LoadSceneAsync(sceneId, action));
     }
-
-    public IEnumerator LoadSceneAsync(int lv, Action action)
+    public IEnumerator LoadSceneAsync(SceneId sceneId, Action action)
     {
         sw.Reset();
         sw.Start();
-        asyncOperation = SceneManager.LoadSceneAsync(lv);
+        asyncOperation = SceneManager.LoadSceneAsync(sceneId.ToString());
         SceneManager.sceneLoaded += CallBack;
-        if (lv != 1)
+        if (sceneId != SceneId.首页场景)
         {
-            if (lv != (int)SceneId.神魔战场)
+            if (sceneId != SceneId.神魔战场)
             {
                 loadingPanel.gameObject.SetActive(true);
                 loadingPanel.NorLoad.SetActive(true);
@@ -63,7 +59,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                     .Subscribe(delegate
                     {
                         action?.Invoke();
-                        SceneSetting((SceneId)lv);
+                        SceneSetting(sceneId);
                         TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
                     })
                     .AddTo(this);
@@ -78,7 +74,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         .Subscribe(delegate
                         {
                             action?.Invoke();
-                            SceneSetting((SceneId)lv);
+                            SceneSetting(sceneId);
                             TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
                         })
                         .AddTo(this);
@@ -98,22 +94,21 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         sw.Stop();
     }
 
-    public int EnterTargetScene()
+    public SceneId EnterTargetScene()
     {
-        int SceneId = 2;
-        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 10)
-            SceneId = 2;
-        if (PlayerTable.Instance.lv >= 11 && PlayerTable.Instance.lv <= 20)
-            SceneId = 4;
-        if (PlayerTable.Instance.lv >= 21 && PlayerTable.Instance.lv <= 30)
-            SceneId = 6;
-        if (PlayerTable.Instance.lv >= 31 && PlayerTable.Instance.lv <= 40)
-            SceneId = 10;
-        if (PlayerTable.Instance.lv >= 41 && PlayerTable.Instance.lv <= 50)
-            SceneId = 11;
-
-        return SceneId;
-    }  
+        SceneId SceneId = SceneId.始龙之地;
+        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 15)
+            SceneId = SceneId.始龙之地;
+        if (PlayerTable.Instance.lv >= 16 && PlayerTable.Instance.lv <= 30)
+            SceneId = SceneId.九黎沼泽;
+        if (PlayerTable.Instance.lv >= 31 && PlayerTable.Instance.lv <= 45)
+            SceneId = SceneId.大荒之地;
+        if (PlayerTable.Instance.lv >= 46 && PlayerTable.Instance.lv <= 60)
+            SceneId = SceneId.劫烬火山;
+        if (PlayerTable.Instance.lv >= 60)
+            SceneId = SceneId.失落天宫;
+        return SceneId.始龙之地;
+    }
     void SceneSetting(SceneId sceneId)
     {
         if (GameManagerGo.activeInHierarchy)
@@ -129,60 +124,116 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 PlayerCtrl.Instance._controller.enabled = true;
                 PlayerCtrl.Instance.isGod = false;
                 PlayerCtrl.Instance.canMove = true;
+                CheckTransDoor(sceneId);//传送门检测
                 switch (sceneId)
                 {
                     case SceneId.始龙之地:
-                    case SceneId.九黎沼泽:
-                    case SceneId.大荒之地:
                         MusicManager.Instance.PlayMusic(1);
+                        isBossRoom = false;                       
                         break;
                     case SceneId.黄金沙漠:
                         MusicManager.Instance.PlayMusic(3);
+                        isBossRoom = true;
                         ADManager._instance.onEvent("enterFirstBossRoom");
-                        CameraCtrl.Instance._cinemachineTargetYaw = 90;
+                        CameraCtrl.Instance._cinemachineTargetYaw = 90;                       
                         break;
-                    case SceneId.狂野森林:
+                    case SceneId.九黎沼泽:
+                        MusicManager.Instance.PlayMusic(1);
+                        isBossRoom = false;
+                        break;
+                    case SceneId.旷野森林:
                         MusicManager.Instance.PlayMusic(3);
                         ADManager._instance.onEvent("enterSecondBossRoom");
+                        isBossRoom = true;
                         break;
+                    case SceneId.大荒之地:
+                        MusicManager.Instance.PlayMusic(1);
+                        isBossRoom = false;
+                        break;                  
                     case SceneId.炎热地狱:
                         MusicManager.Instance.PlayMusic(3);
                         ADManager._instance.onEvent("enterThirdBossRoom");
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
+                        isBossRoom = true;
+                        break;
+                    case SceneId.劫烬火山:
+                        MusicManager.Instance.PlayMusic(3);                       
+                        CameraCtrl.Instance._cinemachineTargetYaw = 115;
+                        isBossRoom = false;
                         break;
                     case SceneId.无尽大海:
                         MusicManager.Instance.PlayMusic(3);
                         ADManager._instance.onEvent("enterFourthBossRoom");
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
+                        isBossRoom = true;
                         break;
                     case SceneId.青丘之山:
                         MusicManager.Instance.PlayMusic(3);
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
                         ADManager._instance.onEvent("EnterFoxScene");
+                        isBossRoom = true;
                         break;
                     case SceneId.神魔战场:
                         MusicManager.Instance.PlayMusic(6);
                         GameManager.Instance.isGodWarMode = true;
                         Messenger.Broadcast("EnterGDMode", true);
                         ADManager._instance.onEvent("EnterGDScene");
+                        isBossRoom = true;
                         break;
                     case SceneId.失落天宫:
                         MusicManager.Instance.PlayMusic(7);
                         ADManager._instance.onEvent("EnterSkyScene");
                         //传送到天宫任务
                         TaskSystem.Instance.CheckTask(1020, 20);
+                        isBossRoom = true;
                         break;
                     case SceneId.云顶天宫:
                         MusicManager.Instance.PlayMusic(8);
                         CameraCtrl.Instance._cinemachineTargetYaw = 180;
                         ADManager._instance.onEvent("EnterTreeBossScene");
+                        isBossRoom = true;
                         break;
                 }
             }
         }        
     }
-    public SceneInfo GetSceneInfo()
+    public void CheckTransDoor(SceneId sceneId)//传送门检测
+    {
+        switch (sceneId)
+        {
+            case SceneId.始龙之地:
+                if (PlayerTable.Instance.lv >= 10)
+                    Messenger.Broadcast("OpenDoor");
+                break;           
+            case SceneId.九黎沼泽:
+                if (PlayerTable.Instance.lv >= 20)
+                    Messenger.Broadcast("OpenDoor");
+                break;           
+            case SceneId.大荒之地:
+                if (PlayerTable.Instance.lv >= 30)
+                    Messenger.Broadcast("OpenDoor");
+                break;
+            case SceneId.劫烬火山:
+                if (PlayerTable.Instance.lv >= 40)
+                    Messenger.Broadcast("OpenDoor");
+                break;
+        }
+    }
+    public SceneInfo GetSceneInfo()//获取当前场景信息
     {
         return GameObject.FindGameObjectWithTag("Scene").GetComponent<SceneInfo>();
+    }
+    //临时需求
+    public void EnterBossScene(SceneId bossSceneId)//快捷进入目标场景
+    {
+        PlayerCtrl.Instance.canMove = false;
+        var go = Instantiate(EffectTable.Instance.GetEffect(18));
+        go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
+        Destroy(go, 3f);
+        TimeManager.Instance.DelayCallBack(2f, delegate
+        {
+            MusicManager.Instance.PlaySound(16);
+            LoadScene(bossSceneId);
+        });
     }
 }

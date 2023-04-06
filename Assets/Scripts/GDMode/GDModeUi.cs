@@ -5,9 +5,6 @@ using DG.Tweening;
 public class GDModeUi : MonoBehaviour
 {
     public static GDModeUi Instance;
-
-    public Button ExitModeBtn;//退出GD模式  
-
     [Header("玩家属性")]
     public Image HeadProtrait;
     public Image hpProgress;
@@ -26,10 +23,10 @@ public class GDModeUi : MonoBehaviour
     public Image[] images;   
     [Header("淘汰和剩余")]
     public Text SurplusCountText;//剩余怪物数量
-    public Text WeedOutCountText;//淘汰怪物数量   
+    public Text WeedOutCountText;//淘汰怪物数量  
+    public Button ExitModeBtn;//退出GD模式 
     //新手引导界面
     public GameObject UserGuidePanel;
-
     Coroutine inits;
     public int SurplusCount = 40;//剩余数
     public int WeedOutCount = 0;//淘汰数
@@ -51,15 +48,13 @@ public class GDModeUi : MonoBehaviour
             TipManager.Instance.ShowPopup("退出副本", "退出副本将不会保留当前数据,确定?", delegate 
             {
                 Messenger.Broadcast("EnterGDMode", false);
-                GameManager.Instance.isGodWarMode = false;
-                //LevelMgr.Instance.settingPanel.IsEnterGDMode();//进入神魔战场是否降低帧率              
+                GameManager.Instance.isGodWarMode = false;                          
                 gameObject.SetActive(false);
                 LevelMgr.Instance.LoadScene(LevelMgr.Instance.EnterTargetScene());
                 if (inits != null)
                     StopCoroutine(inits);
             },false);            
         });
-
         Messenger.AddListener("EnterGDMode", (bool isGDMode) => { UpdateGDModeData(isGDMode); });//进入吃鸡模式
         Messenger.AddListener("UpdatePlayerHp", () => { UpdatePlayerHp(); });//更新玩家血量 
         Messenger.AddListener("UpdateCountUi", (EnemyInfo Ai) =>
@@ -87,7 +82,6 @@ public class GDModeUi : MonoBehaviour
         });
         Messenger.AddListener("ShowPropUp", (int index) => { ShowPropUp(index);});
     }
-
     void UpdateGDModeData(bool isGDMode)
     {
         if (isGDMode)
@@ -125,7 +119,6 @@ public class GDModeUi : MonoBehaviour
         HpUpLv.text = hpLv.ToString();
         DefUpLv.text = defLv.ToString();
     }
-
     private void OnEnable()
     {
         InitData();
@@ -139,7 +132,7 @@ public class GDModeUi : MonoBehaviour
                     StopCoroutine(inits);
             }
         });
-        //LevelMgr.Instance.settingPanel.IsEnterGDMode();
+        LevelMgr.Instance.settingPanel.IsEnterGDMode();//进入神魔战场是否降低帧率   
         TimeManager.Instance.DelayCallBack(4f, delegate
         {
             if (PlayerPrefs.GetInt("ShowGDGuide", 0) == 0)

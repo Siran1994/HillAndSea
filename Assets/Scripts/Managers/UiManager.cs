@@ -83,9 +83,12 @@ public class UiManager : MonoBehaviour
 
     void HatchEgg()//孵蛋
     {
-        PlayHatchSound(true);
-        hatchEgg.Eggs[targetIndex].GetComponent<DOTweenAnimation>().DOPlay();
-        hatchEgg.HatchEffect.SetActive(true);
+        PlayHatchSound(true);//孵化音效
+        hatchEgg.Eggs[targetIndex].transform//孵蛋动画
+            .DOShakeScale(1, 2, 20, 90)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1);
+        hatchEgg.HatchEffect.SetActive(true);//孵化特效
 
         mainPanel.ShowHatchProgress(delegate
         {

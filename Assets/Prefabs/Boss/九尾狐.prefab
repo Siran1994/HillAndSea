@@ -2595,14 +2595,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Settings: {fileID: 0}
   Prefabs:
-    RadarPrefab: {fileID: 114649513964931752, guid: 0687da670ea35814996c7dacb942ec84, type: 3}
     CompassBarPrefab: {fileID: 114875581833013858, guid: 0c8b5cde55ad9fb48bb71775ab54b028, type: 3}
     IndicatorPrefab: {fileID: 114724236924444632, guid: 3a52bb54c0cc0404fbbbc8a1c9d334c4, type: 3}
-    MinimapPrefab: {fileID: 114416010850775958, guid: 529b2e47ef5f64e45b7f2edbbf661791, type: 3}
-  hideInRadar: 0
-  ignoreRadarRadius: 0
-  rotateWithGameObject: 1
-  useRadarHeightSystem: 1
   hideInCompassBar: 0
   ignoreCompassBarRadius: 0
   useCompassBarDistanceText: 1
@@ -2617,10 +2611,6 @@ MonoBehaviour:
   showOffscreenIndicatorDistance: 0
   indicatorOnscreenDistanceTextFormat: '{0}m'
   indicatorOffscreenDistanceTextFormat: '{0}'
-  hideInMinimap: 0
-  ignoreMinimapRadius: 0
-  rotateWithGameObjectMM: 1
-  useMinimapHeightSystem: 1
   OnElementReady:
     m_PersistentCalls:
       m_Calls: []
@@ -2637,14 +2627,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   IsActive: 1
-  Radar: {fileID: 0}
   CompassBar: {fileID: 0}
   Indicator: {fileID: 0}
-  Minimap: {fileID: 0}
-  IsInRadarRadius: 0
   IsInCompassBarRadius: 0
   IsInIndicatorRadius: 0
-  IsInMinimapRadius: 0
 --- !u!1 &6286717241066060319
 GameObject:
   m_ObjectHideFlags: 0
@@ -2796,6 +2782,7 @@ MonoBehaviour:
     hp: 0
     maxHp: 0
     atkValue: 0
+    def: 0
     exp: 0
     territorialLimits: 0
     safeDistance: 0
@@ -2805,7 +2792,6 @@ MonoBehaviour:
   AIState: 0
   TmpatkType: 0
   colliderPos: {x: 0, y: 0, z: 0}
-  OutDoor: {fileID: 0}
   isFocusPlayer: 0
   isLord: 0
   enemyType: 4
@@ -2825,6 +2811,8 @@ MonoBehaviour:
   die: {fileID: 8300000, guid: 460224ef004278d4eb58de85aad1162d, type: 3}
   skill: {fileID: 0}
   bellow: {fileID: 0}
+  buffGo: {fileID: 0}
+  EffectPos: {fileID: 0}
   skillPre: {fileID: 0}
   "\u95EA\u7535": {fileID: 8447184576310357787}
   "\u72D0\u706B": {fileID: 6497909351219109503}
@@ -4483,6 +4471,10 @@ PrefabInstance:
     - target: {fileID: 574584680289814979, guid: 93f0d64d19cac154289d16f0a2a2b942, type: 3}
       propertyPath: m_IgnoreLayers.m_Bits
       value: 1664
+      objectReference: {fileID: 0}
+    - target: {fileID: 4179024763243299028, guid: 93f0d64d19cac154289d16f0a2a2b942, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5532566608605033912, guid: 93f0d64d19cac154289d16f0a2a2b942, type: 3}
       propertyPath: m_RootOrder

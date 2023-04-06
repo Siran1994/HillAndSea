@@ -119,7 +119,7 @@ public class BossRewardPanel : MonoBehaviour
         {
             PlayerPrefs.SetInt("TimerType", 1);
         });
-
+        Messenger.Broadcast("OpenDoor");//领取奖励后开启传送门
     }    
     public void ShowRewardPanel(EnemyType enemyType)
     {

@@ -84,6 +84,5 @@ public class RoleInfoPanel : MonoBehaviour
             (int)(PlayerTable.Instance.maxHp * 0.7f
             + PlayerTable.Instance.atkValue * 0.9f
             + PlayerTable.Instance.def * 1) + "</b>";
-
     }
 }

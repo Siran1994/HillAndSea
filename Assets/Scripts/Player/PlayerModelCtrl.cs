@@ -260,11 +260,10 @@ public class PlayerModelCtrl : MonoBehaviour
             {
                 var CurrentEgg = colliders[0].transform.GetComponent<Egg>();
                 CurrentEgg.HatchEffect.SetActive(true);
-                CurrentEgg.tweenAnimation.DOPlay();
+                CurrentEgg.PlayShakeAni();
                 TimeManager.Instance.DelayCallBack(0.5f, delegate
                 {
-                    CurrentEgg.HatchEffect.SetActive(false);
-                    CurrentEgg.tweenAnimation.DOPause();
+                    CurrentEgg.HatchEffect.SetActive(false);                  
                 });
                 #region ³Ô¼¦Ä£Ê½
                 if (GameManager.Instance.isGodWarMode)

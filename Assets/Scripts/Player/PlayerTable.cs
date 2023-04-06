@@ -177,7 +177,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 14;            
+            lv = 60;            
 #else
           lv = 1;             
 #endif
@@ -289,19 +289,7 @@ public class PlayerTable : ScriptableObject
     }
     public void LvUp(int lv, bool isSetExp = false)
     {
-        Messenger.Broadcast("LvEvent", lv);   
-        if (lv > 99)
-        {           
-            if (isSetExp == false)
-            {
-                maxHp = 35000;
-                hp = maxHp;
-                atkValue = 4900;
-                def += 3700;
-            }
-            maxExp = 150000 + 5000 * (lv - 99);
-            return;
-        }
+        Messenger.Broadcast("LvEvent", lv);       
         SetData(lv, isSetExp);//设置属性
         switch (lv)//等级打点
         {
@@ -327,16 +315,26 @@ public class PlayerTable : ScriptableObject
     public Data GetLvDataByMonsterId(int lv)
     {
         Data data;
-        TextAsset ExpText = lvUpDataTable.ExpTable;//经验值表
-        TextAsset textAsset = lvUpDataTable.GetData(monsterId).Lvdata;//怪物属性表
-        Debug.Log("读表怪物ID是: " + monsterId);
-        string[] lines1= ExpText.text.Split('\n');
-        string[] lines2 = textAsset.text.Split('\n');     
-        var datas = lines2[lv - 1].Split(',');
-        data.hp = int.Parse(datas[0]);      
-        data.atk = int.Parse(datas[1]);       
-        data.def = int.Parse(datas[2]);
-        data.exp = int.Parse(lines1[lv - 1]);        
+        if (lv <= 99)
+        {
+            TextAsset ExpText = lvUpDataTable.ExpTable;//经验值表
+            TextAsset textAsset = lvUpDataTable.GetData(monsterId).Lvdata;//怪物属性表
+            Debug.Log("读表怪物ID是: " + monsterId);
+            string[] lines1 = ExpText.text.Split('\n');
+            string[] lines2 = textAsset.text.Split('\n');
+            var datas = lines2[lv - 1].Split(',');
+            data.hp = int.Parse(datas[0]);
+            data.atk = int.Parse(datas[1]);
+            data.def = int.Parse(datas[2]);
+            data.exp = int.Parse(lines1[lv - 1]);
+        }
+        else
+        {
+            data.hp = 35000;
+            data.atk = 4900;
+            data.def = 3700;
+            data.exp = 150000 + 5000 * (lv - 99);
+        }
         return data;
     }
     public struct Data

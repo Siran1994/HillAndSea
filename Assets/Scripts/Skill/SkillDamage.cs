@@ -154,7 +154,7 @@ public class SkillDamage : MonoBehaviour
                         CurrentEgg.animator.Play("EggDie");
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
-                        CurrentEgg.tweenAnimation.DOPlay();
+                        CurrentEgg.PlayShakeAni();
                         DropManager.Instance.DropItemOut(colliders[0].transform.position);//µÙ¬‰œµÕ≥
                         TimeManager.Instance.DelayCallBack(0.5f, delegate
                         {   
@@ -168,7 +168,7 @@ public class SkillDamage : MonoBehaviour
                         CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / OtherSetting.Instance.EggMaxCount);
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
-                        CurrentEgg.tweenAnimation.DOPlay();
+                        CurrentEgg.PlayShakeAni();
                         HUDText.Instance.Add("-1", CurrentEgg.transform.position, AniType.Damage, 0, armorType);
                         if (CurrentEgg.count <= 0)
                         {

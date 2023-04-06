@@ -24,79 +24,8 @@ public class SceneCtrl : MonoBehaviour
     private void Start()
     {
         Messenger.AddListener("LvEvent", (int lv) => { LvEvent(lv); });
-        Messenger.AddListener("EggComingEvent", delegate { EggComing(); });
-        CheckTransDoor(PlayerTable.Instance.lv);
-    }
-    public void CheckTransDoor(int lv)//检查传送门
-    {
-        var SceneInfo = LevelMgr.Instance.GetSceneInfo();
-        if (SceneInfo.NextSceneDoor)
-        {
-            switch (SceneInfo.sceneId)
-            {
-                case SceneId.始龙之地:
-                    if (PlayerTable.Instance.lv >= 10)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.黄金沙漠:
-                    if (PlayerTable.Instance.lv >= 10 && PlayerPrefs.GetInt("ScoIsDead", 0) == 0)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.九黎沼泽:
-                    if (PlayerTable.Instance.lv >= 20)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.狂野森林:
-                    if (PlayerTable.Instance.lv >= 20 && PlayerPrefs.GetInt("ApeIsDead", 0) == 0)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.大荒之地:
-                    if (PlayerTable.Instance.lv >= 30)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.炎热地狱:
-                    if (PlayerTable.Instance.lv >= 30 && PlayerPrefs.GetInt("DarIsDead", 0) == 0)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.无尽大海:
-                    if (PlayerTable.Instance.lv >= 40 && PlayerPrefs.GetInt("KunIsDead", 0) == 0)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.青丘之山:
-                    if (PlayerTable.Instance.lv >= 50 && PlayerPrefs.GetInt("FoxIsDead", 0) == 0)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.神魔战场:
-                    if (PlayerTable.Instance.lv >= 51)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-                case SceneId.失落天宫:
-                    if (PlayerTable.Instance.lv >= 55)
-                        SceneInfo.NextSceneDoor.SetActive(true);
-                    else
-                        SceneInfo.NextSceneDoor.SetActive(false);
-                    break;
-            }
-        }
-    }
+        Messenger.AddListener("EggComingEvent", delegate { EggComing(); });       
+    }   
    
     #region 天降神蛋
     void EggComing()
@@ -110,7 +39,10 @@ public class SceneCtrl : MonoBehaviour
     IEnumerator EggDown() //掉蛋
     {
         yield return new WaitForSeconds(1);
-        GameObject obj = Instantiate(Eggs[Random.Range(0, Eggs.Length)], PlayerCtrl.Instance.transform.parent);
+
+        var go = Eggs[Random.Range(0, Eggs.Length)];
+        GameObject obj = Instantiate(go, PlayerCtrl.Instance.transform.parent);
+        obj.name = go.name;
         obj.transform.localPosition = PlayerCtrl.Instance.transform.localPosition + new Vector3(Random.Range(-RangX, RangX), RangY, Random.Range(-RangZ, RangZ));
         obj.transform.localScale = Vector3.zero;
         obj.transform.DOScale(Vector3.one * 10, 2f);
@@ -127,7 +59,7 @@ public class SceneCtrl : MonoBehaviour
         ShowBossChallgePanel(lv);//Boss挑战
         GameManager.Instance.gamePanel.lvTips.ShowLvTips(lv);//等级事件UI提示
         GameManager.Instance.btnGroups.CheckGDAndSky(lv);
-        TaskSystem.Instance.LvTaskCheck(lv);//等级任务刷新
+        TaskSystem.Instance.LvTaskCheck(lv);//等级任务刷新       
     }
     public void ShowBossComing(int lv)//巨龙来袭
     {
@@ -147,7 +79,7 @@ public class SceneCtrl : MonoBehaviour
     }
     public void ShowBossChallgePanel(int lv)//Boss挑战主动弹窗
     {
-        LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
+        Messenger.Broadcast("OpenDoor");
         switch (lv)
         {
             case 11:

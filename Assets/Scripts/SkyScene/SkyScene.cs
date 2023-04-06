@@ -3,7 +3,6 @@ public class SkyScene : MonoBehaviour
 {
     public static SkyScene Instance;
     public GameObject[] Fourinages;
-    public GameObject TreeBossSceneDoor;
     public GameObject[] TimeLines;
     public GameObject CamereGo;  
     int Count = 0;
@@ -19,8 +18,7 @@ public class SkyScene : MonoBehaviour
     private void OnEnable()
     {
         for (int i = 0; i < Fourinages.Length; i++)
-            Fourinages[i].SetActive(false);
-        TreeBossSceneDoor.SetActive(false);
+            Fourinages[i].SetActive(false);     
         Count = 0;
     }
 
@@ -57,7 +55,7 @@ public class SkyScene : MonoBehaviour
             TimeManager.Instance.DelayCallBack(4f, delegate
             {
                 TipManager.Instance.ShowMissonTips("完成全部试炼,云顶天宫已解锁,可从传送门进入!");
-              
+                Messenger.Broadcast("OpenDoor");
                 //打败四神兽任务
                 TaskSystem.Instance.CheckTask(1021, 21);
             });
@@ -66,7 +64,7 @@ public class SkyScene : MonoBehaviour
             {
                 Fourinages[i].SetActive(true);
             }
-            TreeBossSceneDoor.SetActive(true);
+           
             ADManager._instance.onEvent("TreeBossDoor");
         }
     }

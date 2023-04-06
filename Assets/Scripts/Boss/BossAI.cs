@@ -368,20 +368,14 @@ public class BossAI : BaseAi
         PlaySound(die);
         anim.Play("Die");
         StopNaviGation();
-        isFocusPlayer = false;
-        TimeManager.Instance.DelayForSecondsAction(3, delegate
-        {
-            LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(true);
-        });
+        isFocusPlayer = false;   
 
-        EnemyDieEvent();
-
+        EnemyDieEvent();//死亡事件检测       
         StartCoroutine(Receive());//定时重生            
     }
     IEnumerator Receive()//重生
     {
-        yield return new WaitForSeconds(resetTime);
-        LevelMgr.Instance.GetSceneInfo().NextSceneDoor.SetActive(false);
+        yield return new WaitForSeconds(resetTime);      
         gameObject.SetActive(true);
         gameObject.layer = LayerMask.NameToLayer("Enemy");
         isDying = false;

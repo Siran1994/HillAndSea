@@ -5,12 +5,11 @@ public class Egg : MonoBehaviour
 {
     new Rigidbody rigidbody;
     public GameObject SmokeEffect,HatchEffect;
-    public GameObject HandArea;
-    public DOTweenAnimation tweenAnimation;
-    public EggHpPanel headHPPanel;
-    public string Eggname;
+    public GameObject HandArea;   
+    public EggHpPanel headHPPanel;  
     [HideInInspector]
     public int count;
+    [HideInInspector]
     public Animator animator;
     private void Start()
     {
@@ -18,7 +17,7 @@ public class Egg : MonoBehaviour
         rigidbody.useGravity = true;
         if (headHPPanel)
         {
-            headHPPanel.InitData(Eggname);
+            headHPPanel.InitData(gameObject.name);
             //³õÊ¼´ÎÊý
             count = OtherSetting.Instance.EggMaxCount;
         }
@@ -27,12 +26,17 @@ public class Egg : MonoBehaviour
     {       
         if (other.name == "Terrain")
         {
-            MusicManager.Instance.PlaySound(19);           
-            CameraPlay.EarthQuakeShake(0.8f, 15, 1.2f);
+            MusicManager.Instance.PlaySound(19);
+            if (animator == null)
+                CameraPlay.EarthQuakeShake(0.8f, 15, 1.2f);
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
             if (SmokeEffect)
                 SmokeEffect.SetActive(true);           
         }
-    }    
+    }
+    public Tweener PlayShakeAni()
+    {
+        return transform.DOShakeScale(1, 1, 15, 60).SetEase(Ease.InOutSine);
+    }
 }

@@ -184,7 +184,7 @@ public class SettingPanel : MonoBehaviour
     {
         MusicManager.Instance.PlaySound(12);
         TipManager.Instance.ShowPopup("提示", "是否回到主界面?", delegate {
-            LevelMgr.Instance.LoadScene(1);
+            LevelMgr.Instance.LoadScene(SceneId.首页场景);
         }, false);
     }        
        
@@ -200,7 +200,6 @@ public class SettingPanel : MonoBehaviour
                 break;           
         }
     }
-
     public void IsEnterGDMode()
     {
         if (GameManager.Instance.isGodWarMode)

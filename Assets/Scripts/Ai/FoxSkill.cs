@@ -47,12 +47,12 @@ public class FoxSkill : MonoBehaviour
     void OnEnable()
     {
         Init();
-        TimeManager.Instance.DelayForSecondsAction(2, delegate
+        TimeManager.Instance.DelayCallBack(2, delegate
          {
              SkillArea.SetActive(false);
              Skill.SetActive(true);
              StartCoroutine(MultDamage());
-             TimeManager.Instance.DelayForSecondsAction(2f, delegate
+             TimeManager.Instance.DelayCallBack(2f, delegate
              {
                  boxCollider.enabled = false;
                  gameObject.SetActive(false);

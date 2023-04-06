@@ -134,9 +134,7 @@ public class GameManager : MonoSigleton<GameManager>
                 PlayerCtrl.Instance.isGod = false;
             });
         });
-    }   
-
-      
+    }         
     public void EggPopPanelAct()
     {
         TimeManager.Instance.DelayCallBack(5f, delegate
@@ -187,7 +185,6 @@ public class GameManager : MonoSigleton<GameManager>
         }
         PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
     }    
-
     private void OnDestroy()
     {
         Messenger.ClearAllDelegate();

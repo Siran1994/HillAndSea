@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
-
 public class HeadHPPanel : MonoBehaviour
 {    
     public Text LvAndName;
@@ -28,8 +27,7 @@ public class HeadHPPanel : MonoBehaviour
             hurt.DOFillAmount(this.hp.fillAmount, 1f).SetEase(Ease.OutCubic);
         if (this.hp.fillAmount <= 0)
             gameObject.SetActive(false);
-    }   
-      
+    }         
     void LateUpdate()
     {
         if (LevelMgr.Instance.GameManagerGo.activeInHierarchy)

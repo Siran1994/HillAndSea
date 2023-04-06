@@ -157,7 +157,7 @@ public class ChallengePanel : MonoBehaviour
                     ADManager._instance.onEvent("firstClickBossChallenge");
                     MusicManager.Instance.PlaySound(16);
                     gameObject.SetActive(false);
-                    LevelMgr.Instance.LoadScene((int)SceneId.黄金沙漠);
+                    LevelMgr.Instance.LoadScene(SceneId.黄金沙漠);
                     EnterBtn.onClick.RemoveAllListeners();                                      
                 });
                 break;
@@ -172,7 +172,7 @@ public class ChallengePanel : MonoBehaviour
                     ADManager._instance.onEvent("secondClickBossChallenge");
                     MusicManager.Instance.PlaySound(16);
                     gameObject.SetActive(false);
-                    LevelMgr.Instance.LoadScene((int)SceneId.狂野森林);
+                    LevelMgr.Instance.LoadScene(SceneId.旷野森林);
                     EnterBtn.onClick.RemoveAllListeners();                                        
                 });
                 break;
@@ -187,7 +187,7 @@ public class ChallengePanel : MonoBehaviour
                     ADManager._instance.onEvent("thirdClickBossChallenge");                  
                     MusicManager.Instance.PlaySound(16);
                     gameObject.SetActive(false);
-                    LevelMgr.Instance.LoadScene((int)SceneId.炎热地狱);
+                    LevelMgr.Instance.LoadScene(SceneId.炎热地狱);
                     EnterBtn.onClick.RemoveAllListeners();                                 
                 });
                 break;
@@ -202,7 +202,7 @@ public class ChallengePanel : MonoBehaviour
                     ADManager._instance.onEvent("fourthClickBossChallenge");
                     MusicManager.Instance.PlaySound(16);
                     gameObject.SetActive(false);
-                    LevelMgr.Instance.LoadScene((int)SceneId.无尽大海);
+                    LevelMgr.Instance.LoadScene(SceneId.无尽大海);
                     EnterBtn.onClick.RemoveAllListeners();                                    
                 });
                 break;
@@ -216,7 +216,7 @@ public class ChallengePanel : MonoBehaviour
                 {                    
                     MusicManager.Instance.PlaySound(16);
                     gameObject.SetActive(false);
-                    LevelMgr.Instance.LoadScene((int)SceneId.青丘之山);
+                    LevelMgr.Instance.LoadScene(SceneId.青丘之山);
                     EnterBtn.onClick.RemoveAllListeners();                                
                 });
                 break;

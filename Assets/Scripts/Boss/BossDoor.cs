@@ -4,19 +4,6 @@ public class BossDoor : MonoBehaviour
     public Animator animator;
     public GameObject Effect;   
     public SceneId SceneId;   
-    private void Start()
-    {
-        Messenger.AddListener("EnterGDScene", delegate
-        {           
-            EnterBossScene(SceneId.神魔战场);              
-        });
-        Messenger.AddListener("EnterSkyScene", delegate
-        {            
-            EnterBossScene(SceneId.失落天宫);
-            GameManager.Instance.btnGroups.GDSceneBtn.gameObject.SetActive(false);
-            GameManager.Instance.btnGroups.SkySceneBtn.gameObject.SetActive(false);
-        });
-    }    
     private void OnTriggerEnter(Collider other)//传送门
     {       
         if (other.CompareTag("Player"))
@@ -30,17 +17,17 @@ public class BossDoor : MonoBehaviour
                 case SceneId.始龙之地:
                 case SceneId.九黎沼泽:
                 case SceneId.大荒之地:
+                case SceneId.劫烬火山:
                     title = "解锁新的世界";
                     desc = "是否要进入新的山海大陆?";                   
-                    EnterBossScene(title, desc);
-                    GameManager.Instance.btnGroups.CheckGDAndSky(PlayerTable.Instance.lv);
+                    EnterBossScene(title, desc);                    
                     break;
                 case SceneId.黄金沙漠:
                     title = "Boss挑战"; 
                     desc = "是否进入黄金沙漠挑战魔鏖巨蝎?";
                     EnterBossScene(title, desc);
                     break;
-                case SceneId.狂野森林:
+                case SceneId.旷野森林:
                     title = "Boss挑战"; 
                     desc = "是否进入旷野森林挑战齐天巨猿?";
                     EnterBossScene(title, desc);
@@ -78,18 +65,6 @@ public class BossDoor : MonoBehaviour
             }            
         }           
     }
-    //临时需求
-    void EnterBossScene(SceneId bossSceneId)//弹窗询问是否进入目标场景
-    {        
-        ShowEffect();
-        PlayerCtrl.Instance.canMove = false;
-        TimeManager.Instance.DelayCallBack(2f, delegate
-        {
-            MusicManager.Instance.PlaySound(16);
-            LevelMgr.Instance.LoadScene((int)bossSceneId);
-        });
-    }
-
     void EnterBossScene(string title, string hint)//弹窗询问是否进入目标场景
     {
         TipManager.Instance.ShowPopup(title, hint, delegate
@@ -105,7 +80,7 @@ public class BossDoor : MonoBehaviour
                     GameManager.Instance.isGodWarMode = false;
                     GDModeUi.Instance.gameObject.SetActive(false);
                 }
-                LevelMgr.Instance.LoadScene((int)SceneId);
+                LevelMgr.Instance.LoadScene(SceneId);
             });
         }, false, true);
     }    
