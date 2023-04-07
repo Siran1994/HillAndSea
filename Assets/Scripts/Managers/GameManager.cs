@@ -42,9 +42,7 @@ public class GameManager : MonoSigleton<GameManager>
     //技能选择界面
     public GameObject SkillselectPanel;     
    //按钮组
-    public BtnGroups btnGroups;
-    [Header("buff表")]
-    public BuffTable buffTable;
+    public BtnGroups btnGroups;  
 
     private void Init()
     {
@@ -73,15 +71,15 @@ public class GameManager : MonoSigleton<GameManager>
         {
             ADManager._instance.onEvent("clickStartAgainWhendeath");
             MusicManager.Instance.PlaySound(1);
-            Debug.Log("死亡时等级: " + PlayerTable.Instance.lv);
-            DeadPunishment(PlayerTable.Instance.lv);          
+            Debug.Log("死亡时等级: " + LevelMgr.Instance.playerTable.lv);
+            DeadPunishment(LevelMgr.Instance.playerTable.lv);          
             LosePanel.SetActive(false);
             if (isGodWarMode)
-                GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
+                DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
             else
-                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
 
-            Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);
+            Instantiate(DataManager.Instance.effectTable.GetEffect(2), PlayerCtrl.Instance.ModelNode);
             MusicManager.Instance.PlaySound(24);
             PlayerCtrl.Instance._animator.Play("Blend Tree");
             PlayerCtrl.Instance.canMove = true;
@@ -117,11 +115,11 @@ public class GameManager : MonoSigleton<GameManager>
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
             if (isGodWarMode)
-                GDModeData.Instance.Hp = GDModeData.Instance.MaxHp;
+                DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
             else
-                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
            
-            Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);
+            Instantiate(DataManager.Instance.effectTable.GetEffect(2), PlayerCtrl.Instance.ModelNode);
 
             MusicManager.Instance.PlaySound(24);
             PlayerCtrl.Instance._animator.Play("Blend Tree");
@@ -160,30 +158,30 @@ public class GameManager : MonoSigleton<GameManager>
         ADManager._instance.haoping();       
         TimeManager.Instance.DelayCallBack(1f, delegate
         {           
-            Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f)));
+            Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 100 * UnityEngine.Random.Range(0.8f, 1.2f)));
         });
     }
     public void DeadPunishment(int lv)//死亡惩罚
     {
-        PlayerTable.Instance.exp = 0;
+        LevelMgr.Instance.playerTable.exp = 0;
         if (lv >= 1 && lv <= 10)
-            PlayerTable.Instance.lv = 1;
+            LevelMgr.Instance.playerTable.lv = 1;
         else if (lv >= 11 && lv <= 20)
-            PlayerTable.Instance.lv = 11;
+            LevelMgr.Instance.playerTable.lv = 11;
         else if (lv >= 21 && lv <= 30)
-            PlayerTable.Instance.lv = 21;
+            LevelMgr.Instance.playerTable.lv = 21;
         else if (lv >= 31 && lv <= 40)
-            PlayerTable.Instance.lv = 31;
+            LevelMgr.Instance.playerTable.lv = 31;
         else if (lv >= 41 && lv <= 50)
-            PlayerTable.Instance.lv = 41;
+            LevelMgr.Instance.playerTable.lv = 41;
         else
         {
-            if (PlayerTable.Instance.lv - 10 <= 51)
-                PlayerTable.Instance.lv = 51;
+            if (LevelMgr.Instance.playerTable.lv - 10 <= 51)
+                LevelMgr.Instance.playerTable.lv = 51;
             else
-                PlayerTable.Instance.lv -= 10;                          
+                LevelMgr.Instance.playerTable.lv -= 10;                          
         }
-        PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
+        LevelMgr.Instance.playerTable.LvUp(LevelMgr.Instance.playerTable.lv);
     }    
     private void OnDestroy()
     {

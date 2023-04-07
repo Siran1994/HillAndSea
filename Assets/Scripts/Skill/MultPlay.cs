@@ -9,7 +9,7 @@ public class MultPlay : MonoBehaviour
     private void OnEnable()
     {
         SkillCounts[0].SetActive(true);        
-        if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä && GameManager.Instance.PlayPanel.SkillName.text.Equals("³±Ï«Ðý»÷"))
+        if (LevelMgr.Instance.playerTable.monsterId == MonsterId.ÐþÎä && GameManager.Instance.PlayPanel.SkillName.text.Equals("³±Ï«Ðý»÷"))
         {
             if (isDes)
                 return;
@@ -38,7 +38,7 @@ public class MultPlay : MonoBehaviour
         {
             if (isDes)
                 return;
-            if (PlayerTable.Instance.monsterId == MonsterId.ÐþÎä)
+            if (LevelMgr.Instance.playerTable.monsterId == MonsterId.ÐþÎä)
             {
                 TimeManager.Instance.DelayCallBack(1, delegate
                 {

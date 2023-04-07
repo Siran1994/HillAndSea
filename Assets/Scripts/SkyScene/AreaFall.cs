@@ -18,10 +18,10 @@ public class AreaFall : MonoBehaviour
                  PlayerCtrl.Instance.transform.GetComponent<CharacterController>().enabled = true;
                  PlayerCtrl.Instance.canMove = true;
 
-                 GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+                 GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                          new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                          Quaternion.identity);
-                 int damage = PlayerTable.Instance.maxHp / 3;
+                 int damage = LevelMgr.Instance.playerTable.maxHp / 3;
 
                  PlayerCtrl.Instance.UpdatePlayerHp(damage);
              }

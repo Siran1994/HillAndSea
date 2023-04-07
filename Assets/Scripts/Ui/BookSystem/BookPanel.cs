@@ -82,8 +82,8 @@ public class BookPanel : MonoBehaviour
                         TaskSystem.Instance.CheckTask(1005, 5);
 
                     PlayerPrefs.SetInt(currentClipName + "UnLocked", 1);
-                    var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
-                    EggTable.Instance.SetClipCount(currentClipName, -MaxCount);//¿Û³ýËéÆ¬
+                    var MaxCount = DataManager.Instance.eggTable.GetClipMaxCountByName(currentClipName);
+                    DataManager.Instance.eggTable.SetClipCount(currentClipName, -MaxCount);//¿Û³ýËéÆ¬
 
                     FightBtn.gameObject.SetActive(true);
                     AdGetBtn.gameObject.SetActive(false);
@@ -98,7 +98,7 @@ public class BookPanel : MonoBehaviour
                 {
                     VideoManager.getInstance().showVideo(() =>
                     {
-                        EggTable.Instance.SetClipCount(currentClipName, 5);
+                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 5);
                         UpdateClipCount();
                     });
                 }
@@ -113,23 +113,23 @@ public class BookPanel : MonoBehaviour
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
             {
                 gameObject.SetActive(false);
-                PlayerPrefs.SetInt("OriPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
-                var data = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv);
+                PlayerPrefs.SetInt("OriPower", (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f + LevelMgr.Instance.playerTable.atkValue * 0.9f + LevelMgr.Instance.playerTable.def * 1));
+                var data = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv);
                 currentHp = data.hp;
                 currentAtk = data.atk;
                 currentDef = data.def;
-                PlayerTable.Instance.hp -= currentHp;
-                PlayerTable.Instance.atkValue -= currentAtk;
-                PlayerTable.Instance.def -= currentDef;
-                PlayerTable.Instance.maxHp -= currentHp;
+                LevelMgr.Instance.playerTable.hp -= currentHp;
+                LevelMgr.Instance.playerTable.atkValue -= currentAtk;
+                LevelMgr.Instance.playerTable.def -= currentDef;
+                LevelMgr.Instance.playerTable.maxHp -= currentHp;
 
-                PlayerTable.Instance.stateType = TmpmonsterPool.stateType;               
+                LevelMgr.Instance.playerTable.stateType = TmpmonsterPool.stateType;               
 
                 Messenger.Broadcast("ChangeModel", currentIndex);//½ÇÉ«³öÕ½               
 
                 RedPoint.SetActive(false);
 
-                if (PlayerTable.Instance.stateType != StateType.Ó×ÊÞ)
+                if (LevelMgr.Instance.playerTable.stateType != StateType.Ó×ÊÞ)
                     GameManager.Instance.btnGroups.SkillSelectBtn.gameObject.SetActive(true);
                 else
                     GameManager.Instance.btnGroups.SkillSelectBtn.gameObject.SetActive(false);
@@ -159,7 +159,7 @@ public class BookPanel : MonoBehaviour
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
             FindCilpByName("¾ÞÐ«");
-            RoleMask.sprite= PlayerTable.Instance.H_Pool.Monsters[6].Mask;
+            RoleMask.sprite= LevelMgr.Instance.playerTable.H_Pool.Monsters[6].Mask;
             TimeManager.Instance.DelayCallBack(0.5f, delegate
              {
                  Messenger.Broadcast("EnterUserGuide", AdGetBtn, true);
@@ -169,13 +169,13 @@ public class BookPanel : MonoBehaviour
 
     public void FindCilpByName(string name)//¿ìËÙ¶¨Î»
     {
-        for (int i = 0; i < PlayerTable.Instance.Y_Pool.Monsters.Length; i++)
+        for (int i = 0; i < LevelMgr.Instance.playerTable.Y_Pool.Monsters.Length; i++)
         {
-            if (PlayerTable.Instance.Y_Pool.Monsters[i].name.Equals(name))
+            if (LevelMgr.Instance.playerTable.Y_Pool.Monsters[i].monsterId.Equals(name))
             {
                 ClipBtns[0].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
-                SetRoleInfo(PlayerTable.Instance.Y_Pool, i);
+                SetRoleInfo(LevelMgr.Instance.playerTable.Y_Pool, i);
                 if (i > 5)
                     ClipView.content.localPosition = new Vector3(-90, 1000, 0);
                 else
@@ -183,13 +183,13 @@ public class BookPanel : MonoBehaviour
                 return;
             }
         }
-        for (int i = 0; i < PlayerTable.Instance.M_Pool.Monsters.Length; i++)
+        for (int i = 0; i < LevelMgr.Instance.playerTable.M_Pool.Monsters.Length; i++)
         {
-            if (PlayerTable.Instance.M_Pool.Monsters[i].name.Equals(name))
+            if (LevelMgr.Instance.playerTable.M_Pool.Monsters[i].monsterId.Equals(name))
             {
                 ClipBtns[1].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
-                SetRoleInfo(PlayerTable.Instance.M_Pool, i);
+                SetRoleInfo(LevelMgr.Instance.playerTable.M_Pool, i);
                 if (i > 5)
                     ClipView.content.localPosition = new Vector3(-90, 1000, 0);
                 else
@@ -197,13 +197,13 @@ public class BookPanel : MonoBehaviour
                 return;
             }
         }
-        for (int i = 0; i < PlayerTable.Instance.H_Pool.Monsters.Length; i++)
+        for (int i = 0; i < LevelMgr.Instance.playerTable.H_Pool.Monsters.Length; i++)
         {
-            if (PlayerTable.Instance.H_Pool.Monsters[i].name.Equals(name))
+            if (LevelMgr.Instance.playerTable.H_Pool.Monsters[i].monsterId.Equals(name))
             {
                 ClipBtns[2].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
-                SetRoleInfo(PlayerTable.Instance.H_Pool, i);
+                SetRoleInfo(LevelMgr.Instance.playerTable.H_Pool, i);
                 if (i > 5)
                     ClipView.content.localPosition = new Vector3(-90, 1000, 0);
                 else
@@ -211,13 +211,13 @@ public class BookPanel : MonoBehaviour
                 return;
             }
         }
-        for (int i = 0; i < PlayerTable.Instance.A_Pool.Monsters.Length; i++)
+        for (int i = 0; i < LevelMgr.Instance.playerTable.A_Pool.Monsters.Length; i++)
         {
-            if (PlayerTable.Instance.A_Pool.Monsters[i].name.Equals(name))
+            if (LevelMgr.Instance.playerTable.A_Pool.Monsters[i].monsterId.Equals(name))
             {
                 ClipBtns[3].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
-                SetRoleInfo(PlayerTable.Instance.A_Pool, i);
+                SetRoleInfo(LevelMgr.Instance.playerTable.A_Pool, i);
                 if (i > 5)
                     ClipView.content.localPosition = new Vector3(-90, 1000, 0);
                 else
@@ -225,13 +225,13 @@ public class BookPanel : MonoBehaviour
                 return;
             }
         }
-        for (int i = 0; i < PlayerTable.Instance.S_Pool.Monsters.Length; i++)
+        for (int i = 0; i < LevelMgr.Instance.playerTable.S_Pool.Monsters.Length; i++)
         {
-            if (PlayerTable.Instance.S_Pool.Monsters[i].name.Equals(name))
+            if (LevelMgr.Instance.playerTable.S_Pool.Monsters[i].monsterId.Equals(name))
             {
                 ClipBtns[4].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
-                SetRoleInfo(PlayerTable.Instance.S_Pool, i);
+                SetRoleInfo(LevelMgr.Instance.playerTable.S_Pool, i);
                 if (i > 5)
                     ClipView.content.localPosition = new Vector3(-90, 1000, 0);
                 else
@@ -239,13 +239,13 @@ public class BookPanel : MonoBehaviour
                 return;
             }
         }
-        for (int i = 0; i < PlayerTable.Instance.Z_Pool.Monsters.Length; i++)
+        for (int i = 0; i < LevelMgr.Instance.playerTable.Z_Pool.Monsters.Length; i++)
         {
-            if (PlayerTable.Instance.Z_Pool.Monsters[i].name.Equals(name))
+            if (LevelMgr.Instance.playerTable.Z_Pool.Monsters[i].monsterId.Equals(name))
             {
                 ClipBtns[5].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
-                SetRoleInfo(PlayerTable.Instance.Z_Pool, i);
+                SetRoleInfo(LevelMgr.Instance.playerTable.Z_Pool, i);
                 if (i > 5)
                     ClipView.content.localPosition = new Vector3(-90, 1000, 0);
                 else
@@ -292,28 +292,28 @@ public class BookPanel : MonoBehaviour
         switch (index)
         {
             case 0: //Ó×ÊÞ               
-                ShowClips(PlayerTable.Instance.Y_Pool);
-                TmpmonsterPool = PlayerTable.Instance.Y_Pool;
+                ShowClips(LevelMgr.Instance.playerTable.Y_Pool);
+                TmpmonsterPool = LevelMgr.Instance.playerTable.Y_Pool;
                 break;
             case 1: //ÃÍÊÞ
-                ShowClips(PlayerTable.Instance.M_Pool);
-                TmpmonsterPool = PlayerTable.Instance.M_Pool;
+                ShowClips(LevelMgr.Instance.playerTable.M_Pool);
+                TmpmonsterPool = LevelMgr.Instance.playerTable.M_Pool;
                 break;
             case 2: //»ÄÊÞ
-                ShowClips(PlayerTable.Instance.H_Pool);
-                TmpmonsterPool = PlayerTable.Instance.H_Pool;
+                ShowClips(LevelMgr.Instance.playerTable.H_Pool);
+                TmpmonsterPool = LevelMgr.Instance.playerTable.H_Pool;
                 break;
             case 3: //»ÃÊÞ
-                ShowClips(PlayerTable.Instance.A_Pool);
-                TmpmonsterPool = PlayerTable.Instance.A_Pool;
+                ShowClips(LevelMgr.Instance.playerTable.A_Pool);
+                TmpmonsterPool = LevelMgr.Instance.playerTable.A_Pool;
                 break;
             case 4: //ÉñÊÞ
-                ShowClips(PlayerTable.Instance.S_Pool);
-                TmpmonsterPool = PlayerTable.Instance.S_Pool;
+                ShowClips(LevelMgr.Instance.playerTable.S_Pool);
+                TmpmonsterPool = LevelMgr.Instance.playerTable.S_Pool;
                 break;
             case 5: //ÕæÁé                
-                ShowClips(PlayerTable.Instance.Z_Pool);
-                TmpmonsterPool = PlayerTable.Instance.Z_Pool;
+                ShowClips(LevelMgr.Instance.playerTable.Z_Pool);
+                TmpmonsterPool = LevelMgr.Instance.playerTable.Z_Pool;
                 break;
         }
         ClipBtns[index].isOn = true;
@@ -333,7 +333,7 @@ public class BookPanel : MonoBehaviour
         for (int i = 0; i < monsterPool.Monsters.Length; i++)
         {
             var go = Instantiate(clipGo, ClipView.content);            
-            go.name = monsterPool.Monsters[i].name;
+            go.name = monsterPool.Monsters[i].monsterId.ToString();
             go.SetActive(true);
             var clip = go.GetComponent<Clip>();           
             clip.clipIcon.sprite = monsterPool.Monsters[i].clipIcon;
@@ -353,12 +353,12 @@ public class BookPanel : MonoBehaviour
         SetArmorType(monsterPool.Monsters[index].armorType);
         RoleDesc.SetStar(monsterPool.stateType, starList);
         SetModel(monsterPool.Monsters[index].prefab);
-        var clipName = monsterPool.Monsters[index].name;
+        var clipName = monsterPool.Monsters[index].monsterId.ToString();
         RoleName.text = clipName;
         currentClipName = clipName;
         currentMask = monsterPool.Monsters[index].Mask;
 
-        var data = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv);
+        var data = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv);
         RoleHp.text = data.hp.ToString();
         RoleAtk.text = data.atk.ToString();
         RoleDef.text = data.def.ToString();
@@ -380,9 +380,9 @@ public class BookPanel : MonoBehaviour
 
     private void UpdateClipCount()//¸üÐÂËéÆ¬ÊýÁ¿
     {
-        var clipCount = EggTable.Instance.GetClipCount(currentClipName);
+        var clipCount = DataManager.Instance.eggTable.GetClipCount(currentClipName);
         
-        var MaxCount = EggTable.Instance.GetClipMaxCountByName(currentClipName);
+        var MaxCount = DataManager.Instance.eggTable.GetClipMaxCountByName(currentClipName);
 
         if (PlayerPrefs.GetInt(currentClipName + "UnLocked", 0) == 0)
         {
@@ -438,7 +438,7 @@ public class BookPanel : MonoBehaviour
     void CheckPlayerState()//µÈ¼¶½âËø
     {
 
-        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 10)
+        if (LevelMgr.Instance.playerTable.lv >= 1 && LevelMgr.Instance.playerTable.lv <= 10)
         {
             for (int i = 0; i < ClipBtns.Length; i++)
             {
@@ -448,7 +448,7 @@ public class BookPanel : MonoBehaviour
                     ClipBtns[i].gameObject.SetActive(false);
             }
         }
-        else if (PlayerTable.Instance.lv >= 11 && PlayerTable.Instance.lv <= 20)
+        else if (LevelMgr.Instance.playerTable.lv >= 11 && LevelMgr.Instance.playerTable.lv <= 20)
         {
             for (int i = 0; i < ClipBtns.Length; i++)
             {
@@ -458,7 +458,7 @@ public class BookPanel : MonoBehaviour
                     ClipBtns[i].gameObject.SetActive(false);
             }
         }
-        else if (PlayerTable.Instance.lv >= 21 && PlayerTable.Instance.lv <= 30)
+        else if (LevelMgr.Instance.playerTable.lv >= 21 && LevelMgr.Instance.playerTable.lv <= 30)
         {
             for (int i = 0; i < ClipBtns.Length; i++)
             {
@@ -468,7 +468,7 @@ public class BookPanel : MonoBehaviour
                     ClipBtns[i].gameObject.SetActive(false);
             }
         }
-        else if (PlayerTable.Instance.lv >= 31 && PlayerTable.Instance.lv <= 40)
+        else if (LevelMgr.Instance.playerTable.lv >= 31 && LevelMgr.Instance.playerTable.lv <= 40)
         {
             for (int i = 0; i < ClipBtns.Length; i++)
             {
@@ -478,7 +478,7 @@ public class BookPanel : MonoBehaviour
                     ClipBtns[i].gameObject.SetActive(false);
             }
         }
-        else if (PlayerTable.Instance.lv >= 41 && PlayerTable.Instance.lv <= 50)
+        else if (LevelMgr.Instance.playerTable.lv >= 41 && LevelMgr.Instance.playerTable.lv <= 50)
         {
             for (int i = 0; i < ClipBtns.Length; i++)
             {
@@ -488,7 +488,7 @@ public class BookPanel : MonoBehaviour
                     ClipBtns[i].gameObject.SetActive(false);
             }
         }
-        else if (PlayerTable.Instance.lv >= 51)
+        else if (LevelMgr.Instance.playerTable.lv >= 51)
         {
             for (int i = 0; i < ClipBtns.Length; i++)
             {

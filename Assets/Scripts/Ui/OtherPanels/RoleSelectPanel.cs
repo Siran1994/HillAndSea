@@ -34,7 +34,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= roleItems[1].price)
+            if (LevelMgr.Instance.playerTable.coin >= roleItems[1].price)
             {
                 Messenger.Broadcast("UpdateCoin", -roleItems[1].price);
                 Messenger.Broadcast("StartBigUp", roleItems[1].index);
@@ -53,7 +53,7 @@ public class RoleSelectPanel : MonoBehaviour
         {
             isCanReFrash = true;
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= roleItems[2].price)
+            if (LevelMgr.Instance.playerTable.coin >= roleItems[2].price)
             {               
                 Messenger.Broadcast("UpdateCoin", -roleItems[2].price);                
                 Messenger.Broadcast("StartBigUp", roleItems[2].index);
@@ -100,7 +100,7 @@ public class RoleSelectPanel : MonoBehaviour
             } 
         });       
     }
-    //public StateType TmpStateType;
+   
     private void OnEnable()
     {
         MusicManager.Instance.PlaySound(29);
@@ -108,9 +108,7 @@ public class RoleSelectPanel : MonoBehaviour
         PlayerCtrl.Instance.isGod = true;
 
         if (ADManager._instance.isNotTapTap)
-            ADManager._instance.showInsertDelay(0.8f, 13);
-
-       // TmpStateType = PlayerTable.Instance.stateType;
+            ADManager._instance.showInsertDelay(0.8f, 13);      
 
         if (PlayerPrefs.GetInt("FreeCount", 2) > 0)
         {
@@ -122,7 +120,6 @@ public class RoleSelectPanel : MonoBehaviour
             AdIcon.SetActive(true);
             RefashBtnText.text = "立即刷新";
         }
-
         InitRoleItem();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
@@ -131,34 +128,34 @@ public class RoleSelectPanel : MonoBehaviour
     void InitRoleItem()
     {
         //新进化逻辑       
-        if (PlayerTable.Instance.lv < 20 && PlayerTable.Instance.lv >= 10)
+        if (LevelMgr.Instance.playerTable.lv < 20 && LevelMgr.Instance.playerTable.lv >= 10)
         {
-            PlayerTable.Instance.stateType = StateType.猛兽;
-            DisPlayRoleInfo(PlayerTable.Instance.M_Pool, true);
+            LevelMgr.Instance.playerTable.stateType = StateType.猛兽;
+            DisPlayRoleInfo(LevelMgr.Instance.playerTable.M_Pool, true);
             ADManager._instance.onEvent("M_BigUp");
         }
-        if (PlayerTable.Instance.lv < 30 && PlayerTable.Instance.lv >= 20)
+        if (LevelMgr.Instance.playerTable.lv < 30 && LevelMgr.Instance.playerTable.lv >= 20)
         {
-            PlayerTable.Instance.stateType = StateType.荒兽;
-            DisPlayRoleInfo(PlayerTable.Instance.H_Pool, true);
+            LevelMgr.Instance.playerTable.stateType = StateType.荒兽;
+            DisPlayRoleInfo(LevelMgr.Instance.playerTable.H_Pool, true);
             ADManager._instance.onEvent("H_BigUp");
         }
-        if (PlayerTable.Instance.lv < 40 && PlayerTable.Instance.lv >= 30)
+        if (LevelMgr.Instance.playerTable.lv < 40 && LevelMgr.Instance.playerTable.lv >= 30)
         {
-            PlayerTable.Instance.stateType = StateType.幻兽;
-            DisPlayRoleInfo(PlayerTable.Instance.A_Pool, true);
+            LevelMgr.Instance.playerTable.stateType = StateType.幻兽;
+            DisPlayRoleInfo(LevelMgr.Instance.playerTable.A_Pool, true);
             ADManager._instance.onEvent("A_BigUp");
         }
-        if (PlayerTable.Instance.lv < 50 && PlayerTable.Instance.lv >= 40)
+        if (LevelMgr.Instance.playerTable.lv < 50 && LevelMgr.Instance.playerTable.lv >= 40)
         {
-            PlayerTable.Instance.stateType = StateType.神兽;
-            DisPlayRoleInfo(PlayerTable.Instance.S_Pool, true);
+            LevelMgr.Instance.playerTable.stateType = StateType.神兽;
+            DisPlayRoleInfo(LevelMgr.Instance.playerTable.S_Pool, true);
             ADManager._instance.onEvent("S_BigUp");
         }
-        if (PlayerTable.Instance.lv < 60 && PlayerTable.Instance.lv >= 50)
+        if (LevelMgr.Instance.playerTable.lv < 60 && LevelMgr.Instance.playerTable.lv >= 50)
         {
-            PlayerTable.Instance.stateType = StateType.真灵;
-            DisPlayRoleInfo(PlayerTable.Instance.Z_Pool, true);
+            LevelMgr.Instance.playerTable.stateType = StateType.真灵;
+            DisPlayRoleInfo(LevelMgr.Instance.playerTable.Z_Pool, true);
             ADManager._instance.onEvent("Z_BigUp");
         }            
     }
@@ -203,7 +200,7 @@ public class RoleSelectPanel : MonoBehaviour
             roleItems[0].DescBg.sprite = roleCard.DescBgs[0];
             roleItems[0].SelectBg.sprite = roleCard.SelectBgs[0];
 
-            roleItems[0].RoleName.text = monsterPool.Monsters[0].name;
+            roleItems[0].RoleName.text = monsterPool.Monsters[0].monsterId.ToString();
             roleItems[0].RoleIcon.sprite = monsterPool.Monsters[0].BigIcon;
             roleItems[0].RoleDesc.text = monsterPool.Monsters[0].describe;
             roleItems[0].index = 0;
@@ -233,7 +230,7 @@ public class RoleSelectPanel : MonoBehaviour
                     roleItems[i + 1].SelectBg.sprite = roleCard.SelectBgs[3];
                     break;
             }
-            roleItems[i + 1].RoleName.text = monsterPool.Monsters[indexs[i]].name;
+            roleItems[i + 1].RoleName.text = monsterPool.Monsters[indexs[i]].monsterId.ToString();
             roleItems[i + 1].RoleIcon.sprite = monsterPool.Monsters[indexs[i]].BigIcon;
             roleItems[i + 1].RoleDesc.text = monsterPool.Monsters[indexs[i]].describe;
             roleItems[i + 1].index = indexs[i];
@@ -299,26 +296,25 @@ public class RoleSelectPanel : MonoBehaviour
     }
     public void PoolSet()
     {
-        switch (PlayerTable.Instance.stateType)
+        switch (LevelMgr.Instance.playerTable.stateType)
         {
             case StateType.猛兽:
-                DisPlayRoleInfo(PlayerTable.Instance.M_Pool);
+                DisPlayRoleInfo(LevelMgr.Instance.playerTable.M_Pool);
                 break;
             case StateType.荒兽:
-                DisPlayRoleInfo(PlayerTable.Instance.H_Pool);
+                DisPlayRoleInfo(LevelMgr.Instance.playerTable.H_Pool);
                 break;
             case StateType.幻兽:
-                DisPlayRoleInfo(PlayerTable.Instance.A_Pool);
+                DisPlayRoleInfo(LevelMgr.Instance.playerTable.A_Pool);
                 break;
             case StateType.神兽:
-                DisPlayRoleInfo(PlayerTable.Instance.S_Pool);
+                DisPlayRoleInfo(LevelMgr.Instance.playerTable.S_Pool);
                 break;
             case StateType.真灵:
-                DisPlayRoleInfo(PlayerTable.Instance.Z_Pool);
+                DisPlayRoleInfo(LevelMgr.Instance.playerTable.Z_Pool);
                 break;
         }
     }
-
     // 编辑器界面调用，看视频刷新列表
     public void WatchVideoToRefresh()
     {

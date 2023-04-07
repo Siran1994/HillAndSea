@@ -5,6 +5,8 @@ public class SceneInfo : MonoBehaviour
 {
     [Header("场景ID")]
     public SceneId sceneId;
+    [Header("当前场景怪物信息表")]
+    public EnemyInfo[] enemyInfos;
     [Header("场景起始点")]
     public Transform SceneStartPos;
     [Header("副本传送门")]
@@ -94,6 +96,18 @@ public class SceneInfo : MonoBehaviour
         if (v >= 360)
             v = 0;
         skyboxMat.SetFloat("_Rotation", v);
-    }    
+    }
     #endregion
+
+    public EnemyInfo GetEnemyInfo(EnemyType enemyType)
+    {
+        for (int i = 0; i < enemyInfos.Length; i++)
+        {
+            if (enemyInfos[i].enemyType == enemyType)
+            {
+                return enemyInfos[i];
+            }
+        }
+        return enemyInfos[0];
+    }
 }

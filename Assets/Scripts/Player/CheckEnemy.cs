@@ -9,7 +9,7 @@ public class CheckEnemy : MonoBehaviour
     private void Start()
     {
         TryGetComponent(out sphereCollider);
-        sphereCollider.radius = OtherSetting.Instance.CanSeeEnemy;
+        sphereCollider.radius = DataManager.Instance.otherSetting.CanSeeEnemy;
 
         Messenger.AddListener("StartBigUp", (int index) =>
         {

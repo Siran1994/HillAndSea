@@ -31,12 +31,12 @@ public class ItemPanel : MonoBehaviour
                 {
                     case ItemType.血龙果:
                         Debug.Log("玩家加血!!!");
-                        HUDText.Instance.Add("<color=green>+" + (int)(PlayerTable.Instance.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
-                        if (PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
+                        HUDText.Instance.Add("<color=green>+" + (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
+                        if (LevelMgr.Instance.playerTable.hp < LevelMgr.Instance.playerTable.maxHp)
                         {
-                            PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.1f);
-                            if (PlayerTable.Instance.hp > PlayerTable.Instance.maxHp)
-                                PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                            LevelMgr.Instance.playerTable.hp += (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f);
+                            if (LevelMgr.Instance.playerTable.hp > LevelMgr.Instance.playerTable.maxHp)
+                                LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
                             Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
                         }
                         PlayerPrefs.SetInt("EatXLG", PlayerPrefs.GetInt("EatXLG", 0) + 1);

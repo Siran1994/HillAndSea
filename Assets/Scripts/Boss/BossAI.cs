@@ -41,15 +41,16 @@ public class BossAI : BaseAi
     }
     private void InitData()
     {
-        currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
-        hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
+        var info = LevelMgr.Instance.GetSceneInfo();
+        currentEnemyInfo = info.GetEnemyInfo(enemyType);
+        hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.enemyType.ToString());
         isDying = false;
         atkTime = 0;       
         effectPosObj = transform.GetChild(2).gameObject;
         SetBossState(AIState.Idle);
         StartCoroutine("Timer");        
        
-        if (!skillIndicator) skillIndicator = Instantiate(EffectTable.Instance.GetEffect(1)).GetComponent<SkillIndicator>();
+        if (!skillIndicator) skillIndicator = Instantiate(DataManager.Instance.effectTable.GetEffect(1)).GetComponent<SkillIndicator>();
         scale = transform.localScale;
     }
     private void FixedUpdate()
@@ -70,7 +71,7 @@ public class BossAI : BaseAi
         if (!anim.GetBool("isDizzy"))
         {
             SetBossState(AIState.Dizzy);
-            GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(5), transform);
+            GameObject groundFire = Instantiate(DataManager.Instance.effectTable.GetEffect(5), transform);
             groundFire.transform.localPosition = Vector3.zero;           
         }      
     }
@@ -158,7 +159,7 @@ public class BossAI : BaseAi
                 StopNaviGation();
                 anim.SetBool("isDizzy", true);
                 anim.SetBool("isWalk", false);
-                GameObject effect = Instantiate(EffectTable.Instance.GetEffect(6));
+                GameObject effect = Instantiate(DataManager.Instance.effectTable.GetEffect(6));
                 effect.transform.localEulerAngles = new Vector3(0, 0, -90);
                 anim.Play("Dizzy");
                 break;
@@ -308,15 +309,15 @@ public class BossAI : BaseAi
     {      
         PlaySound(skill);
         if (enemyType == EnemyType.»ðÁú)
-            throwProp = Instantiate(EffectTable.Instance.GetEffect(7), shotPoint.transform);   
+            throwProp = Instantiate(DataManager.Instance.effectTable.GetEffect(7), shotPoint.transform);   
      
         else if (enemyType == EnemyType.¾ÞÐ«)
         {
-            throwProp = Instantiate(EffectTable.Instance.GetEffect(8), shotPoint.transform);             
+            throwProp = Instantiate(DataManager.Instance.effectTable.GetEffect(8), shotPoint.transform);             
             throwProp.GetComponent<ThrowProp>().ShotBall(skillIndicator);
         }
         else if (enemyType == EnemyType.ÑªÔ³)
-            throwProp = Instantiate(EffectTable.Instance.GetEffect(9), shotPoint.transform);        
+            throwProp = Instantiate(DataManager.Instance.effectTable.GetEffect(9), shotPoint.transform);        
     }
     private void ThrowProp()
     {       
@@ -359,7 +360,7 @@ public class BossAI : BaseAi
     public void SetEffect(Vector3 vector3)
     {
         hurtPoint.transform.position = vector3;
-        GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(0), hurtPoint.transform);
+        GameObject groundFire = Instantiate(DataManager.Instance.effectTable.GetEffect(0), hurtPoint.transform);
     }
 
     public void Die()
@@ -475,7 +476,7 @@ public class BossAI : BaseAi
         Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius, 1 << LayerMask.NameToLayer("Player"));
         if (enemyType == EnemyType.ÑªÔ³)
         {
-            GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(10), smokePoint.transform);
+            GameObject groundFire = Instantiate(DataManager.Instance.effectTable.GetEffect(10), smokePoint.transform);
             groundFire.transform.SetParent(smokePoint);
         }
         if (colliders.Length > 0)
@@ -484,14 +485,14 @@ public class BossAI : BaseAi
             {
                 if (colliders[i].CompareTag("Player"))
                 {
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+                    GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                    new Vector3(transform.position.x, transform.position.y + 0.9f, transform.position.z), Quaternion.identity);
 
                     var damage = HUDText.Instance.DamageCounter(
                         (int)currentEnemyInfo.atkValue, 
-                        currentEnemyInfo.def, 
+                        /*currentEnemyInfo.def*/0, 
                         currentEnemyInfo.armorType,
-                        PlayerTable.Instance.armorType, 
+                        LevelMgr.Instance.playerTable.armorType, 
                         HUDText.isBigHit(), 
                         1, 
                         0);

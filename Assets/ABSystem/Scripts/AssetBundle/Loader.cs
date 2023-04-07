@@ -9,7 +9,7 @@ public class Loader : MonoBehaviour
     {
         AssetBundleManager.Instance.Init(() =>
         {
-            AssetBundleManager.Instance.Load("Assets.Prefabs." + prefabName + ".prefab", (abInfo) =>
+            AssetBundleManager.Instance.Load("Assets.ABRes.Prefabs." + prefabName + ".prefab", (abInfo) =>
             {
                 Debug.Log("加载对象: " + prefabName);
                 if (prefabName != string.Empty)
@@ -27,7 +27,7 @@ public class Loader : MonoBehaviour
     {
         AssetBundleManager.Instance.Init(() =>
         {
-            AssetBundleManager.Instance.Load("Assets.Scenes." + sceneName + ".unity", (abInfo) =>
+            AssetBundleManager.Instance.Load("Assets.ABRes.Scenes." + sceneName + ".unity", (abInfo) =>
             {
                 Debug.Log("加载对象: " + sceneName);
                 if (sceneName != string.Empty)
@@ -43,7 +43,7 @@ public class Loader : MonoBehaviour
     {
         AssetBundleManager.Instance.Init(() =>
         {
-            AssetBundleManager.Instance.Load("Assets.Textures." + TexName + ".png", (abInfo) =>
+            AssetBundleManager.Instance.Load("Assets.ABRes.Textures." + TexName + ".png", (abInfo) =>
             {
                 Debug.Log("加载对象: " + TexName);
                 if (TexName != string.Empty)
@@ -54,6 +54,24 @@ public class Loader : MonoBehaviour
                     Texture tex = abInfo.mainObject as Texture;
                     abInfo.Require(this); //自动管理：当this被Destroy时，AB会被释放回收
                     action(tex);
+                }
+            });
+        });
+    }
+
+    //加载ScriptableObject资源文件
+    public void LoadScriptableObject(string TableName, Action<PlayerTable> action)
+    {
+        AssetBundleManager.Instance.Init(() =>
+        {
+            AssetBundleManager.Instance.Load("Assets.ABRes.ScripTables." + TableName + ".asset", (abInfo) =>
+            {
+                Debug.Log("加载对象: " + TableName);
+                if (TableName != string.Empty)
+                {
+                    Debug.Log("加载对象: " + abInfo.bundleName);
+                    PlayerTable table = abInfo.mainObject as PlayerTable;                   
+                    action(table);
                 }
             });
         });

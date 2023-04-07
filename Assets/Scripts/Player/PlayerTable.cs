@@ -1,22 +1,10 @@
 using System;
+using Tangzx.ABSystem;
 using UnityEngine;
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
 public class PlayerTable : ScriptableObject
-{
-    private static PlayerTable instance;
-    public static PlayerTable Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                PlayerTable PlayerTable = (PlayerTable)Resources.Load("PlayerTable");
-                instance = PlayerTable;                
-            }
-            return instance;
-        }
-    }
+{    
     [Header("幼兽池")]
     [SerializeField]
     public MonsterPool Y_Pool;
@@ -34,10 +22,7 @@ public class PlayerTable : ScriptableObject
     public MonsterPool S_Pool;
     [Header("真灵池")]
     [SerializeField]
-    public MonsterPool Z_Pool;
-    [Header("成长属性表")]
-    [SerializeField]
-    public LvUpDataTable lvUpDataTable;
+    public MonsterPool Z_Pool;   
     #region 持久数据
     public StateType stateType
     {
@@ -122,11 +107,7 @@ public class PlayerTable : ScriptableObject
     #endregion
     #region 临时数据
     [HideInInspector]
-    public float skillCd;
-    public string monsterName
-    {
-        get { return GetMonsterData(stateType, monsterId).name; }
-    }
+    public float skillCd;   
     public string describe
     {
         get { return GetMonsterData(stateType, monsterId).describe; }
@@ -190,8 +171,8 @@ public class PlayerTable : ScriptableObject
         gdModeScale = monsterData.gdModeScale;
         cameraHight = monsterData.cameraHight;
         cameraDis = monsterData.cameraDis;
-        cameraOffset = monsterData.cameraOffset;       
-        PlayerPrefs.SetInt(tmpPool.Monsters[index].name + "UnLocked", 1);        
+        cameraOffset = monsterData.cameraOffset;
+        PlayerPrefs.SetInt(tmpPool.Monsters[index].monsterId.ToString() + "UnLocked", 1);
     }   
     public MonsterData GetMonsterData(StateType stateType, MonsterId monsterId)
     {
@@ -245,7 +226,7 @@ public class PlayerTable : ScriptableObject
                 }
                 if (tmpData == null)
                 {
-                    monsterId = MonsterId.螃蟹;
+                    monsterId = MonsterId.山蟹;
                     tmpData = A_Pool.Monsters[0];
                     originalScale = 1.5f;
                 }                    
@@ -317,8 +298,8 @@ public class PlayerTable : ScriptableObject
         Data data;
         if (lv <= 99)
         {
-            TextAsset ExpText = lvUpDataTable.ExpTable;//经验值表
-            TextAsset textAsset = lvUpDataTable.GetData(monsterId).Lvdata;//怪物属性表
+            TextAsset ExpText = DataManager.Instance.lvUpDataTable.ExpTable;//经验值表
+            TextAsset textAsset = DataManager.Instance.lvUpDataTable.GetData(monsterId).Lvdata;//怪物属性表
             Debug.Log("读表怪物ID是: " + monsterId);
             string[] lines1 = ExpText.text.Split('\n');
             string[] lines2 = textAsset.text.Split('\n');

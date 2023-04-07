@@ -46,7 +46,7 @@ public class BtnWave : MonoBehaviour, IPointerDownHandler
     }
     private Image CreateImage()
     {       
-        Image image = Instantiate(EffectTable.Instance.GetEffect(14).GetComponent<Image>(), transform);
+        Image image = Instantiate(DataManager.Instance.effectTable.GetEffect(14).GetComponent<Image>(), transform);
         var imageTrans = image.transform;
         imageTrans.localPosition = Vector3.zero;
         imageTrans.localScale = Vector3.zero;

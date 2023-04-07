@@ -23,20 +23,20 @@ public class ThrowProp : MonoBehaviour
                 GameObject effect;              
                 if (skillType == BossSkill.Fire)
                 {
-                    effect = Instantiate(EffectTable.Instance.GetEffect(11));                    
+                    effect = Instantiate(DataManager.Instance.effectTable.GetEffect(11));                    
                     effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
                     effect.transform.position = targetPos;
                     GroundFire();
                 }
                 else if(skillType==BossSkill.Poisonous)
                 {
-                    effect = Instantiate(EffectTable.Instance.GetEffect(13));                   
+                    effect = Instantiate(DataManager.Instance.effectTable.GetEffect(13));                   
                     effect.transform.localEulerAngles = new Vector3(-90, 0, 0);
                     effect.transform.position = targetPos;
                 }
                 else if(skillType==BossSkill.Stone)
                 {
-                    effect = Instantiate(EffectTable.Instance.GetEffect(10));                    
+                    effect = Instantiate(DataManager.Instance.effectTable.GetEffect(10));                    
                     effect.transform.position =new Vector3(targetPos.x,targetPos.y+1,targetPos.z);
                 }
                 move = false;
@@ -46,7 +46,7 @@ public class ThrowProp : MonoBehaviour
     }
     private void GroundFire()
     {
-        GameObject groundFire = Instantiate(EffectTable.Instance.GetEffect(12));      
+        GameObject groundFire = Instantiate(DataManager.Instance.effectTable.GetEffect(12));      
         groundFire.transform.localEulerAngles = new Vector3(-90,0,0);
         groundFire.transform.position = targetPos;
     }

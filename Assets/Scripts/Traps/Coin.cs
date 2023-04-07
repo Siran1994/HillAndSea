@@ -7,6 +7,6 @@ public class Coin : MonoBehaviour
 
     private void OnEnable()
     {
-        CoinText.text = PlayerTable.Instance.coin.ToString();
+        CoinText.text = LevelMgr.Instance.playerTable.coin.ToString();
     }
 }

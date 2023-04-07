@@ -10,7 +10,7 @@ public class LvTips : MonoBehaviour
     public Button BossRoomBtn;
     public void Start()
     {
-        ShowLvTips(PlayerTable.Instance.lv);
+        ShowLvTips(LevelMgr.Instance.playerTable.lv);
         BossRoomBtn.onClick.AddListener(delegate
         {
             if (LevelMgr.Instance.isBossRoom)

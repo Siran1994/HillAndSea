@@ -12,7 +12,7 @@ public class UserGuideManager : MonoBehaviour
     bool isFinish = false;
     private void Awake()
     {
-        if (PlayerTable.Instance.lv >= 12 || PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
+        if (LevelMgr.Instance.playerTable.lv >= 12 || PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
         {
             PlayerPrefs.SetInt("EnterUserGuide", 1);
             //-------------新手引导结束-----------

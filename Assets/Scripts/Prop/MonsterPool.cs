@@ -17,8 +17,7 @@ public class MonsterData
 {
     public MonsterId monsterId;//类型
     public QualityType monsterType;//怪物等级
-    public ArmorType armorType;//怪物属性
-    public string name;   //名字   
+    public ArmorType armorType;//怪物属性   
     public string describe;//描述  
     public float originalScale = 1f;//初始比例大小 
     public float gdModeScale = 4f;//吃鸡模式比例大小

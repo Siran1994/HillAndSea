@@ -68,41 +68,41 @@ public class SkillIndicator : MonoBehaviour
                         targetAI.SetBossState(AIState.Chase);
                         var damage = HUDText.Instance.DamageCounter
                              ((int)targetAI.currentEnemyInfo.atkValue,
-                             PlayerTable.Instance.def,
+                             LevelMgr.Instance.playerTable.def,
                              ArmorType.水,
-                             PlayerTable.Instance.armorType,
+                             LevelMgr.Instance.playerTable.armorType,
                              false,
                              1.5f,
                              0);
                         PlayerCtrl.Instance.UpdatePlayerHp(damage);
                         if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                            GameManager.Instance.buffTable.SetBuff(BuffType.中毒, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                            DataManager.Instance.buffTable.SetBuff(BuffType.中毒, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                         break;
                     case EnemyType.血猿:
                         var damage1 = HUDText.Instance.DamageCounter
                             ((int)targetAI.currentEnemyInfo.atkValue,
-                            PlayerTable.Instance.def,
+                            LevelMgr.Instance.playerTable.def,
                             ArmorType.土,
-                            PlayerTable.Instance.armorType,
+                            LevelMgr.Instance.playerTable.armorType,
                             false,
                             1.5f,
                             0);
                         PlayerCtrl.Instance.UpdatePlayerHp(damage1);
                         if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                            GameManager.Instance.buffTable.SetBuff(BuffType.眩晕, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                            DataManager.Instance.buffTable.SetBuff(BuffType.眩晕, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                         break;
                     case EnemyType.火龙:
                         var damage2 = HUDText.Instance.DamageCounter
                             ((int)targetAI.currentEnemyInfo.atkValue,
-                            PlayerTable.Instance.def,
+                            LevelMgr.Instance.playerTable.def,
                             ArmorType.火,
-                            PlayerTable.Instance.armorType,
+                            LevelMgr.Instance.playerTable.armorType,
                             false,
                             1.5f,
                             0);
                         PlayerCtrl.Instance.UpdatePlayerHp(damage2);
                         if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                            GameManager.Instance.buffTable.SetBuff(BuffType.烧灼, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                            DataManager.Instance.buffTable.SetBuff(BuffType.烧灼, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                         break;
                 }
             }            

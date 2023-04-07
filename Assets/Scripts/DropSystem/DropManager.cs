@@ -65,7 +65,7 @@ public class DropManager : MonoBehaviour
     void CreateEgg(EggType eggType, Vector3 pos)
     {
         var go = Instantiate(
-                        EggTable.Instance.GetEggInfo(eggType).prefab,
+                        DataManager.Instance.eggTable.GetEggInfo(eggType).prefab,
                         pos,
                         Quaternion.identity);
         go.transform.localScale = Vector3.zero;

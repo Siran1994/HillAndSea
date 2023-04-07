@@ -55,17 +55,17 @@ public class RoleInfoPanel : MonoBehaviour
 
     void UpdateRoInfo()
     {
-        HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
-        nameText.text = PlayerTable.Instance.monsterName;
-        lvText.text = PlayerTable.Instance.lv + "级";
+        HeadProtrait.sprite = LevelMgr.Instance.playerTable.headPortrait;
+        nameText.text = LevelMgr.Instance.playerTable.monsterId.ToString();
+        lvText.text = LevelMgr.Instance.playerTable.lv + "级";
 
         GameManager.Instance.gamePanel.SetClassInfo(classText);       
 
-        hpText.text = "生命:  <color=#925858>" + PlayerTable.Instance.hp + " </color>";
-        hpReceiveText.text = "生命恢复:  <color=#925858>" + (int)(PlayerTable.Instance.maxHp * 0.15f) + " </color>";
-        atkText.text = "攻击:  <color=#925858>" + PlayerTable.Instance.atkValue + " </color>";
-        defText.text = "防御:  <color=#925858>" + PlayerTable.Instance.def + " </color>";
-        runSpeedText.text = "移动速度:  <color=#925858>" + PlayerTable.Instance.runSpeed + " </color>";
+        hpText.text = "生命:  <color=#925858>" + LevelMgr.Instance.playerTable.hp + " </color>";
+        hpReceiveText.text = "生命恢复:  <color=#925858>" + (int)(LevelMgr.Instance.playerTable.maxHp * 0.15f) + " </color>";
+        atkText.text = "攻击:  <color=#925858>" + LevelMgr.Instance.playerTable.atkValue + " </color>";
+        defText.text = "防御:  <color=#925858>" + LevelMgr.Instance.playerTable.def + " </color>";
+        runSpeedText.text = "移动速度:  <color=#925858>" + LevelMgr.Instance.playerTable.runSpeed + " </color>";
         criticalRateText.text = "暴击:  <color=#925858>" + PropData.addCritRate * 100 + " %</color>";
 
         K_AtkText.text = "金攻:  <color=#925858>" + 0 + "</color>";
@@ -81,8 +81,8 @@ public class RoleInfoPanel : MonoBehaviour
         T_DefText.text = "土抗:  <color=#925858>" + 0 + "</color>";
 
         powerText.text = "战斗力:  <b> " +
-            (int)(PlayerTable.Instance.maxHp * 0.7f
-            + PlayerTable.Instance.atkValue * 0.9f
-            + PlayerTable.Instance.def * 1) + "</b>";
+            (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f
+            + LevelMgr.Instance.playerTable.atkValue * 0.9f
+            + LevelMgr.Instance.playerTable.def * 1) + "</b>";
     }
 }

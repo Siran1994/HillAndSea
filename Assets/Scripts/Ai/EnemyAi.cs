@@ -54,7 +54,8 @@ public class EnemyAi : BaseAi
     float[] scales = { 1f, 1.1f, 1.2f };
     public void InitData(Vector3 pos, LordEnemyInfo enemyInfo = null)
     {
-        currentEnemyInfo = EnemyTable.Instance.GetEnemyInfo(enemyType);
+        var info = LevelMgr.Instance.GetSceneInfo();
+        currentEnemyInfo = info.GetEnemyInfo(enemyType);
         scale = scales[Random.Range(0, scales.Length)];
         if (enemyType == EnemyType.巨鲲 || enemyType == EnemyType.九尾 || enemyType == EnemyType.刑天 || enemyType == EnemyType.人参果树精)
             scale = 1;
@@ -82,17 +83,17 @@ public class EnemyAi : BaseAi
         #region 吃鸡模式
         if (GameManager.Instance.isGodWarMode == true)
         {
-            scale = GDModeData.Instance.EnemyVolumeCount;
+            scale = DataManager.Instance.gDModeData.EnemyVolumeCount;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
             currentEnemyInfo.lv = 0;
-            currentEnemyInfo.hp = GDModeData.Instance.m_Hp;
-            currentEnemyInfo.maxHp = GDModeData.Instance.m_MaxHp;
-            currentEnemyInfo.atkValue = GDModeData.Instance.m_Atk;            
-            walkSpeed = GDModeData.Instance.walkSpeed;
-            runSpeed = GDModeData.Instance.MonsterRunSpeed;
-            currentEnemyInfo.territorialLimits = GDModeData.Instance.EnemyLordCircle;
-            currentEnemyInfo.safeDistance = GDModeData.Instance.EnemyLordCircle;
-            currentEnemyInfo.atkDis = GDModeData.Instance.EnemyAtkDis;
+            currentEnemyInfo.hp = DataManager.Instance.gDModeData.m_Hp;
+            currentEnemyInfo.maxHp = DataManager.Instance.gDModeData.m_MaxHp;
+            currentEnemyInfo.atkValue = DataManager.Instance.gDModeData.m_Atk;            
+            walkSpeed = DataManager.Instance.gDModeData.walkSpeed;
+            runSpeed = DataManager.Instance.gDModeData.MonsterRunSpeed;
+            currentEnemyInfo.territorialLimits = DataManager.Instance.gDModeData.EnemyLordCircle;
+            currentEnemyInfo.safeDistance = DataManager.Instance.gDModeData.EnemyLordCircle;
+            currentEnemyInfo.atkDis = DataManager.Instance.gDModeData.EnemyAtkDis;
             if (enemyType == EnemyType.刑天)
             {
                 currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
@@ -126,7 +127,7 @@ public class EnemyAi : BaseAi
             currentEnemyInfo.maxHp = currentEnemyInfo.hp;
         }
 
-        hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.aiName);
+        hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.enemyType.ToString());
         isDying = false;       
         transform.localScale *= scale;
         currentEnemyInfo.atkDis *= scale + .1f;
@@ -608,13 +609,13 @@ public class EnemyAi : BaseAi
         PlaySound(atk);
         if (GetDistanceWithTarget(DisUnit.CM, player)<= currentEnemyInfo.atkDis /*&& CheckTargetIsForword(player.transform.position, false)*/)
         {            
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+            GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                    PlayerCtrl.Instance.PlayerModel.GetComponent<PlayerModelCtrl>().AtkPos.position,
                    Quaternion.identity);
           
             var damage = HUDText.Instance.DamageCounter
-                (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : (int)currentEnemyInfo.atkValue,
-                GameManager.Instance.isGodWarMode ? GDModeData.Instance.Def : PlayerTable.Instance.def,
+                (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : (int)currentEnemyInfo.atkValue,
+                GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Def : LevelMgr.Instance.playerTable.def,
                 ArmorType.普攻,
                 ArmorType.普攻,
                 false,
@@ -916,7 +917,7 @@ public class EnemyAi : BaseAi
     }
     void AutoReceive()//自动恢复
     {
-        UpdateEnemyHp(-currentEnemyInfo.maxHp * OtherSetting.Instance.EnemyReceiveRate);       
+        UpdateEnemyHp(-currentEnemyInfo.maxHp * DataManager.Instance.otherSetting.EnemyReceiveRate);       
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");

@@ -35,9 +35,9 @@ public class HatchItem : MonoBehaviour
         {
             if (PlayerPrefs.GetInt("CurrentBtnIndex") == btnIndex)
             {
-                EggIcon.sprite = EggTable.Instance.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].EggIcon;
+                EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].EggIcon;
                 EggIcon.gameObject.SetActive(true);
-                EggIcon.gameObject.name = EggTable.Instance.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].name;
+                EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].name;
                 EggSelectBtn.enabled = false;
                 if (CheckTime())
                 {
@@ -87,9 +87,9 @@ public class HatchItem : MonoBehaviour
                 //存储玩家操作时的时间
                 PlayerPrefs.SetInt("ExitTime", GetTimeStampSecond());              
 
-                EggIcon.sprite = EggTable.Instance.eggInfos[index].EggIcon;
+                EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[index].EggIcon;
                 EggIcon.gameObject.SetActive(true);
-                EggIcon.gameObject.name = EggTable.Instance.eggInfos[index].name;
+                EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[index].name;
 
                 EggSelectBtn.enabled = false;
                 ConfirmInfo.text = "快速孵化";
@@ -100,7 +100,7 @@ public class HatchItem : MonoBehaviour
                 if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
                     t = 1;
                 else
-                    t = EggTable.Instance.eggInfos[index].hatchTime;
+                    t = DataManager.Instance.eggTable.eggInfos[index].hatchTime;
 
                 tween = DOTween.To(() => t, x => t = x, 0, t)
                         .SetEase(Ease.Linear)
@@ -202,13 +202,13 @@ public class HatchItem : MonoBehaviour
             switch (btnIndex)
             {
                 case 1:
-                    if (PlayerTable.Instance.lv >= 20 || PlayerPrefs.GetInt("HatchBtn_1", 0) != 0)
+                    if (LevelMgr.Instance.playerTable.lv >= 20 || PlayerPrefs.GetInt("HatchBtn_1", 0) != 0)
                         AdUnLock.gameObject.SetActive(false);
                     else
                         AdUnLock.gameObject.SetActive(true);
                     break;
                 case 2:
-                    if (PlayerTable.Instance.lv >= 40 || PlayerPrefs.GetInt("HatchBtn_2", 0) != 0)
+                    if (LevelMgr.Instance.playerTable.lv >= 40 || PlayerPrefs.GetInt("HatchBtn_2", 0) != 0)
                         AdUnLock.gameObject.SetActive(false);
                     else
                         AdUnLock.gameObject.SetActive(true);
@@ -219,7 +219,7 @@ public class HatchItem : MonoBehaviour
 
     public bool CheckTime()
     {
-        if ((GetTimeStampSecond() - PlayerPrefs.GetInt("ExitTime")) * 60 > EggTable.Instance.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].hatchTime)
+        if ((GetTimeStampSecond() - PlayerPrefs.GetInt("ExitTime")) * 60 > DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].hatchTime)
             return true;
         else
             return false;

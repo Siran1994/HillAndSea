@@ -5,20 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Create OtherSetting", fileName = "OtherSetting")]
 [Serializable]
 public class OtherSetting : ScriptableObject
-{
-    private static OtherSetting instance;
-    public static OtherSetting Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                OtherSetting OtherSetting = (OtherSetting)Resources.Load("OtherSetting");
-                instance = OtherSetting;
-            }
-            return instance;
-        }
-    }
+{    
     [Header("BoardKey")]
     public string BoardKey = "abcdefghijk";
     [Header("相机视野范围")]
@@ -62,11 +49,7 @@ public class OtherSetting : ScriptableObject
     [Header("巨鲲副本刷新时间")]
     public int KunRefreshTime = 360;
     [Header("九尾副本刷新时间")]
-    public int FoxRefreshTime = 420;
-    [Header("音乐音量")]
-    public float BgmVolume = 0.7f;
-    [Header("音效音量")]
-    public float SoundVolume = 0.5f;
+    public int FoxRefreshTime = 420;   
     [Header("背景故事")]
     public string[] Stories;
     [Header("提示语")]

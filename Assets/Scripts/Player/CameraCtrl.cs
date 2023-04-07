@@ -44,18 +44,18 @@ public class CameraCtrl : MonoBehaviour
     {
         CameraAdjust();
 
-        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", OtherSetting.Instance.CameraDis);
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", LevelMgr.Instance.playerTable.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", LevelMgr.Instance.playerTable.cameraHight);
+        VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", DataManager.Instance.otherSetting.CameraDis);
 
         #region ³Ô¼¦Ä£Ê½
         Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
         {
             if (isGDMode)
             {
-                Follow.CameraDistance = GDModeData.Instance.CameDis;
-                Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
-                Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
+                Follow.CameraDistance = DataManager.Instance.gDModeData.CameDis;
+                Follow.ShoulderOffset.y = DataManager.Instance.gDModeData.ShoulderOffset;
+                Arm.m_TrackedObjectOffset.y = DataManager.Instance.gDModeData.ArmOffset;
                 VirtualCamera.m_Lens.FarClipPlane = 200f;
             }
             else
@@ -69,11 +69,11 @@ public class CameraCtrl : MonoBehaviour
 
     public void CameraAdjust()
     {
-        Follow.CameraDistance = PlayerTable.Instance.cameraDis;
-        Follow.ShoulderOffset.y = PlayerTable.Instance.cameraHight;
-        Arm.m_TrackedObjectOffset.y = PlayerTable.Instance.cameraOffset;
-        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        Follow.CameraDistance = LevelMgr.Instance.playerTable.cameraDis;
+        Follow.ShoulderOffset.y = LevelMgr.Instance.playerTable.cameraHight;
+        Arm.m_TrackedObjectOffset.y = LevelMgr.Instance.playerTable.cameraOffset;
+        Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", LevelMgr.Instance.playerTable.cameraDis);
+        Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", LevelMgr.Instance.playerTable.cameraHight);
     }
     private void LateUpdate()
     {

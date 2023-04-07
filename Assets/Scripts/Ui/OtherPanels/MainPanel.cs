@@ -28,7 +28,7 @@ public class MainPanel : MonoBehaviour
         HatchProgress.fillAmount = 0;
         tips.text = "当前孵化进度:0%";
         HatchProgress.transform.parent.gameObject.SetActive(true);       
-        HatchProgress.DOFillAmount(1, OtherSetting.Instance.HatchTime)
+        HatchProgress.DOFillAmount(1, DataManager.Instance.otherSetting.HatchTime)
             .OnUpdate(delegate
             {
                 tips.text = "当前孵化进度:" + (int)(HatchProgress.fillAmount * 100) + " %";

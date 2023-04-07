@@ -59,8 +59,8 @@ public class PlayerModelCtrl : MonoBehaviour
         else
         {
             float _atkRange;
-            if (PlayerTable.Instance.lv >= 60)
-                _atkRange = AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.01f) + addArea;
+            if (LevelMgr.Instance.playerTable.lv >= 60)
+                _atkRange = AtkRadius * (1 + (LevelMgr.Instance.playerTable.lv - 60) * 0.01f) + addArea;
             else
                 _atkRange = AtkRadius;
 
@@ -96,9 +96,9 @@ public class PlayerModelCtrl : MonoBehaviour
                             {
                                 isIn = false;
                                 isCanEat = false;
-                                Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 80 * Random.Range(0.8f, 1.2f)));
+                                Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
                             });
-                            DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统   
+                            DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.otherSetting.EggrateList);//蛋掉落系统   
                             break;
                         case "Enemy":
                             var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
@@ -143,9 +143,9 @@ public class PlayerModelCtrl : MonoBehaviour
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     TimeManager.Instance.DelayCallBack(0.5f, delegate
                                     {
-                                        CameraCtrl.Instance.Follow.CameraDistance = GDModeData.Instance.CameDis;
-                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = GDModeData.Instance.ShoulderOffset;
-                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = GDModeData.Instance.ArmOffset;
+                                        CameraCtrl.Instance.Follow.CameraDistance = DataManager.Instance.gDModeData.CameDis;
+                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = DataManager.Instance.gDModeData.ShoulderOffset;
+                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = DataManager.Instance.gDModeData.ArmOffset;
                                     });
                                     break;
                             }
@@ -189,9 +189,9 @@ public class PlayerModelCtrl : MonoBehaviour
     public void AttackOverEvent()//玩家攻击结束
     {       
         if (GameManager.Instance.isGodWarMode)
-            PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
+            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed;
         else
-            PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
+            PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
 
         TimeManager.Instance.DelayCallBack(0.5f, delegate { MuteEffect(); });
     }
@@ -203,9 +203,9 @@ public class PlayerModelCtrl : MonoBehaviour
     public void HurtAnimOverEvent()//玩家受击结束
     {
         if (GameManager.Instance.isGodWarMode)
-            PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
+            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed;
         else
-            PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
+            PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
     }
     public void PlayRunSound()
     {
@@ -228,7 +228,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
                 CurrentTrap.count -= 1;
                 PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
-                CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);
+                CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / DataManager.Instance.otherSetting.DragonFootCount);
                 HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                 if (CurrentTrap.count <= 0)
                 {
@@ -236,13 +236,13 @@ public class PlayerModelCtrl : MonoBehaviour
 
                     Destroy(colliders[0].gameObject);
                     //获取金币
-                    Messenger.Broadcast("UpdateCoin", PlayerTable.Instance.lv * 5 + 30);
+                    Messenger.Broadcast("UpdateCoin", LevelMgr.Instance.playerTable.lv * 5 + 30);
 
-                    Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 80 * Random.Range(0.8f, 1.2f)));
+                    Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
 
-                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统  
+                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.otherSetting.EggrateList);//蛋掉落系统  
                     
-                    PlayerPrefs.SetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);
+                    PlayerPrefs.SetInt("DragonFootCount", DataManager.Instance.otherSetting.DragonFootCount);
                 }                   
             }
         }
@@ -280,7 +280,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 else
                 {                
                     CurrentEgg.count -= 1;
-                    CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / OtherSetting.Instance.EggMaxCount);
+                    CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.otherSetting.EggMaxCount);
                     HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                     if (CurrentEgg.count <= 0)
                     {
@@ -308,9 +308,9 @@ public class PlayerModelCtrl : MonoBehaviour
                
                 bool isBigHit = HUDText.isBigHit();
                 var damage = HUDText.Instance.DamageCounter
-                    (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue,
-                    tmpEnemyAi.currentEnemyInfo.def,
-                    PlayerTable.Instance.armorType,
+                    (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : LevelMgr.Instance.playerTable.atkValue,
+                    /*tmpEnemyAi.currentEnemyInfo.def*/0,
+                    LevelMgr.Instance.playerTable.armorType,
                     tmpEnemyAi.currentEnemyInfo.armorType,
                     isBigHit,
                     1,
@@ -351,9 +351,9 @@ public class PlayerModelCtrl : MonoBehaviour
                   
                     bool isBigHit = HUDText.isBigHit();
                     var damage = HUDText.Instance.DamageCounter
-                        (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue,
-                        tmpBossAI.currentEnemyInfo.def,
-                        PlayerTable.Instance.armorType,
+                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : LevelMgr.Instance.playerTable.atkValue,
+                        /*tmpBossAI.currentEnemyInfo.def*/0,
+                        LevelMgr.Instance.playerTable.armorType,
                         tmpBossAI.currentEnemyInfo.armorType,
                        isBigHit,
                         1,
@@ -386,7 +386,7 @@ public class PlayerModelCtrl : MonoBehaviour
             enemyInfo.enemyType == EnemyType.刑天 ||
             enemyInfo.enemyType == EnemyType.人参果树精)
             return;
-        var CoinEffect = Instantiate(EffectTable.Instance.GetEffect(16));
+        var CoinEffect = Instantiate(DataManager.Instance.effectTable.GetEffect(16));
         CoinEffect.transform.position = currentPos + Vector3.up;
         CoinEffect.AddComponent<FlyToPlayer>();
         //金币公式  
@@ -404,13 +404,13 @@ public class PlayerModelCtrl : MonoBehaviour
         PlayerCtrl.Instance.RunSpeed = 0;
         if (GameManager.Instance.isGodWarMode)
         {
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, GDModeData.Instance.runSpeed, interval * 2f)
-            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed; });
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, DataManager.Instance.gDModeData.runSpeed, interval * 2f)
+            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed; });
         }
         else
         {
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, PlayerTable.Instance.runSpeed, interval * 2f)
-           .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed; });
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, LevelMgr.Instance.playerTable.runSpeed, interval * 2f)
+           .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed; });
         }       
     }
     #endregion
@@ -563,7 +563,7 @@ public class PlayerModelCtrl : MonoBehaviour
         if (clip != null && audioSource != null)
         {
             if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
-                audioSource.volume = OtherSetting.Instance.SoundVolume;
+                audioSource.volume = 0.5f;
             else
                 audioSource.volume = 0;
             if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
@@ -597,15 +597,15 @@ public class PlayerModelCtrl : MonoBehaviour
         PlaySound(audioHits[Random.Range(0, 3)]);//攻击音效
         SpeedChangeAni(0.5f);//减速
         FrameFrozen(1f);//顿帧
-        Instantiate(EffectTable.Instance.GetEffect(0), AtkPos.position, Quaternion.identity);//攻击出血特效
+        Instantiate(DataManager.Instance.effectTable.GetEffect(0), AtkPos.position, Quaternion.identity);//攻击出血特效
         chaseTarget = target;//转向目标
         isFocusEnemy = true;//开始转向
         CameraPlay.EarthQuakeShake(0.25f, 20, 0.9f);//震屏
     }
     public void OnDrawGizmos()//攻击范围渲染
     {
-        if (PlayerTable.Instance.lv >= 60)
-            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (PlayerTable.Instance.lv - 60) * 0.01f) + addArea);
+        if (LevelMgr.Instance.playerTable.lv >= 60)
+            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (LevelMgr.Instance.playerTable.lv - 60) * 0.01f) + addArea);
         else
             Gizmos.DrawWireSphere(AtkPos.position, AtkRadius + addArea);
     }

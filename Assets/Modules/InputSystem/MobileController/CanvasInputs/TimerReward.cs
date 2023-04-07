@@ -85,27 +85,27 @@ public class TimerReward : MonoBehaviour
                 switch (EggText.text)
                 {
                     case "熔岩蛋":
-                        EggTable.Instance.SetEggCount("熔岩蛋", 1);
+                        DataManager.Instance.eggTable.SetEggCount("熔岩蛋", 1);
                         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,3> <color=#ffffff>熔岩蛋x1</color>!");
                         break;
                     case "玄冥蛋":
-                        EggTable.Instance.SetEggCount("玄冥蛋", 1);
+                        DataManager.Instance.eggTable.SetEggCount("玄冥蛋", 1);
                         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,4> <color=#3073cf>玄冥蛋x1</color>!");
                         break;
                     case "鳞甲蛋":
-                        EggTable.Instance.SetEggCount("鳞甲蛋", 1);
+                        DataManager.Instance.eggTable.SetEggCount("鳞甲蛋", 1);
                         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,5> <color=#be30cf>鳞甲蛋x1</color>!");
                         break;
                     case "火龙蛋":
-                        EggTable.Instance.SetEggCount("火龙蛋", 1);
+                        DataManager.Instance.eggTable.SetEggCount("火龙蛋", 1);
                         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,6> <color=#e3a31b>火龙蛋x1</color>!");
                         break;
                     case "碧炎蛋":
-                        EggTable.Instance.SetEggCount("碧炎蛋", 1);
+                        DataManager.Instance.eggTable.SetEggCount("碧炎蛋", 1);
                         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,7> <color=#e3a31b>碧炎蛋x1</color>!");
                         break;
                     case "结晶蛋":
-                        EggTable.Instance.SetEggCount("结晶蛋", 1);
+                        DataManager.Instance.eggTable.SetEggCount("结晶蛋", 1);
                         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,8> <color=#e3a31b>结晶蛋x1</color>!");
                         break;
                 }
@@ -150,41 +150,41 @@ public class TimerReward : MonoBehaviour
     }
     void UpdateRewardList()
     {
-        ExpText.text = (PlayerTable.Instance.lv * 80).ToString();
-        CoinText.text = (PlayerTable.Instance.lv * 90).ToString();
+        ExpText.text = (LevelMgr.Instance.playerTable.lv * 80).ToString();
+        CoinText.text = (LevelMgr.Instance.playerTable.lv * 90).ToString();
 
-        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 10)
+        if (LevelMgr.Instance.playerTable.lv >= 1 && LevelMgr.Instance.playerTable.lv <= 10)
         {
-            EggIcon.sprite = EggTable.Instance.GetEggInfo(EggType.熔岩蛋).EggSmallIcon;
+            EggIcon.sprite = DataManager.Instance.eggTable.GetEggInfo(EggType.熔岩蛋).EggSmallIcon;
             EggText.text = "熔岩蛋";
         }
-        if (PlayerTable.Instance.lv >= 11 && PlayerTable.Instance.lv <= 20)
+        if (LevelMgr.Instance.playerTable.lv >= 11 && LevelMgr.Instance.playerTable.lv <= 20)
         {
-            EggIcon.sprite = EggTable.Instance.GetEggInfo(EggType.玄冥蛋).EggSmallIcon;
+            EggIcon.sprite = DataManager.Instance.eggTable.GetEggInfo(EggType.玄冥蛋).EggSmallIcon;
             EggText.text = "玄冥蛋";
         }
-        if (PlayerTable.Instance.lv >= 21 && PlayerTable.Instance.lv <= 30)
+        if (LevelMgr.Instance.playerTable.lv >= 21 && LevelMgr.Instance.playerTable.lv <= 30)
         {
-            EggIcon.sprite = EggTable.Instance.GetEggInfo(EggType.鳞甲蛋).EggSmallIcon;
+            EggIcon.sprite = DataManager.Instance.eggTable.GetEggInfo(EggType.鳞甲蛋).EggSmallIcon;
             EggText.text = "鳞甲蛋";
         }
-        if (PlayerTable.Instance.lv >= 31 && PlayerTable.Instance.lv <= 40)
+        if (LevelMgr.Instance.playerTable.lv >= 31 && LevelMgr.Instance.playerTable.lv <= 40)
         {
-            EggIcon.sprite = EggTable.Instance.GetEggInfo(EggType.火龙蛋).EggSmallIcon;
+            EggIcon.sprite = DataManager.Instance.eggTable.GetEggInfo(EggType.火龙蛋).EggSmallIcon;
             EggText.text = "火龙蛋";
         }
-        if (PlayerTable.Instance.lv >= 41 && PlayerTable.Instance.lv <= 50)
+        if (LevelMgr.Instance.playerTable.lv >= 41 && LevelMgr.Instance.playerTable.lv <= 50)
         {
-            EggIcon.sprite = EggTable.Instance.GetEggInfo(EggType.碧炎蛋).EggSmallIcon;
+            EggIcon.sprite = DataManager.Instance.eggTable.GetEggInfo(EggType.碧炎蛋).EggSmallIcon;
             EggText.text = "碧炎蛋";
         }
-        if (PlayerTable.Instance.lv >= 51)
+        if (LevelMgr.Instance.playerTable.lv >= 51)
         {
-            EggIcon.sprite = EggTable.Instance.GetEggInfo(EggType.结晶蛋).EggSmallIcon;
+            EggIcon.sprite = DataManager.Instance.eggTable.GetEggInfo(EggType.结晶蛋).EggSmallIcon;
             EggText.text = "结晶蛋";
         }
 
-        AdExpText.text = (PlayerTable.Instance.lv * 170).ToString();
-        AdCoinText.text = (PlayerTable.Instance.lv * 180).ToString();
+        AdExpText.text = (LevelMgr.Instance.playerTable.lv * 170).ToString();
+        AdCoinText.text = (LevelMgr.Instance.playerTable.lv * 180).ToString();
     }
 }

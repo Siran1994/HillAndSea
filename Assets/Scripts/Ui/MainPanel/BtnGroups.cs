@@ -62,7 +62,7 @@ public class BtnGroups : MonoBehaviour
             });
         });
         //技能检测
-        if (PlayerTable.Instance.lv >= 10 && PlayerTable.Instance.stateType != StateType.幼兽)
+        if (LevelMgr.Instance.playerTable.lv >= 10 && LevelMgr.Instance.playerTable.stateType != StateType.幼兽)
             SkillSelectBtn.gameObject.SetActive(true);
         else
             SkillSelectBtn.gameObject.SetActive(false);
@@ -88,7 +88,7 @@ public class BtnGroups : MonoBehaviour
             BagBtn.gameObject.SetActive(true);
             BookBtn.gameObject.SetActive(true);
         }
-        CheckGDAndSky(PlayerTable.Instance.lv);
+        CheckGDAndSky(LevelMgr.Instance.playerTable.lv);
     }
     //临时需求
     public void CheckGDAndSky(int lv)
@@ -206,7 +206,7 @@ public class BtnGroups : MonoBehaviour
             ExpUpBtn.enabled = false;
             PlayerCtrl.Instance.isGod = false;
             TipManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
-            GamePanel.rate = OtherSetting.Instance.ExpRate;
+            GamePanel.rate = DataManager.Instance.otherSetting.ExpRate;
             IDisposable intervalDisposable =  Observable.Interval(TimeSpan.FromSeconds(1))
             .Subscribe(_ =>
             {

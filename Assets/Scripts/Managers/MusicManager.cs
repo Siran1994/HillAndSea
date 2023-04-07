@@ -8,38 +8,38 @@ public class MusicManager : MonoSigleton<MusicManager>
     {
         base.Awake();
     }
-    private void Start()
+    public void Start()
     {
         if (PlayerPrefs.GetInt("MusicMute",0) == 0)
-            audioSource[0].volume = OtherSetting.Instance.BgmVolume;
+            audioSource[0].volume = 0.7f;
         else
             audioSource[0].volume = 0;
 
         if (PlayerPrefs.GetInt("SoundMute",0) == 0)
-            audioSource[1].volume = OtherSetting.Instance.SoundVolume;
+            audioSource[1].volume = 0.5f;
         else
-            audioSource[1].volume = 0;
+            audioSource[1].volume = 0;      
     }
-    public void PlayMusic(int _Ac, int _As = 0, float _vol = 0.5f, bool IsLoop = true)//播放背景音乐
+    public void PlayMusic(int _Ac, float _vol = 0.5f, bool IsLoop = true)//播放背景音乐
     {
-        if (Instance == null || audioSource[_As] == null || bgMusics[_Ac] == null)
+        if (Instance == null || audioSource[0] == null || bgMusics[_Ac] == null)
             return;
         if (PlayerPrefs.GetInt("MusicMute", 0) == 1)
-            return;        
-        audioSource[_As].clip = bgMusics[_Ac];
-        audioSource[_As].loop = IsLoop;
-        audioSource[_As].volume = OtherSetting.Instance.BgmVolume;
-        audioSource[_As].Play();
+            return;
+        audioSource[0].clip = bgMusics[_Ac];
+        audioSource[0].loop = IsLoop;
+        audioSource[0].volume = 0.7f;
+        audioSource[0].Play();
     }
-    public void PlaySound(int _Ac, int _As = 1, float _vol = 1f, bool IsLoop = false)//播放音效
+    public void PlaySound(int _Ac, float _vol = 1f, bool IsLoop = false)//播放音效
     {
-        if (Instance == null || audioSource[_As] == null || sounds[_Ac] == null)
+        if (Instance == null || audioSource[1] == null || sounds[_Ac] == null)
             return;
         if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
             return;
-        audioSource[_As].clip = sounds[_Ac];
-        audioSource[_As].loop = IsLoop;
-        audioSource[_As].volume = OtherSetting.Instance.SoundVolume;
-        audioSource[_As].Play();
+        audioSource[1].clip = sounds[_Ac];
+        audioSource[1].loop = IsLoop;
+        audioSource[1].volume = 0.5f;
+        audioSource[1].Play();
     }
 }

@@ -52,9 +52,9 @@ public class SettingPanel : MonoBehaviour
 
             if (SceneManager.GetActiveScene().buildIndex != 1)
             {               
-                CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-                CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", OtherSetting.Instance.CameraDis);
+                CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", LevelMgr.Instance.playerTable.cameraDis);
+                CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", LevelMgr.Instance.playerTable.cameraHight);
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", DataManager.Instance.otherSetting.CameraDis);
                 TipManager.Instance.ShowMissonTips("设置已保存!");
             }           
         });
@@ -100,8 +100,8 @@ public class SettingPanel : MonoBehaviour
             Application.targetFrameRate = 30;
         }           
         Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 3);
-        Distance.value = PlayerPrefs.GetFloat("Distance", PlayerTable.Instance.cameraDis);
-        Hight.value = PlayerPrefs.GetFloat("Hight", PlayerTable.Instance.cameraHight);
+        Distance.value = PlayerPrefs.GetFloat("Distance", LevelMgr.Instance.playerTable.cameraDis);
+        Hight.value = PlayerPrefs.GetFloat("Hight", LevelMgr.Instance.playerTable.cameraHight);
         View.value = PlayerPrefs.GetFloat("View", 100);
         if (SceneManager.GetActiveScene().buildIndex != 1)
         {

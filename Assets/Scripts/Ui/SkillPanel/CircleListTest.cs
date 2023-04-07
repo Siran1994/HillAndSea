@@ -68,7 +68,7 @@ public class CircleListTest : MonoBehaviour
             }
             if (skillItem.skillName.text == "潮汐旋击")
             {
-                if (PlayerTable.Instance.monsterId == MonsterId.玄武)
+                if (LevelMgr.Instance.playerTable.monsterId == MonsterId.玄武)
                 {
                     skillItem.EquipBtnText.text = "装备";
                     skillItem.EquipBtnImg.sprite = skillItem.Equip;
@@ -127,7 +127,7 @@ public class CircleListTest : MonoBehaviour
             }
             if (TmpRectList[i].skillName.text == "潮汐旋击")
             {
-                if (PlayerTable.Instance.monsterId == MonsterId.玄武)
+                if (LevelMgr.Instance.playerTable.monsterId == MonsterId.玄武)
                 {
                     TmpRectList[i].EquipBtnText.text = "装备";
                     TmpRectList[i].EquipBtnImg.sprite = TmpRectList[i].Equip;

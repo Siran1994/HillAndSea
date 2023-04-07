@@ -42,16 +42,15 @@ public class CallOfSmallTree : MonoBehaviour
         switch (index)
         {
             case 0:
-                ai.currentEnemyInfo.aiName = "人参果·鲁莽";                
+                ai.hpPanel.InitData(ai.currentEnemyInfo.lv, "人参果·鲁莽");                         
                 break;
             case 1:
-                ai.currentEnemyInfo.aiName = "人参果·勇敢";
+                ai.hpPanel.InitData(ai.currentEnemyInfo.lv, "人参果·勇敢");             
                 break;
             case 2:
-                ai.currentEnemyInfo.aiName = "人参果·胆小";
+                ai.hpPanel.InitData(ai.currentEnemyInfo.lv, "人参果·胆小");
                 break;
-        }
-        ai.hpPanel.InitData(ai.currentEnemyInfo.lv, ai.currentEnemyInfo.aiName);
+        }       
         Count += 1;
         Debug.Log("当前树精数量" + Count);
     }

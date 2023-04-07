@@ -24,7 +24,7 @@ public class PropSelectPanel : MonoBehaviour
         SelectBtn1.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= propItems[1].price)
+            if (LevelMgr.Instance.playerTable.coin >= propItems[1].price)
             {                
                 Messenger.Broadcast("UpdateCoin", -propItems[1].price);                
                 addProp(propCardTable.RareCardPool, propItems[1].index);
@@ -41,7 +41,7 @@ public class PropSelectPanel : MonoBehaviour
         SelectBtn2.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(28);
-            if (PlayerTable.Instance.coin >= propItems[2].price)
+            if (LevelMgr.Instance.playerTable.coin >= propItems[2].price)
             {               
                 Messenger.Broadcast("UpdateCoin", -propItems[2].price);                
                 addProp(propCardTable.BestCardPool, propItems[2].index);
@@ -71,14 +71,14 @@ public class PropSelectPanel : MonoBehaviour
         gameObject.SetActive(true);
 
         if (count != 0)
-            PlayerTable.Instance.lv = count;
+            LevelMgr.Instance.playerTable.lv = count;
         else
-            PlayerTable.Instance.lv += 1;
+            LevelMgr.Instance.playerTable.lv += 1;
 
-        PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);
+        LevelMgr.Instance.playerTable.LvUp(LevelMgr.Instance.playerTable.lv);
         Messenger.Broadcast("UpDatePlayerInfo");
         //进化条件检测触发
-        if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))
+        if (LevelMgr.Instance.playerTable.IsCanBig(LevelMgr.Instance.playerTable.lv))
             Messenger.Broadcast("CanBigUp");
     }
     public void DisPlayPropInfo()
@@ -124,15 +124,15 @@ public class PropSelectPanel : MonoBehaviour
         Debug.Log("当前暴击伤害加成:" + PropData.addCritDam);
 
         //攻击公式                                          //怪物独立属性                                        //卡牌属性  //怪物固定属性
-        PlayerTable.Instance.atkValue = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).atk + PropData.addAtk + 0;
+        LevelMgr.Instance.playerTable.atkValue = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).atk + PropData.addAtk + 0;
 
         //防御公式                                         //怪物独立属性                                        //卡牌属性
-        PlayerTable.Instance.def = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).def + PropData.addDef + 0;
+        LevelMgr.Instance.playerTable.def = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).def + PropData.addDef + 0;
 
         //血量上限公式                                     //怪物独立属性                                          //卡牌属性
-        PlayerTable.Instance.maxHp = PlayerTable.Instance.GetLvDataByMonsterId(PlayerTable.Instance.lv).hp + PropData.addHpMax + 0;
+        LevelMgr.Instance.playerTable.maxHp = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).hp + PropData.addHpMax + 0;
 
-        PlayerPrefs.SetInt("TarPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
+        PlayerPrefs.SetInt("TarPower", (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f + LevelMgr.Instance.playerTable.atkValue * 0.9f + LevelMgr.Instance.playerTable.def * 1));
         Messenger.Broadcast("UpDatePlayerInfo");//更新玩家信息 
     }
     public void ShowSelectUi(int index)
@@ -156,7 +156,7 @@ public class PropSelectPanel : MonoBehaviour
         InitPropItem();        
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-        if (PlayerTable.Instance.lv > 5 && ADManager._instance.isNotTapTap)
+        if (LevelMgr.Instance.playerTable.lv > 5 && ADManager._instance.isNotTapTap)
         {
             ADManager._instance.showInsertDelay(0.8f, 2);
         }
@@ -191,17 +191,17 @@ public class PropSelectPanel : MonoBehaviour
     {
         Debug.Log("卡牌记得修改!!!!!!!!!!!!!!!!");
         int index = 0;
-        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 9)
+        if (LevelMgr.Instance.playerTable.lv >= 1 && LevelMgr.Instance.playerTable.lv <= 9)
             index = 0;
-        if (PlayerTable.Instance.lv >= 10 && PlayerTable.Instance.lv <= 19)
+        if (LevelMgr.Instance.playerTable.lv >= 10 && LevelMgr.Instance.playerTable.lv <= 19)
             index = 1;
-        if (PlayerTable.Instance.lv >= 20 && PlayerTable.Instance.lv <= 29)
+        if (LevelMgr.Instance.playerTable.lv >= 20 && LevelMgr.Instance.playerTable.lv <= 29)
             index = 1;
-        if (PlayerTable.Instance.lv >= 30 && PlayerTable.Instance.lv <= 39)
+        if (LevelMgr.Instance.playerTable.lv >= 30 && LevelMgr.Instance.playerTable.lv <= 39)
             index = 1;
-        if (PlayerTable.Instance.lv >= 40 && PlayerTable.Instance.lv <= 49)
+        if (LevelMgr.Instance.playerTable.lv >= 40 && LevelMgr.Instance.playerTable.lv <= 49)
             index = 1;
-        if (PlayerTable.Instance.lv >= 50)
+        if (LevelMgr.Instance.playerTable.lv >= 50)
             index = 1;
         return index;
     }

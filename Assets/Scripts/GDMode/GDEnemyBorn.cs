@@ -92,7 +92,7 @@ public class GDEnemyBorn : MonoBehaviour
         MusicManager.Instance.PlayMusic(7, 0);
         BossBorn.SetActive(true);
         TipManager.Instance.SetCanvasAlpha(1);
-        MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume;
+        MusicManager.Instance.audioSource[0].volume = 0.7f;
     }
     void InitEnemy()
     {
@@ -112,25 +112,15 @@ public class GDEnemyBorn : MonoBehaviour
         }
         enemyBorn.gameObject.SetActive(false);        
     }
-    EnemyType[] enemyTypes =
-         {
-            EnemyType.ÖìÑá,
-            EnemyType.»«Ñ‘,
-            EnemyType.»ìãç,
-            EnemyType.°ÁØÌ,
-            EnemyType.Å­ÐÜ,
-            EnemyType.ÏàÁø,
-            EnemyType.÷éÄ§,
-            EnemyType.¿üÄ¾ÀÇ,
-            EnemyType.ÇîÆæ
-         };
+    
     void EnemyBorn()
     {
         if (enemyBorn.transform.childCount > 0)
             return;
         else
         {
-            enemyBorn.enemyBorn[0].enemyType = enemyTypes[Random.Range(0, enemyTypes.Length)];
+            var index = Random.Range(0, GDModeUi.Instance.gDEnemyInfos.Length);
+            enemyBorn.enemyBorn[0].enemyType = GDModeUi.Instance.gDEnemyInfos[index].enemyType;
             enemyBorn.gameObject.SetActive(true);
             enemyBorn.enemyBorn[0].count = 0;
             enemyBorn.GetComponent<SphereCollider>().enabled = false;

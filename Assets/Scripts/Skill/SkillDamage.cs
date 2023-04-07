@@ -73,9 +73,9 @@ public class SkillDamage : MonoBehaviour
                     var tmpBossAI = colliders[i].transform.GetComponent<BossAI>();
 
                     var damage = HUDText.Instance.DamageCounter
-                        (PlayerTable.Instance.atkValue,
-                        tmpBossAI.currentEnemyInfo.def,
-                        PlayerTable.Instance.armorType,
+                        (LevelMgr.Instance.playerTable.atkValue,
+                        /*tmpBossAI.currentEnemyInfo.def*/0,
+                        LevelMgr.Instance.playerTable.armorType,
                         tmpBossAI.currentEnemyInfo.armorType,
                         false,
                         rate + PropData.addSkillDamage,
@@ -87,7 +87,7 @@ public class SkillDamage : MonoBehaviour
                     if (tmpBossAI.currentEnemyInfo.hp <= 0)
                         return;
                     if (tmpBossAI.buffGo == null)//上Buff
-                        tmpBossAI.buffGo = GameManager.Instance.buffTable.SetBuff(buffType, tmpBossAI);
+                        tmpBossAI.buffGo = DataManager.Instance.buffTable.SetBuff(buffType, tmpBossAI);
                     Messenger.Broadcast("ShowEnemyInfo", tmpBossAI.currentEnemyInfo, true);
                     return;
                 }
@@ -111,12 +111,12 @@ public class SkillDamage : MonoBehaviour
                     #region 吃鸡模式
 
                     var damage = HUDText.Instance.DamageCounter
-                        (GameManager.Instance.isGodWarMode ? GDModeData.Instance.Atk : PlayerTable.Instance.atkValue,
-                        CurrentEnemy.currentEnemyInfo.def,
-                        PlayerTable.Instance.armorType,
+                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : LevelMgr.Instance.playerTable.atkValue,
+                        /*CurrentEnemy.currentEnemyInfo.def*/0,
+                        LevelMgr.Instance.playerTable.armorType,
                         CurrentEnemy.currentEnemyInfo.armorType,
                         false,
-                        GameManager.Instance.isGodWarMode ? GDModeData.Instance.SkillDamageRate : rate + PropData.addSkillDamage,
+                        GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.SkillDamageRate : rate + PropData.addSkillDamage,
                         0);
 
                     HUDText.Instance.Add("- " + damage, CurrentEnemy.transform.position, AniType.Damage, 0, armorType);
@@ -127,7 +127,7 @@ public class SkillDamage : MonoBehaviour
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
                         return;
                     if (CurrentEnemy.buffGo == null)//上Buff
-                        CurrentEnemy.buffGo = GameManager.Instance.buffTable.SetBuff(buffType, CurrentEnemy);
+                        CurrentEnemy.buffGo = DataManager.Instance.buffTable.SetBuff(buffType, CurrentEnemy);
 
                     Messenger.Broadcast("ShowEnemyInfo", CurrentEnemy.currentEnemyInfo, true);                    
                 }
@@ -165,7 +165,7 @@ public class SkillDamage : MonoBehaviour
                     else
                     {  
                         CurrentEgg.count -= 1;
-                        CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / OtherSetting.Instance.EggMaxCount);
+                        CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.otherSetting.EggMaxCount);
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.PlayShakeAni();
@@ -196,7 +196,7 @@ public class SkillDamage : MonoBehaviour
                     var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
                     CurrentTrap.count -= 1;
                     PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
-                    CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / OtherSetting.Instance.DragonFootCount);
+                    CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / DataManager.Instance.otherSetting.DragonFootCount);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     HUDText.Instance.Add("-1", colliders[0].transform.position, AniType.Damage, 0, armorType);
                     if (CurrentTrap.count <= 0)
@@ -205,13 +205,13 @@ public class SkillDamage : MonoBehaviour
                         Destroy(colliders[0].gameObject);
 
                         //获取金币
-                        Messenger.Broadcast("UpdateCoin", PlayerTable.Instance.lv * 5 + 30);
+                        Messenger.Broadcast("UpdateCoin", LevelMgr.Instance.playerTable.lv * 5 + 30);
 
-                        Messenger.Broadcast("UpdatePlayerExp", (int)(PlayerTable.Instance.lv * 80 * Random.Range(0.8f, 1.2f)));
+                        Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
 
-                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, OtherSetting.Instance.EggrateList);//蛋掉落系统  
+                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.otherSetting.EggrateList);//蛋掉落系统  
 
-                        PlayerPrefs.SetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);
+                        PlayerPrefs.SetInt("DragonFootCount", DataManager.Instance.otherSetting.DragonFootCount);
                     }
                     return;
                 }
@@ -230,16 +230,16 @@ public class SkillDamage : MonoBehaviour
             {
                 if (colliders[i].transform.CompareTag("Player"))
                 {
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+                    GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                            new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                            Quaternion.identity);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
 
                     var damage = HUDText.Instance.DamageCounter
-                       (GDModeData.Instance.b_Atk,
-                       PlayerTable.Instance.def,
+                       (DataManager.Instance.gDModeData.b_Atk,
+                       LevelMgr.Instance.playerTable.def,
                        armorType,
-                       PlayerTable.Instance.armorType,
+                       LevelMgr.Instance.playerTable.armorType,
                        false,
                        damageRate,
                        0);
@@ -247,7 +247,7 @@ public class SkillDamage : MonoBehaviour
                     PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                        GameManager.Instance.buffTable.SetBuff(buffType, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
+                        DataManager.Instance.buffTable.SetBuff(buffType, colliders[0].GetComponentInChildren<PlayerModelCtrl>());
                     return;
                 }
             }

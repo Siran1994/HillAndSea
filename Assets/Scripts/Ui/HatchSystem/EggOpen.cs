@@ -71,7 +71,7 @@ public class EggOpen : MonoBehaviour
         }
         else
         {
-            CheckType(EggTable.Instance.eggInfos[HatchSystem.Instance.EggIndex].qualityType);
+            CheckType(DataManager.Instance.eggTable.eggInfos[HatchSystem.Instance.EggIndex].qualityType);
             CameraShake.myCameraShake.ShakeCamera(0.3f, 0.1f);
             yield return new WaitForSeconds(0.5f);
             Destroy(Lootbox);

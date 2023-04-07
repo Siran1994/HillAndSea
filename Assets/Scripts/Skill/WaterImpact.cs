@@ -44,15 +44,15 @@ public class WaterImpact : MonoBehaviour
     {
         if (other.CompareTag("Player") && PlayerCtrl.Instance.isGod == false)
         {
-            GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+            GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                           new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                           Quaternion.identity);
 
             var damage = HUDText.Instance.DamageCounter
                          ((int)JuKun.Instance.bossAI.currentEnemyInfo.atkValue,
-                         PlayerTable.Instance.def,
+                         LevelMgr.Instance.playerTable.def,
                          ArmorType.Ë®,
-                         PlayerTable.Instance.armorType,
+                         LevelMgr.Instance.playerTable.armorType,
                          false,
                          1.5f,
                          0);
@@ -60,7 +60,7 @@ public class WaterImpact : MonoBehaviour
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
             if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                GameManager.Instance.buffTable.SetBuff(BuffType.±ù¶³, other.GetComponentInChildren<PlayerModelCtrl>());
+                DataManager.Instance.buffTable.SetBuff(BuffType.±ù¶³, other.GetComponentInChildren<PlayerModelCtrl>());
         }
     }
 }

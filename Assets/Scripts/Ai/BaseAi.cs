@@ -128,7 +128,7 @@ public class BaseAi : MonoBehaviour
         if (clip != null && audioSource != null)
         {
             if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
-                audioSource.volume = OtherSetting.Instance.SoundVolume;
+                audioSource.volume = 0.5f;
             else
                 audioSource.volume = 0;
             if (PlayerPrefs.GetInt("SoundMute", 0) == 1)

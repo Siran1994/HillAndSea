@@ -103,11 +103,11 @@ public class UiManager : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)
         {
-            PlayerTable.Instance.stateType = StateType.Ó×ÊÞ;
-            PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, Random.Range(0, PlayerTable.Instance.Y_Pool.Monsters.Length));
+            LevelMgr.Instance.playerTable.stateType = StateType.Ó×ÊÞ;
+            LevelMgr.Instance.playerTable.InitPlayerData(LevelMgr.Instance.playerTable.stateType, Random.Range(0, LevelMgr.Instance.playerTable.Y_Pool.Monsters.Length));
         }         
-        var PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        PlayerModel.name = PlayerTable.Instance.monsterName;
+        var PlayerModel = Instantiate(LevelMgr.Instance.playerTable.prefab, ModelNode);
+        PlayerModel.name = LevelMgr.Instance.playerTable.monsterId.ToString();
         var meshRenderer = PlayerModel.GetComponentInChildren<SkinnedMeshRenderer>();
         if (IsPlayScaleAni)
         {
@@ -147,7 +147,7 @@ public class UiManager : MonoBehaviour
     void PlayHatchSound(bool isPlay)
     {
         if (PlayerPrefs.GetInt("SoundMute", 0) == 0)
-            audioSource.volume = OtherSetting.Instance.SoundVolume;
+            audioSource.volume = 0.5f;
         else
             audioSource.volume = 0;
         if (PlayerPrefs.GetInt("SoundMute", 0) == 1)
@@ -161,13 +161,13 @@ public class UiManager : MonoBehaviour
     }
     private void SetModelSizeAndPos(GameObject PlayerModel)
     {
-        switch (PlayerTable.Instance.monsterId)
+        switch (LevelMgr.Instance.playerTable.monsterId)
         {
             case MonsterId.×¦ÍÜ:
                 PlayerModel.transform.DOScale(Vector3.one * 20f, 0.5f);
                 PlayerModel.transform.localPosition = new Vector3(1.25f, 0f, 1.34f);
                 break;
-            case MonsterId.ÏÉÑò:
+            case MonsterId.êÈÂ¹:
                 PlayerModel.transform.DOScale(Vector3.one * 5f, 0.5f);
                 PlayerModel.transform.localPosition = new Vector3(2f, 0f, 0f);
                 break;
@@ -179,7 +179,7 @@ public class UiManager : MonoBehaviour
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
                 PlayerModel.transform.localPosition = new Vector3(1.31f, 0f, 2f);
                 break;               
-            case MonsterId.ó¦Ð·:
+            case MonsterId.É½Ð·:
                 PlayerModel.transform.DOScale(Vector3.one * 4f, 0.5f);
                 PlayerModel.transform.localPosition = new Vector3(0f, -1f, 0);
                 break;
@@ -187,7 +187,7 @@ public class UiManager : MonoBehaviour
                 PlayerModel.transform.DOScale(Vector3.one * 5f, 0.5f);
                 PlayerModel.transform.localPosition = new Vector3(2f, 0f, 0f);
                 break;
-            case MonsterId.¾Þ¼×³æ:
+            case MonsterId.ä¾Ïó:
             case MonsterId.¼¦ÉßÊÞ:
             case MonsterId.¿ÖÒÏ:                
             case MonsterId.ºÀò¼:               
@@ -209,7 +209,7 @@ public class UiManager : MonoBehaviour
                 break;              
             case MonsterId.¾ÞÐ«:               
             case MonsterId.°×Ô³:               
-            case MonsterId.»ðÁú:
+            case MonsterId.Ñ×Áú:
                 PlayerModel.transform.DOScale(Vector3.one * 2f, 0.5f);
                 PlayerModel.transform.localPosition = new Vector3(0, 0f, 0f);
                 break;
@@ -235,7 +235,7 @@ public class UiManager : MonoBehaviour
             case MonsterId.»ìãç:
                 PlayerModel.transform.DOScale(Vector3.one * 4, 0.5f);
                 break;
-            case MonsterId.¾ÅÎ²:
+            case MonsterId.¾ÅÎ²ºü:
                 PlayerModel.transform.DOScale(Vector3.one, 0.5f);
                 break;                       
             case MonsterId.ÏàÁø:

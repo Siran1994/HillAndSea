@@ -15,7 +15,7 @@ public class FlyToPlayer : MonoBehaviour
         {
             isComplete = true;
             Messenger.Broadcast("PlayDisAppear");
-            var DisEffect = Instantiate(EffectTable.Instance.GetEffect(17));
+            var DisEffect = Instantiate(DataManager.Instance.effectTable.GetEffect(17));
             DisEffect.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position + Vector3.up * 2f;
             Destroy(gameObject);
         }

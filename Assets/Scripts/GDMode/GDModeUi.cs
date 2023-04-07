@@ -2,6 +2,9 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using System;
+using Random = UnityEngine.Random;
+
 public class GDModeUi : MonoBehaviour
 {
     public static GDModeUi Instance;
@@ -34,7 +37,6 @@ public class GDModeUi : MonoBehaviour
     public int atkLv = 0;
     public int hpLv = 0;
     public int defLv = 0;
-
     private void Awake()
     {
         Instance = this;
@@ -77,8 +79,8 @@ public class GDModeUi : MonoBehaviour
             }
             SurplusCountText.text = SurplusCount.ToString();
             WeedOutCountText.text = WeedOutCount.ToString();
-            ShowKillInfo("Äã", Ai.aiName);
-            ShowKillIcon(PlayerTable.Instance.headPortrait, Ai.headIcon);
+            ShowKillInfo("Äã", Ai.enemyType.ToString());
+            ShowKillIcon(LevelMgr.Instance.playerTable.headPortrait, GetCurrentEnemyIcon(Ai.enemyType));
         });
         Messenger.AddListener("ShowPropUp", (int index) => { ShowPropUp(index);});
     }
@@ -86,8 +88,8 @@ public class GDModeUi : MonoBehaviour
     {
         if (isGDMode)
         {
-            GDModeData.Instance.InitData();
-            hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
+            DataManager.Instance.gDModeData.InitData();
+            hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
             PlayerCtrl.Instance.isGod = false;
         }       
     }
@@ -95,23 +97,23 @@ public class GDModeUi : MonoBehaviour
     {
         if (GameManager.Instance.isGodWarMode)
         {
-            hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-            hpText.text = "<color=#ffffff><size=36>" + GDModeData.Instance.Hp + "</size></color>" +
-               "<color=#83b218>/" + GDModeData.Instance.MaxHp + "</color>";
+            hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
+            hpText.text = "<color=#ffffff><size=36>" + DataManager.Instance.gDModeData.Hp + "</size></color>" +
+               "<color=#83b218>/" + DataManager.Instance.gDModeData.MaxHp + "</color>";
         }       
     }
     void InitData()
     {
-        GDModeData.Instance.InitData();
+        DataManager.Instance.gDModeData.InitData();
         SurplusCount = 40;
         WeedOutCount = 0;
         SurplusCountText.text = SurplusCount.ToString();
         WeedOutCountText.text = WeedOutCount.ToString();      
         bossComing = false;
-        HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
-        hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-        hpText.text = "<color=#ffffff><size=36>" + GDModeData.Instance.Hp + "</size></color>" +
-               "<color=#83b218>/" + GDModeData.Instance.MaxHp + "</color>";
+        HeadProtrait.sprite = LevelMgr.Instance.playerTable.headPortrait;
+        hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
+        hpText.text = "<color=#ffffff><size=36>" + DataManager.Instance.gDModeData.Hp + "</size></color>" +
+               "<color=#83b218>/" + DataManager.Instance.gDModeData.MaxHp + "</color>";
         atkLv = 0;
         hpLv = 0;
         defLv = 0;
@@ -153,12 +155,12 @@ public class GDModeUi : MonoBehaviour
         {
             SurplusCount = 1;
             StopCoroutine(inits);            
-        }
-           
+        }           
         SurplusCountText.text = SurplusCount.ToString();
-        var TmpAiInfo1 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(21, 41));
-        var TmpAiInfo2 = EnemyTable.Instance.GetEnemyInfo((EnemyType)Random.Range(21, 41));
-        ShowKillInfo(TmpAiInfo1.aiName, TmpAiInfo2.aiName);  
+        var info = LevelMgr.Instance.GetSceneInfo();
+        var TmpAiInfo1 = info.GetEnemyInfo((EnemyType)Random.Range(0, info.enemyInfos.Length));
+        var TmpAiInfo2 = info.GetEnemyInfo((EnemyType)Random.Range(0, info.enemyInfos.Length));
+        ShowKillInfo(TmpAiInfo1.enemyType.ToString(), TmpAiInfo2.enemyType.ToString());  
         if (WeedOutCount >= 10 || WeedOutCount + SurplusCount <= 10)
             StopCoroutine(inits);
         else
@@ -209,5 +211,25 @@ public class GDModeUi : MonoBehaviour
                 DefUpLv.text = defLv.ToString();
                 break;
         }
-    }  
+    }   
+
+    public GDEnemyInfo[] gDEnemyInfos;
+    public Sprite GetCurrentEnemyIcon(EnemyType enemyType)
+    {
+        for (int i = 0; i < gDEnemyInfos.Length; i++)
+        {
+            if (gDEnemyInfos[i].enemyType== enemyType)
+            {
+                return gDEnemyInfos[i].EnemyIcon;
+            }
+        }
+        return gDEnemyInfos[0].EnemyIcon;
+    }
+
+}
+[Serializable]
+public struct GDEnemyInfo
+{
+    public EnemyType enemyType;
+    public Sprite EnemyIcon;
 }

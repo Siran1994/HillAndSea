@@ -46,10 +46,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 35
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 2
     count: 0
 --- !u!135 &5279568426210487568
@@ -211,13 +211,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 8
+  - enemyType: 0
     maxCount: 1
     count: 0
-  - enemyType: 9
+  - enemyType: 1
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
 --- !u!135 &7316030203798002669
@@ -279,10 +279,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 8
+  - enemyType: 0
     maxCount: 1
     count: 0
-  - enemyType: 9
+  - enemyType: 1
     maxCount: 1
     count: 0
 --- !u!135 &6146906431952334409
@@ -344,13 +344,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 8
+  - enemyType: 0
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
-  - enemyType: 11
+  - enemyType: 3
     maxCount: 1
     count: 0
 --- !u!135 &8584090247643557356
@@ -443,10 +443,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 20
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 3
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
 --- !u!135 &4993567965624046070
@@ -508,10 +508,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 1
     count: 0
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
 --- !u!135 &5365518410270936091
@@ -4407,10 +4407,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 15
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 1
     count: 0
 --- !u!135 &1995265483583686745
@@ -4472,13 +4472,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 15
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 2
     maxCount: 1
     count: 0
-  - enemyType: 9
+  - enemyType: 3
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 1
     maxCount: 1
     count: 0
 --- !u!135 &8885109350820906954
@@ -4610,10 +4610,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 3
     maxCount: 2
     count: 0
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
 --- !u!135 &7884857784026550797
@@ -4675,10 +4675,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 3
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 2
     count: 0
 --- !u!135 &481470508779665211
@@ -4740,13 +4740,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 5
     maxCount: 2
     count: 0
-  - enemyType: 9
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
 --- !u!135 &379411930357348725
@@ -5970,13 +5970,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 0
     maxCount: 2
     count: 0
-  - enemyType: 9
+  - enemyType: 1
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
 --- !u!135 &3553636602296160026
@@ -6038,7 +6038,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 10
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
 --- !u!135 &5517949549760813522
@@ -6100,10 +6100,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 23
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 3
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
 --- !u!135 &2649641869073312487
@@ -6205,6 +6205,79 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneId: 2
+  enemyInfos:
+  - enemyType: 0
+    armorType: 3
+    enemyAtkType: 0
+    lv: 1
+    hp: 40
+    maxHp: 40
+    atkValue: 70
+    exp: 50
+    territorialLimits: 20
+    safeDistance: 5
+    atkDis: 0
+    prefab: {fileID: 5534339905612249119, guid: b5f4d5e4652a9ad44b671347a50c5aca, type: 3}
+  - enemyType: 1
+    armorType: 2
+    enemyAtkType: 2
+    lv: 3
+    hp: 70
+    maxHp: 70
+    atkValue: 80
+    exp: 80
+    territorialLimits: 20
+    safeDistance: 6
+    atkDis: 220
+    prefab: {fileID: 21475573964346311, guid: ab89d53d5741c8e4c8c1dadb64418921, type: 3}
+  - enemyType: 2
+    armorType: 2
+    enemyAtkType: 1
+    lv: 5
+    hp: 90
+    maxHp: 90
+    atkValue: 90
+    exp: 110
+    territorialLimits: 20
+    safeDistance: 6
+    atkDis: 220
+    prefab: {fileID: 9049230950860797881, guid: f3a006b47df3b234291f5f07090adad6, type: 3}
+  - enemyType: 3
+    armorType: 1
+    enemyAtkType: 1
+    lv: 6
+    hp: 130
+    maxHp: 130
+    atkValue: 130
+    exp: 150
+    territorialLimits: 20
+    safeDistance: 7
+    atkDis: 230
+    prefab: {fileID: 7274833720823211374, guid: 4ae1566573a35a6499caa01ee51f11a9, type: 3}
+  - enemyType: 4
+    armorType: 4
+    enemyAtkType: 1
+    lv: 8
+    hp: 320
+    maxHp: 320
+    atkValue: 155
+    exp: 270
+    territorialLimits: 20
+    safeDistance: 7
+    atkDis: 300
+    prefab: {fileID: 2539121152316758532, guid: d0899b6ee4534c14abc6067fb1afe54b, type: 3}
+  - enemyType: 5
+    armorType: 4
+    enemyAtkType: 2
+    lv: 10
+    hp: 540
+    maxHp: 540
+    atkValue: 220
+    exp: 330
+    territorialLimits: 22
+    safeDistance: 9
+    atkDis: 280
+    prefab: {fileID: 7963571037622854558, guid: 8b882557beb67474ea0f42e517cc3d20, type: 3}
   SceneStartPos: {fileID: 1558752370987490248}
   NextSceneDoor: {fileID: 5343836952928196808}
   skyboxMat: {fileID: 0}
@@ -6419,10 +6492,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 15
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 2
     count: 0
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 2
     count: 0
 --- !u!135 &5310524836071607608
@@ -6484,10 +6557,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 2
     count: 0
 --- !u!135 &8774253368796240531
@@ -6549,13 +6622,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 2
     count: 0
 --- !u!135 &897640226759465658
@@ -6617,13 +6690,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 15
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 2
     maxCount: 1
     count: 0
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 3
     maxCount: 1
     count: 0
 --- !u!135 &5663970432476825585
@@ -6767,13 +6840,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 28
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 0
     maxCount: 2
     count: 0
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 2
     count: 0
   - enemyType: 13
@@ -6838,10 +6911,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 15
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
 --- !u!135 &5660852063259764904
@@ -6903,10 +6976,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 19
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 2
     count: 0
 --- !u!135 &2384611150461175492
@@ -6968,13 +7041,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 13
+  - enemyType: 5
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 1
     maxCount: 2
     count: 0
 --- !u!135 &4723156104649723926
@@ -7113,13 +7186,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 15
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 3
     maxCount: 1
     count: 0
-  - enemyType: 9
+  - enemyType: 1
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 1
     count: 0
 --- !u!135 &7321536360345245418
@@ -7258,13 +7331,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 8
+  - enemyType: 3
     maxCount: 1
     count: 0
-  - enemyType: 12
+  - enemyType: 1
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 2
     maxCount: 2
     count: 0
 --- !u!135 &307626904703389408
@@ -7384,7 +7457,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 10
   enemyBorn:
-  - enemyType: 12
+  - enemyType: 4
     maxCount: 1
     count: 0
 --- !u!135 &8056777187621017660
@@ -7522,13 +7595,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 9
+  - enemyType: 4
     maxCount: 1
     count: 0
-  - enemyType: 12
+  - enemyType: 2
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 1
     maxCount: 2
     count: 0
 --- !u!135 &6198454677591590011
@@ -7590,13 +7663,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 11
+  - enemyType: 3
     maxCount: 1
     count: 0
-  - enemyType: 12
+  - enemyType: 2
     maxCount: 1
     count: 0
-  - enemyType: 10
+  - enemyType: 4
     maxCount: 1
     count: 0
 --- !u!135 &4568950059145549771

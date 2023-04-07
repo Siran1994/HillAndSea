@@ -21,7 +21,7 @@ public class Trap : MonoBehaviour
         TryGetComponent(out rigidbody);
         rigidbody.useGravity = true;
         //初始次数
-        count = PlayerPrefs.GetInt("DragonFootCount", OtherSetting.Instance.DragonFootCount);      
+        count = PlayerPrefs.GetInt("DragonFootCount", DataManager.Instance.otherSetting.DragonFootCount);      
         headHPPanel.InitData("龙爪");             
         var go = Instantiate(HandArea);
         go.transform.position = PlayerCtrl.Instance.transform.position;
@@ -46,7 +46,7 @@ public class Trap : MonoBehaviour
             if (PlayerCtrl.Instance.isDie == false)
             {
                 CameraPlay.EarthQuakeShake(1.2f, 20, 2);
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(0),
+                GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                 new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward, Quaternion.identity);
                 PlayerCtrl.Instance.UpdatePlayerHp(999999);
             }

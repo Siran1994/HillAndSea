@@ -92,7 +92,7 @@ public class TaskSystem : MonoBehaviour
             {
                 if (taskTable.taskInfos[i].isNeedPreTask == false) //Ã»ÓÐÇ°ÖÃÈÎÎñ
                 {
-                    if (PlayerTable.Instance.lv >= taskTable.taskInfos[i].lvRequest)
+                    if (LevelMgr.Instance.playerTable.lv >= taskTable.taskInfos[i].lvRequest)
                     {
                         taskIngInfos.Add(taskTable.taskInfos[i]);//Î´Íê³ÉÈÎÎñÁÐ±í
                     }
@@ -135,9 +135,9 @@ public class TaskSystem : MonoBehaviour
     public void TaskCheck(int TaskId)
     {
         //Éý¼¶ÈÎÎñ¼ì²â
-        LvTaskCheck(TaskId, PlayerTable.Instance.lv);
+        LvTaskCheck(TaskId, LevelMgr.Instance.playerTable.lv);
         //½ø»¯ÈÎÎñ¼ì²â
-        BigUpCheck(TaskId, PlayerTable.Instance.stateType);
+        BigUpCheck(TaskId, LevelMgr.Instance.playerTable.stateType);
         //Boss»÷É±ÈÎÎñ¼ì²â
         BossKillCheck(TaskId);
     }
@@ -193,27 +193,27 @@ public class TaskSystem : MonoBehaviour
         switch (TaskId)
         {
             case 1003:
-                if (PlayerTable.Instance.stateType >= StateType.ÃÍÊÞ)
+                if (LevelMgr.Instance.playerTable.stateType >= StateType.ÃÍÊÞ)
                     //½ø½×ÈÎÎñ
                     CheckTask(1003, 3);
                 break;
             case 1007:
-                if (PlayerTable.Instance.stateType >= StateType.»ÄÊÞ)
+                if (LevelMgr.Instance.playerTable.stateType >= StateType.»ÄÊÞ)
                     //½ø½×ÈÎÎñ
                     CheckTask(1007, 7);
                 break;
             case 1010:
-                if (PlayerTable.Instance.stateType >= StateType.»ÃÊÞ)
+                if (LevelMgr.Instance.playerTable.stateType >= StateType.»ÃÊÞ)
                     //½ø½×ÈÎÎñ
                     CheckTask(1010, 10);
                 break;
             case 1013:
-                if (PlayerTable.Instance.stateType >= StateType.ÉñÊÞ)
+                if (LevelMgr.Instance.playerTable.stateType >= StateType.ÉñÊÞ)
                     //½ø½×ÈÎÎñ
                     CheckTask(1013, 13);
                 break;
             case 1016:
-                if (PlayerTable.Instance.stateType >= StateType.ÕæÁé)
+                if (LevelMgr.Instance.playerTable.stateType >= StateType.ÕæÁé)
                     //½ø½×ÈÎÎñ
                     CheckTask(1016, 16);
                 break;
@@ -283,33 +283,33 @@ public class TaskSystem : MonoBehaviour
                         switch (info.taskRewards[i].name)
                         {
                             case "ÈÛÑÒµ°":
-                                EggTable.Instance.SetEggCount("ÈÛÑÒµ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("ÈÛÑÒµ°", 1);
                                 TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,3> <color=#ffffff>ÈÛÑÒµ°x1</color>!");
                                 break;
                             case "ÐþÚ¤µ°":
-                                EggTable.Instance.SetEggCount("ÐþÚ¤µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("ÐþÚ¤µ°", 1);
                                 TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,4> <color=#3073cf>ÐþÚ¤µ°x1</color>!");
                                 break;
                             case "ÁÛ¼×µ°":
-                                EggTable.Instance.SetEggCount("ÁÛ¼×µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("ÁÛ¼×µ°", 1);
                                 TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,5> <color=#be30cf>ÁÛ¼×µ°x1</color>!");
                                 break;
                             case "»ðÁúµ°":
-                                EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", 1);
                                 TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,6> <color=#e3a31b>»ðÁúµ°x1</color>!");
                                 break;
                             case "±ÌÑ×µ°":
-                                EggTable.Instance.SetEggCount("±ÌÑ×µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("±ÌÑ×µ°", 1);
                                 TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,7> <color=#e3a31b>±ÌÑ×µ°x1</color>!");
                                 break;
                             case "½á¾§µ°":
-                                EggTable.Instance.SetEggCount("½á¾§µ°", 1);
+                                DataManager.Instance.eggTable.SetEggCount("½á¾§µ°", 1);
                                 TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<t=1,8> <color=#e3a31b>½á¾§µ°x1</color>!");
                                 break;
                         }
                         break;
                     case TaskItemType.ÒìÊÞËéÆ¬:
-                        EggTable.Instance.SetClipCount(info.taskRewards[i].name, info.taskRewards[i].count);
+                        DataManager.Instance.eggTable.SetClipCount(info.taskRewards[i].name, info.taskRewards[i].count);
                         TipManager.Instance.ShowMissonTips("¹§Ï²»ñµÃ<color=#e3a31b>" + info.taskRewards[i].name + "x" + info.taskRewards[i].count + "</color>!");
                         break;                                     
                 }

@@ -36,24 +36,24 @@ public class BossRewardPanel : MonoBehaviour
                 switch (currentEnemyType)
                 {
                     case EnemyType.¾ÞÐ«:
-                        EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
-                        EggTable.Instance.SetEggCount(Item3Name.text, 1);
+                        DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", 1);
+                        DataManager.Instance.eggTable.SetEggCount(Item3Name.text, 1);
                         break;
                     case EnemyType.ÑªÔ³:
                     case EnemyType.»ðÁú:
                     case EnemyType.¾Þöï:
                     case EnemyType.¾ÅÎ²:
-                        EggTable.Instance.SetEggCount(Item1Name.text, 1);
-                        EggTable.Instance.SetEggCount(Item2Name.text, 1);
-                        EggTable.Instance.SetEggCount(Item3Name.text, 1);
+                        DataManager.Instance.eggTable.SetEggCount(Item1Name.text, 1);
+                        DataManager.Instance.eggTable.SetEggCount(Item2Name.text, 1);
+                        DataManager.Instance.eggTable.SetEggCount(Item3Name.text, 1);
                         break;
                     case EnemyType.ÐÌÌì:
-                        EggTable.Instance.SetClipCount("ÐÌÌì", 20);
-                        EggTable.Instance.SetEggCount(Item2Name.text, 1);
+                        DataManager.Instance.eggTable.SetClipCount("ÐÌÌì", 20);
+                        DataManager.Instance.eggTable.SetEggCount(Item2Name.text, 1);
                         break;
                     case EnemyType.ÈË²Î¹ûÊ÷¾«:
-                        EggTable.Instance.SetClipCount("²»»¯¹Ç", 20);
-                        EggTable.Instance.SetEggCount(Item2Name.text, 1);
+                        DataManager.Instance.eggTable.SetClipCount("²»»¯¹Ç", 20);
+                        DataManager.Instance.eggTable.SetEggCount(Item2Name.text, 1);
                         break;
                 }
                 //½ð±Ò
@@ -74,22 +74,22 @@ public class BossRewardPanel : MonoBehaviour
             switch (currentEnemyType)
             {
                 case EnemyType.¾ÞÐ«:
-                    EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
+                    DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", 1);
                     break;
                 case EnemyType.ÑªÔ³:
                 case EnemyType.»ðÁú:
                 case EnemyType.¾Þöï:
                 case EnemyType.¾ÅÎ²:
-                    EggTable.Instance.SetEggCount(Item1Name.text, 1);
-                    EggTable.Instance.SetEggCount(Item2Name.text, 1);                    
+                    DataManager.Instance.eggTable.SetEggCount(Item1Name.text, 1);
+                    DataManager.Instance.eggTable.SetEggCount(Item2Name.text, 1);                    
                     break;
                 case EnemyType.ÐÌÌì:
-                    EggTable.Instance.SetClipCount("ÐÌÌì", 10);
-                    EggTable.Instance.SetEggCount(Item2Name.text, 1);
+                    DataManager.Instance.eggTable.SetClipCount("ÐÌÌì", 10);
+                    DataManager.Instance.eggTable.SetEggCount(Item2Name.text, 1);
                     break;
                 case EnemyType.ÈË²Î¹ûÊ÷¾«:
-                    EggTable.Instance.SetClipCount("²»»¯¹Ç", 10);
-                    EggTable.Instance.SetEggCount(Item2Name.text, 1);
+                    DataManager.Instance.eggTable.SetClipCount("²»»¯¹Ç", 10);
+                    DataManager.Instance.eggTable.SetEggCount(Item2Name.text, 1);
                     break;
             }
             //½ð±Ò                    

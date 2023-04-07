@@ -126,7 +126,7 @@ public class TipManager : MonoBehaviour
         i += 1.5f;
         TimeManager.Instance.DelayCallBack(i, delegate
         {
-            var go = Instantiate(EffectTable.Instance.GetEffect(15), canvasGroups[1].transform);
+            var go = Instantiate(DataManager.Instance.effectTable.GetEffect(15), canvasGroups[1].transform);
             go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
             go.transform.localPosition = new Vector3(0, 130, 0);
             go.transform.DOLocalMoveY(250f, 1f)

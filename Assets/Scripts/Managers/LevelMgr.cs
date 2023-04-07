@@ -4,6 +4,10 @@ using System.Diagnostics;
 using System.Collections;
 using System;
 using UniRx;
+using Tangzx.ABSystem;
+using Debug = UnityEngine.Debug;
+using System.IO;
+using ICSharpCode.SharpZipLib.Zip;
 
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
@@ -21,14 +25,32 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public GameObject GameManagerGo;
     private AsyncOperation asyncOperation;
     public bool isBossRoom = false;//当前是否Boss房
+    public bool isEnableAB = false;//当前是否启用AB系统
+    public PlayerTable playerTable;
+
+    public string ZipID = "AssetBundles.zip";
+    public string path = "http://allgame.test.efunent.com/group2/test1/AssetBundles.zip";
+
+    public LoadAndUnZip LoadAndUnZip;
+    public float m_downCur, m_totalLen;
+
     new void Awake()
     {
         base.Awake();               
     }
     private void Start()
     {
-        LoadScene(SceneId.首页场景);
+       // LoadAndUnZip.StartCoroutine(LoadAndUnZip.DownLoadZip(ZipID, path));
+        AssetBundleManager.Instance.LoadPrefab("DataManager", (go) =>
+        {
+            AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
+            {
+                playerTable = table;
+                LoadScene(SceneId.首页场景);
+            });
+        });
     }
+
     public void LoadScene(SceneId sceneId, Action action = null)
     {
         StartCoroutine(LoadSceneAsync(sceneId, action));
@@ -83,7 +105,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         }
         else
         {
-            MusicManager.Instance.PlayMusic(0, 0);
+            MusicManager.Instance.PlayMusic(0);
             if (GameManagerGo)
                 GameManagerGo.SetActive(false);
         }        
@@ -97,15 +119,15 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public SceneId EnterTargetScene()
     {
         SceneId SceneId = SceneId.始龙之地;
-        if (PlayerTable.Instance.lv >= 1 && PlayerTable.Instance.lv <= 15)
+        if (LevelMgr.Instance.playerTable.lv >= 1 && LevelMgr.Instance.playerTable.lv <= 15)
             SceneId = SceneId.始龙之地;
-        if (PlayerTable.Instance.lv >= 16 && PlayerTable.Instance.lv <= 30)
+        if (LevelMgr.Instance.playerTable.lv >= 16 && LevelMgr.Instance.playerTable.lv <= 30)
             SceneId = SceneId.九黎沼泽;
-        if (PlayerTable.Instance.lv >= 31 && PlayerTable.Instance.lv <= 45)
+        if (LevelMgr.Instance.playerTable.lv >= 31 && LevelMgr.Instance.playerTable.lv <= 45)
             SceneId = SceneId.大荒之地;
-        if (PlayerTable.Instance.lv >= 46 && PlayerTable.Instance.lv <= 60)
+        if (LevelMgr.Instance.playerTable.lv >= 46 && LevelMgr.Instance.playerTable.lv <= 60)
             SceneId = SceneId.劫烬火山;
-        if (PlayerTable.Instance.lv >= 60)
+        if (LevelMgr.Instance.playerTable.lv >= 60)
             SceneId = SceneId.失落天宫;
         return SceneId.始龙之地;
     }
@@ -202,19 +224,19 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         switch (sceneId)
         {
             case SceneId.始龙之地:
-                if (PlayerTable.Instance.lv >= 10)
+                if (LevelMgr.Instance.playerTable.lv >= 10)
                     Messenger.Broadcast("OpenDoor");
                 break;           
             case SceneId.九黎沼泽:
-                if (PlayerTable.Instance.lv >= 20)
+                if (LevelMgr.Instance.playerTable.lv >= 20)
                     Messenger.Broadcast("OpenDoor");
                 break;           
             case SceneId.大荒之地:
-                if (PlayerTable.Instance.lv >= 30)
+                if (LevelMgr.Instance.playerTable.lv >= 30)
                     Messenger.Broadcast("OpenDoor");
                 break;
             case SceneId.劫烬火山:
-                if (PlayerTable.Instance.lv >= 40)
+                if (LevelMgr.Instance.playerTable.lv >= 40)
                     Messenger.Broadcast("OpenDoor");
                 break;
         }
@@ -227,7 +249,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public void EnterBossScene(SceneId bossSceneId)//快捷进入目标场景
     {
         PlayerCtrl.Instance.canMove = false;
-        var go = Instantiate(EffectTable.Instance.GetEffect(18));
+        var go = Instantiate(DataManager.Instance.effectTable.GetEffect(18));
         go.transform.position = PlayerCtrl.Instance.PlayerModel.transform.position;
         Destroy(go, 3f);
         TimeManager.Instance.DelayCallBack(2f, delegate
@@ -235,5 +257,123 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             MusicManager.Instance.PlaySound(16);
             LoadScene(bossSceneId);
         });
+    }
+}
+
+public class LoadAndUnZip
+{
+    public IEnumerator DownLoadZip(string ZipID, string url)
+    {
+        WWW www = new WWW(url);
+        long fileSize = www.bytes.Length;//文件总大小
+        float downloadSpeed = 0f;
+        while (!www.isDone)
+        {
+            float progress = www.progress;
+            float speed = www.bytesDownloaded / www.progress;
+            downloadSpeed = Mathf.Lerp(downloadSpeed, speed, Time.deltaTime * 10f);
+            Debug.Log("Download speed: " + downloadSpeed + " bytes per second");
+            yield return null;
+        }
+        yield return www;
+        if (www.error == null)
+        {
+            Debug.Log("下载成功");
+            string dir = Application.streamingAssetsPath;
+            Debug.Log(dir);
+            if (!Directory.Exists(dir))
+                Directory.CreateDirectory(dir);
+
+            yield return new WaitForEndOfFrame();
+            //直接使用 将byte转换为Stream，省去先保存到本地在解压的过程
+            if (SaveZip(ZipID, url, www.bytes))
+                Debug.Log("解压完成!");
+            else
+                Debug.Log("解压失败!");
+        }
+        else
+            Debug.Log(www.error);
+    }
+
+    public bool SaveZip(string ZipID, string url, byte[] ZipByte, string password = null)
+    {
+        bool result = true;
+        FileStream fs = null;
+        ZipInputStream zipStream = null;
+        ZipEntry ent = null;
+        string fileName;
+        ZipID = Application.streamingAssetsPath + "/";
+        if (!Directory.Exists(ZipID))
+            Directory.CreateDirectory(ZipID);
+        try
+        {
+            //直接使用 将byte转换为Stream，省去先保存到本地在解压的过程
+            Stream stream = new MemoryStream(ZipByte);
+            zipStream = new ZipInputStream(stream);
+
+            if (!string.IsNullOrEmpty(password))
+            {
+                zipStream.Password = password;
+            }
+            while ((ent = zipStream.GetNextEntry()) != null)
+            {
+                if (!string.IsNullOrEmpty(ent.Name))
+                {
+                    fileName = Path.Combine(ZipID, ent.Name);
+
+                    #region      Android
+                    fileName = fileName.Replace('\\', '/');
+
+                    if (fileName.EndsWith("/"))
+                    {
+                        Directory.CreateDirectory(fileName);
+                        continue;
+                    }
+                    #endregion
+                    fs = File.Create(fileName);
+
+                    int size = 2048;
+                    byte[] data = new byte[size];
+                    while (true)
+                    {
+                        size = zipStream.Read(data, 0, data.Length);
+                        if (size > 0)
+                            fs.Write(data, 0, size);//解决读取不完整情况 //fs.Write(data, 0, data.Length);
+                        else
+                            break;
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.Log(e.ToString());
+            result = false;
+        }
+        finally
+        {
+            if (fs != null)
+            {
+                fs.Close();
+                fs.Dispose();
+            }
+            if (zipStream != null)
+            {
+                zipStream.Close();
+                zipStream.Dispose();
+            }
+            if (ent != null)
+            {
+                ent = null;
+            }
+            GC.Collect();
+            GC.Collect(1);
+        }
+        return result;
+    }
+
+    internal void StartCoroutine(IEnumerator enumerator)
+    {
+        throw new NotImplementedException();
     }
 }

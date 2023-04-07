@@ -29,7 +29,7 @@ public class ChallengePanel : MonoBehaviour
         //ADManager._instance.showInsertDelay(0.8f, 8); 
         gameObject.SetActive(true);
         BossPanel.SetActive(false);
-        if (PlayerTable.Instance.lv >= 10)
+        if (LevelMgr.Instance.playerTable.lv >= 10)
         {
             BossItems[0].GetChild(1).gameObject.SetActive(false);
             if (PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
@@ -44,7 +44,7 @@ public class ChallengePanel : MonoBehaviour
                 ScoBtn.enabled = true;               
             }                     
         }
-        if (PlayerTable.Instance.lv >= 20)
+        if (LevelMgr.Instance.playerTable.lv >= 20)
         {
             BossItems[1].GetChild(1).gameObject.SetActive(false);
             if (PlayerPrefs.GetInt("ApeIsDead", 0) == 1)
@@ -59,7 +59,7 @@ public class ChallengePanel : MonoBehaviour
                 ApeBtn.enabled = true;               
             }                 
         }
-        if (PlayerTable.Instance.lv >= 30)
+        if (LevelMgr.Instance.playerTable.lv >= 30)
         {
             BossItems[2].GetChild(1).gameObject.SetActive(false);
             if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
@@ -74,7 +74,7 @@ public class ChallengePanel : MonoBehaviour
                 DarBtn.enabled = true;               
             }                
         }
-        if (PlayerTable.Instance.lv >= 40)
+        if (LevelMgr.Instance.playerTable.lv >= 40)
         {
             BossItems[3].GetChild(1).gameObject.SetActive(false);
             if (PlayerPrefs.GetInt("KunIsDead", 0) == 1)
@@ -89,7 +89,7 @@ public class ChallengePanel : MonoBehaviour
                 KunBtn.enabled = true;                
             }                
         }
-        if (PlayerTable.Instance.lv >= 50)
+        if (LevelMgr.Instance.playerTable.lv >= 50)
         {
             BossItems[4].GetChild(1).gameObject.SetActive(false);
             if (PlayerPrefs.GetInt("FoxIsDead", 0) == 1)
@@ -255,31 +255,31 @@ public class ChallengePanel : MonoBehaviour
         {
             case EnemyType.¾ÞÐ«:
                 if (totalTime == 0)
-                    Timer(OtherSetting.Instance.ScoRefreshTime, 0, currentEnemyType);
+                    Timer(DataManager.Instance.otherSetting.ScoRefreshTime, 0, currentEnemyType);
                 else
                     Timer(totalTime, 0, currentEnemyType);
                 break;
             case EnemyType.ÑªÔ³:
                 if (totalTime == 0)
-                    Timer(OtherSetting.Instance.ApeRefreshTime, 1, currentEnemyType);
+                    Timer(DataManager.Instance.otherSetting.ApeRefreshTime, 1, currentEnemyType);
                 else
                     Timer(totalTime, 1, currentEnemyType);
                 break;
             case EnemyType.»ðÁú:
                 if (totalTime == 0)
-                    Timer(OtherSetting.Instance.DarRefreshTime, 2, currentEnemyType);
+                    Timer(DataManager.Instance.otherSetting.DarRefreshTime, 2, currentEnemyType);
                 else
                     Timer(totalTime, 2, currentEnemyType);
                 break;
             case EnemyType.¾Þöï:
                 if (totalTime == 0)
-                    Timer(OtherSetting.Instance.KunRefreshTime, 3, currentEnemyType);
+                    Timer(DataManager.Instance.otherSetting.KunRefreshTime, 3, currentEnemyType);
                 else
                     Timer(totalTime, 3, currentEnemyType);
                 break;
             case EnemyType.¾ÅÎ²:
                 if (totalTime == 0)
-                    Timer(OtherSetting.Instance.FoxRefreshTime, 4, currentEnemyType);
+                    Timer(DataManager.Instance.otherSetting.FoxRefreshTime, 4, currentEnemyType);
                 else
                     Timer(totalTime, 4, currentEnemyType);
                 break;

@@ -12,6 +12,7 @@ public class LoadingPanel : MonoBehaviour
     public GameObject NorLoad;  
     public Text title;
     public Text tip;
+    public Text info;
     public Image progress;
 
     public GameObject GdLoad;
@@ -20,12 +21,17 @@ public class LoadingPanel : MonoBehaviour
     public Transform PlayerHeadIconList;
     public Sprite[] HeadPortrait;
     public Image[] HeadPortraitImgs;
-    
+
+    private void Start()
+    {
+        info.text = string.Empty;
+        info.gameObject.SetActive(false);
+    }
     private void OnEnable()
     {
         progress.fillAmount = 0;
-        title.text = OtherSetting.Instance.Stories[Random.Range(0, OtherSetting.Instance.Stories.Length)];
-        tip.text = "Tips:" + OtherSetting.Instance.Tips[Random.Range(0, OtherSetting.Instance.Tips.Length)];        
+        title.text = DataManager.Instance.otherSetting.Stories[Random.Range(0, DataManager.Instance.otherSetting.Stories.Length)];
+        tip.text = "Tips:" + DataManager.Instance.otherSetting.Tips[Random.Range(0, DataManager.Instance.otherSetting.Tips.Length)];        
     }
     //吃鸡加载   
     int index = 1;
@@ -41,7 +47,7 @@ public class LoadingPanel : MonoBehaviour
         for (int i = 0; i < HeadPortraitImgs.Length; i++)
         {
             if (i == 0)
-                HeadPortraitImgs[i].sprite = PlayerTable.Instance.headPortrait;
+                HeadPortraitImgs[i].sprite = LevelMgr.Instance.playerTable.headPortrait;
             else
                 HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
         }
@@ -82,7 +88,7 @@ public class LoadingPanel : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(0.5f,0.8f));
         }
         gameObject.SetActive(false);
-       // TimeManager.Instance.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = OtherSetting.Instance.BgmVolume; });
+       // TimeManager.Instance.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = DataManager.Instance.otherSetting.BgmVolume; });
         Init();
     }    
 
@@ -111,5 +117,14 @@ public class LoadingPanel : MonoBehaviour
                 Desc.text = "等待其他剑魂归位...";
                 break;
         }       
+    }
+
+    public void UpdateDownloadInfo(string speed,float m_downCur,float m_totalLen)//下载信息和进度展示
+    {
+        info.gameObject.SetActive(true);
+        float precent = m_downCur / m_totalLen;
+        progress.fillAmount = precent;
+        string sPrecent = string.Format("{0} MB / {1} MB", (m_downCur / 1024d / 1024d).ToString("0.00"), (m_totalLen / 1024d / 1024d).ToString("0.00"));
+        info.text = sPrecent + speed;
     }
 }

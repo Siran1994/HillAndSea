@@ -51,6 +51,8 @@ public class PlayerCtrl : MonoBehaviour
     public bool isDie = false;
     public bool isGod = false;
     public bool isAutoRecive = false;
+
+
     void Awake()
     {
         Instance = this;       
@@ -62,9 +64,9 @@ public class PlayerCtrl : MonoBehaviour
     }
     public void InitInfo(bool IsPlayScaleAni = false)
     {        
-        RunSpeed = PlayerTable.Instance.runSpeed;     
-        PlayerModel = Instantiate(PlayerTable.Instance.prefab, ModelNode);
-        PlayerModel.name = PlayerTable.Instance.monsterName;
+        RunSpeed = LevelMgr.Instance.playerTable.runSpeed;     
+        PlayerModel = Instantiate(LevelMgr.Instance.playerTable.prefab, ModelNode);
+        PlayerModel.name = LevelMgr.Instance.playerTable.monsterId.ToString();
         _animator = PlayerModel.GetComponent<Animator>();
         if (PlayerModel.name == "巨鲲") 
             PlayerModel.transform.localPosition = new Vector3(0, 2f, 0);
@@ -95,12 +97,12 @@ public class PlayerCtrl : MonoBehaviour
                 });          
 
             PlayerModel.transform.localScale = Vector3.zero;
-            PlayerModel.transform.DOScale(PlayerTable.Instance.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
+            PlayerModel.transform.DOScale(LevelMgr.Instance.playerTable.originalScale, 0.1f).OnComplete(delegate { canMove = true; });           
             transform.localScale = Vector3.one;
         }
         else
         {
-            PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale; 
+            PlayerModel.transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.originalScale; 
             transform.localScale = Vector3.one;
         }
         #region 吃鸡模式
@@ -108,14 +110,14 @@ public class PlayerCtrl : MonoBehaviour
         {
             if (isGDMode)
             {                
-                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;
-                RunSpeed = GDModeData.Instance.runSpeed;
-                transform.localScale = Vector3.one * PlayerTable.Instance.gdModeScale * 0.45f;
+                PlayerModel.transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.originalScale;
+                RunSpeed = DataManager.Instance.gDModeData.runSpeed;
+                transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.gdModeScale * 0.45f;
             }               
             else
             {
-                PlayerModel.transform.localScale = Vector3.one * PlayerTable.Instance.originalScale;                
-                RunSpeed = PlayerTable.Instance.runSpeed;
+                PlayerModel.transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.originalScale;                
+                RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
                 transform.localScale = Vector3.one;
             }                
         });
@@ -235,7 +237,7 @@ public class PlayerCtrl : MonoBehaviour
                     _animator.Play("Atk_1");
                     index -= 1;
                 }
-                TimeManager.Instance.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });               
+                TimeManager.Instance.DelayCallBack(DataManager.Instance.otherSetting.AtkSpeed, delegate { isAtkCD = true; });               
             }
             isAutoRecive = false;
         }                  
@@ -251,14 +253,14 @@ public class PlayerCtrl : MonoBehaviour
                 _animator.Play("Atk_2");
             else
                 _animator.Play("Atk_1");
-            TimeManager.Instance.DelayCallBack(OtherSetting.Instance.AtkSpeed, delegate { isAtkCD = true; });
+            TimeManager.Instance.DelayCallBack(DataManager.Instance.otherSetting.AtkSpeed, delegate { isAtkCD = true; });
         }
         isAutoRecive = false;
     }
     //自动恢复
     void AutoRecive()
     {
-        if (isAutoRecive && PlayerTable.Instance.hp < PlayerTable.Instance.maxHp)
+        if (isAutoRecive && LevelMgr.Instance.playerTable.hp < LevelMgr.Instance.playerTable.maxHp)
         {
             HealthLoopEffect.SetActive(true);
 
@@ -266,14 +268,14 @@ public class PlayerCtrl : MonoBehaviour
             if (interval >= 3)
             {
                 interval = 0;
-                PlayerTable.Instance.hp += (int)(PlayerTable.Instance.maxHp * 0.15f);
-                if (PlayerTable.Instance.hp >= PlayerTable.Instance.maxHp)
+                LevelMgr.Instance.playerTable.hp += (int)(LevelMgr.Instance.playerTable.maxHp * 0.15f);
+                if (LevelMgr.Instance.playerTable.hp >= LevelMgr.Instance.playerTable.maxHp)
                 {
                     isAutoRecive = false;
-                    PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
+                    LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
                 }
                 HUDText.Instance.Add("<color=green>+"
-                    + (int)(PlayerTable.Instance.maxHp * OtherSetting.Instance.PlayerReceiveRate)
+                    + (int)(LevelMgr.Instance.playerTable.maxHp * DataManager.Instance.otherSetting.PlayerReceiveRate)
                     + "</color>", transform.position, AniType.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }
@@ -305,25 +307,25 @@ public class PlayerCtrl : MonoBehaviour
             CameraPlay.Hit(new Color(0.14f, 0.5f, 0.14f), 0.5f);//展示受击动画  
             CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);//震动
             if (GameManager.Instance.isGodWarMode)
-                GDModeData.Instance.Hp -= damage;
+                DataManager.Instance.gDModeData.Hp -= damage;
             else
-                PlayerTable.Instance.hp -= damage;
+                LevelMgr.Instance.playerTable.hp -= damage;
 
             HUDText.Instance.Add("<color=#565554>- " + damage + "</color>", transform.position, AniType.Down);
           
             if (GameManager.Instance.isGodWarMode)
             {
-                if (GDModeData.Instance.Hp <= 0)
+                if (DataManager.Instance.gDModeData.Hp <= 0)
                 {
-                    GDModeData.Instance.Hp = 0;
+                    DataManager.Instance.gDModeData.Hp = 0;
                     Die();
                 }
             }
             else
             {
-                if (PlayerTable.Instance.hp <= 0)
+                if (LevelMgr.Instance.playerTable.hp <= 0)
                 {
-                    PlayerTable.Instance.hp = 0;
+                    LevelMgr.Instance.playerTable.hp = 0;
                     Die();
                 }
             }
@@ -338,15 +340,15 @@ public class PlayerCtrl : MonoBehaviour
     public List<GameObject> SkillGoList = new List<GameObject>();
     public void EnablePlayerSkill()//检测玩家技能
     {
-        if (PlayerTable.Instance.skillType != SkillType.None)//有技能
+        if (LevelMgr.Instance.playerTable.skillType != SkillType.None)//有技能
         {
-            var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(PlayerTable.Instance.skillType);//技能信息
-            PlayerTable.Instance.skillCd = skillInfo.skillCd;//技能CD
+            var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(LevelMgr.Instance.playerTable.skillType);//技能信息
+            LevelMgr.Instance.playerTable.skillCd = skillInfo.skillCd;//技能CD
 
             var go = Instantiate(skillInfo.skillPrefab, PlayerModel.transform);//实例化技能
 
             skill = go.GetComponent<Skill>();
-            go.name = PlayerTable.Instance.skillType.ToString();//技能名称
+            go.name = LevelMgr.Instance.playerTable.skillType.ToString();//技能名称
             SkillGoList.Add(go);           
             Messenger.Broadcast("EnableSkill", true, go.name, skillInfo.skillIcon);
             PlayerPrefs.SetString(go.name, go.name);
@@ -370,7 +372,7 @@ public class PlayerCtrl : MonoBehaviour
                     SkillGoList.RemoveAt(i);
                 }
             }
-            PlayerTable.Instance.skillCd = skillInfo.skillCd;//技能CD
+            LevelMgr.Instance.playerTable.skillCd = skillInfo.skillCd;//技能CD
 
             var go = Instantiate(skillInfo.skillPrefab, PlayerModel.transform);
 

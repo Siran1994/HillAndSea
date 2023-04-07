@@ -58,20 +58,20 @@ public class GamePanel : MonoBehaviour
 
     void UpDatePlayerInfo()//初始化玩家信息
     {
-        HeadProtrait.sprite = PlayerTable.Instance.headPortrait;
+        HeadProtrait.sprite = LevelMgr.Instance.playerTable.headPortrait;
         SetClassInfo(classText);
-        nameText.text = PlayerTable.Instance.monsterName;
-        lvText.text = PlayerTable.Instance.lv.ToString();
+        nameText.text = LevelMgr.Instance.playerTable.monsterId.ToString();
+        lvText.text = LevelMgr.Instance.playerTable.lv.ToString();
         //血量
-        PlayerTable.Instance.hp = PlayerTable.Instance.maxHp;
-        hpProgress.fillAmount = (float)PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-        hpText.text = PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;
+        LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
+        hpProgress.fillAmount = (float)LevelMgr.Instance.playerTable.hp / LevelMgr.Instance.playerTable.maxHp;
+        hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;
         //经验值  
-        expProgress.fillAmount = (float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-        expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-            + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
+        expProgress.fillAmount = (float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp;
+        expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+            + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
         //战力公式
-        powerText.text = "战力 " + (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1);
+        powerText.text = "战力 " + (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f + LevelMgr.Instance.playerTable.atkValue * 0.9f + LevelMgr.Instance.playerTable.def * 1);
         if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))
             TipManager.Instance.ShowPowerChange(PlayerPrefs.GetInt("OriPower", 0), PlayerPrefs.GetInt("TarPower", 0));
     }
@@ -80,13 +80,13 @@ public class GamePanel : MonoBehaviour
     {
         if (GameManager.Instance.isGodWarMode)
         {            
-            hpProgress.fillAmount = (float)GDModeData.Instance.Hp / GDModeData.Instance.MaxHp;
-            hpText.text = PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
+            hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
+            hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;          
         }
         else
         {
-            hpProgress.fillAmount = (float)PlayerTable.Instance.hp / PlayerTable.Instance.maxHp;
-            hpText.text = PlayerTable.Instance.hp + "/" + PlayerTable.Instance.maxHp;          
+            hpProgress.fillAmount = (float)LevelMgr.Instance.playerTable.hp / LevelMgr.Instance.playerTable.maxHp;
+            hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;          
         }              
     }
   
@@ -95,19 +95,19 @@ public class GamePanel : MonoBehaviour
     int count = 0;
     void CheckExp(int exp)
     {
-        if (exp > PlayerTable.Instance.maxExp)
+        if (exp > LevelMgr.Instance.playerTable.maxExp)
         {
-            exp = exp - PlayerTable.Instance.maxExp;
+            exp = exp - LevelMgr.Instance.playerTable.maxExp;
             tmpLv += 1;
             count += 1;
-            PlayerTable.Instance.LvUp(tmpLv, true);
-            PlayerTable.Instance.exp = exp;           
-            expProgress.DOFillAmount((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
-            expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-            + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
-            if (PlayerTable.Instance.exp < PlayerTable.Instance.maxExp)
+            LevelMgr.Instance.playerTable.LvUp(tmpLv, true);
+            LevelMgr.Instance.playerTable.exp = exp;           
+            expProgress.DOFillAmount((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp, 0.5f);
+            expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+            + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+            if (LevelMgr.Instance.playerTable.exp < LevelMgr.Instance.playerTable.maxExp)
             {
-                GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
+                GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
 
                 TimeManager.Instance.DelayCallBack(1f, delegate
                 {
@@ -124,10 +124,10 @@ public class GamePanel : MonoBehaviour
 
     private void UpdatePlayerCoin(int _coin)//更新玩家金币
     {
-        PlayerTable.Instance.coin += _coin;
+        LevelMgr.Instance.playerTable.coin += _coin;
         Coin[] Coins = FindObjectsOfType<Coin>();
         for (int i = 0; i < Coins.Length; i++)
-            Coins[i].CoinText.text = PlayerTable.Instance.coin.ToString();
+            Coins[i].CoinText.text = LevelMgr.Instance.playerTable.coin.ToString();
         if (_coin > 0)
             TipManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + _coin + "个!");
     }
@@ -138,37 +138,37 @@ public class GamePanel : MonoBehaviour
         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
         TimeManager.Instance.DelayCallBack(1, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
         TipManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
-        tmpLv = PlayerTable.Instance.lv;      
+        tmpLv = LevelMgr.Instance.playerTable.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);       
         count = 0;
-        if (exp > PlayerTable.Instance.maxExp)
+        if (exp > LevelMgr.Instance.playerTable.maxExp)
             CheckExp(exp);
         else
         {
-            PlayerTable.Instance.exp += exp;          
-            expProgress.DOFillAmount((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp, 0.5f);
-            expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-              + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
-            if (PlayerTable.Instance.exp >= PlayerTable.Instance.maxExp)
+            LevelMgr.Instance.playerTable.exp += exp;          
+            expProgress.DOFillAmount((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp, 0.5f);
+            expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+              + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+            if (LevelMgr.Instance.playerTable.exp >= LevelMgr.Instance.playerTable.maxExp)
             {
-                var extraExp = PlayerTable.Instance.exp - PlayerTable.Instance.maxExp;
-                PlayerTable.Instance.exp = PlayerTable.Instance.maxExp;
-                expProgress.fillAmount = (float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp;
-                expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-                + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
+                var extraExp = LevelMgr.Instance.playerTable.exp - LevelMgr.Instance.playerTable.maxExp;
+                LevelMgr.Instance.playerTable.exp = LevelMgr.Instance.playerTable.maxExp;
+                expProgress.fillAmount = (float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp;
+                expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+                + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
                 if (expProgress.fillAmount >= 1)//升级
                 {
-                    GameObject effct = Instantiate(EffectTable.Instance.GetEffect(2),
+                    GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(2),
                     PlayerCtrl.Instance.ModelNode);           
 
                     TimeManager.Instance.DelayCallBack(1f, delegate
                     {
                         LvUpPanel.LvUp(0);
                         MusicManager.Instance.PlaySound(3);
-                        expProgress.fillAmount = (float)extraExp / PlayerTable.Instance.maxExp;
-                        expText.text = "经验: " + PlayerTable.Instance.exp + "/" + PlayerTable.Instance.maxExp + " ("
-                         + (int)((float)PlayerTable.Instance.exp / PlayerTable.Instance.maxExp * 100) + "%)";
-                        PlayerTable.Instance.exp = extraExp;
+                        expProgress.fillAmount = (float)extraExp / LevelMgr.Instance.playerTable.maxExp;
+                        expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+                         + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+                        LevelMgr.Instance.playerTable.exp = extraExp;
                         Destroy(effct, 2f);
                     });
                 }
@@ -177,7 +177,7 @@ public class GamePanel : MonoBehaviour
     }
     public void SetClassInfo(Text text)
     {
-        switch (PlayerTable.Instance.stateType)
+        switch (LevelMgr.Instance.playerTable.stateType)
         {
             case StateType.幼兽:
                 text.color = Color.white;
@@ -198,10 +198,10 @@ public class GamePanel : MonoBehaviour
                 text.color = Color.red;
                 break;            
         }
-        if (PlayerTable.Instance.lv > 60)
+        if (LevelMgr.Instance.playerTable.lv > 60)
             text.text = "神明";
         else
-            text.text = PlayerTable.Instance.stateType.ToString();
+            text.text = LevelMgr.Instance.playerTable.stateType.ToString();
     }
 
     void ShowEnemyInfo(EnemyInfo enemyInfo,bool isShow)//展示怪物信息
@@ -213,7 +213,7 @@ public class GamePanel : MonoBehaviour
                 MonsterInfoObj.SetActive(true);
                 MonsterHurtProgress.fillAmount = 1;
             }           
-            MonsterName.text = enemyInfo.aiName;
+            MonsterName.text = enemyInfo.enemyType.ToString();
             MonsterLv.text = "Lv:" + enemyInfo.lv.ToString();
 
             var rate = enemyInfo.hp / enemyInfo.maxHp;
@@ -237,20 +237,20 @@ public class GamePanel : MonoBehaviour
         GameObject effct = null;
         if (effct == null && !ClassProgressObj.activeSelf)
         {
-            effct = Instantiate(EffectTable.Instance.GetEffect(3), PlayerCtrl.Instance.ModelNode.parent);
+            effct = Instantiate(DataManager.Instance.effectTable.GetEffect(3), PlayerCtrl.Instance.ModelNode.parent);
             effct.transform.localPosition = Vector3.up * 0.3f;
             effct.transform.localScale = Vector3.one * 1.8f;
             ClassProgressObj.SetActive(true);
             classProgress.fillAmount = 0;
-            classProgress.DOFillAmount(1, OtherSetting.Instance.BigUpTime).OnComplete(delegate
+            classProgress.DOFillAmount(1, DataManager.Instance.otherSetting.BigUpTime).OnComplete(delegate
              {
                  MusicManager.Instance.PlaySound(9);
                  ClassProgressObj.SetActive(false);
                  effct.SetActive(false);
-                 var go = Instantiate(EffectTable.Instance.GetEffect(4), PlayerCtrl.Instance.ModelNode);
+                 var go = Instantiate(DataManager.Instance.effectTable.GetEffect(4), PlayerCtrl.Instance.ModelNode);
 
-                 PlayerTable.Instance.lv += 1;
-                 PlayerTable.Instance.LvUp(PlayerTable.Instance.lv);                
+                 LevelMgr.Instance.playerTable.lv += 1;
+                 LevelMgr.Instance.playerTable.LvUp(LevelMgr.Instance.playerTable.lv);                
                  TimeManager.Instance.DelayCallBack(0.8f, delegate
                  {
                      PlayerCtrl.Instance.PlayerModel.transform.DOScale(Vector3.zero, 0.1f).OnComplete(delegate
@@ -268,7 +268,7 @@ public class GamePanel : MonoBehaviour
     {
         Destroy(PlayerCtrl.Instance.PlayerModel);
 
-        PlayerTable.Instance.InitPlayerData(PlayerTable.Instance.stateType, index);
+        LevelMgr.Instance.playerTable.InitPlayerData(LevelMgr.Instance.playerTable.stateType, index);
 
         PlayerCtrl.Instance.InitInfo(true);
 
@@ -276,20 +276,20 @@ public class GamePanel : MonoBehaviour
 
         Messenger.Broadcast("BigUpSuccess");       
 
-        PlayerPrefs.SetInt("TarPower", (int)(PlayerTable.Instance.maxHp * 0.7f + PlayerTable.Instance.atkValue * 0.9f + PlayerTable.Instance.def * 1));
+        PlayerPrefs.SetInt("TarPower", (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f + LevelMgr.Instance.playerTable.atkValue * 0.9f + LevelMgr.Instance.playerTable.def * 1));
 
         UpDatePlayerInfo();//更新异兽信息
 
-        TipManager.Instance.ShowClassInfo(PlayerTable.Instance.monsterName, PlayerTable.Instance.stateType.ToString(), PlayerTable.Instance.describe);//展示异兽介绍
+        TipManager.Instance.ShowClassInfo(LevelMgr.Instance.playerTable.monsterId.ToString(), LevelMgr.Instance.playerTable.stateType.ToString(), LevelMgr.Instance.playerTable.describe);//展示异兽介绍
 
         TimeManager.Instance.DelayCallBack(1f, delegate
         {
-            if (PlayerTable.Instance.stateType == StateType.猛兽)
+            if (LevelMgr.Instance.playerTable.stateType == StateType.猛兽)
                 Messenger.Broadcast("ShowSkillTip");
         });
 
         //进阶任务检测
-        switch (PlayerTable.Instance.stateType)
+        switch (LevelMgr.Instance.playerTable.stateType)
         {            
             case StateType.猛兽:
                 //进阶任务
@@ -320,7 +320,7 @@ public class GamePanel : MonoBehaviour
         EatProgressObj.SetActive(true);
         EatProgress.fillAmount = 0;
         GameManager.Instance.PlayPanel.EatBtn.gameObject.SetActive(false);//关闭吞噬按钮
-        EatProgress.DOFillAmount(1, OtherSetting.Instance.EatSpeed)
+        EatProgress.DOFillAmount(1, DataManager.Instance.otherSetting.EatSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {

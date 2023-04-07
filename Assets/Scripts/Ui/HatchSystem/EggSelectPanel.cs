@@ -57,10 +57,10 @@ public class EggSelectPanel : MonoBehaviour
         CoinGetBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            if (PlayerTable.Instance.coin >= EggTable.Instance.eggInfos[CurrentIndex].eggPrice)
+            if (LevelMgr.Instance.playerTable.coin >= DataManager.Instance.eggTable.eggInfos[CurrentIndex].eggPrice)
             {
                 AddEggCount(CurrentIndex, 1);               
-                Messenger.Broadcast("UpdateCoin", -EggTable.Instance.eggInfos[CurrentIndex].eggPrice);
+                Messenger.Broadcast("UpdateCoin", -DataManager.Instance.eggTable.eggInfos[CurrentIndex].eggPrice);
                 AdGetBtn.gameObject.SetActive(false);
                 CoinGetBtn.gameObject.SetActive(false);
                 ConfirmBtn.gameObject.SetActive(true);
@@ -90,7 +90,7 @@ public class EggSelectPanel : MonoBehaviour
             {
                 AdGetBtn.gameObject.SetActive(true);
                 CoinGetBtn.gameObject.SetActive(true);
-                CoinGetBtn.GetComponentInChildren<Text>().text = EggTable.Instance.eggInfos[CurrentIndex].eggPrice.ToString();
+                CoinGetBtn.GetComponentInChildren<Text>().text = DataManager.Instance.eggTable.eggInfos[CurrentIndex].eggPrice.ToString();
                 ConfirmBtn.gameObject.SetActive(false);
             }
             else
@@ -154,19 +154,19 @@ public class EggSelectPanel : MonoBehaviour
 
     void SetEggInfo(int index)//Õ¹Ê¾µ±Ç°µ°±¦ÏäµÄÐÅÏ¢
     {
-        EggIcon.sprite = EggTable.Instance.eggInfos[index].EggIcon;
-        EggSmallIcon.sprite = EggTable.Instance.eggInfos[index].EggSmallIcon;
+        EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[index].EggIcon;
+        EggSmallIcon.sprite = DataManager.Instance.eggTable.eggInfos[index].EggSmallIcon;
         //ÐÂÊÖÒýµ¼²¿·Ö
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
             EggName.text = "É°ÎÆµ°";
-            if (EggTable.Instance.GetEggCount("»ðÁúµ°") <= 0)
-                EggTable.Instance.SetEggCount("»ðÁúµ°", 1);
+            if (DataManager.Instance.eggTable.GetEggCount("»ðÁúµ°") <= 0)
+                DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", 1);
         }           
         else
-            EggName.text = EggTable.Instance.eggInfos[index].name;
-        HatchTime.text = "ÏûºÄÊ±¼ä: " + EggTable.Instance.eggInfos[index].hatchTime + "Ãë";
-        EggPrice.text = EggTable.Instance.eggInfos[index].eggPrice.ToString();
+            EggName.text = DataManager.Instance.eggTable.eggInfos[index].name;
+        HatchTime.text = "ÏûºÄÊ±¼ä: " + DataManager.Instance.eggTable.eggInfos[index].hatchTime + "Ãë";
+        EggPrice.text = DataManager.Instance.eggTable.eggInfos[index].eggPrice.ToString();
 
         AddEggCount(index, 0, true);
 
@@ -174,7 +174,7 @@ public class EggSelectPanel : MonoBehaviour
         {
             AdGetBtn.gameObject.SetActive(true);
             CoinGetBtn.gameObject.SetActive(true);
-            CoinGetBtn.GetComponentInChildren<Text>().text = EggTable.Instance.eggInfos[index].eggPrice.ToString();
+            CoinGetBtn.GetComponentInChildren<Text>().text = DataManager.Instance.eggTable.eggInfos[index].eggPrice.ToString();
             ConfirmBtn.gameObject.SetActive(false);
         }
         else
@@ -183,17 +183,17 @@ public class EggSelectPanel : MonoBehaviour
             CoinGetBtn.gameObject.SetActive(false);
             ConfirmBtn.gameObject.SetActive(true);
         }
-        for (int i = 0; i < EggTable.Instance.eggInfos[index].clipInfos.Length; i++)//Õ¹Ê¾µ±Ç°±¦ÏäµÄËùÓÐËéÆ¬
+        for (int i = 0; i < DataManager.Instance.eggTable.eggInfos[index].clipInfos.Length; i++)//Õ¹Ê¾µ±Ç°±¦ÏäµÄËùÓÐËéÆ¬
         {
-            ClipList[i].sprite = EggTable.Instance.eggInfos[index].clipInfos[i].clipIcon;
-            ClipList[i].gameObject.name = EggTable.Instance.eggInfos[index].clipInfos[i].clipName;
+            ClipList[i].sprite = DataManager.Instance.eggTable.eggInfos[index].clipInfos[i].clipIcon;
+            ClipList[i].gameObject.name = DataManager.Instance.eggTable.eggInfos[index].clipInfos[i].clipName;
             ClipList[i].gameObject.SetActive(true);
 
-            SetClipInfo(ClipList[i].gameObject, EggTable.Instance.eggInfos[index].clipInfos[i]);
+            SetClipInfo(ClipList[i].gameObject, DataManager.Instance.eggTable.eggInfos[index].clipInfos[i]);
         }
-        if (ClipList.Length > EggTable.Instance.eggInfos[index].clipInfos.Length)
+        if (ClipList.Length > DataManager.Instance.eggTable.eggInfos[index].clipInfos.Length)
         {
-            for (int i = EggTable.Instance.eggInfos[index].clipInfos.Length; i < ClipList.Length; i++)
+            for (int i = DataManager.Instance.eggTable.eggInfos[index].clipInfos.Length; i < ClipList.Length; i++)
             {
                 ClipList[i].gameObject.SetActive(false);
             }
@@ -208,7 +208,7 @@ public class EggSelectPanel : MonoBehaviour
         currentClip.ItemName = clipInfo.clipName + "ËéÆ¬";
         currentClip.ItemType = "ÒìÊÞËéÆ¬";
         currentClip.ItemDesc = "ËÑ¼¯Ö¸¶¨ÊýÁ¿¼´¿ÉÔÚÍ¼¼ø½çÃæ½âËø'" + clipInfo.clipName + "'";
-        //currentClip.ItemDesc = "¼¯Æë" + EggTable.Instance.GetClipMaxCountByName(clipInfo.clipName) + "¸öËéÆ¬¿É½âËø¸ÃÒìÊÞ"; 
+        //currentClip.ItemDesc = "¼¯Æë" + DataManager.Instance.eggTable.GetClipMaxCountByName(clipInfo.clipName) + "¸öËéÆ¬¿É½âËø¸ÃÒìÊÞ"; 
     }
 
     private void OnEnable()
@@ -231,69 +231,69 @@ public class EggSelectPanel : MonoBehaviour
         {
             case 0://ÈÛÑÒµ°
                 if (isOnlyShow == false)
-                    EggTable.Instance.SetEggCount("ÈÛÑÒµ°", count);
+                    DataManager.Instance.eggTable.SetEggCount("ÈÛÑÒµ°", count);
                 else
                 {
-                    EggTable.Instance.SetEggCount("ÈÛÑÒµ°", count);
-                    if (EggTable.Instance.GetEggCount("ÈÛÑÒµ°") <= 0)
-                        EggTable.Instance.SetEggCount("ÈÛÑÒµ°", 0);
+                    DataManager.Instance.eggTable.SetEggCount("ÈÛÑÒµ°", count);
+                    if (DataManager.Instance.eggTable.GetEggCount("ÈÛÑÒµ°") <= 0)
+                        DataManager.Instance.eggTable.SetEggCount("ÈÛÑÒµ°", 0);
                 }               
-                EggCount.text = "³ÖÓÐÊýÁ¿: " + EggTable.Instance.GetEggCount("ÈÛÑÒµ°");
+                EggCount.text = "³ÖÓÐÊýÁ¿: " + DataManager.Instance.eggTable.GetEggCount("ÈÛÑÒµ°");
                 break;
             case 1://ÐþÚ¤µ°
                 if (isOnlyShow == false)
-                    EggTable.Instance.SetEggCount("ÐþÚ¤µ°", count);
+                    DataManager.Instance.eggTable.SetEggCount("ÐþÚ¤µ°", count);
                 else
                 {
-                    EggTable.Instance.SetEggCount("ÐþÚ¤µ°", count);
-                    if (EggTable.Instance.GetEggCount("ÐþÚ¤µ°") <= 0)
-                        EggTable.Instance.SetEggCount("ÐþÚ¤µ°", 0);
+                    DataManager.Instance.eggTable.SetEggCount("ÐþÚ¤µ°", count);
+                    if (DataManager.Instance.eggTable.GetEggCount("ÐþÚ¤µ°") <= 0)
+                        DataManager.Instance.eggTable.SetEggCount("ÐþÚ¤µ°", 0);
                 }               
-                EggCount.text = "³ÖÓÐÊýÁ¿: " + EggTable.Instance.GetEggCount("ÐþÚ¤µ°");
+                EggCount.text = "³ÖÓÐÊýÁ¿: " + DataManager.Instance.eggTable.GetEggCount("ÐþÚ¤µ°");
                 break;
             case 2://ÁÛ¼×µ°
                 if (isOnlyShow == false)
-                    EggTable.Instance.SetEggCount("ÁÛ¼×µ°", count);
+                    DataManager.Instance.eggTable.SetEggCount("ÁÛ¼×µ°", count);
                 else
                 {
-                    EggTable.Instance.SetEggCount("ÁÛ¼×µ°", count);
-                    if (EggTable.Instance.GetEggCount("ÁÛ¼×µ°") <= 0)
-                        EggTable.Instance.SetEggCount("ÁÛ¼×µ°", 0);
+                    DataManager.Instance.eggTable.SetEggCount("ÁÛ¼×µ°", count);
+                    if (DataManager.Instance.eggTable.GetEggCount("ÁÛ¼×µ°") <= 0)
+                        DataManager.Instance.eggTable.SetEggCount("ÁÛ¼×µ°", 0);
                 }               
-                EggCount.text = "³ÖÓÐÊýÁ¿: " + EggTable.Instance.GetEggCount("ÁÛ¼×µ°");
+                EggCount.text = "³ÖÓÐÊýÁ¿: " + DataManager.Instance.eggTable.GetEggCount("ÁÛ¼×µ°");
                 break;
             case 3://»ðÁúµ°
                 if (isOnlyShow == false)
-                    EggTable.Instance.SetEggCount("»ðÁúµ°", count);
+                    DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", count);
                 else
                 {
-                    EggTable.Instance.SetEggCount("»ðÁúµ°", count);
-                    if (EggTable.Instance.GetEggCount("»ðÁúµ°") <= 0)
-                        EggTable.Instance.SetEggCount("»ðÁúµ°", 0);
+                    DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", count);
+                    if (DataManager.Instance.eggTable.GetEggCount("»ðÁúµ°") <= 0)
+                        DataManager.Instance.eggTable.SetEggCount("»ðÁúµ°", 0);
                 }                
-                EggCount.text = "³ÖÓÐÊýÁ¿: " + EggTable.Instance.GetEggCount("»ðÁúµ°");
+                EggCount.text = "³ÖÓÐÊýÁ¿: " + DataManager.Instance.eggTable.GetEggCount("»ðÁúµ°");
                 break;
             case 4://±ÌÑ×µ°
                 if (isOnlyShow == false)
-                    EggTable.Instance.SetEggCount("±ÌÑ×µ°", count);
+                    DataManager.Instance.eggTable.SetEggCount("±ÌÑ×µ°", count);
                 else
                 {
-                    EggTable.Instance.SetEggCount("±ÌÑ×µ°", count);
-                    if (EggTable.Instance.GetEggCount("±ÌÑ×µ°") <= 0)
-                        EggTable.Instance.SetEggCount("±ÌÑ×µ°", 0);
+                    DataManager.Instance.eggTable.SetEggCount("±ÌÑ×µ°", count);
+                    if (DataManager.Instance.eggTable.GetEggCount("±ÌÑ×µ°") <= 0)
+                        DataManager.Instance.eggTable.SetEggCount("±ÌÑ×µ°", 0);
                 }               
-                EggCount.text = "³ÖÓÐÊýÁ¿: " + EggTable.Instance.GetEggCount("±ÌÑ×µ°");
+                EggCount.text = "³ÖÓÐÊýÁ¿: " + DataManager.Instance.eggTable.GetEggCount("±ÌÑ×µ°");
                 break;
             case 5://½á¾§µ°
                 if (isOnlyShow == false)
-                    EggTable.Instance.SetEggCount("½á¾§µ°", count);
+                    DataManager.Instance.eggTable.SetEggCount("½á¾§µ°", count);
                 else
                 {
-                    EggTable.Instance.SetEggCount("½á¾§µ°", count);
-                    if (EggTable.Instance.GetEggCount("½á¾§µ°") <= 0)
-                        EggTable.Instance.SetEggCount("½á¾§µ°", 0);
+                    DataManager.Instance.eggTable.SetEggCount("½á¾§µ°", count);
+                    if (DataManager.Instance.eggTable.GetEggCount("½á¾§µ°") <= 0)
+                        DataManager.Instance.eggTable.SetEggCount("½á¾§µ°", 0);
                 }               
-                EggCount.text = "³ÖÓÐÊýÁ¿: " + EggTable.Instance.GetEggCount("½á¾§µ°");
+                EggCount.text = "³ÖÓÐÊýÁ¿: " + DataManager.Instance.eggTable.GetEggCount("½á¾§µ°");
                 break;
         }
     }

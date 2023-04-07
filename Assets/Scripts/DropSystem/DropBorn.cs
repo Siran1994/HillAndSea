@@ -69,7 +69,7 @@ public class DropBorn : MonoBehaviour
             boxCollider.enabled = false;
             if (transform.childCount <= 0 && gameObject.activeInHierarchy)
             {
-                TimeManager.Instance.DelayCallBack(GDModeData.Instance.AutoDropTime, delegate 
+                TimeManager.Instance.DelayCallBack(DataManager.Instance.gDModeData.AutoDropTime, delegate 
                 {
                     DropItemOut(transform.position);//µôÂäÏµÍ³
                     boxCollider.enabled = true;

@@ -57,7 +57,7 @@ public class UICanvasControllerInput : MonoBehaviour
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
-                CDText.text = ((int)PlayerTable.Instance.skillCd).ToString();
+                CDText.text = ((int)LevelMgr.Instance.playerTable.skillCd).ToString();
                 if (PlayerPrefs.GetInt("FirstUse", 0) == 0)
                 {
                     PlayerPrefs.SetInt("FirstUse", 1);
@@ -78,7 +78,7 @@ public class UICanvasControllerInput : MonoBehaviour
             PlayerCtrl.Instance.RunEffect.SetActive(true);
 
             if (GameManager.Instance.isGodWarMode)
-                PlayerCtrl.Instance.RunSpeed = OtherSetting.Instance.GdSpeed;
+                PlayerCtrl.Instance.RunSpeed = DataManager.Instance.otherSetting.GdSpeed;
             else
             {
                 var targetSpeed = PlayerCtrl.Instance.RunSpeed * 1.5f;
@@ -86,16 +86,16 @@ public class UICanvasControllerInput : MonoBehaviour
             }              
 
             PlayerCtrl.Instance._animator.speed = 1.5f;
-            SpeedCD.DOFillAmount(0, OtherSetting.Instance.SpeedCd)
+            SpeedCD.DOFillAmount(0, DataManager.Instance.otherSetting.SpeedCd)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {
                 RunBtn.enabled = true;
                 PlayerCtrl.Instance.RunEffect.SetActive(false);
                 if (GameManager.Instance.isGodWarMode)
-                    PlayerCtrl.Instance.RunSpeed = GDModeData.Instance.runSpeed;
+                    PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed;
                 else
-                    PlayerCtrl.Instance.RunSpeed = PlayerTable.Instance.runSpeed;
+                    PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
                 PlayerCtrl.Instance._animator.speed = 1f;
                 Speed();
             });
@@ -120,8 +120,8 @@ public class UICanvasControllerInput : MonoBehaviour
             CDText.gameObject.SetActive(true);
             SKillCD.gameObject.SetActive(true);
 
-            float v = PlayerTable.Instance.skillCd;
-            tween = DOTween.To(() => v, x => v = x, 0, PlayerTable.Instance.skillCd)
+            float v = LevelMgr.Instance.playerTable.skillCd;
+            tween = DOTween.To(() => v, x => v = x, 0, LevelMgr.Instance.playerTable.skillCd)
                 .SetEase(Ease.Linear)
                 .OnUpdate(delegate
                 {
@@ -133,7 +133,7 @@ public class UICanvasControllerInput : MonoBehaviour
                     CDText.gameObject.SetActive(false);
                 });
 
-            SKillCD.DOFillAmount(0, PlayerTable.Instance.skillCd)
+            SKillCD.DOFillAmount(0, LevelMgr.Instance.playerTable.skillCd)
             .SetEase(Ease.Linear)            
             .OnComplete(delegate
             {
@@ -156,7 +156,7 @@ public class UICanvasControllerInput : MonoBehaviour
         });
         TimeManager.Instance.DelayCallBack(0.05f, delegate
         {
-            if (PlayerTable.Instance.IsCanBig(PlayerTable.Instance.lv))//升阶条件
+            if (LevelMgr.Instance.playerTable.IsCanBig(LevelMgr.Instance.playerTable.lv))//升阶条件
                 EvolveBtn.gameObject.SetActive(true);
         });
     }   
@@ -165,15 +165,15 @@ public class UICanvasControllerInput : MonoBehaviour
     {
         RunBtn.enabled = false;
         SpeedCD.fillAmount = 0;
-        SpeedCD.DOFillAmount(1, OtherSetting.Instance.RecoverSpeed)
+        SpeedCD.DOFillAmount(1, DataManager.Instance.otherSetting.RecoverSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate { RunBtn.enabled = true; });
     }
     public void Skill()
     {
-        if (PlayerTable.Instance.skillType != SkillType.None)//有技能
+        if (LevelMgr.Instance.playerTable.skillType != SkillType.None)//有技能
         {
-            var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(PlayerTable.Instance.skillType);//技能信息
+            var skillInfo = DropManager.Instance.skillTable.GetSkillInfoById(LevelMgr.Instance.playerTable.skillType);//技能信息
             if (TmpSkillIcon != null)
                 SKillIcon.sprite = TmpSkillIcon;
             else
@@ -182,7 +182,7 @@ public class UICanvasControllerInput : MonoBehaviour
             if (TmpSkillName != null)
                 SkillName.text = TmpSkillName;
             else
-                SkillName.text = PlayerTable.Instance.skillType.ToString();
+                SkillName.text = LevelMgr.Instance.playerTable.skillType.ToString();
 
             if (GameManager.Instance.isGetDropSkill || GameManager.Instance.isGodWarMode == false)
             {
@@ -193,7 +193,7 @@ public class UICanvasControllerInput : MonoBehaviour
             }                
 
             SkillBtn.enabled = true;          
-            CDText.text = ((int)PlayerTable.Instance.skillCd).ToString();
+            CDText.text = ((int)LevelMgr.Instance.playerTable.skillCd).ToString();
             SKillCD.fillAmount = 1;
             CDText.gameObject.SetActive(false);
             SKillCD.gameObject.SetActive(false);
@@ -209,7 +209,7 @@ public class UICanvasControllerInput : MonoBehaviour
 
     public void VirtualLookInput(Vector2 virtualLookDirection)
     {
-        starterAssetsInputs.LookInput(virtualLookDirection * PlayerPrefs.GetFloat("Sensitive", OtherSetting.Instance.Sensitivity));
+        starterAssetsInputs.LookInput(virtualLookDirection * PlayerPrefs.GetFloat("Sensitive", DataManager.Instance.otherSetting.Sensitivity));
     }
 
     public void VirtualJumpInput(bool virtualJumpState)
