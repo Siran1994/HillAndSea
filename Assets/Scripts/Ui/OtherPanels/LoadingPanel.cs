@@ -35,6 +35,16 @@ public class LoadingPanel : MonoBehaviour
     }
     private void OnEnable()
     {
+        if (LevelMgr.Instance.isEnableABSystem)
+        {
+            info.gameObject.SetActive(true);
+            speedTxt.gameObject.SetActive(true);
+        }
+        else
+        {
+            info.gameObject.SetActive(false);
+            speedTxt.gameObject.SetActive(false);
+        }
         progress.fillAmount = 0;
         title.text = Stories[Random.Range(0, Stories.Length)];
         tip.text = "Tips:" + Tips[Random.Range(0, Tips.Length)];

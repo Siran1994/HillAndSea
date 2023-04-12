@@ -24,8 +24,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public GameObject GameManagerGo;
     private AsyncOperation asyncOperation;
     [HideInInspector]
-    public bool isBossRoom = false;//当前是否Boss房   
-    [HideInInspector]
+    public bool isBossRoom = false;//当前是否Boss房     
     public PlayerTable playerTable;
   
     public DownloadManager downloadManager;
@@ -37,22 +36,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     private void Start()
     {
-        if (PlayerPrefs.GetInt("MainDownLoad", 0) == 1)
+        if (isEnableABSystem)
         {
-            AssetBundleManager.Instance.LoadPrefab("DataManager", (go) =>
+            if (PlayerPrefs.GetInt("MainDownLoad", 0) == 1)
             {
-                AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
-                {
-                    playerTable = table;
-                    LoadScene(SceneId.首页场景);
-                });
-            });
-        }
-        else
-        {
-            downloadManager.StartDownload(packages[0].ZipID, packages[0].Path, delegate
-            {
-                PlayerPrefs.SetInt("MainDownLoad", 1);
                 AssetBundleManager.Instance.LoadPrefab("DataManager", (go) =>
                 {
                     AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
@@ -61,7 +48,26 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         LoadScene(SceneId.首页场景);
                     });
                 });
-            });
+            }
+            else
+            {
+                downloadManager.StartDownload(packages[0].ZipID, packages[0].Path, delegate
+                {
+                    PlayerPrefs.SetInt("MainDownLoad", 1);
+                    AssetBundleManager.Instance.LoadPrefab("DataManager", (go) =>
+                    {
+                        AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
+                        {
+                            playerTable = table;
+                            LoadScene(SceneId.首页场景);
+                        });
+                    });
+                });
+            }
+        }
+        else
+        {
+            LoadScene(SceneId.首页场景);
         }       
     }
     public void LoadScene(SceneId sceneId, Action action = null)

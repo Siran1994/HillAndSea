@@ -5,9 +5,13 @@ public class SkyTransDoor : MonoBehaviour
     public GameObject TransEffect;
     public GameObject FinishEffect;
     public Transform FinalPos;
+    public bool isSkyTransDoor = true;
     void Start()
     {
-        transform.parent.gameObject.SetActive(false);
+        if (isSkyTransDoor)
+        {
+            transform.parent.gameObject.SetActive(false);
+        }       
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -24,7 +28,10 @@ public class SkyTransDoor : MonoBehaviour
                 {
                     TransEffect.SetActive(false);
                     FinishEffect.SetActive(false);
-                    transform.parent.gameObject.SetActive(false);
+                    if (isSkyTransDoor)
+                    {
+                        transform.parent.gameObject.SetActive(false);
+                    }
                 });                
             });
         }

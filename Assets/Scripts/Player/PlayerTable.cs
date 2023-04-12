@@ -1,10 +1,9 @@
 using System;
-using Tangzx.ABSystem;
 using UnityEngine;
 [CreateAssetMenu(menuName = "Create PlayerTable", fileName = "PlayerTable")]
 [Serializable]
 public class PlayerTable : ScriptableObject
-{    
+{
     [Header("Ó×ÊÞ³Ø")]
     [SerializeField]
     public MonsterPool Y_Pool;
