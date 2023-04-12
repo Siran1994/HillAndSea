@@ -14,6 +14,7 @@ using System.Collections;
 using UnityEngine.Networking;
 using Random = UnityEngine.Random;
 using Debug = UnityEngine.Debug;
+using System.Linq;
 #pragma warning disable 0618, 0649, 0414
 /*****************************************
 文件:   Util.cs
@@ -122,6 +123,11 @@ public sealed class Util
     {
         return FileExist(path) || DirectoryExist(path);
     }
+    public static bool IsEmptyDirectory(string path)
+    {
+        return !Directory.EnumerateFileSystemEntries(path).Any();
+    }
+
     #endregion
     #region --- 路径处理 ---
     public static string FixPath(string _path)

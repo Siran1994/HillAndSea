@@ -151,7 +151,7 @@ namespace Tangzx.ABSystem
                         {
                             assetPath = string.Format("{0}/{1}.{2}", assetPath, o.name, o.GetType().Name);
                         }
-                        FileInfo file = new FileInfo(Path.Combine(ProjectPath, assetPath));
+                        FileInfo file = new FileInfo(Path.Combine(ProjectPath, assetPath));                      
                         target = new AssetTarget(o, file, assetPath);
                         _object2target[instanceId] = target;
                         _assetPath2target[key] = target;

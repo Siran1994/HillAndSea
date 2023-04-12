@@ -80,7 +80,7 @@ public class GamePanel : MonoBehaviour
     {
         if (GameManager.Instance.isGodWarMode)
         {            
-            hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
+            hpProgress.fillAmount = (float)DataManager.Instance.Hp / DataManager.Instance.MaxHp;
             hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;          
         }
         else
@@ -242,7 +242,7 @@ public class GamePanel : MonoBehaviour
             effct.transform.localScale = Vector3.one * 1.8f;
             ClassProgressObj.SetActive(true);
             classProgress.fillAmount = 0;
-            classProgress.DOFillAmount(1, DataManager.Instance.otherSetting.BigUpTime).OnComplete(delegate
+            classProgress.DOFillAmount(1, DataManager.Instance.BigUpTime).OnComplete(delegate
              {
                  MusicManager.Instance.PlaySound(9);
                  ClassProgressObj.SetActive(false);
@@ -320,7 +320,7 @@ public class GamePanel : MonoBehaviour
         EatProgressObj.SetActive(true);
         EatProgress.fillAmount = 0;
         GameManager.Instance.PlayPanel.EatBtn.gameObject.SetActive(false);//πÿ±’ÕÃ …∞¥≈•
-        EatProgress.DOFillAmount(1, DataManager.Instance.otherSetting.EatSpeed)
+        EatProgress.DOFillAmount(1, DataManager.Instance.EatSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {

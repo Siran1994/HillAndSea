@@ -111,12 +111,12 @@ public class SkillDamage : MonoBehaviour
                     #region 吃鸡模式
 
                     var damage = HUDText.Instance.DamageCounter
-                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : LevelMgr.Instance.playerTable.atkValue,
+                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : LevelMgr.Instance.playerTable.atkValue,
                         /*CurrentEnemy.currentEnemyInfo.def*/0,
                         LevelMgr.Instance.playerTable.armorType,
                         CurrentEnemy.currentEnemyInfo.armorType,
                         false,
-                        GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.SkillDamageRate : rate + PropData.addSkillDamage,
+                        GameManager.Instance.isGodWarMode ? DataManager.Instance.SkillDamageRate : rate + PropData.addSkillDamage,
                         0);
 
                     HUDText.Instance.Add("- " + damage, CurrentEnemy.transform.position, AniType.Damage, 0, armorType);
@@ -165,7 +165,7 @@ public class SkillDamage : MonoBehaviour
                     else
                     {  
                         CurrentEgg.count -= 1;
-                        CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.otherSetting.EggMaxCount);
+                        CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.EggMaxCount);
                         CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                         CurrentEgg.HatchEffect.SetActive(true);
                         CurrentEgg.PlayShakeAni();
@@ -196,7 +196,7 @@ public class SkillDamage : MonoBehaviour
                     var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
                     CurrentTrap.count -= 1;
                     PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
-                    CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / DataManager.Instance.otherSetting.DragonFootCount);
+                    CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / DataManager.Instance.DragonFootCount);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     HUDText.Instance.Add("-1", colliders[0].transform.position, AniType.Damage, 0, armorType);
                     if (CurrentTrap.count <= 0)
@@ -209,9 +209,9 @@ public class SkillDamage : MonoBehaviour
 
                         Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
 
-                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.otherSetting.EggrateList);//蛋掉落系统  
+                        DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.EggrateList);//蛋掉落系统  
 
-                        PlayerPrefs.SetInt("DragonFootCount", DataManager.Instance.otherSetting.DragonFootCount);
+                        PlayerPrefs.SetInt("DragonFootCount", DataManager.Instance.DragonFootCount);
                     }
                     return;
                 }
@@ -236,7 +236,7 @@ public class SkillDamage : MonoBehaviour
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
 
                     var damage = HUDText.Instance.DamageCounter
-                       (DataManager.Instance.gDModeData.b_Atk,
+                       (DataManager.Instance.b_Atk,
                        LevelMgr.Instance.playerTable.def,
                        armorType,
                        LevelMgr.Instance.playerTable.armorType,

@@ -360,7 +360,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6027098449091251728}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
@@ -383,7 +383,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35cbf1805c3710b4195abe2dc3e94685, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneId: 4
+  sceneId: 5
+  enemyInfos:
+  - enemyType: 16
+    armorType: 1
+    enemyAtkType: 1
+    lv: 25
+    hp: 8000
+    maxHp: 8000
+    atkValue: 600
+    exp: 0
+    territorialLimits: 20
+    safeDistance: 5
+    atkDis: 450
+    prefab: {fileID: 875853816038466862, guid: 3c8a524a5401d704abfca86259fdcb78, type: 3}
   SceneStartPos: {fileID: 5457056769102353907}
   NextSceneDoor: {fileID: 8013415510319679444}
   skyboxMat: {fileID: 0}

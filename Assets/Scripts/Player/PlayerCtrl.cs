@@ -111,7 +111,7 @@ public class PlayerCtrl : MonoBehaviour
             if (isGDMode)
             {                
                 PlayerModel.transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.originalScale;
-                RunSpeed = DataManager.Instance.gDModeData.runSpeed;
+                RunSpeed = DataManager.Instance.runSpeed;
                 transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.gdModeScale * 0.45f;
             }               
             else
@@ -237,7 +237,7 @@ public class PlayerCtrl : MonoBehaviour
                     _animator.Play("Atk_1");
                     index -= 1;
                 }
-                TimeManager.Instance.DelayCallBack(DataManager.Instance.otherSetting.AtkSpeed, delegate { isAtkCD = true; });               
+                TimeManager.Instance.DelayCallBack(DataManager.Instance.AtkSpeed, delegate { isAtkCD = true; });               
             }
             isAutoRecive = false;
         }                  
@@ -253,7 +253,7 @@ public class PlayerCtrl : MonoBehaviour
                 _animator.Play("Atk_2");
             else
                 _animator.Play("Atk_1");
-            TimeManager.Instance.DelayCallBack(DataManager.Instance.otherSetting.AtkSpeed, delegate { isAtkCD = true; });
+            TimeManager.Instance.DelayCallBack(DataManager.Instance.AtkSpeed, delegate { isAtkCD = true; });
         }
         isAutoRecive = false;
     }
@@ -275,7 +275,7 @@ public class PlayerCtrl : MonoBehaviour
                     LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
                 }
                 HUDText.Instance.Add("<color=green>+"
-                    + (int)(LevelMgr.Instance.playerTable.maxHp * DataManager.Instance.otherSetting.PlayerReceiveRate)
+                    + (int)(LevelMgr.Instance.playerTable.maxHp * DataManager.Instance.PlayerReceiveRate)
                     + "</color>", transform.position, AniType.Recover);
                 Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             }
@@ -307,7 +307,7 @@ public class PlayerCtrl : MonoBehaviour
             CameraPlay.Hit(new Color(0.14f, 0.5f, 0.14f), 0.5f);//展示受击动画  
             CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);//震动
             if (GameManager.Instance.isGodWarMode)
-                DataManager.Instance.gDModeData.Hp -= damage;
+                DataManager.Instance.Hp -= damage;
             else
                 LevelMgr.Instance.playerTable.hp -= damage;
 
@@ -315,9 +315,9 @@ public class PlayerCtrl : MonoBehaviour
           
             if (GameManager.Instance.isGodWarMode)
             {
-                if (DataManager.Instance.gDModeData.Hp <= 0)
+                if (DataManager.Instance.Hp <= 0)
                 {
-                    DataManager.Instance.gDModeData.Hp = 0;
+                    DataManager.Instance.Hp = 0;
                     Die();
                 }
             }

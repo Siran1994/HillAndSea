@@ -188,21 +188,20 @@ public class PropSelectPanel : MonoBehaviour
         });
     }
     public int GetCardIndex()
-    {
-        Debug.Log("¿¨ÅÆ¼ÇµÃÐÞ¸Ä!!!!!!!!!!!!!!!!");
+    {      
         int index = 0;
         if (LevelMgr.Instance.playerTable.lv >= 1 && LevelMgr.Instance.playerTable.lv <= 9)
             index = 0;
         if (LevelMgr.Instance.playerTable.lv >= 10 && LevelMgr.Instance.playerTable.lv <= 19)
             index = 1;
         if (LevelMgr.Instance.playerTable.lv >= 20 && LevelMgr.Instance.playerTable.lv <= 29)
-            index = 1;
+            index = 2;
         if (LevelMgr.Instance.playerTable.lv >= 30 && LevelMgr.Instance.playerTable.lv <= 39)
-            index = 1;
+            index = 3;
         if (LevelMgr.Instance.playerTable.lv >= 40 && LevelMgr.Instance.playerTable.lv <= 49)
-            index = 1;
+            index = 4;
         if (LevelMgr.Instance.playerTable.lv >= 50)
-            index = 1;
+            index = 5;
         return index;
     }
 }

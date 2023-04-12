@@ -79,7 +79,7 @@ namespace Tangzx.ABSystem
         private HashSet<AssetTarget> _dependChildrenSet = new HashSet<AssetTarget>();
 
         public AssetTarget(Object o, FileInfo file, string assetPath)
-        {
+        {           
             this.asset = o;
             this.file = file;
             this.assetPath = assetPath;
@@ -589,7 +589,7 @@ namespace Tangzx.ABSystem
             this.GetDependencies(deps);
             sw.WriteLine(deps.Count.ToString());
             foreach (AssetTarget at in deps)
-            {
+            {               
                 sw.WriteLine(at.assetPath);
             }
         }

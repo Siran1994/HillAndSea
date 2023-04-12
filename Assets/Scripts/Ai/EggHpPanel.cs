@@ -12,7 +12,7 @@ public class EggHpPanel : MonoBehaviour
     {
         if (isHand)
         {
-            hpProgress.fillAmount = (float)PlayerPrefs.GetInt("DragonFootCount", DataManager.Instance.otherSetting.DragonFootCount) / DataManager.Instance.otherSetting.DragonFootCount;
+            hpProgress.fillAmount = (float)PlayerPrefs.GetInt("DragonFootCount", DataManager.Instance.DragonFootCount) / DataManager.Instance.DragonFootCount;
             material.SetFloat("PerSplitWidth", 10);
         }           
         else

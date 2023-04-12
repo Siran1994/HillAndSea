@@ -206,7 +206,7 @@ public class BtnGroups : MonoBehaviour
             ExpUpBtn.enabled = false;
             PlayerCtrl.Instance.isGod = false;
             TipManager.Instance.ShowMissonTips("3分钟内,击败怪物将大幅提升经验值!");
-            GamePanel.rate = DataManager.Instance.otherSetting.ExpRate;
+            GamePanel.rate = DataManager.Instance.ExpRate;
             IDisposable intervalDisposable =  Observable.Interval(TimeSpan.FromSeconds(1))
             .Subscribe(_ =>
             {

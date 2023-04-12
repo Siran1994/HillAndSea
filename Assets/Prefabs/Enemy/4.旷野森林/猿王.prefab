@@ -359,8 +359,8 @@ MonoBehaviour:
   hpPanel: {fileID: 2688786887399719362}
   currentEnemyInfo:
     enemyType: 0
+    armorType: 0
     enemyAtkType: 0
-    aiName: 
     lv: 0
     hp: 0
     maxHp: 0
@@ -369,14 +369,13 @@ MonoBehaviour:
     territorialLimits: 0
     safeDistance: 0
     atkDis: 0
-    headIcon: {fileID: 0}
     prefab: {fileID: 0}
   AIState: 0
   TmpatkType: 0
   colliderPos: {x: 0, y: 0, z: 0}
-  OutDoor: {fileID: 0}
   isFocusPlayer: 0
-  enemyType: 1
+  isLord: 0
+  enemyType: 16
   walkSpeed: 6
   runSpeed: 10
   resetTime: 120
@@ -393,6 +392,8 @@ MonoBehaviour:
   die: {fileID: 8300000, guid: a581c1c45b92d00499c62327606fb554, type: 3}
   skill: {fileID: 8300000, guid: eb08af742181a2c438f8ae8db409dc55, type: 3}
   bellow: {fileID: 8300000, guid: 4935de4e5eeecfe43b6f70b4c1973dbe, type: 3}
+  buffGo: {fileID: 0}
+  EffectPos: {fileID: 0}
   effectPosObj: {fileID: 0}
   AtkPos: {fileID: 1170281361788842953}
   shotPoint: {fileID: 1083423088}
@@ -475,6 +476,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a40633e2d5238d448cb64b36b2cded4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isCutout: 0
 --- !u!114 &-8414912807159946797
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -506,6 +508,7 @@ MonoBehaviour:
   RenderDelay: 0.3
   m_Effect: 2
   CustomIconPrefab: {fileID: 0}
+  landmark: {fileID: 0}
 --- !u!1 &938031989222023723
 GameObject:
   m_ObjectHideFlags: 0
@@ -1045,14 +1048,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Settings: {fileID: 0}
   Prefabs:
-    RadarPrefab: {fileID: 114649513964931752, guid: 0687da670ea35814996c7dacb942ec84, type: 3}
     CompassBarPrefab: {fileID: 114875581833013858, guid: 0c8b5cde55ad9fb48bb71775ab54b028, type: 3}
     IndicatorPrefab: {fileID: 114724236924444632, guid: 3a52bb54c0cc0404fbbbc8a1c9d334c4, type: 3}
-    MinimapPrefab: {fileID: 114416010850775958, guid: 529b2e47ef5f64e45b7f2edbbf661791, type: 3}
-  hideInRadar: 0
-  ignoreRadarRadius: 0
-  rotateWithGameObject: 1
-  useRadarHeightSystem: 1
   hideInCompassBar: 0
   ignoreCompassBarRadius: 0
   useCompassBarDistanceText: 1
@@ -1067,10 +1064,6 @@ MonoBehaviour:
   showOffscreenIndicatorDistance: 0
   indicatorOnscreenDistanceTextFormat: '{0}m'
   indicatorOffscreenDistanceTextFormat: '{0}'
-  hideInMinimap: 0
-  ignoreMinimapRadius: 0
-  rotateWithGameObjectMM: 1
-  useMinimapHeightSystem: 1
   OnElementReady:
     m_PersistentCalls:
       m_Calls: []
@@ -1087,14 +1080,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   IsActive: 1
-  Radar: {fileID: 0}
   CompassBar: {fileID: 0}
   Indicator: {fileID: 0}
-  Minimap: {fileID: 0}
-  IsInRadarRadius: 0
   IsInCompassBarRadius: 0
   IsInIndicatorRadius: 0
-  IsInMinimapRadius: 0
 --- !u!1 &4530969301186329390
 GameObject:
   m_ObjectHideFlags: 0

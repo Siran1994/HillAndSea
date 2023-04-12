@@ -98,7 +98,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                 isCanEat = false;
                                 Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
                             });
-                            DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.otherSetting.EggrateList);//µ°µôÂäÏµÍ³   
+                            DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.EggrateList);//µ°µôÂäÏµÍ³   
                             break;
                         case "Enemy":
                             var CurrentEnemy = colliders[0].transform.GetComponent<EnemyAi>();
@@ -143,9 +143,9 @@ public class PlayerModelCtrl : MonoBehaviour
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     TimeManager.Instance.DelayCallBack(0.5f, delegate
                                     {
-                                        CameraCtrl.Instance.Follow.CameraDistance = DataManager.Instance.gDModeData.CameDis;
-                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = DataManager.Instance.gDModeData.ShoulderOffset;
-                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = DataManager.Instance.gDModeData.ArmOffset;
+                                        CameraCtrl.Instance.Follow.CameraDistance = DataManager.Instance.CameDis;
+                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = DataManager.Instance.ShoulderOffset;
+                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = DataManager.Instance.ArmOffset;
                                     });
                                     break;
                             }
@@ -189,7 +189,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public void AttackOverEvent()//Íæ¼Ò¹¥»÷½áÊø
     {       
         if (GameManager.Instance.isGodWarMode)
-            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed;
+            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed;
         else
             PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
 
@@ -203,7 +203,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public void HurtAnimOverEvent()//Íæ¼ÒÊÜ»÷½áÊø
     {
         if (GameManager.Instance.isGodWarMode)
-            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed;
+            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed;
         else
             PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
     }
@@ -228,7 +228,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 var CurrentTrap = colliders[0].transform.GetComponent<Trap>();
                 CurrentTrap.count -= 1;
                 PlayerPrefs.SetInt("DragonFootCount", CurrentTrap.count);
-                CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / DataManager.Instance.otherSetting.DragonFootCount);
+                CurrentTrap.headHPPanel.ShowEnemyInfo((float)CurrentTrap.count / DataManager.Instance.DragonFootCount);
                 HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                 if (CurrentTrap.count <= 0)
                 {
@@ -240,9 +240,9 @@ public class PlayerModelCtrl : MonoBehaviour
 
                     Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
 
-                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.otherSetting.EggrateList);//µ°µôÂäÏµÍ³  
+                    DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.EggrateList);//µ°µôÂäÏµÍ³  
                     
-                    PlayerPrefs.SetInt("DragonFootCount", DataManager.Instance.otherSetting.DragonFootCount);
+                    PlayerPrefs.SetInt("DragonFootCount", DataManager.Instance.DragonFootCount);
                 }                   
             }
         }
@@ -280,7 +280,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 else
                 {                
                     CurrentEgg.count -= 1;
-                    CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.otherSetting.EggMaxCount);
+                    CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.EggMaxCount);
                     HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
                     if (CurrentEgg.count <= 0)
                     {
@@ -308,7 +308,7 @@ public class PlayerModelCtrl : MonoBehaviour
                
                 bool isBigHit = HUDText.isBigHit();
                 var damage = HUDText.Instance.DamageCounter
-                    (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : LevelMgr.Instance.playerTable.atkValue,
+                    (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : LevelMgr.Instance.playerTable.atkValue,
                     /*tmpEnemyAi.currentEnemyInfo.def*/0,
                     LevelMgr.Instance.playerTable.armorType,
                     tmpEnemyAi.currentEnemyInfo.armorType,
@@ -351,7 +351,7 @@ public class PlayerModelCtrl : MonoBehaviour
                   
                     bool isBigHit = HUDText.isBigHit();
                     var damage = HUDText.Instance.DamageCounter
-                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : LevelMgr.Instance.playerTable.atkValue,
+                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : LevelMgr.Instance.playerTable.atkValue,
                         /*tmpBossAI.currentEnemyInfo.def*/0,
                         LevelMgr.Instance.playerTable.armorType,
                         tmpBossAI.currentEnemyInfo.armorType,
@@ -404,8 +404,8 @@ public class PlayerModelCtrl : MonoBehaviour
         PlayerCtrl.Instance.RunSpeed = 0;
         if (GameManager.Instance.isGodWarMode)
         {
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, DataManager.Instance.gDModeData.runSpeed, interval * 2f)
-            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed; });
+            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, DataManager.Instance.runSpeed, interval * 2f)
+            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed; });
         }
         else
         {
@@ -604,9 +604,9 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     public void OnDrawGizmos()//¹¥»÷·¶Î§äÖÈ¾
     {
-        if (LevelMgr.Instance.playerTable.lv >= 60)
-            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (LevelMgr.Instance.playerTable.lv - 60) * 0.01f) + addArea);
-        else
-            Gizmos.DrawWireSphere(AtkPos.position, AtkRadius + addArea);
+        //if (LevelMgr.Instance.playerTable.lv >= 60)
+        //    Gizmos.DrawWireSphere(AtkPos.position, AtkRadius * (1 + (LevelMgr.Instance.playerTable.lv - 60) * 0.01f) + addArea);
+        //else
+        //    Gizmos.DrawWireSphere(AtkPos.position, AtkRadius + addArea);
     }
 }

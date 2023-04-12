@@ -78,7 +78,7 @@ public class UICanvasControllerInput : MonoBehaviour
             PlayerCtrl.Instance.RunEffect.SetActive(true);
 
             if (GameManager.Instance.isGodWarMode)
-                PlayerCtrl.Instance.RunSpeed = DataManager.Instance.otherSetting.GdSpeed;
+                PlayerCtrl.Instance.RunSpeed = DataManager.Instance.GdSpeed;
             else
             {
                 var targetSpeed = PlayerCtrl.Instance.RunSpeed * 1.5f;
@@ -86,14 +86,14 @@ public class UICanvasControllerInput : MonoBehaviour
             }              
 
             PlayerCtrl.Instance._animator.speed = 1.5f;
-            SpeedCD.DOFillAmount(0, DataManager.Instance.otherSetting.SpeedCd)
+            SpeedCD.DOFillAmount(0, DataManager.Instance.SpeedCd)
             .SetEase(Ease.Linear)
             .OnComplete(delegate
             {
                 RunBtn.enabled = true;
                 PlayerCtrl.Instance.RunEffect.SetActive(false);
                 if (GameManager.Instance.isGodWarMode)
-                    PlayerCtrl.Instance.RunSpeed = DataManager.Instance.gDModeData.runSpeed;
+                    PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed;
                 else
                     PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
                 PlayerCtrl.Instance._animator.speed = 1f;
@@ -165,7 +165,7 @@ public class UICanvasControllerInput : MonoBehaviour
     {
         RunBtn.enabled = false;
         SpeedCD.fillAmount = 0;
-        SpeedCD.DOFillAmount(1, DataManager.Instance.otherSetting.RecoverSpeed)
+        SpeedCD.DOFillAmount(1, DataManager.Instance.RecoverSpeed)
             .SetEase(Ease.Linear)
             .OnComplete(delegate { RunBtn.enabled = true; });
     }
@@ -209,7 +209,7 @@ public class UICanvasControllerInput : MonoBehaviour
 
     public void VirtualLookInput(Vector2 virtualLookDirection)
     {
-        starterAssetsInputs.LookInput(virtualLookDirection * PlayerPrefs.GetFloat("Sensitive", DataManager.Instance.otherSetting.Sensitivity));
+        starterAssetsInputs.LookInput(virtualLookDirection * PlayerPrefs.GetFloat("Sensitive", DataManager.Instance.Sensitivity));
     }
 
     public void VirtualJumpInput(bool virtualJumpState)

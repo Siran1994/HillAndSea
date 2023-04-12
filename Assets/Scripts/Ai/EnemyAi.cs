@@ -83,17 +83,17 @@ public class EnemyAi : BaseAi
         #region ³Ô¼¦Ä£Ê½
         if (GameManager.Instance.isGodWarMode == true)
         {
-            scale = DataManager.Instance.gDModeData.EnemyVolumeCount;
+            scale = DataManager.Instance.EnemyVolumeCount;
             currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
             currentEnemyInfo.lv = 0;
-            currentEnemyInfo.hp = DataManager.Instance.gDModeData.m_Hp;
-            currentEnemyInfo.maxHp = DataManager.Instance.gDModeData.m_MaxHp;
-            currentEnemyInfo.atkValue = DataManager.Instance.gDModeData.m_Atk;            
-            walkSpeed = DataManager.Instance.gDModeData.walkSpeed;
-            runSpeed = DataManager.Instance.gDModeData.MonsterRunSpeed;
-            currentEnemyInfo.territorialLimits = DataManager.Instance.gDModeData.EnemyLordCircle;
-            currentEnemyInfo.safeDistance = DataManager.Instance.gDModeData.EnemyLordCircle;
-            currentEnemyInfo.atkDis = DataManager.Instance.gDModeData.EnemyAtkDis;
+            currentEnemyInfo.hp = DataManager.Instance.m_Hp;
+            currentEnemyInfo.maxHp = DataManager.Instance.m_MaxHp;
+            currentEnemyInfo.atkValue = DataManager.Instance.m_Atk;            
+            walkSpeed = DataManager.Instance.walkSpeed;
+            runSpeed = DataManager.Instance.MonsterRunSpeed;
+            currentEnemyInfo.territorialLimits = DataManager.Instance.EnemyLordCircle;
+            currentEnemyInfo.safeDistance = DataManager.Instance.EnemyLordCircle;
+            currentEnemyInfo.atkDis = DataManager.Instance.EnemyAtkDis;
             if (enemyType == EnemyType.ÐÌÌì)
             {
                 currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
@@ -614,8 +614,8 @@ public class EnemyAi : BaseAi
                    Quaternion.identity);
           
             var damage = HUDText.Instance.DamageCounter
-                (GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Atk : (int)currentEnemyInfo.atkValue,
-                GameManager.Instance.isGodWarMode ? DataManager.Instance.gDModeData.Def : LevelMgr.Instance.playerTable.def,
+                (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : (int)currentEnemyInfo.atkValue,
+                GameManager.Instance.isGodWarMode ? DataManager.Instance.Def : LevelMgr.Instance.playerTable.def,
                 ArmorType.ÆÕ¹¥,
                 ArmorType.ÆÕ¹¥,
                 false,
@@ -917,7 +917,7 @@ public class EnemyAi : BaseAi
     }
     void AutoReceive()//×Ô¶¯»Ö¸´
     {
-        UpdateEnemyHp(-currentEnemyInfo.maxHp * DataManager.Instance.otherSetting.EnemyReceiveRate);       
+        UpdateEnemyHp(-currentEnemyInfo.maxHp * DataManager.Instance.EnemyReceiveRate);       
         if (currentEnemyInfo.hp >= currentEnemyInfo.maxHp)
         {
             CancelInvoke("AutoReceive");

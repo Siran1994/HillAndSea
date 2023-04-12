@@ -21,7 +21,9 @@ namespace Tangzx.ABSystem
 
     public class AssetBundleManager : Loader
     {
+        [HideInInspector]
         public string server = "http://allgame.test.efunent.com/group2/test1/TestScene/";
+        [HideInInspector]
         public bool isFromServer = false;
         public static Version version = new Version(0, 1, 0);
         public static AssetBundleManager Instance;

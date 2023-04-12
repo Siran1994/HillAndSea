@@ -19,7 +19,7 @@ public class Egg : MonoBehaviour
         {
             headHPPanel.InitData(gameObject.name);
             //³õÊ¼´ÎÊý
-            count = DataManager.Instance.otherSetting.EggMaxCount;
+            count = DataManager.Instance.EggMaxCount;
         }
     }  
     private void OnTriggerEnter(Collider other)

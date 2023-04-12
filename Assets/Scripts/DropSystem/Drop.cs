@@ -125,37 +125,37 @@ public class Drop : MonoBehaviour
                         {
                             case "Hp(Clone)":                              
                                 MusicManager.Instance.PlaySound(30);
-                                HUDText.Instance.Add("<color=#53c45b>血量+" + DataManager.Instance.gDModeData.addHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);
-                                if (DataManager.Instance.gDModeData.Hp < DataManager.Instance.gDModeData.MaxHp)
+                                HUDText.Instance.Add("<color=#53c45b>血量+" + DataManager.Instance.addHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);
+                                if (DataManager.Instance.Hp < DataManager.Instance.MaxHp)
                                 {
-                                    DataManager.Instance.gDModeData.Hp += DataManager.Instance.gDModeData.addHp;
-                                    if (DataManager.Instance.gDModeData.Hp > DataManager.Instance.gDModeData.MaxHp)
-                                        DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
+                                    DataManager.Instance.Hp += DataManager.Instance.addHp;
+                                    if (DataManager.Instance.Hp > DataManager.Instance.MaxHp)
+                                        DataManager.Instance.Hp = DataManager.Instance.MaxHp;
                                     Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
                                 }                                                              
                                 break;
                             case "Def(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 2);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1b83e>防御+" + DataManager.Instance.gDModeData.addDef + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
-                                DataManager.Instance.gDModeData.Def += DataManager.Instance.gDModeData.addDef;                              
+                                HUDText.Instance.Add("<color=#f1b83e>防御+" + DataManager.Instance.addDef + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
+                                DataManager.Instance.Def += DataManager.Instance.addDef;                              
                                 break;
                             case "Atk(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 0);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1783e>攻击+" + DataManager.Instance.gDModeData.addAtk + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
-                                DataManager.Instance.gDModeData.Atk += DataManager.Instance.gDModeData.addAtk;                               
+                                HUDText.Instance.Add("<color=#f1783e>攻击+" + DataManager.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
+                                DataManager.Instance.Atk += DataManager.Instance.addAtk;                               
                                 break;
                             case "Heart(Clone)":
                                 Messenger.Broadcast("ShowPropUp", 1);
                                 MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=green>血量上限+" + DataManager.Instance.gDModeData.addMaxHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);  
-                                DataManager.Instance.gDModeData.MaxHp += DataManager.Instance.gDModeData.addMaxHp;
-                                if (DataManager.Instance.gDModeData.Hp < DataManager.Instance.gDModeData.MaxHp)
+                                HUDText.Instance.Add("<color=green>血量上限+" + DataManager.Instance.addMaxHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);  
+                                DataManager.Instance.MaxHp += DataManager.Instance.addMaxHp;
+                                if (DataManager.Instance.Hp < DataManager.Instance.MaxHp)
                                 {
-                                    DataManager.Instance.gDModeData.Hp += DataManager.Instance.gDModeData.addMaxHp;
-                                    if (DataManager.Instance.gDModeData.Hp > DataManager.Instance.gDModeData.MaxHp)
-                                        DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
+                                    DataManager.Instance.Hp += DataManager.Instance.addMaxHp;
+                                    if (DataManager.Instance.Hp > DataManager.Instance.MaxHp)
+                                        DataManager.Instance.Hp = DataManager.Instance.MaxHp;
                                     Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
                                 }
                                 break;

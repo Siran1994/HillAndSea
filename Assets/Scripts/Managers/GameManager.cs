@@ -75,7 +75,7 @@ public class GameManager : MonoSigleton<GameManager>
             DeadPunishment(LevelMgr.Instance.playerTable.lv);          
             LosePanel.SetActive(false);
             if (isGodWarMode)
-                DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
+                DataManager.Instance.Hp = DataManager.Instance.MaxHp;
             else
                 LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
 
@@ -115,7 +115,7 @@ public class GameManager : MonoSigleton<GameManager>
             MusicManager.Instance.PlaySound(1);
             LosePanel.SetActive(false);
             if (isGodWarMode)
-                DataManager.Instance.gDModeData.Hp = DataManager.Instance.gDModeData.MaxHp;
+                DataManager.Instance.Hp = DataManager.Instance.MaxHp;
             else
                 LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
            

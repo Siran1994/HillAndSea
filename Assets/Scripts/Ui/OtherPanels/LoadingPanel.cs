@@ -9,10 +9,11 @@ public class LoadingPanel : MonoBehaviour
     public Image BgImg;
     public Sprite[] Bgs;
 
-    public GameObject NorLoad;  
+    public GameObject NorLoad;
     public Text title;
     public Text tip;
     public Text info;
+    public Text speedTxt;
     public Image progress;
 
     public GameObject GdLoad;
@@ -22,6 +23,11 @@ public class LoadingPanel : MonoBehaviour
     public Sprite[] HeadPortrait;
     public Image[] HeadPortraitImgs;
 
+    [Header("背景故事")]
+    public string[] Stories;
+    [Header("提示语")]
+    public string[] Tips;
+
     private void Start()
     {
         info.text = string.Empty;
@@ -30,13 +36,13 @@ public class LoadingPanel : MonoBehaviour
     private void OnEnable()
     {
         progress.fillAmount = 0;
-        title.text = DataManager.Instance.otherSetting.Stories[Random.Range(0, DataManager.Instance.otherSetting.Stories.Length)];
-        tip.text = "Tips:" + DataManager.Instance.otherSetting.Tips[Random.Range(0, DataManager.Instance.otherSetting.Tips.Length)];        
+        title.text = Stories[Random.Range(0, Stories.Length)];
+        tip.text = "Tips:" + Tips[Random.Range(0, Tips.Length)];
     }
     //吃鸡加载   
     int index = 1;
     public void ShowLoadingPanel(Action action)
-    {      
+    {
         MusicManager.Instance.PlaySound(34);
         MusicManager.Instance.audioSource[0].volume = 0;
         gameObject.SetActive(true);
@@ -52,15 +58,15 @@ public class LoadingPanel : MonoBehaviour
                 HeadPortraitImgs[i].sprite = HeadPortrait[Random.Range(0, HeadPortrait.Length)];
         }
         MusicManager.Instance.PlaySound(35);
-        DOTween.To(() => index, x => index = x, 31, 1.5f)               
+        DOTween.To(() => index, x => index = x, 31, 1.5f)
                 .OnUpdate(delegate
                 {
                     Count.text = index + "/" + 40;
                 })
-                .OnComplete(delegate 
+                .OnComplete(delegate
                 {
                     action();
-                });            
+                });
         StartCoroutine(InitHeadPortrait());
     }
     IEnumerator InitHeadPortrait()
@@ -68,29 +74,29 @@ public class LoadingPanel : MonoBehaviour
         HeadPortraitImgs.SortRandom();
 
         for (int i = 0; i < HeadPortraitImgs.Length; i++)
-        {           
+        {
             if (i == 0)
             {
                 HeadPortraitImgs[i].transform.parent.Find("ready").gameObject.SetActive(false);
                 HeadPortraitImgs[i].transform.parent.Find("OutBg").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().DOFillAmount(1, 1f);
-            }               
+            }
             else
             {
                 HeadPortraitImgs[i].transform.parent.Find("ready").gameObject.SetActive(false);
                 HeadPortraitImgs[i].transform.parent.Find("OutBg").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(true);
                 HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().DOFillAmount(1, 1f);
-            }          
-            ConnectAni(i);           
+            }
+            ConnectAni(i);
             Count.text = index + i + "/" + 40;
-            yield return new WaitForSeconds(Random.Range(0.5f,0.8f));
+            yield return new WaitForSeconds(Random.Range(0.5f, 0.8f));
         }
         gameObject.SetActive(false);
-       // TimeManager.Instance.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = DataManager.Instance.otherSetting.BgmVolume; });
+        // TimeManager.Instance.DelayCallBack(3f, delegate { MusicManager.Instance.audioSource[0].volume = DataManager.Instance.BgmVolume; });
         Init();
-    }    
+    }
 
     void Init()
     {
@@ -101,7 +107,7 @@ public class LoadingPanel : MonoBehaviour
             HeadPortraitImgs[i].transform.parent.Find("OutBg").gameObject.SetActive(false);
             HeadPortraitImgs[i].transform.parent.Find("Circle").gameObject.SetActive(false);
             HeadPortraitImgs[i].transform.parent.Find("Circle").GetComponent<Image>().fillAmount = 0;
-        }       
+        }
     }
     void ConnectAni(int index)
     {
@@ -116,15 +122,31 @@ public class LoadingPanel : MonoBehaviour
             case 2:
                 Desc.text = "等待其他剑魂归位...";
                 break;
-        }       
+        }
     }
-
-    public void UpdateDownloadInfo(string speed,float m_downCur,float m_totalLen)//下载信息和进度展示
+    int interval = 0;
+    public void UpdateDownloadInfo(float speed, float m_downCur, float m_totalLen)//下载信息和进度展示
     {
+        gameObject.SetActive(true);
+        tip.text = "请保持网络通畅,建议在WiFi环境下进行游玩,第一次加载时间稍长,请耐心等待!";
         info.gameObject.SetActive(true);
         float precent = m_downCur / m_totalLen;
         progress.fillAmount = precent;
         string sPrecent = string.Format("{0} MB / {1} MB", (m_downCur / 1024d / 1024d).ToString("0.00"), (m_totalLen / 1024d / 1024d).ToString("0.00"));
-        info.text = sPrecent + speed;
+        string sPeed = string.Format("{0} MB/s", (speed / 1024d / 1024d).ToString("0.00"));
+        info.text = sPrecent;
+        interval += 1;
+        if (interval >= 10)
+        {
+            interval = 0;
+            speedTxt.text = "速度:" + sPeed;
+        }
+    }
+
+    public void StartUnZip()//开始解压
+    {
+        tip.text = "请保持网络通畅,建议在WiFi环境下进行游玩,第一次加载时间稍长,请耐心等待!";
+        info.text = string.Format("资源包正在解压中...,请耐心等候! 速度:{0} MB/s", Random.Range(20, 30));
+        speedTxt.text = string.Empty;
     }
 }

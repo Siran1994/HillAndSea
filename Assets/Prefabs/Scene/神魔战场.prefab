@@ -379,7 +379,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 250
   enemyBorn:
-  - enemyType: 39
+  - enemyType: 22
     maxCount: 1
     count: 0
 --- !u!1 &1482624398571799576
@@ -666,7 +666,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 120
   enemyBorn:
-  - enemyType: 39
+  - enemyType: 49
     maxCount: 1
     count: 0
 --- !u!1 &1482624398818556410
@@ -859,7 +859,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 120
   enemyBorn:
-  - enemyType: 44
+  - enemyType: 47
     maxCount: 1
     count: 0
 --- !u!1 &1482624399798574896
@@ -983,7 +983,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 120
   enemyBorn:
-  - enemyType: 43
+  - enemyType: 42
     maxCount: 1
     count: 0
 --- !u!1 &1482624400095405977
@@ -6667,18 +6667,18 @@ Terrain:
   m_Enabled: 1
   serializedVersion: 6
   m_TerrainData: {fileID: 15600000, guid: d7308667c4bc17a48a0c2917095674fa, type: 2}
-  m_TreeDistance: 5000
+  m_TreeDistance: 100
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
   m_TreeMaximumFullLODCount: 50
   m_DetailObjectDistance: 80
   m_DetailObjectDensity: 1
-  m_HeightmapPixelError: 200
+  m_HeightmapPixelError: 5
   m_SplatMapDistance: 1000
   m_HeightmapMaximumLOD: 0
   m_ShadowCastingMode: 2
   m_DrawHeightmap: 1
-  m_DrawInstanced: 0
+  m_DrawInstanced: 1
   m_DrawTreesAndFoliage: 1
   m_ReflectionProbeUsage: 1
   m_MaterialTemplate: {fileID: 10652, guid: 0000000000000000f000000000000000, type: 0}
@@ -6967,7 +6967,128 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35cbf1805c3710b4195abe2dc3e94685, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneId: 11
+  sceneId: 12
+  enemyInfos:
+  - enemyType: 47
+    armorType: 4
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 5075674838948983858, guid: 4bd18921375754440a11f39215abba21, type: 3}
+  - enemyType: 48
+    armorType: 1
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 3092725864332678114, guid: dc91574f8b2a74a49875643f91a06767, type: 3}
+  - enemyType: 49
+    armorType: 0
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 4760517142235589794, guid: 5b7da6eaca299a64f984d881fcb00759, type: 3}
+  - enemyType: 40
+    armorType: 0
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 9076537543294834201, guid: 13ebd7b7f99b3bd47a092be04e3a28fa, type: 3}
+  - enemyType: 41
+    armorType: 2
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 4396398253314762167, guid: 627bbb080098edf4d94606e58c1bd5df, type: 3}
+  - enemyType: 42
+    armorType: 2
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 4262844119965490463, guid: b2c3e9521aa8a3744ae576c6991d8c00, type: 3}
+  - enemyType: 33
+    armorType: 3
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 4406210750443249631, guid: 868ae270a2b68e744b0b5ad3f96d891f, type: 3}
+  - enemyType: 30
+    armorType: 3
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 3875249245641921876, guid: f992f852bae727a44b08dca27c17ad6f, type: 3}
+  - enemyType: 22
+    armorType: 4
+    enemyAtkType: 1
+    lv: 60
+    hp: 20000
+    maxHp: 20000
+    atkValue: 2300
+    exp: 0
+    territorialLimits: 35
+    safeDistance: 25
+    atkDis: 400
+    prefab: {fileID: 2583877098821455205, guid: d67afc805703f884a83c1a96959e7036, type: 3}
+  - enemyType: 50
+    armorType: 0
+    enemyAtkType: 1
+    lv: 60
+    hp: 500000
+    maxHp: 500000
+    atkValue: 8000
+    exp: 0
+    territorialLimits: 60
+    safeDistance: 60
+    atkDis: 600
+    prefab: {fileID: 2213959566107934497, guid: 8572caa070272b14faf98bb601cb97ad, type: 3}
   SceneStartPos: {fileID: 1482624400095405982}
   NextSceneDoor: {fileID: 5637936492623911958}
   skyboxMat: {fileID: 0}
@@ -7129,7 +7250,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 120
   enemyBorn:
-  - enemyType: 45
+  - enemyType: 30
     maxCount: 1
     count: 0
 --- !u!1 &4673986630977517432
@@ -22653,7 +22774,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 5
+  - enemyType: 50
     maxCount: 1
     count: 0
 --- !u!1 &7894193619147173372
@@ -38386,7 +38507,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 836797137, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: SceneId
-      value: 12
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 836797137, guid: eb470d4c0e244f648af44c12f9ef7135, type: 3}
       propertyPath: BornPoint

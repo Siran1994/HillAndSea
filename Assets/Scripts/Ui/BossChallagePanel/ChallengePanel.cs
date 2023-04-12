@@ -255,31 +255,31 @@ public class ChallengePanel : MonoBehaviour
         {
             case EnemyType.¾ÞÐ«:
                 if (totalTime == 0)
-                    Timer(DataManager.Instance.otherSetting.ScoRefreshTime, 0, currentEnemyType);
+                    Timer(DataManager.Instance.ScoRefreshTime, 0, currentEnemyType);
                 else
                     Timer(totalTime, 0, currentEnemyType);
                 break;
             case EnemyType.ÑªÔ³:
                 if (totalTime == 0)
-                    Timer(DataManager.Instance.otherSetting.ApeRefreshTime, 1, currentEnemyType);
+                    Timer(DataManager.Instance.ApeRefreshTime, 1, currentEnemyType);
                 else
                     Timer(totalTime, 1, currentEnemyType);
                 break;
             case EnemyType.»ðÁú:
                 if (totalTime == 0)
-                    Timer(DataManager.Instance.otherSetting.DarRefreshTime, 2, currentEnemyType);
+                    Timer(DataManager.Instance.DarRefreshTime, 2, currentEnemyType);
                 else
                     Timer(totalTime, 2, currentEnemyType);
                 break;
             case EnemyType.¾Þöï:
                 if (totalTime == 0)
-                    Timer(DataManager.Instance.otherSetting.KunRefreshTime, 3, currentEnemyType);
+                    Timer(DataManager.Instance.KunRefreshTime, 3, currentEnemyType);
                 else
                     Timer(totalTime, 3, currentEnemyType);
                 break;
             case EnemyType.¾ÅÎ²:
                 if (totalTime == 0)
-                    Timer(DataManager.Instance.otherSetting.FoxRefreshTime, 4, currentEnemyType);
+                    Timer(DataManager.Instance.FoxRefreshTime, 4, currentEnemyType);
                 else
                     Timer(totalTime, 4, currentEnemyType);
                 break;

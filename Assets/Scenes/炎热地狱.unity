@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.38003278, g: 0.20529464, b: 0.1631867, a: 1}
+  m_IndirectSpecularColor: {r: 0.41129306, g: 0.2309142, b: 0.1838055, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -130,6 +130,54 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].hp
+      value: 25000
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].lv
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].maxHp
+      value: 25000
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].atkDis
+      value: 550
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].prefab
+      value: 
+      objectReference: {fileID: 8564675542122857474, guid: 10c1dc60734b73f4584ba960c0824edf, type: 3}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].atkValue
+      value: 1600
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].armorType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].enemyType
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].enemyAtkType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].safeDistance
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 204607633373037711, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
+      propertyPath: enemyInfos.Array.data[0].territorialLimits
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 6166173513141388648, guid: aa88ed1007a728144962e67dfb14d9ec, type: 3}
       propertyPath: m_Name
       value: "\u708E\u70ED\u5730\u72F1"

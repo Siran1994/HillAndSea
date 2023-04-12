@@ -1,6 +1,10 @@
+using NaughtyAttributes;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
+
 public class BaseAi : MonoBehaviour
 {
     [HideInInspector]
@@ -178,4 +182,21 @@ public class BaseAi : MonoBehaviour
                 break;
         }
     }   
+}
+[Serializable]
+public struct EnemyInfo
+{
+    public EnemyType enemyType;
+    public ArmorType armorType;//π÷ŒÔ Ù–‘
+    public EnemyAtkType enemyAtkType;
+    public int lv;
+    public float hp;
+    public float maxHp;
+    public float atkValue;
+    public int exp;
+    public int territorialLimits;
+    public int safeDistance;
+    public float atkDis;
+    [ShowAssetPreview(32, 32)]
+    public GameObject prefab;
 }

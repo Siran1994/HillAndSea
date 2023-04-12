@@ -88,8 +88,8 @@ public class GDModeUi : MonoBehaviour
     {
         if (isGDMode)
         {
-            DataManager.Instance.gDModeData.InitData();
-            hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
+            DataManager.Instance.InitData();
+            hpProgress.fillAmount = (float)DataManager.Instance.Hp / DataManager.Instance.MaxHp;
             PlayerCtrl.Instance.isGod = false;
         }       
     }
@@ -97,23 +97,23 @@ public class GDModeUi : MonoBehaviour
     {
         if (GameManager.Instance.isGodWarMode)
         {
-            hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
-            hpText.text = "<color=#ffffff><size=36>" + DataManager.Instance.gDModeData.Hp + "</size></color>" +
-               "<color=#83b218>/" + DataManager.Instance.gDModeData.MaxHp + "</color>";
+            hpProgress.fillAmount = (float)DataManager.Instance.Hp / DataManager.Instance.MaxHp;
+            hpText.text = "<color=#ffffff><size=36>" + DataManager.Instance.Hp + "</size></color>" +
+               "<color=#83b218>/" + DataManager.Instance.MaxHp + "</color>";
         }       
     }
     void InitData()
     {
-        DataManager.Instance.gDModeData.InitData();
+        DataManager.Instance.InitData();
         SurplusCount = 40;
         WeedOutCount = 0;
         SurplusCountText.text = SurplusCount.ToString();
         WeedOutCountText.text = WeedOutCount.ToString();      
         bossComing = false;
         HeadProtrait.sprite = LevelMgr.Instance.playerTable.headPortrait;
-        hpProgress.fillAmount = (float)DataManager.Instance.gDModeData.Hp / DataManager.Instance.gDModeData.MaxHp;
-        hpText.text = "<color=#ffffff><size=36>" + DataManager.Instance.gDModeData.Hp + "</size></color>" +
-               "<color=#83b218>/" + DataManager.Instance.gDModeData.MaxHp + "</color>";
+        hpProgress.fillAmount = (float)DataManager.Instance.Hp / DataManager.Instance.MaxHp;
+        hpText.text = "<color=#ffffff><size=36>" + DataManager.Instance.Hp + "</size></color>" +
+               "<color=#83b218>/" + DataManager.Instance.MaxHp + "</color>";
         atkLv = 0;
         hpLv = 0;
         defLv = 0;

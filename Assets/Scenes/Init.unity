@@ -223,10 +223,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: LoadingPanel
       objectReference: {fileID: 0}
-    - target: {fileID: 9096559551364551896, guid: 9221be5a8f58a2343adb9a467efab44b, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 9096559551364551897, guid: 9221be5a8f58a2343adb9a467efab44b, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -329,6 +325,7 @@ GameObject:
   - component: {fileID: 1918027476}
   - component: {fileID: 1918027475}
   - component: {fileID: 1918027477}
+  - component: {fileID: 1918027478}
   m_Layer: 0
   m_Name: Init
   m_TagString: Untagged
@@ -360,17 +357,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6969f948059f374ca700beab0b3fc42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isEnableABSystem: 1
   loadingPanel: {fileID: 1198650535}
   settingPanel: {fileID: 889629365}
   manager: {fileID: 3916056826368085910, guid: 12967ccf006b4cb409f67b2ea12a015d, type: 3}
   GameManagerGo: {fileID: 0}
   isBossRoom: 0
-  isEnableAB: 0
   playerTable: {fileID: 0}
-  ZipID: AssetBundles.zip
-  path: http://allgame.test.efunent.com/group2/test1/AssetBundles.zip
-  m_downCur: 0
-  m_totalLen: 0
+  downloadManager: {fileID: 1918027478}
+  packages:
+  - ZipID: AssetBundles.zip
+    Path: http://allgame.test.efunent.com/group2/test1/HillAndSea/Main/AssetBundles.zip
+  - ZipID: AssetBundles.zip
+    Path: http://allgame.test.efunent.com/group2/test1/HillAndSea/Scene1/AssetBundles.zip
 --- !u!114 &1918027477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -385,6 +384,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   server: http://allgame.test.efunent.com/group2/test1/TestScene/
   isFromServer: 0
+--- !u!114 &1918027478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1918027474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac0e5653b40c49a42b002982535e71ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1918027479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -443,6 +454,7 @@ RectTransform:
   - {fileID: 1198650536}
   - {fileID: 889629366}
   - {fileID: 8208100761508922323}
+  - {fileID: 2052483439}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -451,6 +463,80 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &2052483436
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2052483439}
+  - component: {fileID: 2052483438}
+  m_Layer: 0
+  m_Name: Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!20 &2052483438
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052483436}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_FocalLength: 50
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 10
+  field of view: 60
+  orthographic: 1
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &2052483439
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052483436}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1918027481}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &865435011356248412
 MonoBehaviour:
   m_ObjectHideFlags: 0

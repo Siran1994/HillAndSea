@@ -54,7 +54,7 @@ public class SettingPanel : MonoBehaviour
             {               
                 CameraCtrl.Instance.Follow.CameraDistance = PlayerPrefs.GetFloat("Distance", LevelMgr.Instance.playerTable.cameraDis);
                 CameraCtrl.Instance.Follow.ShoulderOffset.y = PlayerPrefs.GetFloat("Hight", LevelMgr.Instance.playerTable.cameraHight);
-                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", DataManager.Instance.otherSetting.CameraDis);
+                CameraCtrl.Instance.VirtualCamera.m_Lens.FarClipPlane = PlayerPrefs.GetFloat("View", DataManager.Instance.CameraDis);
                 TipManager.Instance.ShowMissonTips("设置已保存!");
             }           
         });
