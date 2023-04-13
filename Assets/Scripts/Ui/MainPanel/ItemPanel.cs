@@ -21,7 +21,7 @@ public class ItemPanel : MonoBehaviour
         if (isShow)
         {
             itemIcon.sprite = GetIcon(tmpItem.ItemType);
-            itmeName.text = tmpItem.ItemName;
+            itmeName.text = tmpItem.ItemType.ToString();
             itmeDesc.text = tmpItem.ItemDesc;
             GetBtn.onClick.AddListener(delegate
             {
@@ -44,7 +44,17 @@ public class ItemPanel : MonoBehaviour
                             //血龙果任务
                             TaskSystem.Instance.CheckTask(1001, 1);
                         break;
-                    case ItemType.雪莲:
+                    case ItemType.火龙果:
+                    case ItemType.舍利子:
+                        Debug.Log("玩家加血!!!");
+                        HUDText.Instance.Add("<color=green>+" + (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
+                        if (LevelMgr.Instance.playerTable.hp < LevelMgr.Instance.playerTable.maxHp)
+                        {
+                            LevelMgr.Instance.playerTable.hp += (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f);
+                            if (LevelMgr.Instance.playerTable.hp > LevelMgr.Instance.playerTable.maxHp)
+                                LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
+                            Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+                        }
                         break;                   
                 }
                 Destroy(gameObject);

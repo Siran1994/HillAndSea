@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using System.Collections;
 
 public class MagamDown : MonoBehaviour
 {
@@ -9,11 +10,13 @@ public class MagamDown : MonoBehaviour
     {
         Magam.transform.localPosition = new Vector3(-349f, 182, 892);
         Border.gameObject.SetActive(true);
-        MagamFallDown();
+        StartCoroutine(MagamFallDown());
     }
 
-    void MagamFallDown()//岩浆下降
+    IEnumerator MagamFallDown()//岩浆下降
     {
+        yield return new WaitForSeconds(120);
+        TipManager.Instance.ShowMissonTips("火山熔岩正在下降,神密洞口出现...");
         Magam.transform.DOLocalMoveY(128, 8).SetEase(Ease.Linear)
             .OnComplete(delegate
             {

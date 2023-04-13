@@ -12,7 +12,6 @@ public class EnemyCount
     public int maxCount;
     public int count;
 }
-
 public class EnemyBorn : MonoBehaviour
 {
     public float radius;

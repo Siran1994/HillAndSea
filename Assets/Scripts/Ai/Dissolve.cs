@@ -38,7 +38,7 @@ public class Dissolve : MonoBehaviour
         for (int i = 0; i < materials.Count; i++)
         {
             Material m = materials[i];
-            Color color = m.color;
+            Color color = m.color;  
             m.color = new Color(color.r,color.g,color.b,0);
             MaterialModify.SetMaterialRenderingMode(materials[i], MaterialModify.RenderingMode.Fade);          
         }

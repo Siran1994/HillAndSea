@@ -18,6 +18,7 @@ public class BossDoor : MonoBehaviour
                 case SceneId.九黎沼泽:
                 case SceneId.大荒之地:
                 case SceneId.劫烬火山:
+                case SceneId.天空之城:
                     title = "解锁新的世界";
                     desc = "是否要进入新的山海大陆?";                   
                     EnterBossScene(title, desc);                    

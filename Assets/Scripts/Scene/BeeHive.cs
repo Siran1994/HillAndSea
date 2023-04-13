@@ -21,9 +21,8 @@ public class BeeHive : MonoBehaviour
         {
             Debug.Log("Íæ¼Ò½øÈë!");
             StartCoroutine(BeesFight());
-
-            DropDown();
-            TimeManager.Instance.DelayCallBack(60, delegate { Receive(); });
+            StartCoroutine(DropDown());
+            StartCoroutine(Receive());            
         }
     }
 
@@ -33,24 +32,22 @@ public class BeeHive : MonoBehaviour
         GameObject obj = Instantiate(Bees, transform.parent);
         obj.transform.localPosition = transform.localPosition;
         Destroy(obj, 10f);
-    }  
-
-    void DropDown()
-    {
-        boxCollider.enabled = false;       
-        rigidbody.useGravity = true;
-        TimeManager.Instance.DelayCallBack(3, delegate
-        {         
-            rigidbody.useGravity = false;
-           
-            renderer.enabled = false;
-            Effect.SetActive(false);
-            meshCollider.enabled = false;
-        });
     }
 
-    void Receive()
+    IEnumerator DropDown()
     {
+        boxCollider.enabled = false;
+        rigidbody.useGravity = true;
+        yield return new WaitForSeconds(3);
+        rigidbody.useGravity = false;
+        renderer.enabled = false;
+        Effect.SetActive(false);
+        meshCollider.enabled = false;
+    }
+
+    IEnumerator Receive()
+    {
+        yield return new WaitForSeconds(60);
         rigidbody.isKinematic = true;
         transform.position = OriPos;
         transform.rotation = rotation;

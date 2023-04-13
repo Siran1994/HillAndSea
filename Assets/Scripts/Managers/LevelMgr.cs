@@ -36,6 +36,12 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     private void Start()
     {
+        settingPanel.InitData();//默认低画质
+        if (PlayerPrefs.GetInt("IsDeleLocalData", 0) == 0)//是否删档
+        {
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.SetInt("IsDeleLocalData", 1);
+        }
         if (isEnableABSystem)
         {
             if (PlayerPrefs.GetInt("MainDownLoad", 0) == 1)

@@ -14,10 +14,9 @@ public class SettingPanel : MonoBehaviour
     public Button SaveSettingBtn;
     public Toggle Low, High;
     public Slider Sensitive, Distance,Hight,View;
-    
+  
     private void Start()
-    {
-        InitData();
+    {       
         //关闭按钮
         CloseBtn.onClick.AddListener(delegate 
         {
@@ -83,18 +82,18 @@ public class SettingPanel : MonoBehaviour
             }
         });        
     }
-    void InitData()
+    public void InitData()
     {
         if (PlayerPrefs.GetInt("Quality", 0) == 0)
         {
-            Low.isOn = true;            
+            Low.isOn = true;
             QualitySettings.SetQualityLevel(1, true);
             ResolutionRatio(1);
-            Application.targetFrameRate = 30;
+            Application.targetFrameRate = 30;           
         }
         else
         {
-            High.isOn = true;          
+            High.isOn = true;
             QualitySettings.SetQualityLevel(0, true);
             ResolutionRatio(2);
             Application.targetFrameRate = 30;

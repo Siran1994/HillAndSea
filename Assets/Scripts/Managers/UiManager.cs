@@ -18,6 +18,8 @@ public class UiManager : MonoBehaviour
     int targetIndex = 0;
     Sprite EggSprite;
 
+    public GameObject UpdateBoard;//更新公告
+
     private void Awake()
     {
         Instance = this;
@@ -25,7 +27,7 @@ public class UiManager : MonoBehaviour
     private void Start()
     {
         //首页开始按钮
-        mainPanel.StartBgBtn.onClick.AddListener(delegate 
+        mainPanel.StartBgBtn.onClick.AddListener(delegate
         {
             ADManager._instance.onEvent("clickStart");
 
@@ -37,7 +39,7 @@ public class UiManager : MonoBehaviour
                 drawPanel.gameObject.SetActive(true);//抽蛋界面
             }
             else             //存在角色               
-            {               
+            {
                 mainPanel.StartGameBtn.gameObject.SetActive(true);
                 ShowPlayerModel();//展示角色
                 hatchEgg.ShowOrNot(false);
@@ -47,14 +49,14 @@ public class UiManager : MonoBehaviour
             }
         });
         //开始孵化
-        StartHatchBtn.onClick.AddListener(delegate  
+        StartHatchBtn.onClick.AddListener(delegate
         {
             ADManager._instance.onEvent("clickStartHatch");
-            MusicManager.Instance.PlaySound(12);           
+            MusicManager.Instance.PlaySound(12);
             LuckyGetPanel.SetActive(false);
-            drawPanel.gameObject.SetActive(false);           
+            drawPanel.gameObject.SetActive(false);
             MusicManager.Instance.PlayMusic(5, 0);
-            HatchEgg();           
+            HatchEgg();
         });
         //进入游戏
         mainPanel.StartGameBtn.onClick.AddListener(delegate
@@ -69,6 +71,14 @@ public class UiManager : MonoBehaviour
                     LevelMgr.Instance.GameManagerGo.SetActive(true);
             });
         });
+        //更新公告
+        if (PlayerPrefs.GetInt(DataManager.Instance.BoardKey, 0) == 0)
+            UpdateBoard.SetActive(true);
+        else
+        {
+            DestroyImmediate(UpdateBoard);
+            UpdateBoard = null;
+        }
     }
 
     public void DrawEgg(int index, Sprite taget)//抽蛋

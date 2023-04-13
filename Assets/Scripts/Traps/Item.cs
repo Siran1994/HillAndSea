@@ -3,8 +3,7 @@ using UnityEngine;
 
 public class Item : MonoBehaviour
 {
-    public ItemType ItemType;
-    public string ItemName;
+    public ItemType ItemType; 
     public string ItemDesc;
     public GameObject HideNode;
     public BoxCollider boxCollider;
