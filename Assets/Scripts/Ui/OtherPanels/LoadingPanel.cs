@@ -34,17 +34,7 @@ public class LoadingPanel : MonoBehaviour
         info.gameObject.SetActive(false);
     }
     private void OnEnable()
-    {
-        if (LevelMgr.Instance.isEnableABSystem)
-        {
-            info.gameObject.SetActive(true);
-            speedTxt.gameObject.SetActive(true);
-        }
-        else
-        {
-            info.gameObject.SetActive(false);
-            speedTxt.gameObject.SetActive(false);
-        }
+    {       
         progress.fillAmount = 0;
         title.text = Stories[Random.Range(0, Stories.Length)];
         tip.text = "Tips:" + Tips[Random.Range(0, Tips.Length)];
@@ -155,12 +145,20 @@ public class LoadingPanel : MonoBehaviour
         }
     }
 
-    public void StartUnZip()//开始解压
+    public void StartUnZip(bool IsComplete)//开始解压
     {
-        info.gameObject.SetActive(true);
-        speedTxt.gameObject.SetActive(true);
-        tip.text = "请保持网络通畅,建议在WiFi环境下进行游玩,第一次加载时间稍长,请耐心等待!";
-        info.text = string.Format("资源包正在解压中...,请耐心等候! 速度:{0} MB/s", Random.Range(20, 30));
-        speedTxt.text = string.Empty;
+        if (IsComplete)
+        {
+            info.gameObject.SetActive(false);
+            speedTxt.gameObject.SetActive(false);
+        }
+        else
+        {
+            info.gameObject.SetActive(true);
+            speedTxt.gameObject.SetActive(true);
+            tip.text = "请保持网络通畅,建议在WiFi环境下进行游玩,第一次加载时间稍长,请耐心等待!";
+            info.text = string.Format("资源包正在解压中...,请耐心等候! 速度:{0} MB/s", Random.Range(20, 30));
+            speedTxt.text = string.Empty;
+        }      
     }
 }

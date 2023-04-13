@@ -11,9 +11,7 @@ namespace Tangzx.ABSystem
         public AssetBundleBuilder5x(AssetBundlePathResolver resolver)
             : base(resolver)
         {
-
         }
-
         public override void Export()
         {
             base.Export();

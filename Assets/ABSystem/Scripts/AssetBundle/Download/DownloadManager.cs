@@ -46,13 +46,14 @@ public class DownloadManager : MonoBehaviour
         else
         {
             Debug.Log("下载完成!");
-            LevelMgr.Instance.loadingPanel.StartUnZip();//开始解压
+            LevelMgr.Instance.loadingPanel.StartUnZip(false);//开始解压
             yield return new WaitForEndOfFrame();
             byte[] bytes = request.downloadHandler.data;          
             //直接使用 将byte转换为Stream，省去先保存到本地在解压的过程 
             if (SaveZip(bytes))
             {
                 Debug.Log("解压完成!");
+                LevelMgr.Instance.loadingPanel.StartUnZip(true);//开始解压
                 action?.Invoke();
                 LevelMgr.Instance.loadingPanel.gameObject.SetActive(false);
             }

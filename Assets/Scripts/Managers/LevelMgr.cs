@@ -35,8 +35,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         base.Awake();               
     }
     private void Start()
-    {
-        settingPanel.InitData();//默认低画质
+    {       
         if (PlayerPrefs.GetInt("IsDeleLocalData", 0) == 0)//是否删档
         {
             PlayerPrefs.DeleteAll();
@@ -78,60 +77,35 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     public void LoadScene(SceneId sceneId, Action action = null)
     {
-        if (isEnableABSystem)
+        if (isEnableABSystem)//AB包模式
         {
-            switch (sceneId)
+            if (sceneId == SceneId.首页场景)
             {
-                case SceneId.首页场景:
-                    StartCoroutine(LoadSceneAsync(sceneId, action));
-                    break;
-                case SceneId.始龙之地:
-                    if (PlayerPrefs.GetInt("Scene1DownLoad", 0) == 1)//已下载
+                StartCoroutine(LoadSceneAsync(sceneId, action));
+            }
+            else
+            {
+                if (PlayerPrefs.GetInt(sceneId.ToString(), 0) == 1)//已下载
+                {
+                    AssetBundleManager.Instance.LoadScene(sceneId.ToString(), (sceneName) =>
                     {
+                        StartCoroutine(LoadSceneAsync(sceneId, action));
+                    });
+                }
+                else
+                {
+                    downloadManager.StartDownload(packages[(int)sceneId - 1].ZipID, packages[(int)sceneId - 1].Path, delegate
+                    {
+                        PlayerPrefs.SetInt(sceneId.ToString(), 1);
                         AssetBundleManager.Instance.LoadScene(sceneId.ToString(), (sceneName) =>
                         {
                             StartCoroutine(LoadSceneAsync(sceneId, action));
                         });
-                    }
-                    else
-                    {
-                        downloadManager.StartDownload(packages[1].ZipID, packages[1].Path, delegate
-                        {
-                            PlayerPrefs.SetInt("Scene1DownLoad", 1);
-                            AssetBundleManager.Instance.LoadScene(sceneId.ToString(), (sceneName) =>
-                            {
-                                StartCoroutine(LoadSceneAsync(sceneId, action));
-                            });
-                        });
-                    }
-                    break;
-                case SceneId.黄金沙漠:
-                    break;
-                case SceneId.九黎沼泽:
-                    break;
-                case SceneId.旷野森林:
-                    break;
-                case SceneId.大荒之地:
-                    break;
-                case SceneId.炎热地狱:
-                    break;
-                case SceneId.劫烬火山:
-                    break;
-                case SceneId.无尽大海:
-                    break;
-                case SceneId.天空之城:
-                    break;
-                case SceneId.青丘之山:
-                    break;
-                case SceneId.神魔战场:
-                    break;
-                case SceneId.失落天宫:
-                    break;
-                case SceneId.云顶天宫:
-                    break;               
-            }
+                    });
+                }
+            }          
         }
-        else
+        else//单机包模式
         {
             StartCoroutine(LoadSceneAsync(sceneId, action));
         }
@@ -192,7 +166,8 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         }        
     }
     public void CallBack(Scene scene, LoadSceneMode sceneType)
-    {       
+    {
+        settingPanel.InitData();//默认低画质
         LoadTime = string.Format("加载: {0} ms", sw.ElapsedMilliseconds);
         sw.Stop();
     }

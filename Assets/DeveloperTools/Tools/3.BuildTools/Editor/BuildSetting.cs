@@ -38,7 +38,7 @@ public class BuildSetting
         PlayerSettings.Android.renderOutsideSafeArea = true;//适配刘海和水滴屏
         QualitySettings.vSyncCount = 0;//0 无锁模式
 
-        PlayerSettings.stripEngineCode = true;
+        //PlayerSettings.stripEngineCode = true;
             
         PlayerSettings.muteOtherAudioSources = true;//禁用App后台音频 
 
