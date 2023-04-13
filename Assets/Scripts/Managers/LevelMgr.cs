@@ -45,13 +45,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         {
             if (PlayerPrefs.GetInt("MainDownLoad", 0) == 1)
             {
-                AssetBundleManager.Instance.LoadPrefab("DataManager", (go) =>
+                AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
                 {
-                    AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
-                    {
-                        playerTable = table;
-                        LoadScene(SceneId.首页场景);
-                    });
+                    playerTable = table;
+                    LoadScene(SceneId.首页场景);
                 });
             }
             else
@@ -59,13 +56,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 downloadManager.StartDownload(packages[0].ZipID, packages[0].Path, delegate
                 {
                     PlayerPrefs.SetInt("MainDownLoad", 1);
-                    AssetBundleManager.Instance.LoadPrefab("DataManager", (go) =>
+                    AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
                     {
-                        AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
-                        {
-                            playerTable = table;
-                            LoadScene(SceneId.首页场景);
-                        });
+                        playerTable = table;
+                        LoadScene(SceneId.首页场景);
                     });
                 });
             }
