@@ -12,9 +12,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
 {
     static Stopwatch sw = new Stopwatch();
     public static string LoadTime = string.Empty;
-
-    public bool isEnableABSystem = true;//当前是否启用AB包系统  
-
+    public bool isEnableABSystem = true;//当前是否启用AB包系统 
     //加载界面
     public LoadingPanel loadingPanel;
     //设置界面
@@ -26,10 +24,11 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     [HideInInspector]
     public bool isBossRoom = false;//当前是否Boss房     
     public PlayerTable playerTable;
-  
-    public DownloadManager downloadManager;
-    public Package[] packages;
 
+    public DownloadManager downloadManager;
+    public string ServerPath = "http://allgame.test.efunent.com/group2/test1/";
+    public string ProjectID = "HillAndSea/";
+    public string ZipID = "AssetBundles.zip";
     new void Awake()
     {
         base.Awake();               
@@ -53,7 +52,8 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             }
             else
             {
-                downloadManager.StartDownload(packages[0].ZipID, packages[0].Path, delegate
+                string targetPath = ServerPath + ProjectID + "Main/" + ZipID;
+                downloadManager.StartDownload(ZipID, targetPath, delegate
                 {
                     PlayerPrefs.SetInt("MainDownLoad", 1);
                     AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
@@ -88,7 +88,8 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 }
                 else
                 {
-                    downloadManager.StartDownload(packages[(int)sceneId - 1].ZipID, packages[(int)sceneId - 1].Path, delegate
+                    string targetPath = ServerPath + ProjectID + "Scene" + ((int)sceneId - 1) + "/" + ZipID;
+                    downloadManager.StartDownload(ZipID, targetPath, delegate
                     {
                         PlayerPrefs.SetInt(sceneId.ToString(), 1);
                         AssetBundleManager.Instance.LoadScene(sceneId.ToString(), (sceneName) =>
@@ -179,7 +180,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.劫烬火山;
         if (playerTable.lv >= 60)
             SceneId = SceneId.失落天宫;
-        return SceneId.始龙之地;
+        return SceneId;
     }
     void SceneSetting(SceneId sceneId)
     {
@@ -308,10 +309,4 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             LoadScene(bossSceneId);
         });
     }
-}
-[Serializable]
-public struct Package
-{
-    public string ZipID;
-    public string Path;    
 }
