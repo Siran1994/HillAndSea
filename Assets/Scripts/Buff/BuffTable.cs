@@ -24,34 +24,34 @@ public class BuffTable : ScriptableObject
     public GameObject SetBuff<T>(BuffType buffType, T target)//上Buff
     {
         GameObject buffGo = null;
-        //var buffInfo = buffInfos[(int)buffType];//buff信息
-        //if (target.GetType() == typeof(EnemyAi))
-        //{
-        //    EnemyAi info = target as EnemyAi;
-        //    buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
-        //    buffGo.transform.localPosition += new Vector3(0, 0.5f, 0);
-        //    buffGo.transform.localScale = Vector3.one * 1f;
-        //    TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
-        //    BuffDamage(info, buffInfo);
-        //}
-        //if (target.GetType() == typeof(BossAI))
-        //{
-        //    BossAI info = target as BossAI;
-        //    buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
-        //    buffGo.transform.localPosition += new Vector3(0, 1f, 0);
-        //    buffGo.transform.localScale = Vector3.one * 2f;
-        //    TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
-        //    BuffDamage(info, buffInfo);
-        //}
-        //if (target.GetType() == typeof(PlayerModelCtrl))
-        //{
-        //    PlayerModelCtrl info = target as PlayerModelCtrl;
-        //    buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
-        //    buffGo.transform.localPosition += new Vector3(0, 1f, 0);
-        //    buffGo.transform.localScale = Vector3.one * 2f;
-        //    TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
-        //    BuffDamage(info, buffInfo);
-        //}
+        var buffInfo = buffInfos[(int)buffType];//buff信息
+        if (target.GetType() == typeof(EnemyAi))
+        {
+            EnemyAi info = target as EnemyAi;
+            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo.transform.localPosition += new Vector3(0, 0.5f, 0);
+            buffGo.transform.localScale = Vector3.one * 1f;
+            TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
+            BuffDamage(info, buffInfo);
+        }
+        if (target.GetType() == typeof(BossAI))
+        {
+            BossAI info = target as BossAI;
+            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo.transform.localPosition += new Vector3(0, 1f, 0);
+            buffGo.transform.localScale = Vector3.one * 2f;
+            TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
+            BuffDamage(info, buffInfo);
+        }
+        if (target.GetType() == typeof(PlayerModelCtrl))
+        {
+            PlayerModelCtrl info = target as PlayerModelCtrl;
+            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo.transform.localPosition += new Vector3(0, 1f, 0);
+            buffGo.transform.localScale = Vector3.one * 2f;
+            TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); info.buffGo = null; });
+            BuffDamage(info, buffInfo);
+        }
         return buffGo;
     }
 

@@ -621,7 +621,13 @@ public class EnemyAi : BaseAi
                 false,
                 1,
                 0);
-            PlayerCtrl.Instance.UpdatePlayerHp(damage);         
+            PlayerCtrl.Instance.UpdatePlayerHp(damage);
+
+            if (currentEnemyInfo.enemyType == EnemyType.食人花)
+            {
+                if (player.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                    DataManager.Instance.buffTable.SetBuff(BuffType.中毒, player.GetComponentInChildren<PlayerModelCtrl>());
+            }
         }
     }
     public void AttackOverEvent()

@@ -12,7 +12,7 @@ public class SandStormComing : MonoBehaviour
     public float RangZ = 10f;
     private void Start()
     {
-        InvokeRepeating("SandStormAppear", 30, 120);       
+        InvokeRepeating("SandStormAppear", 10, 120);       
     }
 
     private void OnDestroy()
@@ -23,7 +23,7 @@ public class SandStormComing : MonoBehaviour
     {
         SkyBoxAni();      
     }
-    void FogAni(bool isComing)
+    void FogAni(bool isComing)//设置雾的强度
     {
         if (isComing)
         {
@@ -65,7 +65,7 @@ public class SandStormComing : MonoBehaviour
                 });
         }
     }
-    void SkyBoxAni()
+    void SkyBoxAni()//天空盒动画
     {
         var Info = LevelMgr.Instance.GetSceneInfo();
 
@@ -84,14 +84,14 @@ public class SandStormComing : MonoBehaviour
                 .OnUpdate(delegate
                 {
                     Info.skyboxMat.SetFloat("_Exposure", v);
+                    Info.dirLight.intensity = v;
                 })
                 .OnComplete(delegate
                 {
                     Info.skyboxMat.SetFloat("_Exposure", 0.5f);
                     MusicManager.Instance.PlaySound(18);
-                });
-
-            Info.dirLight.DOColor(new Color(0.3f, 0.3f, 0.3f), 3);
+                    Info.dirLight.intensity = 0.2f;
+                });           
 
             TimeManager.Instance.DelayCallBack(23, delegate
             {
@@ -107,13 +107,14 @@ public class SandStormComing : MonoBehaviour
                     .OnUpdate(delegate
                     {
                         Info.skyboxMat.SetFloat("_Exposure", v);
+                        Info.dirLight.intensity = v;
                     })
                     .OnComplete(delegate
                     {
-                        Info.skyboxMat.SetFloat("_Exposure", 1);                       
+                        Info.skyboxMat.SetFloat("_Exposure", 1);
+                        Info.dirLight.intensity = 1;
                     });
-
-                Info.dirLight.DOColor(Info.color, 3);
+               
                 MusicManager.Instance.PlayMusic(1, 0);
                 TipManager.Instance.ShowMissonTips("沙暴消失,天空恢复正常!");
             });

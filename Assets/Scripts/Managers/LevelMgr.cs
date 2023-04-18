@@ -5,6 +5,9 @@ using System.Collections;
 using System;
 using UniRx;
 using Tangzx.ABSystem;
+using System.Text;
+using Debug = UnityEngine.Debug;
+
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(-999)]
@@ -33,8 +36,19 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     {
         base.Awake();               
     }
+    public string GetDownloadUrl(string Dic)
+    {
+        StringBuilder sb = new StringBuilder();
+        sb.Append(ServerPath);
+        sb.Append(ProjectID);
+        sb.Append(Dic);
+        sb.Append("/");
+        sb.Append(ZipID);
+        return sb.ToString();
+    }
+
     private void Start()
-    {       
+    {
         if (PlayerPrefs.GetInt("IsDeleLocalData", 0) == 0)//是否删档
         {
             PlayerPrefs.DeleteAll();
@@ -52,8 +66,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             }
             else
             {
-                string targetPath = ServerPath + ProjectID + "Main/" + ZipID;
-                downloadManager.StartDownload(ZipID, targetPath, delegate
+                downloadManager.StartDownload(ZipID, GetDownloadUrl("Main"), delegate
                 {
                     PlayerPrefs.SetInt("MainDownLoad", 1);
                     AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
@@ -87,9 +100,8 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                     });
                 }
                 else
-                {
-                    string targetPath = ServerPath + ProjectID + "Scene" + ((int)sceneId - 1) + "/" + ZipID;
-                    downloadManager.StartDownload(ZipID, targetPath, delegate
+                {                    
+                    downloadManager.StartDownload(ZipID, GetDownloadUrl("Scene" + ((int)sceneId - 1)), delegate
                     {
                         PlayerPrefs.SetInt(sceneId.ToString(), 1);
                         AssetBundleManager.Instance.LoadScene(sceneId.ToString(), (sceneName) =>
@@ -170,17 +182,19 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public SceneId EnterTargetScene()
     {
         SceneId SceneId = SceneId.始龙之地;
-        if (playerTable.lv >= 1 && playerTable.lv <= 15)
+        if (playerTable.lv >= 1 && playerTable.lv <= 11)
             SceneId = SceneId.始龙之地;
-        if (playerTable.lv >= 16 && playerTable.lv <= 30)
+        if (playerTable.lv > 11 && playerTable.lv <= 21)
             SceneId = SceneId.九黎沼泽;
-        if (playerTable.lv >= 31 && playerTable.lv <= 45)
+        if (playerTable.lv > 21 && playerTable.lv <= 31)
             SceneId = SceneId.大荒之地;
-        if (playerTable.lv >= 46 && playerTable.lv <= 60)
+        if (playerTable.lv > 31 && playerTable.lv <= 41)
             SceneId = SceneId.劫烬火山;
-        if (playerTable.lv >= 60)
+        if (playerTable.lv > 41 && playerTable.lv <= 60)
+            SceneId = SceneId.蓬莱仙岛;
+        if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId;
+        return SceneId.蓬莱仙岛;
     }
     void SceneSetting(SceneId sceneId)
     {
@@ -240,6 +254,11 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
                         isBossRoom = true;
                         break;
+                    case SceneId.蓬莱仙岛:
+                        MusicManager.Instance.PlayMusic(3);                       
+                        CameraCtrl.Instance._cinemachineTargetYaw = -90;
+                        isBossRoom = false;
+                        break;
                     case SceneId.青丘之山:
                         MusicManager.Instance.PlayMusic(3);
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
@@ -290,6 +309,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 if (playerTable.lv >= 40)
                     Messenger.Broadcast("OpenDoor");
                 break;
+            case SceneId.蓬莱仙岛:
+                if (playerTable.lv >= 50)
+                    Messenger.Broadcast("OpenDoor");
+                break;
         }
     }
     public SceneInfo GetSceneInfo()//获取当前场景信息
@@ -308,5 +331,5 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             MusicManager.Instance.PlaySound(16);
             LoadScene(bossSceneId);
         });
-    }
+    }   
 }

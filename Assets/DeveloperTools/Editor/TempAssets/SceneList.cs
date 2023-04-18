@@ -21,8 +21,8 @@ public static class SceneList
     public static void 劫烬火山8() { ScenesMenu.OpenScene("Assets/Scenes/劫烬火山.unity"); }
     [MenuItem("Scene List/无尽大海", priority = 10)]
     public static void 无尽大海9() { ScenesMenu.OpenScene("Assets/Scenes/无尽大海.unity"); }
-    [MenuItem("Scene List/天空之城", priority = 10)]
-    public static void 天空之城10() { ScenesMenu.OpenScene("Assets/Scenes/天空之城.unity"); }
+    [MenuItem("Scene List/蓬莱仙岛", priority = 10)]
+    public static void 蓬莱仙岛10() { ScenesMenu.OpenScene("Assets/Scenes/蓬莱仙岛.unity"); }
     [MenuItem("Scene List/青丘之山", priority = 10)]
     public static void 青丘之山11() { ScenesMenu.OpenScene("Assets/Scenes/青丘之山.unity"); }
     [MenuItem("Scene List/神魔战场", priority = 10)]

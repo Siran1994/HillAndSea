@@ -6,9 +6,7 @@ public class ItemPanel : MonoBehaviour
     public Image itemIcon;
     public Text itmeName;
     public Text itmeDesc;
-
     public Button GetBtn;
-
     public Sprite[] sprites;
 
     Sprite GetIcon(ItemType itemType)
@@ -30,31 +28,17 @@ public class ItemPanel : MonoBehaviour
                 switch (tmpItem.ItemType)
                 {
                     case ItemType.血龙果:
-                        Debug.Log("玩家加血!!!");
-                        HUDText.Instance.Add("<color=green>+" + (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
-                        if (LevelMgr.Instance.playerTable.hp < LevelMgr.Instance.playerTable.maxHp)
-                        {
-                            LevelMgr.Instance.playerTable.hp += (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f);
-                            if (LevelMgr.Instance.playerTable.hp > LevelMgr.Instance.playerTable.maxHp)
-                                LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
-                            Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                        }
+                        AddHp(500);
                         PlayerPrefs.SetInt("EatXLG", PlayerPrefs.GetInt("EatXLG", 0) + 1);
                         if (PlayerPrefs.GetInt("EatXLG", 0) >= 3)
                             //血龙果任务
                             TaskSystem.Instance.CheckTask(1001, 1);
                         break;
                     case ItemType.火龙果:
+                        AddHp(1000);
+                        break;
                     case ItemType.舍利子:
-                        Debug.Log("玩家加血!!!");
-                        HUDText.Instance.Add("<color=green>+" + (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f) + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
-                        if (LevelMgr.Instance.playerTable.hp < LevelMgr.Instance.playerTable.maxHp)
-                        {
-                            LevelMgr.Instance.playerTable.hp += (int)(LevelMgr.Instance.playerTable.maxHp * 0.1f);
-                            if (LevelMgr.Instance.playerTable.hp > LevelMgr.Instance.playerTable.maxHp)
-                                LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
-                            Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                        }
+                        AddHp(1500);
                         break;                   
                 }
                 Destroy(gameObject);
@@ -62,5 +46,18 @@ public class ItemPanel : MonoBehaviour
         }
         else
             Destroy(gameObject);
+    }
+
+    void AddHp(int addHp)//增加血量
+    {
+        Debug.Log("玩家加血!!!");
+        HUDText.Instance.Add("<color=green>+" + addHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover);
+        if (LevelMgr.Instance.playerTable.hp < LevelMgr.Instance.playerTable.maxHp)
+        {
+            LevelMgr.Instance.playerTable.hp += addHp;
+            if (LevelMgr.Instance.playerTable.hp > LevelMgr.Instance.playerTable.maxHp)
+                LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
+            Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
+        }
     }
 }

@@ -38,7 +38,7 @@ public class SkyTransDoor : MonoBehaviour
                     }
                     else
                     {
-                        TipManager.Instance.ShowMissonTips("10s后可再次使用传送功能!");
+                        TipManager.Instance.ShowMissonTips("60s后可再次使用传送功能!");
                         StartCoroutine(CanTransAgain());
                     }
                 });                
@@ -49,7 +49,7 @@ public class SkyTransDoor : MonoBehaviour
     {
         if (collider)
             collider.enabled = false;
-        yield return new WaitForSeconds(10);
+        yield return new WaitForSeconds(60);
         if (collider)
             collider.enabled = true;
     }
