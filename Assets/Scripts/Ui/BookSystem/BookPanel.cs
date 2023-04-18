@@ -171,7 +171,7 @@ public class BookPanel : MonoBehaviour
     {
         for (int i = 0; i < LevelMgr.Instance.playerTable.Y_Pool.Monsters.Length; i++)
         {
-            if (LevelMgr.Instance.playerTable.Y_Pool.Monsters[i].monsterId.Equals(name))
+            if (LevelMgr.Instance.playerTable.Y_Pool.Monsters[i].monsterId.ToString() == name)
             {
                 ClipBtns[0].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
@@ -185,7 +185,7 @@ public class BookPanel : MonoBehaviour
         }
         for (int i = 0; i < LevelMgr.Instance.playerTable.M_Pool.Monsters.Length; i++)
         {
-            if (LevelMgr.Instance.playerTable.M_Pool.Monsters[i].monsterId.Equals(name))
+            if (LevelMgr.Instance.playerTable.M_Pool.Monsters[i].monsterId.ToString() == name)
             {
                 ClipBtns[1].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
@@ -199,7 +199,7 @@ public class BookPanel : MonoBehaviour
         }
         for (int i = 0; i < LevelMgr.Instance.playerTable.H_Pool.Monsters.Length; i++)
         {
-            if (LevelMgr.Instance.playerTable.H_Pool.Monsters[i].monsterId.Equals(name))
+            if (LevelMgr.Instance.playerTable.H_Pool.Monsters[i].monsterId.ToString() == name)
             {
                 ClipBtns[2].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
@@ -213,7 +213,7 @@ public class BookPanel : MonoBehaviour
         }
         for (int i = 0; i < LevelMgr.Instance.playerTable.A_Pool.Monsters.Length; i++)
         {
-            if (LevelMgr.Instance.playerTable.A_Pool.Monsters[i].monsterId.Equals(name))
+            if (LevelMgr.Instance.playerTable.A_Pool.Monsters[i].monsterId.ToString() == name)
             {
                 ClipBtns[3].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
@@ -227,7 +227,7 @@ public class BookPanel : MonoBehaviour
         }
         for (int i = 0; i < LevelMgr.Instance.playerTable.S_Pool.Monsters.Length; i++)
         {
-            if (LevelMgr.Instance.playerTable.S_Pool.Monsters[i].monsterId.Equals(name))
+            if (LevelMgr.Instance.playerTable.S_Pool.Monsters[i].monsterId.ToString() == name)
             {
                 ClipBtns[4].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
@@ -241,7 +241,7 @@ public class BookPanel : MonoBehaviour
         }
         for (int i = 0; i < LevelMgr.Instance.playerTable.Z_Pool.Monsters.Length; i++)
         {
-            if (LevelMgr.Instance.playerTable.Z_Pool.Monsters[i].monsterId.Equals(name))
+            if (LevelMgr.Instance.playerTable.Z_Pool.Monsters[i].monsterId.ToString() == name)
             {
                 ClipBtns[5].isOn = true;
                 clipList[i].GetComponent<Clip>().clipBtn.isOn = true;
@@ -352,7 +352,7 @@ public class BookPanel : MonoBehaviour
         currentIndex = index;
         SetArmorType(monsterPool.Monsters[index].armorType);
         RoleDesc.SetStar(monsterPool.stateType, starList);
-        SetModel(monsterPool.Monsters[index].prefab);
+        SetModel(monsterPool.Monsters[index]);
         var clipName = monsterPool.Monsters[index].monsterId.ToString();
         RoleName.text = clipName;
         currentClipName = clipName;
@@ -499,165 +499,163 @@ public class BookPanel : MonoBehaviour
             }
         }       
     }
-    void SetModel(GameObject go)//Ä£ÐÍÕ¹Ê¾
+    void SetModel(MonsterData data)//Ä£ÐÍÕ¹Ê¾
     {
         if (LastGo != null)
         {
             Destroy(LastGo);
             LastGo = null;
         }
-        LastGo = Instantiate(go, ModelNode);
-        LastGo.name = go.name;
+        LastGo = Instantiate(data.prefab, ModelNode);
+        LastGo.name = data.monsterId.ToString();
         LastGo.transform.localPosition = new Vector3(0, -4, 0);
-        switch (LastGo.name)
+        switch (data.monsterId)
         {
-            case "×¦ÍÜ":
+            case MonsterId.×¦ÍÜ:
                 LastGo.transform.localScale = Vector3.one * 17.5f;
                 LastGo.transform.localPosition = new Vector3(0.78f, -4f, 0);
                 break;
-            case "ÏÉÑò":
+            case MonsterId.êÈÂ¹:
                 LastGo.transform.localScale = Vector3.one * 4.23f;
                 break;
-            case "¾Þ¼×³æ":
-                LastGo.transform.localScale = Vector3.one * 4f;
-                break;
-            case "¼Ä¾ÓÐ·":
+            case MonsterId.¼Ä¾ÓÐ·:
                 LastGo.transform.localScale = Vector3.one * 12f;
                 break;
-            case "ÅÌð­":
+            case MonsterId.ÅÌð­:
                 LastGo.transform.localScale = Vector3.one * 3.5f;
                 break;
-            case "¼¦ÉßÊÞ":
+            case MonsterId.ä¾Ïó:
+                LastGo.transform.localScale = Vector3.one * 4f;
+                break;
+            case MonsterId.¼¦ÉßÊÞ:
                 LastGo.transform.localScale = Vector3.one * 2.5f;
                 break;
-            case "Öí¸Õ÷à":
+            case MonsterId.Öí¸Õ÷à:
                 LastGo.transform.localScale = Vector3.one * 3f;
                 break;
-            case "°×ùw":
+            case MonsterId.°×ùw:
                 LastGo.transform.localScale = Vector3.one * 3.5f;
                 break;
-            case "µ±¿µ":
+            case MonsterId.µ±¿µ:
                 LastGo.transform.localScale = Vector3.one * 9.5f;
                 break;
-            case "¾Ù¸¸":
+            case MonsterId.¾Ù¸¸:
                 LastGo.transform.localScale = Vector3.one * 1.8f;
                 break;
-            case "½Æ":
+            case MonsterId.½Æ:              
+            case MonsterId.×’:
                 LastGo.transform.localScale = Vector3.one * 3.6f;
                 break;
-            case "×’":
-                LastGo.transform.localScale = Vector3.one * 3.6f;
-                break;
-            case "Òí»¢":
+            case MonsterId.Òí»¢:
                 LastGo.transform.localScale = Vector3.one * 3f;
                 break;
-            case "÷è÷ë":
+            case MonsterId.÷è÷ë:
                 LastGo.transform.localScale = Vector3.one * 3.5f;
                 break;
-            case "À÷¹î":
+            case MonsterId.À÷¹î:
                 LastGo.transform.localScale = Vector3.one * 2.8f;
                 break;
-            case "¿ÖÒÏ":
+            case MonsterId.¿ÖÒÏ:
                 LastGo.transform.localScale = Vector3.one * 2.3f;
                 break;
-            case "»«Ñ‘":
+            case MonsterId.»«Ñ‘:
                 LastGo.transform.localScale = Vector3.one * 1.6f;
                 break;
-            case "¾«ÎÀ":
+            case MonsterId.¾«ÎÀ:
                 LastGo.transform.localScale = Vector3.one * 1.77f;
                 break;
-            case "¾ÞÐ«":
+            case MonsterId.¾ÞÐ«:
                 LastGo.transform.localScale = Vector3.one * 1.3f;
                 break;
-            case "ó¦Ð·":
+            case MonsterId.É½Ð·:
                 LastGo.transform.localScale = Vector3.one * 2.2f;
                 break;
-            case "°×Ô³":
+            case MonsterId.°×Ô³:
                 LastGo.transform.localScale = Vector3.one * 1.55f;
                 break;
-            case "ºÏè×":
+            case MonsterId.ºÏè×:
                 LastGo.transform.localScale = Vector3.one * 2.1f;
                 break;
-            case "ºÀò¼":
+            case MonsterId.ºÀò¼:
                 LastGo.transform.localScale = Vector3.one * 3.3f;
                 break;
-            case "Å­ÐÜ":
+            case MonsterId.Å­ÐÜ:
                 LastGo.transform.localScale = Vector3.one * 2f;
                 break;
-            case "¹Æµñ":
-                LastGo.transform.localScale = Vector3.one * 2.5f;
-                break;
-            case "÷¢Å£":
-                LastGo.transform.localScale = Vector3.one * 2.5f;
-                break;
-            case "ÖìÑá":
-                LastGo.transform.localScale = Vector3.one * 1.5f;
-                break;
-            case "»ðÁú":
-                LastGo.transform.localScale = Vector3.one * 1.25f;
-                break;
-            case "ïJÐ·":
-                LastGo.transform.localScale = Vector3.one * 3f;
-                break;
-            case "½ðÎÚ":
-                LastGo.transform.localScale = Vector3.one * 4.8f;
-                break;
-            case "°×»¢":
-                LastGo.transform.localScale = Vector3.one * 2.4f;
-                break;
-            case "ÐþÎä":
-                LastGo.transform.localScale = Vector3.one * 2.2f;
-                break;
-            case "»ìãç":
-                LastGo.transform.localScale = Vector3.one * 3.6f;
-                break;
-            case "ÖòÁú":
-                LastGo.transform.localScale = Vector3.one * 2.5f;
-                break;
-            case "ÖìÈ¸":
-                LastGo.transform.localScale = Vector3.one * 1.5f;
-                break;
-            case "ÇàÁú":
-                LastGo.transform.localScale = Vector3.one * 2.5f;
-                break;
-            case "¾Þöï":
-                LastGo.transform.localScale = Vector3.one * 2.4f;
-                LastGo.transform.localPosition = new Vector3(0, -1.5f, 0);
-                break;
-            case "¾ÅÎ²ºü":
-                LastGo.transform.localScale = Vector3.one * 0.58f;
-                break;
-            case "ÏàÁø":
-                LastGo.transform.localScale = Vector3.one * 1.5f;
-                break;
-            case "ÐÌÌì":
-                LastGo.transform.localScale = Vector3.one * 0.45f;
-                LastGo.transform.localPosition = new Vector3(0, -5f, 0);
-                break;
-            case "°ÁØÌ":
+            case MonsterId.°ÁØÌ:
                 LastGo.transform.localScale = Vector3.one * 1.5f;
                 LastGo.transform.localPosition = new Vector3(0, -3f, 0);
                 break;
-            case "¿üÄ¾ÀÇ":
+            case MonsterId.¹Æµñ:
+                LastGo.transform.localScale = Vector3.one * 2.5f;
+                break;
+            case MonsterId.÷¢Å£:
+                LastGo.transform.localScale = Vector3.one * 2.5f;
+                break;
+            case MonsterId.ÖìÑá:
+                LastGo.transform.localScale = Vector3.one * 1.5f;
+                break;
+            case MonsterId.Ñ×Áú:
+                LastGo.transform.localScale = Vector3.one * 1.25f;
+                break;
+            case MonsterId.ïJÐ·:
+                LastGo.transform.localScale = Vector3.one * 3f;
+                break;
+            case MonsterId.½ðÎÚ:
+                LastGo.transform.localScale = Vector3.one * 4.8f;
+                break;
+            case MonsterId.°×»¢:
+                LastGo.transform.localScale = Vector3.one * 2.4f;
+                break;
+            case MonsterId.ÐþÎä:
+                LastGo.transform.localScale = Vector3.one * 2.2f;
+                break;
+            case MonsterId.¿üÄ¾ÀÇ:
                 LastGo.transform.localScale = Vector3.one * 1.5f;
                 LastGo.transform.localPosition = new Vector3(0, -4f, 0);
                 break;
-            case "üƒÉñ":
+            case MonsterId.»ìãç:
+                LastGo.transform.localScale = Vector3.one * 3.6f;
+                break;
+            case MonsterId.ÖòÁú:
+                LastGo.transform.localScale = Vector3.one * 2.5f;
+                break;
+            case MonsterId.üƒÉñ:
                 LastGo.transform.localScale = Vector3.one * 1.8f;
                 LastGo.transform.localPosition = new Vector3(.53f, -4f, 0);
                 break;
-            case "ÇîÆæ":
+            case MonsterId.ÖìÈ¸:
+                LastGo.transform.localScale = Vector3.one * 1.5f;
+                break;
+            case MonsterId.ÇàÁú:
+                LastGo.transform.localScale = Vector3.one * 2.5f;
+                break;
+            case MonsterId.¾Þöï:
+                LastGo.transform.localScale = Vector3.one * 2.4f;
+                LastGo.transform.localPosition = new Vector3(0, -1.5f, 0);
+                break;
+            case MonsterId.¾ÅÎ²ºü:
+                LastGo.transform.localScale = Vector3.one * 0.58f;
+                break;
+            case MonsterId.ÏàÁø:
+                LastGo.transform.localScale = Vector3.one * 1.5f;
+                break;
+            case MonsterId.ÐÌÌì:
+                LastGo.transform.localScale = Vector3.one * 0.45f;
+                LastGo.transform.localPosition = new Vector3(0, -5f, 0);
+                break;
+            case MonsterId.ÇîÆæ:
                 LastGo.transform.localScale = Vector3.one * 1.8f;
                 LastGo.transform.localPosition = new Vector3(0, -4f, 0);
                 break;
-            case "ÄêÊÞ":
+            case MonsterId.ÄêÊÞ:
                 LastGo.transform.localScale = Vector3.one * 1.5f;
                 LastGo.transform.localPosition = new Vector3(0, -4f, 0);
                 break;
-            case "²»»¯¹Ç":
+            case MonsterId.²»»¯¹Ç:
                 LastGo.transform.localScale = Vector3.one;
                 LastGo.transform.localPosition = new Vector3(0, -5f, 0);
-                break;
-        }       
+                break;            
+        }         
     }    
 }

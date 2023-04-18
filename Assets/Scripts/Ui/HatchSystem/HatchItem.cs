@@ -37,7 +37,7 @@ public class HatchItem : MonoBehaviour
             {
                 EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].EggIcon;
                 EggIcon.gameObject.SetActive(true);
-                EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].name;
+                EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].eggType.ToString();
                 EggSelectBtn.enabled = false;
                 if (CheckTime())
                 {
@@ -89,7 +89,7 @@ public class HatchItem : MonoBehaviour
 
                 EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[index].EggIcon;
                 EggIcon.gameObject.SetActive(true);
-                EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[index].name;
+                EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[index].eggType.ToString();
 
                 EggSelectBtn.enabled = false;
                 ConfirmInfo.text = "¿ìËÙ·õ»¯";

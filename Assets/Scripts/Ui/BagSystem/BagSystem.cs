@@ -182,10 +182,10 @@ public class BagSystem : MonoBehaviour
         {
             for (int i = 0; i < DataManager.Instance.eggTable.eggInfos.Length; i++)
             {
-                if (DataManager.Instance.eggTable.GetEggCount(DataManager.Instance.eggTable.eggInfos[i].name) > 0)
+                if (DataManager.Instance.eggTable.GetEggCount(DataManager.Instance.eggTable.eggInfos[i].eggType.ToString()) > 0)
                 {
                     var go = Instantiate(ItemGo, BagView.content);
-                    go.name = DataManager.Instance.eggTable.eggInfos[i].name;
+                    go.name = DataManager.Instance.eggTable.eggInfos[i].eggType.ToString();
                     go.SetActive(true);
                     var item = go.GetComponent<BagItem>();
                     item.itemIcon.sprite = DataManager.Instance.eggTable.eggInfos[i].EggSmallIcon;
@@ -193,7 +193,7 @@ public class BagSystem : MonoBehaviour
                     item.NewIcon.gameObject.SetActive(true);
                     item.itemBtn.group = BagView.content.GetComponent<ToggleGroup>();
                    
-                    item.itemCount.text = DataManager.Instance.eggTable.GetEggCount(DataManager.Instance.eggTable.eggInfos[i].name).ToString();
+                    item.itemCount.text = DataManager.Instance.eggTable.GetEggCount(DataManager.Instance.eggTable.eggInfos[i].eggType.ToString()).ToString();
                     eggList.Add(go);
                 }
             }
@@ -241,10 +241,10 @@ public class BagSystem : MonoBehaviour
             {
                 for (int j = 0; j < DataManager.Instance.eggTable.eggInfos[i].clipInfos.Length; j++)
                 {
-                    if (DataManager.Instance.eggTable.GetClipCount(DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipName) >0)
+                    if (DataManager.Instance.eggTable.GetClipCount(DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].monsterId.ToString()) >0)
                     {
                         var go = Instantiate(ItemGo, BagView.content);
-                        go.name = DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipName;
+                        go.name = DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].monsterId.ToString();
                         go.SetActive(true);
                         var item = go.GetComponent<BagItem>();
                         item.itemIcon.sprite = DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipIcon;
@@ -253,7 +253,7 @@ public class BagSystem : MonoBehaviour
                         item.clipIcon.gameObject.SetActive(true);
                         item.NewIcon.gameObject.SetActive(true);
                         item.itemBtn.group = BagView.content.GetComponent<ToggleGroup>();
-                        item.itemCount.text = DataManager.Instance.eggTable.GetClipCount(DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].clipName).ToString();
+                        item.itemCount.text = DataManager.Instance.eggTable.GetClipCount(DataManager.Instance.eggTable.eggInfos[i].clipInfos[j].monsterId.ToString()).ToString();
                         clipList.Add(go);
                     }
                 }               

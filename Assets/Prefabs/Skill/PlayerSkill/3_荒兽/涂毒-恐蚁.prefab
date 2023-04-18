@@ -9721,7 +9721,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5677227223646823108}
-  - component: {fileID: 5677227223646823109}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -9743,25 +9742,6 @@ Transform:
   m_Father: {fileID: 5677227224265447054}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5677227223646823109
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5677227223646823111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SkillArea: 7
-  damageRate: 1
-  isDelay: 0
-  delayTime: 0.5
-  isPlayer: 1
-  armorType: 0
-  buffType: 0
 --- !u!1 &5677227223688246129
 GameObject:
   m_ObjectHideFlags: 0
@@ -9895,7 +9875,6 @@ MonoBehaviour:
   isFollow: 0
   skillDamages:
   - {fileID: 5677227224844089084}
-  - {fileID: 5677227223646823109}
 --- !u!1 &8832008995855172385
 GameObject:
   m_ObjectHideFlags: 0
@@ -38762,7 +38741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SkillArea: 7
-  damageRate: 0.5
+  damageRate: 2.5
   isDelay: 0
   delayTime: 0.5
   isPlayer: 1

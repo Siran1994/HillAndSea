@@ -50,6 +50,27 @@ public class EnemyAi : BaseAi
         });
        
         Skill();
+
+        if (currentEnemyInfo.enemyType == EnemyType.Ê³ÈË»¨)
+        {
+            Messenger.AddListener("PoisonFogComing", (bool isComing) =>
+            {
+                if (isComing)
+                {
+                    currentEnemyInfo.safeDistance = 60;
+                    currentEnemyInfo.territorialLimits = 60;
+                    anim.Play("Idle_1");
+                    SetEnemyState(AIState.Patrol);
+                }
+                else
+                {
+                    currentEnemyInfo.safeDistance = 11;
+                    currentEnemyInfo.safeDistance = 24;
+                    anim.Play("Sleep");
+                    SetEnemyState(AIState.Idle);
+                }                
+            });
+        }
     }
     float[] scales = { 1f, 1.1f, 1.2f };
     public void InitData(Vector3 pos, LordEnemyInfo enemyInfo = null)

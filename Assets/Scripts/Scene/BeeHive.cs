@@ -22,7 +22,8 @@ public class BeeHive : MonoBehaviour
             Debug.Log("Íæ¼Ò½øÈë!");
             StartCoroutine(BeesFight());
             StartCoroutine(DropDown());
-            StartCoroutine(Receive());            
+            StartCoroutine(Receive());
+            Messenger.Broadcast("UpdatePlayerExp", 1000);
         }
     }
 

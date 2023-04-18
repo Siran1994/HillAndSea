@@ -148,7 +148,7 @@ public class EggHatchPanel : MonoBehaviour
             clipIcon.sprite = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipIcon;
             TmpClipList.Add(clipIcon.sprite);
 
-            var _clipName = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipName;
+            var _clipName = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].monsterId.ToString();
             clipName.text = _clipName;
             ShowQuality(DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].qualityType);
             int getCount = Random.Range(3, 6);//单次抽取数量3-6

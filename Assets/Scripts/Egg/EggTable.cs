@@ -36,7 +36,7 @@ public class EggTable : ScriptableObject
         {
             for (int j = 0; j < eggInfos[i].clipInfos.Length; j++)
             {                
-                if (_clipname == eggInfos[i].clipInfos[j].clipName)
+                if (_clipname == eggInfos[i].clipInfos[j].monsterId.ToString())
                 {
                     return eggInfos[i].clipInfos[j].MaxCount;
                 }
@@ -49,7 +49,7 @@ public class EggTable : ScriptableObject
     {
         for (int i = 0; i < eggInfos.Length; i++)
         {
-            if (EggName == eggInfos[i].name)
+            if (EggName == eggInfos[i].eggType.ToString())
             {
                 return eggInfos[i].describe;
             }
@@ -62,7 +62,7 @@ public class EggTable : ScriptableObject
         {
             for (int j = 0; j < eggInfos[i].clipInfos.Length; j++)
             {
-                if (eggInfos[i].clipInfos[j].clipName== clipName)
+                if (eggInfos[i].clipInfos[j].monsterId.ToString() == clipName)
                 {
                     return eggInfos[i].clipInfos[j];
                 }
@@ -75,8 +75,7 @@ public class EggTable : ScriptableObject
 public struct EggInfo
 {
     public EggType eggType;//类型
-    public QualityType qualityType;
-    public string name;   //名字   
+    public QualityType qualityType;   
     public string describe;//描述   
     public float hatchTime;//孵化时间
     public int eggPrice;//蛋价格
@@ -96,7 +95,6 @@ public class ClipInfo
     [ShowAssetPreview(32, 32)]
     public Sprite clipIcon;//怪物碎片图标
     public QualityType qualityType;//碎片品质
-    public int clipPrice;//碎片价值
-    public string clipName;//碎片名称    
+    public int clipPrice;//碎片价值  
     public int MaxCount;//解锁数量     
 }

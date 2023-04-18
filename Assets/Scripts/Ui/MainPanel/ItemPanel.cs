@@ -7,18 +7,12 @@ public class ItemPanel : MonoBehaviour
     public Text itmeName;
     public Text itmeDesc;
     public Button GetBtn;
-    public Sprite[] sprites;
-
-    Sprite GetIcon(ItemType itemType)
-    {
-        return sprites[(int)itemType];
-    }
 
     public void ShowItemPanel(bool isShow, Item tmpItem)
     {
         if (isShow)
         {
-            itemIcon.sprite = GetIcon(tmpItem.ItemType);
+            itemIcon.sprite = tmpItem.ItemIcon;
             itmeName.text = tmpItem.ItemType.ToString();
             itmeDesc.text = tmpItem.ItemDesc;
             GetBtn.onClick.AddListener(delegate
@@ -28,16 +22,16 @@ public class ItemPanel : MonoBehaviour
                 switch (tmpItem.ItemType)
                 {
                     case ItemType.血龙果:
-                        AddHp(500);
+                        AddHp(200);
                         PlayerPrefs.SetInt("EatXLG", PlayerPrefs.GetInt("EatXLG", 0) + 1);
                         if (PlayerPrefs.GetInt("EatXLG", 0) >= 3)
                             //血龙果任务
                             TaskSystem.Instance.CheckTask(1001, 1);
                         break;
-                    case ItemType.火龙果:
+                    case ItemType.龙血灵芝:
                         AddHp(1000);
                         break;
-                    case ItemType.舍利子:
+                    case ItemType.荒原仙人掌:
                         AddHp(1500);
                         break;                   
                 }

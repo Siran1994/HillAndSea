@@ -181,8 +181,8 @@ public enum StateType
 public enum ItemType
 {
     血龙果,
-    火龙果,  
-    舍利子
+    龙血灵芝,  
+    荒原仙人掌
 }
 public enum QualityType
 {

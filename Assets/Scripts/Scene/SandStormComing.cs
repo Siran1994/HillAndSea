@@ -12,7 +12,7 @@ public class SandStormComing : MonoBehaviour
     public float RangZ = 10f;
     private void Start()
     {
-        InvokeRepeating("SandStormAppear", 10, 120);       
+        InvokeRepeating("SandStormAppear", 180, 120);       
     }
 
     private void OnDestroy()

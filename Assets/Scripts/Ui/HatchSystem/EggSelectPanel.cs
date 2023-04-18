@@ -164,7 +164,7 @@ public class EggSelectPanel : MonoBehaviour
                 DataManager.Instance.eggTable.SetEggCount("火龙蛋", 1);
         }           
         else
-            EggName.text = DataManager.Instance.eggTable.eggInfos[index].name;
+            EggName.text = DataManager.Instance.eggTable.eggInfos[index].eggType.ToString();
         HatchTime.text = "消耗时间: " + DataManager.Instance.eggTable.eggInfos[index].hatchTime + "秒";
         EggPrice.text = DataManager.Instance.eggTable.eggInfos[index].eggPrice.ToString();
 
@@ -186,7 +186,7 @@ public class EggSelectPanel : MonoBehaviour
         for (int i = 0; i < DataManager.Instance.eggTable.eggInfos[index].clipInfos.Length; i++)//展示当前宝箱的所有碎片
         {
             ClipList[i].sprite = DataManager.Instance.eggTable.eggInfos[index].clipInfos[i].clipIcon;
-            ClipList[i].gameObject.name = DataManager.Instance.eggTable.eggInfos[index].clipInfos[i].clipName;
+            ClipList[i].gameObject.name = DataManager.Instance.eggTable.eggInfos[index].clipInfos[i].monsterId.ToString();
             ClipList[i].gameObject.SetActive(true);
 
             SetClipInfo(ClipList[i].gameObject, DataManager.Instance.eggTable.eggInfos[index].clipInfos[i]);
@@ -205,9 +205,9 @@ public class EggSelectPanel : MonoBehaviour
         var currentClip = go.GetComponent<clip>();
         currentClip.qualityType = clipInfo.qualityType;
         currentClip.ItemIcon = clipInfo.clipIcon;
-        currentClip.ItemName = clipInfo.clipName + "碎片";
+        currentClip.ItemName = clipInfo.monsterId.ToString() + "碎片";
         currentClip.ItemType = "异兽碎片";
-        currentClip.ItemDesc = "搜集指定数量即可在图鉴界面解锁'" + clipInfo.clipName + "'";
+        currentClip.ItemDesc = "搜集指定数量即可在图鉴界面解锁'" + clipInfo.monsterId.ToString() + "'";
         //currentClip.ItemDesc = "集齐" + DataManager.Instance.eggTable.GetClipMaxCountByName(clipInfo.clipName) + "个碎片可解锁该异兽"; 
     }
 
