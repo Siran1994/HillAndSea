@@ -4,13 +4,13 @@ using UnityEngine;
 public class BeeHive : MonoBehaviour
 {
     public GameObject Bees,Effect;
+    public BoxCollider boxCollider1;
     public SphereCollider boxCollider;
     public MeshCollider meshCollider;
-    public new Rigidbody rigidbody;
-    public MeshRenderer renderer;
+    public new Rigidbody rigidbody;  
     Vector3 OriPos;
-    Quaternion rotation;
-    public void Awake()
+    Quaternion rotation;   
+    private void Start()
     {
         OriPos = transform.position;
         rotation = transform.rotation;
@@ -19,43 +19,28 @@ public class BeeHive : MonoBehaviour
     {
         if (other.CompareTag("Player") && PlayerCtrl.Instance.isGod == false)
         {
-            Debug.Log("玩家进入!");
-            StartCoroutine(BeesFight());
-            StartCoroutine(DropDown());
-            StartCoroutine(Receive());
-            Messenger.Broadcast("UpdatePlayerExp", 1000);
+            Debug.Log("玩家进入!");          
+            StartCoroutine(DropDown());               
         }
-    }
-
-    IEnumerator BeesFight() //蜂群出动
-    {
-        yield return new WaitForSeconds(2);       
-        GameObject obj = Instantiate(Bees, transform.parent);
-        obj.transform.localPosition = transform.localPosition;
-        Destroy(obj, 10f);
-    }
-
+    }   
     IEnumerator DropDown()
     {
         boxCollider.enabled = false;
         rigidbody.useGravity = true;
-        yield return new WaitForSeconds(3);
-        rigidbody.useGravity = false;
-        renderer.enabled = false;
+        yield return new WaitForSeconds(2f);
+        boxCollider1.enabled = true;
+        Instantiate(Bees).transform.localPosition = transform.localPosition;//蜂群出动
+        rigidbody.useGravity = false;      
         Effect.SetActive(false);
         meshCollider.enabled = false;
-    }
-
-    IEnumerator Receive()
-    {
-        yield return new WaitForSeconds(60);
+        yield return new WaitForSeconds(58);
         rigidbody.isKinematic = true;
         transform.position = OriPos;
         transform.rotation = rotation;
         boxCollider.enabled = true;
         meshCollider.enabled = true;
-        renderer.enabled = true;
+        boxCollider1.enabled = false;
         Effect.SetActive(true);
         rigidbody.isKinematic = false;
-    }
+    }    
 }

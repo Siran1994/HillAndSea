@@ -3,8 +3,7 @@ using UnityEngine;
 
 public class Item : MonoBehaviour
 {
-    public ItemType ItemType;
-    public Sprite ItemIcon;
+    public ItemType ItemType;  
     public string ItemDesc;
     public GameObject HideNode;
     public BoxCollider boxCollider;
@@ -17,7 +16,7 @@ public class Item : MonoBehaviour
 
     IEnumerator Receive()
     {
-        yield return new WaitForSeconds(30);
+        yield return new WaitForSeconds(60);
         HideNode.SetActive(true);
         boxCollider.enabled = true;
     }

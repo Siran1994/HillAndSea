@@ -63,8 +63,8 @@ public class WaterRoll : MonoBehaviour
                 damage = (int)((JuKun.Instance.bossAI.currentEnemyInfo.atkValue - LevelMgr.Instance.playerTable.def) * Random.Range(0.85f, 1.15f));
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
-            if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                DataManager.Instance.buffTable.SetBuff(BuffType.±ù¶³, other.GetComponentInChildren<PlayerModelCtrl>());
+           // if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+               // DataManager.Instance.buffTable.SetBuff(BuffType.±ù¶³, other.GetComponentInChildren<PlayerModelCtrl>());
            
         }
     }

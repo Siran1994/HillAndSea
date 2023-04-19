@@ -194,7 +194,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.蓬莱仙岛;
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId.始龙之地;
+        return SceneId.劫烬火山;
     }
     void SceneSetting(SceneId sceneId)
     {

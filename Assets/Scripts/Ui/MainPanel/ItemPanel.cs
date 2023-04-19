@@ -1,3 +1,4 @@
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,12 +8,17 @@ public class ItemPanel : MonoBehaviour
     public Text itmeName;
     public Text itmeDesc;
     public Button GetBtn;
-
+    [ShowAssetPreview(64, 64)]
+    public Sprite[] sprites;
+    public Sprite GetIcon(ItemType itemType)
+    {
+        return sprites[(int)itemType];
+    }
     public void ShowItemPanel(bool isShow, Item tmpItem)
     {
         if (isShow)
         {
-            itemIcon.sprite = tmpItem.ItemIcon;
+            itemIcon.sprite = GetIcon(tmpItem.ItemType);
             itmeName.text = tmpItem.ItemType.ToString();
             itmeDesc.text = tmpItem.ItemDesc;
             GetBtn.onClick.AddListener(delegate
@@ -28,12 +34,21 @@ public class ItemPanel : MonoBehaviour
                             //血龙果任务
                             TaskSystem.Instance.CheckTask(1001, 1);
                         break;
-                    case ItemType.龙血灵芝:
-                        AddHp(1000);
+                    case ItemType.玉蜂涎:
+                        AddExp(1000);
                         break;
+                    case ItemType.龙血灵芝:
+                        AddHp(500);
+                        break;                    
                     case ItemType.荒原仙人掌:
                         AddHp(1500);
-                        break;                   
+                        break;
+                    case ItemType.红莲岩:
+                        AddHp(5000);
+                        break;
+                    case ItemType.蓬莱仙茸:
+                        AddHp(15000);
+                        break;                    
                 }
                 Destroy(gameObject);
             });
@@ -53,5 +68,10 @@ public class ItemPanel : MonoBehaviour
                 LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
             Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
         }
+    }
+    void AddExp(int addExp)//增加经验
+    {
+        Debug.Log("玩家增加经验值!!!");
+        Messenger.Broadcast("UpdatePlayerExp", addExp);
     }
 }

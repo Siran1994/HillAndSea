@@ -181,8 +181,11 @@ public enum StateType
 public enum ItemType
 {
     я╙аЗ╧Ш,
+    сЯ╥Доя,
     аЗя╙аИж╔,  
-    ╩дт╜оихкуф
+    ╩дт╜оихкуф,
+    ╨Ла╚яр,
+    еНюЁоихв
 }
 public enum QualityType
 {

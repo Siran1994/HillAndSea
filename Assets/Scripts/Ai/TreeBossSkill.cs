@@ -40,8 +40,8 @@ public class TreeBossSkill : MonoBehaviour
                           0);
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
-            if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                DataManager.Instance.buffTable.SetBuff(BuffType.ÖÐ¶¾, other.GetComponentInChildren<PlayerModelCtrl>());
+          //  if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+               // DataManager.Instance.buffTable.SetBuff(BuffType.ÖÐ¶¾, other.GetComponentInChildren<PlayerModelCtrl>());
         }
     }
 

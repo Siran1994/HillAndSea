@@ -39,8 +39,8 @@ public class FoxSkill : MonoBehaviour
                         0);           
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
-            if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                DataManager.Instance.buffTable.SetBuff(BuffType.ÉÕ×Æ, other.GetComponentInChildren<PlayerModelCtrl>());
+            //if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+                //DataManager.Instance.buffTable.SetBuff(BuffType.ÉÕ×Æ, other.GetComponentInChildren<PlayerModelCtrl>());
         }
     }
 

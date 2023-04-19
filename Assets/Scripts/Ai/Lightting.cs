@@ -22,8 +22,8 @@ public class Lightting : MonoBehaviour
                          0);
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
 
-            if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
-                DataManager.Instance.buffTable.SetBuff(BuffType.³Ù»º, other.GetComponentInChildren<PlayerModelCtrl>());
+            //if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
+              //  DataManager.Instance.buffTable.SetBuff(BuffType.³Ù»º, other.GetComponentInChildren<PlayerModelCtrl>());
         }
     }
 

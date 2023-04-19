@@ -7,10 +7,13 @@ public class PlaneMove : MonoBehaviour
     public Transform TargetPos;//Ä¿±êµã  
     public float needTime = 6;
     Transform TmpTrans;
+    public bool isAuto = true;
+    public bool isBack = false;
     private void Start()
     {
-        transform.position = OriginPos.position;       
-        Move();
+        transform.position = OriginPos.position;
+        if (isAuto)
+            Move();
     }
 
     private void Move()
@@ -30,5 +33,33 @@ public class PlaneMove : MonoBehaviour
                         Move();
                     });
                 });
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (isAuto == false)
+        {
+            if (isBack)
+            {
+                TmpTrans = OriginPos;
+                transform.DOMove(TmpTrans.position, needTime)
+                        .SetEase(Ease.Linear)
+                        .SetDelay(3)
+                        .OnComplete(delegate
+                        {
+                            isBack = false;
+                        });
+            }
+            else
+            {
+                TmpTrans = TargetPos;
+                transform.DOMove(TmpTrans.position, needTime)
+                        .SetEase(Ease.Linear)
+                        .SetDelay(3)
+                        .OnComplete(delegate
+                        {
+                            isBack = true;
+                        });
+            }           
+        }
     }
 }

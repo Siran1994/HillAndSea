@@ -1,15 +1,13 @@
-using DG.Tweening;
 using System.Collections;
 using UnityEngine;
-
 public class FogComing : MonoBehaviour
 {
     public Sprite sprite;//¶¾Îí½µÁÙ
 
 
     void Start()
-    {
-        InvokeRepeating("PoisonFogComing", 10, 120);
+    {        
+        InvokeRepeating("PoisonFogComing", 120, 120);
     }
 
     void PoisonFogComing()
