@@ -6,12 +6,15 @@ public class MagamDown : MonoBehaviour
 {
     public GameObject Magam,Border;
     public Sprite sprite;
-    public GameObject SkyStone, SkyStone1;
+    public GameObject SkyStone;
     public GameObject HandArea;
-    [Header("降落频率/s")]
+    [Header("每轮间隔/s")]
     public float rate;
-    [Header("降落次数")]
+    [Header("降落轮次")]
     public float count;
+    [Header("每轮个数")]
+    public float stoneCount;
+
     bool isMagamFall = false;
     private void Start()
     {
@@ -63,31 +66,18 @@ public class MagamDown : MonoBehaviour
                 Border.gameObject.SetActive(false);
             });
     }
-
     IEnumerator SkyStoneDown()
-    {     
+    {
         count -= 1;
-        CreateStone();      
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        CreateStone();
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        CreateStone();
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        CreateStone();
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));     
-        CreateStone();
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        CreateStone();
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        CreateStone();
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        CreateStone();
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        CreateStone();
+        for (int i = 0; i < stoneCount; i++)
+        {
+            CreateStone();
+            yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
+        }
         yield return new WaitForSeconds(rate);
         if (PlayerCtrl.Instance.isDie || count <= 0)
         {
-            count = 4;
+            count = 3;
             StopCoroutine(SkyStoneDown());
             if (isMagamFall)
                 StartCoroutine(MagamFallDown());
@@ -96,9 +86,6 @@ public class MagamDown : MonoBehaviour
         else
             StartCoroutine(SkyStoneDown());
     }
-
-
-
     void CreateStone()//创建指示和陨石
     {
         var go = Instantiate(HandArea);
