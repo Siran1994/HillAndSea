@@ -86,7 +86,8 @@ public class SceneCtrl : MonoBehaviour
     }
     public void ShowBossChallgePanel(int lv)//BossÌôÕ½Ö÷¶¯µ¯´°
     {
-        Messenger.Broadcast("OpenDoor");
+        if (LevelMgr.Instance.isBossRoom == false)
+            Messenger.Broadcast("OpenDoor");
         switch (lv)
         {
             case 11:
