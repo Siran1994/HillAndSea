@@ -24,7 +24,7 @@ public class FogComing : MonoBehaviour
     {
         TipManager.Instance.ShowWarningImg(sprite, delegate
         {
-            TipManager.Instance.ShowMissonTips("<color=#ffff00>毒雾</color>降临,请注意!");
+            TipManager.Instance.ShowMissonTips("<color=#ffff00>毒雾</color>降临,沼泽里的食人花苏醒了!");
             StartCoroutine(FogChange());
         });
     }

@@ -28,9 +28,14 @@ public class BuffTable : ScriptableObject
         if (target.GetType() == typeof(EnemyAi))//¸øµÐÈËÉÏBuff
         {
             EnemyAi info = target as EnemyAi;
-            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo = Instantiate(buffInfo.buffPrefab);
+            if (buffType == BuffType.»Ø¸´ || buffType == BuffType.¿ñ±©)
+                buffGo.transform.parent = FindObjectOfType<PlayerModelCtrl>().EffectPos;
+            else
+                buffGo.transform.parent = info.EffectPos;
+            buffGo.transform.localPosition = Vector3.zero;
             buffGo.transform.localPosition += new Vector3(0, 0.5f, 0);
-            buffGo.transform.localScale = Vector3.one * 1f;           
+            buffGo.transform.localScale = Vector3.one * 2f;
             switch (buffType)
             {
                 case BuffType.Ñ£ÔÎ:
@@ -42,6 +47,8 @@ public class BuffTable : ScriptableObject
                 case BuffType.»Ø¸´:
                 case BuffType.¿ñ±©:
                 case BuffType.±ù¶³:
+                    Debug.Log(1111111);
+                    Debug.Log(buffInfo.lastTime);
                     BuffSpecialAffect(info, buffInfo);
                     TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); buffGo = null; });
                     break;
@@ -56,9 +63,14 @@ public class BuffTable : ScriptableObject
         if (target.GetType() == typeof(BossAI))//¸øBossÉÏBuff
         {
             BossAI info = target as BossAI;
-            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo = Instantiate(buffInfo.buffPrefab);
+            if (buffType == BuffType.»Ø¸´ || buffType == BuffType.¿ñ±©)
+                buffGo.transform.parent = FindObjectOfType<PlayerModelCtrl>().EffectPos;
+            else
+                buffGo.transform.parent = info.EffectPos;
+            buffGo.transform.localPosition = Vector3.zero;
             buffGo.transform.localPosition += new Vector3(0, 1f, 0);
-            buffGo.transform.localScale = Vector3.one * 2f;
+            buffGo.transform.localScale = Vector3.one * 3f;
             switch (buffType)
             {
                 case BuffType.Ñ£ÔÎ:
@@ -84,7 +96,10 @@ public class BuffTable : ScriptableObject
         if (target.GetType() == typeof(PlayerModelCtrl))//¸øÍæ¼ÒÉÏBuff
         {
             PlayerModelCtrl info = target as PlayerModelCtrl;
-            buffGo = Instantiate(buffInfo.buffPrefab, info.EffectPos);
+            buffGo = Instantiate(buffInfo.buffPrefab);
+            if (buffType != BuffType.»Ø¸´ && buffType != BuffType.¿ñ±©)
+                buffGo.transform.parent = info.EffectPos;
+            buffGo.transform.localPosition = Vector3.zero;
             buffGo.transform.localPosition += new Vector3(0, 1f, 0);
             buffGo.transform.localScale = Vector3.one * 2f;
             switch (buffType)
@@ -203,7 +218,15 @@ public class BuffTable : ScriptableObject
                     });
                     break;              
                 case BuffType.»Ø¸´:
-                    AddHp((int)buffInfo.damageOrOtherEffects[GetIndex()]);
+                    Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
+                      .Take((int)(buffInfo.lastTime / buffInfo.gapTime))
+                     .Subscribe(_ =>
+                     {
+                         float damage = buffInfo.damageOrOtherEffects[GetIndex()];
+                         if (info.currentEnemyInfo.hp <= 0)
+                             return;
+                         AddHp((int)buffInfo.damageOrOtherEffects[GetIndex()]);
+                     });                   
                     break;              
                 case BuffType.ÐéÈõ:
                     var tmp6 = info.currentEnemyInfo.atkValue;
@@ -258,7 +281,15 @@ public class BuffTable : ScriptableObject
                     });
                     break;
                 case BuffType.»Ø¸´:
-                    AddHp((int)buffInfo.damageOrOtherEffects[GetIndex()]);
+                    Observable.Interval(TimeSpan.FromSeconds(buffInfo.gapTime))
+                       .Take((int)(buffInfo.lastTime / buffInfo.gapTime))
+                      .Subscribe(_ =>
+                      {
+                          float damage = buffInfo.damageOrOtherEffects[GetIndex()];
+                          if (info.currentEnemyInfo.hp <= 0)
+                              return;
+                          AddHp((int)buffInfo.damageOrOtherEffects[GetIndex()]);
+                      });
                     break;
                 case BuffType.ÐéÈõ:
                     var tmp6 = info.currentEnemyInfo.atkValue;

@@ -86,8 +86,7 @@ public class EnemyBorn : MonoBehaviour
 
     void CreateEnemy(EnemyType enemyType,Vector3 pos)
     {
-        var info = LevelMgr.Instance.GetSceneInfo();
-        Debug.Log(info.enemyInfos.Length); 
+        var info = LevelMgr.Instance.GetSceneInfo();       
         var go = Instantiate(
                         info.GetEnemyInfo(enemyType).prefab,
                         pos,
