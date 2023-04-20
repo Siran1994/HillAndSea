@@ -22,15 +22,15 @@ public class MultPlay : MonoBehaviour
             if (isDes)
                 return;
             var damageCheck = SkillCounts[0].GetComponent<SkillDamage>();
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < 10; i++)
             {
                 if (isDes)
                     return;
-                TimeManager.Instance.DelayCallBack(i + 0.8f, delegate
+                TimeManager.Instance.DelayCallBack(i + 0.5f, delegate
                 {
                     if (isDes)
                         return;
-                    damageCheck.SkillDamageCheck(0.5f);
+                    damageCheck.SkillDamageCheck(0.4f);
                 });
             }
         }

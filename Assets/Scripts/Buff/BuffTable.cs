@@ -228,15 +228,15 @@ public class BuffTable : ScriptableObject
                          AddHp((int)buffInfo.damageOrOtherEffects[GetIndex()]);
                      });                   
                     break;              
-                case BuffType.–È»ı:
+                case BuffType.–È»ı://-µ–»Àπ•ª˜¡¶
                     var tmp6 = info.currentEnemyInfo.atkValue;
                     info.currentEnemyInfo.atkValue -= (int)buffInfo.damageOrOtherEffects[GetIndex()];
                     TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate
                     {
-                        info.anim.speed = tmp6;
+                        info.currentEnemyInfo.atkValue = tmp6;
                     });
                     break;
-                case BuffType.øÒ±©:
+                case BuffType.øÒ±©://+“∆ÀŸ∫Õπ•ÀŸ
                     var Tmp7 = LevelMgr.Instance.playerTable.runSpeed;
                     var Tmp8 = PlayerCtrl.Instance._animator.speed;
                     LevelMgr.Instance.playerTable.runSpeed *= 1 + (int)buffInfo.damageOrOtherEffects[GetIndex()];
@@ -291,15 +291,15 @@ public class BuffTable : ScriptableObject
                           AddHp((int)buffInfo.damageOrOtherEffects[GetIndex()]);
                       });
                     break;
-                case BuffType.–È»ı:
+                case BuffType.–È»ı://-µ–»Àπ•ª˜¡¶
                     var tmp6 = info.currentEnemyInfo.atkValue;
                     info.currentEnemyInfo.atkValue -= (int)buffInfo.damageOrOtherEffects[GetIndex()];
                     TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate
                     {
-                        info.anim.speed = tmp6;
+                        info.currentEnemyInfo.atkValue = tmp6;
                     });
                     break;
-                case BuffType.øÒ±©:
+                case BuffType.øÒ±©://+“∆ÀŸ∫Õπ•ÀŸ
                     var Tmp7 = LevelMgr.Instance.playerTable.runSpeed;
                     var Tmp8 = PlayerCtrl.Instance._animator.speed;
                     LevelMgr.Instance.playerTable.runSpeed *= 1 + (int)buffInfo.damageOrOtherEffects[GetIndex()];
