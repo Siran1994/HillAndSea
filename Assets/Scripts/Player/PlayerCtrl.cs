@@ -294,7 +294,7 @@ public class PlayerCtrl : MonoBehaviour
         TimeManager.Instance.DelayCallBack(1.5f, delegate
         {
             MusicManager.Instance.PlaySound(2);
-            GameManager.Instance.LosePanel.SetActive(true);
+            GameManager.Instance.LosePanel.gameObject.SetActive(true);
         });       
     } 
 

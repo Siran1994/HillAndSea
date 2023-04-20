@@ -22,12 +22,13 @@ public class ItemPanel : MonoBehaviour
             itmeName.text = tmpItem.ItemType.ToString();
             itmeDesc.text = tmpItem.ItemDesc;
             GetBtn.onClick.AddListener(delegate
-            {
-               
+            {               
                 tmpItem.BeEat();
                 switch (tmpItem.ItemType)
                 {
                     case ItemType.—™¡˙π˚:
+                        tmpItem.boxCollider.enabled = false;
+                        tmpItem.HideNode.SetActive(false);
                         AddHp(200);
                         PlayerPrefs.SetInt("EatXLG", PlayerPrefs.GetInt("EatXLG", 0) + 1);
                         if (PlayerPrefs.GetInt("EatXLG", 0) >= 3)
@@ -36,17 +37,26 @@ public class ItemPanel : MonoBehaviour
                         break;
                     case ItemType.”Ò∑‰œ—:
                         AddExp(1000);
+                        tmpItem.boxCollider.enabled = false;
+                        tmpItem.HideNode.SetActive(false);
                         break;
                     case ItemType.¡˙—™¡È÷•:
+                        tmpItem.boxCollider.enabled = false;
+                        tmpItem.HideNode.SetActive(false);
                         AddHp(500);
                         break;                    
                     case ItemType.ªƒ‘≠œ…»À’∆:
+                        tmpItem.boxCollider.enabled = false;
+                        tmpItem.HideNode.SetActive(false);
                         AddHp(1500);
                         break;
                     case ItemType.∫Ï¡´—“:
                         AddHp(5000);
+                        tmpItem.GetComponentInChildren<CryStal>().CryStalBreak();
                         break;
                     case ItemType.≈Ó¿≥œ…»◊:
+                        tmpItem.boxCollider.enabled = false;
+                        tmpItem.HideNode.SetActive(false);
                         AddHp(15000);
                         break;                    
                 }

@@ -25,6 +25,7 @@ public class SceneInfo : MonoBehaviour
         color = dirLight.color;
         skyboxMat.SetFloat("_Rotation", v);
         NextSceneDoor.SetActive(false);
+        CheckTransDoor(sceneId);//传送门检测
         Messenger.AddListener("OpenDoor", delegate 
         {
             if (NextSceneDoor)
@@ -41,7 +42,35 @@ public class SceneInfo : MonoBehaviour
             if (NextSceneDoor)
                 NextSceneDoor.SetActive(true);
         });
-    }   
+    }
+    public void CheckTransDoor(SceneId sceneId)//传送门检测
+    {
+        switch (sceneId)
+        {
+            case SceneId.始龙之地:
+                if (LevelMgr.Instance.playerTable.lv >= 10)
+                    NextSceneDoor.SetActive(true);
+                break;
+            case SceneId.九黎沼泽:
+                if (LevelMgr.Instance.playerTable.lv >= 20)
+                    NextSceneDoor.SetActive(true);
+                break;
+            case SceneId.大荒之地:
+                if (LevelMgr.Instance.playerTable.lv >= 30)
+                    NextSceneDoor.SetActive(true);
+                break;
+            case SceneId.劫烬火山:
+                if (LevelMgr.Instance.playerTable.lv >= 40)
+                    NextSceneDoor.SetActive(true);
+                break;
+            case SceneId.蓬莱仙岛:
+                if (LevelMgr.Instance.playerTable.lv >= 50)
+                    NextSceneDoor.SetActive(true);
+                break;
+        }
+    }
+
+
     #region 天空盒设置
     public void SkyBoxAni()
     {

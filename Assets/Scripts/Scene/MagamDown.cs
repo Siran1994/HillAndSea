@@ -12,11 +12,26 @@ public class MagamDown : MonoBehaviour
     public float rate;
     [Header("½µÂä´ÎÊý")]
     public float count;
+    bool isMagamFall = false;
     private void Start()
     {
+        isMagamFall = false;
         Magam.transform.localPosition = new Vector3(-349f, 182, 892);
         Border.gameObject.SetActive(true);
-        InvokeRepeating("StoneRain", 120, 120);
+
+        if (LevelMgr.Instance.playerTable.lv > 33)
+            InvokeRepeating("StoneRain", 120, 120);
+        else
+            Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
+        Messenger.AddListener("MagamFallComing", delegate { isMagamFall = true; });
+    }
+    private void OnDestroy()
+    {
+        if (LevelMgr.Instance.playerTable.lv > 33)
+            CancelInvoke("StoneRain");
+        else
+            Messenger.RemoveListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
+        Messenger.RemoveListener("MagamFallComing", delegate { isMagamFall = true; });
     }
 #if UNITY_EDITOR
     private void Update()
@@ -72,7 +87,8 @@ public class MagamDown : MonoBehaviour
         {
             count = 4;
             StopCoroutine(SkyStoneDown());
-            StartCoroutine(MagamFallDown());
+            if (isMagamFall)
+                StartCoroutine(MagamFallDown());
             yield return null;
         }
         else

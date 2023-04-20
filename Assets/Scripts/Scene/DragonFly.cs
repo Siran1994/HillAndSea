@@ -22,12 +22,20 @@ public class DragonFly : MonoBehaviour
         {
             posList.Add(LinePos[i].position);
         }
-        Messenger.AddListener("BossComingEvent", delegate { BossComing(); });//¾ÞÁúÀ´Ï®¶¯»­
+        if (LevelMgr.Instance.playerTable.lv > 6)
+            InvokeRepeating("BossComing", 120, 120);
+        else
+            Messenger.AddListener("BossComingEvent", delegate { BossComing(); });//¾ÞÁúÀ´Ï®¶¯»­
 
-        Messenger.AddListener("BossComing", delegate
-        {
-            StartCoroutine(HandDown());//Ìì½µÁú½Å
-        });
+        Messenger.AddListener("BossComing", delegate { StartCoroutine(HandDown()); });//Ìì½µÁú½Å
+    }
+    private void OnDestroy()
+    {       
+        if (LevelMgr.Instance.playerTable.lv > 6)
+            CancelInvoke("BossComing");
+        else
+            Messenger.RemoveListener("BossComingEvent", delegate { BossComing(); });//¾ÞÁúÀ´Ï®¶¯»­
+        Messenger.RemoveListener("BossComing", delegate { StartCoroutine(HandDown()); });//Ìì½µÁú½Å
     }
     void BossComing()
     {

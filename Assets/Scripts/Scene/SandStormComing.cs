@@ -12,12 +12,19 @@ public class SandStormComing : MonoBehaviour
     public float RangZ = 10f;
     private void Start()
     {
-        InvokeRepeating("SandStormAppear", 180, 120);       
+        if (LevelMgr.Instance.playerTable.lv > 24)
+            InvokeRepeating("SandStormAppear", 120, 120);
+        else
+            Messenger.AddListener("SandStormComing", delegate { InvokeRepeating("SandStormAppear", 0, 120); });
     }
 
     private void OnDestroy()
     {
-        CancelInvoke("SandStormAppear");
+        if (LevelMgr.Instance.playerTable.lv > 24)
+            CancelInvoke("SandStormAppear");
+        else
+            Messenger.RemoveListener("SandStormComing", delegate { InvokeRepeating("SandStormAppear", 0, 120); });
+        
     }
     void SandStormAppear()
     {

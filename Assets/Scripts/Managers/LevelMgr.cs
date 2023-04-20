@@ -6,7 +6,6 @@ using System;
 using UniRx;
 using Tangzx.ABSystem;
 using System.Text;
-using Debug = UnityEngine.Debug;
 
 [HelpURL("https://github.com/Siran1994/MyTools")]
 [DisallowMultipleComponent]
@@ -182,6 +181,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     public SceneId EnterTargetScene()
     {
         SceneId SceneId = SceneId.始龙之地;
+#if UNITY_EDITOR
         if (playerTable.lv >= 1 && playerTable.lv <= 11)
             SceneId = SceneId.始龙之地;
         if (playerTable.lv > 11 && playerTable.lv <= 21)
@@ -195,6 +195,30 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
         return SceneId.劫烬火山;
+#else
+        switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
+        {          
+          
+            case SceneId.黄金沙漠:              
+            case SceneId.旷野森林:
+            case SceneId.炎热地狱:
+            case SceneId.无尽大海:
+            case SceneId.青丘之山:
+            case SceneId.神魔战场:        
+            case SceneId.云顶天宫:
+                SceneId = (SceneId)(PlayerPrefs.GetInt("TargetScene", 2) - 1);
+                break;
+            case SceneId.始龙之地:              
+            case SceneId.九黎沼泽:              
+            case SceneId.大荒之地:               
+            case SceneId.劫烬火山:              
+            case SceneId.蓬莱仙岛:              
+            case SceneId.失落天宫:
+                SceneId = (SceneId)PlayerPrefs.GetInt("TargetScene", 2);
+                break;
+        }
+        return SceneId;
+#endif
     }
     void SceneSetting(SceneId sceneId)
     {
@@ -210,8 +234,9 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 CameraCtrl.Instance._cinemachineTargetYaw = PlayerCtrl.Instance.transform.parent.eulerAngles.y - 360;
                 PlayerCtrl.Instance._controller.enabled = true;
                 PlayerCtrl.Instance.isGod = false;
-                PlayerCtrl.Instance.canMove = true;
-                CheckTransDoor(sceneId);//传送门检测
+                PlayerCtrl.Instance.canMove = true;              
+                if (sceneId != SceneId.首页场景)
+                    PlayerPrefs.SetInt("TargetScene", (int)sceneId);
                 switch (sceneId)
                 {
                     case SceneId.始龙之地:
@@ -288,33 +313,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 }
             }
         }        
-    }
-    public void CheckTransDoor(SceneId sceneId)//传送门检测
-    {
-        switch (sceneId)
-        {
-            case SceneId.始龙之地:
-                if (playerTable.lv >= 10)
-                    Messenger.Broadcast("OpenDoor");
-                break;           
-            case SceneId.九黎沼泽:
-                if (playerTable.lv >= 20)
-                    Messenger.Broadcast("OpenDoor");
-                break;           
-            case SceneId.大荒之地:
-                if (playerTable.lv >= 30)
-                    Messenger.Broadcast("OpenDoor");
-                break;
-            case SceneId.劫烬火山:
-                if (playerTable.lv >= 40)
-                    Messenger.Broadcast("OpenDoor");
-                break;
-            case SceneId.蓬莱仙岛:
-                if (playerTable.lv >= 50)
-                    Messenger.Broadcast("OpenDoor");
-                break;
-        }
-    }
+    }    
     public SceneInfo GetSceneInfo()//获取当前场景信息
     {
         return GameObject.FindGameObjectWithTag("Scene").GetComponent<SceneInfo>();

@@ -27,12 +27,13 @@ public class BeeHive : MonoBehaviour
     {
         boxCollider.enabled = false;
         rigidbody.useGravity = true;
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(0.5f);
         boxCollider1.enabled = true;
+        yield return new WaitForSeconds(1.5f);
         Instantiate(Bees).transform.localPosition = transform.localPosition;//·äÈº³ö¶¯
         rigidbody.useGravity = false;      
         Effect.SetActive(false);
-        meshCollider.enabled = false;
+        meshCollider.enabled = false;       
         yield return new WaitForSeconds(58);
         rigidbody.isKinematic = true;
         transform.position = OriPos;

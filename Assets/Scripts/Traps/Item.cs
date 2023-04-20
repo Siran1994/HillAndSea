@@ -8,9 +8,7 @@ public class Item : MonoBehaviour
     public GameObject HideNode;
     public BoxCollider boxCollider;
     public void BeEat()
-    {
-        boxCollider.enabled = false;
-        HideNode.SetActive(false);
+    {      
         StartCoroutine(Receive());     
     }
 

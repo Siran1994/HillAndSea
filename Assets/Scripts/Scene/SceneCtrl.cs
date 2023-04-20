@@ -1,5 +1,4 @@
 using DG.Tweening;
-using System;
 using System.Collections;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -68,6 +67,14 @@ public class SceneCtrl : MonoBehaviour
             Messenger.Broadcast("BossComingEvent");
             ADManager._instance.onEvent("firstGragonAttack");
         }
+        if (lv == 14)
+            Messenger.Broadcast("FogComing");
+        if (lv == 24)
+            Messenger.Broadcast("SandStormComing");
+        if (lv == 33)
+            Messenger.Broadcast("StoneRainComing");
+        if (lv == 38)
+            Messenger.Broadcast("MagamFallComing");
     }
     public void ShowEggComing(int lv)//…Òµ∞Ωµ¡Ÿ
     {
