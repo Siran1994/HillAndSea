@@ -66,22 +66,24 @@ public class MagamDown : MonoBehaviour
 
     IEnumerator SkyStoneDown()
     {     
-        count -= 1;      
-        var go = Instantiate(HandArea);
-        go.transform.position = PlayerCtrl.Instance.transform.position;
-        var targetPos = go.transform.position;
-        go.GetComponentInChildren<Projector>().orthographicSize = 4;
-        Destroy(go, 3f);
-        yield return new WaitForSeconds(3);
-        Destroy(Instantiate(SkyStone, targetPos, Quaternion.identity), 3);
+        count -= 1;
+        CreateStone();      
         yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        Destroy(Instantiate(SkyStone1, targetPos + new Vector3(Random.Range(-10, 10), 0, Random.Range(-10, 10)), Quaternion.identity), 3);
+        CreateStone();
         yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        Destroy(Instantiate(SkyStone1, targetPos + new Vector3(Random.Range(-10, 10), 0, Random.Range(-10, 10)), Quaternion.identity), 3);
-        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));       
-        Destroy(Instantiate(SkyStone1, targetPos + new Vector3(Random.Range(-10, 10), 0, Random.Range(-10, 10)), Quaternion.identity), 3);
+        CreateStone();
         yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
-        Destroy(Instantiate(SkyStone1, targetPos + new Vector3(Random.Range(-10, 10), 0, Random.Range(-10, 10)), Quaternion.identity), 3);
+        CreateStone();
+        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));     
+        CreateStone();
+        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
+        CreateStone();
+        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
+        CreateStone();
+        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
+        CreateStone();
+        yield return new WaitForSeconds(Random.Range(0.5f, 1.8f));
+        CreateStone();
         yield return new WaitForSeconds(rate);
         if (PlayerCtrl.Instance.isDie || count <= 0)
         {
@@ -93,5 +95,20 @@ public class MagamDown : MonoBehaviour
         }
         else
             StartCoroutine(SkyStoneDown());
+    }
+
+
+
+    void CreateStone()//创建指示和陨石
+    {
+        var go = Instantiate(HandArea);
+        go.transform.position = PlayerCtrl.Instance.transform.position + new Vector3(Random.Range(-15, 15), 0, Random.Range(-15, 15));
+        var targetPos = go.transform.position;
+        go.GetComponentInChildren<Projector>().orthographicSize = 4;
+        Destroy(go, 3f);
+        TimeManager.Instance.DelayCallBack(1.5f, delegate
+        {
+            Destroy(Instantiate(SkyStone, targetPos, Quaternion.identity), 3);
+        });
     }
 }

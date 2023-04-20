@@ -43,9 +43,15 @@ public class PlaneMove : MonoBehaviour
                 TmpTrans = OriginPos;
                 transform.DOMove(TmpTrans.position, needTime)
                         .SetEase(Ease.Linear)
-                        .SetDelay(3)
+                        .SetDelay(2)
+                        .OnStart(delegate 
+                        {
+                            PlayerCtrl.Instance.canMove = false;
+                            PlayerCtrl.Instance._animator.Play("Idle_1");
+                        })
                         .OnComplete(delegate
                         {
+                            PlayerCtrl.Instance.canMove = true;
                             isBack = false;
                         });
             }
@@ -54,9 +60,15 @@ public class PlaneMove : MonoBehaviour
                 TmpTrans = TargetPos;
                 transform.DOMove(TmpTrans.position, needTime)
                         .SetEase(Ease.Linear)
-                        .SetDelay(3)
+                        .SetDelay(2)
+                        .OnStart(delegate
+                        {
+                            PlayerCtrl.Instance.canMove = false;
+                            PlayerCtrl.Instance._animator.Play("Idle_1");
+                        })
                         .OnComplete(delegate
                         {
+                            PlayerCtrl.Instance.canMove = true;
                             isBack = true;
                         });
             }           

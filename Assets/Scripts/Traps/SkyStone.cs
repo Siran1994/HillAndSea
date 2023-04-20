@@ -12,7 +12,7 @@ public class SkyStone : MonoBehaviour
                 CameraPlay.EarthQuakeShake(1.2f, 20, 2);
                 GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                 new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward, Quaternion.identity);
-                PlayerCtrl.Instance.UpdatePlayerHp(10000);
+                PlayerCtrl.Instance.UpdatePlayerHp(1500);
                 if (other.GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
                     DataManager.Instance.buffTable.SetBuff(BuffType.ÉÕ×Æ, other.GetComponentInChildren<PlayerModelCtrl>());
             }
