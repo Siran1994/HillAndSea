@@ -9,6 +9,8 @@ public class PlaneMove : MonoBehaviour
     Transform TmpTrans;
     public bool isAuto = true;
     public bool isBack = false;
+
+    public bool isToSky = false;
     private void Start()
     {
         transform.position = OriginPos.position;
@@ -36,6 +38,25 @@ public class PlaneMove : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
+        if (isToSky)
+        {
+            if (LevelMgr.Instance.playerTable.lv >= 60)
+            {
+                TransPlane();
+            }
+            else
+            {
+                TipManager.Instance.ShowMissonTips("等级达到60级,方可启动八卦阵!");
+            }
+        }
+        else
+        {
+            TransPlane();
+        }       
+    }
+
+    void TransPlane()
+    {
         if (isAuto == false)
         {
             if (isBack)
@@ -44,7 +65,7 @@ public class PlaneMove : MonoBehaviour
                 transform.DOMove(TmpTrans.position, needTime)
                         .SetEase(Ease.Linear)
                         .SetDelay(2)
-                        .OnStart(delegate 
+                        .OnStart(delegate
                         {
                             PlayerCtrl.Instance.canMove = false;
                             PlayerCtrl.Instance._animator.Play("Idle_1");
@@ -71,7 +92,7 @@ public class PlaneMove : MonoBehaviour
                             PlayerCtrl.Instance.canMove = true;
                             isBack = true;
                         });
-            }           
+            }
         }
     }
 }

@@ -1,6 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class TreeBossScene : MonoBehaviour
 {
@@ -9,8 +9,7 @@ public class TreeBossScene : MonoBehaviour
     public Camera camera;
     public GameObject TreeBossComing;
     public GameObject TreeBossDieing;
-    public GameObject BossBorn;
-
+    public GameObject BossBorn;    
     private void Start()
     {
         TreeBossComing.SetActive(false);
@@ -22,9 +21,9 @@ public class TreeBossScene : MonoBehaviour
         Messenger.AddListener("BossDie", delegate
          {
              StartCoroutine(BossDie());
-         });
-    }
-
+         });       
+       
+    }   
     IEnumerator BossComing()
     {
         yield return new WaitForSeconds(2);
@@ -42,6 +41,7 @@ public class TreeBossScene : MonoBehaviour
         TreeBossComing.gameObject.SetActive(false);
         TipManager.Instance.SetCanvasAlpha(1);
         BossBorn.gameObject.SetActive(true);
+        PlayerCtrl.Instance.transform.gameObject.GetComponent<NavMeshObstacle>().enabled = false;
     }
     IEnumerator BossDie()
     {
@@ -56,5 +56,6 @@ public class TreeBossScene : MonoBehaviour
         Camera.SetActive(false);
         TreeBossDieing.gameObject.SetActive(false);
         TipManager.Instance.SetCanvasAlpha(1);
+        PlayerCtrl.Instance.transform.gameObject.GetComponent<NavMeshObstacle>().enabled = true;
     }
 }

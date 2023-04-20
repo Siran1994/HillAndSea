@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4526188204649553685}
-  - component: {fileID: 6194841899738238493}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -31,25 +30,6 @@ Transform:
   m_Father: {fileID: 5036489010699623810}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6194841899738238493
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2384131540141368976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SkillArea: 8
-  damageRate: 1.5
-  isDelay: 1
-  delayTime: 0.2
-  isPlayer: 1
-  armorType: 0
-  buffType: 0
 --- !u!1 &2430762850553280657
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,7 +104,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SkillArea: 8
-  damageRate: 0.75
+  damageRate: 6
   isDelay: 1
   delayTime: 0.2
   isPlayer: 1
@@ -83962,7 +83942,6 @@ MonoBehaviour:
   SkillCD: 3
   isFollow: 0
   skillDamages:
-  - {fileID: 6194841899738238493}
   - {fileID: 1320211638938198224}
 --- !u!1 &8399143028713437099
 GameObject:

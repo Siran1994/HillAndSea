@@ -623,7 +623,7 @@ public class EnemyAi : BaseAi
             return;
         if (Random.Range(0, 100) <= 10 && EnemySkill != null)
         {
-            EnemySkill.SetFree();
+            EnemySkill.SetFree();            
             return;
         }           
         SetFreeSkill(1);
@@ -732,7 +732,7 @@ public class EnemyAi : BaseAi
         }
         if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 4)
         {
-            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk)
+            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && currentEnemyInfo.lv <= 30)
             {
                 currentEnemyInfo.enemyAtkType = EnemyAtkType.PassiveAtk;
                 SetEnemyState(AIState.Escape);

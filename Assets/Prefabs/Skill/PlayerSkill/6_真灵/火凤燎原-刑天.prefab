@@ -39318,7 +39318,6 @@ MonoBehaviour:
   isFollow: 0
   skillDamages:
   - {fileID: 9067266246397995823}
-  - {fileID: 5922831536469484389}
 --- !u!1 &285745086842096896
 GameObject:
   m_ObjectHideFlags: 0
@@ -39414,8 +39413,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SkillArea: 10
-  damageRate: 0.75
-  isDelay: 0
+  damageRate: 6
+  isDelay: 1
   delayTime: 0.5
   isPlayer: 1
   armorType: 0
@@ -39429,7 +39428,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9198883185897394577}
-  - component: {fileID: 5922831536469484389}
   m_Layer: 0
   m_Name: SkillArea (1)
   m_TagString: Untagged
@@ -39451,22 +39449,3 @@ Transform:
   m_Father: {fileID: 285745086842096897}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5922831536469484389
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7970052897822471510}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 680fcc9475563ee4898bd89d67f5e0d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SkillArea: 10
-  damageRate: 1
-  isDelay: 1
-  delayTime: 0.5
-  isPlayer: 1
-  armorType: 0
-  buffType: 0
