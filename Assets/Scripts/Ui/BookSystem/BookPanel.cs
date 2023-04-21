@@ -39,8 +39,10 @@ public class BookPanel : MonoBehaviour
     [Header("获取和出战")]
     public Button FightBtn;
     public Button AdGetBtn;
-    public GameObject AdIcon;
+    public Button CoinGetBtn;
+    public GameObject AdIcon,ProgressBg;
     public Text AdGetBtnTxt;
+    public Text CoinGetBtnTxt;
     public Image progress;
     public Text progressTxt;
 
@@ -59,6 +61,7 @@ public class BookPanel : MonoBehaviour
 
     // 第一次教学的时候不弹插屏
     private static bool firstTime = true;
+    
     void Start()
     {
         RedPoint.SetActive(false);
@@ -69,6 +72,33 @@ public class BookPanel : MonoBehaviour
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
             PlayerCtrl.Instance.isGod = false;
         });
+        //金币获取
+        CoinGetBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(28);
+            var price = int.Parse(CoinGetBtnTxt.text);
+            if (LevelMgr.Instance.playerTable.coin >= price && price != 0)
+            {
+                if (currentClipName != null)
+                {
+                    Messenger.Broadcast("UpdateCoin", -int.Parse(CoinGetBtnTxt.text));
+                    DataManager.Instance.eggTable.SetClipCount(currentClipName, 1);
+                    UpdateClipCount();
+                }                
+            }
+            else
+            {
+                TipManager.Instance.ShowPopup("金币不足?", "当前金币不足,是否观看视频解锁当前碎片?", delegate
+                {
+                    VideoManager.getInstance().showVideo(() =>
+                    {
+                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 10);
+                        UpdateClipCount();
+                    });
+                });
+            }
+        });
+
         //视频获取
         AdGetBtn.onClick.AddListener(delegate
         {
@@ -87,6 +117,8 @@ public class BookPanel : MonoBehaviour
 
                     FightBtn.gameObject.SetActive(true);
                     AdGetBtn.gameObject.SetActive(false);
+                    CoinGetBtn.gameObject.SetActive(false);
+                    ProgressBg.gameObject.SetActive(false);
 
                     RoleMask.gameObject.SetActive(false);
                     RoleModel.gameObject.SetActive(true);
@@ -98,7 +130,7 @@ public class BookPanel : MonoBehaviour
                 {
                     VideoManager.getInstance().showVideo(() =>
                     {
-                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 5);
+                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 10);
                         UpdateClipCount();
                     });
                 }
@@ -150,7 +182,8 @@ public class BookPanel : MonoBehaviour
                      SetRoleInfo(TmpmonsterPool, i);
                  }
              }
-             currentClipName = clipName;             
+             currentClipName = clipName;
+             CoinGetBtnTxt.text = ((int)(DataManager.Instance.eggTable.GetClipInfoByName(currentClipName).clipPrice * 1.5f)).ToString();
          });
 
         ShowClipList(0);
@@ -317,6 +350,7 @@ public class BookPanel : MonoBehaviour
                 break;
         }
         ClipBtns[index].isOn = true;
+        CoinGetBtnTxt.text = ((int)(DataManager.Instance.eggTable.GetClipInfoByName(currentClipName).clipPrice * 1.5f)).ToString();
     }
 
     void ShowClips(MonsterPool monsterPool)//展示当前位阶异兽碎片列表
@@ -390,6 +424,7 @@ public class BookPanel : MonoBehaviour
             {
                 AdIcon.gameObject.SetActive(false);
                 AdGetBtnTxt.text = "解锁";
+                CoinGetBtn.gameObject.SetActive(false);                
             }
             else
             {
@@ -399,9 +434,11 @@ public class BookPanel : MonoBehaviour
                 RoleMask.SetNativeSize();
                 AdIcon.gameObject.SetActive(true);
                 AdGetBtnTxt.text = "免费获取";
+                CoinGetBtn.gameObject.SetActive(true);
             }
-            FightBtn.gameObject.SetActive(false);
+            FightBtn.gameObject.SetActive(false);           
             AdGetBtn.gameObject.SetActive(true);
+            ProgressBg.gameObject.SetActive(true);
             progress.fillAmount = (float)clipCount / MaxCount;
             progressTxt.text = clipCount + "/" + MaxCount;
 
@@ -411,7 +448,9 @@ public class BookPanel : MonoBehaviour
             RoleMask.gameObject.SetActive(false);
             RoleModel.gameObject.SetActive(true);
             FightBtn.gameObject.SetActive(true);
+            CoinGetBtn.gameObject.SetActive(false);
             AdGetBtn.gameObject.SetActive(false);
+            ProgressBg.gameObject.SetActive(false);
         }
     }
     void SetArmorType(ArmorType armorType)

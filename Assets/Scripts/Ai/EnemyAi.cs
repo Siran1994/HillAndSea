@@ -781,7 +781,29 @@ public class EnemyAi : BaseAi
                     break;               
             }
         }
-        StartCoroutine(Receive());//定时重生      
+        TimeManager.Instance.DelayCallBack(resetTime, delegate//定时重生  
+        {
+             gameObject.SetActive(true);
+             gameObject.layer = LayerMask.NameToLayer("Enemy");
+             isDying = false;
+             isAttack = false;
+             AICollider.enabled = false;
+             AITrigger.enabled = true;
+             currentEnemyInfo.hp = currentEnemyInfo.maxHp;
+             hpPanel.ShowEnemyInfo(-1f);
+             transform.localScale = Vector3.one * scale;
+             currentEnemyInfo.enemyAtkType = TmpatkType;
+             navMeshAgent.enabled = true;
+             if (dissolve)
+                 dissolve.FadeIn();
+             if (navMeshAgent.isOnNavMesh)
+                 navMeshAgent.isStopped = false;
+             boundSizeY = transform.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh.bounds.size.y * scale;
+             SetEnemyState(AIState.Idle);
+
+         });
+
+        //StartCoroutine(Receive());//定时重生      
     }
     IEnumerator Receive()//重生
     {
