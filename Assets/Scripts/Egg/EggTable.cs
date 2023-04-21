@@ -95,6 +95,23 @@ public class ClipInfo
     [ShowAssetPreview(32, 32)]
     public Sprite clipIcon;//怪物碎片图标
     public QualityType qualityType;//碎片品质
-    public int clipPrice;//碎片价值  
-    public int MaxCount;//解锁数量     
+   // public int clipPrice;//碎片价值  
+    public int MaxCount;//解锁数量  
+    public int GetPrice(MonsterId monsterId)//碎片价值  
+    {
+        int tmp = 0;
+        if ((int)monsterId >= 0 && (int)monsterId <= 4)
+            tmp = 60;
+        if ((int)monsterId >= 5 && (int)monsterId <= 11)
+            tmp = 100;
+        if ((int)monsterId >= 12 && (int)monsterId <= 18)
+            tmp = 160;
+        if ((int)monsterId >= 19 && (int)monsterId <= 25)
+            tmp = 260;
+        if ((int)monsterId >= 26 && (int)monsterId <= 33)
+            tmp = 400;
+        if ((int)monsterId >= 34 && (int)monsterId <= 45)
+            tmp = 520;
+        return tmp;
+    }
 }

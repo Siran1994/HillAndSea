@@ -183,7 +183,8 @@ public class BookPanel : MonoBehaviour
                  }
              }
              currentClipName = clipName;
-             CoinGetBtnTxt.text = ((int)(DataManager.Instance.eggTable.GetClipInfoByName(currentClipName).clipPrice * 1.5f)).ToString();
+             var info = DataManager.Instance.eggTable.GetClipInfoByName(currentClipName);
+             CoinGetBtnTxt.text = ((int)(info.GetPrice(info.monsterId) * 1.5f)).ToString();
          });
 
         ShowClipList(0);
@@ -350,7 +351,8 @@ public class BookPanel : MonoBehaviour
                 break;
         }
         ClipBtns[index].isOn = true;
-        CoinGetBtnTxt.text = ((int)(DataManager.Instance.eggTable.GetClipInfoByName(currentClipName).clipPrice * 1.5f)).ToString();
+        var info = DataManager.Instance.eggTable.GetClipInfoByName(currentClipName);
+        CoinGetBtnTxt.text = ((int)(info.GetPrice(info.monsterId) * 1.5f)).ToString();
     }
 
     void ShowClips(MonsterPool monsterPool)//展示当前位阶异兽碎片列表

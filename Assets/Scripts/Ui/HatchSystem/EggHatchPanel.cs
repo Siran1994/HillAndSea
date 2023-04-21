@@ -106,8 +106,8 @@ public class EggHatchPanel : MonoBehaviour
 
                 if (currentCount > maxCount)
                 {
-                    TotalCoin += (currentCount - maxCount) * DataManager.Instance.eggTable.eggInfos[3].clipInfos[0].clipPrice;
-
+                    var info = DataManager.Instance.eggTable.eggInfos[3].clipInfos[0];
+                    TotalCoin += (currentCount - maxCount) * info.GetPrice(info.monsterId);
                     DataManager.Instance.eggTable.SetClipCount("巨蝎", -(currentCount - maxCount));
                 }
             }
@@ -115,7 +115,8 @@ public class EggHatchPanel : MonoBehaviour
             {
                 collectProgress.fillAmount = 1;
                 collectProgressTxt.text = "当前异兽已解锁!";
-                TotalCoin += getCount * DataManager.Instance.eggTable.eggInfos[3].clipInfos[0].clipPrice;
+                var info = DataManager.Instance.eggTable.eggInfos[3].clipInfos[0];
+                TotalCoin += getCount * info.GetPrice(info.monsterId);
             }
 
             TimeManager.Instance.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
@@ -166,7 +167,8 @@ public class EggHatchPanel : MonoBehaviour
 
                 if (currentCount > maxCount)
                 {
-                    TotalCoin += (currentCount - maxCount) * DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipPrice;
+                    var info = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index];
+                    TotalCoin += (currentCount - maxCount) * info.GetPrice(info.monsterId);
 
                     DataManager.Instance.eggTable.SetClipCount(_clipName, -(currentCount - maxCount));
                 }
@@ -175,7 +177,8 @@ public class EggHatchPanel : MonoBehaviour
             {
                 collectProgress.fillAmount = 1;
                 collectProgressTxt.text = "当前异兽已解锁!";
-                TotalCoin += getCount * DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index].clipPrice;
+                var info = DataManager.Instance.eggTable.eggInfos[eggIndex].clipInfos[index];
+                TotalCoin += getCount * info.GetPrice(info.monsterId); 
             }
 
             TimeManager.Instance.DelayCallBack(1.5f, delegate { RoleInfo.gameObject.SetActive(false); });
