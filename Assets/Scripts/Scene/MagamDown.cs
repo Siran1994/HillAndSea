@@ -14,6 +14,8 @@ public class MagamDown : MonoBehaviour
     public float count;
     [Header("每轮个数")]
     public float stoneCount;
+    [Header("偏移值")]
+    public float offset;
 
     bool isMagamFall = false;
     private void Start()
@@ -89,7 +91,7 @@ public class MagamDown : MonoBehaviour
     void CreateStone()//创建指示和陨石
     {
         var go = Instantiate(HandArea);
-        go.transform.position = PlayerCtrl.Instance.transform.position + new Vector3(Random.Range(-15, 15), 0, Random.Range(-15, 15));
+        go.transform.position = PlayerCtrl.Instance.transform.position + new Vector3(Random.Range(-offset, offset), 0, Random.Range(-offset, offset));
         var targetPos = go.transform.position;
         go.GetComponentInChildren<Projector>().orthographicSize = 4;
         Destroy(go, 3f);

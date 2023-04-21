@@ -29,11 +29,7 @@ public class ItemPanel : MonoBehaviour
                     case ItemType.血龙果:
                         tmpItem.boxCollider.enabled = false;
                         tmpItem.HideNode.SetActive(false);
-                        AddHp(200);
-                        PlayerPrefs.SetInt("EatXLG", PlayerPrefs.GetInt("EatXLG", 0) + 1);
-                        if (PlayerPrefs.GetInt("EatXLG", 0) >= 3)
-                            //血龙果任务
-                            TaskSystem.Instance.CheckTask(1001, 1);
+                        AddHp(200);                       
                         break;
                     case ItemType.玉蜂涎:
                         AddExp(1000);

@@ -1994,7 +1994,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HudTip: {fileID: 2545009799429356902}
-  taskPosType: 14
+  taskPosType: 13
 --- !u!4 &2095280623028854689
 Transform:
   m_ObjectHideFlags: 0
@@ -7145,7 +7145,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 10
   enemyBorn:
-  - enemyType: 39
+  - enemyType: 42
     maxCount: 1
     count: 0
 --- !u!4 &2557088416517382891
@@ -7704,6 +7704,10 @@ PrefabInstance:
       propertyPath: SceneId
       value: 14
       objectReference: {fileID: 0}
+    - target: {fileID: 4227486049233361347, guid: 68c3713ce17cb8c47bdf74bae30cdc3d, type: 3}
+      propertyPath: taskPosType
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 5101100327772117669, guid: 68c3713ce17cb8c47bdf74bae30cdc3d, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -8133,7 +8137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HudTip: {fileID: 8318607609039049679}
-  taskPosType: 14
+  taskPosType: 13
 --- !u!4 &3428573511844864773
 Transform:
   m_ObjectHideFlags: 0
@@ -8478,7 +8482,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HudTip: {fileID: 3638246535642550813}
-  taskPosType: 14
+  taskPosType: 13
 --- !u!95 &3747649343730078738
 Animator:
   serializedVersion: 3
@@ -9133,25 +9137,25 @@ MonoBehaviour:
   sceneId: 13
   enemyInfos:
   - enemyType: 51
-    armorType: 0
+    armorType: 1
     enemyAtkType: 1
-    lv: 61
-    hp: 43000
-    maxHp: 43000
-    atkValue: 7000
-    exp: 6000
+    lv: 67
+    hp: 380000
+    maxHp: 380000
+    atkValue: 12900
+    exp: 400000
     territorialLimits: 35
     safeDistance: 25
     atkDis: 600
     prefab: {fileID: 4605688811523461466, guid: 40b9139f91e23c343bd47979a2e812f3, type: 3}
   - enemyType: 41
-    armorType: 0
+    armorType: 2
     enemyAtkType: 1
     lv: 62
-    hp: 45000
-    maxHp: 45000
-    atkValue: 7000
-    exp: 7000
+    hp: 302500
+    maxHp: 302500
+    atkValue: 11300
+    exp: 250000
     territorialLimits: 35
     safeDistance: 25
     atkDis: 400
@@ -9160,22 +9164,22 @@ MonoBehaviour:
     armorType: 0
     enemyAtkType: 1
     lv: 63
-    hp: 46000
-    maxHp: 46000
+    hp: 285000
+    maxHp: 285000
     atkValue: 7500
-    exp: 8000
+    exp: 340000
     territorialLimits: 35
     safeDistance: 25
     atkDis: 450
     prefab: {fileID: 8346564319183880368, guid: db5618a5807f3b140b3b2029978c03dd, type: 3}
   - enemyType: 44
-    armorType: 0
+    armorType: 1
     enemyAtkType: 1
     lv: 64
-    hp: 47000
-    maxHp: 47000
-    atkValue: 8000
-    exp: 9000
+    hp: 320000
+    maxHp: 320000
+    atkValue: 8500
+    exp: 370000
     territorialLimits: 35
     safeDistance: 25
     atkDis: 450
@@ -9183,11 +9187,11 @@ MonoBehaviour:
   - enemyType: 52
     armorType: 0
     enemyAtkType: 1
-    lv: 65
-    hp: 60000
-    maxHp: 60000
-    atkValue: 8000
-    exp: 10000
+    lv: 70
+    hp: 350000
+    maxHp: 350000
+    atkValue: 12500
+    exp: 400000
     territorialLimits: 38
     safeDistance: 28
     atkDis: 350
@@ -9195,11 +9199,11 @@ MonoBehaviour:
   - enemyType: 53
     armorType: 2
     enemyAtkType: 1
-    lv: 66
-    hp: 60000
-    maxHp: 60000
-    atkValue: 8000
-    exp: 11000
+    lv: 70
+    hp: 350000
+    maxHp: 350000
+    atkValue: 12500
+    exp: 400000
     territorialLimits: 38
     safeDistance: 29
     atkDis: 350
@@ -9207,11 +9211,11 @@ MonoBehaviour:
   - enemyType: 54
     armorType: 3
     enemyAtkType: 1
-    lv: 67
-    hp: 60000
-    maxHp: 60000
-    atkValue: 8000
-    exp: 12000
+    lv: 70
+    hp: 350000
+    maxHp: 350000
+    atkValue: 12500
+    exp: 400000
     territorialLimits: 40
     safeDistance: 30
     atkDis: 350
@@ -9219,35 +9223,35 @@ MonoBehaviour:
   - enemyType: 55
     armorType: 1
     enemyAtkType: 1
-    lv: 68
-    hp: 60000
-    maxHp: 60000
-    atkValue: 8000
-    exp: 13000
+    lv: 70
+    hp: 350000
+    maxHp: 350000
+    atkValue: 12500
+    exp: 400000
     territorialLimits: 40
     safeDistance: 30
     atkDis: 350
     prefab: {fileID: 5566065507261535125, guid: 476cacff74a7b2147a4febe223e2e303, type: 3}
   - enemyType: 56
-    armorType: 4
+    armorType: 0
     enemyAtkType: 1
-    lv: 68
-    hp: 60000
-    maxHp: 60000
-    atkValue: 8000
-    exp: 13000
+    lv: 60
+    hp: 255000
+    maxHp: 255000
+    atkValue: 8400
+    exp: 280000
     territorialLimits: 40
     safeDistance: 30
     atkDis: 350
     prefab: {fileID: 92652214669601388, guid: a4b178e7a073b1940ab0b4002cdb6ee0, type: 3}
   - enemyType: 57
-    armorType: 4
+    armorType: 1
     enemyAtkType: 1
-    lv: 68
-    hp: 60000
-    maxHp: 60000
-    atkValue: 9000
-    exp: 13000
+    lv: 64
+    hp: 330000
+    maxHp: 330000
+    atkValue: 10500
+    exp: 320000
     territorialLimits: 40
     safeDistance: 30
     atkDis: 450
@@ -9255,47 +9259,47 @@ MonoBehaviour:
   - enemyType: 49
     armorType: 4
     enemyAtkType: 1
-    lv: 68
-    hp: 60000
-    maxHp: 60000
-    atkValue: 9000
-    exp: 13000
+    lv: 66
+    hp: 220000
+    maxHp: 220000
+    atkValue: 10400
+    exp: 350000
     territorialLimits: 40
     safeDistance: 30
     atkDis: 350
     prefab: {fileID: 4760517142235589794, guid: 5b7da6eaca299a64f984d881fcb00759, type: 3}
   - enemyType: 45
-    armorType: 1
+    armorType: 4
     enemyAtkType: 1
-    lv: 68
-    hp: 60000
-    maxHp: 60000
-    atkValue: 9000
-    exp: 13000
+    lv: 64
+    hp: 280000
+    maxHp: 280000
+    atkValue: 10000
+    exp: 280000
     territorialLimits: 40
     safeDistance: 30
     atkDis: 400
     prefab: {fileID: 6836929096050177988, guid: fd96c0ccfd7741d45b161e42364e9f27, type: 3}
-  - enemyType: 39
-    armorType: 4
+  - enemyType: 42
+    armorType: 2
     enemyAtkType: 1
     lv: 68
-    hp: 60000
-    maxHp: 60000
-    atkValue: 9000
-    exp: 13000
+    hp: 320000
+    maxHp: 320000
+    atkValue: 11400
+    exp: 350000
     territorialLimits: 40
     safeDistance: 30
-    atkDis: 350
-    prefab: {fileID: 5139471181999574666, guid: 7897174ef7c9880439e0f1d4f44e7a2b, type: 3}
+    atkDis: 400
+    prefab: {fileID: 4262844119965490463, guid: b2c3e9521aa8a3744ae576c6991d8c00, type: 3}
   - enemyType: 40
     armorType: 1
     enemyAtkType: 1
     lv: 68
-    hp: 60000
-    maxHp: 60000
-    atkValue: 9000
-    exp: 13000
+    hp: 320000
+    maxHp: 320000
+    atkValue: 11400
+    exp: 350000
     territorialLimits: 40
     safeDistance: 30
     atkDis: 400
@@ -32165,7 +32169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HudTip: {fileID: 6268721842635045219}
-  taskPosType: 14
+  taskPosType: 13
 --- !u!1 &5267082740190750599
 GameObject:
   m_ObjectHideFlags: 0

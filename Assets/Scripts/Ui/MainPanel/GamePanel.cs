@@ -293,23 +293,23 @@ public class GamePanel : MonoBehaviour
         {            
             case StateType.猛兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1003, 3);
+                TaskSystem.Instance.CheckTask(1002, 2);
                 break;
             case StateType.荒兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1007, 7);
+                TaskSystem.Instance.CheckTask(1006, 6);
                 break;
             case StateType.幻兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1010, 10);
+                TaskSystem.Instance.CheckTask(1009, 9);
                 break;
             case StateType.神兽:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1013, 13);
+                TaskSystem.Instance.CheckTask(1012, 12);
                 break;
             case StateType.真灵:
                 //进阶任务
-                TaskSystem.Instance.CheckTask(1016, 16);
+                TaskSystem.Instance.CheckTask(1015, 15);
                 break;            
         }
     }   

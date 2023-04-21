@@ -49,7 +49,7 @@ public class GDEnemyBorn : MonoBehaviour
         {
             EnemyBorn();
             disposable = Observable.Interval(TimeSpan.FromSeconds(15))//Ã¿¸ô15ÃëË¢Ò»Ö»¹Ö
-                .Where(_ => GDModeUi.Instance.bossComing == false)
+                .Where(_ => GDModeUi.Instance.SurplusCount > 1)
                 .Subscribe(delegate
                 {
                     EnemyBorn();

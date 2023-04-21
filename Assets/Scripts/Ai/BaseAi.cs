@@ -157,22 +157,22 @@ public class BaseAi : MonoBehaviour
             case EnemyType.巨蝎:
                 PlayerPrefs.SetInt("ScoIsDead", 1);
                 //打败Boss任务
-                TaskSystem.Instance.CheckTask(1004, 4);
+                TaskSystem.Instance.CheckTask(1003, 3);
                 break;
             case EnemyType.血猿:
                 PlayerPrefs.SetInt("ApeIsDead", 1);
                 //打败Boss任务
-                TaskSystem.Instance.CheckTask(1008, 8);
+                TaskSystem.Instance.CheckTask(1007, 7);
                 break;
             case EnemyType.火龙:
                 PlayerPrefs.SetInt("DarIsDead", 1);
                 //打败Boss任务
-                TaskSystem.Instance.CheckTask(1011, 11);
+                TaskSystem.Instance.CheckTask(1010, 10);
                 break;
             case EnemyType.巨鲲:
                 PlayerPrefs.SetInt("KunIsDead", 1);
                 //打败Boss任务
-                TaskSystem.Instance.CheckTask(1014, 14);
+                TaskSystem.Instance.CheckTask(1013, 13);
                 break;
             case EnemyType.九尾:
                 PlayerPrefs.SetInt("FoxIsDead", 1);
@@ -182,12 +182,12 @@ public class BaseAi : MonoBehaviour
             case EnemyType.刑天:
                 PlayerPrefs.SetInt("SkyHitIsDead", 1);
                 //打败Boss任务
-                TaskSystem.Instance.CheckTask(1019, 19);
+                TaskSystem.Instance.CheckTask(1016, 16);
                 break;
             case EnemyType.人参果树精:
                 PlayerPrefs.SetInt("TreeBossIsDead", 1);
                 //打败Boss任务
-                TaskSystem.Instance.CheckTask(1022, 22);
+                TaskSystem.Instance.CheckTask(1021, 21);
                 break;
         }
     }   

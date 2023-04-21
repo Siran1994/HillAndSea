@@ -146,25 +146,25 @@ public class TaskSystem : MonoBehaviour
     {
         switch (TaskId)
         {
-            case 1002: //10
+            case 1001: //10
                 if (lv >= 10)
-                    CheckTask(TaskId, 2);
+                    CheckTask(TaskId, 1);
                 break;
-            case 1006://20
+            case 1005://20
                 if (lv >= 20)
-                    CheckTask(TaskId, 6);
+                    CheckTask(TaskId, 5);
                 break;
-            case 1009://30
+            case 1008://30
                 if (lv >= 30)
-                    CheckTask(TaskId, 9);
+                    CheckTask(TaskId, 8);
                 break;
-            case 1012://40
+            case 1011://40
                 if (lv >= 40)
-                    CheckTask(TaskId, 12);
+                    CheckTask(TaskId, 11);
                 break;
-            case 1015://50
+            case 1014://50
                 if (lv >= 50)
-                    CheckTask(TaskId, 15);
+                    CheckTask(TaskId, 14);
                 break;
             case 1018://60
                 if (lv >= 60)
@@ -175,15 +175,15 @@ public class TaskSystem : MonoBehaviour
     public void LvTaskCheck(int lv)//等级任务检测
     {
         if (lv >= 10 && lv < 20)
-            CheckTask(1002, 2);
+            CheckTask(1001, 1);
         if (lv >= 20 && lv < 30)
-            CheckTask(1006, 6);
+            CheckTask(1005, 5);
         if (lv >= 30 && lv < 40)
-            CheckTask(1009, 9);
+            CheckTask(1008, 8);
         if (lv >= 40 && lv < 50)
-            CheckTask(1012, 12);
+            CheckTask(1011, 11);
         if (lv >= 50 && lv < 60)
-            CheckTask(1015, 15);
+            CheckTask(1014, 14);
         if (lv >= 60)
             CheckTask(1018, 18);
     }
@@ -192,30 +192,30 @@ public class TaskSystem : MonoBehaviour
     {
         switch (TaskId)
         {
-            case 1003:
+            case 1002:
                 if (LevelMgr.Instance.playerTable.stateType >= StateType.猛兽)
                     //进阶任务
-                    CheckTask(1003, 3);
+                    CheckTask(1002, 2);
                 break;
-            case 1007:
+            case 1006:
                 if (LevelMgr.Instance.playerTable.stateType >= StateType.荒兽)
                     //进阶任务
-                    CheckTask(1007, 7);
+                    CheckTask(1006, 6);
                 break;
-            case 1010:
+            case 1009:
                 if (LevelMgr.Instance.playerTable.stateType >= StateType.幻兽)
                     //进阶任务
-                    CheckTask(1010, 10);
+                    CheckTask(1009, 9);
                 break;
-            case 1013:
+            case 1012:
                 if (LevelMgr.Instance.playerTable.stateType >= StateType.神兽)
                     //进阶任务
-                    CheckTask(1013, 13);
+                    CheckTask(1012, 12);
                 break;
-            case 1016:
+            case 1015:
                 if (LevelMgr.Instance.playerTable.stateType >= StateType.真灵)
                     //进阶任务
-                    CheckTask(1016, 16);
+                    CheckTask(1015, 15);
                 break;
         }
     }
@@ -224,40 +224,40 @@ public class TaskSystem : MonoBehaviour
     {
         switch(TaskId)
         {
-            case 1004:
+            case 1003:
                 if (PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1004, 4);
+                    CheckTask(1003, 3);
                 break;
-            case 1008:
+            case 1007:
                 if (PlayerPrefs.GetInt("ApeIsDead", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1008, 8);
+                    CheckTask(1007, 7);
                 break;
-            case 1011:
+            case 1010:
                 if (PlayerPrefs.GetInt("DarIsDead", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1011, 11);
+                    CheckTask(1010, 10);
                 break;
-            case 1014:
+            case 1013:
                 if (PlayerPrefs.GetInt("KunIsDead", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1014, 14);
+                    CheckTask(1013, 13);
                 break;
             case 1017:
                 if (PlayerPrefs.GetInt("FoxIsDead", 0) == 1)
                     //打败Boss任务
                     CheckTask(1017, 17);
                 break;
-            case 1019:
+            case 1016:
                 if (PlayerPrefs.GetInt("SkyHitDie", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1019, 19);
+                    CheckTask(1016, 16);
                 break;
-            case 1022:
+            case 1021:
                 if (PlayerPrefs.GetInt("TreeBossIsDead", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1022, 22);
+                    CheckTask(1021, 21);
                 break;
         }
     }
