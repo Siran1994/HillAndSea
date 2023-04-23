@@ -28,7 +28,8 @@ public class EnemyAi : BaseAi
     }
 
     private void Start()
-    {        
+    {
+        isDes = false;
         meshRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
         Messenger.AddListener("BossComing", delegate
         {
@@ -783,6 +784,8 @@ public class EnemyAi : BaseAi
         }
         TimeManager.Instance.DelayCallBack(resetTime, delegate//定时重生  
         {
+            if (isDes)
+                return;
              gameObject.SetActive(true);
              gameObject.layer = LayerMask.NameToLayer("Enemy");
              isDying = false;
@@ -804,6 +807,11 @@ public class EnemyAi : BaseAi
          });
 
         //StartCoroutine(Receive());//定时重生      
+    }
+    bool isDes = false;
+    private void OnDestroy()
+    {
+        isDes = true;
     }
     IEnumerator Receive()//重生
     {

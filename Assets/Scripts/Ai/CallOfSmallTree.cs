@@ -51,6 +51,6 @@ public class CallOfSmallTree : MonoBehaviour
                 break;
         }       
         Count += 1;
-        Debug.Log("当前树精数量" + Count);
+        //Debug.Log("当前树精数量" + Count);
     }   
 }

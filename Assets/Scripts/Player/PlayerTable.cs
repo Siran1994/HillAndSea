@@ -157,7 +157,7 @@ public class PlayerTable : ScriptableObject
         if (PlayerPrefs.GetInt("isHaveRole", 0) == 0)//创建角色前初始化玩家数据
         {
 #if UNITY_EDITOR
-            lv = 60;            
+            lv = 99;            
 #else
           lv = 1;             
 #endif
@@ -299,7 +299,7 @@ public class PlayerTable : ScriptableObject
         {
             TextAsset ExpText = DataManager.Instance.lvUpDataTable.ExpTable;//经验值表
             TextAsset textAsset = DataManager.Instance.lvUpDataTable.GetData(monsterId).Lvdata;//怪物属性表
-            Debug.Log("读表怪物ID是: " + monsterId);
+           // Debug.Log("读表怪物ID是: " + monsterId);
             string[] lines1 = ExpText.text.Split('\n');
             string[] lines2 = textAsset.text.Split('\n');
             var datas = lines2[lv - 1].Split(',');
