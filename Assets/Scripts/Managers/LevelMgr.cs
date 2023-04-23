@@ -130,7 +130,8 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 loadingPanel.NorLoad.SetActive(true);
                 loadingPanel.GdLoad.SetActive(false);
                 loadingPanel.progress.fillAmount = 0;
-                loadingPanel.BgImg.sprite = loadingPanel.Bgs[0];
+                //loadingPanel.BgImg.sprite = loadingPanel.Bgs[0];
+                loadingPanel.SetCurrentBg(sceneId);//设置当前场景背景图
                 while (!asyncOperation.isDone)
                 {
                     loadingPanel.progress.fillAmount = asyncOperation.progress;
@@ -194,7 +195,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.蓬莱仙岛;
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId.蓬莱仙岛;
+        return SceneId.始龙之地;
 #else
         switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
         {          

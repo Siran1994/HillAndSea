@@ -101,7 +101,7 @@ public class SettingPanel : MonoBehaviour
         Sensitive.value = PlayerPrefs.GetFloat("Sensitive", 3);
         Distance.value = PlayerPrefs.GetFloat("Distance", LevelMgr.Instance.playerTable.cameraDis);
         Hight.value = PlayerPrefs.GetFloat("Hight", LevelMgr.Instance.playerTable.cameraHight);
-        View.value = PlayerPrefs.GetFloat("View", 500);
+        View.value = PlayerPrefs.GetFloat("View", DataManager.Instance.CameraDis);
         if (SceneManager.GetActiveScene().buildIndex != 1)
         {
             HomeBtn.gameObject.SetActive(true);

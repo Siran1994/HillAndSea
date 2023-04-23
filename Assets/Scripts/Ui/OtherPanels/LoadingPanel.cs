@@ -1,4 +1,5 @@
 using DG.Tweening;
+using NaughtyAttributes;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -7,26 +8,72 @@ using Random = UnityEngine.Random;
 public class LoadingPanel : MonoBehaviour
 {
     public Image BgImg;
+    [Header("背景图")]
+    [ShowAssetPreview(64, 64)]
     public Sprite[] Bgs;
+    [Header("提示语")]
+    public string[] Tips;
 
-    public GameObject NorLoad;
-    public Text title;
+    public GameObject NorLoad;   
     public Text tip;
     public Text info;
     public Text speedTxt;
     public Image progress;
-
     public GameObject GdLoad;
     public Text Desc;
     public Text Count;
     public Transform PlayerHeadIconList;
     public Sprite[] HeadPortrait;
-    public Image[] HeadPortraitImgs;
+    public Image[] HeadPortraitImgs;  
 
-    [Header("背景故事")]
-    public string[] Stories;
-    [Header("提示语")]
-    public string[] Tips;
+    public void SetCurrentBg(SceneId sceneId)
+    {
+        switch (sceneId)
+        {
+            case SceneId.首页场景:
+                BgImg.sprite = Bgs[1];
+                break;
+            case SceneId.始龙之地:
+                BgImg.sprite = Bgs[Random.Range(2, 4)];
+                break;
+            case SceneId.黄金沙漠:
+                BgImg.sprite = Bgs[1];
+                break;
+            case SceneId.九黎沼泽:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.旷野森林:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.大荒之地:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.炎热地狱:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.劫烬火山:
+                BgImg.sprite = Bgs[5];
+                break;
+            case SceneId.无尽大海:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.蓬莱仙岛:
+                BgImg.sprite = Bgs[4];
+                break;
+            case SceneId.青丘之山:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.神魔战场:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.失落天宫:
+                BgImg.sprite = Bgs[2];
+                break;
+            case SceneId.云顶天宫:
+                BgImg.sprite = Bgs[2];
+                break;            
+        }
+    }
 
     private void Start()
     {
@@ -35,8 +82,7 @@ public class LoadingPanel : MonoBehaviour
     }
     private void OnEnable()
     {       
-        progress.fillAmount = 0;
-        title.text = Stories[Random.Range(0, Stories.Length)];
+        progress.fillAmount = 0;       
         tip.text = "Tips:" + Tips[Random.Range(0, Tips.Length)];
     }
     //吃鸡加载   
@@ -48,7 +94,7 @@ public class LoadingPanel : MonoBehaviour
         gameObject.SetActive(true);
         NorLoad.SetActive(false);
         GdLoad.SetActive(true);
-        BgImg.sprite = Bgs[1];
+        BgImg.sprite = Bgs[0];
         HeadPortraitImgs.SortRandom();
         for (int i = 0; i < HeadPortraitImgs.Length; i++)
         {
