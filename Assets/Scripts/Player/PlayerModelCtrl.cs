@@ -96,7 +96,8 @@ public class PlayerModelCtrl : MonoBehaviour
                             {
                                 isIn = false;
                                 isCanEat = false;
-                                Messenger.Broadcast("UpdatePlayerExp", (int)(LevelMgr.Instance.playerTable.lv * 80 * Random.Range(0.8f, 1.2f)));
+                                var ExpReward = LevelMgr.Instance.playerTable.maxExp * 0.45f;
+                                Messenger.Broadcast("UpdatePlayerExp", (int)ExpReward);
                             });
                             DropManager.Instance.EggDropOut(colliders[0].gameObject.transform.position, DataManager.Instance.EggrateList);//µ∞µÙ¬‰œµÕ≥   
                             break;

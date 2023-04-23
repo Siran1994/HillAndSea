@@ -206,7 +206,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             case SceneId.青丘之山:
             case SceneId.神魔战场:        
             case SceneId.云顶天宫:
-                SceneId = (SceneId)(PlayerPrefs.GetInt("TargetScene", 2) - 1);
+                if ((SceneId)PlayerPrefs.GetInt("TargetScene") == SceneId.神魔战场)
+                    SceneId = SceneId.蓬莱仙岛;
+                else
+                    SceneId = (SceneId)(PlayerPrefs.GetInt("TargetScene", 2) - 1);
                 break;
             case SceneId.始龙之地:              
             case SceneId.九黎沼泽:              

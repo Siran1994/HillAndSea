@@ -49,7 +49,6 @@ public class EggHatchPanel : MonoBehaviour
             }               
         });
     }
-
     void Init()
     {
         Tips.gameObject.SetActive(false);
@@ -226,7 +225,6 @@ public class EggHatchPanel : MonoBehaviour
                 break;
         }
     }
-
     void ShowClipList()//展示获得的碎片列表
     {
         RoleClipList.gameObject.SetActive(true);
@@ -240,5 +238,4 @@ public class EggHatchPanel : MonoBehaviour
         }
         TmpClipList.Clear();       
     }
-
 }

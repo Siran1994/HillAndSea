@@ -9,13 +9,16 @@ public class PlaneMove : MonoBehaviour
     Transform TmpTrans;
     public bool isAuto = true;
     public bool isBack = false;
-
+    [HideInInspector]
+    public GameObject Door;
     public bool isToSky = false;
     private void Start()
     {
         transform.position = OriginPos.position;
         if (isAuto)
             Move();
+        if (Door)
+            Door.SetActive(false);
     }
 
     private void Move()
@@ -64,7 +67,7 @@ public class PlaneMove : MonoBehaviour
                 TmpTrans = OriginPos;
                 transform.DOMove(TmpTrans.position, needTime)
                         .SetEase(Ease.Linear)
-                        .SetDelay(2)
+                        .SetDelay(2f)
                         .OnStart(delegate
                         {
                             PlayerCtrl.Instance.canMove = false;
@@ -74,6 +77,8 @@ public class PlaneMove : MonoBehaviour
                         {
                             PlayerCtrl.Instance.canMove = true;
                             isBack = false;
+                            if (Door)
+                                Door.SetActive(false);
                         });
             }
             else
@@ -81,7 +86,7 @@ public class PlaneMove : MonoBehaviour
                 TmpTrans = TargetPos;
                 transform.DOMove(TmpTrans.position, needTime)
                         .SetEase(Ease.Linear)
-                        .SetDelay(2)
+                        .SetDelay(2f)
                         .OnStart(delegate
                         {
                             PlayerCtrl.Instance.canMove = false;
@@ -91,6 +96,8 @@ public class PlaneMove : MonoBehaviour
                         {
                             PlayerCtrl.Instance.canMove = true;
                             isBack = true;
+                            if (Door)
+                                Door.SetActive(true);
                         });
             }
         }

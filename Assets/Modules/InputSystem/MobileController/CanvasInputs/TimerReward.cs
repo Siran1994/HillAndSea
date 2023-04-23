@@ -150,7 +150,8 @@ public class TimerReward : MonoBehaviour
     }
     void UpdateRewardList()
     {
-        ExpText.text = (LevelMgr.Instance.playerTable.lv * 80).ToString();
+        //ExpText.text = (LevelMgr.Instance.playerTable.lv * 80).ToString();
+        ExpText.text = ((int)(LevelMgr.Instance.playerTable.maxExp * 0.4f)).ToString();
         CoinText.text = (LevelMgr.Instance.playerTable.lv * 90).ToString();
 
         if (LevelMgr.Instance.playerTable.lv >= 1 && LevelMgr.Instance.playerTable.lv <= 10)
@@ -184,7 +185,8 @@ public class TimerReward : MonoBehaviour
             EggText.text = "结晶蛋";
         }
 
-        AdExpText.text = (LevelMgr.Instance.playerTable.lv * 170).ToString();
+        //AdExpText.text = (LevelMgr.Instance.playerTable.lv * 170).ToString();
+        AdExpText.text = ((int)(LevelMgr.Instance.playerTable.maxExp * 0.6f)).ToString();
         AdCoinText.text = (LevelMgr.Instance.playerTable.lv * 180).ToString();
     }
 }
