@@ -70,6 +70,16 @@ public class GamePanel : MonoBehaviour
         expProgress.fillAmount = (float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp;
         expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
             + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+
+        //攻击公式                                          //怪物独立属性                                        //卡牌属性  //怪物固定属性
+        LevelMgr.Instance.playerTable.atkValue = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).atk + PropData.addAtk + 0;
+
+        //防御公式                                         //怪物独立属性                                        //卡牌属性
+        LevelMgr.Instance.playerTable.def = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).def + PropData.addDef + 0;
+
+        //血量上限公式                                     //怪物独立属性                                          //卡牌属性
+        LevelMgr.Instance.playerTable.maxHp = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).hp + PropData.addHpMax + 0;
+
         //战力公式
         powerText.text = "战力 " + (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f + LevelMgr.Instance.playerTable.atkValue * 0.9f + LevelMgr.Instance.playerTable.def * 1);
         if (PlayerPrefs.GetInt("OriPower", 0) != PlayerPrefs.GetInt("TarPower", 0))

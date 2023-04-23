@@ -9,15 +9,15 @@ public class FogComing : MonoBehaviour
     {
         if (LevelMgr.Instance.playerTable.lv > 14)
             InvokeRepeating("PoisonFogComing", 120, 120);
-        else
-            Messenger.AddListener("FogComing", delegate { InvokeRepeating("PoisonFogComing", 0, 120); });
+        Messenger.AddListener("FogComing", delegate { InvokeRepeating("PoisonFogComing", 0, 120); });
+
     }   
     private void OnDestroy()
     {
         if (LevelMgr.Instance.playerTable.lv > 14)
             CancelInvoke("PoisonFogComing");
-        else
-            Messenger.RemoveListener("FogComing", delegate { InvokeRepeating("PoisonFogComing", 0, 120); });
+        Messenger.RemoveListener("FogComing", delegate { InvokeRepeating("PoisonFogComing", 0, 120); });
+
     }
 
     void PoisonFogComing()

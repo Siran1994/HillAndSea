@@ -141,13 +141,7 @@ public class EnemyAi : BaseAi
             currentEnemyInfo.exp = (int)exp;
             scale = 1.5f;
             eggIndex = enemyInfo.EggIndex;
-        }
-        //ÃÏπ¨Àƒ…Ò ﬁ
-        if (IsFourBeast(currentEnemyInfo.enemyType))
-        {
-            currentEnemyInfo.hp = 100000;
-            currentEnemyInfo.maxHp = currentEnemyInfo.hp;
-        }
+        }       
 
         hpPanel.InitData(currentEnemyInfo.lv, currentEnemyInfo.enemyType.ToString());
         isDying = false;       

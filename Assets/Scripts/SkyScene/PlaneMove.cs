@@ -43,13 +43,13 @@ public class PlaneMove : MonoBehaviour
     {
         if (isToSky)
         {
-            if (LevelMgr.Instance.playerTable.lv >= 60)
+            if (LevelMgr.Instance.playerTable.lv >= 50)
             {
                 TransPlane();
             }
             else
             {
-                TipManager.Instance.ShowMissonTips("等级达到60级,方可启动八卦阵!");
+                TipManager.Instance.ShowMissonTips("等级达到50级,方可启动八卦阵!");
             }
         }
         else

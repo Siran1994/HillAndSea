@@ -24,16 +24,14 @@ public class MagamDown : MonoBehaviour
 
         if (LevelMgr.Instance.playerTable.lv > 33)
             InvokeRepeating("StoneRain", 120, 120);
-        else
-            Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
+        Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
         Messenger.AddListener("MagamFallComing", delegate { StartCoroutine(MagamFallDown()); });
     }
     private void OnDestroy()
     {
         if (LevelMgr.Instance.playerTable.lv > 33)
             CancelInvoke("StoneRain");
-        else
-            Messenger.RemoveListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
+        Messenger.RemoveListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
         Messenger.RemoveListener("MagamFallComing", delegate { StartCoroutine(MagamFallDown()); });
     }
 #if UNITY_EDITOR

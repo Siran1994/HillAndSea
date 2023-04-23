@@ -40,37 +40,37 @@ public class LoadingPanel : MonoBehaviour
                 BgImg.sprite = Bgs[1];
                 break;
             case SceneId.九黎沼泽:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[7];
                 break;
             case SceneId.旷野森林:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[1];
                 break;
             case SceneId.大荒之地:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[6];
                 break;
             case SceneId.炎热地狱:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[1];
                 break;
             case SceneId.劫烬火山:
                 BgImg.sprite = Bgs[5];
                 break;
             case SceneId.无尽大海:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[1];
                 break;
             case SceneId.蓬莱仙岛:
                 BgImg.sprite = Bgs[4];
                 break;
             case SceneId.青丘之山:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[1];
                 break;
             case SceneId.神魔战场:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[1];
                 break;
             case SceneId.失落天宫:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[1];
                 break;
             case SceneId.云顶天宫:
-                BgImg.sprite = Bgs[2];
+                BgImg.sprite = Bgs[1];
                 break;            
         }
     }
