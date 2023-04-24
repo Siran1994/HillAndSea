@@ -134,8 +134,8 @@ public class BossRewardPanel : MonoBehaviour
                 NumFlyAni(0, 500, CoinTxt);
 
                 Item2.gameObject.SetActive(false);
-                ExpTxt.text = "1000";
-                NumFlyAni(0, 1000, ExpTxt);
+                ExpTxt.text = "0";
+                NumFlyAni(0, 0, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[0];
                 Item3Name.text = "»€—“µ∞";

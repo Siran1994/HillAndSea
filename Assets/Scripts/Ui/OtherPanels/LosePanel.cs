@@ -17,8 +17,17 @@ public class LosePanel : MonoBehaviour
             Debug.Log("死亡时等级: " + LevelMgr.Instance.playerTable.lv);
 
             // DeadPunishment(LevelMgr.Instance.playerTable.lv);   
-            Messenger.Broadcast("UpdateCoin", -(int)(LevelMgr.Instance.playerTable.coin * 0.5f));
-
+            if (LevelMgr.Instance.playerTable.coin <= 0)
+            {
+                TipManager.Instance.ShowPopup("金币不足?", "是否观看视频原地满血复活?", delegate
+                {
+                    Revive();
+                });
+            }
+            else
+            {
+                Messenger.Broadcast("UpdateCoin", -(int)(LevelMgr.Instance.playerTable.coin * 0.5f));
+            }
             gameObject.SetActive(false);
             if (GameManager.Instance.isGodWarMode)
                 DataManager.Instance.Hp = DataManager.Instance.MaxHp;
