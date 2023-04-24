@@ -26,14 +26,7 @@ public class MagamDown : MonoBehaviour
             InvokeRepeating("StoneRain", 120, 120);
         Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
         Messenger.AddListener("MagamFallComing", delegate { StartCoroutine(MagamFallDown()); });
-    }
-    private void OnDestroy()
-    {
-        if (LevelMgr.Instance.playerTable.lv > 33)
-            CancelInvoke("StoneRain");
-        Messenger.RemoveListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
-        Messenger.RemoveListener("MagamFallComing", delegate { StartCoroutine(MagamFallDown()); });
-    }
+    }   
 #if UNITY_EDITOR
     private void Update()
     {

@@ -18,14 +18,15 @@ public class SandStormComing : MonoBehaviour
 
     }
 
-    private void OnDestroy()
+#if UNITY_EDITOR
+    private void Update()
     {
-        if (LevelMgr.Instance.playerTable.lv > 24)
-            CancelInvoke("SandStormAppear");
-        else
-            Messenger.RemoveListener("SandStormComing", delegate { InvokeRepeating("SandStormAppear", 0, 120); });
-        
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SandStormAppear();
+        }
     }
+#endif
     void SandStormAppear()
     {
         SkyBoxAni();      

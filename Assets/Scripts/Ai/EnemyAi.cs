@@ -51,13 +51,14 @@ public class EnemyAi : BaseAi
         });
        
         Skill();
-
-        if (currentEnemyInfo.enemyType == EnemyType.食人花)
+        Messenger.AddListener("PoisonFogComing", (bool isComing) =>
         {
-            Messenger.AddListener("PoisonFogComing", (bool isComing) =>
+            if (currentEnemyInfo.enemyType == EnemyType.食人花)
             {
                 if (isComing)
                 {
+                    AICollider.enabled = true;
+                    navMeshAgent.enabled = true;
                     currentEnemyInfo.safeDistance = 60;
                     currentEnemyInfo.territorialLimits = 60;
                     anim.Play("Idle_1");
@@ -65,13 +66,14 @@ public class EnemyAi : BaseAi
                 }
                 else
                 {
-                    currentEnemyInfo.safeDistance = 11;
-                    currentEnemyInfo.safeDistance = 24;
+                    AICollider.enabled = false;
+                    navMeshAgent.enabled = false;
+                    currentEnemyInfo.safeDistance = 0;                   
                     anim.Play("Sleep");
                     SetEnemyState(AIState.Idle);
-                }                
-            });
-        }
+                }
+            }            
+        });      
     }
     float[] scales = { 1f, 1.1f, 1.2f };
     public void InitData(Vector3 pos, LordEnemyInfo enemyInfo = null)
@@ -339,16 +341,17 @@ public class EnemyAi : BaseAi
             case AIState.Idle:
                 if (currentEnemyInfo.enemyType == EnemyType.食人花)
                 {
-                    currentEnemyInfo.safeDistance = 5;                   
-
-                    float diss = GetDistanceWithTarget(DisUnit.M, player, true);
-                    if (diss <= currentEnemyInfo.safeDistance)
-                    {                      
-                        if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(player.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//主动攻击
-                            SetEnemyState(AIState.ReadyToChase);
-                        else if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)//逃跑
-                            SetEnemyState(AIState.ReadyToEscape);                        
-                    }
+                    currentEnemyInfo.safeDistance = 0;
+                    AICollider.enabled = false;
+                    navMeshAgent.enabled = false;
+                    //float diss = GetDistanceWithTarget(DisUnit.M, player, true);
+                    //if (diss <= currentEnemyInfo.safeDistance)
+                    //{                      
+                    //    if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(player.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//主动攻击
+                    //        SetEnemyState(AIState.ReadyToChase);
+                    //    else if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)//逃跑
+                    //        SetEnemyState(AIState.ReadyToEscape);                        
+                    //}
                 }
                 break;
             case AIState.Patrol:
@@ -727,7 +730,7 @@ public class EnemyAi : BaseAi
         }
         if (currentEnemyInfo.hp <= currentEnemyInfo.maxHp / 4)
         {
-            if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && currentEnemyInfo.lv <= 30)
+            if (currentEnemyInfo.isWillFlee)
             {
                 currentEnemyInfo.enemyAtkType = EnemyAtkType.PassiveAtk;
                 SetEnemyState(AIState.Escape);

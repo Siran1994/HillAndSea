@@ -165,11 +165,7 @@ public class TaskSystem : MonoBehaviour
             case 1014://50
                 if (lv >= 50)
                     CheckTask(TaskId, 14);
-                break;
-            case 1018://60
-                if (lv >= 60)
-                    CheckTask(TaskId, 18);
-                break;
+                break;           
         }
     }
     public void LvTaskCheck(int lv)//等级任务检测
@@ -183,9 +179,7 @@ public class TaskSystem : MonoBehaviour
         if (lv >= 40 && lv < 50)
             CheckTask(1011, 11);
         if (lv >= 50 && lv < 60)
-            CheckTask(1014, 14);
-        if (lv >= 60)
-            CheckTask(1018, 18);
+            CheckTask(1014, 14);        
     }
     //进阶任务检查
     public void BigUpCheck(int TaskId, StateType stateType)
@@ -254,10 +248,10 @@ public class TaskSystem : MonoBehaviour
                     //打败Boss任务
                     CheckTask(1016, 16);
                 break;
-            case 1021:
+            case 1020:
                 if (PlayerPrefs.GetInt("TreeBossIsDead", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1021, 21);
+                    CheckTask(1020, 20);
                 break;
         }
     }

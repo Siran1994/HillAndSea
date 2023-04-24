@@ -124,7 +124,8 @@ public class BookPanel : MonoBehaviour
                     RoleModel.gameObject.SetActive(true);
                     //≤•∑≈“Ï ﬁΩ‚À¯µØ¥∞
                     roleUnLockPanel.gameObject.SetActive(true);
-                    roleUnLockPanel.ShowInfo(TmpmonsterPool, currentClipName);                   
+                    roleUnLockPanel.ShowInfo(TmpmonsterPool, currentClipName);
+                    transform.Find("ClipView/Viewport/Content/" + currentClipName).gameObject.GetComponent<Clip>().ShowMask();
                 }
                 else
                 {
@@ -376,6 +377,10 @@ public class BookPanel : MonoBehaviour
             clip.clipBtn.group = ClipView.content.GetComponent<ToggleGroup>();            
             go.transform.localPosition = new Vector3(90, -i * 165, 0);
             ClipView.content.sizeDelta = new Vector2(0, monsterPool.Monsters.Length * 200);
+            if (PlayerPrefs.GetInt(go.name + "UnLocked", 0) == 1)
+                clip.mask.SetActive(false);
+            else
+                clip.mask.SetActive(true);
             clipList.Add(go);           
         }
        

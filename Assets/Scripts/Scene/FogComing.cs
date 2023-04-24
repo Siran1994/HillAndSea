@@ -11,14 +11,17 @@ public class FogComing : MonoBehaviour
             InvokeRepeating("PoisonFogComing", 120, 120);
         Messenger.AddListener("FogComing", delegate { InvokeRepeating("PoisonFogComing", 0, 120); });
 
-    }   
-    private void OnDestroy()
-    {
-        if (LevelMgr.Instance.playerTable.lv > 14)
-            CancelInvoke("PoisonFogComing");
-        Messenger.RemoveListener("FogComing", delegate { InvokeRepeating("PoisonFogComing", 0, 120); });
-
     }
+
+#if UNITY_EDITOR
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            PoisonFogComing();
+        }
+    }
+#endif   
 
     void PoisonFogComing()
     {
@@ -38,7 +41,7 @@ public class FogComing : MonoBehaviour
         ColorUtility.TryParseHtmlString("#3f4b2a", out color);
         RenderSettings.fogColor = color;
         Messenger.Broadcast("PoisonFogComing", true);
-        yield return new WaitForSeconds(25);
+        yield return new WaitForSeconds(40);
         ColorUtility.TryParseHtmlString("#d1d1d1", out color);
         RenderSettings.fogColor = color;
         Messenger.Broadcast("PoisonFogComing", false);

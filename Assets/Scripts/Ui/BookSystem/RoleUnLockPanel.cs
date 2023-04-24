@@ -60,6 +60,4 @@ public class RoleUnLockPanel : MonoBehaviour
             ADManager._instance.showInsertDelay(0.6f, 21);
         }
     }
-
-
 }

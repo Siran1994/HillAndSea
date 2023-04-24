@@ -1,5 +1,4 @@
 using DG.Tweening;
-using NaughtyAttributes;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -8,8 +7,7 @@ using Random = UnityEngine.Random;
 public class LoadingPanel : MonoBehaviour
 {
     public Image BgImg;
-    [Header("±≥æ∞Õº")]
-    [ShowAssetPreview(64, 64)]
+    [Header("±≥æ∞Õº")]   
     public Sprite[] Bgs;
     [Header("Ã· æ”Ô")]
     public string[] Tips;
@@ -67,7 +65,7 @@ public class LoadingPanel : MonoBehaviour
                 BgImg.sprite = Bgs[1];
                 break;
             case SceneId. ß¬‰ÃÏπ¨:
-                BgImg.sprite = Bgs[1];
+                BgImg.sprite = Bgs[8];
                 break;
             case SceneId.‘∆∂•ÃÏπ¨:
                 BgImg.sprite = Bgs[1];

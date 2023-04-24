@@ -28,14 +28,7 @@ public class DragonFly : MonoBehaviour
         Messenger.AddListener("BossComingEvent", delegate { BossComing(); });//¾ÞÁúÀ´Ï®¶¯»­
 
         Messenger.AddListener("BossComing", delegate { StartCoroutine(HandDown()); });//Ìì½µÁú½Å
-    }
-    private void OnDestroy()
-    {       
-        if (LevelMgr.Instance.playerTable.lv > 6)
-            CancelInvoke("BossComing");       
-        Messenger.RemoveListener("BossComingEvent", delegate { BossComing(); });//¾ÞÁúÀ´Ï®¶¯»­
-        Messenger.RemoveListener("BossComing", delegate { StartCoroutine(HandDown()); });//Ìì½µÁú½Å
-    }
+    }    
     void BossComing()
     {
         Dragon.transform.localPosition = posList[0];

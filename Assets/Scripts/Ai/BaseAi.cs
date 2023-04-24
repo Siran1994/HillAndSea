@@ -187,7 +187,7 @@ public class BaseAi : MonoBehaviour
             case EnemyType.人参果树精:
                 PlayerPrefs.SetInt("TreeBossIsDead", 1);
                 //打败Boss任务
-                TaskSystem.Instance.CheckTask(1021, 21);
+                TaskSystem.Instance.CheckTask(1020, 20);
                 break;
         }
     }   
@@ -198,6 +198,7 @@ public struct EnemyInfo
     public EnemyType enemyType;
     public ArmorType armorType;//怪物属性
     public EnemyAtkType enemyAtkType;
+    public bool isWillFlee;
     public int lv;
     public float hp;
     public float maxHp;
