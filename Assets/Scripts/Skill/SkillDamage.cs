@@ -218,8 +218,8 @@ public class SkillDamage : MonoBehaviour
             }
         }
     }
-
-    void CheckPlayer(float rate)
+   
+    void CheckPlayer(float rate) //怪物技能攻击力
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Player"));
         if (colliders.Length > 0)
@@ -234,17 +234,15 @@ public class SkillDamage : MonoBehaviour
                            new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                            Quaternion.identity);
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-
-                    var damage = HUDText.Instance.DamageCounter
-                       (DataManager.Instance.b_Atk,
-                       LevelMgr.Instance.playerTable.def,
-                       armorType,
-                       LevelMgr.Instance.playerTable.armorType,
-                       false,
-                       damageRate,
-                       0);
-
-                    PlayerCtrl.Instance.UpdatePlayerHp(damage);
+                    //var damage = HUDText.Instance.DamageCounter
+                    //   (DataManager.Instance.b_Atk,
+                    //   LevelMgr.Instance.playerTable.def,
+                    //   armorType,
+                    //   LevelMgr.Instance.playerTable.armorType,
+                    //   false,
+                    //   damageRate,
+                    //   0);
+                    PlayerCtrl.Instance.UpdatePlayerHp((int)rate);
 
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)
                         DataManager.Instance.buffTable.SetBuff(buffType, colliders[0].GetComponentInChildren<PlayerModelCtrl>());

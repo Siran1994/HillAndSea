@@ -9,7 +9,7 @@ public class GamePanel : MonoBehaviour
     public Image hpProgress;
     public Text hpText;
     public Image expProgress;
-    public Text expText;
+    //public Text expText;
     public Text nameText;
     public Text classText;
     public Text lvText;
@@ -68,8 +68,8 @@ public class GamePanel : MonoBehaviour
         hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;
         //经验值  
         expProgress.fillAmount = (float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp;
-        expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
-            + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+       // expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+            //+ (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
 
         //攻击公式                                          //怪物独立属性                                        //卡牌属性  //怪物固定属性
         LevelMgr.Instance.playerTable.atkValue = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).atk + PropData.addAtk + 0;
@@ -113,8 +113,8 @@ public class GamePanel : MonoBehaviour
             LevelMgr.Instance.playerTable.LvUp(tmpLv, true);
             LevelMgr.Instance.playerTable.exp = exp;           
             expProgress.DOFillAmount((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp, 0.5f);
-            expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
-            + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+            //expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+            //+ (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
             if (LevelMgr.Instance.playerTable.exp < LevelMgr.Instance.playerTable.maxExp)
             {
                 GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(2), PlayerCtrl.Instance.ModelNode);              
@@ -157,15 +157,15 @@ public class GamePanel : MonoBehaviour
         {
             LevelMgr.Instance.playerTable.exp += exp;          
             expProgress.DOFillAmount((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp, 0.5f);
-            expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
-              + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+            //expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+            //  + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
             if (LevelMgr.Instance.playerTable.exp >= LevelMgr.Instance.playerTable.maxExp)
             {
                 var extraExp = LevelMgr.Instance.playerTable.exp - LevelMgr.Instance.playerTable.maxExp;
                 LevelMgr.Instance.playerTable.exp = LevelMgr.Instance.playerTable.maxExp;
                 expProgress.fillAmount = (float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp;
-                expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
-                + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+               // expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+                //+ (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
                 if (expProgress.fillAmount >= 1)//升级
                 {
                     GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(2),
@@ -176,8 +176,8 @@ public class GamePanel : MonoBehaviour
                         LvUpPanel.LvUp(0);
                         MusicManager.Instance.PlaySound(3);
                         expProgress.fillAmount = (float)extraExp / LevelMgr.Instance.playerTable.maxExp;
-                        expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
-                         + (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
+                        //expText.text = "经验: " + LevelMgr.Instance.playerTable.exp + "/" + LevelMgr.Instance.playerTable.maxExp + " ("
+                         //+ (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
                         LevelMgr.Instance.playerTable.exp = extraExp;
                         Destroy(effct, 2f);
                     });
@@ -338,6 +338,5 @@ public class GamePanel : MonoBehaviour
                 //吞噬任务
                 TaskSystem.Instance.CheckTask(1000,0);                
             });
-    }
-    
+    }    
 }

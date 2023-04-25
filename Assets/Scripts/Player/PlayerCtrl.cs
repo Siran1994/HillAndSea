@@ -32,8 +32,7 @@ public class PlayerCtrl : MonoBehaviour
     private float _jumpTimeoutDelta;
     private float _fallTimeoutDelta;
     public float JumpTimeout = 0.50f;
-    public float FallTimeout = 0.15f;
-    //player
+    public float FallTimeout = 0.15f;   
     [Header("±¼ÅÜ")]
     public float RunSpeed;
     [Header("Ðý×ªËÙ¶È")]
@@ -51,8 +50,6 @@ public class PlayerCtrl : MonoBehaviour
     public bool isDie = false;
     public bool isGod = false;
     public bool isAutoRecive = false;
-
-
     void Awake()
     {
         Instance = this;       

@@ -20,17 +20,9 @@ public class RoleInfoPanel : MonoBehaviour
     public Text criticalRateText;//暴击
 
     [Header("进阶属性")]
-    public Text K_AtkText;
-    public Text M_AtkText;
-    public Text S_AtkText;
-    public Text H_AtkText;
-    public Text T_AtkText;
-
-    public Text K_DefText;
-    public Text M_DefText;
-    public Text S_DefText;
-    public Text H_DefText;
-    public Text T_DefText;
+    public Text SkillDamage;
+    public Text CritDam;
+    public Text Desc;
 
     [Header("战力属性")]
     public Text powerText;
@@ -68,17 +60,10 @@ public class RoleInfoPanel : MonoBehaviour
         runSpeedText.text = "移动速度:  <color=#925858>" + LevelMgr.Instance.playerTable.runSpeed + " </color>";
         criticalRateText.text = "暴击:  <color=#925858>" + PropData.addCritRate * 100 + " %</color>";
 
-        K_AtkText.text = "金攻:  <color=#925858>" + 0 + "</color>";
-        M_AtkText.text = "木攻:  <color=#925858>" + 0 + "</color>";
-        S_AtkText.text = "水攻:  <color=#925858>" + 0 + "</color>";
-        H_AtkText.text = "火攻:  <color=#925858>" + 0 + "</color>";
-        T_AtkText.text = "土攻:  <color=#925858>" + 0 + "</color>";
+        SkillDamage.text = "技能攻击力:  <color=#925858>" + PropData.addSkillDamage + "</color>";
+        CritDam.text = "暴击伤害:  <color=#925858>" + PropData.addCritDam + "</color>";
+        Desc.text= "描述:  <color=#925858>" + LevelMgr.Instance.playerTable.describe + "</color>";
 
-        K_DefText.text = "金抗:  <color=#925858>" + 0 + "</color>";
-        M_DefText.text = "木抗:  <color=#925858>" + 0 + "</color>";
-        S_DefText.text = "水抗:  <color=#925858>" + 0 + "</color>";
-        H_DefText.text = "火抗:  <color=#925858>" + 0 + "</color>";
-        T_DefText.text = "土抗:  <color=#925858>" + 0 + "</color>";
 
         powerText.text = "战斗力:  <b> " +
             (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f
