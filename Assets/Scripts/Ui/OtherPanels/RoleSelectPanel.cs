@@ -205,7 +205,11 @@ public class RoleSelectPanel : MonoBehaviour
             roleItems[0].RoleDesc.text = monsterPool.Monsters[0].describe;
             roleItems[0].index = 0;
         }
-        int[] indexs = GetRandomSequence2(monsterPool.Monsters.Length, 2);            
+        int[] indexs;
+        if (monsterPool == LevelMgr.Instance.playerTable.M_Pool)
+            indexs = MyTools.GetRandomSequence2(monsterPool.Monsters.Length - 1, 2);//排除巨蟹
+        else
+            indexs = MyTools.GetRandomSequence2(monsterPool.Monsters.Length, 2);
 
         for (int i = 0; i < indexs.Length; i++)
         {
@@ -238,30 +242,7 @@ public class RoleSelectPanel : MonoBehaviour
             roleItems[i + 1].CoinObj.GetComponentInChildren<Text>().text = roleItems[i + 1].price.ToString();
         }        
     }
-    public int[] GetRandomSequence2(int total, int n)
-    {
-        //随机总数组
-        int[] sequence = new int[total];
-        //取到的不重复数字的数组长度
-        int[] output = new int[n];
-        for (int i = 1; i < total; i++)
-        {
-            sequence[i] = i;
-        }
-        int end = total - 1;
-        for (int i = 0; i < n; i++)
-        {
-            //随机一个数，每随机一次，随机区间-1
-            int num = Random.Range(1, end + 1);
-            output[i] = sequence[num];
-            //将区间最后一个数赋值到取到数上
-            sequence[num] = sequence[end];
-            end--;
-            //执行一次效果如：1，2，3，4，5 取到2
-            //则下次随机区间变为1,5,3,4;
-        }
-        return output;
-    }
+   
 
     // 视频回调奖励，进化成稀有异兽
     private void RoleEvolve(int index)

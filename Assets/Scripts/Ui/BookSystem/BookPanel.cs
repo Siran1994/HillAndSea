@@ -194,11 +194,11 @@ public class BookPanel : MonoBehaviour
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
             FindCilpByName("¾ÞÐ«");
-            RoleMask.sprite= LevelMgr.Instance.playerTable.H_Pool.Monsters[6].Mask;
+            RoleMask.sprite = LevelMgr.Instance.playerTable.M_Pool.Monsters[6].Mask;
             TimeManager.Instance.DelayCallBack(0.5f, delegate
-             {
-                 Messenger.Broadcast("EnterUserGuide", AdGetBtn, true);
-             });            
+            {
+                Messenger.Broadcast("EnterUserGuide", AdGetBtn, true);
+            });
         }
     }
 
