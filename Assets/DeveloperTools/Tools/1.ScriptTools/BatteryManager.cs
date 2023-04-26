@@ -49,7 +49,7 @@ public class BatteryManager : MonoBehaviour
             else
             {
                 GUI.skin.label.fontSize = 25;
-                GUILayout.Label("FPS: " + m_FPS + "Hz");
+                GUILayout.Label("FPS: " + m_FPS + "Hz");               
             }                
         }
     }
@@ -113,5 +113,24 @@ public class Power
     static float ToMA(float maOrua)
     {
         return maOrua < 10000 ? maOrua : maOrua / 1000f;
+    }
+
+    public static string GetCPU()
+    {
+        string cpu = "";
+#if UNITY_ANDROID
+        try
+        {
+            AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            AndroidJavaObject currentActivity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+            AndroidJavaClass unityPluginLoader = new AndroidJavaClass("java类全名");
+            cpu = unityPluginLoader.CallStatic<string>("GetCPU", currentActivity);
+        }
+        catch (System.Exception e)
+        {
+
+        }
+#endif
+        return string.IsNullOrEmpty(cpu) ? string.Empty : cpu;
     }
 }

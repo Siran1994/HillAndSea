@@ -11,6 +11,7 @@ public class RoleInfoPanel : MonoBehaviour
     public Text nameText;//名字
     public Text lvText;//等级
     public Text classText;//位阶
+    public Image RoleQuality;
     [Header("基础属性")]
     public Text hpText;//血量
     public Text hpReceiveText;//血量恢复  
@@ -50,6 +51,7 @@ public class RoleInfoPanel : MonoBehaviour
         HeadProtrait.sprite = LevelMgr.Instance.playerTable.headPortrait;
         nameText.text = LevelMgr.Instance.playerTable.monsterId.ToString();
         lvText.text = LevelMgr.Instance.playerTable.lv + "级";
+        SetArmorType(LevelMgr.Instance.playerTable.armorType);
 
         GameManager.Instance.gamePanel.SetClassInfo(classText);       
 
@@ -69,5 +71,26 @@ public class RoleInfoPanel : MonoBehaviour
             (int)(LevelMgr.Instance.playerTable.maxHp * 0.7f
             + LevelMgr.Instance.playerTable.atkValue * 0.9f
             + LevelMgr.Instance.playerTable.def * 1) + "</b>";
+    }
+    void SetArmorType(ArmorType armorType)
+    {
+        switch (armorType)
+        {
+            case ArmorType.金:
+                RoleQuality.sprite = GameManager.Instance.bookPanel.qualitys[0];
+                break;
+            case ArmorType.木:
+                RoleQuality.sprite = GameManager.Instance.bookPanel.qualitys[1];
+                break;
+            case ArmorType.水:
+                RoleQuality.sprite = GameManager.Instance.bookPanel.qualitys[2];
+                break;
+            case ArmorType.火:
+                RoleQuality.sprite = GameManager.Instance.bookPanel.qualitys[3];
+                break;
+            case ArmorType.土:
+                RoleQuality.sprite = GameManager.Instance.bookPanel.qualitys[4];
+                break;
+        }
     }
 }

@@ -70,4 +70,9 @@ public class PropData
         get { return PlayerPrefs.GetFloat("addCritDam", 2.0f); }
         set { PlayerPrefs.SetFloat("addCritDam", value); PlayerPrefs.Save(); }
     }
+    public static int deadCount//ËÀÍö´ÎÊı
+    {
+        get { return PlayerPrefs.GetInt("deadCount", 0); }
+        set { PlayerPrefs.SetInt("deadCount", value); PlayerPrefs.Save(); }
+    }
 }

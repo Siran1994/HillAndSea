@@ -43,7 +43,6 @@ public class GamePanel : MonoBehaviour
         ClassProgressObj.SetActive(false);
         EatProgressObj.SetActive(false);      
     }
-
     private void Start()
     {
         UpDatePlayerInfo();       
@@ -55,7 +54,6 @@ public class GamePanel : MonoBehaviour
         Messenger.AddListener("StartBigUp", (int index) => { BigUp(index); });//进阶 
         Messenger.AddListener("ChangeModel", (int index) => { ChangeModel(index); });//模型更换       
     }
-
     void UpDatePlayerInfo()//初始化玩家信息
     {
         HeadProtrait.sprite = LevelMgr.Instance.playerTable.headPortrait;
@@ -147,7 +145,8 @@ public class GamePanel : MonoBehaviour
         MusicManager.Instance.PlaySound(6);
         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
         TimeManager.Instance.DelayCallBack(1, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
-        TipManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
+        if (exp > 0)
+            TipManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
         tmpLv = LevelMgr.Instance.playerTable.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);       
         count = 0;
