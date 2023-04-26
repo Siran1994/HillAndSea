@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 8047677016231525660}
-  m_IndirectSpecularColor: {r: 0.37351346, g: 0.42670003, b: 0.4637304, a: 1}
+  m_IndirectSpecularColor: {r: 0.3746969, g: 0.42803308, b: 0.46517646, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -12154,6 +12154,7 @@ MonoBehaviour:
   - enemyType: 0
     armorType: 3
     enemyAtkType: 0
+    isWillFlee: 0
     lv: 1
     hp: 60
     maxHp: 60
@@ -12166,6 +12167,7 @@ MonoBehaviour:
   - enemyType: 1
     armorType: 2
     enemyAtkType: 2
+    isWillFlee: 0
     lv: 3
     hp: 100
     maxHp: 100
@@ -12177,7 +12179,8 @@ MonoBehaviour:
     prefab: {fileID: 21475573964346311, guid: ab89d53d5741c8e4c8c1dadb64418921, type: 3}
   - enemyType: 2
     armorType: 2
-    enemyAtkType: 1
+    enemyAtkType: 2
+    isWillFlee: 1
     lv: 4
     hp: 150
     maxHp: 150
@@ -12189,7 +12192,8 @@ MonoBehaviour:
     prefab: {fileID: 9049230950860797881, guid: f3a006b47df3b234291f5f07090adad6, type: 3}
   - enemyType: 3
     armorType: 1
-    enemyAtkType: 1
+    enemyAtkType: 2
+    isWillFlee: 0
     lv: 6
     hp: 230
     maxHp: 230
@@ -12201,7 +12205,8 @@ MonoBehaviour:
     prefab: {fileID: 7274833720823211374, guid: 4ae1566573a35a6499caa01ee51f11a9, type: 3}
   - enemyType: 4
     armorType: 4
-    enemyAtkType: 1
+    enemyAtkType: 2
+    isWillFlee: 1
     lv: 8
     hp: 380
     maxHp: 380
@@ -12214,6 +12219,7 @@ MonoBehaviour:
   - enemyType: 5
     armorType: 4
     enemyAtkType: 2
+    isWillFlee: 0
     lv: 10
     hp: 630
     maxHp: 630
@@ -12226,6 +12232,7 @@ MonoBehaviour:
   - enemyType: 6
     armorType: 4
     enemyAtkType: 1
+    isWillFlee: 0
     lv: 10
     hp: 1000
     maxHp: 1000
