@@ -372,15 +372,12 @@ public class BookPanel : MonoBehaviour
             var go = Instantiate(clipGo, ClipView.content);            
             go.name = monsterPool.Monsters[i].monsterId.ToString();
             go.SetActive(true);
-            var clip = go.GetComponent<Clip>();           
+            var clip = go.GetComponent<Clip>();
+            clip.ShowMask();// «∑Ò“—Ω‚À¯
             clip.clipIcon.sprite = monsterPool.Monsters[i].clipIcon;
             clip.clipBtn.group = ClipView.content.GetComponent<ToggleGroup>();            
             go.transform.localPosition = new Vector3(90, -i * 165, 0);
-            ClipView.content.sizeDelta = new Vector2(0, monsterPool.Monsters.Length * 200);
-            if (PlayerPrefs.GetInt(go.name + "UnLocked", 0) == 1)
-                clip.mask.SetActive(false);
-            else
-                clip.mask.SetActive(true);
+            ClipView.content.sizeDelta = new Vector2(0, monsterPool.Monsters.Length * 200);            
             clipList.Add(go);           
         }
        
