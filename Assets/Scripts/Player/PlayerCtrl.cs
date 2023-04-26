@@ -290,7 +290,7 @@ public class PlayerCtrl : MonoBehaviour
         isGod = true;
         PropData.deadCount += 1;
         GameManager.Instance.eventSystem.enabled = false;
-        TimeManager.Instance.DelayCallBack(1.5f, delegate
+        TimeManager.Instance.DelayCallBack(2.5f, delegate
         {
             MusicManager.Instance.PlaySound(2);
             GameManager.Instance.eventSystem.enabled = true;
