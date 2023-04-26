@@ -7,8 +7,7 @@ public class Clip : MonoBehaviour
     public Image clipIcon;
     public GameObject mask;
     void Start()
-    {
-        ShowMask();
+    {       
         clipBtn.onValueChanged.AddListener(delegate
         {
             if (clipBtn.isOn)
@@ -16,7 +15,11 @@ public class Clip : MonoBehaviour
                 Messenger.Broadcast("CurrentClip", gameObject.name);
             }
         });       
-    }    
+    }
+    private void OnEnable()
+    {
+        ShowMask();
+    }
     public void ShowMask()
     {
         if (PlayerPrefs.GetInt(gameObject.name + "UnLocked", 0) == 1)

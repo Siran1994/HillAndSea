@@ -61,8 +61,7 @@ public class LosePanel : MonoBehaviour
     void AdRebirth()//¿´ÊÓÆµ¸´»î
     {       
         VideoManager.getInstance().showVideo(() =>
-        {
-            PropData.deadCount -= 1;
+        {           
             if (Icon.sprite == sprites[0])
             {
                 var oriSpeed = LevelMgr.Instance.playerTable.runSpeed;
