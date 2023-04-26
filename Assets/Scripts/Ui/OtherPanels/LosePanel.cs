@@ -20,10 +20,10 @@ public class LosePanel : MonoBehaviour
     string targetMonster = string.Empty;
     void Start()
     {
+        canvasGroup.alpha = 0;
         ReStartBtn.onClick.AddListener(delegate  //死亡惩罚
         {
-            ADManager._instance.onEvent("clickStartAgainWhendeath");
-            Debug.Log("当前死亡次数: " + PropData.deadCount);
+            ADManager._instance.onEvent("clickStartAgainWhendeath");           
             if (isCoinReceive)
                 CoinRebirth();
             else
@@ -112,17 +112,18 @@ public class LosePanel : MonoBehaviour
     }    
     void ClosePanel()
     {
-        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });        
+        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { canvasGroup.alpha = 0; gameObject.SetActive(false); });
     }
 
     void CanvasAni()
     {
+        Debug.Log("当前死亡次数: " + PropData.deadCount);
+        canvasGroup.alpha = 0;
         transform.localScale = Vector3.one;
         float v = 0;
         DOTween.To(() => v, x => v = x, 1, 2.5f)
             .OnStart(delegate 
-            {
-                PropData.deadCount += 1;
+            {                
                 CheckDeadCount(PropData.deadCount);
                 if (LevelMgr.Instance.playerTable.lv % 10 == 0)
                     PropData.deadCount = 0;
