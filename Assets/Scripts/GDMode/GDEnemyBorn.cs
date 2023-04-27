@@ -93,8 +93,7 @@ public class GDEnemyBorn : MonoBehaviour
         CameraPlay.WidescreenH_OFF();
         yield return new WaitForSeconds(0.05f);
         BossCG.SetActive(false);//ÐÌÌìÍË³¡
-        yield return new WaitForSeconds(0.05f);
-        MusicManager.Instance.PlayMusic(7, 0);
+        yield return new WaitForSeconds(0.05f);       
         BossBorn.SetActive(true);
         yield return new WaitForSeconds(0.05f);
         TipManager.Instance.SetCanvasAlpha(1);

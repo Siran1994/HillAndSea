@@ -66,14 +66,8 @@ public class EggHatchPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        Init();
-        MusicManager.Instance.PlayMusic(9, 0);
+        Init();       
     }
-    private void OnDisable()
-    {
-        MusicManager.Instance.PlayMusic(1, 0);
-    }
-
     List<Sprite> TmpClipList = new List<Sprite>(4);
     int TotalCoin = 0;
     List<int> TempList = new List<int>();

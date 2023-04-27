@@ -16,11 +16,11 @@ public class MusicManager : MonoSigleton<MusicManager>
             audioSource[0].volume = 0;
 
         if (PlayerPrefs.GetInt("SoundMute",0) == 0)
-            audioSource[1].volume = 0.5f;
+            audioSource[1].volume = 1f;
         else
             audioSource[1].volume = 0;      
     }
-    public void PlayMusic(int _Ac, float _vol = 0.5f, bool IsLoop = true)//播放背景音乐
+    public void PlayMusic(int _Ac, float _vol = 0.7f, bool IsLoop = true)//播放背景音乐
     {
         if (Instance == null || audioSource[0] == null || bgMusics[_Ac] == null)
             return;
@@ -39,7 +39,7 @@ public class MusicManager : MonoSigleton<MusicManager>
             return;
         audioSource[1].clip = sounds[_Ac];
         audioSource[1].loop = IsLoop;
-        audioSource[1].volume = 0.5f;
+        audioSource[1].volume = 1;
         audioSource[1].Play();
     }
 }

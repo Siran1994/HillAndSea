@@ -166,8 +166,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             }
         }
         else
-        {
-            MusicManager.Instance.PlayMusic(0);
+        {           
             if (GameManagerGo)
                 GameManagerGo.SetActive(false);
         }        
@@ -195,7 +194,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.蓬莱仙岛;
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId;
+        return SceneId.蓬莱仙岛;
 #else
         switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
         {          
@@ -243,73 +242,60 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                     PlayerPrefs.SetInt("TargetScene", (int)sceneId);
                 switch (sceneId)
                 {
-                    case SceneId.始龙之地:
-                        MusicManager.Instance.PlayMusic(1);
+                    case SceneId.始龙之地:                      
                         isBossRoom = false;                       
                         break;
-                    case SceneId.黄金沙漠:
-                        MusicManager.Instance.PlayMusic(3);
+                    case SceneId.黄金沙漠:                       
                         isBossRoom = true;
                         ADManager._instance.onEvent("enterFirstBossRoom");
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;                       
                         break;
-                    case SceneId.九黎沼泽:
-                        MusicManager.Instance.PlayMusic(1);
+                    case SceneId.九黎沼泽:                       
                         isBossRoom = false;
                         break;
-                    case SceneId.旷野森林:
-                        MusicManager.Instance.PlayMusic(3);
+                    case SceneId.旷野森林:                       
                         ADManager._instance.onEvent("enterSecondBossRoom");
                         isBossRoom = true;
                         break;
-                    case SceneId.大荒之地:
-                        MusicManager.Instance.PlayMusic(1);
+                    case SceneId.大荒之地:                       
                         isBossRoom = false;
                         break;                  
-                    case SceneId.炎热地狱:
-                        MusicManager.Instance.PlayMusic(3);
+                    case SceneId.炎热地狱:                       
                         ADManager._instance.onEvent("enterThirdBossRoom");
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
                         isBossRoom = true;
                         break;
-                    case SceneId.劫烬火山:
-                        MusicManager.Instance.PlayMusic(3);                       
+                    case SceneId.劫烬火山:                                   
                         CameraCtrl.Instance._cinemachineTargetYaw = 115;
                         isBossRoom = false;
                         break;
-                    case SceneId.无尽大海:
-                        MusicManager.Instance.PlayMusic(3);
+                    case SceneId.无尽大海:                       
                         ADManager._instance.onEvent("enterFourthBossRoom");
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
                         isBossRoom = true;
                         break;
-                    case SceneId.蓬莱仙岛:
-                        MusicManager.Instance.PlayMusic(3);                       
+                    case SceneId.蓬莱仙岛:                                           
                         CameraCtrl.Instance._cinemachineTargetYaw = -90;
                         isBossRoom = false;
                         break;
-                    case SceneId.青丘之山:
-                        MusicManager.Instance.PlayMusic(3);
+                    case SceneId.青丘之山:                        
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
                         ADManager._instance.onEvent("EnterFoxScene");
                         isBossRoom = true;
                         break;
-                    case SceneId.神魔战场:
-                        MusicManager.Instance.PlayMusic(6);
+                    case SceneId.神魔战场:                        
                         GameManager.Instance.isGodWarMode = true;
                         Messenger.Broadcast("EnterGDMode", true);
                         ADManager._instance.onEvent("EnterGDScene");
                         isBossRoom = true;
                         break;
-                    case SceneId.失落天宫:
-                        MusicManager.Instance.PlayMusic(7);
+                    case SceneId.失落天宫:                        
                         ADManager._instance.onEvent("EnterSkyScene");
                         //传送到天宫任务
                         TaskSystem.Instance.CheckTask(1018, 18);
                         isBossRoom = true;
                         break;
-                    case SceneId.云顶天宫:
-                        MusicManager.Instance.PlayMusic(8);
+                    case SceneId.云顶天宫:                       
                         CameraCtrl.Instance._cinemachineTargetYaw = 180;
                         ADManager._instance.onEvent("EnterTreeBossScene");
                         isBossRoom = true;

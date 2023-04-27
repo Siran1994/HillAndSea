@@ -9,7 +9,7 @@ public class TreeBossScene : MonoBehaviour
     public Camera camera;
     public GameObject TreeBossComing;
     public GameObject TreeBossDieing;
-    public GameObject BossBorn;    
+    public GameObject BossBorn;   
     private void Start()
     {
         TreeBossComing.SetActive(false);
@@ -17,12 +17,13 @@ public class TreeBossScene : MonoBehaviour
         TimeLine.SetActive(false);
         Camera.SetActive(false);
         StartCoroutine(BossComing());
-        BossBorn.gameObject.SetActive(false);
-        Messenger.AddListener("BossDie", delegate
-         {
-             StartCoroutine(BossDie());
-         });       
-    }   
+        BossBorn.gameObject.SetActive(false);  
+    }
+
+    public void BossDieAni()
+    {
+        StartCoroutine(BossDie());
+    }
     IEnumerator BossComing()
     {
         yield return new WaitForSeconds(2);

@@ -5,6 +5,7 @@ using UnityEngine;
 public class SandStormComing : MonoBehaviour
 {
     public GameObject SandStorm; //沙暴
+    public AudioSource audioSource;
     public Sprite sprite;
     [Header("生成范围X")]
     public float RangX = 10f;
@@ -76,7 +77,7 @@ public class SandStormComing : MonoBehaviour
     void SkyBoxAni()//天空盒动画
     {
         var Info = LevelMgr.Instance.GetSceneInfo();
-
+        audioSource.Play();
         TimeManager.Instance.DelayCallBack(0.5f, delegate
         {           
             Info.Speed += 1;
@@ -103,6 +104,7 @@ public class SandStormComing : MonoBehaviour
 
             TimeManager.Instance.DelayCallBack(23, delegate
             {
+                audioSource.Pause();
                 FogAni(false);
                 Info.Speed = 0.5f;
                 float v1 = 0.5f;
@@ -121,9 +123,8 @@ public class SandStormComing : MonoBehaviour
                     {
                         Info.skyboxMat.SetFloat("_Exposure", 1);
                         Info.dirLight.intensity = 1;
-                    });
-               
-                MusicManager.Instance.PlayMusic(1, 0);
+                    });               
+                
                 TipManager.Instance.ShowMissonTips("沙暴消失,天空恢复正常!");
             });
         });

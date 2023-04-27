@@ -66,6 +66,8 @@ public class EnemyAi : BaseAi
                 }
                 else
                 {
+                    if (currentEnemyInfo.exp < currentEnemyInfo.maxHp)
+                        return;
                     AICollider.enabled = false;
                     navMeshAgent.enabled = false;
                     currentEnemyInfo.safeDistance = 0;                   
@@ -343,15 +345,7 @@ public class EnemyAi : BaseAi
                 {
                     currentEnemyInfo.safeDistance = 0;
                     AICollider.enabled = false;
-                    navMeshAgent.enabled = false;
-                    //float diss = GetDistanceWithTarget(DisUnit.M, player, true);
-                    //if (diss <= currentEnemyInfo.safeDistance)
-                    //{                      
-                    //    if (currentEnemyInfo.enemyAtkType == EnemyAtkType.ActiveAtk && Vector3.Distance(player.transform.position, startPoint) <= currentEnemyInfo.territorialLimits * 1.2)//Ö÷¶¯¹¥»÷
-                    //        SetEnemyState(AIState.ReadyToChase);
-                    //    else if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)//ÌÓÅÜ
-                    //        SetEnemyState(AIState.ReadyToEscape);                        
-                    //}
+                    navMeshAgent.enabled = false;                    
                 }
                 break;
             case AIState.Patrol:
@@ -592,9 +586,9 @@ public class EnemyAi : BaseAi
                         ºü»ð.SetActive(true);
                         TimeManager.Instance.DelayCallBack(3f,delegate { ºü»ð.SetActive(false); });
                         break;
-                    case 2://ËÀÍö×Ô±¬
-                        Messenger.Broadcast("BossDie");
-                        gameObject.SetActive(false);                        
+                    case 2://ËÀÍö×Ô±¬                       
+                        gameObject.SetActive(false);
+                        FindObjectOfType<TreeBossScene>().BossDieAni();
                         break;
                 }
                 isFocusPlayer = false;
@@ -906,8 +900,7 @@ public class EnemyAi : BaseAi
                     case EnemyType.ÈË²Î¹ûÊ÷¾«:
                         TimeManager.Instance.DelayCallBack(6f, delegate
                         {
-                            ADManager._instance.onEvent("TreeBossDie");
-                            PlayerPrefs.SetInt("TreeBossIsDead", 1);
+                            ADManager._instance.onEvent("TreeBossDie");                           
                             GameManager.Instance.bossRewardPanel.ShowRewardPanel(currentEnemyInfo.enemyType);
                         });
                         break;

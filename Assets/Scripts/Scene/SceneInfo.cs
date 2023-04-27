@@ -70,7 +70,6 @@ public class SceneInfo : MonoBehaviour
         }
     }
 
-
     #region 天空盒设置
     public void SkyBoxAni()
     {
@@ -113,8 +112,7 @@ public class SceneInfo : MonoBehaviour
                         skyboxMat.SetFloat("_Exposure", 1);
                     });
 
-                dirLight.DOColor(color, 3);
-                MusicManager.Instance.PlayMusic(1, 0);
+                dirLight.DOColor(color, 3);               
                 TipManager.Instance.ShowMissonTips("巨龙离去,天空恢复正常!");                
             });
         });

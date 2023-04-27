@@ -52,6 +52,8 @@ public class TaskSystem : MonoBehaviour
                 TipManager.Instance
                 .ShowUnLockedTips(taskTable.GetTaskInfo(TaskId).taskName, "任务完成", 1, delegate
                 {
+                    if (TaskId == 1020 && Key == 20)
+                        PlayerPrefs.SetInt("AllTaskComplete", 1);//所有任务完成
                     //发放奖励 
                     PayReward(TaskId);
                     //更新任务

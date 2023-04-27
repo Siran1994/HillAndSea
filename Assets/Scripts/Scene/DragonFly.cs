@@ -43,8 +43,7 @@ public class DragonFly : MonoBehaviour
         TipManager.Instance.ShowWarningImg(sprite, delegate
         {
             ADManager._instance.onEvent("20secondsAfterFirstGragonAttack");
-            Messenger.Broadcast("BossComing");
-            MusicManager.Instance.PlayMusic(4, 0);
+            Messenger.Broadcast("BossComing");            
         });
     }
 

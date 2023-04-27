@@ -3,7 +3,7 @@ using UnityEngine;
 public class FogComing : MonoBehaviour
 {
     public Sprite sprite;//∂æŒÌΩµ¡Ÿ
-
+    public AudioSource audioSource;
 
     void Start()
     {
@@ -37,7 +37,7 @@ public class FogComing : MonoBehaviour
     IEnumerator FogChange()//…Ë÷√ŒÌµƒ—’…´
     {
         yield return new WaitForSeconds(2);
-
+        audioSource.Play();
         ColorUtility.TryParseHtmlString("#3f4b2a", out color);
         RenderSettings.fogColor = color;
         Messenger.Broadcast("PoisonFogComing", true);
@@ -45,6 +45,7 @@ public class FogComing : MonoBehaviour
         ColorUtility.TryParseHtmlString("#d1d1d1", out color);
         RenderSettings.fogColor = color;
         Messenger.Broadcast("PoisonFogComing", false);
+        audioSource.Pause();
     }
 
 }

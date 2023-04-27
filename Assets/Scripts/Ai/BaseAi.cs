@@ -186,8 +186,11 @@ public class BaseAi : MonoBehaviour
                 break;
             case EnemyType.人参果树精:
                 PlayerPrefs.SetInt("TreeBossIsDead", 1);
-                //打败Boss任务
-                TaskSystem.Instance.CheckTask(1020, 20);
+                if (PlayerPrefs.GetInt("AllTaskComplete", 0) == 0)
+                {
+                    //打败Boss任务
+                    TaskSystem.Instance.CheckTask(1020, 20);
+                }                
                 break;
         }
     }   

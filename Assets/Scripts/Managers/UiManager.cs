@@ -54,8 +54,7 @@ public class UiManager : MonoBehaviour
             ADManager._instance.onEvent("clickStartHatch");
             MusicManager.Instance.PlaySound(12);
             LuckyGetPanel.SetActive(false);
-            drawPanel.gameObject.SetActive(false);
-            MusicManager.Instance.PlayMusic(5, 0);
+            drawPanel.gameObject.SetActive(false);           
             HatchEgg();
         });
         //Ω¯»Î”Œœ∑

@@ -77,6 +77,7 @@ public class PlayerModelCtrl : MonoBehaviour
                 PlayerCtrl.Instance.skill.SetFree();
             else
             {
+                MusicManager.Instance.PlaySound(4);
                 GameManager.Instance.gamePanel.PlayerEatAni();//≤•∑≈ÕÃ …∂Øª≠   
                 Collider[] colliders = Physics.OverlapSphere(AtkPos.position, AtkRadius + 5, 1 << LayerMask.NameToLayer("EnemyDie") | 1 << LayerMask.NameToLayer("EggDie"));
                 if (colliders.Length > 0)
