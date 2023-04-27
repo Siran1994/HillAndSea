@@ -70,7 +70,7 @@ public class GamePanel : MonoBehaviour
             //+ (int)((float)LevelMgr.Instance.playerTable.exp / LevelMgr.Instance.playerTable.maxExp * 100) + "%)";
 
         //攻击公式                                          //怪物独立属性                                        //卡牌属性  //怪物固定属性
-        LevelMgr.Instance.playerTable.atkValue = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).atk + PropData.addAtk + 10000000;
+        LevelMgr.Instance.playerTable.atkValue = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).atk + PropData.addAtk + 0;
 
         //防御公式                                         //怪物独立属性                                        //卡牌属性
         LevelMgr.Instance.playerTable.def = LevelMgr.Instance.playerTable.GetLvDataByMonsterId(LevelMgr.Instance.playerTable.lv).def + PropData.addDef + 0;
