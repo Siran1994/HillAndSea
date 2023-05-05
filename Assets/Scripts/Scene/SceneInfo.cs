@@ -67,6 +67,10 @@ public class SceneInfo : MonoBehaviour
                 if (LevelMgr.Instance.playerTable.lv >= 50)
                     NextSceneDoor.SetActive(true);
                 break;
+            case SceneId.ÉñÄ§Õ½³¡:
+                if (LevelMgr.Instance.playerTable.lv >= 55)
+                    NextSceneDoor.SetActive(true);
+                break;
         }
     }
 

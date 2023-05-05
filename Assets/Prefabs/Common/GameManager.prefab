@@ -21074,7 +21074,6 @@ MonoBehaviour:
   BagBtn: {fileID: 3916056826438517064}
   GDSceneBtn: {fileID: 3916056824862966847}
   SkySceneBtn: {fileID: 3916056825941002050}
-  GDModeUi: {fileID: 0}
 --- !u!1 &3916056826251134287
 GameObject:
   m_ObjectHideFlags: 0
@@ -22555,8 +22554,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 529bca3c7dfdc5a4c8fdd6a3cf94b5e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isGodWarMode: 0
-  isGetDropSkill: 0
   eventSystem: {fileID: 0}
   gamePanel: {fileID: 3916056825286287532}
   PlayPanel: {fileID: 8462089309846934448}
@@ -22643,10 +22640,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isEnableDropSystem: 1
   isEnableNorMode: 0
-  HpBuffRate: 0.5
-  DefBuffRate: 0.15
-  AtkBuffRate: 0.25
-  HeartBuffRate: 0.25
   eggDropList:
   - eggType: 0
   - eggType: 1
@@ -22654,20 +22647,7 @@ MonoBehaviour:
   - eggType: 3
   - eggType: 4
   - eggType: 5
-  dropItmeList:
-  - dropType: 1
-    rate: 0.2
-  - dropType: 2
-    rate: 0.75
   skillTable: {fileID: 11400000, guid: 84a8d96dd1a12cd45a066344d4cda1b8, type: 2}
-  SkillItemPrefab: {fileID: 1788471180928866099, guid: 611398c4da6079f48af9197d27630b43, type: 3}
-  BuffItemPrefab:
-  - {fileID: 5460660434805524294, guid: 299220472124d984e84c97521a1f8230, type: 3}
-  - {fileID: 5977997105409527413, guid: 2fc5231e37f10124899e8e2c9b9d139b, type: 3}
-  - {fileID: 8113580252292073652, guid: f74a8e5cf8f41b54b8075830cfe3a1fc, type: 3}
-  - {fileID: 6116093853465436135, guid: 0cb043ea8dca4e94daf402f9dded5bee, type: 3}
-  DropEffect: {fileID: 3781946150010653001, guid: 2cde470bd46642247a222d19db16fa77, type: 3}
-  HpEffect: {fileID: 7570545595594960789, guid: 37f7c7fb1ee811f40830fcb38b59d056, type: 3}
 --- !u!1 &3916056826371361375
 GameObject:
   m_ObjectHideFlags: 0
@@ -25567,7 +25547,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 16351
+    m_Bits: 32735
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -67482,7 +67462,6 @@ MonoBehaviour:
   SKillIcon: {fileID: 3916056825011662715}
   SKillCD: {fileID: 3916056824808233835}
   CDText: {fileID: 7565305169520737617}
-  UseText: {fileID: 0}
 --- !u!114 &8462089309846934451
 MonoBehaviour:
   m_ObjectHideFlags: 0
