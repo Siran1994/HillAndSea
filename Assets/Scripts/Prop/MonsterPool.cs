@@ -19,8 +19,7 @@ public class MonsterData
     public QualityType monsterType;//怪物等级
     public ArmorType armorType;//怪物属性   
     public string describe;//描述  
-    public float originalScale = 1f;//初始比例大小 
-    public float gdModeScale = 4f;//吃鸡模式比例大小
+    public float originalScale = 1f;//初始比例大小   
     public float cameraHight; //相机高度  
     public float cameraDis;//相机距离
     public float cameraOffset;//相机偏移值

@@ -74,13 +74,7 @@ public class BossDoor : MonoBehaviour
             PlayerCtrl.Instance.canMove = false;
             TimeManager.Instance.DelayCallBack(2f, delegate
             {
-                MusicManager.Instance.PlaySound(16);
-                if (GameManager.Instance.isGodWarMode)
-                {
-                    Messenger.Broadcast("EnterGDMode", false);
-                    GameManager.Instance.isGodWarMode = false;
-                    GDModeUi.Instance.gameObject.SetActive(false);
-                }
+                MusicManager.Instance.PlaySound(16);                
                 LevelMgr.Instance.LoadScene(SceneId);
             });
         }, false, true);

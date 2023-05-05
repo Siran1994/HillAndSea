@@ -16,23 +16,12 @@ public class BtnGroups : MonoBehaviour
     public Button BagBtn;//背包  
 
     public Button GDSceneBtn;//神魔战场
-    public Button SkySceneBtn;//天宫  
-
-    public GameObject GDModeUi;
+    public Button SkySceneBtn;//天宫    
 
     int totalTime = 180;
 
     void Init()
     {      
-        #region 吃鸡模式
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) => 
-        {           
-            gameObject.SetActive(!isGDMode);
-            GDModeUi.SetActive(isGDMode);
-            TaskSystem.Instance.taskTips.gameObject.SetActive(!isGDMode);
-        });
-        #endregion
-       
         Messenger.AddListener("BigUpSuccess", delegate { GameManager.Instance.PlayPanel.SkillBtn.enabled = true; SkillSelectBtn.gameObject.SetActive(true); });
         //解锁孵化和背包系统
         Messenger.AddListener("EnableHatchSystemAndBagSystem", delegate

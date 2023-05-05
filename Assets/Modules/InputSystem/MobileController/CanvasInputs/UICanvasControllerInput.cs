@@ -17,9 +17,7 @@ public class UICanvasControllerInput : MonoBehaviour
     public Image SpeedCD;
     public Image SKillIcon;
     public Image SKillCD;
-    public Text CDText;
-    public Text UseText;
-    int UseCount = 3;
+    public Text CDText;   
    
     string TmpSkillName;
     Sprite TmpSkillIcon;
@@ -35,14 +33,7 @@ public class UICanvasControllerInput : MonoBehaviour
     }
     private void Start()
     {
-        Init();
-        #region ³Ô¼¦Ä£Ê½
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        {                      
-            SkillBtn.gameObject.SetActive(!isGDMode);
-            UseText.gameObject.SetActive(isGDMode);
-        });
-        #endregion
+        Init();       
         Messenger.AddListener("CanEat", (bool isCanEat) => { EatBtn.gameObject.SetActive(isCanEat); });
         Messenger.AddListener("CanBigUp", delegate { EvolveBtn.gameObject.SetActive(true); EvolveBtn.enabled = true; });         
         Messenger.AddListener("ShowSkillTip", delegate { SkillTip.gameObject.SetActive(true); });
@@ -51,9 +42,7 @@ public class UICanvasControllerInput : MonoBehaviour
             if (isHaveSkill)
             {
                 TmpSkillName = skillName;
-                TmpSkillIcon = skillImg;
-                UseCount = 3;
-                UseText.text = UseCount.ToString();
+                TmpSkillIcon = skillImg;             
                 SkillBtn.gameObject.SetActive(true);
                 SkillName.text = skillName;
                 SKillIcon.sprite = skillImg;
@@ -77,13 +66,8 @@ public class UICanvasControllerInput : MonoBehaviour
             RunBtn.enabled = false;
             PlayerCtrl.Instance.RunEffect.SetActive(true);
 
-            if (GameManager.Instance.isGodWarMode)
-                PlayerCtrl.Instance.RunSpeed = DataManager.Instance.GdSpeed;
-            else
-            {
-                var targetSpeed = PlayerCtrl.Instance.RunSpeed * 1.5f;
-                PlayerCtrl.Instance.RunSpeed = targetSpeed;
-            }              
+            var targetSpeed = PlayerCtrl.Instance.RunSpeed * 1.5f;
+            PlayerCtrl.Instance.RunSpeed = targetSpeed;
 
             PlayerCtrl.Instance._animator.speed = 1.5f;
             SpeedCD.DOFillAmount(0, DataManager.Instance.SpeedCd)
@@ -92,10 +76,8 @@ public class UICanvasControllerInput : MonoBehaviour
             {
                 RunBtn.enabled = true;
                 PlayerCtrl.Instance.RunEffect.SetActive(false);
-                if (GameManager.Instance.isGodWarMode)
-                    PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed;
-                else
-                    PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
+                PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
+
                 PlayerCtrl.Instance._animator.speed = 1f;
                 Speed();
             });
@@ -103,15 +85,7 @@ public class UICanvasControllerInput : MonoBehaviour
         SkillBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            PlayerCtrl.Instance.isGod = true;
-
-            if (UseText.gameObject.activeInHierarchy)
-            {
-                UseCount -= 1;
-                UseText.text = UseCount.ToString();
-                if (UseCount <= 0)
-                    SkillBtn.gameObject.SetActive(false);
-            }
+            PlayerCtrl.Instance.isGod = true;           
             if (SkillTip.activeInHierarchy)
                 SkillTip.SetActive(false);
            
@@ -181,15 +155,7 @@ public class UICanvasControllerInput : MonoBehaviour
             if (TmpSkillName != null)
                 SkillName.text = TmpSkillName;
             else
-                SkillName.text = LevelMgr.Instance.playerTable.skillType.ToString();
-
-            if (GameManager.Instance.isGetDropSkill || GameManager.Instance.isGodWarMode == false)
-            {
-                if (UseCount <= 0)
-                    SkillBtn.gameObject.SetActive(false);
-                else
-                    SkillBtn.gameObject.SetActive(true);
-            }                
+                SkillName.text = LevelMgr.Instance.playerTable.skillType.ToString();                         
 
             SkillBtn.enabled = true;          
             CDText.text = ((int)LevelMgr.Instance.playerTable.skillCd).ToString();

@@ -1,9 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 public class GameManager : MonoSigleton<GameManager>
-{ 
-    public bool isGodWarMode = false;   
-    public bool isGetDropSkill = false;
+{     
     // 自定义变量
     public static bool BackFromBoss = true;
     [HideInInspector]

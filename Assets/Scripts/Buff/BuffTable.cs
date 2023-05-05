@@ -21,7 +21,7 @@ public class BuffTable : ScriptableObject
 
     public GameObject SetBuff<T>(BuffType buffType, T target)//…œBuff
     {
-        if (buffType == BuffType.None || GameManager.Instance.isGodWarMode)
+        if (buffType == BuffType.None)
             return null;
         GameObject buffGo = null;
         var buffInfo = buffInfos[(int)buffType];//buff–≈œ¢

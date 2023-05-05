@@ -59,11 +59,7 @@ public class Drop : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             boxCollider.enabled = false;
-            GameObject go = null;
-            if (gameObject.name != "Hp(Clone)")
-                go = Instantiate(DropManager.Instance.DropEffect);
-            else
-                go = Instantiate(DropManager.Instance.HpEffect);
+            GameObject go = null;          
             go.transform.SetParent(PlayerCtrl.Instance.ModelNode);
             go.transform.localPosition = Vector3.zero;
             go.transform.localScale = Vector3.one * 10;
@@ -103,66 +99,7 @@ public class Drop : MonoBehaviour
                         }
                         Destroy(gameObject);
                     });
-                    break;
-                case DropType.技能:
-                    MusicManager.Instance.PlaySound(32);
-                    if (CurrentSkillInfo.skillType != SkillType.None)
-                    {
-                        HUDText.Instance.Add("获得<color=#286fe5>" + CurrentSkillInfo.skillType.ToString() + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover,1);
-                        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
-                        {
-                            GameManager.Instance.isGetDropSkill = true;
-                            Messenger.Broadcast("ChangeSkill", CurrentSkillInfo);                           
-                            Destroy(gameObject);                            
-                        });
-                        return;
-                    }
-                    break;
-                case DropType.Buff:
-                    transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate
-                    {                       
-                        switch (gameObject.name)
-                        {
-                            case "Hp(Clone)":                              
-                                MusicManager.Instance.PlaySound(30);
-                                HUDText.Instance.Add("<color=#53c45b>血量+" + DataManager.Instance.addHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);
-                                if (DataManager.Instance.Hp < DataManager.Instance.MaxHp)
-                                {
-                                    DataManager.Instance.Hp += DataManager.Instance.addHp;
-                                    if (DataManager.Instance.Hp > DataManager.Instance.MaxHp)
-                                        DataManager.Instance.Hp = DataManager.Instance.MaxHp;
-                                    Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                                }                                                              
-                                break;
-                            case "Def(Clone)":
-                                Messenger.Broadcast("ShowPropUp", 2);
-                                MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1b83e>防御+" + DataManager.Instance.addDef + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
-                                DataManager.Instance.Def += DataManager.Instance.addDef;                              
-                                break;
-                            case "Atk(Clone)":
-                                Messenger.Broadcast("ShowPropUp", 0);
-                                MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=#f1783e>攻击+" + DataManager.Instance.addAtk + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);                               
-                                DataManager.Instance.Atk += DataManager.Instance.addAtk;                               
-                                break;
-                            case "Heart(Clone)":
-                                Messenger.Broadcast("ShowPropUp", 1);
-                                MusicManager.Instance.PlaySound(31);
-                                HUDText.Instance.Add("<color=green>血量上限+" + DataManager.Instance.addMaxHp + "</color>", PlayerCtrl.Instance.transform.position, AniType.Recover, 1);  
-                                DataManager.Instance.MaxHp += DataManager.Instance.addMaxHp;
-                                if (DataManager.Instance.Hp < DataManager.Instance.MaxHp)
-                                {
-                                    DataManager.Instance.Hp += DataManager.Instance.addMaxHp;
-                                    if (DataManager.Instance.Hp > DataManager.Instance.MaxHp)
-                                        DataManager.Instance.Hp = DataManager.Instance.MaxHp;
-                                    Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
-                                }
-                                break;
-                        }
-                        Destroy(gameObject);
-                    });
-                    break;                
+                    break;                      
             }
         }
     }

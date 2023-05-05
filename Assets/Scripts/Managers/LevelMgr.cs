@@ -124,46 +124,24 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         SceneManager.sceneLoaded += CallBack;
         if (sceneId != SceneId.首页场景)
         {
-            if (sceneId != SceneId.神魔战场)
+            loadingPanel.gameObject.SetActive(true);
+            loadingPanel.progress.fillAmount = 0;
+            loadingPanel.SetCurrentBg(sceneId);//设置当前场景背景图
+            while (!asyncOperation.isDone)
             {
-                loadingPanel.gameObject.SetActive(true);
-                loadingPanel.NorLoad.SetActive(true);
-                loadingPanel.GdLoad.SetActive(false);
-                loadingPanel.progress.fillAmount = 0;
-                //loadingPanel.BgImg.sprite = loadingPanel.Bgs[0];
-                loadingPanel.SetCurrentBg(sceneId);//设置当前场景背景图
-                while (!asyncOperation.isDone)
-                {
-                    loadingPanel.progress.fillAmount = asyncOperation.progress;
-                    yield return null;
-                }
-                Observable.EveryUpdate()
-                    .Where(_ => asyncOperation.isDone)
-                    .Take(1)
-                    .Subscribe(delegate
-                    {
-                        action?.Invoke();
-                        SceneSetting(sceneId);
-                        TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
-                    })
-                    .AddTo(this);
+                loadingPanel.progress.fillAmount = asyncOperation.progress;
+                yield return null;
             }
-            else
-            {             //神魔战场加载动画
-                loadingPanel.ShowLoadingPanel(delegate
+            Observable.EveryUpdate()
+                .Where(_ => asyncOperation.isDone)
+                .Take(1)
+                .Subscribe(delegate
                 {
-                    Observable.EveryUpdate()
-                        .Where(_ => asyncOperation.isDone)
-                        .Take(1)
-                        .Subscribe(delegate
-                        {
-                            action?.Invoke();
-                            SceneSetting(sceneId);
-                            TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
-                        })
-                        .AddTo(this);
-                });
-            }
+                    action?.Invoke();
+                    SceneSetting(sceneId);
+                    TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
+                })
+                .AddTo(this);
         }
         else
         {           
@@ -194,7 +172,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.蓬莱仙岛;
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId.蓬莱仙岛;
+        return SceneId.神魔战场;
 #else
         switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
         {          
@@ -288,9 +266,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         ADManager._instance.onEvent("EnterFoxScene");
                         isBossRoom = true;
                         break;
-                    case SceneId.神魔战场:                        
-                        GameManager.Instance.isGodWarMode = true;
-                        Messenger.Broadcast("EnterGDMode", true);
+                    case SceneId.神魔战场:                       
                         ADManager._instance.onEvent("EnterGDScene");
                         isBossRoom = true;
                         break;

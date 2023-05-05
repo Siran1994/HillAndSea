@@ -105,36 +105,7 @@ public class EnemyAi : BaseAi
                 var exp = currentEnemyInfo.exp * 1.2f;
                 currentEnemyInfo.exp = (int)exp;
                 break;
-        }
-        #region 吃鸡模式
-        if (GameManager.Instance.isGodWarMode == true)
-        {
-            scale = DataManager.Instance.EnemyVolumeCount;
-            currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
-            currentEnemyInfo.lv = 0;
-            currentEnemyInfo.hp = DataManager.Instance.m_Hp;
-            currentEnemyInfo.maxHp = DataManager.Instance.m_MaxHp;
-            currentEnemyInfo.atkValue = DataManager.Instance.m_Atk;            
-            walkSpeed = DataManager.Instance.walkSpeed;
-            runSpeed = DataManager.Instance.MonsterRunSpeed;
-            currentEnemyInfo.territorialLimits = DataManager.Instance.EnemyLordCircle;
-            currentEnemyInfo.safeDistance = DataManager.Instance.EnemyLordCircle;
-            currentEnemyInfo.atkDis = DataManager.Instance.EnemyAtkDis;
-            if (enemyType == EnemyType.刑天)
-            {
-                currentEnemyInfo.enemyAtkType = EnemyAtkType.ActiveAtk;
-                currentEnemyInfo.lv = 60;
-                currentEnemyInfo.hp = 130000;
-                currentEnemyInfo.maxHp = 130000;
-                currentEnemyInfo.atkValue = 1300;                
-                walkSpeed = 40;
-                runSpeed = 60;
-                currentEnemyInfo.territorialLimits = 400;
-                currentEnemyInfo.safeDistance = 300;
-                currentEnemyInfo.atkDis = 500;
-            }
-        }
-        #endregion
+        }       
         if (isLord)//精英怪物
         {          
             currentEnemyInfo.lv = enemyInfo.lv;
@@ -221,8 +192,7 @@ public class EnemyAi : BaseAi
         {
             if (currentEnemyInfo.enemyType == EnemyType.巨鲲 ||
                 currentEnemyInfo.enemyType == EnemyType.九尾 ||
-                currentEnemyInfo.enemyType == EnemyType.人参果树精 ||
-                GameManager.Instance.isGodWarMode)
+                currentEnemyInfo.enemyType == EnemyType.人参果树精)
                 return;
             if (Time.frameCount % 20 == 0)
             {
@@ -627,8 +597,8 @@ public class EnemyAi : BaseAi
                    Quaternion.identity);
           
             var damage = HUDText.Instance.DamageCounter
-                (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : (int)currentEnemyInfo.atkValue,
-                GameManager.Instance.isGodWarMode ? DataManager.Instance.Def : LevelMgr.Instance.playerTable.def,
+                ((int)currentEnemyInfo.atkValue,
+                LevelMgr.Instance.playerTable.def,
                 ArmorType.普攻,
                 ArmorType.普攻,
                 false,
@@ -713,8 +683,7 @@ public class EnemyAi : BaseAi
             enemyType == EnemyType.朱雀 ||
             enemyType == EnemyType.玄武 ||
             enemyType == EnemyType.人参果树精 ||
-            enemyType == EnemyType.小树精 ||
-             GameManager.Instance.isGodWarMode||
+            enemyType == EnemyType.小树精 ||             
             isLord)
             return;
         if (currentEnemyInfo.enemyAtkType == EnemyAtkType.PassiveAtk)
@@ -829,87 +798,60 @@ public class EnemyAi : BaseAi
     {
         if (currentEnemyInfo.hp <= 0)
         {
-            #region 吃鸡模式
-
-            if (GameManager.Instance.isGodWarMode)
+            if (IsFourBeast(currentEnemyInfo.enemyType))//击败天宫四神兽
             {
-                if (enemyType == EnemyType.刑天)
-                    gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                if (dissolve)
+                {
+                    transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
+                    {
+                        gameObject.SetActive(false);
+                    });
+                    dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
+                     delegate
+                     {
+                         Destroy(OutLineNode.GetComponent<Outline>());
+                     });
+                }
                 else
                 {
-                    Messenger.Broadcast("UpdateCountUi", currentEnemyInfo);
-                    if (dissolve)
+                    transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
                     {
-                        dissolve.DoFade(
-                       delegate { },
-                       delegate { Destroy(gameObject); });
-                    }
-                    else
-                    {
-                        if (gameObject)
-                            Destroy(gameObject, 1);
-                    }
-                    DropManager.Instance.DropItemOut(transform.position);//掉落系统                  
+                        gameObject.SetActive(false);
+                    });
+                    Destroy(OutLineNode.GetComponent<Outline>());
                 }
+                PlayerModelCtrl.ShowCoinEffect(transform.position, transform.position, currentEnemyInfo);
             }
-            else
+            switch (enemyType)//击败天宫四神兽
             {
-                if (IsFourBeast(currentEnemyInfo.enemyType))//击败天宫四神兽
-                {
-                    if (dissolve)
+                case EnemyType.白虎:
+                    SkyScene.Instance.FourinagesDie(0);
+                    break;
+                case EnemyType.玄武:
+                    SkyScene.Instance.FourinagesDie(1);
+                    break;
+                case EnemyType.朱雀:
+                    SkyScene.Instance.FourinagesDie(2);
+                    break;
+                case EnemyType.青龙:
+                    SkyScene.Instance.FourinagesDie(3);
+                    break;
+                case EnemyType.小树精:
+                    AICollider.enabled = false;
+                    AITrigger.enabled = false;
+                    hpPanel.gameObject.SetActive(false);
+                    break;
+                case EnemyType.人参果树精:
+                    TimeManager.Instance.DelayCallBack(6f, delegate
                     {
-                        transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
-                        {
-                            gameObject.SetActive(false);
-                        });
-                        dissolve.DoFade(delegate { PlayerCtrl.Instance.outlineEffect.enabled = false; },
-                         delegate
-                         {
-                             Destroy(OutLineNode.GetComponent<Outline>());
-                         });
-                    }
-                    else
-                    {
-                        transform.DOScale(Vector3.zero, 0.4f).OnComplete(delegate
-                        {
-                            gameObject.SetActive(false);
-                        });
-                        Destroy(OutLineNode.GetComponent<Outline>());
-                    }
-                    PlayerModelCtrl.ShowCoinEffect(transform.position, transform.position, currentEnemyInfo);
-                }
-                switch (enemyType)//击败天宫四神兽
-                {
-                    case EnemyType.白虎:
-                        SkyScene.Instance.FourinagesDie(0);
-                        break;
-                    case EnemyType.玄武:
-                        SkyScene.Instance.FourinagesDie(1);
-                        break;
-                    case EnemyType.朱雀:
-                        SkyScene.Instance.FourinagesDie(2);
-                        break;
-                    case EnemyType.青龙:
-                        SkyScene.Instance.FourinagesDie(3);
-                        break;
-                    case EnemyType.小树精:
-                        AICollider.enabled = false;
-                        AITrigger.enabled = false;
-                        hpPanel.gameObject.SetActive(false);
-                        break;
-                    case EnemyType.人参果树精:
-                        TimeManager.Instance.DelayCallBack(6f, delegate
-                        {
-                            ADManager._instance.onEvent("TreeBossDie");                           
-                            GameManager.Instance.bossRewardPanel.ShowRewardPanel(currentEnemyInfo.enemyType);
-                        });
-                        break;
-                    default:
-                        gameObject.layer = LayerMask.NameToLayer("EnemyDie");
-                        break;
-                }
+                        ADManager._instance.onEvent("TreeBossDie");
+                        GameManager.Instance.bossRewardPanel.ShowRewardPanel(currentEnemyInfo.enemyType);
+                    });
+                    break;
+                default:
+                    gameObject.layer = LayerMask.NameToLayer("EnemyDie");
+                    break;
             }
-            #endregion
         }
     }
 

@@ -48,21 +48,11 @@ public class BaseAi : MonoBehaviour
     public bool isBorn = false;
     public AudioClip atk, hurt, die, skill, bellow;
     public GameObject buffGo;
-    public Transform EffectPos;//特效挂点   
-    public bl_MiniMapEntity bl_MiniMapEntity;
+    public Transform EffectPos;//特效挂点    
     public void Awake()
     {
-
         if (TryGetComponent(out dissolve))
-            dissolve.GetMeterials();
-        if (TryGetComponent(out bl_MiniMapEntity))
-        {
-            if (LevelMgr.Instance.GetSceneInfo().sceneId == SceneId.神魔战场)
-                bl_MiniMapEntity.enabled = true;
-            else
-                Destroy(bl_MiniMapEntity);
-        }
-           
+            dissolve.GetMeterials();           
         hpPanel = GetComponentInChildren<HeadHPPanel>();
         TryGetComponent(out navMeshAgent);
         TryGetComponent(out anim);

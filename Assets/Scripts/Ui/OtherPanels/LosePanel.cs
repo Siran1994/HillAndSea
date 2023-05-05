@@ -90,10 +90,7 @@ public class LosePanel : MonoBehaviour
     {
         MusicManager.Instance.PlaySound(1);        
         ClosePanel();
-        if (GameManager.Instance.isGodWarMode)
-            DataManager.Instance.Hp = DataManager.Instance.MaxHp;
-        else
-            LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
+        LevelMgr.Instance.playerTable.hp = LevelMgr.Instance.playerTable.maxHp;
 
         Instantiate(DataManager.Instance.effectTable.GetEffect(2), PlayerCtrl.Instance.ModelNode);
 

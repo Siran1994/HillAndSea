@@ -101,24 +101,7 @@ public class PlayerCtrl : MonoBehaviour
         {
             PlayerModel.transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.originalScale; 
             transform.localScale = Vector3.one;
-        }
-        #region 吃鸡模式
-        Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
-        {
-            if (isGDMode)
-            {                
-                PlayerModel.transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.originalScale;
-                RunSpeed = DataManager.Instance.runSpeed;
-                transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.gdModeScale * 0.45f;
-            }               
-            else
-            {
-                PlayerModel.transform.localScale = Vector3.one * LevelMgr.Instance.playerTable.originalScale;                
-                RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
-                transform.localScale = Vector3.one;
-            }                
-        });
-        #endregion
+        }       
         CameraCtrl.Instance.CameraAdjust();           
     }
     
@@ -306,28 +289,13 @@ public class PlayerCtrl : MonoBehaviour
             CancelInvoke("PlayerAutoReceive");
             CameraPlay.Hit(new Color(0.14f, 0.5f, 0.14f), 0.5f);//展示受击动画  
             CameraPlay.EarthQuakeShake(0.2f, 15, 0.5f);//震动
-            if (GameManager.Instance.isGodWarMode)
-                DataManager.Instance.Hp -= damage;
-            else
-                LevelMgr.Instance.playerTable.hp -= damage;
-
+            LevelMgr.Instance.playerTable.hp -= damage;
             HUDText.Instance.Add("<color=#565554>- " + damage + "</color>", transform.position, AniType.Down);
-          
-            if (GameManager.Instance.isGodWarMode)
+
+            if (LevelMgr.Instance.playerTable.hp <= 0)
             {
-                if (DataManager.Instance.Hp <= 0)
-                {
-                    DataManager.Instance.Hp = 0;
-                    Die();
-                }
-            }
-            else
-            {
-                if (LevelMgr.Instance.playerTable.hp <= 0)
-                {
-                    LevelMgr.Instance.playerTable.hp = 0;
-                    Die();
-                }
+                LevelMgr.Instance.playerTable.hp = 0;
+                Die();
             }
             Messenger.Broadcast("UpdatePlayerHp"); //更新玩家信息
             isAutoRecive = false;

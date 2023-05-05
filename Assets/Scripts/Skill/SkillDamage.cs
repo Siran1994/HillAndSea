@@ -5,8 +5,7 @@ public class SkillDamage : MonoBehaviour
     public float SkillArea = 2.5f;
     public float damageRate = 1;//伤害倍率
     public bool isDelay = false;
-    public float delayTime = 0.5f;
-    int addArea = 0;
+    public float delayTime = 0.5f;   
     public bool isPlayer = true;
     [HideInInspector]
     public ArmorType armorType;//属性
@@ -22,16 +21,7 @@ public class SkillDamage : MonoBehaviour
     private void OnEnable()
     {
         if (isDes)
-            return;
-        #region 吃鸡模式
-        if (SceneManager.GetActiveScene().buildIndex != 1)
-        {
-            if (GameManager.Instance.isGodWarMode)
-                addArea = 20;
-            else
-                addArea = 0;
-        }        
-        #endregion
+            return;       
         if (isDelay)
             TimeManager.Instance.DelayCallBack(delayTime, delegate { SkillDamageCheck(damageRate); });
         else
@@ -41,7 +31,7 @@ public class SkillDamage : MonoBehaviour
     {
         if (isDes)
             return;
-        Gizmos.DrawWireSphere(transform.position, SkillArea + addArea);
+        Gizmos.DrawWireSphere(transform.position, SkillArea);
     }
 
     public void SkillDamageCheck(float rate)//伤害检测
@@ -97,7 +87,7 @@ public class SkillDamage : MonoBehaviour
 
     void CheckEnemy(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Enemy"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Enemy"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -108,20 +98,16 @@ public class SkillDamage : MonoBehaviour
                 {
                     CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
                     var CurrentEnemy = colliders[i].transform.GetComponent<EnemyAi>();
-                    #region 吃鸡模式
-
                     var damage = HUDText.Instance.DamageCounter
-                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : LevelMgr.Instance.playerTable.atkValue,
+                        (LevelMgr.Instance.playerTable.atkValue,
                         /*CurrentEnemy.currentEnemyInfo.def*/0,
                         LevelMgr.Instance.playerTable.armorType,
                         CurrentEnemy.currentEnemyInfo.armorType,
                         false,
-                        GameManager.Instance.isGodWarMode ? DataManager.Instance.SkillDamageRate : rate + PropData.addSkillDamage,
+                        rate + PropData.addSkillDamage,
                         0);
 
-                    HUDText.Instance.Add("- " + damage, CurrentEnemy.transform.position, AniType.Damage, 0, armorType);
-
-                    #endregion
+                    HUDText.Instance.Add("- " + damage, CurrentEnemy.transform.position, AniType.Damage, 0, armorType);                   
                     CurrentEnemy.UpdateEnemyHp(damage);
 
                     if (CurrentEnemy.currentEnemyInfo.hp <= 0)
@@ -137,7 +123,7 @@ public class SkillDamage : MonoBehaviour
 
     void CheckEgg(float rate)
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Egg"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Egg"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)
@@ -147,37 +133,18 @@ public class SkillDamage : MonoBehaviour
                 if (colliders[i].transform.CompareTag("Prop") && isPlayer)
                 {
                     var CurrentEgg = colliders[i].transform.GetComponent<Egg>();
-                    #region 吃鸡模式
-                    if (GameManager.Instance.isGodWarMode)
+                    CurrentEgg.count -= 1;
+                    CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.EggMaxCount);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
+                    CurrentEgg.HatchEffect.SetActive(true);
+                    CurrentEgg.PlayShakeAni();
+                    HUDText.Instance.Add("-1", CurrentEgg.transform.position, AniType.Damage, 0, armorType);
+                    if (CurrentEgg.count <= 0)
                     {
-                        CurrentEgg.gameObject.layer = 0;
-                        CurrentEgg.animator.Play("EggDie");
-                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                        CurrentEgg.HatchEffect.SetActive(true);
-                        CurrentEgg.PlayShakeAni();
-                        DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
-                        TimeManager.Instance.DelayCallBack(0.5f, delegate
-                        {   
-                            colliders[0].gameObject.SetActive(false);                           
-                            return;
-                        });
+                        CurrentEgg.count = 0;
+                        CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
+                        return;
                     }
-                    else
-                    {  
-                        CurrentEgg.count -= 1;
-                        CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.EggMaxCount);
-                        CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                        CurrentEgg.HatchEffect.SetActive(true);
-                        CurrentEgg.PlayShakeAni();
-                        HUDText.Instance.Add("-1", CurrentEgg.transform.position, AniType.Damage, 0, armorType);
-                        if (CurrentEgg.count <= 0)
-                        {
-                            CurrentEgg.count = 0;
-                            CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
-                            return;
-                        }                       
-                    }                    
-                    #endregion                   
                 }
             }
         }
@@ -221,7 +188,7 @@ public class SkillDamage : MonoBehaviour
    
     void CheckPlayer(float rate) //怪物技能攻击力
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea + addArea, 1 << LayerMask.NameToLayer("Player"));
+        Collider[] colliders = Physics.OverlapSphere(transform.transform.position, SkillArea, 1 << LayerMask.NameToLayer("Player"));
         if (colliders.Length > 0)
         {
             if (!colliders[0].gameObject.activeInHierarchy)

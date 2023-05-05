@@ -82,12 +82,7 @@ public class PlayerTable : ScriptableObject
     {
         get { return PlayerPrefsTool.GetFloat("originalScale"); }
         set { PlayerPrefsTool.SetFloat("originalScale", value); PlayerPrefsTool.Save(); }
-    }
-    public float gdModeScale
-    {
-        get { return PlayerPrefsTool.GetFloat("gdModeScale"); }
-        set { PlayerPrefsTool.SetFloat("gdModeScale", value); PlayerPrefsTool.Save(); }
-    }
+    }    
     public float cameraHight
     {
         get { return PlayerPrefs.GetFloat("cameraHight", 2); }
@@ -166,8 +161,7 @@ public class PlayerTable : ScriptableObject
         MonsterData monsterData = GetMonsterData(stateType, monsterId);
         SetData(lv);//设置属性,目前通用
         runSpeed = tmpPool.runSpeed;
-        originalScale = monsterData.originalScale;
-        gdModeScale = monsterData.gdModeScale;
+        originalScale = monsterData.originalScale;       
         cameraHight = monsterData.cameraHight;
         cameraDis = monsterData.cameraDis;
         cameraOffset = monsterData.cameraOffset;

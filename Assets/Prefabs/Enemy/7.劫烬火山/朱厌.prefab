@@ -825,7 +825,6 @@ GameObject:
   - component: {fileID: 3595957747878748806}
   - component: {fileID: 3595957747878748807}
   - component: {fileID: 3595957747878748808}
-  - component: {fileID: -7333240586380611761}
   m_Layer: 7
   m_Name: "\u6731\u538C"
   m_TagString: Enemy
@@ -925,7 +924,6 @@ MonoBehaviour:
   bellow: {fileID: 0}
   buffGo: {fileID: 0}
   EffectPos: {fileID: 2182039913822397051}
-  bl_MiniMapEntity: {fileID: 0}
   skillPre: {fileID: 8298756666411752038, guid: 00067a6e179f67e46a74a220712427d9, type: 3}
   "\u95EA\u7535": {fileID: 0}
   "\u72D0\u706B": {fileID: 0}
@@ -991,38 +989,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isCutout: 0
---- !u!114 &-7333240586380611761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4406210750443249631}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f131dd35d296fca4e90efc4ed717e48b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Target: {fileID: 0}
-  OffSet: {x: 0, y: 0, z: 0}
-  iconData: {fileID: 11400000, guid: 44a9a005006fac54c8333e0f70f69f37, type: 2}
-  ShowCircleArea: 0
-  CircleAreaRadius: 10
-  CircleAreaColor: {r: 1, g: 1, b: 1, a: 0.9}
-  isInteractable: 1
-  interacableAction: 0
-  InfoItem: "\u6731\u538C"
-  keepTextAlwaysFacingUp: 0
-  OffScreen: 1
-  opacityBasedDistance: 0
-  maxDistance: 250
-  iconFaceDirection: 1
-  DestroyWithObject: 1
-  BorderOffScreen: 0.01
-  RenderDelay: 0.3
-  m_Effect: 2
-  CustomIconPrefab: {fileID: 0}
-  landmark: {fileID: 0}
 --- !u!1 &4732940875025631516
 GameObject:
   m_ObjectHideFlags: 0

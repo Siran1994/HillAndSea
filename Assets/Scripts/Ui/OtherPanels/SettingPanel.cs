@@ -198,22 +198,5 @@ public class SettingPanel : MonoBehaviour
                 Screen.SetResolution(2400, 1080, true);
                 break;           
         }
-    }
-    public void IsEnterGDMode()
-    {
-        if (GameManager.Instance.isGodWarMode)
-        {
-            PlayerPrefs.SetInt("Quality", 0);
-            QualitySettings.SetQualityLevel(1, true);
-            ResolutionRatio(1);
-            Application.targetFrameRate = 30;
-        }
-        else
-        {
-            PlayerPrefs.SetInt("Quality", 1);
-            QualitySettings.SetQualityLevel(0, true);
-            ResolutionRatio(2);
-            Application.targetFrameRate = 30;
-        }
-    }
+    }    
 }

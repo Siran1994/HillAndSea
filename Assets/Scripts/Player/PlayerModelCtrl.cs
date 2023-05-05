@@ -8,8 +8,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public Transform AtkPos;
     public float AtkRadius = 2.5f;  
     [HideInInspector]
-    public GameObject buffGo;
-    int addArea = 0;
+    public GameObject buffGo;  
     public Transform EffectPos;//特效挂点
     private void Start()
     {
@@ -17,34 +16,15 @@ public class PlayerModelCtrl : MonoBehaviour
         if (SceneManager.GetActiveScene().buildIndex != 1)
         {
             PlayerCtrl.Instance.EnablePlayerSkill();
-            #region 吃鸡模式
-            Messenger.AddListener("EnterGDMode", (bool isGDMode) =>
+            if (PlayerCtrl.Instance.SkillGoList.Count > 0)
             {
-                if (isGDMode)
+                for (int i = 0; i < PlayerCtrl.Instance.SkillGoList.Count; i++)
                 {
-                    addArea = 30;
-                    isIn = false;
-                    PlayerCtrl.Instance.outlineEffect.enabled = false;
-                    isCanEat = false;
-                    Messenger.Broadcast("CanEat", false);
-
-                    Messenger.Broadcast("EnableSkill", false, string.Empty, (Sprite)null);
+                    Destroy(PlayerCtrl.Instance.SkillGoList[i]);
+                    PlayerCtrl.Instance.SkillGoList.RemoveAt(i);
                 }
-                else
-                {
-                    addArea = 0;
-                    if (PlayerCtrl.Instance.SkillGoList.Count > 0)
-                    {
-                        for (int i = 0; i < PlayerCtrl.Instance.SkillGoList.Count; i++)
-                        {
-                            Destroy(PlayerCtrl.Instance.SkillGoList[i]);
-                            PlayerCtrl.Instance.SkillGoList.RemoveAt(i);
-                        }
-                    }
-                    PlayerCtrl.Instance.EnablePlayerSkill();
-                }
-            });
-            #endregion
+            }
+            PlayerCtrl.Instance.EnablePlayerSkill();
         }
     }  
 
@@ -60,7 +40,7 @@ public class PlayerModelCtrl : MonoBehaviour
         {
             float _atkRange;
             if (LevelMgr.Instance.playerTable.lv >= 60)
-                _atkRange = AtkRadius * (1 + (LevelMgr.Instance.playerTable.lv - 60) * 0.01f) + addArea;
+                _atkRange = AtkRadius * (1 + (LevelMgr.Instance.playerTable.lv - 60) * 0.01f);
             else
                 _atkRange = AtkRadius;
 
@@ -145,9 +125,9 @@ public class PlayerModelCtrl : MonoBehaviour
                                     GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
                                     TimeManager.Instance.DelayCallBack(0.5f, delegate
                                     {
-                                        CameraCtrl.Instance.Follow.CameraDistance = DataManager.Instance.CameDis;
-                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = DataManager.Instance.ShoulderOffset;
-                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = DataManager.Instance.ArmOffset;
+                                        CameraCtrl.Instance.Follow.CameraDistance = 25;
+                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = 14;
+                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 8;
                                     });
                                     break;
                             }
@@ -189,12 +169,8 @@ public class PlayerModelCtrl : MonoBehaviour
         #endregion
     }
     public void AttackOverEvent()//玩家攻击结束
-    {       
-        if (GameManager.Instance.isGodWarMode)
-            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed;
-        else
-            PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
-
+    {
+        PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
         TimeManager.Instance.DelayCallBack(0.5f, delegate { MuteEffect(); });
     }
     public void HurtAnimEvent()//玩家开始受击
@@ -204,10 +180,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     public void HurtAnimOverEvent()//玩家受击结束
     {
-        if (GameManager.Instance.isGodWarMode)
-            PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed;
-        else
-            PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
+        PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
     }
     public void PlayRunSound()
     {       
@@ -267,30 +240,14 @@ public class PlayerModelCtrl : MonoBehaviour
                 {
                     CurrentEgg.HatchEffect.SetActive(false);                  
                 });
-                #region 吃鸡模式
-                if (GameManager.Instance.isGodWarMode)
+                CurrentEgg.count -= 1;
+                CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.EggMaxCount);
+                HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
+                if (CurrentEgg.count <= 0)
                 {
-                    CurrentEgg.gameObject.layer = 0;
-                    CurrentEgg.animator.Play("EggDie");
-                    HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
-                    DropManager.Instance.DropItemOut(colliders[0].transform.position);//掉落系统
-                    TimeManager.Instance.DelayCallBack(0.5f, delegate
-                    {
-                        colliders[0].gameObject.SetActive(false);
-                    });
+                    CurrentEgg.count = 0;
+                    CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
                 }
-                else
-                {                
-                    CurrentEgg.count -= 1;
-                    CurrentEgg.headHPPanel.ShowEnemyInfo((float)CurrentEgg.count / DataManager.Instance.EggMaxCount);
-                    HUDText.Instance.Add("-1", chaseTarget.transform.position, AniType.Damage);
-                    if (CurrentEgg.count <= 0)
-                    {
-                        CurrentEgg.count = 0;
-                        CurrentEgg.gameObject.layer = LayerMask.NameToLayer("EggDie");
-                    }                        
-                }
-                #endregion
             }
         }
     }
@@ -310,7 +267,7 @@ public class PlayerModelCtrl : MonoBehaviour
                
                 bool isBigHit = HUDText.isBigHit();
                 var damage = HUDText.Instance.DamageCounter
-                    (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : LevelMgr.Instance.playerTable.atkValue,
+                    (LevelMgr.Instance.playerTable.atkValue,
                     /*tmpEnemyAi.currentEnemyInfo.def*/0,
                     LevelMgr.Instance.playerTable.armorType,
                     tmpEnemyAi.currentEnemyInfo.armorType,
@@ -353,7 +310,7 @@ public class PlayerModelCtrl : MonoBehaviour
                   
                     bool isBigHit = HUDText.isBigHit();
                     var damage = HUDText.Instance.DamageCounter
-                        (GameManager.Instance.isGodWarMode ? DataManager.Instance.Atk : LevelMgr.Instance.playerTable.atkValue,
+                        (LevelMgr.Instance.playerTable.atkValue,
                         /*tmpBossAI.currentEnemyInfo.def*/0,
                         LevelMgr.Instance.playerTable.armorType,
                         tmpBossAI.currentEnemyInfo.armorType,
@@ -404,16 +361,8 @@ public class PlayerModelCtrl : MonoBehaviour
     public void SpeedChangeAni(float interval)//减速
     {
         PlayerCtrl.Instance.RunSpeed = 0;
-        if (GameManager.Instance.isGodWarMode)
-        {
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, DataManager.Instance.runSpeed, interval * 2f)
-            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = DataManager.Instance.runSpeed; });
-        }
-        else
-        {
-            DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, LevelMgr.Instance.playerTable.runSpeed, interval * 2f)
+        DOTween.To(() => PlayerCtrl.Instance.RunSpeed, x => PlayerCtrl.Instance.RunSpeed = x, LevelMgr.Instance.playerTable.runSpeed, interval * 2f)
            .OnComplete(delegate { PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed; });
-        }       
     }
     #endregion
 

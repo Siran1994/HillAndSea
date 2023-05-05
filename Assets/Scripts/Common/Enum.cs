@@ -205,9 +205,7 @@ public enum EggType
 }
 public enum DropType
 {
-    蛋,
-    技能,
-    Buff,
+    蛋,   
 }
 public enum SceneId
 {
@@ -258,7 +256,8 @@ public enum TaskPosType
     刑天传送门,
     失落天宫传送门,
     四神兽领地,
-    不死菩提树传送门
+    不死菩提树传送门,
+    神魔战场
 }
 public enum ArmorType
 {

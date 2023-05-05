@@ -86,16 +86,8 @@ public class GamePanel : MonoBehaviour
    
     private void UpdatePlayerHp()//更新玩家血量
     {
-        if (GameManager.Instance.isGodWarMode)
-        {            
-            hpProgress.fillAmount = (float)DataManager.Instance.Hp / DataManager.Instance.MaxHp;
-            hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;          
-        }
-        else
-        {
-            hpProgress.fillAmount = (float)LevelMgr.Instance.playerTable.hp / LevelMgr.Instance.playerTable.maxHp;
-            hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;          
-        }              
+        hpProgress.fillAmount = (float)LevelMgr.Instance.playerTable.hp / LevelMgr.Instance.playerTable.maxHp;
+        hpText.text = LevelMgr.Instance.playerTable.hp + "/" + LevelMgr.Instance.playerTable.maxHp;
     }
   
     public static float rate = 1f;
