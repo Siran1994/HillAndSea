@@ -4,7 +4,7 @@ using System.Collections;
 
 public class MagamDown : MonoBehaviour
 {
-    public GameObject Magam,Border;
+    public GameObject Magam,Border,AniCamera;
     public Sprite sprite;
     public GameObject SkyStone;
     public GameObject HandArea;
@@ -23,7 +23,14 @@ public class MagamDown : MonoBehaviour
         Border.gameObject.SetActive(true);
 
         if (LevelMgr.Instance.playerTable.lv > 33)
-            InvokeRepeating("StoneRain", 120, 120);
+        {
+            InvokeRepeating("StoneRain", 30, 120);
+            TimeManager.Instance.DelayCallBack(120, delegate
+             {
+                 StartCoroutine(MagamFallDown());
+             });
+        }
+           
         Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
         Messenger.AddListener("MagamFallComing", delegate { StartCoroutine(MagamFallDown()); });
     }   
@@ -49,12 +56,31 @@ public class MagamDown : MonoBehaviour
     }
     IEnumerator MagamFallDown()//岩浆下降
     {
-        yield return new WaitForSeconds(120);
+        yield return new WaitForSeconds(3);
         TipManager.Instance.ShowMissonTips("火山熔岩正在下降,神密洞口出现...");
-        Magam.transform.DOLocalMoveY(128, 8).SetEase(Ease.Linear)
+        yield return new WaitForSeconds(1.5f);
+        Magam.transform.DOLocalMoveY(128, 10).SetEase(Ease.Linear)
+            .OnStart(delegate 
+            {
+                GameManager.Instance.eventSystem.enabled = false;
+                TipManager.Instance.SetCanvasAlpha(0);
+                CameraPlay.WidescreenH_ON(Color.black, 1, AniCamera.GetComponent<Camera>());               
+                AniCamera.SetActive(true);
+                PlayerCtrl.Instance.isGod = true;
+                PlayerCtrl.Instance.canMove = false;
+            })
             .OnComplete(delegate
             {
                 Border.gameObject.SetActive(false);
+                CameraPlay.WidescreenH_OFF();
+                TipManager.Instance.SetCanvasAlpha(1);
+                TimeManager.Instance.DelayCallBack(2, delegate
+                {
+                    GameManager.Instance.eventSystem.enabled = true;
+                    AniCamera.SetActive(false);
+                    PlayerCtrl.Instance.isGod = false;
+                    PlayerCtrl.Instance.canMove = true;
+                });                
             });
     }
     IEnumerator SkyStoneDown()

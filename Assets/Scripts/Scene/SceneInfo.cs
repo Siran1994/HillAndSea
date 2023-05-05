@@ -94,7 +94,7 @@ public class SceneInfo : MonoBehaviour
 
             dirLight.DOColor(new Color(0.25f, 0.25f, 0.25f), 3);
 
-            TimeManager.Instance.DelayCallBack(30, delegate
+            TimeManager.Instance.DelayCallBack(40, delegate
             {
                 Speed = 0.5f;
                 float v1 = 0.3f;
