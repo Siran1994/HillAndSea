@@ -102,7 +102,7 @@ public class SandStormComing : MonoBehaviour
                     Info.dirLight.intensity = 0.2f;
                 });           
 
-            TimeManager.Instance.DelayCallBack(23, delegate
+            TimeManager.Instance.DelayCallBack(30, delegate
             {
                 audioSource.Pause();
                 FogAni(false);
@@ -147,7 +147,7 @@ public class SandStormComing : MonoBehaviour
         obj.transform.localScale = Vector3.zero;
         obj.transform.DOScale(Vector3.one * 2, 2f);
         obj.transform.parent = PlayerCtrl.Instance.transform.parent.parent.parent;
-        Destroy(obj, 18f);
+        Destroy(obj, 30f);
     }
     #endregion
 }

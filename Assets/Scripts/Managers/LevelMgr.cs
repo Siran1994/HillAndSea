@@ -194,7 +194,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.蓬莱仙岛;
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId.失落天宫;
+        return SceneId.蓬莱仙岛;
 #else
         switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
         {          
@@ -237,9 +237,14 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                 CameraCtrl.Instance._cinemachineTargetYaw = PlayerCtrl.Instance.transform.parent.eulerAngles.y - 360;
                 PlayerCtrl.Instance._controller.enabled = true;
                 PlayerCtrl.Instance.isGod = false;
-                PlayerCtrl.Instance.canMove = true;              
+                PlayerCtrl.Instance.canMove = true;
                 if (sceneId != SceneId.首页场景)
-                    PlayerPrefs.SetInt("TargetScene", (int)sceneId);
+                {
+                    if (PlayerPrefs.GetInt("TargetScene", 2) <= (int)sceneId)
+                    {
+                        PlayerPrefs.SetInt("TargetScene", (int)sceneId);
+                    }                    
+                }                    
                 switch (sceneId)
                 {
                     case SceneId.始龙之地:                      

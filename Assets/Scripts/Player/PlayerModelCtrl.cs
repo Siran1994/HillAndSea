@@ -52,7 +52,7 @@ public class PlayerModelCtrl : MonoBehaviour
     public void AttackEvent(int index)//玩家开始攻击
     {
         PlayAtkEffect(index);
-        PlaySound(atk);
+        PlaySound(atk);//攻击音效
         #region 攻击
         if (PlayerCtrl.Instance.SetFreeSkill)
             PlayerCtrl.Instance.skill.SetFree();
@@ -199,7 +199,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     public void HurtAnimEvent()//玩家开始受击
     {
-        PlaySound(audioHits[Random.Range(0, 3)]);       
+        PlaySound(audioHits[Random.Range(0, 3)]);  //受击音效     
         SpeedChangeAni(0.5f);
     }
     public void HurtAnimOverEvent()//玩家受击结束
@@ -210,8 +210,8 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.RunSpeed = LevelMgr.Instance.playerTable.runSpeed;
     }
     public void PlayRunSound()
-    {
-        PlaySound(audioSteps[Random.Range(0, 4)]);
+    {       
+        MusicManager.Instance.PlaySound(audioSteps[Random.Range(0, 4)]);
     }
     #endregion
 
@@ -595,8 +595,8 @@ public class PlayerModelCtrl : MonoBehaviour
     #endregion
 
     void AtkVfx(GameObject target)
-    {
-        PlaySound(audioHits[Random.Range(0, 3)]);//攻击音效
+    {        
+        MusicManager.Instance.PlaySound(audioHits[Random.Range(0, 3)]);//攻击音效
         SpeedChangeAni(0.5f);//减速
         FrameFrozen(1f);//顿帧
         Instantiate(DataManager.Instance.effectTable.GetEffect(0), AtkPos.position, Quaternion.identity);//攻击出血特效

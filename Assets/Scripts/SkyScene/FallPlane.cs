@@ -9,7 +9,7 @@ public class FallPlane : MonoBehaviour
             Debug.Log("Íæ¼ÒµôÂä!!!!");
             PlayerCtrl.Instance._controller.enabled = false;
             PlayerCtrl.Instance.canMove = false;
-            Messenger.Broadcast("PlayerFall");
+            AreaFall.Instance.PlayerFall();
         }
     }
 }
