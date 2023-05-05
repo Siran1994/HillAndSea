@@ -192,7 +192,8 @@ public class EnemyAi : BaseAi
         {
             if (currentEnemyInfo.enemyType == EnemyType.巨鲲 ||
                 currentEnemyInfo.enemyType == EnemyType.九尾 ||
-                currentEnemyInfo.enemyType == EnemyType.人参果树精)
+                currentEnemyInfo.enemyType == EnemyType.人参果树精||
+                currentEnemyInfo.enemyType == EnemyType.刑天)
                 return;
             if (Time.frameCount % 20 == 0)
             {
