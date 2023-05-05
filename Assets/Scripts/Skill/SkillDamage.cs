@@ -200,15 +200,7 @@ public class SkillDamage : MonoBehaviour
                     GameObject effct = Instantiate(DataManager.Instance.effectTable.GetEffect(0),
                            new Vector3(transform.position.x, transform.position.y + 1.0f, transform.position.z) + transform.forward,
                            Quaternion.identity);
-                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);
-                    //var damage = HUDText.Instance.DamageCounter
-                    //   (DataManager.Instance.b_Atk,
-                    //   LevelMgr.Instance.playerTable.def,
-                    //   armorType,
-                    //   LevelMgr.Instance.playerTable.armorType,
-                    //   false,
-                    //   damageRate,
-                    //   0);
+                    CameraPlay.EarthQuakeShake(0.2f, 15, 0.8f);                    
                     PlayerCtrl.Instance.UpdatePlayerHp((int)rate);
 
                     if (colliders[0].GetComponentInChildren<PlayerModelCtrl>().buffGo == null)

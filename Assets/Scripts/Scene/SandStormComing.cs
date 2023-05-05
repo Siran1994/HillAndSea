@@ -147,7 +147,7 @@ public class SandStormComing : MonoBehaviour
         obj.transform.localScale = Vector3.zero;
         obj.transform.DOScale(Vector3.one * 2, 2f);
         obj.transform.parent = PlayerCtrl.Instance.transform.parent.parent.parent;
-        Destroy(obj, 38f);
+        Destroy(obj, 35f);
     }
     #endregion
 }

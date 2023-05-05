@@ -27,7 +27,6 @@ public class PlayerModelCtrl : MonoBehaviour
             PlayerCtrl.Instance.EnablePlayerSkill();
         }
     }  
-
     #region Ö¡ÊÂ¼þ
     public void AttackEvent(int index)//Íæ¼Ò¿ªÊ¼¹¥»÷
     {
@@ -188,8 +187,7 @@ public class PlayerModelCtrl : MonoBehaviour
     }
     #endregion
 
-    #region ¹¥»÷¼ì²â  
-
+    #region ¹¥»÷¼ì²â
     void CheckHand(float atkRange)
     {
         Collider[] colliders = Physics.OverlapSphere(transform.transform.position, atkRange, 1 << LayerMask.NameToLayer("Egg"));

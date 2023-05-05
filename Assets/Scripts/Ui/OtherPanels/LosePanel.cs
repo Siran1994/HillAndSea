@@ -2,7 +2,6 @@ using DG.Tweening;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
-
 public class LosePanel : MonoBehaviour
 {
     public CanvasGroup canvasGroup;

@@ -19,8 +19,6 @@ public class DropManager : MonoBehaviour
     }
     public List<EggDropItem> eggDropList = new List<EggDropItem>();   
     public SkillTable skillTable;
-   
-
     #region µ°µôÂä
     //¸ÅÂÊµôÂä
     public void EggDropOut(Vector3 pos, List<float> rateList)
