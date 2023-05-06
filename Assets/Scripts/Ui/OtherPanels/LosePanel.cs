@@ -62,14 +62,30 @@ public class LosePanel : MonoBehaviour
         VideoManager.getInstance().showVideo(() =>
         {           
             if (Icon.sprite == sprites[0])
-            {
-                var oriSpeed = LevelMgr.Instance.playerTable.runSpeed;
-                var oriAtk = LevelMgr.Instance.playerTable.atkValue;
-                LevelMgr.Instance.playerTable.runSpeed *= 1 + 0.4f;
+            {              
+                var oriAtk = LevelMgr.Instance.playerTable.atkValue;              
                 LevelMgr.Instance.playerTable.atkValue *= 2;
                 TimeManager.Instance.DelayCallBack(30, delegate
                  {
-                     LevelMgr.Instance.playerTable.runSpeed = oriSpeed;                   
+                     switch (LevelMgr.Instance.playerTable.stateType)
+                     {
+                         case StateType.Ó×ÊÞ:
+                         case StateType.ÃÍÊÞ:
+                             LevelMgr.Instance.playerTable.runSpeed = 6;
+                             break;
+                         case StateType.»ÄÊÞ:
+                             LevelMgr.Instance.playerTable.runSpeed = 7;
+                             break;
+                         case StateType.»ÃÊÞ:
+                             LevelMgr.Instance.playerTable.runSpeed = 8;
+                             break;
+                         case StateType.ÉñÊÞ:
+                             LevelMgr.Instance.playerTable.runSpeed = 9;
+                             break;
+                         case StateType.ÕæÁé:
+                             LevelMgr.Instance.playerTable.runSpeed = 10;
+                             break;
+                     }
                      LevelMgr.Instance.playerTable.atkValue = oriAtk;
                  });
                 TipManager.Instance.ShowMissonTips("¹§Ï²Äú,³É¹¦»ñµÃ¸´»î½±Àø!");

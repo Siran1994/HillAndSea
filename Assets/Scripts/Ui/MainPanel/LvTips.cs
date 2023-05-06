@@ -51,19 +51,8 @@ public class LvTips : MonoBehaviour
             title.text = "涂山九尾";
             content.text = "50级开放";
             Icon.sprite = sprites[4];
-        }
+        }        
         if (lv >= 52 && lv < 60)
-        {
-            title.text = "神魔战场";
-            content.text = "52级开放";
-            Icon.sprite = sprites[5];
-            if (lv >= 52 && PlayerPrefs.GetInt("GDunLocked", 0) == 0)
-            {
-                TipManager.Instance.ShowUnLockedTips("神魔战场", "副本解锁");               
-                PlayerPrefs.SetInt("GDunLocked", 1);
-            }
-        }
-        if (lv >= 60)
         {
             title.text = "失落天宫";
             content.text = "60级开放";
@@ -72,6 +61,17 @@ public class LvTips : MonoBehaviour
             {
                 TipManager.Instance.ShowUnLockedTips("失落天宫", "副本解锁");               
                 PlayerPrefs.SetInt("SkyunLocked", 1);
+            }
+        }
+        if (lv >= 60)
+        {
+            title.text = "神魔战场";
+            content.text = "52级开放";
+            Icon.sprite = sprites[5];
+            if (lv >= 52 && PlayerPrefs.GetInt("GDunLocked", 0) == 0)
+            {
+                TipManager.Instance.ShowUnLockedTips("神魔战场", "副本解锁");
+                PlayerPrefs.SetInt("GDunLocked", 1);
             }
         }
     } 
