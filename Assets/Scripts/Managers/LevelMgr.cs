@@ -172,7 +172,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.蓬莱仙岛;
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId.云顶天宫;
+        return SceneId.蓬莱仙岛;
 #else
         switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
         {     
@@ -265,7 +265,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                     case SceneId.失落天宫:                        
                         ADManager._instance.onEvent("EnterSkyScene");
                         //传送到天宫任务
-                        TaskSystem.Instance.CheckTask(1018, 18);
+                        TaskSystem.Instance.CheckTask(1017, 17);
                         isBossRoom = true;
                         break;
                     case SceneId.云顶天宫:                       

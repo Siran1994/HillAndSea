@@ -81,15 +81,15 @@ public class BtnGroups : MonoBehaviour
     }
     //ÁÙÊ±ÐèÇó
     public void CheckGDAndSky(int lv)
-    {
-        if (lv >= 52)
-            GDSceneBtn.gameObject.SetActive(true);
-        else
-            GDSceneBtn.gameObject.SetActive(false);
+    {       
         if (lv >= 60)
             SkySceneBtn.gameObject.SetActive(true);
         else
             SkySceneBtn.gameObject.SetActive(false);
+        if (lv >= 65)
+            GDSceneBtn.gameObject.SetActive(true);
+        else
+            GDSceneBtn.gameObject.SetActive(false);
     }
 
     void Start()

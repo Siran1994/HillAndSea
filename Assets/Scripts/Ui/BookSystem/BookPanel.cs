@@ -92,7 +92,7 @@ public class BookPanel : MonoBehaviour
                 {
                     VideoManager.getInstance().showVideo(() =>
                     {
-                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 10);
+                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 5);
                         UpdateClipCount();
                     });
                 });
@@ -131,7 +131,7 @@ public class BookPanel : MonoBehaviour
                 {
                     VideoManager.getInstance().showVideo(() =>
                     {
-                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 10);
+                        DataManager.Instance.eggTable.SetClipCount(currentClipName, 5);
                         UpdateClipCount();
                     });
                 }
@@ -289,8 +289,6 @@ public class BookPanel : MonoBehaviour
             }
         }        
     }
-
-
     void OnChoose(bool isOn)
     {
         MusicManager.Instance.PlaySound(12);

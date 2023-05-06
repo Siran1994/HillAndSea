@@ -15,7 +15,6 @@ public class LordAndBossPanel : MonoBehaviour
     public Button SkySceneBtn;
     public Sprite[] BtnIcons;
 
-
     [Header("Boss信息")]
     public Image BossIcon;
     public Text BossName;
@@ -35,32 +34,11 @@ public class LordAndBossPanel : MonoBehaviour
         for (int i = 0; i < Btns.Length; i++)
         {
             Btns[i].onValueChanged.AddListener(OnChoose);
-        }
-        GDSceneBtn.onClick.AddListener(delegate
-        {
-            MusicManager.Instance.PlaySound(12);
-            BossIcon.sprite = bossIcons[0];
-            BossIcon.SetNativeSize();
-            BossName.text = "刑天";
-            SkyHit.SetActive(true);
-            TreeBoss.SetActive(false);
-            currentSelectIndex = 0;
-            if (LevelMgr.Instance.playerTable.lv >= 55)
-            {
-                NoEnterRoomBtn.SetActive(false);
-                EnterRoomBtn.gameObject.SetActive(true);               
-            }
-            else
-            {
-                NoEnterRoomBtn.SetActive(true);
-                EnterRoomBtn.gameObject.SetActive(false);               
-            }
-        });
-
+        }     
         SkySceneBtn.onClick.AddListener(delegate
         {
             MusicManager.Instance.PlaySound(12);
-            BossIcon.sprite = bossIcons[1];
+            BossIcon.sprite = bossIcons[0];
             BossIcon.SetNativeSize();
             BossName.text = "不死菩提树";
             SkyHit.SetActive(false);
@@ -75,6 +53,26 @@ public class LordAndBossPanel : MonoBehaviour
             {
                 NoEnterRoomBtn.SetActive(true);
                 EnterRoomBtn.gameObject.SetActive(false);                
+            }
+        });
+        GDSceneBtn.onClick.AddListener(delegate
+        {
+            MusicManager.Instance.PlaySound(12);
+            BossIcon.sprite = bossIcons[1];
+            BossIcon.SetNativeSize();
+            BossName.text = "刑天";
+            SkyHit.SetActive(true);
+            TreeBoss.SetActive(false);
+            currentSelectIndex = 0;
+            if (LevelMgr.Instance.playerTable.lv >= 65)
+            {
+                NoEnterRoomBtn.SetActive(false);
+                EnterRoomBtn.gameObject.SetActive(true);
+            }
+            else
+            {
+                NoEnterRoomBtn.SetActive(true);
+                EnterRoomBtn.gameObject.SetActive(false);
             }
         });
         EnterRoomBtn.onClick.AddListener(delegate
@@ -93,12 +91,10 @@ public class LordAndBossPanel : MonoBehaviour
             PlayerCtrl.Instance.isGod = false;
         });
     }
-
     private void OnEnable()
     {
         ShowPanel(0);
     }
-
     void OnChoose(bool isOn)
     {
         MusicManager.Instance.PlaySound(12);
@@ -110,7 +106,6 @@ public class LordAndBossPanel : MonoBehaviour
             }
         }
     }
-
     void ShowPanel(int index)
     {
         switch (index)
@@ -126,11 +121,11 @@ public class LordAndBossPanel : MonoBehaviour
                 Panels[1].SetActive(true);
                 BossIcon.sprite = bossIcons[0];
                 BossIcon.SetNativeSize();
-                BossName.text = "刑天";
-                SkyHit.SetActive(true);
-                TreeBoss.SetActive(false);
+                BossName.text = "不死菩提树";
+                SkyHit.SetActive(false);
+                TreeBoss.SetActive(true);
                 currentSelectIndex = 0;
-                if (LevelMgr.Instance.playerTable.lv >= 55)
+                if (LevelMgr.Instance.playerTable.lv >= 60)
                 {
                     NoEnterRoomBtn.SetActive(false);
                     EnterRoomBtn.gameObject.SetActive(true);
@@ -139,17 +134,16 @@ public class LordAndBossPanel : MonoBehaviour
                 {
                     NoEnterRoomBtn.SetActive(true);
                     EnterRoomBtn.gameObject.SetActive(false);
-                }
-                if (LevelMgr.Instance.playerTable.lv >= 55)
-                    GDSceneBtn.GetComponent<Image>().sprite = BtnIcons[1];
-                else
-                    GDSceneBtn.GetComponent<Image>().sprite = BtnIcons[0];
+                }               
                 if (LevelMgr.Instance.playerTable.lv >= 60)
                     SkySceneBtn.GetComponent<Image>().sprite = BtnIcons[3];
                 else
                     SkySceneBtn.GetComponent<Image>().sprite = BtnIcons[2];
+                if (LevelMgr.Instance.playerTable.lv >= 65)
+                    GDSceneBtn.GetComponent<Image>().sprite = BtnIcons[1];
+                else
+                    GDSceneBtn.GetComponent<Image>().sprite = BtnIcons[0];
                 break;
         }
     }
-
 }

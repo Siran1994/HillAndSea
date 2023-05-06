@@ -240,18 +240,18 @@ public class TaskSystem : MonoBehaviour
                     //打败Boss任务
                     CheckTask(1013, 13);
                 break;
-            case 1017:
+            case 1016:
                 if (PlayerPrefs.GetInt("FoxIsDead", 0) == 1)
                     //打败Boss任务
-                    CheckTask(1017, 17);
-                break;
-            case 1016:
-                if (PlayerPrefs.GetInt("SkyHitDie", 0) == 1)
-                    //打败Boss任务
                     CheckTask(1016, 16);
+                break;           
+            case 1019:
+                if (PlayerPrefs.GetInt("TreeBossIsDead", 0) == 1)
+                    //打败Boss任务
+                    CheckTask(1019, 19);
                 break;
             case 1020:
-                if (PlayerPrefs.GetInt("TreeBossIsDead", 0) == 1)
+                if (PlayerPrefs.GetInt("SkyHitDie", 0) == 1)
                     //打败Boss任务
                     CheckTask(1020, 20);
                 break;
