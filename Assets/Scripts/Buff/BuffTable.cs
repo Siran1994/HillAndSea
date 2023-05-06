@@ -236,15 +236,31 @@ public class BuffTable : ScriptableObject
                         info.currentEnemyInfo.atkValue = tmp6;
                     });
                     break;
-                case BuffType.øÒ±©://+“∆ÀŸ∫Õπ•ÀŸ
-                    var Tmp7 = LevelMgr.Instance.playerTable.runSpeed;
-                    var Tmp8 = PlayerCtrl.Instance._animator.speed;
+                case BuffType.øÒ±©://+“∆ÀŸ∫Õπ•ÀŸ                                    
                     LevelMgr.Instance.playerTable.runSpeed *= 1 + (int)buffInfo.damageOrOtherEffects[GetIndex()];
                     PlayerCtrl.Instance._animator.speed *= 1 + (int)buffInfo.damageOrOtherEffects[GetIndex()];
                     TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate
                     {
-                        LevelMgr.Instance.playerTable.runSpeed = Tmp7;
-                        PlayerCtrl.Instance._animator.speed = Tmp8;
+                        switch (LevelMgr.Instance.playerTable.stateType)
+                        {
+                            case StateType.”◊ ﬁ:                             
+                            case StateType.√Õ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 6;
+                                break;
+                            case StateType.ªƒ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 7;
+                                break;
+                            case StateType.ª√ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 8;
+                                break;
+                            case StateType.…Ò ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 9;
+                                break;
+                            case StateType.’Ê¡È:
+                                LevelMgr.Instance.playerTable.runSpeed = 10;
+                                break;                           
+                        }
+                        PlayerCtrl.Instance._animator.speed = 1;
                     });
                     break;
             }
@@ -300,14 +316,30 @@ public class BuffTable : ScriptableObject
                     });
                     break;
                 case BuffType.øÒ±©://+“∆ÀŸ∫Õπ•ÀŸ
-                    var Tmp7 = LevelMgr.Instance.playerTable.runSpeed;
-                    var Tmp8 = PlayerCtrl.Instance._animator.speed;
                     LevelMgr.Instance.playerTable.runSpeed *= 1 + (int)buffInfo.damageOrOtherEffects[GetIndex()];
                     PlayerCtrl.Instance._animator.speed *= 1 + (int)buffInfo.damageOrOtherEffects[GetIndex()];
                     TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate
                     {
-                        LevelMgr.Instance.playerTable.runSpeed = Tmp7;
-                        PlayerCtrl.Instance._animator.speed = Tmp8;
+                        switch (LevelMgr.Instance.playerTable.stateType)
+                        {
+                            case StateType.”◊ ﬁ:
+                            case StateType.√Õ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 6;
+                                break;
+                            case StateType.ªƒ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 7;
+                                break;
+                            case StateType.ª√ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 8;
+                                break;
+                            case StateType.…Ò ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 9;
+                                break;
+                            case StateType.’Ê¡È:
+                                LevelMgr.Instance.playerTable.runSpeed = 10;
+                                break;
+                        }
+                        PlayerCtrl.Instance._animator.speed = 1;
                     });
                     break;
             }
@@ -325,15 +357,31 @@ public class BuffTable : ScriptableObject
                     });
                     break;
                 case BuffType.±˘∂≥:
-                case BuffType.≥Ÿª∫:
-                    var tmp3 = PlayerCtrl.Instance.RunSpeed;
-                    var tmp4 = PlayerCtrl.Instance._animator.speed;
+                case BuffType.≥Ÿª∫:                   
                     PlayerCtrl.Instance.RunSpeed *= 1 - buffInfo.damageOrOtherEffects[GetIndex()];
                     PlayerCtrl.Instance._animator.speed *= 1 - buffInfo.damageOrOtherEffects[GetIndex()];
                     TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate
                     {
-                        PlayerCtrl.Instance.RunSpeed = tmp3;
-                        PlayerCtrl.Instance._animator.speed = tmp4;
+                        switch (LevelMgr.Instance.playerTable.stateType)
+                        {
+                            case StateType.”◊ ﬁ:
+                            case StateType.√Õ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 6;
+                                break;
+                            case StateType.ªƒ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 7;
+                                break;
+                            case StateType.ª√ ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 8;
+                                break;
+                            case StateType.…Ò ﬁ:
+                                LevelMgr.Instance.playerTable.runSpeed = 9;
+                                break;
+                            case StateType.’Ê¡È:
+                                LevelMgr.Instance.playerTable.runSpeed = 10;
+                                break;
+                        }
+                        PlayerCtrl.Instance._animator.speed = 1;
                     });                   
                     break;
                 case BuffType.ªÿ∏¥:                   

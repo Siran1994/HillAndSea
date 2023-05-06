@@ -25,10 +25,10 @@ public static class SceneList
     public static void 蓬莱仙岛10() { ScenesMenu.OpenScene("Assets/Scenes/蓬莱仙岛.unity"); }
     [MenuItem("Scene List/青丘之山", priority = 10)]
     public static void 青丘之山11() { ScenesMenu.OpenScene("Assets/Scenes/青丘之山.unity"); }
-    [MenuItem("Scene List/神魔战场", priority = 10)]
-    public static void 神魔战场12() { ScenesMenu.OpenScene("Assets/Scenes/神魔战场.unity"); }
     [MenuItem("Scene List/失落天宫", priority = 10)]
-    public static void 失落天宫13() { ScenesMenu.OpenScene("Assets/Scenes/失落天宫.unity"); }
+    public static void 失落天宫12() { ScenesMenu.OpenScene("Assets/Scenes/失落天宫.unity"); }
     [MenuItem("Scene List/云顶天宫", priority = 10)]
-    public static void 云顶天宫14() { ScenesMenu.OpenScene("Assets/Scenes/云顶天宫.unity"); }
+    public static void 云顶天宫13() { ScenesMenu.OpenScene("Assets/Scenes/云顶天宫.unity"); }
+    [MenuItem("Scene List/神魔战场", priority = 10)]
+    public static void 神魔战场14() { ScenesMenu.OpenScene("Assets/Scenes/神魔战场.unity"); }
 }

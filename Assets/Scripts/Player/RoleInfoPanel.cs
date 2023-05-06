@@ -23,6 +23,7 @@ public class RoleInfoPanel : MonoBehaviour
     [Header("进阶属性")]
     public Text SkillDamage;
     public Text CritDam;
+    public Text AtkSpeed;
     public Text Desc;
 
     [Header("战力属性")]
@@ -64,6 +65,11 @@ public class RoleInfoPanel : MonoBehaviour
 
         SkillDamage.text = "技能攻击力:  <color=#925858>" + PropData.addSkillDamage + "</color>";
         CritDam.text = "暴击伤害:  <color=#925858>" + PropData.addCritDam + "</color>";
+        if (PlayerCtrl.Instance._animator)
+            AtkSpeed.text = "攻速:  <color=#925858>" + PlayerCtrl.Instance._animator.speed + "</color>";
+        else
+            AtkSpeed.text = "攻速:  <color=#925858>" + 1 + "</color>";
+
         Desc.text= "描述:  <color=#925858>" + LevelMgr.Instance.playerTable.describe + "</color>";
 
 

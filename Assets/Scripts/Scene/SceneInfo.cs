@@ -24,7 +24,8 @@ public class SceneInfo : MonoBehaviour
         skyboxMat.SetFloat("_Exposure", 1);      
         color = dirLight.color;
         skyboxMat.SetFloat("_Rotation", v);
-        NextSceneDoor.SetActive(false);
+        if (NextSceneDoor)
+            NextSceneDoor.SetActive(false);
         CheckTransDoor(sceneId);//´«ËÍÃÅ¼ì²â
         Messenger.AddListener("OpenDoor", delegate 
         {
@@ -48,27 +49,27 @@ public class SceneInfo : MonoBehaviour
         switch (sceneId)
         {
             case SceneId.Ê¼ÁúÖ®µØ:
-                if (LevelMgr.Instance.playerTable.lv >= 10)
+                if (LevelMgr.Instance.playerTable.lv >= 10 && NextSceneDoor)
                     NextSceneDoor.SetActive(true);
                 break;
             case SceneId.¾ÅÀèÕÓÔó:
-                if (LevelMgr.Instance.playerTable.lv >= 20)
+                if (LevelMgr.Instance.playerTable.lv >= 20 && NextSceneDoor)
                     NextSceneDoor.SetActive(true);
                 break;
             case SceneId.´ó»ÄÖ®µØ:
-                if (LevelMgr.Instance.playerTable.lv >= 30)
+                if (LevelMgr.Instance.playerTable.lv >= 30 && NextSceneDoor)
                     NextSceneDoor.SetActive(true);
                 break;
             case SceneId.½Ù½ý»ðÉ½:
-                if (LevelMgr.Instance.playerTable.lv >= 40)
+                if (LevelMgr.Instance.playerTable.lv >= 40 && NextSceneDoor)
                     NextSceneDoor.SetActive(true);
                 break;
             case SceneId.ÅîÀ³ÏÉµº:
-                if (LevelMgr.Instance.playerTable.lv >= 50)
+                if (LevelMgr.Instance.playerTable.lv >= 50 && NextSceneDoor)
                     NextSceneDoor.SetActive(true);
                 break;
-            case SceneId.ÉñÄ§Õ½³¡:
-                if (LevelMgr.Instance.playerTable.lv >= 55)
+            case SceneId.Ê§ÂäÌì¹¬:
+                if (LevelMgr.Instance.playerTable.lv >= 60 && NextSceneDoor)
                     NextSceneDoor.SetActive(true);
                 break;
         }

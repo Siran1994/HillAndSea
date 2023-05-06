@@ -172,22 +172,17 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.蓬莱仙岛;
         if (playerTable.lv > 60)
             SceneId = SceneId.失落天宫;
-        return SceneId.神魔战场;
+        return SceneId.云顶天宫;
 #else
         switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
-        {          
-          
+        {     
             case SceneId.黄金沙漠:              
             case SceneId.旷野森林:
             case SceneId.炎热地狱:
             case SceneId.无尽大海:
-            case SceneId.青丘之山:
-            case SceneId.神魔战场:        
+            case SceneId.青丘之山:                 
             case SceneId.云顶天宫:
-                if ((SceneId)PlayerPrefs.GetInt("TargetScene") == SceneId.神魔战场)
-                    SceneId = SceneId.蓬莱仙岛;
-                else
-                    SceneId = (SceneId)(PlayerPrefs.GetInt("TargetScene", 2) - 1);
+               SceneId = (SceneId)(PlayerPrefs.GetInt("TargetScene", 2) - 1);                    
                 break;
             case SceneId.始龙之地:              
             case SceneId.九黎沼泽:              
@@ -195,6 +190,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             case SceneId.劫烬火山:              
             case SceneId.蓬莱仙岛:              
             case SceneId.失落天宫:
+            case SceneId.神魔战场:  
                 SceneId = (SceneId)PlayerPrefs.GetInt("TargetScene", 2);
                 break;
         }
@@ -265,11 +261,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         CameraCtrl.Instance._cinemachineTargetYaw = 90;
                         ADManager._instance.onEvent("EnterFoxScene");
                         isBossRoom = true;
-                        break;
-                    case SceneId.神魔战场:                       
-                        ADManager._instance.onEvent("EnterGDScene");
-                        isBossRoom = true;
-                        break;
+                        break;                   
                     case SceneId.失落天宫:                        
                         ADManager._instance.onEvent("EnterSkyScene");
                         //传送到天宫任务
@@ -279,6 +271,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                     case SceneId.云顶天宫:                       
                         CameraCtrl.Instance._cinemachineTargetYaw = 180;
                         ADManager._instance.onEvent("EnterTreeBossScene");
+                        isBossRoom = true;
+                        break;
+                    case SceneId.神魔战场:
+                        ADManager._instance.onEvent("EnterGDScene");
                         isBossRoom = true;
                         break;
                 }

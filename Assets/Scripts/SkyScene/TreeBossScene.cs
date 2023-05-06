@@ -9,7 +9,7 @@ public class TreeBossScene : MonoBehaviour
     public Camera camera;
     public GameObject TreeBossComing;
     public GameObject TreeBossDieing;
-    public GameObject BossBorn;   
+    public GameObject BossBorn,Stone;   
     private void Start()
     {
         TreeBossComing.SetActive(false);
@@ -17,7 +17,8 @@ public class TreeBossScene : MonoBehaviour
         TimeLine.SetActive(false);
         Camera.SetActive(false);
         StartCoroutine(BossComing());
-        BossBorn.gameObject.SetActive(false);  
+        BossBorn.gameObject.SetActive(false);
+        Stone.SetActive(true);
     }
 
     public void BossDieAni()
@@ -80,5 +81,6 @@ public class TreeBossScene : MonoBehaviour
         TipManager.Instance.SetCanvasAlpha(1);
         yield return new WaitForSeconds(0.05f);
         PlayerCtrl.Instance.transform.gameObject.GetComponent<NavMeshObstacle>().enabled = true;
+        Stone.SetActive(false);
     }
 }

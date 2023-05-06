@@ -47,12 +47,7 @@ public class BossDoor : MonoBehaviour
                     title = "Boss挑战"; 
                     desc = "是否进入青丘之山挑战涂山九尾?";
                     EnterBossScene(title, desc);
-                    break;
-                case SceneId.神魔战场:
-                    title = "Boss挑战"; 
-                    desc = "是否进入神魔战场挑战魔兵刑天?";
-                    EnterBossScene(title, desc);
-                    break;
+                    break;               
                 case SceneId.失落天宫:
                     title = "Boss挑战"; 
                     desc = "是否进入失落天宫挑战四方位神兽?";
@@ -61,6 +56,11 @@ public class BossDoor : MonoBehaviour
                 case SceneId.云顶天宫:
                     title = "Boss挑战";
                     desc = "是否进入云顶天宫挑战不死菩提树?";
+                    EnterBossScene(title, desc);
+                    break;
+                case SceneId.神魔战场:
+                    title = "Boss挑战";
+                    desc = "是否进入神魔战场挑战魔兵刑天?";
                     EnterBossScene(title, desc);
                     break;
             }            
