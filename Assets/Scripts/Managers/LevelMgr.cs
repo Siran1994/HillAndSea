@@ -266,7 +266,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         ADManager._instance.onEvent("EnterSkyScene");
                         //传送到天宫任务
                         TaskSystem.Instance.CheckTask(1017, 17);
-                        isBossRoom = true;
+                        isBossRoom = false;
                         break;
                     case SceneId.云顶天宫:                       
                         CameraCtrl.Instance._cinemachineTargetYaw = 180;
@@ -275,7 +275,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         break;
                     case SceneId.神魔战场:
                         ADManager._instance.onEvent("EnterGDScene");
-                        isBossRoom = true;
+                        isBossRoom = false;
                         break;
                 }
             }

@@ -123,6 +123,7 @@ public class BossRewardPanel : MonoBehaviour
     }    
     public void ShowRewardPanel(EnemyType enemyType)
     {
+        MusicManager.Instance.PlaySound(0);
         gameObject.SetActive(true);
         currentEnemyType = enemyType;
         switch (enemyType)

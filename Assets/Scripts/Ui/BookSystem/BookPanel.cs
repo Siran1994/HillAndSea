@@ -303,14 +303,11 @@ public class BookPanel : MonoBehaviour
 
     private void OnEnable()
     {
-        CheckPlayerState();
+       // CheckPlayerState();
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-
         if (firstTime)
-        {
             firstTime = false;
-        }
         else
         {
             if (ADManager._instance.isNotTapTap)
@@ -478,7 +475,6 @@ public class BookPanel : MonoBehaviour
     }
     void CheckPlayerState()//µÈ¼¶½âËø
     {
-
         if (LevelMgr.Instance.playerTable.lv >= 1 && LevelMgr.Instance.playerTable.lv <= 10)
         {
             for (int i = 0; i < ClipBtns.Length; i++)

@@ -43,7 +43,7 @@ public class LordAndBossPanel : MonoBehaviour
             BossName.text = "不死菩提树";
             SkyHit.SetActive(false);
             TreeBoss.SetActive(true);
-            currentSelectIndex = 1;
+            currentSelectIndex = 0;
             if (LevelMgr.Instance.playerTable.lv >= 60)
             {
                 NoEnterRoomBtn.SetActive(false);
@@ -63,7 +63,7 @@ public class LordAndBossPanel : MonoBehaviour
             BossName.text = "刑天";
             SkyHit.SetActive(true);
             TreeBoss.SetActive(false);
-            currentSelectIndex = 0;
+            currentSelectIndex = 1;
             if (LevelMgr.Instance.playerTable.lv >= 65)
             {
                 NoEnterRoomBtn.SetActive(false);
@@ -79,12 +79,12 @@ public class LordAndBossPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             switch (currentSelectIndex)
-            {
-                case 0://进入刑天副本
-                    LevelMgr.Instance.EnterBossScene(SceneId.神魔战场);
-                    break;
-                case 1://进入天宫副本
+            {               
+                case 0://进入天宫副本
                     LevelMgr.Instance.EnterBossScene(SceneId.失落天宫);
+                    break;
+                case 1://进入刑天副本
+                    LevelMgr.Instance.EnterBossScene(SceneId.神魔战场);
                     break;
             }
             transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });

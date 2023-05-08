@@ -176,7 +176,7 @@ public class EnemyAi : BaseAi
     {
         for (int i = 0; i < meshRenderers.Length; i++)
             meshRenderers[i].enabled = isShow;
-      //  hpPanel.gameObject.SetActive(isShow);
+        hpPanel.gameObject.SetActive(isShow);
         anim.enabled = isShow;
         if (navMeshAgent.isOnNavMesh)
             navMeshAgent.isStopped = !isShow;
