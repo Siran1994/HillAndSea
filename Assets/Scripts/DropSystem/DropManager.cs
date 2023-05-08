@@ -11,8 +11,8 @@ public class DropManager : MonoBehaviour
     [Header("是否开启掉落系统")]
     public bool isEnableDropSystem = false;
     [Header("普通模式是否开启掉落系统")]
-    public bool isEnableNorMode = true;   
-
+    public bool isEnableNorMode = true;
+    public GameObject DropEffect;
     private void Awake()
     {
         Instance = this;

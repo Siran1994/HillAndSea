@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.64924926, g: 0.6824621, b: 0.72474325, a: 1}
+  m_IndirectSpecularColor: {r: 0.64921546, g: 0.6824214, b: 0.7247722, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -690,8 +690,8 @@ Transform:
   m_LocalPosition: {x: 42.5, y: 30.499184, z: 433.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 17
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &72582983
 SphereCollider:
@@ -721,9 +721,6 @@ MonoBehaviour:
   radius: 35
   enemyBorn:
   - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
     maxCount: 1
     count: 0
 --- !u!1001 &93568292
@@ -1808,8 +1805,8 @@ Transform:
   m_LocalPosition: {x: 153.3, y: 30.499184, z: 301.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 8
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &213403907
 SphereCollider:
@@ -1838,10 +1835,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 28
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 41
     maxCount: 1
     count: 0
-  - enemyType: 48
+  - enemyType: 30
     maxCount: 1
     count: 0
 --- !u!1001 &217182624
@@ -2832,8 +2829,8 @@ Transform:
   m_LocalPosition: {x: 217.6, y: 30.499184, z: 288.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 9
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &308055753
 SphereCollider:
@@ -2865,7 +2862,7 @@ MonoBehaviour:
   - enemyType: 22
     maxCount: 1
     count: 0
-  - enemyType: 48
+  - enemyType: 33
     maxCount: 1
     count: 0
 --- !u!1001 &313509901
@@ -3899,8 +3896,8 @@ Transform:
   m_LocalPosition: {x: 94.6, y: 30.499184, z: 511.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 1
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &420753964
 SphereCollider:
@@ -3932,13 +3929,13 @@ MonoBehaviour:
   - enemyType: 22
     maxCount: 1
     count: 0
-  - enemyType: 48
+  - enemyType: 41
     maxCount: 1
     count: 0
-  - enemyType: 49
+  - enemyType: 40
     maxCount: 1
     count: 0
-  - enemyType: 42
+  - enemyType: 33
     maxCount: 1
     count: 0
 --- !u!1001 &425705033
@@ -4045,11 +4042,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 451433592}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 140.3, y: 30.499184, z: 214.5}
+  m_LocalPosition: {x: 102, y: 30.499184, z: 287.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 21
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &451433594
 SphereCollider:
@@ -4062,7 +4059,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 40
+  m_Radius: 50
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &451433595
 MonoBehaviour:
@@ -4076,12 +4073,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 25
+  radius: 30
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 30
     maxCount: 1
     count: 0
 --- !u!1 &468636586
@@ -4110,11 +4104,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 468636586}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 60, y: 30.499184, z: 251.6}
+  m_LocalPosition: {x: 46.9, y: 30.499184, z: 264.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 19
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &468636588
 SphereCollider:
@@ -4143,10 +4137,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 35
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 33
     maxCount: 1
     count: 0
 --- !u!1001 &474610259
@@ -5053,8 +5044,8 @@ Transform:
   m_LocalPosition: {x: 354.4, y: 30.499184, z: 384.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 16
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &559216196
 SphereCollider:
@@ -5083,10 +5074,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 35
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 42
     maxCount: 1
     count: 0
 --- !u!4 &578637257 stripped
@@ -5768,11 +5756,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 669260461}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 198.8, y: 30.499184, z: 529.5}
+  m_LocalPosition: {x: 202.1, y: 30.499184, z: 518.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 3
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &669260463
 SphereCollider:
@@ -5801,7 +5789,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 47
     maxCount: 1
     count: 0
   - enemyType: 48
@@ -8801,11 +8789,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 939284242}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 226.2, y: 30.499184, z: 242.3}
+  m_LocalPosition: {x: 233.5, y: 30.499184, z: 243.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 22
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &939284244
 SphereCollider:
@@ -8835,9 +8823,6 @@ MonoBehaviour:
   radius: 30
   enemyBorn:
   - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
     maxCount: 1
     count: 0
 --- !u!1001 &941780130
@@ -9073,6 +9058,46 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3552132784575654270, guid: c46acef9eb331de4ea56c4bffa235d14, type: 3}
   m_PrefabInstance: {fileID: 952923570}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &963195903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 963195904}
+  m_Layer: 0
+  m_Name: "\u9B54"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &963195904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963195903}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 669260462}
+  - {fileID: 1631001093}
+  - {fileID: 1514053026}
+  - {fileID: 1778354110}
+  - {fileID: 1211298111}
+  - {fileID: 1001946493}
+  - {fileID: 559216195}
+  - {fileID: 1610457678}
+  - {fileID: 2030082087}
+  - {fileID: 1136063677}
+  m_Father: {fileID: 1131730973}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &980132793
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9322,11 +9347,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1001946492}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 303.6, y: 30.499184, z: 450.1}
+  m_LocalPosition: {x: 303.6, y: 30.499184, z: 450.10004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 15
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1001946494
 SphereCollider:
@@ -9355,7 +9380,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 47
     maxCount: 1
     count: 0
   - enemyType: 48
@@ -10000,11 +10025,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1111126647}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 39.3, y: 30.499184, z: 304.8}
+  m_LocalPosition: {x: 32.8, y: 30.499184, z: 354.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 18
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1111126649
 SphereCollider:
@@ -10033,10 +10058,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 35
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 41
     maxCount: 1
     count: 0
 --- !u!1001 &1119515332
@@ -10235,30 +10257,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 754621113}
-  - {fileID: 420753963}
-  - {fileID: 1561661477}
-  - {fileID: 669260462}
-  - {fileID: 1631001093}
-  - {fileID: 1514053026}
-  - {fileID: 1211298111}
-  - {fileID: 1471284406}
-  - {fileID: 213403906}
-  - {fileID: 308055752}
-  - {fileID: 1996492110}
-  - {fileID: 1610457678}
-  - {fileID: 2030082087}
-  - {fileID: 2131539264}
-  - {fileID: 1778354110}
-  - {fileID: 1001946493}
-  - {fileID: 559216195}
-  - {fileID: 72582982}
-  - {fileID: 1111126648}
-  - {fileID: 468636587}
-  - {fileID: 1469458205}
-  - {fileID: 451433593}
-  - {fileID: 939284243}
-  - {fileID: 1136063677}
-  - {fileID: 1574705634}
+  - {fileID: 1402455209}
+  - {fileID: 963195904}
   m_Father: {fileID: 333559481}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -10288,11 +10288,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1136063676}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 301.6, y: 30.499184, z: 219.2}
+  m_LocalPosition: {x: 312.2, y: 30.499184, z: 229.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 23
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1136063678
 SphereCollider:
@@ -10321,9 +10321,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
   - enemyType: 48
     maxCount: 1
     count: 0
@@ -10649,11 +10646,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1211298110}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 249.7, y: 30.499184, z: 383.1}
+  m_LocalPosition: {x: 267.6, y: 30.499184, z: 396.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 6
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1211298112
 SphereCollider:
@@ -10682,10 +10679,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 47
     maxCount: 1
     count: 0
-  - enemyType: 48
+  - enemyType: 49
+    maxCount: 1
+    count: 0
+  - enemyType: 42
     maxCount: 1
     count: 0
 --- !u!1001 &1223775416
@@ -11927,6 +11927,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8811341261187939794, guid: 6ce28d91cb8ed71478e4b2b850ec4757, type: 3}
   m_PrefabInstance: {fileID: 1429097709}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1402455208
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1402455209}
+  m_Layer: 0
+  m_Name: "\u795E"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1402455209
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402455208}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 1574705634}
+  - {fileID: 939284243}
+  - {fileID: 451433593}
+  - {fileID: 1469458205}
+  - {fileID: 468636587}
+  - {fileID: 1111126648}
+  - {fileID: 72582982}
+  - {fileID: 1996492110}
+  - {fileID: 2131539264}
+  - {fileID: 1471284406}
+  - {fileID: 308055752}
+  - {fileID: 213403906}
+  - {fileID: 420753963}
+  - {fileID: 1561661477}
+  m_Father: {fileID: 1131730973}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1403042423
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12596,11 +12640,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1469458204}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 96.2, y: 30.499184, z: 218}
+  m_LocalPosition: {x: 96.200005, y: 30.499184, z: 218}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 20
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1469458206
 SphereCollider:
@@ -12629,10 +12673,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 40
     maxCount: 1
     count: 0
 --- !u!1 &1471284405
@@ -12661,11 +12702,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1471284405}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 128.7, y: 30.499184, z: 342.6}
+  m_LocalPosition: {x: 159.7, y: 30.499184, z: 362.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 7
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1471284407
 SphereCollider:
@@ -12694,10 +12735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 33
     maxCount: 1
     count: 0
 --- !u!4 &1473652637 stripped
@@ -13184,11 +13222,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1514053025}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 353.3, y: 30.499184, z: 534.6}
+  m_LocalPosition: {x: 346, y: 30.499184, z: 500.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 5
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1514053027
 SphereCollider:
@@ -13217,13 +13255,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 42
     maxCount: 1
     count: 0
-  - enemyType: 48
-    maxCount: 1
-    count: 0
-  - enemyType: 22
+  - enemyType: 47
     maxCount: 1
     count: 0
 --- !u!1001 &1517305697
@@ -13498,8 +13533,8 @@ Transform:
   m_LocalPosition: {x: 137.5, y: 30.499184, z: 434.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 2
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 13
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1561661478
 SphereCollider:
@@ -13528,10 +13563,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 50
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 40
     maxCount: 1
     count: 0
-  - enemyType: 48
+  - enemyType: 41
     maxCount: 1
     count: 0
 --- !u!1 &1574705633
@@ -13560,11 +13595,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1574705633}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 175.1, y: 30.499184, z: 209.5}
+  m_LocalPosition: {x: 175.1, y: 30.499184, z: 229}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 24
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1574705635
 SphereCollider:
@@ -13577,7 +13612,7 @@ SphereCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 35
+  m_Radius: 45
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1574705636
 MonoBehaviour:
@@ -13591,12 +13626,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c9d71695a5ad174faefbabd7e0ccb19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 20
+  radius: 30
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 41
     maxCount: 1
     count: 0
 --- !u!1001 &1597950266
@@ -13878,11 +13910,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1610457677}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 366.3, y: 30.499184, z: 330.9}
+  m_LocalPosition: {x: 383.4, y: 30.499184, z: 329.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 11
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1610457679
 SphereCollider:
@@ -13911,10 +13943,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 49
     maxCount: 1
     count: 0
 --- !u!1 &1617759723
@@ -14251,8 +14280,8 @@ Transform:
   m_LocalPosition: {x: 273.9, y: 30.499184, z: 528.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 4
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1631001094
 SphereCollider:
@@ -14281,7 +14310,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 49
     maxCount: 1
     count: 0
   - enemyType: 48
@@ -15118,102 +15147,102 @@ MonoBehaviour:
     enemyAtkType: 1
     isWillFlee: 0
     lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    hp: 300000
+    maxHp: 300000
+    atkValue: 6500
     exp: 0
-    territorialLimits: 35
-    safeDistance: 25
+    territorialLimits: 40
+    safeDistance: 30
     atkDis: 400
     prefab: {fileID: 5075674838948983858, guid: 4bd18921375754440a11f39215abba21, type: 3}
   - enemyType: 48
     armorType: 1
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    lv: 62
+    hp: 350000
+    maxHp: 350000
+    atkValue: 7000
     exp: 0
-    territorialLimits: 35
-    safeDistance: 25
+    territorialLimits: 40
+    safeDistance: 30
     atkDis: 400
     prefab: {fileID: 3092725864332678114, guid: dc91574f8b2a74a49875643f91a06767, type: 3}
   - enemyType: 49
     armorType: 0
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    lv: 64
+    hp: 400000
+    maxHp: 400000
+    atkValue: 7500
     exp: 0
-    territorialLimits: 35
-    safeDistance: 25
+    territorialLimits: 45
+    safeDistance: 30
     atkDis: 450
     prefab: {fileID: 4760517142235589794, guid: 5b7da6eaca299a64f984d881fcb00759, type: 3}
   - enemyType: 40
     armorType: 0
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    lv: 66
+    hp: 450000
+    maxHp: 450000
+    atkValue: 8000
     exp: 0
-    territorialLimits: 35
-    safeDistance: 25
+    territorialLimits: 45
+    safeDistance: 30
     atkDis: 450
     prefab: {fileID: 9076537543294834201, guid: 13ebd7b7f99b3bd47a092be04e3a28fa, type: 3}
   - enemyType: 41
     armorType: 2
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    lv: 61
+    hp: 320000
+    maxHp: 320000
+    atkValue: 7000
     exp: 0
-    territorialLimits: 35
-    safeDistance: 25
+    territorialLimits: 40
+    safeDistance: 30
     atkDis: 400
     prefab: {fileID: 4396398253314762167, guid: 627bbb080098edf4d94606e58c1bd5df, type: 3}
   - enemyType: 42
     armorType: 2
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    lv: 68
+    hp: 500000
+    maxHp: 500000
+    atkValue: 9000
     exp: 0
-    territorialLimits: 35
-    safeDistance: 25
+    territorialLimits: 50
+    safeDistance: 35
     atkDis: 450
     prefab: {fileID: 4262844119965490463, guid: b2c3e9521aa8a3744ae576c6991d8c00, type: 3}
   - enemyType: 33
     armorType: 3
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    lv: 63
+    hp: 340000
+    maxHp: 340000
+    atkValue: 7250
     exp: 0
-    territorialLimits: 35
-    safeDistance: 25
+    territorialLimits: 40
+    safeDistance: 30
     atkDis: 400
     prefab: {fileID: 4406210750443249631, guid: 868ae270a2b68e744b0b5ad3f96d891f, type: 3}
   - enemyType: 30
     armorType: 3
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    lv: 65
+    hp: 425000
+    maxHp: 425000
+    atkValue: 7850
     exp: 0
-    territorialLimits: 35
+    territorialLimits: 40
     safeDistance: 25
     atkDis: 450
     prefab: {fileID: 3875249245641921876, guid: f992f852bae727a44b08dca27c17ad6f, type: 3}
@@ -15222,11 +15251,11 @@ MonoBehaviour:
     enemyAtkType: 1
     isWillFlee: 0
     lv: 60
-    hp: 20000
-    maxHp: 20000
-    atkValue: 2300
+    hp: 315000
+    maxHp: 315000
+    atkValue: 6250
     exp: 0
-    territorialLimits: 35
+    territorialLimits: 40
     safeDistance: 25
     atkDis: 400
     prefab: {fileID: 2583877098821455205, guid: d67afc805703f884a83c1a96959e7036, type: 3}
@@ -15234,10 +15263,10 @@ MonoBehaviour:
     armorType: 0
     enemyAtkType: 1
     isWillFlee: 0
-    lv: 60
-    hp: 500000
-    maxHp: 500000
-    atkValue: 8000
+    lv: 70
+    hp: 800000
+    maxHp: 800000
+    atkValue: 9000
     exp: 0
     territorialLimits: 600
     safeDistance: 600
@@ -15925,11 +15954,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1778354109}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 225, y: 30.499184, z: 460.4}
+  m_LocalPosition: {x: 225, y: 30.499184, z: 460.40002}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 14
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1778354111
 SphereCollider:
@@ -15958,13 +15987,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 40
   enemyBorn:
-  - enemyType: 22
+  - enemyType: 49
     maxCount: 1
     count: 0
   - enemyType: 48
     maxCount: 1
     count: 0
-  - enemyType: 22
+  - enemyType: 42
     maxCount: 1
     count: 0
 --- !u!1 &1783507662
@@ -19006,11 +19035,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1996492109}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 254.8, y: 30.499184, z: 330.9}
+  m_LocalPosition: {x: 234.4, y: 30.499184, z: 330.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 10
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &1996492111
 SphereCollider:
@@ -19039,10 +19068,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 28
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 30
     maxCount: 1
     count: 0
 --- !u!1001 &1999703426
@@ -19289,11 +19315,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2030082086}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 353.2, y: 30.499184, z: 266}
+  m_LocalPosition: {x: 384.2, y: 30.499184, z: 252.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 12
+  m_Father: {fileID: 963195904}
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &2030082088
 SphereCollider:
@@ -19322,10 +19348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 30
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 47
     maxCount: 1
     count: 0
 --- !u!4 &2041741922 stripped
@@ -19896,11 +19919,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2131539263}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 39, y: 30.499184, z: 555.3}
+  m_LocalPosition: {x: 7.2, y: 30.499184, z: 513.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1131730973}
-  m_RootOrder: 13
+  m_Father: {fileID: 1402455209}
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &2131539265
 SphereCollider:
@@ -19929,10 +19952,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   radius: 25
   enemyBorn:
-  - enemyType: 22
-    maxCount: 1
-    count: 0
-  - enemyType: 48
+  - enemyType: 40
     maxCount: 1
     count: 0
 --- !u!1001 &2139426041

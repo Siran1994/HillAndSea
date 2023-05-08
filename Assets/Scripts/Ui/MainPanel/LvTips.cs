@@ -66,7 +66,7 @@ public class LvTips : MonoBehaviour
         if (lv >= 65)
         {
             title.text = "神魔战场";
-            content.text = "52级开放";
+            content.text = "65级开放";
             Icon.sprite = sprites[5];
             if (lv >= 65 && PlayerPrefs.GetInt("GDunLocked", 0) == 0)
             {

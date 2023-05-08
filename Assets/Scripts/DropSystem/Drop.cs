@@ -58,7 +58,8 @@ public class Drop : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             boxCollider.enabled = false;
-            GameObject go = null;          
+            GameObject go = null;
+            go = Instantiate(DropManager.Instance.DropEffect);
             go.transform.SetParent(PlayerCtrl.Instance.ModelNode);
             go.transform.localPosition = Vector3.zero;
             go.transform.localScale = Vector3.one * 10;

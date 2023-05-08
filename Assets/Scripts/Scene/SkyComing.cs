@@ -18,7 +18,18 @@ public class SkyComing : MonoBehaviour
             BossBorn.SetActive(false);
             BossBorn.GetComponent<EnemyBorn>().enemyBorn[0].count = 0;
             Destroy(BossBorn.transform.GetChild(0).gameObject);
-        }        
+        }
+        if (LevelMgr.Instance.playerTable.lv > 60)
+        {           
+            TimeManager.Instance.DelayCallBack(240, delegate
+            {
+                SkyBossComing();
+            });
+        }
+        Messenger.AddListener("SkyHitComing", delegate
+         {
+             SkyBossComing();
+         });
     }
     private void Update()
     {

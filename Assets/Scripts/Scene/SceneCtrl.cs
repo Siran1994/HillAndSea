@@ -75,6 +75,8 @@ public class SceneCtrl : MonoBehaviour
             Messenger.Broadcast("StoneRainComing");
         if (lv == 37)
             Messenger.Broadcast("MagamFallComing");
+        if (lv == 67)
+            Messenger.Broadcast("SkyHitComing");
     }
     public void ShowEggComing(int lv)//…Òµ∞Ωµ¡Ÿ
     {
