@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 8047677016231525660}
-  m_IndirectSpecularColor: {r: 0.3844942, g: 0.43894723, b: 0.47664046, a: 1}
+  m_IndirectSpecularColor: {r: 0.3924944, g: 0.44781178, b: 0.48594612, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1080,6 +1080,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4328835131105861925, guid: 6249c77ce319e3043a20e653460390a1, type: 3}
   m_PrefabInstance: {fileID: 701949419}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &710758653
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 710758654}
+  - component: {fileID: 710758655}
+  m_Layer: 0
+  m_Name: GameObject (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &710758654
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 710758653}
+  m_LocalRotation: {x: 0, y: 0.32424766, z: 0, w: 0.94597226}
+  m_LocalPosition: {x: 81.7, y: 0, z: 101.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3129425778363931511}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 37.84, z: 0}
+--- !u!65 &710758655
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 710758653}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 250, y: 100, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1008828551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1163,6 +1207,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 977e7278d3486f1489724a6d226b9ca0, type: 3}
   m_PrefabInstance: {fileID: 1008828551}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1028890276
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1028890277}
+  - component: {fileID: 1028890278}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1028890277
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028890276}
+  m_LocalRotation: {x: 0, y: -0.42475256, z: 0, w: 0.9053095}
+  m_LocalPosition: {x: -143.5, y: 0, z: 133.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3129425778363931511}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -50.27, z: 0}
+--- !u!65 &1028890278
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028890276}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 150, y: 100, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1266348700
 GameObject:
   m_ObjectHideFlags: 0
@@ -6193,7 +6281,9 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 40, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 1028890277}
+  - {fileID: 710758654}
   m_Father: {fileID: 8047677017039940037}
   m_RootOrder: 15
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8426,7 +8516,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 206.9, y: 100, z: 10}
+  m_Size: {x: 247.6, y: 100, z: 10}
   m_Center: {x: -86.6, y: 0, z: 146.4}
 --- !u!95 &5575214591844253851
 Animator:
@@ -14126,7 +14216,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 150, y: 100, z: 10}
+  m_Size: {x: 200, y: 100, z: 10}
   m_Center: {x: 85.74, y: 0, z: 134.5}
 --- !u!4 &9044327344439039094
 Transform:

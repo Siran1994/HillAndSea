@@ -26,6 +26,7 @@ public class PlayerModelCtrl : MonoBehaviour
             }
             PlayerCtrl.Instance.EnablePlayerSkill();
         }
+        Messenger.AddListener("CanEat", (bool isCanEat1) => { isCanEat = isCanEat1; });
     }  
     #region 帧事件
     public void AttackEvent(int index)//玩家开始攻击

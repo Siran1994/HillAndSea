@@ -129,16 +129,15 @@ public class GamePanel : MonoBehaviour
         for (int i = 0; i < Coins.Length; i++)
             Coins[i].CoinText.text = LevelMgr.Instance.playerTable.coin.ToString();
         if (_coin > 0)
-            TipManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + _coin + "个!");
+            TipManager.Instance.ShowMissonTips("恭喜获得<t=1,1> " + _coin + "个!", 0);
     }
 
     private void UpdatePlayerExp(int exp)//更新经验值
-    {
-        MusicManager.Instance.PlaySound(6);
+    {        
         PlayerCtrl.Instance.ExperienceEffect.SetActive(true);
         TimeManager.Instance.DelayCallBack(1, delegate { PlayerCtrl.Instance.ExperienceEffect.SetActive(false); });
         if (exp > 0)
-            TipManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!");
+            TipManager.Instance.ShowMissonTips("恭喜获得<t=1,2> " + " <color=#00d92e>" + (int)(exp * rate) + "</color>点!", 1);
         tmpLv = LevelMgr.Instance.playerTable.lv;      
         PlayerPrefs.SetInt("CurrentLv", tmpLv);       
         count = 0;

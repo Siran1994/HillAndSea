@@ -48,8 +48,9 @@ public class ItemPanel : MonoBehaviour
                         AddHp(1500);
                         break;
                     case ItemType.∫Ï¡´—“:
-                        AddHp(5000);
+                        tmpItem.boxCollider.enabled = false;
                         tmpItem.GetComponentInChildren<CryStal>().CryStalBreak();
+                        AddHp(5000);                        
                         break;
                     case ItemType.≈Ó¿≥œ…»◊:
                         tmpItem.boxCollider.enabled = false;

@@ -121,13 +121,25 @@ public class TipManager : MonoBehaviour
 
     #region 提示模块  
     float i = -1.5f;
-    public void ShowMissonTips(string tips)//提示信息
+    public void ShowMissonTips(string tips, int type = -1)//提示信息
     {
         i += 1.5f;
         TimeManager.Instance.DelayCallBack(i, delegate
         {
             var go = Instantiate(DataManager.Instance.effectTable.GetEffect(15), canvasGroups[1].transform);
             go.GetComponentInChildren<EmojiText.EmojiText>().text = tips;
+            switch (type)
+            {
+                case 0://金币
+                    MusicManager.Instance.PlaySound(8);
+                    break;
+                case 1://经验
+                    MusicManager.Instance.PlaySound(6);
+                    break;
+                default://其他
+                    MusicManager.Instance.PlaySound(5);
+                    break;
+            }
             go.transform.localPosition = new Vector3(0, 130, 0);
             go.transform.DOLocalMoveY(250f, 1f)
                  .SetEase(Ease.InOutQuad)

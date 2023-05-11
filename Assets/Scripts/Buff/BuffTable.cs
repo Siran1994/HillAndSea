@@ -18,7 +18,6 @@ public class BuffTable : ScriptableObject
         }
         return buffInfos[0];
     }
-
     public GameObject SetBuff<T>(BuffType buffType, T target)//ÉÏBuff
     {
         if (buffType == BuffType.None)
@@ -46,9 +45,7 @@ public class BuffTable : ScriptableObject
                 case BuffType.³Ù»º:
                 case BuffType.»Ø¸´:
                 case BuffType.¿ñ±©:
-                case BuffType.±ù¶³:
-                    Debug.Log(1111111);
-                    Debug.Log(buffInfo.lastTime);
+                case BuffType.±ù¶³:                   
                     BuffSpecialAffect(info, buffInfo);
                     TimeManager.Instance.DelayCallBack(buffInfo.lastTime, delegate { Destroy(buffGo); buffGo = null; });
                     break;
@@ -214,7 +211,9 @@ public class BuffTable : ScriptableObject
                     {
                         info.walkSpeed = tmp3;
                         info.runSpeed = tmp4;
-                        info.anim.speed = tmp5;
+                        if (info.anim)
+                            info.anim.speed = tmp5;
+
                     });
                     break;              
                 case BuffType.»Ø¸´:

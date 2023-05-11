@@ -142,6 +142,7 @@ public class BaseAi : MonoBehaviour
     public void EnemyDieEvent()//»÷É±BossÈÎÎñ¼ì²â
     {
         Messenger.Broadcast("ShowEnemyInfo", currentEnemyInfo, false);
+        GameManager.Instance.challengePanel.StartTimer(enemyType, 0);
         switch (enemyType)
         {
             case EnemyType.¾ÞÐ«:

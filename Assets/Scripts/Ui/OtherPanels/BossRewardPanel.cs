@@ -113,17 +113,11 @@ public class BossRewardPanel : MonoBehaviour
         PlayerCtrl.Instance.isGod = false;
         //新手引导部分
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0 && PlayerPrefs.GetInt("ScoIsDead", 0) == 1)
-            Messenger.Broadcast("EnableHatchSystemAndBagSystem");
-
-        GameManager.Instance.challengePanel.StartTimer(currentEnemyType, 0, delegate
-        {
-            PlayerPrefs.SetInt("TimerType", 1);
-        });
+            Messenger.Broadcast("EnableHatchSystemAndBagSystem");       
         Messenger.Broadcast("OpenDoor");//领取奖励后开启传送门
     }    
     public void ShowRewardPanel(EnemyType enemyType)
-    {
-        MusicManager.Instance.PlaySound(41);
+    {       
         gameObject.SetActive(true);
         currentEnemyType = enemyType;
         switch (enemyType)

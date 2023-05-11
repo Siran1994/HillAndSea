@@ -222,7 +222,6 @@ public class ChallengePanel : MonoBehaviour
                 break;
         }        
     }
-
     private void OnEnable()
     {
         PlayerCtrl.Instance.isGod = true;
@@ -230,24 +229,13 @@ public class ChallengePanel : MonoBehaviour
         transform.DOScale(Vector3.one, 0.3f);       
     }
     private void OnDisable()
-    {
-        PlayerPrefs.SetInt("TimerType", 0);
+    {       
         transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });
         PlayerCtrl.Instance.isGod = false;       
-    }
-    private void OnDestroy()
-    {
-        PlayerPrefs.SetInt("TimerType", 0);       
-    }
+    }   
     void CheckTime(int index, EnemyType currentEnemyType)
     {
-        if (PlayerPrefs.GetInt("TimerType", 0) == 0)
-        {
-            if (PlayerPrefs.GetInt(index + "BossTime", 0) >= 0)
-            {                
-                StartTimer(currentEnemyType, PlayerPrefs.GetInt(index + "BossTime"));
-            }
-        }        
+        StartTimer(currentEnemyType, PlayerPrefs.GetInt(index + "BossTime"));
     }
     public void StartTimer(EnemyType currentEnemyType, int totalTime = 0, Action action = null)
     {      
@@ -284,8 +272,7 @@ public class ChallengePanel : MonoBehaviour
                     Timer(totalTime, 4, currentEnemyType);
                 break;
         }
-    }   
-    
+    }      
     void Timer(int totalTime, int index, EnemyType currentEnemyType)
     {
         IDisposable intervalDisposable = 
@@ -298,7 +285,8 @@ public class ChallengePanel : MonoBehaviour
                       Timers[index].gameObject.SetActive(true);
                       if (totalTime <= 0)
                       {
-                          totalTime = 0;                       
+                          totalTime = 0;
+                          PlayerPrefs.SetInt(index + "BossTime", 0);
                           switch (currentEnemyType)
                           {
                               case EnemyType.¾ÞÐ«:

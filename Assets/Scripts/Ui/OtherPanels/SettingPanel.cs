@@ -30,7 +30,10 @@ public class SettingPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             gameObject.SetActive(false);
-            LevelMgr.Instance.LoadScene(LevelMgr.Instance.EnterTargetScene());
+            if (LevelMgr.Instance.isBossRoom)
+                TipManager.Instance.ShowMissonTips("请先完成当前挑战!!!");
+            else
+                LevelMgr.Instance.LoadScene(LevelMgr.Instance.EnterTargetScene());            
         }); 
         //放回首页
         HomeBtn.onClick.AddListener(delegate

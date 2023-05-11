@@ -34,6 +34,7 @@ public class SceneInfo : MonoBehaviour
         });
         //巨龙降临事件
         Messenger.AddListener("BossComing", delegate { SkyBoxAni(); });//天空盒动画        
+        Messenger.Broadcast("CanEat", false);
     }
     private void OnDestroy()
     {
