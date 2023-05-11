@@ -53,7 +53,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             PlayerPrefs.DeleteAll();
             PlayerPrefs.SetInt("IsDeleLocalData", 1);
         }
-        if (isEnableABSystem)
+        if (isEnableABSystem)//是否启用AB包模式
         {
             if (PlayerPrefs.GetInt("MainDownLoad", 0) == 1)
             {
@@ -98,7 +98,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                         StartCoroutine(LoadSceneAsync(sceneId, action));
                     });
                 }
-                else
+                else//未下载
                 {                    
                     downloadManager.StartDownload(ZipID, GetDownloadUrl("Scene" + ((int)sceneId - 1)), delegate
                     {
