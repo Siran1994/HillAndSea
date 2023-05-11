@@ -16,24 +16,30 @@ public class MagamDown : MonoBehaviour
     public float stoneCount;
     [Header("偏移值")]
     public float offset;
-   
+    bool isDown = false;
     private void Start()
-    {        
+    {
+        isDown = false;
         Magam.transform.localPosition = new Vector3(-349f, 182, 892);
         Border.gameObject.SetActive(true);
 
         if (LevelMgr.Instance.playerTable.lv > 33)
         {
-            InvokeRepeating("StoneRain", 30, 120);
-            TimeManager.Instance.DelayCallBack(120, delegate
-             {
-                 StartCoroutine(MagamFallDown());
-             });
+            InvokeRepeating("StoneRain", 120, 300);
+            StartCoroutine(StartMagamFallDown());
         }
            
         Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
-        Messenger.AddListener("MagamFallComing", delegate { StartCoroutine(MagamFallDown()); });
+        Messenger.AddListener("MagamFallComing", delegate 
+        {
+            if (isDown)
+                return;
+            StartCoroutine(MagamFallDown());
+        });
     }   
+
+
+
 #if UNITY_EDITOR
     private void Update()
     {
@@ -54,8 +60,14 @@ public class MagamDown : MonoBehaviour
             StartCoroutine(SkyStoneDown());
         });
     }
-    IEnumerator MagamFallDown()//岩浆下降
+    IEnumerator StartMagamFallDown()
     {
+        yield return new WaitForSeconds(360);
+        if (isDown == false)
+            StartCoroutine(MagamFallDown());
+    }
+    IEnumerator MagamFallDown()//岩浆下降
+    {        
         yield return new WaitForSeconds(3);
         TipManager.Instance.ShowMissonTips("火山熔岩正在下降,神密洞口出现...");
         yield return new WaitForSeconds(1.5f);
@@ -80,6 +92,7 @@ public class MagamDown : MonoBehaviour
                     AniCamera.SetActive(false);
                     PlayerCtrl.Instance.isGod = false;
                     PlayerCtrl.Instance.canMove = true;
+                    isDown = true;
                 });                
             });
     }

@@ -123,7 +123,7 @@ public class BossRewardPanel : MonoBehaviour
     }    
     public void ShowRewardPanel(EnemyType enemyType)
     {
-        MusicManager.Instance.PlaySound(0);
+        MusicManager.Instance.PlaySound(41);
         gameObject.SetActive(true);
         currentEnemyType = enemyType;
         switch (enemyType)
@@ -152,8 +152,8 @@ public class BossRewardPanel : MonoBehaviour
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[0];
                 Item2Name.text = "ÈÛÑÒµ°";
-                ExpTxt.text = "3500";
-                NumFlyAni(0, 3500, ExpTxt);
+                ExpTxt.text = "10000";
+                NumFlyAni(0, 10000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[1];
                 Item3Name.text = "ÐþÚ¤µ°";
@@ -169,8 +169,8 @@ public class BossRewardPanel : MonoBehaviour
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[2];
                 Item2Name.text = "ÁÛ¼×µ°";
-                ExpTxt.text = "7000";
-                NumFlyAni(0, 7000, ExpTxt);
+                ExpTxt.text = "50000";
+                NumFlyAni(0, 50000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[3];
                 Item3Name.text = "»ðÁúµ°";
@@ -186,8 +186,8 @@ public class BossRewardPanel : MonoBehaviour
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[2];
                 Item2Name.text = "ÁÛ¼×µ°";
-                ExpTxt.text = "16000";
-                NumFlyAni(0, 16000, ExpTxt);
+                ExpTxt.text = "100000";
+                NumFlyAni(0, 100000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[3];
                 Item3Name.text = "»ðÁúµ°";
@@ -203,13 +203,30 @@ public class BossRewardPanel : MonoBehaviour
                 Item2.gameObject.SetActive(true);
                 Item2.sprite = RewardItemIcon[3];
                 Item2Name.text = "»ðÁúµ°";
-                ExpTxt.text = "30000";
-                NumFlyAni(0, 30000, ExpTxt);
+                ExpTxt.text = "200000";
+                NumFlyAni(0, 200000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[4];
                 Item3Name.text = "±ÌÑ×µ°";
                 AddCoinTxt.text = "12000";
                 NumFlyAni(0, 12000, AddCoinTxt);                
+                break;           
+            case EnemyType.ÈË²Î¹ûÊ÷¾«:
+                Item1.sprite = RewardItemIcon[7];
+                Item1Name.text = "²»»¯¹ÇËéÆ¬x10";
+                CoinTxt.text = "8000";
+                NumFlyAni(0, 8000, CoinTxt);
+
+                Item2.gameObject.SetActive(true);
+                Item2.sprite = RewardItemIcon[4];
+                Item2Name.text = "±ÌÑ×µ°";
+                ExpTxt.text = "300000";
+                NumFlyAni(0, 300000, ExpTxt);
+
+                Item3.sprite = RewardItemIcon[7];
+                Item3Name.text = "²»»¯¹ÇËéÆ¬x10";
+                AddCoinTxt.text = "20000";
+                NumFlyAni(0, 20000, AddCoinTxt);               
                 break;
             case EnemyType.ÐÌÌì:
                 Item1.sprite = RewardItemIcon[6];
@@ -218,33 +235,16 @@ public class BossRewardPanel : MonoBehaviour
                 NumFlyAni(0, 5000, CoinTxt);
 
                 Item2.gameObject.SetActive(true);
-                Item2.sprite = RewardItemIcon[4];
-                Item2Name.text = "±ÌÑ×µ°";
-                ExpTxt.text = "50000";
-                NumFlyAni(0, 50000, ExpTxt);
+                Item2.sprite = RewardItemIcon[5];
+                Item2Name.text = "½á¾§µ°";
+                ExpTxt.text = "500000";
+                NumFlyAni(0, 500000, ExpTxt);
 
                 Item3.sprite = RewardItemIcon[6];
                 Item3Name.text = "ÐÌÌìËéÆ¬x10";
                 AddCoinTxt.text = "20000";
-                NumFlyAni(0, 20000, AddCoinTxt);               
+                NumFlyAni(0, 20000, AddCoinTxt);
                 break;
-            case EnemyType.ÈË²Î¹ûÊ÷¾«:
-                Item1.sprite = RewardItemIcon[7];
-                Item1Name.text = "²»»¯¹ÇËéÆ¬x10";
-                CoinTxt.text = "8000";
-                NumFlyAni(0, 8000, CoinTxt);
-
-                Item2.gameObject.SetActive(true);
-                Item2.sprite = RewardItemIcon[5];
-                Item2Name.text = "½á¾§µ°";
-                ExpTxt.text = "50000";
-                NumFlyAni(0, 50000, ExpTxt);
-
-                Item3.sprite = RewardItemIcon[7];
-                Item3Name.text = "²»»¯¹ÇËéÆ¬x10";
-                AddCoinTxt.text = "20000";
-                NumFlyAni(0, 20000, AddCoinTxt);               
-                break;           
         }
     }
 

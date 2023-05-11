@@ -3,14 +3,17 @@ using UnityEngine;
 public class FogComing : MonoBehaviour
 {
     public Sprite sprite;//¶¾Îí½µÁÙ
-    public AudioSource audioSource;
+    public AudioSource Ã¨Í·Ó¥, ÍÜ³æÉù, ÕÓÆøÉıÆğ;
 
     void Start()
     {
         if (LevelMgr.Instance.playerTable.lv > 14)
-            InvokeRepeating("PoisonFogComing", 120, 120);
+            InvokeRepeating("PoisonFogComing", 120, 360);
         Messenger.AddListener("FogComing", delegate { InvokeRepeating("PoisonFogComing", 0, 120); });
 
+        Ã¨Í·Ó¥.gameObject.SetActive(true);
+        ÍÜ³æÉù.gameObject.SetActive(true);
+        ÕÓÆøÉıÆğ.gameObject.SetActive(false);
     }
 
 #if UNITY_EDITOR
@@ -31,13 +34,13 @@ public class FogComing : MonoBehaviour
             StartCoroutine(FogChange());
         });
     }
-
     Color color;
-
     IEnumerator FogChange()//ÉèÖÃÎíµÄÑÕÉ«
     {
         yield return new WaitForSeconds(2);
-        audioSource.Play();
+        Ã¨Í·Ó¥.gameObject.SetActive(false);
+        ÍÜ³æÉù.gameObject.SetActive(false);
+        ÕÓÆøÉıÆğ.gameObject.SetActive(true);
         ColorUtility.TryParseHtmlString("#3f4b2a", out color);
         RenderSettings.fogColor = color;
         Messenger.Broadcast("PoisonFogComing", true);
@@ -45,7 +48,8 @@ public class FogComing : MonoBehaviour
         ColorUtility.TryParseHtmlString("#d1d1d1", out color);
         RenderSettings.fogColor = color;
         Messenger.Broadcast("PoisonFogComing", false);
-        audioSource.Pause();
+        Ã¨Í·Ó¥.gameObject.SetActive(true);
+        ÍÜ³æÉù.gameObject.SetActive(true);
+        ÕÓÆøÉıÆğ.gameObject.SetActive(false);
     }
-
 }

@@ -12,41 +12,37 @@ public class JuKun : MonoBehaviour
     {
         Instance = this;
     }
-    private void Start()
+    private void OnEnable()
     {
         isDestroy = false;
-
         bossAI.PlaySound(audioClips[0]);
-
-        TimeManager.Instance.DelayCallBack(5, delegate
-        {
-            if (isDestroy)
-                return;
-            bossAI.PlaySound(audioClips[1]);
-            if (gameObject.activeSelf)
-                StartCoroutine(Skill1());
-            TipManager.Instance.ShowMissonTips("噬月巨鲲正在释放水龙卷攻击,请注意躲避!");
-        });
-        TimeManager.Instance.DelayCallBack(35, delegate
-        {
-            if (isDestroy)
-                return;
-            bossAI.PlaySound(audioClips[1]);
-            if (gameObject.activeSelf)
-                StartCoroutine(Skill2());
-            TipManager.Instance.ShowMissonTips("噬月巨鲲正在释放浪花冲击,请注意躲避!");
-        });
-        TimeManager.Instance.DelayCallBack(45, delegate
-        {
-            if (isDestroy)
-                return;
-            bossAI.PlaySound(audioClips[1]);
-            if (gameObject.activeSelf)
-                StartCoroutine(Skill3());
-            TipManager.Instance.ShowMissonTips("场上出现水护盾,进入躲避可免疫伤害!");
-        });
+        StartCoroutine(KunSkill());
     }
 
+    IEnumerator KunSkill()
+    {
+        yield return new WaitForSeconds(5);
+        if (isDestroy == false)
+        {
+            bossAI.PlaySound(audioClips[1]);
+            StartCoroutine(Skill1());
+            TipManager.Instance.ShowMissonTips("噬月巨鲲正在释放水龙卷攻击,请注意躲避!");
+        }
+        yield return new WaitForSeconds(30);
+        if (isDestroy == false)
+        {            
+            bossAI.PlaySound(audioClips[1]);
+            StartCoroutine(Skill2());
+            TipManager.Instance.ShowMissonTips("噬月巨鲲正在释放浪花冲击,请注意躲避!");
+        }
+        yield return new WaitForSeconds(15);
+        if (isDestroy == false)
+        {
+            bossAI.PlaySound(audioClips[1]);
+            StartCoroutine(Skill3());
+            TipManager.Instance.ShowMissonTips("场上出现水护盾,进入躲避可免疫伤害!");
+        }
+    }
     IEnumerator Skill1()
     {
         if (isDestroy)
@@ -104,6 +100,10 @@ public class JuKun : MonoBehaviour
     }
     bool isDestroy = false;
     private void OnDestroy()
+    {
+        isDestroy = true;
+    }
+    private void OnDisable()
     {
         isDestroy = true;
     }

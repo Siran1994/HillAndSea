@@ -174,7 +174,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             SceneId = SceneId.失落天宫;
         if (playerTable.lv > 65)
             SceneId = SceneId.神魔战场;
-        return SceneId.始龙之地;
+        return SceneId.劫烬火山;
 #else
         switch ((SceneId)PlayerPrefs.GetInt("TargetScene"))
         {     

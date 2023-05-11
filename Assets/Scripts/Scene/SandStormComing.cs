@@ -14,7 +14,7 @@ public class SandStormComing : MonoBehaviour
     private void Start()
     {
         if (LevelMgr.Instance.playerTable.lv > 24)
-            InvokeRepeating("SandStormAppear", 120, 120);
+            InvokeRepeating("SandStormAppear", 120, 360);
         Messenger.AddListener("SandStormComing", delegate { InvokeRepeating("SandStormAppear", 0, 120); });
 
     }

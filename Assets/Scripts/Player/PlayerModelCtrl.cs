@@ -121,13 +121,7 @@ public class PlayerModelCtrl : MonoBehaviour
                                     break;
                                 case EnemyType.ÐÌÌì:
                                     ADManager._instance.onEvent("SkyHitDie");
-                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);
-                                    TimeManager.Instance.DelayCallBack(0.5f, delegate
-                                    {
-                                        CameraCtrl.Instance.Follow.CameraDistance = 25;
-                                        CameraCtrl.Instance.Follow.ShoulderOffset.y = 14;
-                                        CameraCtrl.Instance.Arm.m_TrackedObjectOffset.y = 8;
-                                    });
+                                    GameManager.Instance.bossRewardPanel.ShowRewardPanel(CurrentEnemy.currentEnemyInfo.enemyType);                                   
                                     break;
                             }
                             break;

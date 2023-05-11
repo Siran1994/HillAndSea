@@ -15,64 +15,47 @@ public class HatchItem : MonoBehaviour
     public int btnIndex;
     public GameObject AdUnLock;   
     Tweener tween;
-    public GameObject RedPoint;
-    public int GetTimeStampSecond()
-    {
-        TimeSpan ts = DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, 0);
-        try
-        {
-            return Convert.ToInt32(ts.TotalMinutes);
-        }
-        catch (Exception ex)
-        {
-            Debug.Log($"GetTimeStampSecond Error = {ex}");
-            return 0;
-        }
-    }
+    public GameObject RedPoint;   
     private void InitCurrentEgg()
     {
-        if (PlayerPrefs.GetInt("EggIndex", 0) != -1)
+        if (PlayerPrefs.GetInt(btnIndex + "HaveEgg", 0) == 1)//有蛋
         {
-            if (PlayerPrefs.GetInt("CurrentBtnIndex") == btnIndex)
+            EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt(btnIndex + "EggIndex", 0)].EggIcon;
+            EggIcon.gameObject.SetActive(true);
+            EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt(btnIndex + "EggIndex", 0)].eggType.ToString();
+            EggSelectBtn.enabled = false;
+            if (CheckTime())
             {
-                EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].EggIcon;
-                EggIcon.gameObject.SetActive(true);
-                EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].eggType.ToString();
-                EggSelectBtn.enabled = false;
-                if (CheckTime())
-                {
-                    RedPoint.gameObject.SetActive(true);
-                    Info.text = "距离孵化时间还剩0秒";
-                    StateInfo.SetActive(false);
-                    AdIcon.gameObject.SetActive(false);
-                    ConfirmInfo.text = "孵化";
-                    ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
-                }
-                else
-                {
-                    ConfirmInfo.text = "快速孵化";
-                    AdIcon.gameObject.SetActive(true);
-                    StateInfo.SetActive(true);
-                    float t = (GetTimeStampSecond() - PlayerPrefs.GetInt("ExitTime")) * 60;
-
-                    tween = DOTween.To(() => t, x => t = x, 0, t)
-                            .SetEase(Ease.Linear)
-                            .OnUpdate(delegate
-                            {
-                                Info.text = "距离孵化时间还剩<color=red>" + (int)t + "</color>秒";
-                            })
-                            .OnComplete(delegate
-                            {
-                                RedPoint.gameObject.SetActive(true);
-                                Info.text = "距离孵化时间还剩0秒";
-                                StateInfo.SetActive(false);
-                                AdIcon.gameObject.SetActive(false);
-                                ConfirmInfo.text = "孵化";
-                                ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
-                            });
-                }
-            }       
-        }
+                RedPoint.gameObject.SetActive(true);
+                Info.text = "距离孵化时间还剩0秒";
+                StateInfo.SetActive(false);
+                AdIcon.gameObject.SetActive(false);
+                ConfirmInfo.text = "孵化";
+                ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
+            }
+            else
+            {
+                ConfirmInfo.text = "快速孵化";
+                AdIcon.gameObject.SetActive(true);
+                StateInfo.SetActive(true);
+                float t = DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt(btnIndex + "EggIndex", 0)].hatchTime - GetSubSeconds(PlayerPrefs.GetInt(btnIndex + "ExitTime"));
+                tween = DOTween.To(() => t, x => t = x, 0, t)
+                        .SetEase(Ease.Linear)
+                        .OnUpdate(delegate
+                        {
+                            Info.text = "距离孵化时间还剩<color=red>" + (int)t + "</color>秒";
+                        })
+                        .OnComplete(delegate
+                        {
+                            RedPoint.gameObject.SetActive(true);
+                            Info.text = "距离孵化时间还剩0秒";
+                            StateInfo.SetActive(false);
+                            AdIcon.gameObject.SetActive(false);
+                            ConfirmInfo.text = "孵化";
+                            ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[0];
+                        });
+            }
+        }      
     }
     private void Start()
     {
@@ -82,11 +65,9 @@ public class HatchItem : MonoBehaviour
         {           
             if (PlayerPrefs.GetInt("CurrentBtnIndex") == btnIndex)
             {
-                //保存当前位置的蛋
-                PlayerPrefs.SetInt("EggIndex", index);
-                //存储玩家操作时的时间
-                PlayerPrefs.SetInt("ExitTime", GetTimeStampSecond());              
-
+                PlayerPrefs.SetInt(btnIndex + "HaveEgg", 1);//某某位置有蛋   
+                PlayerPrefs.SetInt(btnIndex + "EggIndex", index);//保存当前位置的蛋              
+                PlayerPrefs.SetInt(btnIndex + "ExitTime", GetTimeStampSecond()); //存储玩家操作时的时间
                 EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[index].EggIcon;
                 EggIcon.gameObject.SetActive(true);
                 EggIcon.gameObject.name = DataManager.Instance.eggTable.eggInfos[index].eggType.ToString();
@@ -94,14 +75,8 @@ public class HatchItem : MonoBehaviour
                 EggSelectBtn.enabled = false;
                 ConfirmInfo.text = "快速孵化";
                 AdIcon.gameObject.SetActive(true);
-                StateInfo.SetActive(true);                
-                float t;
-                //新手引导部分
-                if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
-                    t = 1;
-                else
-                    t = DataManager.Instance.eggTable.eggInfos[index].hatchTime;
-
+                StateInfo.SetActive(true);
+                float t = DataManager.Instance.eggTable.eggInfos[index].hatchTime;
                 tween = DOTween.To(() => t, x => t = x, 0, t)
                         .SetEase(Ease.Linear)
                         .OnUpdate(delegate
@@ -155,7 +130,8 @@ public class HatchItem : MonoBehaviour
                     EggIcon.sprite = null;
                     EggIcon.gameObject.SetActive(false);
                     ConfirmBtn.GetComponent<Image>().sprite = HatchSystem.Instance.BtnSprs[1];
-                    PlayerPrefs.SetInt("EggIndex", -1);
+                    PlayerPrefs.SetInt(btnIndex + "EggIndex", -1);//没有蛋
+                    PlayerPrefs.SetInt(btnIndex + "HaveEgg", 0);//某某位置无蛋    
                     break;
             }                              
         });
@@ -215,13 +191,44 @@ public class HatchItem : MonoBehaviour
                     break;
             }            
         }
-    }
-
+    }    
     public bool CheckTime()
     {
-        if ((GetTimeStampSecond() - PlayerPrefs.GetInt("ExitTime")) * 60 > DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt("EggIndex", 0)].hatchTime)
+        Debug.Log("时差: " + GetSubSeconds(PlayerPrefs.GetInt(btnIndex + "ExitTime")));
+        if (GetSubSeconds(PlayerPrefs.GetInt(btnIndex + "ExitTime")) > DataManager.Instance.eggTable.eggInfos[PlayerPrefs.GetInt(btnIndex + "EggIndex", 0)].hatchTime)
             return true;
         else
             return false;
+    }
+
+    public int GetTimeStampSecond()//时间戳
+    {
+        TimeSpan ts = DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, 0);
+        try
+        {
+            return Convert.ToInt32(ts.TotalSeconds);
+        }
+        catch (Exception ex)
+        {
+            Debug.Log($"GetTimeStampSecond Error = {ex}");
+            return 0;
+        }
+    }
+    public int GetSubSeconds(int startTimer)//计算时差
+    {
+        DateTime startTime = TimeZoneInfo.ConvertTime(new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc), TimeZoneInfo.Local);
+        DateTime dt = startTime.AddSeconds(startTimer);       
+
+        TimeSpan startSpan = new TimeSpan(dt.Ticks);
+
+        TimeSpan nowSpan = new TimeSpan(DateTime.Now.Ticks);
+
+        TimeSpan subTimer = nowSpan.Subtract(startSpan).Duration();
+
+        //返回间隔秒数（不算差的分钟和小时等，仅返回秒与秒之间的差）
+        //return subTimer.Seconds;
+
+        //返回相差时长（算上分、时的差值，返回相差的总秒数）
+        return (int)subTimer.TotalSeconds;
     }
 }

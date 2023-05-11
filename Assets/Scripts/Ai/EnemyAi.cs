@@ -823,19 +823,24 @@ public class EnemyAi : BaseAi
                 }
                 PlayerModelCtrl.ShowCoinEffect(transform.position, transform.position, currentEnemyInfo);
             }
+
             switch (enemyType)//»÷°ÜÌì¹¬ËÄÉñÊÞ
             {
                 case EnemyType.°×»¢:
-                    SkyScene.Instance.FourinagesDie(0);
+                    if (LevelMgr.Instance.GetSceneInfo().sceneId == SceneId.Ê§ÂäÌì¹¬)
+                        SkyScene.Instance.FourinagesDie(0);
                     break;
                 case EnemyType.ÐþÎä:
-                    SkyScene.Instance.FourinagesDie(1);
+                    if (LevelMgr.Instance.GetSceneInfo().sceneId == SceneId.Ê§ÂäÌì¹¬)
+                        SkyScene.Instance.FourinagesDie(1);
                     break;
                 case EnemyType.ÖìÈ¸:
-                    SkyScene.Instance.FourinagesDie(2);
+                    if (LevelMgr.Instance.GetSceneInfo().sceneId == SceneId.Ê§ÂäÌì¹¬)
+                        SkyScene.Instance.FourinagesDie(2);
                     break;
                 case EnemyType.ÇàÁú:
-                    SkyScene.Instance.FourinagesDie(3);
+                    if (LevelMgr.Instance.GetSceneInfo().sceneId == SceneId.Ê§ÂäÌì¹¬)
+                        SkyScene.Instance.FourinagesDie(3);
                     break;
                 case EnemyType.Ð¡Ê÷¾«:
                     AICollider.enabled = false;
@@ -852,7 +857,7 @@ public class EnemyAi : BaseAi
                 default:
                     gameObject.layer = LayerMask.NameToLayer("EnemyDie");
                     break;
-            }
+            }                    
         }
     }
 

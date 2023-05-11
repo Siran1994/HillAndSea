@@ -243,8 +243,8 @@ public class ChallengePanel : MonoBehaviour
     {
         if (PlayerPrefs.GetInt("TimerType", 0) == 0)
         {
-            if (PlayerPrefs.GetInt(index + "BossTime") > 0)
-            {
+            if (PlayerPrefs.GetInt(index + "BossTime", 0) >= 0)
+            {                
                 StartTimer(currentEnemyType, PlayerPrefs.GetInt(index + "BossTime"));
             }
         }        
@@ -298,7 +298,7 @@ public class ChallengePanel : MonoBehaviour
                       Timers[index].gameObject.SetActive(true);
                       if (totalTime <= 0)
                       {
-                          totalTime = 0;                         
+                          totalTime = 0;                       
                           switch (currentEnemyType)
                           {
                               case EnemyType.¾ÞÐ«:
@@ -324,18 +324,17 @@ public class ChallengePanel : MonoBehaviour
                               case EnemyType.¾ÅÎ²:
                                   PlayerPrefs.SetInt("FoxIsDead", 0);
                                   BossItems[4].GetChild(0).GetChild(1).gameObject.SetActive(false);
-                                  FoxBtn.enabled = true;                                  
+                                  FoxBtn.enabled = true;                                 
                                   break;
                           }
                           Timers[index].gameObject.SetActive(false);                          
                       }
                   })
                   .AddTo(this);
-        
-            Observable.Timer(TimeSpan.FromSeconds(totalTime + 1))
-            .Subscribe(_ =>
-            {
-                intervalDisposable.Dispose();
-            }).AddTo(this);
+
+        TimeManager.Instance.DelayCallBack(totalTime + 2, delegate
+        {
+            intervalDisposable.Dispose();
+        });
     }
 }

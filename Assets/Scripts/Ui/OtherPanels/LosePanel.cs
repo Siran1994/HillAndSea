@@ -94,8 +94,9 @@ public class LosePanel : MonoBehaviour
             {
                 if (targetMonster != string.Empty)
                 {
+                    Debug.Log(targetMonster);
                     PlayerPrefs.SetInt(targetMonster + "UnLocked", 1);
-                    TipManager.Instance.ShowMissonTips("恭喜您,成功获得复活奖励!");
+                    TipManager.Instance.ShowMissonTips("恭喜您,成功获得复活奖励,请在图鉴界面点击更换当前异兽!");
                 }
             }
             Rebirth();
@@ -119,7 +120,7 @@ public class LosePanel : MonoBehaviour
         TimeManager.Instance.DelayCallBack(3, delegate
         {
             PlayerCtrl.Instance.isGod = false;
-        });
+        });       
     }    
     void ClosePanel()
     {

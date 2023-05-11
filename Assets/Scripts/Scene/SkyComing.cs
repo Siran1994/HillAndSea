@@ -10,7 +10,7 @@ public class SkyComing : MonoBehaviour
     public Transform FinalPos;
 
     private void Start()
-    {
+    {      
         BossCG.SetActive(false);
         BossBorn.SetActive(false);
         if (BossBorn.transform.childCount > 0)
@@ -20,15 +20,16 @@ public class SkyComing : MonoBehaviour
             Destroy(BossBorn.transform.GetChild(0).gameObject);
         }
         if (LevelMgr.Instance.playerTable.lv > 60)
-        {           
-            TimeManager.Instance.DelayCallBack(240, delegate
-            {
-                SkyBossComing();
-            });
+        {
+            StartCoroutine(SkyHitComing());
         }
         Messenger.AddListener("SkyHitComing", delegate
          {
              SkyBossComing();
+         });
+        TimeManager.Instance.DelayCallBack(3, delegate
+         {
+             TipManager.Instance.ShowMissonTips("魔兵刑天将在7分钟后降临战场!");
          });
     }
     private void Update()
@@ -37,6 +38,12 @@ public class SkyComing : MonoBehaviour
         {
             SkyBossComing();
         }
+    }
+
+    IEnumerator SkyHitComing()
+    {
+        yield return new WaitForSeconds(420);
+        SkyBossComing();
     }
 
     void SkyBossComing()

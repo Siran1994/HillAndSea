@@ -22,7 +22,8 @@ public class ItemPanel : MonoBehaviour
             itmeName.text = tmpItem.ItemType.ToString();
             itmeDesc.text = tmpItem.ItemDesc;
             GetBtn.onClick.AddListener(delegate
-            {               
+            {
+                MusicManager.Instance.PlaySound(30);
                 tmpItem.BeEat();
                 switch (tmpItem.ItemType)
                 {

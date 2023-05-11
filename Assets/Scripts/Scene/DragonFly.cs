@@ -23,7 +23,7 @@ public class DragonFly : MonoBehaviour
             posList.Add(LinePos[i].position);
         }
         if (LevelMgr.Instance.playerTable.lv > 6)
-            InvokeRepeating("BossComing", 30, 120);
+            InvokeRepeating("BossComing", 120, 360);
 
         Messenger.AddListener("BossComingEvent", delegate { BossComing(); });//¾ÞÁúÀ´Ï®¶¯»­
 

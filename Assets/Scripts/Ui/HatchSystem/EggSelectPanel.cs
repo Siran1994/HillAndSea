@@ -27,6 +27,7 @@ public class EggSelectPanel : MonoBehaviour
     public Button AdGetBtn;//广告获得
     public Button CoinGetBtn;//金币获得
     public Button ConfirmBtn;//确认选择
+    public Button CloseBtn;//取消选择
     public int CurrentIndex;//目标蛋ID
     private void Start()
     {
@@ -100,7 +101,11 @@ public class EggSelectPanel : MonoBehaviour
                 ConfirmBtn.gameObject.SetActive(true);
             }
         });
-
+        CloseBtn.onClick.AddListener(delegate
+        {
+            PlayerPrefs.SetInt(PlayerPrefs.GetInt("CurrentBtnIndex") + "HaveEgg", 0);
+            ClosePanel();
+        });
         //新手引导部分
         TimeManager.Instance.DelayCallBack(0.8f, delegate
         {
@@ -218,7 +223,7 @@ public class EggSelectPanel : MonoBehaviour
 
     public void ClosePanel()
     {
-        MusicManager.Instance.PlaySound(12);
+        MusicManager.Instance.PlaySound(12);      
         SelectBg.DOLocalMoveX(Screen.width, 0.5f).OnComplete(delegate
         {
             gameObject.SetActive(false);           

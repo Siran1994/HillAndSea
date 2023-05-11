@@ -145,14 +145,11 @@ public class UiManager : MonoBehaviour
         }
         else
         {
-            if (meshRenderer.sharedMaterial.shader.name != "Standard")
+            if (meshRenderer.sharedMaterial.shader.name != "Standard" && LevelMgr.Instance.playerTable.monsterId != MonsterId.½ðÎÚ)
                 meshRenderer.sharedMaterial.shader = Shader.Find("Standard");
             SetModelSizeAndPos(PlayerModel);
         }
-    }
-           
-
-     
+    }     
     void PlayHatchSound(bool isPlay)
     {
         if (PlayerPrefs.GetInt("SoundMute", 0) == 0)

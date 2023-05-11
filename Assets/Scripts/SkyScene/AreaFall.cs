@@ -1,21 +1,15 @@
 using UnityEngine;
 
 public class AreaFall : MonoBehaviour
-{
-    public static AreaFall Instance;
-    public Transform RestartPos;
-  
-    public string AreaName = "";
-
-    private void Awake()
+{   
+    public Transform RestartPos;    
+ 
+    private void OnTriggerEnter(Collider other)
     {
-        Instance = this;
-    }
-    public void PlayerFall()
-    {
-        if (transform.name == AreaName)
+        if (other.CompareTag("Player"))
         {
-            Debug.Log(AreaName);
+            PlayerCtrl.Instance._controller.enabled = false;
+            PlayerCtrl.Instance.canMove = false;
             PlayerCtrl.Instance.transform.parent.position = RestartPos.position;
             PlayerCtrl.Instance.transform.localPosition = Vector3.zero;
             PlayerCtrl.Instance.transform.localRotation = RestartPos.localRotation;
@@ -28,14 +22,6 @@ public class AreaFall : MonoBehaviour
             int damage = LevelMgr.Instance.playerTable.maxHp / 3;
 
             PlayerCtrl.Instance.UpdatePlayerHp(damage);
-        }
-    }
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {            
-            AreaName = transform.name;
-            Debug.Log(AreaName);
         }
     }   
 }
