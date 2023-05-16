@@ -16,23 +16,25 @@ public class MagamDown : MonoBehaviour
     public float stoneCount;
     [Header("Æ«ÒÆÖµ")]
     public float offset;
-    bool isDown = false;
+   
     private void Start()
-    {
-        isDown = false;
+    {        
         Magam.transform.localPosition = new Vector3(-349f, 182, 892);
         Border.gameObject.SetActive(true);
 
         if (LevelMgr.Instance.playerTable.lv > 33)
         {
-            InvokeRepeating("StoneRain", 120, 300);
-            StartCoroutine(StartMagamFallDown());
+            InvokeRepeating("StoneRain", 120, 360);           
         }
-           
-        Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 0, 120); });
+        if (LevelMgr.Instance.playerTable.lv > 37)
+        {
+            StartCoroutine(StartMagamFallDown());
+        }   
+
+        Messenger.AddListener("StoneRainComing", delegate { InvokeRepeating("StoneRain", 30, 360); });
         Messenger.AddListener("MagamFallComing", delegate 
         {
-            if (isDown)
+            if (PlayerPrefs.GetInt("IsDown", 0) == 1)
                 return;
             StartCoroutine(MagamFallDown());
         });
@@ -63,7 +65,7 @@ public class MagamDown : MonoBehaviour
     IEnumerator StartMagamFallDown()
     {
         yield return new WaitForSeconds(360);
-        if (isDown == false)
+        if (PlayerPrefs.GetInt("IsDown", 0) == 0)
             StartCoroutine(MagamFallDown());
     }
     IEnumerator MagamFallDown()//ÑÒ½¬ÏÂ½µ
@@ -92,7 +94,7 @@ public class MagamDown : MonoBehaviour
                     AniCamera.SetActive(false);
                     PlayerCtrl.Instance.isGod = false;
                     PlayerCtrl.Instance.canMove = true;
-                    isDown = true;
+                    PlayerPrefs.SetInt("IsDown", 1);
                 });                
             });
     }

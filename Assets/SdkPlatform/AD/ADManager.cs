@@ -846,7 +846,7 @@ public class ADManager : MonoBehaviour
         }
         if (isGuoNei)
         {
-            androidToast("未观看完整视频无法获得奖励");
+          //  androidToast("未观看完整视频无法获得奖励");
         }
         else
         {
