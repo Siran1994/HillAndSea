@@ -20,6 +20,7 @@ public class MainPanel : MonoBehaviour
         {
             MusicManager.Instance.PlaySound(12);
             LevelMgr.Instance.settingPanel.gameObject.SetActive(true);
+            ADManager._instance.showInsertDelay(0.8f, 2);
         });        
     }
 

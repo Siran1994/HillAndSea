@@ -62,6 +62,7 @@ public class UiManager : MonoBehaviour
         {
             ADManager._instance.onEvent("ClickStartGame");
             MusicManager.Instance.PlaySound(11);
+
             LevelMgr.Instance.LoadScene(LevelMgr.Instance.EnterTargetScene(), delegate
             {
                 if (LevelMgr.Instance.GameManagerGo == null)

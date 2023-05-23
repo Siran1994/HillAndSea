@@ -57,6 +57,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         {
             if (PlayerPrefs.GetInt("MainDownLoad", 0) == 1)
             {
+                loadingPanel.ChangeBg();//关闭轮播模式
                 AssetBundleManager.Instance.LoadScriptableObject("PlayerTable", (table) =>
                 {
                     playerTable = table;
@@ -65,6 +66,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
             }
             else
             {
+                loadingPanel.ChangeBg(true);//开启轮播模式
                 downloadManager.StartDownload(ZipID, GetDownloadUrl("Main"), delegate
                 {
                     PlayerPrefs.SetInt("MainDownLoad", 1);
@@ -78,6 +80,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         }
         else
         {
+            loadingPanel.ChangeBg();//关闭轮播模式
             LoadScene(SceneId.首页场景);
         }       
     }
@@ -99,9 +102,10 @@ public class LevelMgr : MonoSigleton<LevelMgr>
                     });
                 }
                 else//未下载
-                {                    
+                {
+                    loadingPanel.ChangeBg();//关闭轮播模式
                     downloadManager.StartDownload(ZipID, GetDownloadUrl("Scene" + ((int)sceneId - 1)), delegate
-                    {
+                    {                        
                         PlayerPrefs.SetInt(sceneId.ToString(), 1);
                         AssetBundleManager.Instance.LoadScene(sceneId.ToString(), (sceneName) =>
                         {
@@ -122,26 +126,29 @@ public class LevelMgr : MonoSigleton<LevelMgr>
         sw.Start();
         asyncOperation = SceneManager.LoadSceneAsync(sceneId.ToString());
         SceneManager.sceneLoaded += CallBack;
+
+        loadingPanel.gameObject.SetActive(true);
+        loadingPanel.progress.fillAmount = 0;
+        loadingPanel.SetCurrentBg(sceneId);//设置当前场景背景图
+        while (!asyncOperation.isDone)
+        {
+            loadingPanel.progress.fillAmount = asyncOperation.progress;
+            yield return null;
+        }
+        Observable.EveryUpdate()
+            .Where(_ => asyncOperation.isDone)
+            .Take(1)
+            .Subscribe(delegate
+            {
+                action?.Invoke();
+                SceneSetting(sceneId);
+                TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
+            })
+            .AddTo(this);
+
         if (sceneId != SceneId.首页场景)
         {
-            loadingPanel.gameObject.SetActive(true);
-            loadingPanel.progress.fillAmount = 0;
-            loadingPanel.SetCurrentBg(sceneId);//设置当前场景背景图
-            while (!asyncOperation.isDone)
-            {
-                loadingPanel.progress.fillAmount = asyncOperation.progress;
-                yield return null;
-            }
-            Observable.EveryUpdate()
-                .Where(_ => asyncOperation.isDone)
-                .Take(1)
-                .Subscribe(delegate
-                {
-                    action?.Invoke();
-                    SceneSetting(sceneId);
-                    TimeManager.Instance.DelayCallBack(0.5f, delegate { loadingPanel.gameObject.SetActive(false); });
-                })
-                .AddTo(this);
+            MusicManager.Instance.PauseMusic();            
         }
         else
         {           
@@ -151,6 +158,11 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     public void CallBack(Scene scene, LoadSceneMode sceneType)
     {
+        if (loadingPanel.gameObject.activeSelf)
+        {
+            loadingPanel.ChangeBg(false);
+            loadingPanel.gameObject.SetActive(false);
+        }            
         settingPanel.InitData();//默认低画质
         LoadTime = string.Format("加载: {0} ms", sw.ElapsedMilliseconds);
         sw.Stop();
@@ -201,7 +213,7 @@ public class LevelMgr : MonoSigleton<LevelMgr>
     }
     void SceneSetting(SceneId sceneId)
     {
-        if (GameManagerGo.activeInHierarchy)
+        if (GameManagerGo)
         {
             PlayerCtrl.Instance._controller.enabled = false;
             SceneInfo SceneInfo = GetSceneInfo();

@@ -20,6 +20,7 @@ public class EggSelectPanel : MonoBehaviour
 
     [Header("碎片列表")]
     public Image[] ClipList;
+    public Text Tip;
 
     [Header("碎片介绍")]
     public ClipInfoPanel clipInfoPanel;
@@ -159,14 +160,15 @@ public class EggSelectPanel : MonoBehaviour
 
     void SetEggInfo(int index)//展示当前蛋宝箱的信息
     {
+        ShowClipRate(index);
         EggIcon.sprite = DataManager.Instance.eggTable.eggInfos[index].EggIcon;
         EggSmallIcon.sprite = DataManager.Instance.eggTable.eggInfos[index].EggSmallIcon;
         //新手引导部分
         if (PlayerPrefs.GetInt("EnterUserGuide", 0) == 0)
         {
-            EggName.text = "砂纹蛋";
-            if (DataManager.Instance.eggTable.GetEggCount("火龙蛋") <= 0)
-                DataManager.Instance.eggTable.SetEggCount("火龙蛋", 1);
+            EggName.text = "熔岩蛋";
+            if (DataManager.Instance.eggTable.GetEggCount("熔岩蛋") <= 0)
+                DataManager.Instance.eggTable.SetEggCount("熔岩蛋", 1);
         }           
         else
             EggName.text = DataManager.Instance.eggTable.eggInfos[index].eggType.ToString();
@@ -202,6 +204,23 @@ public class EggSelectPanel : MonoBehaviour
             {
                 ClipList[i].gameObject.SetActive(false);
             }
+        }
+    }
+
+    void ShowClipRate(int eggIndex)
+    {
+        switch (eggIndex)
+        {
+            case 0:              
+            case 1:              
+            case 2:                
+            case 3:
+                Tip.text = "·当前所有异兽碎片获得概率为:<color=#d07704>12.50%</color>";
+                break;
+            case 4:          
+            case 5:
+                Tip.text = "·当前所有异兽碎片获得概率为:<color=#d07704>14.28%</color>";
+                break;         
         }
     }
 

@@ -31,6 +31,16 @@ public class MusicManager : MonoSigleton<MusicManager>
         audioSource[0].volume = 0.7f;
         audioSource[0].Play();
     }
+    public void PauseMusic()
+    {
+        if (Instance == null || audioSource[0] == null)
+            return;
+        if (PlayerPrefs.GetInt("MusicMute", 0) == 1)
+            return;
+        audioSource[0].clip = null;
+        audioSource[0].loop = false;
+        audioSource[0].Stop();
+    }
     public void PlaySound(int _Ac, float _vol = 1f, bool IsLoop = false)//播放音效
     {
         if (Instance == null || audioSource[1] == null || sounds[_Ac] == null)

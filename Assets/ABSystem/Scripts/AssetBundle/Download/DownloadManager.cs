@@ -55,7 +55,7 @@ public class DownloadManager : MonoBehaviour
                 Debug.Log("解压完成!");
                 LevelMgr.Instance.loadingPanel.StartUnZip(true);//开始解压
                 action?.Invoke();
-                LevelMgr.Instance.loadingPanel.gameObject.SetActive(false);
+               // LevelMgr.Instance.loadingPanel.gameObject.SetActive(false);
             }
             else
                 Debug.Log("解压失败!");

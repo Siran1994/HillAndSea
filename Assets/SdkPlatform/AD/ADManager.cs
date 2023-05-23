@@ -59,7 +59,7 @@ public class ADManager : MonoBehaviour
     private Action action, falsecb;
     float insertTimeCount = 0;
     int insertTimeLimit = 0;
-    private GameObject logoimg;
+    //private GameObject logoimg;
     private float bannertimejg = 30;
     private float bjgcount = 0;
 
@@ -117,15 +117,10 @@ public class ADManager : MonoBehaviour
 #endif
 
         ggtype = getGGType();
-
-
-
     }
     void Start()
     {
-        //print("===Start===");
-
-      
+        //print("===Start===");      
         if (ggtype == 1)
         {
             insertTimeLimit = 60;
@@ -138,12 +133,9 @@ public class ADManager : MonoBehaviour
         {
             insertTimeLimit = 1;
         }
-
-
-
         native = this.transform.Find("Canvas_AD").Find("ADTest").Find("native").gameObject;
         nativeImg = this.transform.Find("Canvas_AD").Find("ADTest").Find("nativeImg").gameObject;
-        logoimg = this.transform.Find("Canvas_AD").Find("Image").gameObject;
+       // logoimg = this.transform.Find("Canvas_AD").Find("Image").gameObject;
         insertobj = this.transform.Find("Canvas_AD").Find("ADTest").Find("InsertTest").gameObject;
         banerobj = this.transform.Find("Canvas_AD").Find("ADTest").Find("bannerTest").gameObject;
         videoobj = this.transform.Find("Canvas_AD").Find("ADTest").Find("videoTest").gameObject;
@@ -153,19 +145,19 @@ public class ADManager : MonoBehaviour
         float bh = banerobj.GetComponent<RectTransform>().rect.height;
         banerobj.transform.position = new Vector3(banerobj.transform.position.x, 0 + bh / 2, banerobj.transform.position.z);
 
-        if (isApplication)
-        {
+        //if (isApplication)
+        //{
 
-        }else
-        if (isGuoNei)
-        {
-            logoimg.SetActive(true);
-            Invoke("logo", 2.5f);
-        }
-        else
-        {
-            logoimg.SetActive(false);
-        }
+        //}else
+        ////if (isGuoNei)
+        ////{
+        ////   // logoimg.SetActive(true);
+        ////   // Invoke("logo", 2.5f);
+        ////}
+        ////else
+        ////{
+        ////   // logoimg.SetActive(false);
+        ////}
         this.showBanner();
 
     }
@@ -178,14 +170,14 @@ public class ADManager : MonoBehaviour
 
         times.Add(acb, time);
     }
-    void logo()
-    {
-        logoimg.SetActive(false);
-        //if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1 && LevelMgr.Instance.playerTable.lv > 5)
-        //{
-        //    showInsertDelay(0.5f, 0);
-        //}
-    }
+    //void logo()
+    //{
+    //    //logoimg.SetActive(false);
+    //    //if (PlayerPrefs.GetInt("firstTimeEnterGame") == 1 && LevelMgr.Instance.playerTable.lv > 5)
+    //    //{
+    //    //    showInsertDelay(0.5f, 0);
+    //    //}
+    //}
     // Update is called once per frame
     void Update()
     {
@@ -846,7 +838,7 @@ public class ADManager : MonoBehaviour
         }
         if (isGuoNei)
         {
-            androidToast("未观看完整视频无法获得奖励");
+          //  androidToast("未观看完整视频无法获得奖励");
         }
         else
         {

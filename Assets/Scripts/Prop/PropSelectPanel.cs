@@ -156,7 +156,7 @@ public class PropSelectPanel : MonoBehaviour
         InitPropItem();        
         transform.localScale = Vector3.one * 0.1f;
         transform.DOScale(Vector3.one, 0.3f);
-        if (LevelMgr.Instance.playerTable.lv > 5 && ADManager._instance.isNotTapTap)
+        if (LevelMgr.Instance.playerTable.lv > 1 && ADManager._instance.isNotTapTap)
         {
             ADManager._instance.showInsertDelay(0.8f, 2);
         }
@@ -168,7 +168,14 @@ public class PropSelectPanel : MonoBehaviour
     void ClosePanel()
     {
         PlayerCtrl.Instance.isGod = false;
-        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate { gameObject.SetActive(false); });       
+        transform.DOScale(Vector3.zero, 0.3f).OnComplete(delegate 
+        {
+            gameObject.SetActive(false);
+            //if (LevelMgr.Instance.playerTable.lv > 5 && ADManager._instance.isNotTapTap)//»ªÎªÇþµÀ
+            //{
+            //    ADManager._instance.showInsertDelay(0.8f, 2);
+            //}
+        });       
         for (int i = 0; i < propItems.Length; i++)
         {
             propItems[i].SelectUi.gameObject.SetActive(false);
